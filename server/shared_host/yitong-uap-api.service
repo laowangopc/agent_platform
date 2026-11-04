@@ -1,0 +1,32 @@
+[Unit]
+Description=Yitong UAP isolated integration API
+After=network.target
+
+[Service]
+Type=simple
+User=yitong-uap
+Group=yitong-uap
+WorkingDirectory=/opt/yitong-uap/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=LANGSMITH_TRACING=false
+Environment=LANGCHAIN_TRACING_V2=false
+Environment=YITONG_UAP_SETTINGS=/opt/yitong-uap/shared/private/settings.json
+ExecStart=/opt/yitong-uap/runtime/venv/bin/python -B -m server.app
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/yitong-uap/shared/data
+CPUQuota=100%
+MemoryMax=1536M
+TasksMax=160
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

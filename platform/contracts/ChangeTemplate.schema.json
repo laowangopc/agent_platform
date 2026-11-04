@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/ChangeTemplate.schema.json",
+  "title": "ChangeTemplate",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "definition": {
+      "type": "object",
+      "properties": {
+        "executionKind": {
+          "enum": [
+            "work_item",
+            "external_update"
+          ]
+        },
+        "packageId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "allowedPackageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          }
+        },
+        "allowSourceModes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mock",
+              "live"
+            ]
+          }
+        },
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "effectQueryConnectionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "approvalEvidenceId": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "reviewStages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "executionKind",
+        "fields"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "name",
+    "definition"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+[Unit]
+Description=Yitong Generic Agent integration API
+After=network.target
+
+[Service]
+Type=simple
+User=yitong-uap
+Group=yitong-uap
+WorkingDirectory=/opt/yitong-uap/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=LANGSMITH_TRACING=false
+Environment=LANGCHAIN_TRACING_V2=false
+Environment=YITONG_UAP_SETTINGS=/opt/yitong-uap/shared/private/settings.json
+ExecStart=/opt/yitong-uap/runtime/venv/bin/python -B -m server.app
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWriteDirectories=/opt/yitong-uap/shared
+MemoryLimit=768M
+
+[Install]
+WantedBy=multi-user.target

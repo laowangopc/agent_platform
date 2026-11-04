@@ -1,0 +1,37 @@
+{
+  "@context": {
+    "id": "@id",
+    "type": "@type",
+    "Party": "urn:exchange:Party",
+    "Record": "urn:exchange:Record",
+    "name": "urn:exchange:name",
+    "owner": {
+      "@id": "urn:exchange:owner",
+      "@type": "@id"
+    },
+    "amount": {
+      "@id": "urn:exchange:amount",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "currency": "urn:exchange:currency",
+    "asOf": {
+      "@id": "urn:exchange:asOf",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    }
+  },
+  "@graph": [
+    {
+      "id": "urn:uap:semantic-exchange-demo:Party/example-party",
+      "type": "Party",
+      "name": "合成主体甲"
+    },
+    {
+      "id": "urn:uap:semantic-exchange-demo:Record/example-record",
+      "type": "Record",
+      "owner": "urn:uap:semantic-exchange-demo:Party/example-party",
+      "amount": "123456789012345678.123456789",
+      "currency": "CNY",
+      "asOf": "2026-10-29"
+    }
+  ]
+}

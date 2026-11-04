@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/SkillSpec.schema.json",
+  "title": "SkillSpec",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "entryStepId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "validate",
+              "bind",
+              "tool",
+              "rule",
+              "condition",
+              "skill",
+              "assert",
+              "return"
+            ]
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "$literal": {}
+                  },
+                  "required": [
+                    "$literal"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "$path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "$path"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "schema": {
+            "type": [
+              "object",
+              "boolean"
+            ]
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "$literal": {}
+                },
+                "required": [
+                  "$literal"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "$path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "$path"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "$literal": {}
+                  },
+                  "required": [
+                    "$literal"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "$path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "$path"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "toolId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "ruleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "skillId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "expression": {
+            "type": "string"
+          },
+          "onTrue": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "onFalse": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "onUnknown": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "conversions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                },
+                "kind": {
+                  "enum": [
+                    "unit",
+                    "currency"
+                  ]
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "factor": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "$literal": {}
+                      },
+                      "required": [
+                        "$literal"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "$path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "$path"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "dimension": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "$literal": {}
+                      },
+                      "required": [
+                        "$literal"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "$path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "$path"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "scale": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18
+                },
+                "rounding": {
+                  "enum": [
+                    "half_even",
+                    "half_up"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "kind",
+                "from",
+                "to",
+                "factor"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "inputSemanticBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "conceptIri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000
+          },
+          "propertyIri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000
+          },
+          "mappingId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "sourceRequired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "outputSemanticBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "conceptIri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000
+          },
+          "propertyIri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000
+          },
+          "mappingId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "sourceRequired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "entryStepId",
+    "steps"
+  ],
+  "additionalProperties": false
+}

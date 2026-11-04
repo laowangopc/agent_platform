@@ -1,0 +1,1 @@
+{"services":{"worker":{"image":"uap/worker-pdf:1.0.0","build":{"context":"..","dockerfile":"deploy/Dockerfile.worker.pdf"},"environment":{"PLAYWRIGHT_BROWSERS_PATH":"/opt/playwright"},"shm_size":"256m"},"temporal-worker":{"image":"uap/worker-pdf:1.0.0","environment":{"PLAYWRIGHT_BROWSERS_PATH":"/opt/playwright"},"shm_size":"256m"}}}

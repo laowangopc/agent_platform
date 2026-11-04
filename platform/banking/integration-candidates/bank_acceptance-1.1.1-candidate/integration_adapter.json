@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "integration-ontology-adapter-v1",
+  "functionMappings": {
+    "FN-1": {
+      "implementationId": "bank-declared-functions-v1/FN-1",
+      "declarationDigest": "296b3cebdeb4d30ab457c08766ad93c9e5813f76aa1a22b594c8856acf186805",
+      "inputPaths": {
+        "合同买方": "tradeContract.buyerRef",
+        "合同卖方": "tradeContract.sellerRef",
+        "发票销方": "invoice.sellerRef",
+        "发票购方": "invoice.buyerRef",
+        "银承申请人": "acceptanceBusiness.applicantRef",
+        "银承收款人": "acceptanceBusiness.payeeRef",
+        "票据出票人": "functionInputs.FN-1.票据出票人"
+      },
+      "constants": {},
+      "outputPaths": [
+        "acceptanceBusiness.subjectConsistent"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-2": {
+      "implementationId": "bank-declared-functions-v1/FN-2",
+      "declarationDigest": "145970631a697de4c06a0e5d8064f78728a5941d5be7c04ecb6c17501b9290dd",
+      "inputPaths": {
+        "合同签订日": "tradeContract.signDate",
+        "合同到期日": "tradeContract.contractExpiryDate",
+        "营业执照到期日": "customer.licenseExpiryDate",
+        "业务日期": "acceptanceBusiness.businessDate",
+        "汇票到期日": "acceptanceBusiness.dueDate"
+      },
+      "constants": {},
+      "outputPaths": [
+        "acceptanceBusiness.timeLogicConsistent"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-3": {
+      "implementationId": "bank-declared-functions-v1/FN-3",
+      "declarationDigest": "60d2e76f3b6e02018c34251a82fc5b34afb95ba1704bb10216596633b318b4d4",
+      "inputPaths": {
+        "合同金额": "tradeContract.contractAmount",
+        "发票金额": "invoice.invoiceAmount",
+        "汇票金额": "acceptanceBusiness.billAmount"
+      },
+      "constants": {},
+      "outputPaths": [
+        "acceptanceBusiness.amountLogicConsistent"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-4": {
+      "implementationId": "bank-declared-functions-v1/FN-4",
+      "declarationDigest": "4c4ea6ebac0e2948a4ba1f0f03849c7f215e925e04477d3da460985ec5789a53",
+      "inputPaths": {
+        "合同金额": "tradeContract.contractAmount",
+        "累计开立银承金额": "acceptanceBusiness.cumulativeBillAmount"
+      },
+      "constants": {},
+      "outputPaths": [
+        "acceptanceBusiness.contractAmountCovered"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-5": {
+      "implementationId": "bank-declared-functions-v1/FN-5",
+      "declarationDigest": "81b25403bc610d226e9f1c4ecedb88d94ca16165b1c6acdd5577ce6d96f166f6",
+      "inputPaths": {
+        "保证金到账金额": "marginDeposit.depositAmount",
+        "汇票金额": "acceptanceBusiness.billAmount",
+        "保证金比例": "acceptanceBusiness.marginRatio"
+      },
+      "constants": {},
+      "outputPaths": [
+        "marginDeposit.amountSufficient"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-6": {
+      "implementationId": "bank-declared-functions-v1/FN-6",
+      "declarationDigest": "c7d3c847e4c5099ede7c9345aef262734c29d88181b95c2f1000800ca8bfd1e2",
+      "inputPaths": {
+        "委托有效期截止日": "authorizationLetter.authorizationExpiryDate",
+        "业务日期": "acceptanceBusiness.businessDate"
+      },
+      "constants": {},
+      "outputPaths": [
+        "authorizationLetter.validUntilBusiness"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-7": {
+      "implementationId": "bank-declared-functions-v1/FN-7",
+      "declarationDigest": "5d33c663605c7021818cf7140cf656ff2f7b98ac665021eaef713a797c34308c",
+      "inputPaths": {
+        "章程规定决议权限": "customer.charterAuthority",
+        "决议类型": "internalResolution.resolutionType",
+        "决议签署人": "internalResolution.signerName"
+      },
+      "constants": {},
+      "outputPaths": [
+        "internalResolution.charterCompliant"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-8": {
+      "implementationId": "bank-declared-functions-v1/FN-8",
+      "declarationDigest": "c2c2164680fbc0d130f92e8f457e09c88fe721cee3263f57e12509f8258abe74",
+      "inputPaths": {
+        "申请书签署日期": "acceptanceBusiness.applicationSignDate",
+        "业务日期": "acceptanceBusiness.businessDate",
+        "汇票到期日": "acceptanceBusiness.dueDate"
+      },
+      "constants": {},
+      "outputPaths": [
+        "acceptanceBusiness.applicationDateValid"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-9": {
+      "implementationId": "bank-declared-functions-v1/FN-9",
+      "declarationDigest": "93da91c2ea5ae2ff04e85dc1aa67e5b7959c227ea2e3bb90239cef3044c7a193",
+      "inputPaths": {
+        "出票日": "acceptanceBusiness.draftIssueDate",
+        "补交日": "functionInputs.FN-9.补交日",
+        "候补期限天数": "functionInputs.FN-9.候补期限天数",
+        "基准日": "context.asOfDate"
+      },
+      "constants": {
+        "候补期限天数": {
+          "value": 30,
+          "source": "sources/低风险银承汇票判定口径补充.md#一、3"
+        }
+      },
+      "outputPaths": [
+        "acceptanceBusiness.invoiceSupplementOverdue"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-10": {
+      "implementationId": "bank-declared-functions-v1/FN-10",
+      "declarationDigest": "d3d6a7dddf949eae4cf0e6c99d5d2eff767b00c8eb9b71ff54fca3ac1eabc5be",
+      "inputPaths": {
+        "单据日期": "tradeEvidence.evidenceDate",
+        "合同签订日": "tradeContract.signDate",
+        "发票开具日": "invoice.issueDate",
+        "容差天数": "functionInputs.FN-10.容差天数"
+      },
+      "constants": {
+        "容差天数": {
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 一、4",
+          "ruleId": "R49",
+          "parameter": "容差天数"
+        }
+      },
+      "outputPaths": [
+        "tradeEvidence.evidenceDateValid"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-11": {
+      "implementationId": "bank-declared-functions-v1/FN-11",
+      "declarationDigest": "6b48e8cb9c8c61a555e67da5bd7e81db20aca03b3adfe8896ea8128f60991496",
+      "inputPaths": {
+        "溯源手数": "marginDeposit.traceHands",
+        "穿透账户性质": "functionInputs.FN-11.穿透账户性质",
+        "最终资金来源": "marginDeposit.fundSource",
+        "溯源手数上限": "functionInputs.FN-11.溯源手数上限"
+      },
+      "constants": {
+        "溯源手数上限": {
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 一、5",
+          "ruleId": "R50",
+          "parameter": "溯源手数上限"
+        }
+      },
+      "outputPaths": [
+        "marginDeposit.traceQualified"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-12": {
+      "implementationId": "bank-declared-functions-v1/FN-12",
+      "declarationDigest": "4a84e0a9c6ae780a5e03816d65146324ca795c370b2e324d36b6efb2f437958f",
+      "inputPaths": {
+        "成立日期": "customer.establishedDate",
+        "基准日": "context.asOfDate"
+      },
+      "constants": {},
+      "outputPaths": [
+        "customer.companyAgeMonths"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-13": {
+      "implementationId": "bank-declared-functions-v1/FN-13",
+      "declarationDigest": "110381f58d90e2657f5a08947c73f393f2fd45f385b358ef00b41cb00cdc0cce",
+      "inputPaths": {
+        "债务增速": "financialStatement.debtGrowth",
+        "资产增速": "financialStatement.assetGrowth",
+        "收入增速": "financialStatement.revenueGrowth",
+        "利润增速": "financialStatement.profitGrowth",
+        "现金流增速": "financialStatement.cashFlowGrowth"
+      },
+      "constants": {},
+      "outputPaths": [
+        "financialStatement.fourMatchesCompliant"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    },
+    "FN-14": {
+      "implementationId": "bank-declared-functions-v1/FN-14",
+      "declarationDigest": "27f534575bf7a02d678be004bcd253c82ea75e3c0720b0e518a0d262d05520f8",
+      "inputPaths": {
+        "是否有子公司": "customer.hasSubsidiary",
+        "并表报告已提供": "financialStatement.consolidatedReportProvided",
+        "内部交易抵销干净": "financialStatement.internalTransactionClean"
+      },
+      "constants": {},
+      "outputPaths": [
+        "financialStatement.consolidationCompliant"
+      ],
+      "platformImplemented": true,
+      "source": "original functions.json boundary + original T-Box links/properties; explicit functionInputs for absent T-Box fields"
+    }
+  },
+  "implementations": {
+    "R70": {
+      "operator": "or",
+      "conditions": [
+        {
+          "operator": "gt",
+          "field": "financialStatement.cccChange",
+          "value": 30,
+          "thresholdSource": "《低风险银承汇票判定口径补充》 三、1"
+        },
+        {
+          "operator": "and",
+          "conditions": [
+            {
+              "operator": "lte",
+              "field": "financialStatement.previousCCC",
+              "value": 0
+            },
+            {
+              "operator": "gt",
+              "field": "financialStatement.currentCCC",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "onTrue": "TRIGGERED",
+      "onFalse": "NOT_TRIGGERED",
+      "effects": [
+        {
+          "act": "create",
+          "cls": "checkResult",
+          "set": {
+            "checkItem": "CCC恶化转人工",
+            "passed": false,
+            "resultDesc": "现金循环周期恶化超过30天，转人工复核",
+            "disposalType": "转人工复核"
+          }
+        }
+      ],
+      "sourceReconciliation": {
+        "source": "与上年同期对比，若DSO（应收账款周转天数）延长超过30天，或DIO（存货周转天数）延长超过30天，或CCC（现金循环周期）转为正数或恶化超过30天，则触发转人工复核。",
+        "note": "补原条款转为正数分支；0为正负号数学边界，非新增银行阈值",
+        "newExplicitFields": [
+          "financialStatement.previousCCC",
+          "financialStatement.currentCCC"
+        ]
+      }
+    },
+    "R85": {
+      "operator": "and",
+      "conditions": [
+        {
+          "operator": "lte",
+          "field": "marginDeposit.quickTransferDays",
+          "value": 3,
+          "thresholdSource": "《低风险银承汇票判定口径补充》 五、2"
+        },
+        {
+          "operator": "gt",
+          "field": "marginDeposit.quickTransferRatio",
+          "value": 80,
+          "thresholdSource": "《低风险银承汇票判定口径补充》 五、2"
+        }
+      ],
+      "onTrue": "TRIGGERED",
+      "onFalse": "NOT_TRIGGERED",
+      "effects": [
+        {
+          "act": "create",
+          "cls": "checkResult",
+          "set": {
+            "checkItem": "资金快进快出预警",
+            "passed": false,
+            "resultDesc": "资金流入后3个工作日内转出超过80%，预警",
+            "disposalType": "风险预警"
+          }
+        }
+      ],
+      "inputRequirements": [
+        {
+          "field": "context.quickTransferDaysBasis",
+          "value": "working-days",
+          "source": "空壳识别：交易对手成立时间<1年，且社保缴纳人数<3人，且无固定资产→识别为疑似空壳，转人工复核。\n快进快出：资金流入后3个工作日内即转出超过80%→预警。"
+        }
+      ],
+      "sourceReconciliation": {
+        "note": "显式要求工作日口径，不猜银行节假日、不用自然日替换"
+      }
+    }
+  },
+  "changes": [
+    {
+      "ruleId": "R40",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R40].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 48,
+          "text": "| 保证金来源于信贷资金 | 拒绝 | 监管明确要求保证金应为自有资金，不得以贷款资金缴存；违反则构成保证金来源不合规，银行可能面临处罚 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "ruleId": "R41",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R41].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 49,
+          "text": "| 保证金来源于贴现资金 | 拒绝 | 央行明确：具有贷款业务资质机构发放的贴现资金（含银承、商承贴现）不得用作承兑业务保证金 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "ruleId": "R42",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R42].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 50,
+          "text": "| 保证金来源于关联方划转 | 转人工复核（追溯关联方资金来源，确认是否为自有资金） | 关联方划转本身不必然违规，但需穿透核查最终来源是否触及信贷/贴现资金；若无法排除，则拒绝 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "ruleId": "R70",
+      "change": "complete explicit source OR branch",
+      "source": "与上年同期对比，若DSO（应收账款周转天数）延长超过30天，或DIO（存货周转天数）延长超过30天，或CCC（现金循环周期）转为正数或恶化超过30天，则触发转人工复核。"
+    },
+    {
+      "ruleId": "R85",
+      "change": "require explicit working-day input basis",
+      "source": "空壳识别：交易对手成立时间<1年，且社保缴纳人数<3人，且无固定资产→识别为疑似空壳，转人工复核。\n快进快出：资金流入后3个工作日内即转出超过80%→预警。"
+    }
+  ],
+  "businessApproval": "NOT_ASSERTED",
+  "requiredRuntime": "bank-declared-functions-v1"
+}

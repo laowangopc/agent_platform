@@ -1,0 +1,2027 @@
+{
+  "id": "bank-sme-presign",
+  "version": "1.0.0",
+  "name": "小微企业贷签前合同",
+  "description": "起草、要素核验、专业审查、整改、签前决定和定稿归档。合成业务验收包，正式银行模板待提供。",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings"
+  },
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:bank-sme-presign:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCase a owl:Class .\nex:caseTitle a owl:DatatypeProperty .\nex:caseStatus a owl:DatatypeProperty .\nex:targetCustomerId a owl:DatatypeProperty .\nex:selectedProductId a owl:DatatypeProperty .\nex:evaluationDate a owl:DatatypeProperty .\nex:requestedTermMonths a owl:DatatypeProperty .\nex:offerApproved a owl:DatatypeProperty .\nex:partiesMatch a owl:DatatypeProperty .\nex:loanElementsComplete a owl:DatatypeProperty .\nex:guaranteeClausesMatch a owl:DatatypeProperty .\nex:professionalReviewComplete a owl:DatatypeProperty .\nex:rectificationClosed a owl:DatatypeProperty .\nex:presignDecisionBound a owl:DatatypeProperty .\nex:executesSigningOrDisbursement a owl:DatatypeProperty .\n<urn:china-banking:core:Party> a owl:Class .\nex:customerId a owl:DatatypeProperty .\nex:customerName a owl:DatatypeProperty .\nex:sourceVersion a owl:DatatypeProperty .\nex:sourceAsOf a owl:DatatypeProperty .\nex:customerActive a owl:DatatypeProperty .\nex:riskTolerance a owl:DatatypeProperty .\nex:professionalInvestor a owl:DatatypeProperty .\nex:assessmentValidUntil a owl:DatatypeProperty .\nex:maximumTermMonths a owl:DatatypeProperty .\nex:EvidenceItem a owl:Class .\nex:kind a owl:DatatypeProperty .\nex:digest a owl:DatatypeProperty .\nex:validUntil a owl:DatatypeProperty .\nex:evidenceStatus a owl:DatatypeProperty .\nex:subjectObjectId a owl:DatatypeProperty .\nex:period a owl:DatatypeProperty .\nex:assets a owl:DatatypeProperty .\nex:liabilities a owl:DatatypeProperty .\nex:equity a owl:DatatypeProperty .\nex:relatedSubjectId a owl:DatatypeProperty .\nex:ContractDraft a owl:Class .\nex:title a owl:DatatypeProperty .\nex:draftText a owl:DatatypeProperty .\nex:draftStatus a owl:DatatypeProperty .\nex:currency a owl:DatatypeProperty .\nex:principal a owl:DatatypeProperty .\nex:termMonths a owl:DatatypeProperty .\nex:annualRate a owl:DatatypeProperty .\nex:lenderName a owl:DatatypeProperty .\nex:borrowerName a owl:DatatypeProperty .\nex:sourceApprovalReference a owl:DatatypeProperty .\nex:repaymentTerms a owl:DatatypeProperty .\nex:feeTerms a owl:DatatypeProperty .\nex:guaranteeTerms a owl:DatatypeProperty .\nex:conditions a owl:DatatypeProperty .\nex:supplementalClauses a owl:DatatypeProperty .\nex:ReviewFinding a owl:Class .\nex:draftId a owl:ObjectProperty .\nex:reviewedDraftRevision a owl:DatatypeProperty .\nex:description a owl:DatatypeProperty .\nex:findingStatus a owl:DatatypeProperty .\nex:resolution a owl:DatatypeProperty .\nex:evidenceReference a owl:DatatypeProperty .\n<urn:uap:bank-sme-presign:BankingCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n<urn:uap:bank-sme-presign:EvidenceItem> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n",
+    "shapes": "@prefix ex: <urn:uap:bank-sme-presign:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCaseShape a sh:NodeShape ; sh:targetClass ex:BankingCase ; sh:property [ sh:path ex:caseTitle ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:caseStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:targetCustomerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:selectedProductId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evaluationDate ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:requestedTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:offerApproved ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:partiesMatch ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:loanElementsComplete ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:guaranteeClausesMatch ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:professionalReviewComplete ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:rectificationClosed ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:presignDecisionBound ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:executesSigningOrDisbursement ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .\nex:CustomerShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:Party> ; sh:property [ sh:path ex:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceVersion ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceAsOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:riskTolerance ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:professionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assessmentValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:maximumTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] .\nex:EvidenceItemShape a sh:NodeShape ; sh:targetClass ex:EvidenceItem ; sh:property [ sh:path ex:kind ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:digest ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:validUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evidenceStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:subjectObjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:period ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assets ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:liabilities ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:equity ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:relatedSubjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] .\nex:ContractDraftShape a sh:NodeShape ; sh:targetClass ex:ContractDraft ; sh:property [ sh:path ex:title ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:draftText ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:draftStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:currency ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:principal ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:termMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:annualRate ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:lenderName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:borrowerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceApprovalReference ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:repaymentTerms ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:feeTerms ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:guaranteeTerms ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:conditions ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:supplementalClauses ; sh:datatype xsd:string ; sh:maxCount 1 ] .\nex:ReviewFindingShape a sh:NodeShape ; sh:targetClass ex:ReviewFinding ; sh:property [ sh:path ex:draftId ; sh:class ex:ContractDraft ; sh:maxCount 1 ] ; sh:property [ sh:path ex:reviewedDraftRevision ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:description ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:findingStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:resolution ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evidenceReference ; sh:datatype xsd:string ; sh:maxCount 1 ] .\n"
+  },
+  "ontologyReferences": [
+    {
+      "bundleId": "china-banking-ontology",
+      "version": "1.0.0",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "objectTypes": [
+    {
+      "id": "BankingCase",
+      "name": "业务事项",
+      "fields": [
+        {
+          "name": "caseTitle",
+          "label": "caseTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caseStatus",
+          "label": "caseStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetCustomerId",
+          "label": "targetCustomerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectedProductId",
+          "label": "selectedProductId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evaluationDate",
+          "label": "evaluationDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requestedTermMonths",
+          "label": "requestedTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "offerApproved",
+          "label": "offerApproved",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "partiesMatch",
+          "label": "partiesMatch",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loanElementsComplete",
+          "label": "loanElementsComplete",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "guaranteeClausesMatch",
+          "label": "guaranteeClausesMatch",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "professionalReviewComplete",
+          "label": "professionalReviewComplete",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "rectificationClosed",
+          "label": "rectificationClosed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "presignDecisionBound",
+          "label": "presignDecisionBound",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "executesSigningOrDisbursement",
+          "label": "executesSigningOrDisbursement",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Customer",
+      "name": "客户来源记录",
+      "fields": [
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerName",
+          "label": "customerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceVersion",
+          "label": "sourceVersion",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceAsOf",
+          "label": "sourceAsOf",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerActive",
+          "label": "customerActive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskTolerance",
+          "label": "riskTolerance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "professionalInvestor",
+          "label": "professionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "assessmentValidUntil",
+          "label": "assessmentValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maximumTermMonths",
+          "label": "maximumTermMonths",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "classIri": "urn:china-banking:core:Party"
+    },
+    {
+      "id": "EvidenceItem",
+      "name": "材料证据",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "digest",
+          "label": "digest",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validUntil",
+          "label": "validUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceStatus",
+          "label": "evidenceStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subjectObjectId",
+          "label": "subjectObjectId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "period",
+          "label": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "assets",
+          "label": "assets",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "liabilities",
+          "label": "liabilities",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "equity",
+          "label": "equity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "relatedSubjectId",
+          "label": "relatedSubjectId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "ContractDraft",
+      "name": "签前合同正文版本",
+      "fields": [
+        {
+          "name": "title",
+          "label": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "draftText",
+          "label": "draftText",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "draftStatus",
+          "label": "draftStatus",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "label": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "principal",
+          "label": "principal",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "termMonths",
+          "label": "termMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "annualRate",
+          "label": "annualRate",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "lenderName",
+          "label": "lenderName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "borrowerName",
+          "label": "borrowerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceApprovalReference",
+          "label": "sourceApprovalReference",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "repaymentTerms",
+          "label": "repaymentTerms",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "feeTerms",
+          "label": "feeTerms",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "guaranteeTerms",
+          "label": "guaranteeTerms",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "conditions",
+          "label": "conditions",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "supplementalClauses",
+          "label": "supplementalClauses",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "policy": {
+        "readRoles": [
+          "ADMIN",
+          "BUILDER",
+          "OPERATOR",
+          "REVIEWER"
+        ],
+        "createRoles": [
+          "ADMIN",
+          "OPERATOR"
+        ],
+        "updateRoles": [
+          "ADMIN",
+          "OPERATOR"
+        ],
+        "deleteRoles": [
+          "ADMIN"
+        ],
+        "stateMachine": {
+          "field": "draftStatus",
+          "initial": "DRAFT",
+          "transitions": [
+            {
+              "from": "DRAFT",
+              "to": "IN_REVIEW",
+              "roles": [
+                "ADMIN",
+                "OPERATOR"
+              ]
+            },
+            {
+              "from": "IN_REVIEW",
+              "to": "RECTIFYING",
+              "roles": [
+                "ADMIN",
+                "OPERATOR"
+              ]
+            },
+            {
+              "from": "RECTIFYING",
+              "to": "IN_REVIEW",
+              "roles": [
+                "ADMIN",
+                "OPERATOR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ReviewFinding",
+      "name": "专业审查与整改事项",
+      "fields": [
+        {
+          "name": "draftId",
+          "label": "draftId",
+          "type": "string",
+          "required": true,
+          "refType": "ContractDraft"
+        },
+        {
+          "name": "reviewedDraftRevision",
+          "label": "reviewedDraftRevision",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "description",
+          "label": "description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "findingStatus",
+          "label": "findingStatus",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "label": "resolution",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceReference",
+          "label": "evidenceReference",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "policy": {
+        "createRoles": [
+          "ADMIN",
+          "REVIEWER"
+        ],
+        "updateRoles": [
+          "ADMIN",
+          "OPERATOR",
+          "REVIEWER"
+        ],
+        "deleteRoles": [
+          "ADMIN"
+        ]
+      }
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "BankingCase",
+      "id": "synthetic-case-001",
+      "values": {
+        "caseTitle": "小微企业贷签前合同合成事项",
+        "caseStatus": "DRAFT",
+        "targetCustomerId": "synthetic-enterprise-001",
+        "selectedProductId": "synthetic-product-001",
+        "evaluationDate": "2026-10-24",
+        "requestedTermMonths": 12,
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      }
+    },
+    {
+      "type": "ContractDraft",
+      "id": "synthetic-contract-draft-001",
+      "values": {
+        "title": "合成小微贷签前审阅稿",
+        "draftStatus": "DRAFT",
+        "currency": "CNY",
+        "principal": 500000,
+        "termMonths": 12,
+        "annualRate": 0.031,
+        "lenderName": "合成试点贷款机构",
+        "borrowerName": "合成小微企业甲",
+        "sourceApprovalReference": "SYNTHETIC-NOT-A-BANK-APPROVAL",
+        "repaymentTerms": "合成样例：按月付息，到期偿还本金；须以正式批准条件核定。",
+        "feeTerms": "合成样例未配置费用；不得据此认定正式业务零费用。",
+        "guaranteeTerms": "合成样例担保范围待专业审查；不据此认定担保已经设立。",
+        "conditions": "完成专业审查、逐项整改及签前终审；签署用印放款均不在本流程。",
+        "supplementalClauses": "合成演示，不采用任何未经授权的正式银行条款。",
+        "draftText": "【合成审阅稿，不构成正式合同】借款人：合成小微企业甲。金额人民币500000元，期限12个月，样例年利率3.1%。还款安排、费用、担保范围、先决条件及违约条款待适用正式模板和授信要素补足。本稿仅供签前核验，不签署、不用印、不放款。"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-change-request",
+      "values": {
+        "kind": "change-request",
+        "digest": "6a24f4861184fb7b3ce974754d8de774ce0738e4691c9926674fa2250524d019",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-work-item-proof",
+      "values": {
+        "kind": "work-item-proof",
+        "digest": "ba5af2cf11f58c1342ae36ee86c8d9a1f378da63b36834ff87b03025bdb834fb",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "approved-offer",
+      "name": "已取得适用授信要素",
+      "expression": "if offerApproved = null then null else offerApproved = true",
+      "inputs": {}
+    },
+    {
+      "id": "parties-match",
+      "name": "主体和角色与材料一致",
+      "expression": "if partiesMatch = null then null else partiesMatch = true",
+      "inputs": {}
+    },
+    {
+      "id": "loan-elements",
+      "name": "金额期限利率和币种完整",
+      "expression": "if loanElementsComplete = null then null else loanElementsComplete = true",
+      "inputs": {}
+    },
+    {
+      "id": "guarantee-clauses",
+      "name": "担保条款与批准条件相符",
+      "expression": "if guaranteeClausesMatch = null then null else guaranteeClausesMatch = true",
+      "inputs": {}
+    },
+    {
+      "id": "professional-review",
+      "name": "专业审查已完成",
+      "expression": "if professionalReviewComplete = null then null else professionalReviewComplete = true",
+      "inputs": {}
+    },
+    {
+      "id": "rectification-closed",
+      "name": "整改事项已关闭",
+      "expression": "if rectificationClosed = null then null else rectificationClosed = true",
+      "inputs": {}
+    },
+    {
+      "id": "presign-decision",
+      "name": "签前决定绑定当前正文版本",
+      "expression": "if presignDecisionBound = null then null else presignDecisionBound = true",
+      "inputs": {}
+    },
+    {
+      "id": "no-sign-disburse",
+      "name": "范围不含签署用印放款",
+      "expression": "if executesSigningOrDisbursement = null then null else executesSigningOrDisbursement = false",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "trace-source-evidence",
+      "name": "查询授权快照与来源",
+      "version": "1.0.0",
+      "instructions": "查询固定快照；返回来源、审阅状态、数据时点和缺口。用户材料和候选不自动成为已审事实。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array"
+          },
+          "sourceMode": {
+            "enum": [
+              "mock",
+              "live"
+            ]
+          }
+        }
+      },
+      "toolIds": [
+        "bank.customer.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "assess-configured-rules",
+      "name": "执行版本化确定性规则",
+      "version": "1.0.0",
+      "instructions": "读取引擎决策，不自行计算、改写阈值或将unknown转为fail。阈值来自适用模板，不来自通用常识。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prepare-remediation",
+      "name": "生成补件与整改建议",
+      "version": "1.0.0",
+      "instructions": "仅提出缺项、责任角色、所需证据与可追溯建议；持久工单由平台变更请求接口创建。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode",
+          "issues"
+        ]
+      },
+      "toolIds": [
+        "decision.issues"
+      ],
+      "dependencies": [
+        "assess-configured-rules"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-material-source",
+      "name": "读取授权材料数据",
+      "version": "1.0.0",
+      "instructions": "读取材料清单和来源，正式核验状态仅取真实授权复核记录。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.documents.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-customer-network",
+      "name": "读取客户关系网络",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的法定代表人、实际控制人、受益所有人、保证人与授权经办人关系；关系缺失保持未知，不从姓名推断。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.relationships.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-account-activity",
+      "name": "读取账户与交易活动",
+      "version": "1.0.0",
+      "instructions": "读取授权账户及已入账交易，保留币种、业务日期、方向、金额和对手方；不能把交易样例当作正式流水。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.accounts.read",
+        "bank.transactions.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-credit-security",
+      "name": "读取授信与担保物",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的授信、用信、担保和担保物；金额汇总须按主体、币种和时点校验，不能把合成额度解释为授信批准。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.facilities.read",
+        "bank.collaterals.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-kyc-timeline",
+      "name": "读取 KYC 审查和业务事件",
+      "version": "1.0.0",
+      "instructions": "读取客户 KYC 审查状态及业务事件时间线；待补材料、待复核和已完成必须分开呈现。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.kyc_reviews.read",
+        "bank.business_events.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "draft-synthetic-sme-contract",
+      "name": "从固定快照生成合成合同草稿",
+      "version": "1.0.0",
+      "instructions": "仅调用本发布包中的合成模板并从服务端固定快照绑定要素；缺失展示待补。生成草稿不代表授信、专业审查、合同生效或签署授权。",
+      "toolIds": [
+        "document.draft"
+      ],
+      "dependencies": [],
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "bank-sme-presign-agent",
+      "name": "小微企业贷签前合同",
+      "instructions": "起草、要素核验、专业审查、整改、签前决定和定稿归档。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。",
+      "skillIds": [
+        "trace-source-evidence",
+        "assess-configured-rules",
+        "prepare-remediation",
+        "read-material-source",
+        "read-customer-network",
+        "read-account-activity",
+        "read-credit-security",
+        "read-kyc-timeline"
+      ]
+    },
+    {
+      "id": "bank-sme-presign-drafter",
+      "name": "合成合同模板起草员",
+      "instructions": "使用获准版本化模板生成可追溯草稿；始终不可签署。禁止以模型推测金额、利率、主体或批准条件。",
+      "skillIds": [
+        "draft-synthetic-sme-contract"
+      ]
+    }
+  ],
+  "draftTemplates": [
+    {
+      "id": "synthetic-sme-contract-template",
+      "version": "1.0.0",
+      "agentIds": [
+        "bank-sme-presign-drafter"
+      ],
+      "template": "【合成小微企业贷合同草稿：仅供试点演示】\n模板不是任何银行正式合同，正文必须经有权人员复核。本产物不可直接签署、用印或放款。\n\n贷款人：{{ lenderName }}\n借款人：{{ borrowerName }}\n合成授信要素参考：{{ sourceApprovalReference }}（引用不构成授信批准）\n借款币种及金额：{{ currency }} {{ principal }}\n期限：{{ termMonths }}个月\n年利率：{{ annualRate }}（小数值；0.031表示3.1%，不表示利率已正式批准）\n还款安排：{{ repaymentTerms }}\n费用约定：{{ feeTerms }}\n担保范围及条款：{{ guaranteeTerms }}\n先决条件：{{ conditions }}\n补充约定：{{ supplementalClauses }}\n\n本草稿按版本化模板和固定快照生成。任何缺失均须补足；任何正文、材料或要素变化必须重新起草并复核。\n本流程止于签前审阅及归档；不产生签署、用印、合同生效或放款授权。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lenderName": {
+            "type": "string"
+          },
+          "borrowerName": {
+            "type": "string"
+          },
+          "sourceApprovalReference": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "principal": {
+            "type": "number"
+          },
+          "termMonths": {
+            "type": "integer"
+          },
+          "annualRate": {
+            "type": "number"
+          },
+          "repaymentTerms": {
+            "type": "string"
+          },
+          "feeTerms": {
+            "type": "string"
+          },
+          "guaranteeTerms": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "supplementalClauses": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lenderName",
+          "borrowerName",
+          "sourceApprovalReference",
+          "currency",
+          "principal",
+          "termMonths",
+          "annualRate",
+          "repaymentTerms",
+          "feeTerms",
+          "guaranteeTerms",
+          "conditions",
+          "supplementalClauses"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": {
+        "lenderName": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "lenderName"
+        },
+        "borrowerName": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "borrowerName"
+        },
+        "sourceApprovalReference": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "sourceApprovalReference"
+        },
+        "currency": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "currency"
+        },
+        "principal": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "principal"
+        },
+        "termMonths": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "termMonths"
+        },
+        "annualRate": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "annualRate"
+        },
+        "repaymentTerms": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "repaymentTerms"
+        },
+        "feeTerms": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "feeTerms"
+        },
+        "guaranteeTerms": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "guaranteeTerms"
+        },
+        "conditions": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "conditions"
+        },
+        "supplementalClauses": {
+          "objectType": "ContractDraft",
+          "objectIdInput": "draftObjectId",
+          "field": "supplementalClauses"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-customer-record",
+      "name": "受控客户资料变更",
+      "toolId": "bank.customer.update",
+      "effect": "write",
+      "requiresApproval": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "expectedSourceVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object"
+          },
+          "changeRequestId": {
+            "type": "string"
+          },
+          "templateDigest": {
+            "type": "string"
+          },
+          "approvalDigest": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "presign-review",
+      "name": "小微贷签前审查",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "next": [
+            "draft"
+          ]
+        },
+        {
+          "id": "draft",
+          "type": "agent",
+          "agentId": "bank-sme-presign-drafter",
+          "mode": "deterministic",
+          "inputs": {
+            "skills": {
+              "draft-synthetic-sme-contract": {
+                "tools": {
+                  "document.draft": {
+                    "templateId": "synthetic-sme-contract-template",
+                    "templateVersion": "1.0.0"
+                  }
+                }
+              }
+            }
+          },
+          "next": [
+            "element-check"
+          ]
+        },
+        {
+          "id": "element-check",
+          "type": "rule",
+          "ruleId": "loan-elements",
+          "next": [
+            "professional-review"
+          ]
+        },
+        {
+          "id": "professional-review",
+          "type": "human",
+          "name": "专业审查",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "reviewOpinion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewedScope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "findingId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "severity": {
+                      "enum": [
+                        "blocking",
+                        "warning",
+                        "information"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidenceReference": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "findingId",
+                    "severity",
+                    "description",
+                    "evidenceReference"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "materialReferences": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "reviewOpinion",
+              "reviewedScope",
+              "findings",
+              "materialReferences"
+            ],
+            "additionalProperties": false
+          },
+          "reviewPolicy": {
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true
+          },
+          "instructions": "核对固定快照中的合同正文、授信要素和证据，结构化记录专业审查意见。任何正文或资料变化须重建快照并重启审查。",
+          "next": [
+            "rectification"
+          ]
+        },
+        {
+          "id": "rectification",
+          "type": "human",
+          "name": "整改闭环",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "resolutionSummary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolutions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "findingId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "disposition": {
+                      "enum": [
+                        "resolved",
+                        "accepted-with-conditions",
+                        "unresolved"
+                      ]
+                    },
+                    "evidenceReference": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "explanation": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "findingId",
+                    "disposition",
+                    "evidenceReference",
+                    "explanation"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "resolutionSummary",
+              "resolutions"
+            ],
+            "additionalProperties": false
+          },
+          "reviewPolicy": {
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true
+          },
+          "instructions": "读取nodesById.professional-review.formData.findings，逐项记录处置和证据。修改正文须新建快照与流程，不能在旧审批上覆盖。",
+          "next": [
+            "presign-decision"
+          ]
+        },
+        {
+          "id": "presign-decision",
+          "type": "human",
+          "name": "签前决定",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "enum": [
+                  "ready-for-signing-process",
+                  "rectification-required",
+                  "rejected"
+                ]
+              },
+              "decisionReason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "remainingConditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "professionalReviewConfirmed": {
+                "const": true
+              },
+              "rectificationConfirmed": {
+                "const": true
+              },
+              "doesNotAuthorizeSigningOrDisbursement": {
+                "const": true
+              }
+            },
+            "required": [
+              "decision",
+              "decisionReason",
+              "remainingConditions",
+              "professionalReviewConfirmed",
+              "rectificationConfirmed",
+              "doesNotAuthorizeSigningOrDisbursement"
+            ],
+            "additionalProperties": false
+          },
+          "reviewPolicy": {
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true,
+            "distinctFromPrevious": true
+          },
+          "instructions": "核对前序专业意见、每项整改及当前固定正文版本。阻断问题未解决则选择整改或拒绝。决定不产生签署、用印或放款授权。",
+          "next": [
+            "validate-presign-evidence"
+          ]
+        },
+        {
+          "id": "validate-presign-evidence",
+          "type": "condition",
+          "name": "逐项核验整改与签前决定",
+          "expression": "get value(nodesById, \"draft\").result.documentDraft.complete = true and get value(nodesById, \"draft\").result.documentDraft.signable = false and loanElementsComplete = true and partiesMatch = true and get value(nodesById, \"presign-decision\").formData.decision = \"ready-for-signing-process\" and (every finding in get value(nodesById, \"professional-review\").formData.findings satisfies (some resolution in get value(nodesById, \"rectification\").formData.resolutions satisfies resolution.findingId = finding.findingId and resolution.disposition != \"unresolved\" and (finding.severity != \"blocking\" or resolution.disposition = \"resolved\"))) and count(distinct values((for finding in get value(nodesById, \"professional-review\").formData.findings return finding.findingId))) = count(get value(nodesById, \"professional-review\").formData.findings) and count(distinct values((for resolution in get value(nodesById, \"rectification\").formData.resolutions return resolution.findingId))) = count(get value(nodesById, \"rectification\").formData.resolutions) and count(get value(nodesById, \"professional-review\").formData.findings) = count(get value(nodesById, \"rectification\").formData.resolutions)",
+          "onTrue": "archive",
+          "onFalse": "not-ready"
+        },
+        {
+          "id": "archive",
+          "type": "agent",
+          "agentId": "bank-sme-presign-agent",
+          "next": [
+            "end"
+          ]
+        },
+        {
+          "id": "not-ready",
+          "type": "agent",
+          "name": "归档整改或未通过结论",
+          "agentId": "bank-sme-presign-agent",
+          "next": [
+            "end"
+          ]
+        },
+        {
+          "id": "end",
+          "type": "end"
+        }
+      ],
+      "maxNodeExecutions": 30,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draftObjectId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draftObjectId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "pages": [
+    {
+      "id": "cases",
+      "name": "业务事项",
+      "kind": "list",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "customers",
+      "name": "客户记录",
+      "kind": "list",
+      "objectType": "Customer"
+    },
+    {
+      "id": "evidence",
+      "name": "资料证据",
+      "kind": "list",
+      "objectType": "EvidenceItem"
+    },
+    {
+      "id": "report",
+      "name": "结论与依据",
+      "kind": "report",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "contract-drafts",
+      "name": "合同正文及版本",
+      "kind": "form",
+      "objectType": "ContractDraft"
+    },
+    {
+      "id": "professional-findings",
+      "name": "专业问题与整改",
+      "kind": "list",
+      "objectType": "ReviewFinding"
+    }
+  ],
+  "report": {
+    "title": "小微企业贷签前合同 · 来源与结论",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1100px;margin:32px auto;color:#18324c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d8;padding:8px}.notice{padding:16px;background:#fff1c2}.unknown{color:#886000}.fail{color:#a02020}.pass{color:#176845}</style><body><h1>{{ title }}</h1><p class=\"notice\">来源模式：{{ context.sourceMode | default('unknown') }}。本包为银行业务合成验收模板，不代表任何银行正式制度或真实客户结论；缺少已批准正式模板时不得正式执行。</p><p>{{ result.summary }}</p><p>包：{{ context.packageId }} / {{ context.version }}；快照：{{ context.snapshotId }}；证据摘要：{{ evidenceDigest }}</p><h2>确定性结果</h2><table><tr><th>检查</th><th>状态</th><th>说明</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('') }}</td></tr>{% endfor %}</table><h2>来源与证据</h2><ul>{% for f in result.facts %}<li>{{ f.id }} · {{ f.type }} · {{ f.citationId | default('') }}</li>{% endfor %}</ul>{% if result.documentDraft is defined %}<h2>模板生成的合同草稿</h2><p>模板：{{ result.documentDraft.templateId }} / {{ result.documentDraft.templateVersion }}；草稿摘要：{{ result.documentDraft.draftDigest }}；本产物不可签署。</p><pre style=\"white-space:pre-wrap\">{{ result.documentDraft.draftText }}</pre>{% endif %}<h2>边界及缺项</h2><ul>{% for l in result.limitations %}<li>{{ l }}</li>{% endfor %}</ul><p>报告完成不代表开户、授信批准、交易、合同生效、签署、用印或放款。</p></body></html>"
+  },
+  "inputBindings": [
+    {
+      "name": "offerApproved",
+      "expression": "null"
+    },
+    {
+      "name": "partiesMatch",
+      "expression": "if count(objects[type = \"Customer\"]) = 0 then null else count(objects[type = \"Customer\" and values.customerId = \"synthetic-enterprise-001\"]) = 1"
+    },
+    {
+      "name": "loanElementsComplete",
+      "expression": "if count(objects[type = \"ContractDraft\"]) != 1 then null else every draft in objects[type = \"ContractDraft\"] satisfies draft.values.principal != null and draft.values.termMonths != null and draft.values.annualRate != null and draft.values.currency != null"
+    },
+    {
+      "name": "guaranteeClausesMatch",
+      "expression": "null"
+    },
+    {
+      "name": "professionalReviewComplete",
+      "expression": "null"
+    },
+    {
+      "name": "rectificationClosed",
+      "expression": "null"
+    },
+    {
+      "name": "presignDecisionBound",
+      "expression": "null"
+    },
+    {
+      "name": "executesSigningOrDisbursement",
+      "expression": "false"
+    }
+  ],
+  "tests": [
+    {
+      "id": "complete-rule-vector",
+      "description": "所有样例规则满足的独立基准向量",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "approved-offer-violation",
+      "description": "已取得适用授信要素：violation",
+      "inputs": {
+        "offerApproved": false,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "fail",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "approved-offer-missing-evidence",
+      "description": "已取得适用授信要素：missing-evidence",
+      "inputs": {
+        "offerApproved": null,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "unknown",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "parties-match-violation",
+      "description": "主体和角色与材料一致：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": false,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "fail",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "parties-match-missing-evidence",
+      "description": "主体和角色与材料一致：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": null,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "unknown",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "loan-elements-violation",
+      "description": "金额期限利率和币种完整：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": false,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "fail",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "loan-elements-missing-evidence",
+      "description": "金额期限利率和币种完整：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": null,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "unknown",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "guarantee-clauses-violation",
+      "description": "担保条款与批准条件相符：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": false,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "fail",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "guarantee-clauses-missing-evidence",
+      "description": "担保条款与批准条件相符：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": null,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "unknown",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "professional-review-violation",
+      "description": "专业审查已完成：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": false,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "fail",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "professional-review-missing-evidence",
+      "description": "专业审查已完成：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": null,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "unknown",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "rectification-closed-violation",
+      "description": "整改事项已关闭：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": false,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "fail",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "rectification-closed-missing-evidence",
+      "description": "整改事项已关闭：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": null,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "unknown",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "presign-decision-violation",
+      "description": "签前决定绑定当前正文版本：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": false,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "fail",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "presign-decision-missing-evidence",
+      "description": "签前决定绑定当前正文版本：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": null,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "unknown",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-sign-disburse-violation",
+      "description": "范围不含签署用印放款：violation",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": true
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "fail"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-sign-disburse-missing-evidence",
+      "description": "范围不含签署用印放款：missing-evidence",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": null
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-1",
+      "description": "已取得适用授信要素违规同时专业审查已完成信息不足",
+      "inputs": {
+        "offerApproved": false,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": null,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "fail",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "unknown",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-2",
+      "description": "主体和角色与材料一致违规同时整改事项已关闭信息不足",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": false,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": null,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "fail",
+        "loan-elements": "pass",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "unknown",
+        "presign-decision": "pass",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-3",
+      "description": "金额期限利率和币种完整违规同时签前决定绑定当前正文版本信息不足",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": false,
+        "guaranteeClausesMatch": true,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": null,
+        "executesSigningOrDisbursement": false
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "fail",
+        "guarantee-clauses": "pass",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "unknown",
+        "no-sign-disburse": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-4",
+      "description": "担保条款与批准条件相符违规同时范围不含签署用印放款信息不足",
+      "inputs": {
+        "offerApproved": true,
+        "partiesMatch": true,
+        "loanElementsComplete": true,
+        "guaranteeClausesMatch": false,
+        "professionalReviewComplete": true,
+        "rectificationClosed": true,
+        "presignDecisionBound": true,
+        "executesSigningOrDisbursement": null
+      },
+      "expectedDecisions": {
+        "approved-offer": "pass",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "fail",
+        "professional-review": "pass",
+        "rectification-closed": "pass",
+        "presign-decision": "pass",
+        "no-sign-disburse": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    }
+  ],
+  "businessApp": {
+    "name": "小微企业贷签前合同",
+    "description": "起草、要素核验、专业审查、整改、签前决定和定稿归档",
+    "agentId": "bank-sme-presign-agent",
+    "mode": "deterministic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "samplePrompts": [
+      "分析当前事项，说明来源、缺失材料和适用边界。"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "customers-sync",
+      "connectionId": "bank-customers-mock",
+      "objectType": "Customer",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "customerId": "id",
+        "customerName": "name",
+        "sourceVersion": "sourceVersion",
+        "sourceAsOf": "asOf",
+        "customerActive": "active",
+        "riskTolerance": "riskTolerance",
+        "professionalInvestor": "professionalInvestor",
+        "assessmentValidUntil": "assessmentValidUntil",
+        "maximumTermMonths": "maximumTermMonths"
+      }
+    },
+    {
+      "id": "documents-sync",
+      "connectionId": "bank-documents-mock",
+      "objectType": "EvidenceItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "kind": "kind",
+        "digest": "digest",
+        "validUntil": "validUntil",
+        "evidenceStatus": "status",
+        "subjectObjectId": "customerId",
+        "period": "period",
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "relatedSubjectId": "relatedSubjectId"
+      }
+    }
+  ],
+  "dependencies": [],
+  "capabilityBindings": [
+    {
+      "id": "bank.customer.read",
+      "connectionId": "bank-customers-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.accounts.read",
+      "connectionId": "bank-accounts-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.facilities.read",
+      "connectionId": "bank-facilities-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.documents.read",
+      "connectionId": "bank-documents-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.transactions.read",
+      "connectionId": "bank-transactions-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.relationships.read",
+      "connectionId": "bank-relationships-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.collaterals.read",
+      "connectionId": "bank-collaterals-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.kyc_reviews.read",
+      "connectionId": "bank-kyc_reviews-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.business_events.read",
+      "connectionId": "bank-business_events-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.customer.update",
+      "connectionId": "bank-customer-update-mock",
+      "connectionRevision": 1,
+      "effect": "write"
+    }
+  ],
+  "exampleRun": {
+    "agentId": "bank-sme-presign-agent",
+    "mode": "deterministic",
+    "prompt": "核验合成业务事项，生成带来源和缺口说明的报告。",
+    "inputs": {
+      "offerApproved": true,
+      "partiesMatch": true,
+      "loanElementsComplete": true,
+      "guaranteeClausesMatch": true,
+      "professionalReviewComplete": true,
+      "rectificationClosed": true,
+      "presignDecisionBound": true,
+      "executesSigningOrDisbursement": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "protocol": "chat-completions",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "apiKeyFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/model-api-key.txt",
+  "parameters": {
+    "max_tokens": 512,
+    "reasoning_effort": "none"
+  }
+}

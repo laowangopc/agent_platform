@@ -1,0 +1,1382 @@
+{
+  "id": "bank-wealth-suitability",
+  "version": "1.1.0",
+  "name": "理财代销适当性辅助",
+  "description": "依据适用模板检查风险匹配和披露，不下单不承诺收益。合成业务验收包，正式银行模板待提供。",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings"
+  },
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:bank-wealth-suitability:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCase a owl:Class .\nex:caseTitle a owl:DatatypeProperty .\nex:caseStatus a owl:DatatypeProperty .\nex:targetCustomerId a owl:DatatypeProperty .\nex:selectedProductId a owl:DatatypeProperty .\nex:evaluationDate a owl:DatatypeProperty .\nex:requestedTermMonths a owl:DatatypeProperty .\nex:assessmentCurrent a owl:DatatypeProperty .\nex:productCurrent a owl:DatatypeProperty .\nex:riskMatches a owl:DatatypeProperty .\nex:investorTypeMatches a owl:DatatypeProperty .\nex:liquidityMatches a owl:DatatypeProperty .\nex:disclosureProvided a owl:DatatypeProperty .\nex:templateApplicable a owl:DatatypeProperty .\nex:placesOrder a owl:DatatypeProperty .\n<urn:china-banking:core:Party> a owl:Class .\nex:customerId a owl:DatatypeProperty .\nex:customerName a owl:DatatypeProperty .\nex:sourceVersion a owl:DatatypeProperty .\nex:sourceAsOf a owl:DatatypeProperty .\nex:customerActive a owl:DatatypeProperty .\nex:riskTolerance a owl:DatatypeProperty .\nex:professionalInvestor a owl:DatatypeProperty .\nex:assessmentValidUntil a owl:DatatypeProperty .\nex:maximumTermMonths a owl:DatatypeProperty .\nex:EvidenceItem a owl:Class .\nex:kind a owl:DatatypeProperty .\nex:digest a owl:DatatypeProperty .\nex:validUntil a owl:DatatypeProperty .\nex:evidenceStatus a owl:DatatypeProperty .\nex:subjectObjectId a owl:DatatypeProperty .\nex:period a owl:DatatypeProperty .\nex:assets a owl:DatatypeProperty .\nex:liabilities a owl:DatatypeProperty .\nex:equity a owl:DatatypeProperty .\nex:relatedSubjectId a owl:DatatypeProperty .\nex:Product a owl:Class .\nex:productId a owl:DatatypeProperty .\nex:productRiskLevel a owl:DatatypeProperty .\nex:productValidUntil a owl:DatatypeProperty .\nex:requiresProfessionalInvestor a owl:DatatypeProperty .\nex:productTermMonths a owl:DatatypeProperty .\nex:disclosureVersion a owl:DatatypeProperty .\nex:productStatus a owl:DatatypeProperty .\n<urn:uap:bank-wealth-suitability:BankingCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n<urn:uap:bank-wealth-suitability:EvidenceItem> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n",
+    "shapes": "@prefix ex: <urn:uap:bank-wealth-suitability:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCaseShape a sh:NodeShape ; sh:targetClass ex:BankingCase ; sh:property [ sh:path ex:caseTitle ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:caseStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:targetCustomerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:selectedProductId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evaluationDate ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:requestedTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assessmentCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:productCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:riskMatches ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:investorTypeMatches ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:liquidityMatches ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:disclosureProvided ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:templateApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:placesOrder ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .\nex:CustomerShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:Party> ; sh:property [ sh:path ex:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceVersion ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceAsOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:riskTolerance ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:professionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assessmentValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:maximumTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] .\nex:EvidenceItemShape a sh:NodeShape ; sh:targetClass ex:EvidenceItem ; sh:property [ sh:path ex:kind ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:digest ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:validUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evidenceStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:subjectObjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:period ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assets ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:liabilities ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:equity ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:relatedSubjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] .\nex:ProductShape a sh:NodeShape ; sh:targetClass ex:Product ; sh:property [ sh:path ex:productId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:productRiskLevel ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:productValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:requiresProfessionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:productTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:disclosureVersion ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:productStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] .\n"
+  },
+  "ontologyReferences": [],
+  "objectTypes": [
+    {
+      "id": "BankingCase",
+      "name": "业务事项",
+      "fields": [
+        {
+          "name": "caseTitle",
+          "label": "caseTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caseStatus",
+          "label": "caseStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetCustomerId",
+          "label": "targetCustomerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectedProductId",
+          "label": "selectedProductId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evaluationDate",
+          "label": "evaluationDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requestedTermMonths",
+          "label": "requestedTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "assessmentCurrent",
+          "label": "assessmentCurrent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "productCurrent",
+          "label": "productCurrent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskMatches",
+          "label": "riskMatches",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "investorTypeMatches",
+          "label": "investorTypeMatches",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "liquidityMatches",
+          "label": "liquidityMatches",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disclosureProvided",
+          "label": "disclosureProvided",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "templateApplicable",
+          "label": "templateApplicable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "placesOrder",
+          "label": "placesOrder",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Customer",
+      "name": "客户来源记录",
+      "fields": [
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerName",
+          "label": "customerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceVersion",
+          "label": "sourceVersion",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceAsOf",
+          "label": "sourceAsOf",
+          "type": "string",
+          "required": false,
+          "propertyIri": "urn:china-banking:core:sourceAsOf"
+        },
+        {
+          "name": "customerActive",
+          "label": "customerActive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskTolerance",
+          "label": "riskTolerance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "professionalInvestor",
+          "label": "professionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "assessmentValidUntil",
+          "label": "assessmentValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maximumTermMonths",
+          "label": "maximumTermMonths",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "classIri": "urn:china-banking:core:Party"
+    },
+    {
+      "id": "EvidenceItem",
+      "name": "材料证据",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "digest",
+          "label": "digest",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validUntil",
+          "label": "validUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceStatus",
+          "label": "evidenceStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subjectObjectId",
+          "label": "subjectObjectId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "period",
+          "label": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "assets",
+          "label": "assets",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "liabilities",
+          "label": "liabilities",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "equity",
+          "label": "equity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "relatedSubjectId",
+          "label": "relatedSubjectId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Product",
+      "name": "代销产品来源",
+      "fields": [
+        {
+          "name": "productId",
+          "label": "productId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "productRiskLevel",
+          "label": "productRiskLevel",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "productValidUntil",
+          "label": "productValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requiresProfessionalInvestor",
+          "label": "requiresProfessionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "productTermMonths",
+          "label": "productTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "disclosureVersion",
+          "label": "disclosureVersion",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "productStatus",
+          "label": "productStatus",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "BankingCase",
+      "id": "synthetic-case-001",
+      "values": {
+        "caseTitle": "理财代销适当性辅助合成事项",
+        "caseStatus": "DRAFT",
+        "targetCustomerId": "synthetic-person-001",
+        "selectedProductId": "synthetic-product-001",
+        "evaluationDate": "2026-10-24",
+        "requestedTermMonths": 12,
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-change-request",
+      "values": {
+        "kind": "change-request",
+        "digest": "6a24f4861184fb7b3ce974754d8de774ce0738e4691c9926674fa2250524d019",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-work-item-proof",
+      "values": {
+        "kind": "work-item-proof",
+        "digest": "ba5af2cf11f58c1342ae36ee86c8d9a1f378da63b36834ff87b03025bdb834fb",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "assessment-current",
+      "name": "风险测评未失效",
+      "expression": "if assessmentCurrent = null then null else assessmentCurrent = true",
+      "inputs": {}
+    },
+    {
+      "id": "product-current",
+      "name": "产品和披露版本有效",
+      "expression": "if productCurrent = null then null else productCurrent = true",
+      "inputs": {}
+    },
+    {
+      "id": "risk-match",
+      "name": "客户与产品风险等级匹配",
+      "expression": "if riskMatches = null then null else riskMatches = true",
+      "inputs": {}
+    },
+    {
+      "id": "investor-type",
+      "name": "投资者类别匹配",
+      "expression": "if investorTypeMatches = null then null else investorTypeMatches = true",
+      "inputs": {}
+    },
+    {
+      "id": "liquidity-match",
+      "name": "期限和流动性需求匹配",
+      "expression": "if liquidityMatches = null then null else liquidityMatches = true",
+      "inputs": {}
+    },
+    {
+      "id": "disclosure-provided",
+      "name": "风险揭示和费用材料存在",
+      "expression": "if disclosureProvided = null then null else disclosureProvided = true",
+      "inputs": {}
+    },
+    {
+      "id": "template-current",
+      "name": "适当性规则模板已批准",
+      "expression": "if templateApplicable = null then null else templateApplicable = true",
+      "inputs": {}
+    },
+    {
+      "id": "no-trade",
+      "name": "操作不构成交易委托",
+      "expression": "if placesOrder = null then null else placesOrder = false",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "business-completeness",
+      "name": "业务信息完整性与规则核验",
+      "version": "1.1.0",
+      "instructions": "按固定快照读取确定性决策，缺失项保持信息不足；不产生银行业务批准。",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "targetCustomerId",
+          "evaluationDate",
+          "documents",
+          "customers",
+          "selectedProductId",
+          "products",
+          "assessmentCurrent",
+          "productCurrent",
+          "riskMatches",
+          "investorTypeMatches",
+          "liquidityMatches",
+          "disclosureProvided",
+          "templateApplicable",
+          "placesOrder"
+        ],
+        "properties": {
+          "targetCustomerId": {},
+          "evaluationDate": {},
+          "documents": {},
+          "customers": {},
+          "selectedProductId": {},
+          "products": {},
+          "assessmentCurrent": {},
+          "productCurrent": {},
+          "riskMatches": {},
+          "investorTypeMatches": {},
+          "liquidityMatches": {},
+          "disclosureProvided": {},
+          "templateApplicable": {},
+          "placesOrder": {}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "validate-input-completeness"
+      ],
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "fields",
+        "steps": [
+          {
+            "id": "read",
+            "type": "tool",
+            "toolId": "decision.results",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "fields",
+            "type": "bind",
+            "values": {
+              "targetCustomerId": {
+                "$path": "input.targetCustomerId"
+              },
+              "evaluationDate": {
+                "$path": "input.evaluationDate"
+              },
+              "documents": {
+                "$path": "input.documents"
+              },
+              "customers": {
+                "$path": "input.customers"
+              },
+              "selectedProductId": {
+                "$path": "input.selectedProductId"
+              },
+              "products": {
+                "$path": "input.products"
+              },
+              "assessmentCurrent": {
+                "$path": "input.assessmentCurrent"
+              },
+              "productCurrent": {
+                "$path": "input.productCurrent"
+              },
+              "riskMatches": {
+                "$path": "input.riskMatches"
+              },
+              "investorTypeMatches": {
+                "$path": "input.investorTypeMatches"
+              },
+              "liquidityMatches": {
+                "$path": "input.liquidityMatches"
+              },
+              "disclosureProvided": {
+                "$path": "input.disclosureProvided"
+              },
+              "templateApplicable": {
+                "$path": "input.templateApplicable"
+              },
+              "placesOrder": {
+                "$path": "input.placesOrder"
+              }
+            },
+            "next": "completeness"
+          },
+          {
+            "id": "completeness",
+            "type": "skill",
+            "skillId": "validate-input-completeness",
+            "inputs": {
+              "record": {
+                "$path": "steps.fields"
+              }
+            },
+            "next": "read"
+          },
+          {
+            "id": "result",
+            "type": "bind",
+            "values": {
+              "completeness": {
+                "$path": "steps.completeness"
+              },
+              "decisions": {
+                "$path": "steps.read.decisions"
+              },
+              "snapshotId": {
+                "$path": "steps.read.snapshotId"
+              },
+              "sourceMode": {
+                "$path": "steps.read.sourceMode"
+              }
+            },
+            "next": "done"
+          },
+          {
+            "id": "done",
+            "type": "return",
+            "value": {
+              "$path": "steps.result"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "bank-wealth-suitability-agent",
+      "name": "理财代销适当性辅助",
+      "instructions": "依据适用模板检查风险匹配和披露，不下单不承诺收益。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。",
+      "skillIds": [
+        "trace-source-evidence",
+        "assess-configured-rules",
+        "prepare-remediation",
+        "read-material-source",
+        "read-customer-network",
+        "read-account-activity",
+        "read-credit-security",
+        "read-kyc-timeline",
+        "validate-input-completeness",
+        "business-completeness"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-customer-record",
+      "name": "受控客户资料变更",
+      "toolId": "bank.customer.update",
+      "effect": "write",
+      "requiresApproval": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "expectedSourceVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object"
+          },
+          "changeRequestId": {
+            "type": "string"
+          },
+          "templateDigest": {
+            "type": "string"
+          },
+          "approvalDigest": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "workflows": [],
+  "pages": [
+    {
+      "id": "cases",
+      "name": "业务事项",
+      "kind": "list",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "customers",
+      "name": "客户记录",
+      "kind": "list",
+      "objectType": "Customer"
+    },
+    {
+      "id": "evidence",
+      "name": "资料证据",
+      "kind": "list",
+      "objectType": "EvidenceItem"
+    },
+    {
+      "id": "report",
+      "name": "结论与依据",
+      "kind": "report",
+      "objectType": "BankingCase"
+    }
+  ],
+  "report": {
+    "title": "理财代销适当性辅助 · 来源与结论",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1100px;margin:32px auto;color:#18324c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d8;padding:8px}.notice{padding:16px;background:#fff1c2}.unknown{color:#886000}.fail{color:#a02020}.pass{color:#176845}</style><body><h1>{{ title }}</h1><p class=\"notice\">来源模式：{{ context.sourceMode | default('unknown') }}。本包为银行业务合成验收模板，不代表任何银行正式制度或真实客户结论；缺少已批准正式模板时不得正式执行。</p><p>{{ result.summary }}</p><p>包：{{ context.packageId }} / {{ context.version }}；快照：{{ context.snapshotId }}；证据摘要：{{ evidenceDigest }}</p><h2>确定性结果</h2><table><tr><th>检查</th><th>状态</th><th>说明</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('') }}</td></tr>{% endfor %}</table><h2>来源与证据</h2><ul>{% for f in result.facts %}<li>{{ f.id }} · {{ f.type }} · {{ f.citationId | default('') }}</li>{% endfor %}</ul><h2>边界及缺项</h2><ul>{% for l in result.limitations %}<li>{{ l }}</li>{% endfor %}</ul><p>报告完成不代表开户、授信批准、交易、合同生效、签署、用印或放款。</p></body></html>"
+  },
+  "inputBindings": [
+    {
+      "name": "targetCustomerId",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.targetCustomerId"
+    },
+    {
+      "name": "evaluationDate",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.evaluationDate"
+    },
+    {
+      "name": "documents",
+      "expression": "objects[type = \"EvidenceItem\" and values.subjectObjectId = targetCustomerId]"
+    },
+    {
+      "name": "customers",
+      "expression": "objects[type = \"Customer\" and values.customerId = targetCustomerId]"
+    },
+    {
+      "name": "selectedProductId",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.selectedProductId"
+    },
+    {
+      "name": "products",
+      "expression": "objects[type = \"Product\" and values.productId = selectedProductId]"
+    },
+    {
+      "name": "assessmentCurrent",
+      "expression": "if count(customers) != 1 or evaluationDate = null or customers[1].values.assessmentValidUntil = null then null else date(customers[1].values.assessmentValidUntil) >= date(evaluationDate)"
+    },
+    {
+      "name": "productCurrent",
+      "expression": "if count(products) != 1 or evaluationDate = null or products[1].values.productValidUntil = null or products[1].values.productStatus = null then null else date(products[1].values.productValidUntil) >= date(evaluationDate) and products[1].values.productStatus = \"available\""
+    },
+    {
+      "name": "riskMatches",
+      "expression": "if count(customers) != 1 or count(products) != 1 or customers[1].values.riskTolerance = null or products[1].values.productRiskLevel = null then null else customers[1].values.riskTolerance >= products[1].values.productRiskLevel"
+    },
+    {
+      "name": "investorTypeMatches",
+      "expression": "if count(customers) != 1 or count(products) != 1 or products[1].values.requiresProfessionalInvestor = null then null else if products[1].values.requiresProfessionalInvestor = false then true else customers[1].values.professionalInvestor"
+    },
+    {
+      "name": "liquidityMatches",
+      "expression": "if count(customers) != 1 or count(products) != 1 or customers[1].values.maximumTermMonths = null or products[1].values.productTermMonths = null then null else products[1].values.productTermMonths <= customers[1].values.maximumTermMonths"
+    },
+    {
+      "name": "disclosureProvided",
+      "expression": "if count(products) != 1 or products[1].values.disclosureVersion = null then null else string length(products[1].values.disclosureVersion) > 0"
+    },
+    {
+      "name": "templateApplicable",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.templateApplicable"
+    },
+    {
+      "name": "placesOrder",
+      "expression": "false"
+    }
+  ],
+  "tests": [
+    {
+      "id": "complete-rule-vector",
+      "description": "所有样例规则满足的独立基准向量",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "assessment-current-violation",
+      "description": "风险测评未失效：violation",
+      "inputs": {
+        "assessmentCurrent": false,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "fail",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "assessment-current-missing-evidence",
+      "description": "风险测评未失效：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": null,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "unknown",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "product-current-violation",
+      "description": "产品和披露版本有效：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": false,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "fail",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "product-current-missing-evidence",
+      "description": "产品和披露版本有效：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": null,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "unknown",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "risk-match-violation",
+      "description": "客户与产品风险等级匹配：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": false,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "fail",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "risk-match-missing-evidence",
+      "description": "客户与产品风险等级匹配：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": null,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "unknown",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "investor-type-violation",
+      "description": "投资者类别匹配：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": false,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "fail",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "investor-type-missing-evidence",
+      "description": "投资者类别匹配：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": null,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "unknown",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "liquidity-match-violation",
+      "description": "期限和流动性需求匹配：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": false,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "fail",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "liquidity-match-missing-evidence",
+      "description": "期限和流动性需求匹配：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": null,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "unknown",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "disclosure-provided-violation",
+      "description": "风险揭示和费用材料存在：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": false,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "fail",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "disclosure-provided-missing-evidence",
+      "description": "风险揭示和费用材料存在：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": null,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "unknown",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "template-current-violation",
+      "description": "适当性规则模板已批准：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": false,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "fail",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "template-current-missing-evidence",
+      "description": "适当性规则模板已批准：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": null,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "unknown",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-trade-violation",
+      "description": "操作不构成交易委托：violation",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": true
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "fail"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-trade-missing-evidence",
+      "description": "操作不构成交易委托：missing-evidence",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": null
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-1",
+      "description": "风险测评未失效违规同时期限和流动性需求匹配信息不足",
+      "inputs": {
+        "assessmentCurrent": false,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": null,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "fail",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "unknown",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-2",
+      "description": "产品和披露版本有效违规同时风险揭示和费用材料存在信息不足",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": false,
+        "riskMatches": true,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": null,
+        "templateApplicable": true,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "fail",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "unknown",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-3",
+      "description": "客户与产品风险等级匹配违规同时适当性规则模板已批准信息不足",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": false,
+        "investorTypeMatches": true,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": null,
+        "placesOrder": false
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "fail",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "unknown",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-4",
+      "description": "投资者类别匹配违规同时操作不构成交易委托信息不足",
+      "inputs": {
+        "assessmentCurrent": true,
+        "productCurrent": true,
+        "riskMatches": true,
+        "investorTypeMatches": false,
+        "liquidityMatches": true,
+        "disclosureProvided": true,
+        "templateApplicable": true,
+        "placesOrder": null
+      },
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "fail",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    }
+  ],
+  "businessApp": {
+    "name": "理财代销适当性辅助",
+    "description": "依据适用模板检查风险匹配和披露，不下单不承诺收益；使用已装配的服务域、语义映射与 SOP",
+    "agentId": "bank-wealth-suitability-agent",
+    "mode": "deterministic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "samplePrompts": [
+      "分析当前事项，说明来源、缺失材料和适用边界。"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "customers-sync",
+      "connectionId": "bank-customers-mock",
+      "objectType": "Customer",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "customerId": "id",
+        "customerName": "name",
+        "sourceVersion": "sourceVersion",
+        "sourceAsOf": "asOf",
+        "customerActive": "active",
+        "riskTolerance": "riskTolerance",
+        "professionalInvestor": "professionalInvestor",
+        "assessmentValidUntil": "assessmentValidUntil",
+        "maximumTermMonths": "maximumTermMonths"
+      },
+      "connectionRevision": 1
+    },
+    {
+      "id": "documents-sync",
+      "connectionId": "bank-documents-mock",
+      "objectType": "EvidenceItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "kind": "kind",
+        "digest": "digest",
+        "validUntil": "validUntil",
+        "evidenceStatus": "status",
+        "subjectObjectId": "customerId",
+        "period": "period",
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "relatedSubjectId": "relatedSubjectId"
+      },
+      "connectionRevision": 1
+    },
+    {
+      "id": "products-sync",
+      "connectionId": "bank-products-mock",
+      "objectType": "Product",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "productId": "id",
+        "productRiskLevel": "riskLevel",
+        "productValidUntil": "validUntil",
+        "requiresProfessionalInvestor": "requiresProfessionalInvestor",
+        "productTermMonths": "termMonths",
+        "disclosureVersion": "disclosureVersion",
+        "productStatus": "status"
+      },
+      "connectionRevision": 1
+    }
+  ],
+  "dependencies": [],
+  "capabilityBindings": [],
+  "exampleRun": {
+    "agentId": "bank-wealth-suitability-agent",
+    "mode": "deterministic",
+    "prompt": "核验合成业务事项，生成带来源和缺口说明的报告。",
+    "inputs": {
+      "assessmentCurrent": true,
+      "productCurrent": true,
+      "riskMatches": true,
+      "investorTypeMatches": true,
+      "liquidityMatches": true,
+      "disclosureProvided": true,
+      "templateApplicable": true,
+      "placesOrder": false
+    }
+  },
+  "protocolVersion": "2.0",
+  "packageKind": "application",
+  "domainProfileReferences": [],
+  "semanticMappingReferences": [],
+  "executionTests": [
+    {
+      "id": "seed-snapshot-preserves-unknown",
+      "agentId": "bank-wealth-suitability-agent",
+      "mode": "deterministic",
+      "inputs": {},
+      "prompt": "核验固定合成快照，明确缺失信息，不把参考模板当正式批准。",
+      "expectedDecisions": {
+        "assessment-current": "unknown",
+        "product-current": "unknown",
+        "risk-match": "unknown",
+        "investor-type": "unknown",
+        "liquidity-match": "unknown",
+        "disclosure-provided": "unknown",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "classification": "SYNTHETIC_SEED_SNAPSHOT_NOT_FULL_BUSINESS_ACCEPTANCE",
+      "assertions": [
+        {
+          "path": "result.skills.8.output.snapshotId",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.sourceMode",
+          "operator": "equals",
+          "expected": "mock"
+        },
+        {
+          "path": "evidence.skillExecution.8.planDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "evidence.toolExecution.0.sourceProvenance.sourceDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.decisions.0.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.1.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.2.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.3.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.4.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.5.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.6.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.8.output.decisions.7.status",
+          "operator": "equals",
+          "expected": "pass"
+        }
+      ]
+    }
+  ]
+}

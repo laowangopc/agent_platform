@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN" data-report-schema="bank-acceptance-report/v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>银行承兑汇票业务审核报告 - </title>
+  <style>
+:root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #637381;
+      --line: #d8e0e5;
+      --paper: #fff;
+      --canvas: #edf2f4;
+      --teal: #087e83;
+      --green: #39734e;
+      --green-soft: #eaf4ed;
+      --amber: #9b6416;
+      --amber-soft: #fff3df;
+      --red: #a73535;
+      --red-soft: #fbeaea;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.65 "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .report {
+      width: min(100% - 32px, 1120px);
+      margin: 28px auto 48px;
+      padding: 48px 58px 40px;
+      border: 1px solid #e0e6e9;
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 10px 32px rgba(23, 43, 58, .08);
+    }
+
+    .report-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 28px;
+      padding-bottom: 25px;
+      border-bottom: 3px solid var(--teal);
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    .report-id {
+      min-width: 210px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .report-id strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .template-note {
+      margin: 20px 0 0;
+      padding: 11px 14px;
+      border-left: 3px solid #a7bac5;
+      background: #f3f6f7;
+      color: #485d69;
+      font-size: 13px;
+    }
+
+    .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 16px;
+      margin: 18px 0 8px;
+      padding: 0 0 16px;
+      border-bottom: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .contents a {
+      color: #245c66;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .contents a:hover { text-decoration: underline; }
+
+    section {
+      margin-top: 31px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    h2::before {
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--teal);
+      content: "";
+    }
+
+    p { margin: 8px 0; }
+
+    .conclusion {
+      padding: 20px 22px;
+      border: 1px solid #bbd9d7;
+      border-radius: var(--radius);
+      background: linear-gradient(105deg, #f1f9f8, #fff 78%);
+    }
+
+    .conclusion-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 2px 9px;
+      border: 1px solid #c6d0d5;
+      border-radius: 20px;
+      background: #f1f4f5;
+      color: #4c5c65;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status.pass { border-color: #b7d7c2; background: var(--green-soft); color: var(--green); }
+    .status.warn { border-color: #ead2a6; background: var(--amber-soft); color: var(--amber); }
+    .status.fail { border-color: #e7b9b9; background: var(--red-soft); color: var(--red); }
+
+    .conclusion-text { margin: 0; font-size: 15px; }
+    .conclusion-text br { line-height: 1.9; }
+
+    .summary-block { margin-top: 14px; }
+
+    .summary-strip {
+      display: grid;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .overview-strip { grid-template-columns: repeat(4, 1fr); }
+    .risk-strip { grid-template-columns: repeat(5, 1fr); margin-top: 10px; }
+
+    .summary-item {
+      padding: 13px 17px;
+      border-right: 1px solid var(--line);
+    }
+
+    .summary-item:last-child { border-right: 0; }
+
+    .summary-value {
+      display: block;
+      color: var(--ink);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .summary-caption { color: var(--muted); font-size: 12px; }
+
+    .summary-item.fail .summary-value { color: var(--red); }
+    .summary-item.warn .summary-value { color: var(--amber); }
+    .summary-item.attention .summary-value { color: #a86f12; }
+    .summary-item.pass .summary-value { color: var(--green); }
+
+    .summary-note {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .field {
+      min-height: 68px;
+      padding: 10px 13px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .field-value {
+      display: block;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+      font-weight: 600;
+    }
+
+    .placeholder { color: #6b7880; font-weight: 500; }
+
+    .callout {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--blue-soft, #eaf1f7);
+      color: #304b60;
+      font-size: 13px;
+    }
+
+    .callout.warning { background: var(--amber-soft); color: #70450c; }
+
+    .rule-source {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .domain-table { table-layout: fixed; }
+    .domain-table th:nth-child(1) { width: 13%; }
+    .domain-table th:nth-child(2) { width: 22%; }
+    .domain-table th:nth-child(3) { width: 11%; }
+    .domain-table th:nth-child(4) { width: 42%; }
+    .domain-table th:nth-child(5) { width: 12%; }
+    .domain-table td:nth-child(3) { white-space: nowrap; }
+
+    .material-table { table-layout: fixed; }
+    .material-table th:nth-child(1) { width: 12%; }
+    .material-table th:nth-child(2) { width: 30%; }
+    .material-table th:nth-child(3) { width: 10%; }
+    .material-table th:nth-child(4) { width: 48%; }
+    .material-table td:nth-child(3) { white-space: nowrap; }
+
+    .finding-table { table-layout: fixed; font-size: 12px; }
+    .finding-table th:nth-child(1) { width: 9%; }
+    .finding-table th:nth-child(2) { width: 12%; }
+    .finding-table th:nth-child(3) { width: 25%; }
+    .finding-table th:nth-child(4) { width: 28%; }
+    .finding-table th:nth-child(5) { width: 26%; }
+    .finding-table td:nth-child(1) { white-space: nowrap; }
+    .finding-table .status { font-size: 11px; padding: 1px 7px; white-space: normal; }
+
+
+    .subtle-line { color: var(--muted); font-size: 12px; }
+
+    .th-note { color: var(--muted); font-size: 11px; font-weight: 500; }
+
+    .rule-id {
+      display: inline-block;
+      margin-right: 2px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: #eef3f5;
+      color: #3d5763;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: #f1f5f6;
+      color: #344b58;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result-table { table-layout: fixed; }
+    .result-table th:nth-child(1) { width: 10%; }
+    .result-table th:nth-child(2) { width: 12%; }
+    .result-table th:nth-child(3) { width: 12%; }
+    .result-table th:nth-child(4) { width: 26%; }
+    .result-table th:nth-child(5) { width: 13%; }
+    .result-table th:nth-child(6) { width: 27%; }
+    .result-table th, .result-table td { padding: 7px 9px; }
+    .result-table td:nth-child(3) .status { margin: 1px 0; }
+    .result-table td:nth-child(4) .subtle-line { display: inline-block; margin-top: 3px; }
+    .result-table td:nth-child(5) .status { margin-bottom: 2px; }
+    .result-table .status { font-size: 11px; padding: 1px 7px; min-height: 22px; }
+
+    .report-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 35px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media screen and (max-width: 760px) {
+      body { font-size: 16px; }
+      .report { width: 100%; margin: 0; padding: 27px 18px 32px; border: 0; border-radius: 0; box-shadow: none; }
+      .report-head { grid-template-columns: 1fr; align-items: start; gap: 8px; }
+      h1 { font-size: 25px; }
+      .report-id { text-align: left; }
+      .conclusion { padding: 16px; }
+      .overview-strip, .risk-strip { grid-template-columns: repeat(2, 1fr); }
+      .summary-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .summary-item:nth-child(2n) { border-right: 0; }
+      .summary-item:nth-last-child(-n+2) { border-bottom: 0; }
+      .report-footer { flex-direction: column; gap: 2px; }
+    }
+
+    @media screen and (max-width: 430px) {
+      .contents { gap: 7px 12px; }
+    }
+
+    @page { size: A4; margin: 14mm 13mm 16mm; }
+
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      .contents { display: none !important; }
+      .report { width: auto; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .report-head { padding-bottom: 16px; }
+      h1 { font-size: 22pt; }
+      section { margin-top: 21px; break-inside: auto; }
+      h2, h3 { break-after: avoid; }
+      .conclusion, .summary-strip { break-inside: avoid; }
+      table { break-inside: auto; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .template-note, .status, .rule-id { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      a { color: inherit; text-decoration: none; }
+      .report-footer { margin-top: 22px; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="report" data-report-id="" data-business-no="">
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">审核报告 · 银行承兑汇票</p>
+        <h1>银行承兑汇票业务审核报告</h1>
+      </div>
+      <div class="report-id">
+        报告编号
+        <strong data-field="report.reportId" data-value=""></strong>
+        <span data-field="report.businessNo" data-value="">业务编号：</span>
+        <span data-field="report.runId" data-value="">运行标识：</span>
+        <span data-field="report.dataDate" data-value="">数据日期：</span>
+      </div>
+    </header>
+
+    <ul class="contents" aria-label="报告目录">
+      <li><a href="#conclusion">审核结论</a></li>
+      <li><a href="#basic">企业及业务基本信息</a></li>
+      <li><a href="#issues">不通过及关注事项</a></li>
+      <li><a href="#results">分项审核结果</a></li>
+      <li><a href="#objects">业务对象明细</a></li>
+      <li><a href="#indicators">关键指标与计算口径</a></li>
+    </ul>
+
+    <section id="conclusion" data-section="conclusion">
+      <h2>一、审核结论</h2>
+      <div class="conclusion" data-risk-level="" data-disposition="">
+        <div class="conclusion-label">审核结论
+          <span class="status" data-field="conclusion.disposition" data-value=""></span>
+          <span class="status" data-field="conclusion.risk" data-value="" data-risk-level=""></span>
+        </div>
+        <p class="conclusion-text"></p>
+      </div>
+      <div class="summary-block">
+        <div class="summary-strip overview-strip">
+          <div class="summary-item" data-field="summary.total" data-value=""><span class="summary-value"></span><span class="summary-caption">检查项总数</span></div>
+          <div class="summary-item" data-field="summary.executed" data-value=""><span class="summary-value"></span><span class="summary-caption">已执行检查项</span></div>
+          <div class="summary-item" data-field="summary.rate" data-value="" data-rate-basis="executed/total" data-rate-value=""><span class="summary-value"></span><span class="summary-caption">执行率</span></div>
+          <div class="summary-item" data-field="summary.domains" data-value=""><span class="summary-value"></span><span class="summary-caption">覆盖审核领域</span></div>
+        </div>
+        <div class="summary-strip risk-strip">
+          <div class="summary-item fail" data-field="summary.fail" data-value=""><span class="summary-value"></span><span class="summary-caption">高风险 · 不通过</span></div>
+          <div class="summary-item warn" data-field="summary.medium" data-value=""><span class="summary-value"></span><span class="summary-caption">中风险 · 关注</span></div>
+          <div class="summary-item attention" data-field="summary.low" data-value=""><span class="summary-value"></span><span class="summary-caption">提示 · 关注</span></div>
+          <div class="summary-item" data-field="summary.pending" data-value=""><span class="summary-value"></span><span class="summary-caption">规则适用待确认</span></div>
+          <div class="summary-item" data-field="summary.blank" data-value=""><span class="summary-value"></span><span class="summary-caption">未执行/留空</span></div>
+          <div class="summary-item pass" data-field="summary.pass" data-value=""><span class="summary-value"></span><span class="summary-caption">通过</span></div>
+        </div>
+        <p class="summary-note"></p>
+        <p class="subtle-line" data-field="approval.ruleId" data-value="">审批决策依据：</p>
+      </div>
+    </section>
+
+    <section id="basic" data-section="basic">
+      <h2>二、企业及业务基本信息</h2>
+      <div class="field-grid">
+        <div class="field"><span class="field-label" data-label-for="customer.customerName">企业名称</span><span class="field-value" data-field="customer.customerName" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="customer.creditCode">统一社会信用代码</span><span class="field-value" data-field="customer.creditCode" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="customer.industry">行业</span><span class="field-value" data-field="customer.industry" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="customer.legalRepresentative">法定代表人</span><span class="field-value" data-field="customer.legalRepresentative" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="customer.businessStatus">经营状态</span><span class="field-value" data-field="customer.businessStatus" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="customer.establishedDate">成立日期</span><span class="field-value" data-field="customer.establishedDate" data-kind="date" data-state="available" data-value="" data-timezone="Asia/Shanghai"><time datetime=""></time></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.businessNo">申请编号</span><span class="field-value" data-field="business.businessNo" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.acceptingBank">承兑行</span><span class="field-value" data-field="business.acceptingBank" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.billAmount">申请金额（单笔）</span><span class="field-value" data-field="business.billAmount" data-kind="amount" data-state="available" data-value="" data-currency="CNY" data-unit="元" data-precision="0"></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.cumulativeBillAmount">累计开立银承金额</span><span class="field-value" data-field="business.cumulativeBillAmount" data-kind="amount" data-state="uncomputable" data-missing-state="uncomputable" data-value="" data-currency="CNY" data-unit="元" data-precision="0"></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.termMonths">期限</span><span class="field-value" data-field="business.termMonths" data-kind="number" data-state="available" data-value="" data-unit="个月"></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.purpose">业务用途</span><span class="field-value" data-field="business.purpose" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.payeeName">交易对手</span><span class="field-value" data-field="business.payeeName" data-kind="text" data-state="available" data-value=""></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.dueDate">汇票到期日</span><span class="field-value" data-field="business.dueDate" data-kind="date" data-state="available" data-value="" data-timezone="Asia/Shanghai"><time datetime=""></time></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.marginRatio">保证金比例</span><span class="field-value" data-field="business.marginRatio" data-kind="ratio" data-state="available" data-value="" data-basis="decimal" data-display="percent"></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.marginAmount">保证金金额</span><span class="field-value" data-field="business.marginAmount" data-kind="amount" data-state="available" data-value="" data-currency="CNY" data-unit="元" data-precision="0"></span></div>
+        <div class="field"><span class="field-label" data-label-for="business.applicationSignDate">申请签署日</span><span class="field-value" data-field="business.applicationSignDate" data-kind="date" data-state="available" data-value="" data-timezone="Asia/Shanghai"><time datetime=""></time></span></div>
+      </div>
+    </section>
+
+    <section id="issues" data-section="issues">
+      <h2>三、不通过及关注事项</h2>
+      <h3>资料缺失情况</h3>
+      <p class="subtle-line"></p>
+      <div class="table-wrap"><table class="material-table"><thead><tr><th>资料类别</th><th>材料/数据项</th><th>是否收到</th><th>缺失或异常说明</th></tr></thead><tbody>
+        <tr data-material-id="" data-material-category="" data-material-status=""><td></td><td></td><td></td><td></td></tr>
+      </tbody></table></div>
+      <h3>问题明细</h3>
+      <div class="table-wrap"><table class="finding-table"><thead><tr><th>问题编号</th><th>规则编号</th><th>风险等级</th><th>不通过点</th><th>不通过原因</th><th>处理建议</th></tr></thead><tbody>
+        <tr data-issue-id="" data-check-item-id="" data-rule-ids="" data-status="" data-risk="" data-evidence=""><td><strong></strong></td><td></td><td><span class="status pass"></span></td><td></td><td></td><td></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="results" data-section="results">
+      <h2>四、分项审核结果</h2>
+      <div class="table-wrap"><table class="domain-table"><thead><tr><th>审核领域</th><th>主要审查内容</th><th>结论</th><th>关键依据/证据</th><th>问题编号</th></tr></thead><tbody>
+        <tr data-domain-id="" data-domain="" data-status=""><td><strong></strong></td><td></td><td><span class="status pass"></span></td><td></td><td></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="objects" data-section="objects">
+      <h2>五、业务对象明细</h2>
+      <p class="subtle-line">合同、发票、保证金流水按各自 ID 列出；金额为单笔原始金额（CNY，元），不包含汇总值。</p>
+      <h3>合同</h3>
+      <div class="table-wrap"><table class="object-table"><thead><tr><th>合同ID</th><th>买方</th><th>卖方</th><th>签订日</th><th>到期日</th><th>合同金额</th><th>结算方式</th></tr></thead><tbody>
+        <tr data-object-type="contract" data-object-id=""><td></td><td></td><td></td><td></td><td></td><td data-kind="amount" data-currency="CNY" data-unit="元" data-value=""></td><td></td></tr>
+      </tbody></table></div>
+      <h3>发票</h3>
+      <div class="table-wrap"><table class="object-table"><thead><tr><th>发票ID</th><th>关联合同ID</th><th>开票日</th><th>发票金额</th><th>查验状态</th></tr></thead><tbody>
+        <tr data-object-type="invoice" data-object-id="" data-contract-id=""><td></td><td></td><td></td><td data-kind="amount" data-currency="CNY" data-unit="元" data-value=""></td><td></td></tr>
+      </tbody></table></div>
+      <h3>保证金流水</h3>
+      <div class="table-wrap"><table class="object-table"><thead><tr><th>流水ID</th><th>交易日期</th><th>金额</th><th>资金性质</th><th>付款人</th></tr></thead><tbody>
+        <tr data-object-type="margin_flow" data-object-id=""><td></td><td></td><td data-kind="amount" data-currency="CNY" data-unit="元" data-value=""></td><td></td><td></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="indicators" data-section="indicators">
+      <h2>六、关键指标与计算口径</h2>
+      <p class="subtle-line">指标按报告声明口径计算，比例以小数存储、按百分数展示（保留两位小数）；无法取得必要输入时显示“待补”，不填零。</p>
+      <div class="table-wrap"><table class="indicator-table"><thead><tr><th>指标</th><th>数值</th><th>计算口径</th><th>数据期间</th></tr></thead><tbody>
+        <tr data-field="indicators.debtRatio" data-kind="ratio" data-state="available" data-value="" data-basis="decimal"><td>资产负债率</td><td></td><td>总负债 / 总资产</td><td></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <footer class="report-footer">
+      <span>报告编号： · 版本： · 生成时间：</span>
+      <span>资料来源：银承汇票签约审批业务资料及规则库</span>
+      <span data-field="report.schemaVersion" data-value="bank-acceptance-report/v2">数据格式：bank-acceptance-report/v2</span>
+    </footer>
+  </main>
+</body>
+</html>

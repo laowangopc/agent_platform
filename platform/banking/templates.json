@@ -1,0 +1,448 @@
+{
+  "templates": [
+    {
+      "id": "synthetic-customer-profile-change",
+      "version": "1.0.0",
+      "name": "合成客户资料变更模板",
+      "definition": {
+        "executionKind": "external_update",
+        "allowedPackageIds": [
+          "bank-knowledge",
+          "bank-corporate-account",
+          "bank-credit-materials",
+          "bank-credit-exposure",
+          "bank-wealth-suitability",
+          "bank-sme-presign"
+        ],
+        "actionId": "update-customer-record",
+        "effectQueryConnectionId": "bank-effect-query-mock",
+        "effectQueryConnectionRevision": 1,
+        "sourceIdentityField": "customerId",
+        "sourceVersionField": "sourceVersion",
+        "allowSourceModes": [
+          "mock"
+        ],
+        "requireCompleteEvidence": true,
+        "sourceCapabilities": {
+          "compareAndSet": true,
+          "idempotency": true,
+          "effectQuery": true
+        },
+        "businessStatus": "SYNTHETIC_TEMPLATE_NOT_BANK_INSTRUCTION",
+        "fields": [
+          {
+            "name": "contact",
+            "label": "联系方式",
+            "type": "object",
+            "requiredPaths": [
+              "phone"
+            ],
+            "requiredEvidenceKinds": [
+              "change-request"
+            ],
+            "schema": {
+              "type": "object",
+              "properties": {
+                "phone": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "phone"
+              ],
+              "additionalProperties": false
+            },
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ]
+          },
+          {
+            "name": "identity",
+            "label": "身份资料",
+            "type": "object",
+            "requiredPaths": [
+              "documentType",
+              "documentNumber",
+              "validUntil"
+            ],
+            "requiredEvidenceKinds": [
+              "identity-proof",
+              "change-request"
+            ],
+            "schema": {
+              "type": "object",
+              "properties": {
+                "documentType": {
+                  "type": "string"
+                },
+                "documentNumber": {
+                  "type": "string"
+                },
+                "validUntil": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "documentType",
+                "documentNumber",
+                "validUntil"
+              ],
+              "additionalProperties": false
+            },
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ]
+          },
+          {
+            "name": "legalRepresentative",
+            "label": "法定代表人",
+            "type": "object",
+            "requiredPaths": [
+              "name",
+              "documentNumber"
+            ],
+            "requiredEvidenceKinds": [
+              "identity-proof",
+              "authority-proof",
+              "change-request"
+            ],
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "documentNumber": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "documentNumber"
+              ],
+              "additionalProperties": false
+            },
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ]
+          },
+          {
+            "name": "actualController",
+            "label": "实际控制人",
+            "type": "object",
+            "requiredPaths": [
+              "name",
+              "documentNumber"
+            ],
+            "requiredEvidenceKinds": [
+              "identity-proof",
+              "ownership-proof",
+              "change-request"
+            ],
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "documentNumber": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "documentNumber"
+              ],
+              "additionalProperties": false
+            },
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ]
+          },
+          {
+            "name": "beneficialOwners",
+            "label": "受益所有人",
+            "type": "array",
+            "minItems": 1,
+            "schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "documentNumber": {
+                    "type": "string"
+                  },
+                  "ownershipPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "name",
+                  "documentNumber",
+                  "ownershipPercent"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "requiredEvidenceKinds": [
+              "identity-proof",
+              "ownership-proof",
+              "change-request"
+            ],
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ]
+          }
+        ],
+        "reviewStages": [
+          {
+            "id": "contact-review",
+            "name": "联系资料核验",
+            "roles": [
+              "REVIEWER"
+            ],
+            "triggerFields": [
+              "contact"
+            ],
+            "distinctFromSubmitter": true
+          },
+          {
+            "id": "identity-review",
+            "name": "身份与授权核验",
+            "roles": [
+              "REVIEWER"
+            ],
+            "triggerFields": [
+              "identity",
+              "legalRepresentative",
+              "actualController",
+              "beneficialOwners"
+            ],
+            "distinctFromSubmitter": true
+          },
+          {
+            "id": "ownership-review",
+            "name": "控制关系与受益所有人核验",
+            "roles": [
+              "REVIEWER"
+            ],
+            "triggerFields": [
+              "actualController",
+              "beneficialOwners"
+            ],
+            "distinctFromSubmitter": true,
+            "distinctFromPrevious": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-supplement",
+      "version": "1.0.0",
+      "name": "补件工单合成模板",
+      "definition": {
+        "executionKind": "work_item",
+        "allowedPackageIds": [
+          "bank-knowledge",
+          "bank-corporate-account",
+          "bank-credit-materials",
+          "bank-credit-exposure",
+          "bank-wealth-suitability",
+          "bank-sme-presign"
+        ],
+        "allowSourceModes": [
+          "mock"
+        ],
+        "requireCompleteEvidence": true,
+        "fields": [
+          {
+            "name": "items",
+            "label": "事项清单",
+            "type": "array",
+            "required": true,
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "requiredEvidenceKinds": [
+              "work-item-proof"
+            ]
+          },
+          {
+            "name": "assigneeRole",
+            "label": "处理角色",
+            "type": "string",
+            "required": true,
+            "maxLength": 100
+          }
+        ],
+        "reviewStages": [
+          {
+            "id": "work-review",
+            "name": "事项处理复核",
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true
+          }
+        ],
+        "businessStatus": "SYNTHETIC_WORK_ITEM_NOT_EXTERNAL_BANK_RECEIPT"
+      }
+    },
+    {
+      "id": "materials-review",
+      "version": "1.0.0",
+      "name": "材料复核工单合成模板",
+      "definition": {
+        "executionKind": "work_item",
+        "allowedPackageIds": [
+          "bank-knowledge",
+          "bank-corporate-account",
+          "bank-credit-materials",
+          "bank-credit-exposure",
+          "bank-wealth-suitability",
+          "bank-sme-presign"
+        ],
+        "allowSourceModes": [
+          "mock"
+        ],
+        "requireCompleteEvidence": true,
+        "fields": [
+          {
+            "name": "items",
+            "label": "事项清单",
+            "type": "array",
+            "required": true,
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "requiredEvidenceKinds": [
+              "work-item-proof"
+            ]
+          },
+          {
+            "name": "assigneeRole",
+            "label": "处理角色",
+            "type": "string",
+            "required": true,
+            "maxLength": 100
+          }
+        ],
+        "reviewStages": [
+          {
+            "id": "work-review",
+            "name": "事项处理复核",
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true
+          }
+        ],
+        "businessStatus": "SYNTHETIC_WORK_ITEM_NOT_EXTERNAL_BANK_RECEIPT"
+      }
+    },
+    {
+      "id": "contract-rectification",
+      "version": "1.0.0",
+      "name": "签前合同整改工单合成模板",
+      "definition": {
+        "executionKind": "work_item",
+        "allowedPackageIds": [
+          "bank-knowledge",
+          "bank-corporate-account",
+          "bank-credit-materials",
+          "bank-credit-exposure",
+          "bank-wealth-suitability",
+          "bank-sme-presign"
+        ],
+        "allowSourceModes": [
+          "mock"
+        ],
+        "requireCompleteEvidence": true,
+        "fields": [
+          {
+            "name": "items",
+            "label": "事项清单",
+            "type": "array",
+            "required": true,
+            "sensitive": true,
+            "readRoles": [
+              "ADMIN",
+              "REVIEWER"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "requiredEvidenceKinds": [
+              "work-item-proof"
+            ]
+          },
+          {
+            "name": "assigneeRole",
+            "label": "处理角色",
+            "type": "string",
+            "required": true,
+            "maxLength": 100
+          }
+        ],
+        "reviewStages": [
+          {
+            "id": "work-review",
+            "name": "事项处理复核",
+            "roles": [
+              "REVIEWER"
+            ],
+            "distinctFromSubmitter": true
+          }
+        ],
+        "businessStatus": "SYNTHETIC_WORK_ITEM_NOT_EXTERNAL_BANK_RECEIPT"
+      }
+    }
+  ],
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+}

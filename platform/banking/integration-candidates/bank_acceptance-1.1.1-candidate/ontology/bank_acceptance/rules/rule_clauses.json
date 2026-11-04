@@ -1,0 +1,4767 @@
+{
+  "version": "0.4",
+  "generatedAt": "2026-10-29 10:05",
+  "generatedBy": "ontology-builder skill",
+  "counts": {
+    "rules": 85
+  },
+  "strata": {
+    "_why": "S1 先完成主体资格与外部数据校验，S2 校验内部授权与财务指标，S3 校验贸易背景真实性，S4 校验保证金合规；后层读取的派生事实（主体一致、时间逻辑、金额逻辑、保证金足额、委托有效期覆盖）由函数计算，层序按准入校验实际发生的先后排列，同层规则互不依赖。"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "name": "实控人失信被执行记录校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.controllerJudgmentDefault"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "实际控制人存在失信被执行记录时，不符合主体信用—还款意愿与诚信的准入要求，判定为不合规。",
+      "params": [
+        {
+          "key": "失信取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第3行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "controllerJudgmentDefault",
+            "op": "=",
+            "pv": "R1.失信取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "实控人失信被执行记录校验",
+              "passed": false,
+              "resultDesc": "实控人存在失信被执行记录，不符合还款意愿与诚信要求"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第3行",
+      "clauseText": "主体信用—还款意愿与诚信：实控人无失信被执行记录；<br>基础资质校验：营业执照在有效期内，到期日＞业务到期日；到期日＞合同日期",
+      "appliesTo": "企业客户",
+      "constraintType": "主体资格校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R2",
+      "name": "营业执照有效性校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.licenseValid"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "营业执照不在有效期内时判定为不合规。",
+      "params": [
+        {
+          "key": "无效取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第3行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "licenseValid",
+            "op": "=",
+            "pv": "R2.无效取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "营业执照有效性校验",
+              "passed": false,
+              "resultDesc": "营业执照不在有效期内，主体资格失效"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第3行",
+      "clauseText": "基础资质校验：营业执照在有效期内，到期日＞业务到期日；到期日＞合同日期",
+      "appliesTo": "企业客户",
+      "constraintType": "主体资格校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R3",
+      "name": "时间逻辑一致性校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.timeLogicConsistent"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同签订日不早于业务日期、合同不在有效期内或营业执照到期日不晚于业务到期日时，判定时间逻辑不合理。派生结论由合同签订日、合同到期日、营业执照到期日与业务日期、汇票到期日的比较得出。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第33行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "timeLogicConsistent",
+            "op": "=",
+            "pv": "R3.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "时间逻辑一致性校验",
+              "passed": false,
+              "resultDesc": "合同签订日、合同有效期或营业执照到期日与业务日期、汇票到期日的时间逻辑不成立"
+            }
+          }
+        ]
+      },
+      "clauseType": "底线原则",
+      "clauseNo": "Sheet1第33行",
+      "clauseText": "时间逻辑必须合理：合同签订日早于业务日期，合同在有效期内，营业执照到期日晚于业务到期日。",
+      "appliesTo": "银承业务",
+      "constraintType": "时间逻辑校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R4",
+      "name": "承兑行开户校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.depositAccountAtAcceptingBank"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "未在承兑行开立基本或一般存款账户时，委托付款关系无法确认真实，判定为不合规。",
+      "params": [
+        {
+          "key": "开户取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第5行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "depositAccountAtAcceptingBank",
+            "op": "=",
+            "pv": "R4.开户取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "承兑行开户校验",
+              "passed": false,
+              "resultDesc": "未在承兑行开立基本或一般存款账户，委托付款关系真实性无法确认"
+            }
+          }
+        ]
+      },
+      "clauseType": "基础资质校验",
+      "clauseNo": "Sheet1第5行",
+      "clauseText": "在承兑行开立基本或一般存款账户的证明",
+      "appliesTo": "企业客户",
+      "constraintType": "主体资格校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R5",
+      "name": "征信当前逾期转人工复核",
+      "kind": "decision",
+      "priority": 10,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.hasCurrentOverdue"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "征信存在当前逾期时转人工复核。",
+      "params": [
+        {
+          "key": "逾期取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第6行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "hasCurrentOverdue",
+            "op": "=",
+            "pv": "R5.逾期取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "征信当前逾期处置",
+              "passed": false,
+              "resultDesc": "征信存在当前逾期，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "外部数据校验",
+      "clauseNo": "Sheet1第6行",
+      "clauseText": "主体信用—还款意愿与诚信：征信报告、涉诉情况、纳税记录；外部数据校验：征信当前逾期转人工复核",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R6",
+      "name": "征信当前逾期直接拒绝",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "外部数据校验或保证金来源核查时",
+      "reads": [
+        "customer.hasCurrentOverdue"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "低风险业务要求无不良信用记录，征信存在当前逾期时直接拒绝；材料原文另允许视逾期金额与原因转人工复核，两者处置口径待业务裁决。",
+      "params": [
+        {
+          "key": "逾期取值",
+          "value": true,
+          "source": "《低风险银承汇票实务口径梳理》 负面清单第1行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "hasCurrentOverdue",
+            "op": "=",
+            "pv": "R6.逾期取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "征信当前逾期直接拒绝",
+              "passed": false,
+              "resultDesc": "低风险业务要求无不良信用记录，征信当前逾期直接拒绝",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "负面清单处置",
+      "clauseNo": "负面清单第1行",
+      "clauseText": "征信当前逾期 | 拒绝（如为低风险业务，可视逾期金额和原因转人工复核） | 银行承兑汇票申请条件通常要求“无不良信用记录”或已结清；当前逾期直接违反准入底线",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R7",
+      "name": "经营异常名录入册退回补件",
+      "kind": "decision",
+      "priority": 10,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.inBusinessAbnormalList"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "被纳入经营异常名录时退回补件。",
+      "params": [
+        {
+          "key": "异常取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第7行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "inBusinessAbnormalList",
+            "op": "=",
+            "pv": "R7.异常取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "经营异常名录处置",
+              "passed": false,
+              "resultDesc": "主体被纳入经营异常名录，退回补件",
+              "disposalType": "退回补件"
+            }
+          }
+        ]
+      },
+      "clauseType": "外部数据校验",
+      "clauseNo": "Sheet1第7行",
+      "clauseText": "外部数据校验：经营异常名录纳入→退回补件；严重违法失信名单→拒绝；重大未结诉讼→转人工复核",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R8",
+      "name": "经营异常名录入册转人工复核",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "外部数据校验或保证金来源核查时",
+      "reads": [
+        "customer.inBusinessAbnormalList"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "被纳入经营异常名录时先转人工复核是否已移出或属于非主观原因；材料原文的处置为退回补件，两者处置口径待业务裁决。",
+      "params": [
+        {
+          "key": "异常取值",
+          "value": true,
+          "source": "《低风险银承汇票实务口径梳理》 负面清单第2行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "inBusinessAbnormalList",
+            "op": "=",
+            "pv": "R8.异常取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "经营异常名录转人工复核",
+              "passed": false,
+              "resultDesc": "列入经营异常名录，转人工复核是否已移出；未移出的拒绝",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "负面清单处置",
+      "clauseNo": "负面清单第2行",
+      "clauseText": "经营异常名录 | 转人工复核（核实是否已移出或属于非主观原因） | 列入异常名录本身不必然等于严重失信，但需排除主体资格瑕疵；若未移出，则拒绝",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R9",
+      "name": "严重违法失信名单拒绝",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.inSeriousIllegalList"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "被列入严重违法失信名单时直接拒绝。",
+      "params": [
+        {
+          "key": "失信取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第7行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "inSeriousIllegalList",
+            "op": "=",
+            "pv": "R9.失信取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "严重违法失信名单处置",
+              "passed": false,
+              "resultDesc": "主体被列入严重违法失信名单，拒绝准入",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "外部数据校验",
+      "clauseNo": "Sheet1第7行",
+      "clauseText": "外部数据校验：经营异常名录纳入→退回补件；严重违法失信名单→拒绝；重大未结诉讼→转人工复核",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R10",
+      "name": "重大未结诉讼转人工复核",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.hasMajorPendingLitigation"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "存在重大未结诉讼时转人工复核。",
+      "params": [
+        {
+          "key": "诉讼取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第7行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "hasMajorPendingLitigation",
+            "op": "=",
+            "pv": "R10.诉讼取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "重大未结诉讼处置",
+              "passed": false,
+              "resultDesc": "存在重大未结诉讼，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "外部数据校验",
+      "clauseNo": "Sheet1第7行",
+      "clauseText": "外部数据校验：经营异常名录纳入→退回补件；严重违法失信名单→拒绝；重大未结诉讼→转人工复核",
+      "appliesTo": "企业客户",
+      "constraintType": "处置路由",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R11",
+      "name": "内部授权有效性校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "internalResolution.approvesAcceptance"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "决议未明确同意办理本次银行承兑汇票业务时，存在越权代理风险，判定为不合规。",
+      "params": [
+        {
+          "key": "同意取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第13行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "internalResolution",
+            "f": "approvesAcceptance",
+            "op": "=",
+            "pv": "R11.同意取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "内部授权有效性校验",
+              "passed": false,
+              "resultDesc": "决议未明确指出同意办理承兑汇票，内部授权无效"
+            }
+          }
+        ]
+      },
+      "clauseType": "基础资质校验",
+      "clauseNo": "Sheet1第13行",
+      "clauseText": "基础资质校验：内部授权有效性（明确指出同意办理承兑汇票）；关联企业风险排查",
+      "appliesTo": "内部决议",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R12",
+      "name": "决议签章齐全校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "internalResolution.sealedComplete"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "决议签章不齐全时判定为不合规。",
+      "params": [
+        {
+          "key": "签章取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第13行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "internalResolution",
+            "f": "sealedComplete",
+            "op": "=",
+            "pv": "R12.签章取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "决议签章齐全校验",
+              "passed": false,
+              "resultDesc": "决议签章不齐全"
+            }
+          }
+        ]
+      },
+      "clauseType": "基础资质校验",
+      "clauseNo": "Sheet1第13行",
+      "clauseText": "同意办理本次银承业务、同意提供担保的有效决议",
+      "appliesTo": "内部决议",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R13",
+      "name": "经办人身份对应校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "authorizationLetter.agentMatched"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "授权委托书与经办人身份不对应时，存在无权代理风险，判定为不合规。",
+      "params": [
+        {
+          "key": "对应取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第14行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "authorizationLetter",
+            "f": "agentMatched",
+            "op": "=",
+            "pv": "R13.对应取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "经办人身份对应校验",
+              "passed": false,
+              "resultDesc": "授权委托书与经办人身份不对应"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第14行",
+      "clauseText": "授权委托书与经办人的对应？委托事宜的一致性判断？委托有效期＜承兑汇票办理日期",
+      "appliesTo": "授权委托书",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R14",
+      "name": "委托事项一致性校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "authorizationLetter.matterMatched"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "委托事宜与本次办理事项不一致时判定为不合规。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第14行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "authorizationLetter",
+            "f": "matterMatched",
+            "op": "=",
+            "pv": "R14.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "委托事项一致性校验",
+              "passed": false,
+              "resultDesc": "委托事宜与本次银承业务办理事项不一致"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第14行",
+      "clauseText": "授权委托书与经办人的对应？委托事宜的一致性判断？委托有效期＜承兑汇票办理日期",
+      "appliesTo": "授权委托书",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R15",
+      "name": "委托有效期覆盖校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "authorizationLetter.validUntilBusiness"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "委托有效期未覆盖银承业务办理日期时，存在无权代理风险，判定为不合规。派生结论由委托有效期截止日与业务日期比较得出。",
+      "params": [
+        {
+          "key": "覆盖取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第14行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "authorizationLetter",
+            "f": "validUntilBusiness",
+            "op": "=",
+            "pv": "R15.覆盖取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "委托有效期覆盖校验",
+              "passed": false,
+              "resultDesc": "委托有效期未覆盖银承业务办理日期"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第14行",
+      "clauseText": "授权委托书与经办人的对应？委托事宜的一致性判断？委托有效期＜承兑汇票办理日期",
+      "appliesTo": "授权委托书",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R16",
+      "name": "资产负债率阈值校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理财务资料并执行财务风险校验时",
+      "reads": [
+        "financialStatement.debtRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "资产负债率超过65%时，判定长期偿债能力不达标。",
+      "params": [
+        {
+          "key": "资产负债率上限",
+          "value": 65,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet2第8行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtRatio",
+            "op": ">",
+            "pv": "R16.资产负债率上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "资产负债率阈值校验",
+              "passed": false,
+              "resultDesc": "资产负债率超过65%，长期偿债能力不达标"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet2第8行",
+      "clauseText": "财务报表—长期偿债能力 | 近三年审计报告及财务报表 | 资产负债率>65%、产权比率过高",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R17",
+      "name": "经营现金流净额为正校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.operatingCashFlowNet"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "经营现金流净额不为正时，判定盈利质量与偿债能力不足。",
+      "params": [
+        {
+          "key": "最低净额",
+          "value": 0,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第18行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "operatingCashFlowNet",
+            "op": "<=",
+            "pv": "R17.最低净额"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "经营现金流净额校验",
+              "passed": false,
+              "resultDesc": "经营现金流净额不为正"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet1第18行",
+      "clauseText": "财务报表—短期偿债能力：流动比率、速动比率；<br>财务报表—盈利能力与现金流：经营现金流净额必须为正",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R18",
+      "name": "净杠杆率阈值校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理财务资料并执行财务风险校验时",
+      "reads": [
+        "financialStatement.netLeverage"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "净杠杆率超过4.0倍时，判定杠杆水平过高。",
+      "params": [
+        {
+          "key": "净杠杆率上限",
+          "value": 4.0,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet2第13行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "netLeverage",
+            "op": ">",
+            "pv": "R18.净杠杆率上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "净杠杆率阈值校验",
+              "passed": false,
+              "resultDesc": "净杠杆率超过4.0倍"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet2第13行",
+      "clauseText": "财务结构风险—杠杆水平动态管控 | 净杠杆率测算 | 净杠杆率>4.0倍",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R19",
+      "name": "流动性安全垫阈值校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理财务资料并执行财务风险校验时",
+      "reads": [
+        "financialStatement.liquidityBuffer"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "流动性安全垫低于1.0倍时，判定短期流动性不足。",
+      "params": [
+        {
+          "key": "安全垫下限",
+          "value": 1.0,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet2第14行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "liquidityBuffer",
+            "op": "<",
+            "pv": "R19.安全垫下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "流动性安全垫阈值校验",
+              "passed": false,
+              "resultDesc": "流动性安全垫低于1.0倍"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet2第14行",
+      "clauseText": "财务结构风险—短期流动性安全垫 | 流动性安全垫测算 | 安全垫<1.0倍",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R20",
+      "name": "自由现金流债务比校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理财务资料并执行财务风险校验时",
+      "reads": [
+        "financialStatement.fcfToDebt"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "自由现金流与总有息债务的比值低于0.10时，判定现金流偿债能力不足。",
+      "params": [
+        {
+          "key": "比值下限",
+          "value": 0.1,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet2第17行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "fcfToDebt",
+            "op": "<",
+            "pv": "R20.比值下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "自由现金流债务比校验",
+              "passed": false,
+              "resultDesc": "自由现金流与总有息债务之比低于0.10"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet2第17行",
+      "clauseText": "财务风险—自由现金流 | 自由现金流测算 | FCF/总有息债务<0.10",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R21",
+      "name": "产销率阈值校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理财务资料并执行财务风险校验时",
+      "reads": [
+        "financialStatement.salesRate"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "产销率低于95%时，判定行业经营指标不达标。",
+      "params": [
+        {
+          "key": "产销率下限",
+          "value": 95,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet2第18行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "salesRate",
+            "op": "<",
+            "pv": "R21.产销率下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "产销率阈值校验",
+              "passed": false,
+              "resultDesc": "产销率低于95%"
+            }
+          }
+        ]
+      },
+      "clauseType": "财务指标校验",
+      "clauseNo": "Sheet2第18行",
+      "clauseText": "行业与经营—行业特有指标 | 行业特有指标 | 产能利用率低、产销率<95%",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R22",
+      "name": "贸易背景主体一致性校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.subjectConsistent"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同买方不等于银承申请人、合同卖方不等于银承收款人，或发票销方不等于出票人、发票购方不等于收款人时，判定主体不一致。派生结论由合同、发票与银承业务的当事人比对得出。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第32行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "subjectConsistent",
+            "op": "=",
+            "pv": "R22.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "贸易背景主体一致性校验",
+              "passed": false,
+              "resultDesc": "合同、发票与票据的三方主体不一致"
+            }
+          }
+        ]
+      },
+      "clauseType": "底线原则",
+      "clauseNo": "Sheet1第32行",
+      "clauseText": "合同、发票、票据三方主体必须一致：合同买方=银承申请人，合同卖方=银承收款人，发票销方=出票人，发票购方=收款人。",
+      "appliesTo": "银承业务",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R23",
+      "name": "合同金额覆盖累计开立银承金额校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.contractAmountCovered"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同金额小于累计开立银承金额时，判定合同金额不足以覆盖已开立票据。派生结论由合同金额与累计开立银承金额比较得出。",
+      "params": [
+        {
+          "key": "覆盖取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "contractAmountCovered",
+            "op": "=",
+            "pv": "R23.覆盖取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "合同金额覆盖校验",
+              "passed": false,
+              "resultDesc": "合同金额小于累计开立银承金额"
+            }
+          }
+        ]
+      },
+      "clauseType": "合同要素完整性",
+      "clauseNo": "Sheet1第22行",
+      "clauseText": "合同金额≥累计开立银承金额",
+      "appliesTo": "银承业务",
+      "constraintType": "金额逻辑校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R24",
+      "name": "合同结算方式校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeContract.acceptedByBankBill"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同未明确可采用银行承兑汇票结算时，判定银承业务合规性不足。",
+      "params": [
+        {
+          "key": "结算取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第23行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeContract",
+            "f": "acceptedByBankBill",
+            "op": "=",
+            "pv": "R24.结算取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "合同结算方式校验",
+              "passed": false,
+              "resultDesc": "合同未明确以银行承兑汇票结算"
+            }
+          }
+        ]
+      },
+      "clauseType": "合同要素完整性",
+      "clauseNo": "Sheet1第23行",
+      "clauseText": "明确可采用银行承兑汇票用于结算",
+      "appliesTo": "交易合同",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R25",
+      "name": "经营范围匹配度校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeContract.scopeMatchRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同货物描述与买卖双方经营范围的匹配度低于90%时，判定超出经营范围经营。",
+      "params": [
+        {
+          "key": "匹配度下限",
+          "value": 90,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeContract",
+            "f": "scopeMatchRatio",
+            "op": "<",
+            "pv": "R25.匹配度下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "经营范围匹配度校验",
+              "passed": false,
+              "resultDesc": "货物描述与买卖双方经营范围匹配度低于90%"
+            }
+          }
+        ]
+      },
+      "clauseType": "合同要素完整性",
+      "clauseNo": "Sheet1第22行",
+      "clauseText": "合同要素完整性—主体资质：合同中货物描述与买卖双方经营范围匹配（90%以上）",
+      "appliesTo": "交易合同",
+      "constraintType": "主体资质校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R26",
+      "name": "关联交易价格公允性证明校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeContract.isRelatedParty",
+        "tradeContract.priceFairnessProof"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "交易对手为关联方但未提供价格公允性证明时，存在自开自贴空转套利风险，判定为不合规。",
+      "params": [
+        {
+          "key": "关联方取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第36行"
+        },
+        {
+          "key": "证明缺失取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第36行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeContract",
+            "f": "isRelatedParty",
+            "op": "=",
+            "pv": "R26.关联方取值"
+          },
+          {
+            "cls": "tradeContract",
+            "f": "priceFairnessProof",
+            "op": "=",
+            "pv": "R26.证明缺失取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "关联交易价格公允性校验",
+              "passed": false,
+              "resultDesc": "交易对手为关联方但未提供价格公允性证明"
+            }
+          }
+        ]
+      },
+      "clauseType": "底线原则",
+      "clauseNo": "Sheet1第36行",
+      "clauseText": "防止虚假贸易，提供贸易佐证材料，如物流信息、实物照片、仓储信息等；另外关联交易需重点标注：如果交易对手是关联方，需额外提供价格公允性证明，防范“自开自贴”空转套利。",
+      "appliesTo": "交易合同",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R27",
+      "name": "发票品名规格数量一致校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.goodsMatched"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "发票品名规格数量与合同不一致时判定为不合规。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "goodsMatched",
+            "op": "=",
+            "pv": "R27.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票品名规格数量校验",
+              "passed": false,
+              "resultDesc": "发票品名规格数量与合同不一致"
+            }
+          }
+        ]
+      },
+      "clauseType": "发票信息",
+      "clauseNo": "Sheet1第24行",
+      "clauseText": "发票信息：票据出票人=发票销方，票据收款人=发票购方，发票品名规格数量与合同一致；单价动态波动（10%以内）<br>数据交叉验证：合同金额≥发票金额≥汇票金额<br>发票信息：发票查验次数≤5次，防止重复使用；发票真伪核验<br>可按期候补可候补发票",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R28",
+      "name": "金额逻辑自洽校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.amountLogicConsistent"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "合同金额、发票金额与汇票金额不满足合同金额≥发票金额≥汇票金额时，判定金额逻辑不自洽。派生结论由合同金额、发票金额与汇票金额三者比较得出。",
+      "params": [
+        {
+          "key": "自洽取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第34行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "amountLogicConsistent",
+            "op": "=",
+            "pv": "R28.自洽取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "金额逻辑自洽校验",
+              "passed": false,
+              "resultDesc": "合同金额、发票金额与汇票金额不满足合同≥发票≥汇票"
+            }
+          }
+        ]
+      },
+      "clauseType": "底线原则",
+      "clauseNo": "Sheet1第34行",
+      "clauseText": "金额逻辑必须自洽：合同金额≥累计开票金额，汇票金额≤发票金额，开票金额与经营规模匹配。",
+      "appliesTo": "银承业务",
+      "constraintType": "金额逻辑校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R29",
+      "name": "发票单价偏离校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.priceDeviationRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "发票单价相对合同的偏离比例超过10%时判定为不合规。",
+      "params": [
+        {
+          "key": "偏离上限",
+          "value": 10,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "priceDeviationRatio",
+            "op": ">",
+            "pv": "R29.偏离上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票单价偏离校验",
+              "passed": false,
+              "resultDesc": "发票单价动态波动超过10%"
+            }
+          }
+        ]
+      },
+      "clauseType": "发票信息",
+      "clauseNo": "Sheet1第24行",
+      "clauseText": "发票信息：票据出票人=发票销方，票据收款人=发票购方，发票品名规格数量与合同一致；单价动态波动（10%以内）",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R30",
+      "name": "发票查验次数校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.checkCount"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "发票累计查验次数超过5次时，存在重复使用风险，判定为不合规。",
+      "params": [
+        {
+          "key": "查验次数上限",
+          "value": 5,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "checkCount",
+            "op": ">",
+            "pv": "R30.查验次数上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票查验次数校验",
+              "passed": false,
+              "resultDesc": "发票查验次数超过5次，存在重复使用风险"
+            }
+          }
+        ]
+      },
+      "clauseType": "发票信息",
+      "clauseNo": "Sheet1第24行",
+      "clauseText": "发票信息：发票查验次数≤5次，防止重复使用；发票真伪核验",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R31",
+      "name": "发票真伪核验校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.verified"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "发票真伪核验未通过时判定为不合规。",
+      "params": [
+        {
+          "key": "核验取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "verified",
+            "op": "=",
+            "pv": "R31.核验取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票真伪核验校验",
+              "passed": false,
+              "resultDesc": "发票真伪核验未通过"
+            }
+          }
+        ]
+      },
+      "clauseType": "发票信息",
+      "clauseNo": "Sheet1第24行",
+      "clauseText": "发票信息：发票查验次数≤5次，防止重复使用；发票真伪核验",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R32",
+      "name": "发票重复使用校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.reused"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "同一张发票已对应其他银承业务时，判定重复使用，违反一张发票只能对应一笔银承业务的要求。",
+      "params": [
+        {
+          "key": "重复取值",
+          "value": true,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第37行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "reused",
+            "op": "=",
+            "pv": "R32.重复取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票重复使用校验",
+              "passed": false,
+              "resultDesc": "同一张发票已对应其他银承业务"
+            }
+          }
+        ]
+      },
+      "clauseType": "底线原则",
+      "clauseNo": "Sheet1第37行",
+      "clauseText": "发票需防范重复使用：同一张发票只能对应一笔银承业务，通过税务系统联网核查，电子发票需验证真伪。",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R33",
+      "name": "佐证单据货品一致校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeEvidence.evidenceGoodsMatched"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "佐证单据货品与合同不一致时判定为不合规。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第25行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeEvidence",
+            "f": "evidenceGoodsMatched",
+            "op": "=",
+            "pv": "R33.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "佐证单据货品一致校验",
+              "passed": false,
+              "resultDesc": "佐证单据货品与合同不一致"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第25行",
+      "clauseText": "送货单、入库单、对账单等材料的日期、货品、数量与合同一致；",
+      "appliesTo": "交易佐证单据",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R34",
+      "name": "佐证单据数量一致校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeEvidence.evidenceQuantityMatched"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "佐证单据数量与合同不一致时判定为不合规。",
+      "params": [
+        {
+          "key": "一致取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第25行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeEvidence",
+            "f": "evidenceQuantityMatched",
+            "op": "=",
+            "pv": "R34.一致取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "佐证单据数量一致校验",
+              "passed": false,
+              "resultDesc": "佐证单据数量与合同不一致"
+            }
+          }
+        ]
+      },
+      "clauseType": "材料审查要求",
+      "clauseNo": "Sheet1第25行",
+      "clauseText": "送货单、入库单、对账单等材料的日期、货品、数量与合同一致；",
+      "appliesTo": "交易佐证单据",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R35",
+      "name": "保证金足额到账校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.amountSufficient"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金金额未达到应缴金额时，按低风险业务全额保证金口径拒绝或要求补足保证金、追加担保后重审。派生结论由保证金金额与汇票金额、保证金比例比较得出。",
+      "params": [
+        {
+          "key": "足额取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第28行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "amountSufficient",
+            "op": "=",
+            "pv": "R35.足额取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金足额到账校验",
+              "passed": false,
+              "resultDesc": "保证金未足额到账，应拒绝或补足后重审",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第28行",
+      "clauseText": "保证金管理：保证金足额到账，保证金冻结手续完备；保证金=银承汇票额",
+      "appliesTo": "保证金",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R36",
+      "name": "保证金冻结手续校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.frozen"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "保证金冻结手续不完备时判定为不合规。",
+      "params": [
+        {
+          "key": "冻结取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第28行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "frozen",
+            "op": "=",
+            "pv": "R36.冻结取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金冻结手续校验",
+              "passed": false,
+              "resultDesc": "保证金冻结手续不完备"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第28行",
+      "clauseText": "保证金管理：保证金足额到账，保证金冻结手续完备；保证金=银承汇票额",
+      "appliesTo": "保证金",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R37",
+      "name": "保证金专户独立设置校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.accountSegregated"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "保证金账户未独立设置时，存在挪用或提前支取风险，判定为不合规。",
+      "params": [
+        {
+          "key": "独立取值",
+          "value": false,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第30行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "accountSegregated",
+            "op": "=",
+            "pv": "R37.独立取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金专户独立设置校验",
+              "passed": false,
+              "resultDesc": "保证金账户未独立设置"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第30行",
+      "clauseText": "明确保证金账户独立设置、不得挪用或提前支取",
+      "appliesTo": "保证金",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R38",
+      "name": "保证金管理部门校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.custodyDepartment"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "保证金专户未指定专门管理部门时判定为不合规。",
+      "params": [
+        {
+          "key": "缺失取值",
+          "value": null,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第30行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "custodyDepartment",
+            "op": "is not set",
+            "pv": "R38.缺失取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金管理部门校验",
+              "passed": false,
+              "resultDesc": "保证金专户未指定专门管理部门"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第30行",
+      "clauseText": "由专门的部门负责管理",
+      "appliesTo": "保证金",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R39",
+      "name": "保证金来源异常预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.fundSource"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金来源为信贷资金、贴现资金或关联方划转时触发预警。",
+      "params": [
+        {
+          "key": "异常来源",
+          "value": [
+            "信贷资金",
+            "贴现资金",
+            "关联方划转"
+          ],
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第29行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "fundSource",
+            "op": "in",
+            "pv": "R39.异常来源"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金来源异常处置",
+              "passed": false,
+              "resultDesc": "保证金来源为信贷资金、贴现资金或关联方划转，触发预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第29行",
+      "clauseText": "保证金来源合法性：保证金来源非信贷资金、贴现资金或关联方划转；<br>异常特征识别：保证金来源为信贷资金、贴现资金或关联方划转→预警（流水日期在3天内预警）<br>溯源保证金3-5手，确保保证金为持有金额",
+      "appliesTo": "保证金",
+      "constraintType": "资金来源合法性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R40",
+      "name": "保证金来源于信贷资金拒绝",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "reads": [
+        "marginDeposit.fundSource"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金来源为信贷资金时直接拒绝，因监管要求保证金应为自有资金。",
+      "params": [
+        {
+          "key": "来源取值",
+          "value": "信贷资金",
+          "source": "sources/低风险银承汇票实务口径梳理.md:48"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "fundSource",
+            "op": "=",
+            "pv": "R40.来源取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金来源于信贷资金拒绝",
+              "passed": false,
+              "resultDesc": "保证金来源为信贷资金时直接拒绝，因监管要求保证金应为自有资金。",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "原始来源补齐（候选）",
+      "clauseNo": "负面清单",
+      "clauseText": "| 保证金来源于信贷资金 | 拒绝 | 监管明确要求保证金应为自有资金，不得以贷款资金缴存；违反则构成保证金来源不合规，银行可能面临处罚 |",
+      "version": "1.1.1-candidate",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R40].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 48,
+          "text": "| 保证金来源于信贷资金 | 拒绝 | 监管明确要求保证金应为自有资金，不得以贷款资金缴存；违反则构成保证金来源不合规，银行可能面临处罚 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "id": "R41",
+      "name": "保证金来源于贴现资金拒绝",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "reads": [
+        "marginDeposit.fundSource"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金来源为贴现资金时直接拒绝，因贴现资金不得用作承兑业务保证金。",
+      "params": [
+        {
+          "key": "来源取值",
+          "value": "贴现资金",
+          "source": "sources/低风险银承汇票实务口径梳理.md:49"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "fundSource",
+            "op": "=",
+            "pv": "R41.来源取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金来源于贴现资金拒绝",
+              "passed": false,
+              "resultDesc": "保证金来源为贴现资金时直接拒绝，因贴现资金不得用作承兑业务保证金。",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "原始来源补齐（候选）",
+      "clauseNo": "负面清单",
+      "clauseText": "| 保证金来源于贴现资金 | 拒绝 | 央行明确：具有贷款业务资质机构发放的贴现资金（含银承、商承贴现）不得用作承兑业务保证金 |",
+      "version": "1.1.1-candidate",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R41].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 49,
+          "text": "| 保证金来源于贴现资金 | 拒绝 | 央行明确：具有贷款业务资质机构发放的贴现资金（含银承、商承贴现）不得用作承兑业务保证金 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "id": "R42",
+      "name": "保证金来源于关联方划转转人工复核",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "reads": [
+        "marginDeposit.fundSource"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金来源为关联方划转时，转人工复核并穿透核查最终资金来源。",
+      "params": [
+        {
+          "key": "来源取值",
+          "value": "关联方划转",
+          "source": "sources/低风险银承汇票实务口径梳理.md:50"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "fundSource",
+            "op": "=",
+            "pv": "R42.来源取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金来源于关联方划转转人工复核",
+              "passed": false,
+              "resultDesc": "保证金来源为关联方划转时，转人工复核并穿透核查最终资金来源。",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "原始来源补齐（候选）",
+      "clauseNo": "负面清单",
+      "clauseText": "| 保证金来源于关联方划转 | 转人工复核（追溯关联方资金来源，确认是否为自有资金） | 关联方划转本身不必然违规，但需穿透核查最终来源是否触及信贷/贴现资金；若无法排除，则拒绝 |",
+      "version": "1.1.1-candidate",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R42].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 50,
+          "text": "| 保证金来源于关联方划转 | 转人工复核（追溯关联方资金来源，确认是否为自有资金） | 关联方划转本身不必然违规，但需穿透核查最终来源是否触及信贷/贴现资金；若无法排除，则拒绝 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "id": "R43",
+      "name": "保证金流水临近预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.flowDaysToBusiness"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金入账流水日期距银承业务日期在3天内时触发预警。",
+      "params": [
+        {
+          "key": "流水天数上限",
+          "value": 3,
+          "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第29行"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "flowDaysToBusiness",
+            "op": "<=",
+            "pv": "R43.流水天数上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金流水临近处置",
+              "passed": false,
+              "resultDesc": "保证金资金流水日期距业务日期在3天内，触发预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "保证金管理",
+      "clauseNo": "Sheet1第29行",
+      "clauseText": "异常特征识别：保证金来源为信贷资金、贴现资金或关联方划转→预警（流水日期在3天内预警）",
+      "appliesTo": "保证金",
+      "constraintType": "资金来源合法性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R44",
+      "name": "公司章程有效性校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.charterValid"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "公司章程有效性校验：公司章程缺失或失效，退回补件。",
+      "params": [
+        {
+          "key": "无效取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "charterValid",
+            "op": "=",
+            "pv": "R44.无效取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "公司章程有效性校验",
+              "passed": false,
+              "resultDesc": "公司章程缺失或失效，退回补件",
+              "disposalType": "退回补件"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、1",
+      "clauseText": "判定标准：核对现行有效的公司章程中关于对外融资、票据承兑等重大事项的决议权限规定。\n通过标准：章程明确写明“办理银行承兑汇票等融资业务需经董事会/股东会决议”的，必须收取对应决议；若章程写明“由法定代表人/执行董事决定”的，仅收取签字决定即可。\n不通过处置：章程缺失，或决议缺失，或决议签字人/机构与章程规定不符→退回补件。",
+      "appliesTo": "企业客户",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R45",
+      "name": "决议与章程权限一致性校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "internalResolution.charterCompliant"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "决议与章程权限一致性校验：决议类型或签署人与章程规定的决议权限不符，退回补件。",
+      "params": [
+        {
+          "key": "不符取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "internalResolution",
+            "f": "charterCompliant",
+            "op": "=",
+            "pv": "R45.不符取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "决议与章程权限一致性校验",
+              "passed": false,
+              "resultDesc": "决议类型或签署人与章程规定的决议权限不符，退回补件",
+              "disposalType": "退回补件"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、1",
+      "clauseText": "判定标准：核对现行有效的公司章程中关于对外融资、票据承兑等重大事项的决议权限规定。\n通过标准：章程明确写明“办理银行承兑汇票等融资业务需经董事会/股东会决议”的，必须收取对应决议；若章程写明“由法定代表人/执行董事决定”的，仅收取签字决定即可。\n不通过处置：章程缺失，或决议缺失，或决议签字人/机构与章程规定不符→退回补件。",
+      "appliesTo": "内部决议",
+      "constraintType": "内部授权校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R46",
+      "name": "申请书有效期校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.applicationDateValid"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "申请书有效期校验：申请书签署日期不在业务办理日期与汇票到期日之间，退回补件。",
+      "params": [
+        {
+          "key": "无效取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "applicationDateValid",
+            "op": "=",
+            "pv": "R46.无效取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "申请书有效期校验",
+              "passed": false,
+              "resultDesc": "申请书签署日期不在业务办理日期与汇票到期日之间，退回补件",
+              "disposalType": "退回补件"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、2",
+      "clauseText": "判定标准：指申请书签署日期至承兑汇票到期日的区间。\n比较口径：申请书签署日期≤业务办理日期＜汇票到期日。若有效期指代企业自身的授信/决议有效期，则需确保该有效期≥汇票到期日。",
+      "appliesTo": "银承业务",
+      "constraintType": "时间逻辑校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R47",
+      "name": "发票候补放行",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "invoice.invoicingInProgress",
+        "invoice.taxProofProvided",
+        "invoice.supplemented"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "发票候补放行：发票正在开具且已提供税务证明，放行出票并标记发票候补。",
+      "params": [
+        {
+          "key": "开具中取值",
+          "value": true,
+          "source": "《低风险银承汇票判定口径补充》 一、3"
+        },
+        {
+          "key": "已提供取值",
+          "value": true,
+          "source": "《低风险银承汇票判定口径补充》 一、3"
+        },
+        {
+          "key": "已补交取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "invoice",
+            "f": "invoicingInProgress",
+            "op": "=",
+            "pv": "R47.开具中取值"
+          },
+          {
+            "cls": "invoice",
+            "f": "taxProofProvided",
+            "op": "=",
+            "pv": "R47.已提供取值"
+          },
+          {
+            "cls": "invoice",
+            "f": "supplemented",
+            "op": "=",
+            "pv": "R47.已补交取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票候补放行",
+              "passed": true,
+              "resultDesc": "发票正在开具且已提供税务证明，放行出票并标记发票候补",
+              "disposalType": "通过"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、3",
+      "clauseText": "判定标准：允许候补的前提是增值税发票正在开具中，且需提供税务机关开具的《开具红字增值税专用发票信息表》或税务系统截图（证明已发起开票）。\n候补期限：自汇票出票日起30天内必须补交发票原件。\n放行结论：符合上述条件可放行出票，但需在系统中添加“发票候补”标签，超30天未补交触发预警并冻结该客户后续开票资格。",
+      "appliesTo": "增值税发票",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R48",
+      "name": "发票候补超期预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.invoiceSupplementOverdue"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "发票候补超期预警：候补超过出票日起30天未补交，触发预警并冻结该客户后续开票资格。",
+      "params": [
+        {
+          "key": "超期取值",
+          "value": true,
+          "source": "《低风险银承汇票判定口径补充》 一、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "invoiceSupplementOverdue",
+            "op": "=",
+            "pv": "R48.超期取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "发票候补超期预警",
+              "passed": false,
+              "resultDesc": "候补超过出票日起30天未补交，触发预警并冻结该客户后续开票资格",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、3",
+      "clauseText": "判定标准：允许候补的前提是增值税发票正在开具中，且需提供税务机关开具的《开具红字增值税专用发票信息表》或税务系统截图（证明已发起开票）。\n候补期限：自汇票出票日起30天内必须补交发票原件。\n放行结论：符合上述条件可放行出票，但需在系统中添加“发票候补”标签，超30天未补交触发预警并冻结该客户后续开票资格。",
+      "appliesTo": "银承业务",
+      "constraintType": "发票校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R49",
+      "name": "佐证单据日期校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S3_贸易背景校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "tradeEvidence.evidenceDateValid"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "佐证单据日期校验：物流单据日期超出合同签订日至发票开具日区间及3天容差，转人工复核。",
+      "params": [
+        {
+          "key": "无效取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、4"
+        },
+        {
+          "key": "容差天数",
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 一、4"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "tradeEvidence",
+            "f": "evidenceDateValid",
+            "op": "=",
+            "pv": "R49.无效取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "佐证单据日期校验",
+              "passed": false,
+              "resultDesc": "物流单据日期超出合同签订日至发票开具日区间及3天容差，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、4",
+      "clauseText": "比较基准：送货单、入库单等物流单据的日期。\n容差天数：物流日期应处于【合同签订日，发票开具日】之间，允许前后容差±3天。超出则触发人工复核。",
+      "appliesTo": "交易佐证单据",
+      "constraintType": "贸易背景真实性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R50",
+      "name": "保证金溯源合格校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.traceQualified"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "保证金溯源合格校验：3手内无法穿透至自有或非关联方经营账户，拒绝本笔业务并录入反洗钱系统。",
+      "params": [
+        {
+          "key": "不合格取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 一、5"
+        },
+        {
+          "key": "溯源手数上限",
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 一、5"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "traceQualified",
+            "op": "=",
+            "pv": "R50.不合格取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "保证金溯源合格校验",
+              "passed": false,
+              "resultDesc": "3手内无法穿透至自有或非关联方经营账户，拒绝本笔业务并录入反洗钱系统",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "一、5",
+      "clauseText": "判定标准：在银行流水系统中追溯该笔资金在3手（即跨3个账户）以内的流转记录。\n认定标准：若3手内能穿透至企业同名自有账户或非关联方经营账户，则认定合格；若3手内无法穿透，或最终来源为信贷/贴现/理财资金，则拒绝。\n不满足处置：直接拒绝本笔业务，并录入反洗钱系统。",
+      "appliesTo": "保证金",
+      "constraintType": "资金来源合法性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R51",
+      "name": "流动比率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.currentRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "流动比率达标校验：流动比率低于达标线1.0。",
+      "params": [
+        {
+          "key": "流动比率下限",
+          "value": 1.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "currentRatio",
+            "op": "<",
+            "pv": "R51.流动比率下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "流动比率达标校验",
+              "passed": false,
+              "resultDesc": "流动比率低于达标线1.0"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 流动比率 | ≥1.0 | <0.8 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R52",
+      "name": "流动比率严重不足转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.currentRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "流动比率严重不足转人工：流动比率低于0.8，转人工复核。",
+      "params": [
+        {
+          "key": "流动比率预警线",
+          "value": 0.8,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "currentRatio",
+            "op": "<",
+            "pv": "R52.流动比率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "流动比率严重不足转人工",
+              "passed": false,
+              "resultDesc": "流动比率低于0.8，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 流动比率 | ≥1.0 | <0.8 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R53",
+      "name": "速动比率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.quickRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "速动比率达标校验：速动比率低于达标线0.7。",
+      "params": [
+        {
+          "key": "速动比率下限",
+          "value": 0.7,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "quickRatio",
+            "op": "<",
+            "pv": "R53.速动比率下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "速动比率达标校验",
+              "passed": false,
+              "resultDesc": "速动比率低于达标线0.7"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 速动比率 | ≥0.7 | <0.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R54",
+      "name": "速动比率严重不足转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.quickRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "速动比率严重不足转人工：速动比率低于0.5，转人工复核。",
+      "params": [
+        {
+          "key": "速动比率预警线",
+          "value": 0.5,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "quickRatio",
+            "op": "<",
+            "pv": "R54.速动比率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "速动比率严重不足转人工",
+              "passed": false,
+              "resultDesc": "速动比率低于0.5，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 速动比率 | ≥0.7 | <0.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R55",
+      "name": "现金比率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.cashRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "现金比率达标校验：现金比率低于达标线0.2。",
+      "params": [
+        {
+          "key": "现金比率下限",
+          "value": 0.2,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "cashRatio",
+            "op": "<",
+            "pv": "R55.现金比率下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "现金比率达标校验",
+              "passed": false,
+              "resultDesc": "现金比率低于达标线0.2"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 现金比率 | ≥0.2 | <0.1 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R56",
+      "name": "现金比率严重不足转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.cashRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "现金比率严重不足转人工：现金比率低于0.1，转人工复核。",
+      "params": [
+        {
+          "key": "现金比率预警线",
+          "value": 0.1,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "cashRatio",
+            "op": "<",
+            "pv": "R56.现金比率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "现金比率严重不足转人工",
+              "passed": false,
+              "resultDesc": "现金比率低于0.1，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 现金比率 | ≥0.2 | <0.1 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R57",
+      "name": "资产负债率严重超限拒绝",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.debtRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "资产负债率严重超限拒绝：资产负债率超过70%，拒绝。",
+      "params": [
+        {
+          "key": "资产负债率拒绝线",
+          "value": 70,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtRatio",
+            "op": ">",
+            "pv": "R57.资产负债率拒绝线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "资产负债率严重超限拒绝",
+              "passed": false,
+              "resultDesc": "资产负债率超过70%，拒绝",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 资产负债率 | ≤65% | >70% 拒绝 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R58",
+      "name": "权益乘数达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.equityMultiplier"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "权益乘数达标校验：权益乘数超过达标线3.0。",
+      "params": [
+        {
+          "key": "权益乘数上限",
+          "value": 3.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "equityMultiplier",
+            "op": ">",
+            "pv": "R58.权益乘数上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "权益乘数达标校验",
+              "passed": false,
+              "resultDesc": "权益乘数超过达标线3.0"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 权益乘数 | ≤3.0 | >4.0 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R59",
+      "name": "权益乘数过高转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.equityMultiplier"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "权益乘数过高转人工：权益乘数超过4.0，转人工复核。",
+      "params": [
+        {
+          "key": "权益乘数预警线",
+          "value": 4.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "equityMultiplier",
+            "op": ">",
+            "pv": "R59.权益乘数预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "权益乘数过高转人工",
+              "passed": false,
+              "resultDesc": "权益乘数超过4.0，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 权益乘数 | ≤3.0 | >4.0 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R60",
+      "name": "产权比率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.debtToEquityRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "产权比率达标校验：产权比率超过达标线1.5。",
+      "params": [
+        {
+          "key": "产权比率上限",
+          "value": 1.5,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtToEquityRatio",
+            "op": ">",
+            "pv": "R60.产权比率上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "产权比率达标校验",
+              "passed": false,
+              "resultDesc": "产权比率超过达标线1.5"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 产权比率 | ≤1.5 | >2.0 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R61",
+      "name": "产权比率过高转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.debtToEquityRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "产权比率过高转人工：产权比率超过2.0，转人工复核。",
+      "params": [
+        {
+          "key": "产权比率预警线",
+          "value": 2.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtToEquityRatio",
+            "op": ">",
+            "pv": "R61.产权比率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "产权比率过高转人工",
+              "passed": false,
+              "resultDesc": "产权比率超过2.0，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 产权比率 | ≤1.5 | >2.0 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R62",
+      "name": "有形净值债务率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.tangibleNetWorthDebtRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "有形净值债务率达标校验：有形净值债务率超过达标线2.0。",
+      "params": [
+        {
+          "key": "有形净值债务率上限",
+          "value": 2.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "tangibleNetWorthDebtRatio",
+            "op": ">",
+            "pv": "R62.有形净值债务率上限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "有形净值债务率达标校验",
+              "passed": false,
+              "resultDesc": "有形净值债务率超过达标线2.0"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 有形净值债务率 | ≤2.0 | >2.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R63",
+      "name": "有形净值债务率过高转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.tangibleNetWorthDebtRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "有形净值债务率过高转人工：有形净值债务率超过2.5，转人工复核。",
+      "params": [
+        {
+          "key": "有形净值债务率预警线",
+          "value": 2.5,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "tangibleNetWorthDebtRatio",
+            "op": ">",
+            "pv": "R63.有形净值债务率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "有形净值债务率过高转人工",
+              "passed": false,
+              "resultDesc": "有形净值债务率超过2.5，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 有形净值债务率 | ≤2.0 | >2.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R64",
+      "name": "利息保障倍数达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.interestCoverage"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "利息保障倍数达标校验：利息保障倍数低于达标线3.0。",
+      "params": [
+        {
+          "key": "利息保障倍数下限",
+          "value": 3.0,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "interestCoverage",
+            "op": "<",
+            "pv": "R64.利息保障倍数下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "利息保障倍数达标校验",
+              "passed": false,
+              "resultDesc": "利息保障倍数低于达标线3.0"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 利息保障倍数 | ≥3.0 | <1.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R65",
+      "name": "利息保障倍数不足转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.interestCoverage"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "利息保障倍数不足转人工：利息保障倍数低于1.5，转人工复核。",
+      "params": [
+        {
+          "key": "利息保障倍数预警线",
+          "value": 1.5,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "interestCoverage",
+            "op": "<",
+            "pv": "R65.利息保障倍数预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "利息保障倍数不足转人工",
+              "passed": false,
+              "resultDesc": "利息保障倍数低于1.5，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 利息保障倍数 | ≥3.0 | <1.5 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R66",
+      "name": "债务保障比率达标校验",
+      "kind": "constraint",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.debtServiceCoverage"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "债务保障比率达标校验：债务保障比率低于达标线0.5。",
+      "params": [
+        {
+          "key": "债务保障比率下限",
+          "value": 0.5,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtServiceCoverage",
+            "op": "<",
+            "pv": "R66.债务保障比率下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "债务保障比率达标校验",
+              "passed": false,
+              "resultDesc": "债务保障比率低于达标线0.5"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 债务保障比率 | ≥0.5 | <0.2 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R67",
+      "name": "债务保障比率不足转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.debtServiceCoverage"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc"
+      ],
+      "desc": "债务保障比率不足转人工：债务保障比率低于0.2，转人工复核。",
+      "params": [
+        {
+          "key": "债务保障比率预警线",
+          "value": 0.2,
+          "source": "《低风险银承汇票判定口径补充》 二、财务与偿债能力阈值"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "debtServiceCoverage",
+            "op": "<",
+            "pv": "R67.债务保障比率预警线"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "债务保障比率不足转人工",
+              "passed": false,
+              "resultDesc": "债务保障比率低于0.2，转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "二、财务与偿债能力阈值",
+      "clauseText": "| 债务保障比率 | ≥0.5 | <0.2 转人工复核 |",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R68",
+      "name": "DSO延长转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.dsoChange"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "DSO延长转人工：应收账款周转天数较上年同期延长超过30天，转人工复核。",
+      "params": [
+        {
+          "key": "延长天数",
+          "value": 30,
+          "source": "《低风险银承汇票判定口径补充》 三、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "dsoChange",
+            "op": ">",
+            "pv": "R68.延长天数"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "DSO延长转人工",
+              "passed": false,
+              "resultDesc": "应收账款周转天数较上年同期延长超过30天，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、1",
+      "clauseText": "与上年同期对比，若DSO（应收账款周转天数）延长超过30天，或DIO（存货周转天数）延长超过30天，或CCC（现金循环周期）转为正数或恶化超过30天，则触发转人工复核。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R69",
+      "name": "DIO延长转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.dioChange"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "DIO延长转人工：存货周转天数较上年同期延长超过30天，转人工复核。",
+      "params": [
+        {
+          "key": "延长天数",
+          "value": 30,
+          "source": "《低风险银承汇票判定口径补充》 三、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "dioChange",
+            "op": ">",
+            "pv": "R69.延长天数"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "DIO延长转人工",
+              "passed": false,
+              "resultDesc": "存货周转天数较上年同期延长超过30天，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、1",
+      "clauseText": "与上年同期对比，若DSO（应收账款周转天数）延长超过30天，或DIO（存货周转天数）延长超过30天，或CCC（现金循环周期）转为正数或恶化超过30天，则触发转人工复核。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R70",
+      "name": "CCC恶化转人工",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.cccChange"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "CCC恶化转人工：现金循环周期恶化超过30天，转人工复核。",
+      "params": [
+        {
+          "key": "恶化天数",
+          "value": 30,
+          "source": "《低风险银承汇票判定口径补充》 三、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "cccChange",
+            "op": ">",
+            "pv": "R70.恶化天数"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "CCC恶化转人工",
+              "passed": false,
+              "resultDesc": "现金循环周期恶化超过30天，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、1",
+      "clauseText": "与上年同期对比，若DSO（应收账款周转天数）延长超过30天，或DIO（存货周转天数）延长超过30天，或CCC（现金循环周期）转为正数或恶化超过30天，则触发转人工复核。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R71",
+      "name": "减值损失占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.impairmentToOperatingProfit"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "减值损失占比预警：资产减值损失占营业利润超过30%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 30,
+          "source": "《低风险银承汇票判定口径补充》 三、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "impairmentToOperatingProfit",
+            "op": ">",
+            "pv": "R71.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "减值损失占比预警",
+              "passed": false,
+              "resultDesc": "资产减值损失占营业利润超过30%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、2",
+      "clauseText": "资产减值损失/营业利润>30%→预警。\n近半年新增关联方交易超过企业总交易的20%→预警，要求提供公允性说明。\n近一年内法定代表人或财务负责人变更≥2次→预警。\n新增业务收入占比（非主营业务）>30%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务预警",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R72",
+      "name": "关联交易占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.relatedPartyTradeRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "关联交易占比预警：近半年新增关联方交易占比超过20%，预警并要求提供公允性说明。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 20,
+          "source": "《低风险银承汇票判定口径补充》 三、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "relatedPartyTradeRatio",
+            "op": ">",
+            "pv": "R72.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "关联交易占比预警",
+              "passed": false,
+              "resultDesc": "近半年新增关联方交易占比超过20%，预警并要求提供公允性说明",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、2",
+      "clauseText": "资产减值损失/营业利润>30%→预警。\n近半年新增关联方交易超过企业总交易的20%→预警，要求提供公允性说明。\n近一年内法定代表人或财务负责人变更≥2次→预警。\n新增业务收入占比（非主营业务）>30%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务预警",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R73",
+      "name": "管理层变更预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.managementChangeCount"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "管理层变更预警：近一年法定代表人或财务负责人变更达到2次，预警。",
+      "params": [
+        {
+          "key": "变更次数阈值",
+          "value": 2,
+          "source": "《低风险银承汇票判定口径补充》 三、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "managementChangeCount",
+            "op": ">=",
+            "pv": "R73.变更次数阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "管理层变更预警",
+              "passed": false,
+              "resultDesc": "近一年法定代表人或财务负责人变更达到2次，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、2",
+      "clauseText": "资产减值损失/营业利润>30%→预警。\n近半年新增关联方交易超过企业总交易的20%→预警，要求提供公允性说明。\n近一年内法定代表人或财务负责人变更≥2次→预警。\n新增业务收入占比（非主营业务）>30%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "经营预警",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R74",
+      "name": "非主营收入占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.nonCoreRevenueRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "非主营收入占比预警：新增非主营业务收入占比超过30%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 30,
+          "source": "《低风险银承汇票判定口径补充》 三、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "nonCoreRevenueRatio",
+            "op": ">",
+            "pv": "R74.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "非主营收入占比预警",
+              "passed": false,
+              "resultDesc": "新增非主营业务收入占比超过30%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、2",
+      "clauseText": "资产减值损失/营业利润>30%→预警。\n近半年新增关联方交易超过企业总交易的20%→预警，要求提供公允性说明。\n近一年内法定代表人或财务负责人变更≥2次→预警。\n新增业务收入占比（非主营业务）>30%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "经营预警",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R75",
+      "name": "四个匹配校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.fourMatchesCompliant"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "四个匹配校验：债务、资产、收入、利润、现金流增速的四项匹配未全部满足，预警。",
+      "params": [
+        {
+          "key": "不匹配取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 三、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "fourMatchesCompliant",
+            "op": "=",
+            "pv": "R75.不匹配取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "四个匹配校验",
+              "passed": false,
+              "resultDesc": "债务、资产、收入、利润、现金流增速的四项匹配未全部满足，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、3",
+      "clauseText": "四个匹配：债务增速≤资产增速，收入增速≤利润增速，现金流增速≥利润增速，债务增速≤营收增速。任一不匹配→预警。\n脂肪利润：营业外收入/利润总额>20%→预警。\n回收质量：销售商品、提供劳务收到的现金/营业收入<0.8→预警。\n毛利率异常：毛利率高于同行业平均水平50%以上→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务指标校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R76",
+      "name": "脂肪利润占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.nonOperatingIncomeRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "脂肪利润占比预警：营业外收入占利润总额超过20%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 20,
+          "source": "《低风险银承汇票判定口径补充》 三、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "nonOperatingIncomeRatio",
+            "op": ">",
+            "pv": "R76.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "脂肪利润占比预警",
+              "passed": false,
+              "resultDesc": "营业外收入占利润总额超过20%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、3",
+      "clauseText": "四个匹配：债务增速≤资产增速，收入增速≤利润增速，现金流增速≥利润增速，债务增速≤营收增速。任一不匹配→预警。\n脂肪利润：营业外收入/利润总额>20%→预警。\n回收质量：销售商品、提供劳务收到的现金/营业收入<0.8→预警。\n毛利率异常：毛利率高于同行业平均水平50%以上→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "利润质量",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R77",
+      "name": "销售现金回收质量预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.cashCollectionRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "销售现金回收质量预警：销售现金回收比低于0.8，预警。",
+      "params": [
+        {
+          "key": "回收比下限",
+          "value": 0.8,
+          "source": "《低风险银承汇票判定口径补充》 三、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "cashCollectionRatio",
+            "op": "<",
+            "pv": "R77.回收比下限"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "销售现金回收质量预警",
+              "passed": false,
+              "resultDesc": "销售现金回收比低于0.8，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、3",
+      "clauseText": "四个匹配：债务增速≤资产增速，收入增速≤利润增速，现金流增速≥利润增速，债务增速≤营收增速。任一不匹配→预警。\n脂肪利润：营业外收入/利润总额>20%→预警。\n回收质量：销售商品、提供劳务收到的现金/营业收入<0.8→预警。\n毛利率异常：毛利率高于同行业平均水平50%以上→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "利润质量",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R78",
+      "name": "毛利率异常预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.grossMarginDeviation"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "毛利率异常预警：毛利率高于同行业平均水平50%以上，预警。",
+      "params": [
+        {
+          "key": "偏离阈值",
+          "value": 50,
+          "source": "《低风险银承汇票判定口径补充》 三、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "grossMarginDeviation",
+            "op": ">",
+            "pv": "R78.偏离阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "毛利率异常预警",
+              "passed": false,
+              "resultDesc": "毛利率高于同行业平均水平50%以上，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "三、3",
+      "clauseText": "四个匹配：债务增速≤资产增速，收入增速≤利润增速，现金流增速≥利润增速，债务增速≤营收增速。任一不匹配→预警。\n脂肪利润：营业外收入/利润总额>20%→预警。\n回收质量：销售商品、提供劳务收到的现金/营业收入<0.8→预警。\n毛利率异常：毛利率高于同行业平均水平50%以上→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务舞弊识别",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R79",
+      "name": "减值损失过半预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.impairmentToOperatingProfit"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "减值损失过半预警：资产减值损失占营业利润超过50%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 50,
+          "source": "《低风险银承汇票判定口径补充》 四、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "impairmentToOperatingProfit",
+            "op": ">",
+            "pv": "R79.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "减值损失过半预警",
+              "passed": false,
+              "resultDesc": "资产减值损失占营业利润超过50%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "四、1",
+      "clauseText": "信用利差：暂不建模，作为人工补充字段。\n资产减值损失/营业利润>50%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "财务预警",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R80",
+      "name": "坏账准备计提不足预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.badDebtProvisionCompliant"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "坏账准备计提不足预警：账龄法坏账准备提取低于监管要求，预警。",
+      "params": [
+        {
+          "key": "不足取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 四、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "badDebtProvisionCompliant",
+            "op": "=",
+            "pv": "R80.不足取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "坏账准备计提不足预警",
+              "passed": false,
+              "resultDesc": "账龄法坏账准备提取低于监管要求，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "四、2",
+      "clauseText": "计提充分性：需核对账龄法坏账准备提取是否低于监管要求，若低于→预警。\n无效资产：递延所得税资产、长期待摊费用、商誉之和/总资产>10%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "资产减值风险",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R81",
+      "name": "无效资产占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.invalidAssetRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "无效资产占比预警：无效资产占总资产超过10%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 10,
+          "source": "《低风险银承汇票判定口径补充》 四、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "invalidAssetRatio",
+            "op": ">",
+            "pv": "R81.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "无效资产占比预警",
+              "passed": false,
+              "resultDesc": "无效资产占总资产超过10%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "四、2",
+      "clauseText": "计提充分性：需核对账龄法坏账准备提取是否低于监管要求，若低于→预警。\n无效资产：递延所得税资产、长期待摊费用、商誉之和/总资产>10%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "特殊场景",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R82",
+      "name": "并表合规校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.consolidationCompliant"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "并表合规校验：未提供并表报告或内部交易抵销不干净，转人工复核。",
+      "params": [
+        {
+          "key": "不合规取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 四、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "consolidationCompliant",
+            "op": "=",
+            "pv": "R82.不合规取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "并表合规校验",
+              "passed": false,
+              "resultDesc": "未提供并表报告或内部交易抵销不干净，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "四、3",
+      "clauseText": "并表范围：若企业有子公司，必须提供并表审计报告。未提供或内部交易抵销不干净→转人工复核。\n长期股权投资：长期股权投资/所有者权益>50%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "特殊场景",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R83",
+      "name": "长期股权投资占比预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S2_授权与财务校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "financialStatement.longTermEquityToEquityRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "长期股权投资占比预警：长期股权投资占所有者权益超过50%，预警。",
+      "params": [
+        {
+          "key": "占比阈值",
+          "value": 50,
+          "source": "《低风险银承汇票判定口径补充》 四、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "financialStatement",
+            "f": "longTermEquityToEquityRatio",
+            "op": ">",
+            "pv": "R83.占比阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "长期股权投资占比预警",
+              "passed": false,
+              "resultDesc": "长期股权投资占所有者权益超过50%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "四、3",
+      "clauseText": "并表范围：若企业有子公司，必须提供并表审计报告。未提供或内部交易抵销不干净→转人工复核。\n长期股权投资：长期股权投资/所有者权益>50%→预警。",
+      "appliesTo": "财务报表",
+      "constraintType": "特殊场景",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R84",
+      "name": "疑似空壳交易对手识别",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.companyAgeMonths",
+        "customer.socialInsuranceHeadcount",
+        "customer.hasFixedAssets"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "疑似空壳交易对手识别：交易对手成立不足1年、社保人数少于3人且无固定资产，识别为疑似空壳，转人工复核。",
+      "params": [
+        {
+          "key": "成立月数上限",
+          "value": 12,
+          "source": "《低风险银承汇票判定口径补充》 五、2"
+        },
+        {
+          "key": "社保人数上限",
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 五、2"
+        },
+        {
+          "key": "无固定资产取值",
+          "value": false,
+          "source": "《低风险银承汇票判定口径补充》 五、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "companyAgeMonths",
+            "op": "<",
+            "pv": "R84.成立月数上限"
+          },
+          {
+            "cls": "customer",
+            "f": "socialInsuranceHeadcount",
+            "op": "<",
+            "pv": "R84.社保人数上限"
+          },
+          {
+            "cls": "customer",
+            "f": "hasFixedAssets",
+            "op": "=",
+            "pv": "R84.无固定资产取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "疑似空壳交易对手识别",
+              "passed": false,
+              "resultDesc": "交易对手成立不足1年、社保人数少于3人且无固定资产，识别为疑似空壳，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "五、2",
+      "clauseText": "空壳识别：交易对手成立时间<1年，且社保缴纳人数<3人，且无固定资产→识别为疑似空壳，转人工复核。\n快进快出：资金流入后3个工作日内即转出超过80%→预警。",
+      "appliesTo": "企业客户",
+      "constraintType": "交易对手核查",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R85",
+      "name": "资金快进快出预警",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "marginDeposit.quickTransferDays",
+        "marginDeposit.quickTransferRatio"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "资金快进快出预警：资金流入后3个工作日内转出超过80%，预警。",
+      "params": [
+        {
+          "key": "转出天数上限",
+          "value": 3,
+          "source": "《低风险银承汇票判定口径补充》 五、2"
+        },
+        {
+          "key": "转出比例阈值",
+          "value": 80,
+          "source": "《低风险银承汇票判定口径补充》 五、2"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "marginDeposit",
+            "f": "quickTransferDays",
+            "op": "<=",
+            "pv": "R85.转出天数上限"
+          },
+          {
+            "cls": "marginDeposit",
+            "f": "quickTransferRatio",
+            "op": ">",
+            "pv": "R85.转出比例阈值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "资金快进快出预警",
+              "passed": false,
+              "resultDesc": "资金流入后3个工作日内转出超过80%，预警",
+              "disposalType": "风险预警"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "五、2",
+      "clauseText": "空壳识别：交易对手成立时间<1年，且社保缴纳人数<3人，且无固定资产→识别为疑似空壳，转人工复核。\n快进快出：资金流入后3个工作日内即转出超过80%→预警。",
+      "appliesTo": "保证金",
+      "constraintType": "资金来源合法性",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R86",
+      "name": "低风险业务保证金方式校验",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.riskCategory",
+        "acceptanceBusiness.marginMethod"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "低风险业务保证金方式校验：低风险业务的保证金方式为差额保证金，不符合全额保证金或全额质押要求，拒绝。",
+      "params": [
+        {
+          "key": "低风险取值",
+          "value": "低风险",
+          "source": "《低风险银承汇票判定口径补充》 五、3"
+        },
+        {
+          "key": "差额保证金取值",
+          "value": "差额保证金",
+          "source": "《低风险银承汇票判定口径补充》 五、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "riskCategory",
+            "op": "=",
+            "pv": "R86.低风险取值"
+          },
+          {
+            "cls": "acceptanceBusiness",
+            "f": "marginMethod",
+            "op": "=",
+            "pv": "R86.差额保证金取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "低风险业务保证金方式校验",
+              "passed": false,
+              "resultDesc": "低风险业务的保证金方式为差额保证金，不符合全额保证金或全额质押要求，拒绝",
+              "disposalType": "审核拒绝"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "五、3",
+      "clauseText": "个体工商户仅限低风险：建议新增业务风险分类字段，取值低风险/一般风险。\n全额保证金适用前提：建议新增保证金方式字段，取值全额保证金/全额质押/差额保证金。若为低风险业务，则保证金方式必须为全额保证金或全额质押。",
+      "appliesTo": "银承业务",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R87",
+      "name": "个体工商户业务风险适配",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S1_主体资格校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "customer.entityType",
+        "acceptanceBusiness.riskCategory"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "个体工商户业务风险适配：个体工商户申请非低风险业务，退回补件。",
+      "params": [
+        {
+          "key": "个体户取值",
+          "value": "个体工商户",
+          "source": "《低风险银承汇票判定口径补充》 五、3"
+        },
+        {
+          "key": "低风险取值",
+          "value": "低风险",
+          "source": "《低风险银承汇票判定口径补充》 五、3"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "customer",
+            "f": "entityType",
+            "op": "=",
+            "pv": "R87.个体户取值"
+          },
+          {
+            "cls": "acceptanceBusiness",
+            "f": "riskCategory",
+            "op": "!=",
+            "pv": "R87.低风险取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "个体工商户业务风险适配",
+              "passed": false,
+              "resultDesc": "个体工商户申请非低风险业务，退回补件",
+              "disposalType": "退回补件"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "五、3",
+      "clauseText": "个体工商户仅限低风险：建议新增业务风险分类字段，取值低风险/一般风险。\n全额保证金适用前提：建议新增保证金方式字段，取值全额保证金/全额质押/差额保证金。若为低风险业务，则保证金方式必须为全额保证金或全额质押。",
+      "appliesTo": "企业客户",
+      "constraintType": "主体资格校验",
+      "version": "1.0.0"
+    },
+    {
+      "id": "R88",
+      "name": "差额保证金担保品评估",
+      "kind": "decision",
+      "priority": 0,
+      "stratum": "S4_保证金校验",
+      "trigger": "受理银承业务材料并执行准入校验时",
+      "reads": [
+        "acceptanceBusiness.riskCategory",
+        "acceptanceBusiness.marginMethod"
+      ],
+      "writes": [
+        "checkResult.checkItem",
+        "checkResult.passed",
+        "checkResult.resultDesc",
+        "checkResult.disposalType"
+      ],
+      "desc": "差额保证金担保品评估：一般风险业务采用差额保证金，需纳入担保品评估，转人工复核。",
+      "params": [
+        {
+          "key": "一般风险取值",
+          "value": "一般风险",
+          "source": "《低风险银承汇票判定口径补充》 五、1"
+        },
+        {
+          "key": "差额保证金取值",
+          "value": "差额保证金",
+          "source": "《低风险银承汇票判定口径补充》 五、1"
+        }
+      ],
+      "logic": {
+        "when": [
+          {
+            "cls": "acceptanceBusiness",
+            "f": "riskCategory",
+            "op": "=",
+            "pv": "R88.一般风险取值"
+          },
+          {
+            "cls": "acceptanceBusiness",
+            "f": "marginMethod",
+            "op": "=",
+            "pv": "R88.差额保证金取值"
+          }
+        ],
+        "then": [
+          {
+            "act": "create",
+            "cls": "checkResult",
+            "set": {
+              "checkItem": "差额保证金担保品评估",
+              "passed": false,
+              "resultDesc": "一般风险业务采用差额保证金，需纳入担保品评估，转人工复核",
+              "disposalType": "转人工复核"
+            }
+          }
+        ]
+      },
+      "clauseType": "判定口径",
+      "clauseNo": "五、1",
+      "clauseText": "低风险业务（全额保证金）本身已覆盖风险，建议不强制收取担保品材料。如发生非全额保证金情况，才需纳入担保品评估。",
+      "appliesTo": "银承业务",
+      "constraintType": "保证金管理",
+      "version": "1.0.0"
+    }
+  ]
+}

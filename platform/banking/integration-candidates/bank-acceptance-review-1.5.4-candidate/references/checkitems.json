@@ -1,0 +1,2254 @@
+{
+  "version": "1.0.0",
+  "sourceOntology": "bank_acceptance",
+  "sourceOntologyVersion": "v1.1.1-candidate",
+  "counts": {
+    "business": 104,
+    "approval": 5,
+    "total": 109
+  },
+  "domains": [
+    "主体资格与信用",
+    "内部授权与申请要件",
+    "财务状况与偿债能力",
+    "贸易背景与交易真实性",
+    "保证金与资金来源",
+    "担保及到期兑付",
+    "交易对手、关联及反洗钱",
+    "外部环境与行业"
+  ],
+  "items": [
+    {
+      "id": "A01",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "营业执照有效性校验",
+      "rules": [
+        "R2"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "indicators.licenseValid",
+        "passValue": true,
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "营业执照有效期至 {customer.licenseExpiryText}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A02",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "法定代表人身份证明有效性",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "法人身份证有效期至 {customer.legalRepIdExpiry}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A03",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "承兑行开户信息校验",
+      "rules": [
+        "R4"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "customer.accountStatus",
+        "passValue": "正常",
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "开户行 {customer.accountBank}；账户状态 {customer.accountStatus}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A04",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "征信当前逾期校验",
+      "rules": [
+        "R5",
+        "R6"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "customer.currentOverdueAmount",
+        "pass": {
+          "op": "<=",
+          "value": 0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "当前逾期金额 {money:customer.currentOverdueAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A05",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "重大未结诉讼校验",
+      "rules": [
+        "R10"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "customer.hasMajorPendingLitigation",
+        "passValue": false,
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "重大未结诉讼记录 {label:customer.hasMajorPendingLitigation}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A06",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "失信被执行记录校验",
+      "rules": [
+        "R1"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "customer.inDishonestList",
+        "passValue": false,
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "失信记录 {label:customer.inDishonestList}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A07",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "经营异常名录校验",
+      "rules": [
+        "R7",
+        "R8"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "customer.inBusinessAbnormalList",
+        "passValue": false,
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "经营异常记录 {label:customer.inBusinessAbnormalList}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A08",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "严重违法失信名单校验",
+      "rules": [
+        "R9"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "customer.inSeriousIllegalList",
+        "passValue": false,
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "严重违法失信记录 {label:customer.inSeriousIllegalList}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "A09",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "纳税评级与特殊行业许可校验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "纳税评级 {customer.taxRating}；特殊行业许可证有效期至 {customer.specialLicenseExpiry}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "R84",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "疑似空壳交易对手识别",
+      "rules": [
+        "R84"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "customer.socialInsuranceHeadcount",
+        "op": "<",
+        "threshold": 3,
+        "disposal": "转人工复核"
+      },
+      "evidence": "疑似空壳交易对手识别：交易对手成立不足1年、社保人数少于3人且无固定资产，识别为疑似空壳，转人工复核。",
+      "passEvidence": "交易对手社保参保人数 {count:customer.socialInsuranceHeadcount} 人；下限 3 人",
+      "issueId": null,
+      "desc": "规则「疑似空壳交易对手识别」本次无法形成确定结论：缺少事实 customer.companyAgeMonths；规则条件无法确定：R84。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R87",
+      "kind": "business",
+      "domain": "主体资格与信用",
+      "name": "个体工商户业务风险适配",
+      "rules": [
+        "R87"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "customer.entityType",
+        "op": "==",
+        "threshold": "个体工商户",
+        "disposal": "退回补件"
+      },
+      "evidence": "个体工商户业务风险适配：个体工商户申请非低风险业务，退回补件。",
+      "passEvidence": "申请人主体类型 {customer.entityType}",
+      "issueId": null,
+      "desc": "规则「个体工商户业务风险适配」本次无法形成确定结论：缺少事实 customer.entityType；规则条件无法确定：R87。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "B01",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "公司章程有效性校验",
+      "rules": [
+        "R44"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "章程版本 {customer.charterVersion}（{customer.charterEffectiveDate} 生效），决议权限 {customer.charterAuthority}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B02",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "决议权限与章程一致性校验",
+      "rules": [
+        "R45"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "resolution.approvalAmount",
+        "pass": {
+          "op": "<=",
+          "value": "customer.amountAuthority"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "决议批准金额 {money:resolution.approvalAmount} 元；章程授权金额上限 {money:customer.amountAuthority} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B03",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "决议内容与签章校验",
+      "rules": [
+        "R11",
+        "R12"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "决议机构 {resolution.resolutionOrg}；同意承兑 {label:resolution.approvesAcceptance}；同意担保 {label:resolution.approvesGuarantee}；签章样本 2 份",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B04",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "授权委托书事项一致性校验",
+      "rules": [
+        "R14"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "授权事项 {auth.authorizedMatter}；授权金额 {money:auth.authorizationAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B05",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "委托有效期覆盖校验",
+      "rules": [
+        "R15"
+      ],
+      "check": {
+        "type": "bool",
+        "value": "auth.validUntilBusiness",
+        "passValue": true,
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "授权有效至 {auth.authorizationExpiryDate}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B06",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "经办人身份对应校验",
+      "rules": [
+        "R13"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "经办人 {auth.agentName}（证件号 {auth.agentIdNo}）",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "B07",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "申请要件完整性校验",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "material_completeness"
+      },
+      "evidence": "材料要件齐全：否；材料齐全度 {count:indicators.materialCompleteness}.0/15.0 项",
+      "issueId": "W-01",
+      "desc": "必要材料未齐备，无法完成合规性与贸易背景审查。",
+      "disposal": "按材料清单补齐影像件后重新提交（处置意见：退回补件）",
+      "passEvidence": "材料要件齐全：是；材料齐全度 {count:indicators.materialCompleteness}.0/15.0 项"
+    },
+    {
+      "id": "R46",
+      "kind": "business",
+      "domain": "内部授权与申请要件",
+      "name": "申请书有效期校验",
+      "rules": [
+        "R46"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "business.applicationDateValid",
+        "op": "==",
+        "threshold": false,
+        "disposal": "退回补件"
+      },
+      "evidence": "申请书有效期校验：申请书签署日期不在业务办理日期与汇票到期日之间，退回补件。",
+      "passEvidence": "申请书签署日期在业务办理日与汇票到期日之间",
+      "issueId": null,
+      "desc": "规则「申请书有效期校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.applicationDateValid；规则条件无法确定：R46。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "C01",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "流动比率达标校验",
+      "rules": [
+        "R51"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.currentRatio",
+        "pass": {
+          "op": ">=",
+          "value": 1.0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "流动比率 {ratio:indicators.currentRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C02",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "速动比率达标校验",
+      "rules": [
+        "R53"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.quickRatio",
+        "pass": {
+          "op": ">=",
+          "value": 0.7
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "速动比率 {ratio:indicators.quickRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C03",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "现金比率达标校验",
+      "rules": [
+        "R55"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.cashRatio",
+        "pass": {
+          "op": ">=",
+          "value": 0.2
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "现金比率 {ratio:indicators.cashRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C04",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "资产负债率阈值校验",
+      "rules": [
+        "R16"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.debtRatio",
+        "pass": {
+          "op": "<=",
+          "value": 0.65
+        },
+        "failRisk": "high",
+        "warnRisk": "medium",
+        "fail": {
+          "op": ">",
+          "value": 0.7
+        },
+        "warn": {
+          "op": ">",
+          "value": 0.65
+        }
+      },
+      "evidence": "资产负债率 {pct:indicators.debtRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C05",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "产权比率达标校验",
+      "rules": [
+        "R60"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.equityDebtRatio",
+        "pass": {
+          "op": "<=",
+          "value": 1.5
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "产权比率 {ratio:indicators.equityDebtRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C06",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "有形净值债务率达标校验",
+      "rules": [
+        "R62"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.tangibleDebtRatio",
+        "pass": {
+          "op": "<=",
+          "value": 2.0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "有形净值债务率 {ratio:indicators.tangibleDebtRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C07",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "权益乘数达标校验",
+      "rules": [
+        "R58"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.equityMultiplier",
+        "pass": {
+          "op": "<=",
+          "value": 3.0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "权益乘数 {ratio:indicators.equityMultiplier}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C08",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "经营现金流净额为正校验",
+      "rules": [
+        "R17"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.operatingCashFlowNet",
+        "pass": {
+          "op": ">",
+          "value": 0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "经营现金流 {money:indicators.operatingCashFlowNet} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C09",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "利息保障倍数达标校验",
+      "rules": [
+        "R64"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.interestCoverage",
+        "pass": {
+          "op": ">=",
+          "value": 3.0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "利息保障倍数 {ratio:indicators.interestCoverage}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C10",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "毛利率异常预警",
+      "rules": [
+        "R78"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "gross_margin_vs_industry"
+      },
+      "evidence": "毛利率 {pct:indicators.grossMargin}；行业毛利率 {pct:industry.grossMargin}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C11",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "资产减值损失占比预警",
+      "rules": [
+        "R71"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.impairmentRatio",
+        "pass": {
+          "op": "<=",
+          "value": 0.3
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "减值损失/营业利润 {pct:indicators.impairmentRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C12",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "关联交易占比预警",
+      "rules": [
+        "R72"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.relatedPartyRevenueRatio",
+        "pass": {
+          "op": "<=",
+          "value": 0.2
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "关联交易占比 {pct:indicators.relatedPartyRevenueRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C13",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "管理层变更预警",
+      "rules": [
+        "R73"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.managementChangeCount",
+        "pass": {
+          "op": "<",
+          "value": 2
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "管理层变更 {count:indicators.managementChangeCount} 次",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C14",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "无效资产占比预警",
+      "rules": [
+        "R81"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.invalidAssetRatio",
+        "pass": {
+          "op": "<=",
+          "value": 0.1
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "无效资产占比 {pct:indicators.invalidAssetRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "C15",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "自由现金流债务比校验",
+      "rules": [
+        "R20"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "indicators.fcfToDebt",
+        "pass": {
+          "op": ">=",
+          "value": 0.1
+        },
+        "failRisk": "high",
+        "warnRisk": "low",
+        "onFail": "warn"
+      },
+      "evidence": "自由现金流/有息债务：{pct:indicators.fcfToDebt}\n经营现金流：{money:indicators.operatingCashFlowNet} 元",
+      "issueId": "W-03",
+      "desc": "自由现金流对有息债务的覆盖率为 {pct:indicators.fcfToDebt}，低于 10% 的关注阈值。",
+      "disposal": "关注现金流对有息债务的覆盖能力（处置意见：提示）"
+    },
+    {
+      "id": "C16",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "审计意见类型校验",
+      "rules": [],
+      "check": {
+        "type": "material",
+        "material": "近三年审计报告及财务报表",
+        "missingRisk": "info"
+      },
+      "evidence": "缺少审计年度财报，无法确认审计意见类型",
+      "issueId": null,
+      "desc": "规则「审计意见类型校验」本次无法形成确定结论：缺少事实 financialStatement.auditOpinion；规则条件无法确定：R43。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "审计意见类型 {audit.auditOpinion}；审计报告 {audit.auditReportNo}（{audit.fiscalYear} 年度）"
+    },
+    {
+      "id": "R18",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "净杠杆率阈值校验",
+      "rules": [
+        "R18"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.netLeverage",
+        "op": ">",
+        "threshold": 4.0,
+        "disposal": "转人工复核"
+      },
+      "evidence": "净杠杆率超过4.0倍时，判定杠杆水平过高。",
+      "passEvidence": "净杠杆率 {ratio:derived.netLeverage}（有息债务/EBITDA），上限 4.0 倍",
+      "issueId": null,
+      "desc": "规则「净杠杆率阈值校验」本次无法形成确定结论：缺少事实 financialStatement.netLeverage；规则条件无法确定：R18。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R19",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "流动性安全垫阈值校验",
+      "rules": [
+        "R19"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.liquidityBuffer",
+        "op": "<",
+        "threshold": 1.0,
+        "disposal": "转人工复核"
+      },
+      "evidence": "流动性安全垫低于1.0倍时，判定短期流动性不足。",
+      "passEvidence": "流动性安全垫 {ratio:derived.liquidityBuffer}（现金/流动负债），下限 1.0 倍",
+      "issueId": null,
+      "desc": "规则「流动性安全垫阈值校验」本次无法形成确定结论：缺少事实 financialStatement.liquidityBuffer；规则条件无法确定：R19。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R52",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "流动比率严重不足转人工",
+      "rules": [
+        "R52"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.currentRatio",
+        "op": "<",
+        "threshold": 0.8,
+        "disposal": "转人工复核"
+      },
+      "evidence": "流动比率严重不足转人工：流动比率低于0.8，转人工复核。",
+      "passEvidence": "流动比率预警线 0.8 未触发",
+      "issueId": null,
+      "desc": "规则「流动比率严重不足转人工」本次无法形成确定结论：缺少事实 financialStatement.currentRatio；规则条件无法确定：R52。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R54",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "速动比率严重不足转人工",
+      "rules": [
+        "R54"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.quickRatio",
+        "op": "<",
+        "threshold": 0.5,
+        "disposal": "转人工复核"
+      },
+      "evidence": "速动比率严重不足转人工：速动比率低于0.5，转人工复核。",
+      "passEvidence": "速动比率预警线 0.5 未触发",
+      "issueId": null,
+      "desc": "规则「速动比率严重不足转人工」本次无法形成确定结论：缺少事实 financialStatement.quickRatio；规则条件无法确定：R54。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R56",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "现金比率严重不足转人工",
+      "rules": [
+        "R56"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.cashRatio",
+        "op": "<",
+        "threshold": 0.1,
+        "disposal": "转人工复核"
+      },
+      "evidence": "现金比率严重不足转人工：现金比率低于0.1，转人工复核。",
+      "passEvidence": "现金比率预警线 0.1 未触发",
+      "issueId": null,
+      "desc": "规则「现金比率严重不足转人工」本次无法形成确定结论：缺少事实 financialStatement.cashRatio；规则条件无法确定：R56。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R57",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "资产负债率严重超限拒绝",
+      "rules": [
+        "R57"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.debtRatio",
+        "op": ">",
+        "threshold": 0.7,
+        "disposal": "审核拒绝"
+      },
+      "evidence": "资产负债率严重超限拒绝：资产负债率超过70%，拒绝。",
+      "passEvidence": "资产负债率拒绝线 70% 未触发",
+      "issueId": null,
+      "desc": "规则「资产负债率严重超限拒绝」本次无法形成确定结论：缺少事实 financialStatement.debtRatio；规则条件无法确定：R57。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R59",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "权益乘数过高转人工",
+      "rules": [
+        "R59"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.equityMultiplier",
+        "op": ">",
+        "threshold": 4.0,
+        "disposal": "转人工复核"
+      },
+      "evidence": "权益乘数过高转人工：权益乘数超过4.0，转人工复核。",
+      "passEvidence": "权益乘数预警线 4.0 未触发",
+      "issueId": null,
+      "desc": "规则「权益乘数过高转人工」本次无法形成确定结论：缺少事实 financialStatement.equityMultiplier；规则条件无法确定：R59。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R61",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "产权比率过高转人工",
+      "rules": [
+        "R61"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.equityDebtRatio",
+        "op": ">",
+        "threshold": 2.0,
+        "disposal": "转人工复核"
+      },
+      "evidence": "产权比率过高转人工：产权比率超过2.0，转人工复核。",
+      "passEvidence": "产权比率预警线 2.0 未触发",
+      "issueId": null,
+      "desc": "规则「产权比率过高转人工」本次无法形成确定结论：缺少事实 financialStatement.debtToEquityRatio；规则条件无法确定：R61。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R63",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "有形净值债务率过高转人工",
+      "rules": [
+        "R63"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.tangibleDebtRatio",
+        "op": ">",
+        "threshold": 2.5,
+        "disposal": "转人工复核"
+      },
+      "evidence": "有形净值债务率过高转人工：有形净值债务率超过2.5，转人工复核。",
+      "passEvidence": "有形净值债务率预警线 2.5 未触发",
+      "issueId": null,
+      "desc": "规则「有形净值债务率过高转人工」本次无法形成确定结论：缺少事实 financialStatement.tangibleNetWorthDebtRatio；规则条件无法确定：R63。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R65",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "利息保障倍数不足转人工",
+      "rules": [
+        "R65"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.interestCoverage",
+        "op": "<",
+        "threshold": 1.5,
+        "disposal": "转人工复核"
+      },
+      "evidence": "利息保障倍数不足转人工：利息保障倍数低于1.5，转人工复核。",
+      "passEvidence": "利息保障倍数预警线 1.5 未触发",
+      "issueId": null,
+      "desc": "规则「利息保障倍数不足转人工」本次无法形成确定结论：缺少事实 financialStatement.interestCoverage；规则条件无法确定：R65。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R66",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "债务保障比率达标校验",
+      "rules": [
+        "R66"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.debtServiceCoverage",
+        "op": "<",
+        "threshold": 0.5,
+        "disposal": "退回补件"
+      },
+      "evidence": "债务保障比率达标校验：债务保障比率低于达标线0.5。",
+      "passEvidence": "债务保障比率 {ratio:derived.debtServiceCoverage}（经营现金流/有息债务），达标线 0.5",
+      "issueId": null,
+      "desc": "规则「债务保障比率达标校验」本次无法形成确定结论：缺少事实 financialStatement.debtServiceCoverage；规则条件无法确定：R66。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R67",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "债务保障比率不足转人工",
+      "rules": [
+        "R67"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.debtServiceCoverage",
+        "op": "<",
+        "threshold": 0.2,
+        "disposal": "转人工复核"
+      },
+      "evidence": "债务保障比率不足转人工：债务保障比率低于0.2，转人工复核。",
+      "passEvidence": "债务保障比率 {ratio:derived.debtServiceCoverage}（经营现金流/有息债务），预警线 0.2",
+      "issueId": null,
+      "desc": "规则「债务保障比率不足转人工」本次无法形成确定结论：缺少事实 financialStatement.debtServiceCoverage；规则条件无法确定：R67。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R68",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "DSO延长转人工",
+      "rules": [
+        "R68"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.dsoChange",
+        "op": ">",
+        "threshold": 30,
+        "disposal": "转人工复核"
+      },
+      "evidence": "DSO延长转人工：应收账款周转天数较上年同期延长超过30天，转人工复核。",
+      "passEvidence": "DSO 变动 {ratio:derived.dsoChange} 天（报表期年化口径 vs 上年），容忍 30 天",
+      "issueId": null,
+      "desc": "规则「DSO延长转人工」本次无法形成确定结论：缺少事实 financialStatement.dsoChange；规则条件无法确定：R68。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R69",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "DIO延长转人工",
+      "rules": [
+        "R69"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.dioChange",
+        "op": ">",
+        "threshold": 30,
+        "disposal": "转人工复核"
+      },
+      "evidence": "DIO延长转人工：存货周转天数较上年同期延长超过30天，转人工复核。",
+      "passEvidence": "DIO 变动 {ratio:derived.dioChange} 天（报表期年化口径 vs 上年），容忍 30 天",
+      "issueId": null,
+      "desc": "规则「DIO延长转人工」本次无法形成确定结论：缺少事实 financialStatement.dioChange；规则条件无法确定：R69。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R70",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "CCC恶化转人工",
+      "rules": [
+        "R70"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.cccChange",
+        "op": ">",
+        "threshold": 30,
+        "disposal": "转人工复核"
+      },
+      "evidence": "CCC恶化转人工：现金循环周期恶化超过30天，转人工复核。",
+      "passEvidence": "CCC 变动 {ratio:derived.cccChange} 天（报表期年化口径 vs 上年），容忍 30 天",
+      "issueId": null,
+      "desc": "规则「CCC恶化转人工」本次无法形成确定结论：缺少事实 financialStatement.cccChange；规则条件无法确定：R70。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R74",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "非主营收入占比预警",
+      "rules": [
+        "R74"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "financial.nonCoreRevenueRatio",
+        "op": ">",
+        "threshold": 0.3,
+        "disposal": "风险预警"
+      },
+      "evidence": "非主营收入占比预警：新增非主营业务收入占比超过30%，预警。",
+      "passEvidence": "非主营收入占比 {pct:financial.nonCoreRevenueRatio}；阈值 30%",
+      "issueId": null,
+      "desc": "规则「非主营收入占比预警」本次无法形成确定结论：缺少事实 financialStatement.nonCoreRevenueRatio；规则条件无法确定：R74。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R75",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "四个匹配校验",
+      "rules": [
+        "R75"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.fourMatchesCompliant",
+        "op": "==",
+        "threshold": false,
+        "disposal": "风险预警"
+      },
+      "evidence": "四个匹配校验：债务、资产、收入、利润、现金流增速的四项匹配未全部满足，预警。",
+      "passEvidence": "债务、资产、收入、利润、现金流增速四项匹配",
+      "issueId": null,
+      "desc": "规则「四个匹配校验」本次无法形成确定结论：缺少事实 financialStatement.fourMatchesCompliant；规则条件无法确定：R75。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R76",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "脂肪利润占比预警",
+      "rules": [
+        "R76"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "derived.nonOperatingIncomeRatio",
+        "op": ">",
+        "threshold": 0.2,
+        "disposal": "风险预警"
+      },
+      "evidence": "脂肪利润占比预警：营业外收入占利润总额超过20%，预警。",
+      "passEvidence": "非经常性损益/净利润 {pct:derived.nonOperatingIncomeRatio}，阈值 20%",
+      "issueId": null,
+      "desc": "规则「脂肪利润占比预警」本次无法形成确定结论：缺少事实 financialStatement.nonOperatingIncomeRatio；规则条件无法确定：R76。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R77",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "销售现金回收质量预警",
+      "rules": [
+        "R77"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "industry.cashCollectionRatio",
+        "op": "<",
+        "threshold": 0.8,
+        "disposal": "风险预警"
+      },
+      "evidence": "销售现金回收质量预警：销售现金回收比低于0.8，预警。",
+      "passEvidence": "销售现金回收比 {ratio:industry.cashCollectionRatio}，高于下限 0.8",
+      "issueId": null,
+      "desc": "规则「销售现金回收质量预警」本次无法形成确定结论：缺少事实 financialStatement.cashCollectionRatio；规则条件无法确定：R77。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R79",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "减值损失过半预警",
+      "rules": [
+        "R79"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.impairmentRatio",
+        "op": ">",
+        "threshold": 0.5,
+        "disposal": "风险预警"
+      },
+      "evidence": "减值损失过半预警：资产减值损失占营业利润超过50%，预警。",
+      "passEvidence": "减值损失/营业利润 {pct:indicators.impairmentRatio}，低于阈值 50%",
+      "issueId": null,
+      "desc": "规则「减值损失过半预警」本次无法形成确定结论：缺少事实 financialStatement.impairmentToOperatingProfit；规则条件无法确定：R79。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R80",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "坏账准备计提不足预警",
+      "rules": [
+        "R80"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "financial.badDebtProvisionCompliant",
+        "op": "==",
+        "threshold": false,
+        "disposal": "风险预警"
+      },
+      "evidence": "坏账准备计提不足预警：账龄法坏账准备提取低于监管要求，预警。",
+      "passEvidence": "坏账准备计提满足监管要求",
+      "issueId": null,
+      "desc": "规则「坏账准备计提不足预警」本次无法形成确定结论：缺少事实 financialStatement.badDebtProvisionCompliant；规则条件无法确定：R80。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R83",
+      "kind": "business",
+      "domain": "财务状况与偿债能力",
+      "name": "长期股权投资占比预警",
+      "rules": [
+        "R83"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "indicators.longTermEquityRatio",
+        "op": ">",
+        "threshold": 0.5,
+        "disposal": "风险预警"
+      },
+      "evidence": "长期股权投资占比预警：长期股权投资占所有者权益超过50%，预警。",
+      "passEvidence": "长期股权投资/所有者权益 {pct:indicators.longTermEquityRatio}，低于阈值 50%",
+      "issueId": null,
+      "desc": "规则「长期股权投资占比预警」本次无法形成确定结论：缺少事实 financialStatement.longTermEquityToEquityRatio；规则条件无法确定：R83。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "D01",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同主体一致性校验",
+      "rules": [
+        "R22"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "subject_contract"
+      },
+      "evidence": "待补事实：合同买方=申请人、合同卖方=收款人",
+      "issueId": null,
+      "desc": "规则「合同主体一致性校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.subjectConsistent；规则条件无法确定：R22。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同买方 {contract.buyerName}＝申请人、合同卖方 {contract.sellerName}＝收款人 {business.payeeName}"
+    },
+    {
+      "id": "D02",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票购销主体一致性校验",
+      "rules": [
+        "R22"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "subject_invoice"
+      },
+      "evidence": "待补事实：发票销方=出票人、发票购方=收款人",
+      "issueId": null,
+      "desc": "规则「发票购销主体一致性校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.subjectConsistent；规则条件无法确定：R22。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票销方 {invoice.sellerName}＝收款人、发票购方 {invoice.buyerName}＝申请人"
+    },
+    {
+      "id": "D03",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同结算方式校验",
+      "rules": [
+        "R24"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "settlement"
+      },
+      "evidence": "待补事实：合同结算方式=银行承兑汇票",
+      "issueId": null,
+      "desc": "规则「合同结算方式校验」本次无法形成确定结论：缺少事实 tradeContract.settlementMethod；规则条件无法确定：R24。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同结算方式 {contract.settlementMethod}"
+    },
+    {
+      "id": "D04",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同时间逻辑校验",
+      "rules": [
+        "R3"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "time_logic"
+      },
+      "evidence": "待补事实：合同签订日早于业务日、合同在有效期内、营业执照到期日晚于汇票到期日",
+      "issueId": null,
+      "desc": "规则「合同时间逻辑校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.timeLogicConsistent；规则条件无法确定：R3。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同签订日 {contract.signDate}、合同到期日 {contract.contractExpiryDate}；营业执照有效期 {customer.licenseExpiryText}，与汇票到期日 {business.dueDate} 比较"
+    },
+    {
+      "id": "D05",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同金额覆盖汇票金额校验",
+      "rules": [
+        "R28"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "amount_contract"
+      },
+      "evidence": "待补事实：合同金额≥发票金额≥汇票金额",
+      "issueId": null,
+      "desc": "规则「合同金额覆盖汇票金额校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.amountLogicConsistent；规则条件无法确定：R28。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同 {money:contract.contractAmount} 元 ≥ 发票 {money:invoice.invoiceAmount} 元 ≥ 汇票 {money:business.billAmount} 元"
+    },
+    {
+      "id": "D06",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票金额覆盖汇票金额校验",
+      "rules": [
+        "R28"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "amount_invoice"
+      },
+      "evidence": "待补事实：发票金额≥汇票金额",
+      "issueId": null,
+      "desc": "规则「发票金额覆盖汇票金额校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.amountLogicConsistent；规则条件无法确定：R28。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票 {money:invoice.invoiceAmount} 元 ≥ 汇票 {money:business.billAmount} 元"
+    },
+    {
+      "id": "D07",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "超合同开票人工复核",
+      "rules": [
+        "R28"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "invoice_exceeds_contract"
+      },
+      "evidence": "待补事实：超合同开票情形",
+      "issueId": null,
+      "desc": "规则「超合同开票人工复核」本次无法形成确定结论：缺少事实 acceptanceBusiness.amountLogicConsistent；规则条件无法确定：R28。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票 {money:invoice.invoiceAmount} 元未超合同金额 {money:contract.contractAmount} 元"
+    },
+    {
+      "id": "D08",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "交付数量与发票数量一致性校验",
+      "rules": [
+        "R34"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "交付佐证（送货单/入库单/验收单等）",
+        "fact": "delivery_quantity"
+      },
+      "evidence": "待补事实：交付数量与发票数量一致",
+      "issueId": null,
+      "desc": "规则「交付数量与发票数量一致性校验」本次无法形成确定结论：缺少事实 tradeEvidence.evidenceQuantity；规则条件无法确定：R34。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "交付数量 {evidence.evidenceQuantity} 套＝发票数量 {invoice.invoiceQuantity} 套"
+    },
+    {
+      "id": "D09",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同商品与经营范围匹配校验",
+      "rules": [
+        "R25"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "scope_match"
+      },
+      "evidence": "待补事实：合同商品与经营范围匹配度≥90%",
+      "issueId": null,
+      "desc": "规则「合同商品与经营范围匹配校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.scopeMatchRate；规则条件无法确定：R25。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同商品与经营范围匹配（{customer.businessScope}）"
+    },
+    {
+      "id": "D10",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "合同金额覆盖累计开立银承金额校验",
+      "rules": [
+        "R23"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "商品/劳务交易合同（含商品明细）",
+        "fact": "cumulative_cover"
+      },
+      "evidence": "待补事实：合同金额≥累计开立银承金额",
+      "issueId": null,
+      "desc": "规则「合同金额覆盖累计开立银承金额校验」本次无法形成确定结论：缺少事实 acceptanceBusiness.contractAmountCovered；规则条件无法确定：R23。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "合同金额 {money:contract.contractAmount} 元 ≥ 累计开立银承金额"
+    },
+    {
+      "id": "D11",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票查验次数校验",
+      "rules": [
+        "R30"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "invoice_verify"
+      },
+      "evidence": "待补事实：发票查验次数≤5次",
+      "issueId": null,
+      "desc": "规则「发票查验次数校验」本次无法形成确定结论：缺少事实 invoice.checkCount；规则条件无法确定：R30。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票查验次数 {invoice.checkCount} 次（≤5 次）"
+    },
+    {
+      "id": "D12",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票真伪核验",
+      "rules": [
+        "R31"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "invoice_authentic"
+      },
+      "evidence": "待补事实：发票真伪核验结果",
+      "issueId": null,
+      "desc": "规则「发票真伪核验」本次无法形成确定结论：缺少事实 invoice.verified；规则条件无法确定：R31。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票真伪核验结果 {invoice.verified}"
+    },
+    {
+      "id": "D13",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票唯一性校验",
+      "rules": [
+        "R32"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "invoice_unique"
+      },
+      "evidence": "待补事实：发票未被重复使用",
+      "issueId": null,
+      "desc": "规则「发票唯一性校验」本次无法形成确定结论：缺少事实 invoice.reused；规则条件无法确定：R32。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票重复使用标记 {invoice.reused}"
+    },
+    {
+      "id": "D14",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票单价波动校验",
+      "rules": [
+        "R29"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "trade_check",
+        "material": "增值税发票",
+        "fact": "price_deviation"
+      },
+      "evidence": "待补事实：发票单价偏离度≤10%",
+      "issueId": null,
+      "desc": "规则「发票单价波动校验」本次无法形成确定结论：缺少事实 invoice.priceDeviationRatio；规则条件无法确定：R29。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）",
+      "passEvidence": "发票单价偏离度 {pct:invoice.priceDeviationRatio}"
+    },
+    {
+      "id": "R27",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票品名规格数量一致校验",
+      "rules": [
+        "R27"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "invoice.goodsMatched",
+        "op": "==",
+        "threshold": false,
+        "disposal": "退回补件"
+      },
+      "evidence": "发票品名规格数量与合同不一致时判定为不合规。",
+      "passEvidence": "发票品名规格数量与合同一致",
+      "issueId": null,
+      "desc": "规则「发票品名规格数量一致校验」本次无法形成确定结论：缺少事实 invoice.goodsMatched；规则条件无法确定：R27。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R33",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "佐证单据货品一致校验",
+      "rules": [
+        "R33"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "evidence.evidenceGoodsMatched",
+        "op": "==",
+        "threshold": false,
+        "disposal": "退回补件"
+      },
+      "evidence": "佐证单据货品与合同不一致时判定为不合规。",
+      "passEvidence": "佐证单据货品与合同一致",
+      "issueId": null,
+      "desc": "规则「佐证单据货品一致校验」本次无法形成确定结论：缺少事实 tradeEvidence.evidenceGoodsMatched；规则条件无法确定：R33。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R47",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票候补放行",
+      "rules": [
+        "R47"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "invoice.invoicingInProgress",
+        "op": "==",
+        "threshold": true,
+        "disposal": "通过"
+      },
+      "evidence": "发票候补放行：发票正在开具且已提供税务证明，放行出票并标记发票候补。",
+      "passEvidence": "发票正在开具且已提供税务证明",
+      "issueId": null,
+      "desc": "规则「发票候补放行」本次无法形成确定结论：缺少事实 invoice.invoicingInProgress；规则条件无法确定：R47。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R48",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "发票候补超期预警",
+      "rules": [
+        "R48"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "business.invoiceSupplementOverdue",
+        "op": "==",
+        "threshold": true,
+        "disposal": "风险预警"
+      },
+      "evidence": "发票候补超期预警：候补超过出票日起30天未补交，触发预警并冻结该客户后续开票资格。",
+      "passEvidence": "发票候补未超过出票日起 30 天",
+      "issueId": null,
+      "desc": "规则「发票候补超期预警」本次无法形成确定结论：缺少事实 acceptanceBusiness.invoiceSupplementOverdue；规则条件无法确定：R48。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R49",
+      "kind": "business",
+      "domain": "贸易背景与交易真实性",
+      "name": "佐证单据日期校验",
+      "rules": [
+        "R49"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "evidence.evidenceDateValid",
+        "op": "==",
+        "threshold": false,
+        "disposal": "转人工复核"
+      },
+      "evidence": "佐证单据日期校验：物流单据日期超出合同签订日至发票开具日区间及3天容差，转人工复核。",
+      "passEvidence": "佐证单据日期在合同签订日至发票开具日区间内（含 3 天容差）",
+      "issueId": null,
+      "desc": "规则「佐证单据日期校验」本次无法形成确定结论：缺少事实 tradeEvidence.evidenceDateValid；规则条件无法确定：R49。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "E01",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金缴存比例校验",
+      "rules": [
+        "R35"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "margin.depositRatio",
+        "pass": {
+          "op": ">=",
+          "value": "business.marginRatio"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "应缴/实缴 {money:margin.requiredAmount} / {money:margin.depositAmount} 元；比例 {pct:margin.depositRatio}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "E02",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金足额到账校验",
+      "rules": [
+        "R35"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "margin.depositAmount",
+        "pass": {
+          "op": ">=",
+          "value": "margin.requiredAmount"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "应缴/实缴 {money:margin.requiredAmount} / {money:margin.depositAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "E03",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金冻结手续校验",
+      "rules": [
+        "R36"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "margin.frozenAmount",
+        "pass": {
+          "op": ">=",
+          "value": "margin.depositAmount"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "冻结金额 {money:margin.frozenAmount} 元；冻结时间 {margin.frozenDate}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "E04",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金专户独立设置校验",
+      "rules": [
+        "R37",
+        "R38"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "保证金专户协议 {margin.agreementNo}；专户独立核算、专款专用",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "E05",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金来源合法性校验",
+      "rules": [
+        "R39",
+        "R50"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "margin_source"
+      },
+      "evidence": "保证金资金来源：{margin.fundSource}；保证金资金链：{marginChain}",
+      "issueId": "F-01",
+      "desc": "保证金资金来源为信贷资金，不符合自有资金要求。",
+      "disposal": "拒绝本次业务，防范信贷资金充当保证金"
+    },
+    {
+      "id": "E06",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金流水临近预警",
+      "rules": [
+        "R43"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "margin_flow_days"
+      },
+      "evidence": "保证金异常流入：{margin.abnormalInflow}；保证金资金链：{marginChain}",
+      "issueId": "W-02",
+      "desc": "保证金到账前3日内出现信贷资金大额流入，存在短期资金腾挪特征。",
+      "disposal": "继续核查上游资金来源及最终付款方（处置意见：转人工复核）"
+    },
+    {
+      "id": "E07",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "低风险业务保证金方式校验",
+      "rules": [
+        "R86"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "保证金方式 {margin.method}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "R85",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "资金快进快出预警",
+      "rules": [
+        "R85"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "margin.quickTransferDays",
+        "op": "<=",
+        "threshold": 3,
+        "disposal": "风险预警"
+      },
+      "evidence": "资金快进快出预警：资金流入后3个工作日内转出超过80%，预警。",
+      "passEvidence": "资金流入后转出天数 {count:margin.quickTransferDays} 天；上限 3 个工作日",
+      "issueId": null,
+      "desc": "规则「资金快进快出预警」本次无法形成确定结论：缺少事实 marginDeposit.quickTransferDays；规则条件无法确定：R85。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R88",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "差额保证金担保品评估",
+      "rules": [
+        "R88"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "business.riskCategory",
+        "op": "==",
+        "threshold": "一般风险",
+        "disposal": "转人工复核"
+      },
+      "evidence": "差额保证金担保品评估：一般风险业务采用差额保证金，需纳入担保品评估，转人工复核。",
+      "passEvidence": "业务风险类别 {business.riskCategory}；保证金方式 {margin.method}",
+      "issueId": null,
+      "desc": "规则「差额保证金担保品评估」本次无法形成确定结论：缺少事实 acceptanceBusiness.riskCategory；规则条件无法确定：R88。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R40",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金来源于信贷资金拒绝",
+      "rules": [
+        "R40"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "margin.fundSource",
+        "op": "==",
+        "threshold": "信贷资金",
+        "disposal": "审核拒绝"
+      },
+      "evidence": "保证金来源为信贷资金时直接拒绝，因监管要求保证金应为自有资金。",
+      "passEvidence": "保证金资金来源 自有资金，非信贷资金",
+      "issueId": null,
+      "desc": "规则「保证金来源于信贷资金拒绝」本次无法形成确定结论：缺少事实 marginDeposit.fundSource；规则条件无法确定：R40。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R41",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金来源于贴现资金拒绝",
+      "rules": [
+        "R41"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "margin.fundSource",
+        "op": "==",
+        "threshold": "贴现资金",
+        "disposal": "审核拒绝"
+      },
+      "evidence": "保证金来源为贴现资金时直接拒绝，因贴现资金不得用作承兑业务保证金。",
+      "passEvidence": "保证金资金来源 自有资金，非贴现资金",
+      "issueId": null,
+      "desc": "规则「保证金来源于贴现资金拒绝」本次无法形成确定结论：缺少事实 marginDeposit.fundSource；规则条件无法确定：R41。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "R42",
+      "kind": "business",
+      "domain": "保证金与资金来源",
+      "name": "保证金来源于关联方划转转人工复核",
+      "rules": [
+        "R42"
+      ],
+      "check": {
+        "type": "custom",
+        "function": "rule_fact",
+        "fact": "margin.fundSource",
+        "op": "==",
+        "threshold": "关联方划转",
+        "disposal": "转人工复核"
+      },
+      "evidence": "保证金来源为关联方划转时，转人工复核并穿透核查最终资金来源。",
+      "passEvidence": "保证金资金来源 自有资金，非关联方划转",
+      "issueId": null,
+      "desc": "规则「保证金来源于关联方划转转人工复核」本次无法形成确定结论：缺少事实 marginDeposit.fundSource；规则条件无法确定：R42。",
+      "disposal": "补充相关事实或确认规则适用口径后重新审核；确认前不得将该事项判为通过（处置意见：待确认）"
+    },
+    {
+      "id": "F01",
+      "kind": "business",
+      "domain": "担保及到期兑付",
+      "name": "到期付款来源校验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "到期付款来源 {guarantee.repaymentSource}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "F02",
+      "kind": "business",
+      "domain": "担保及到期兑付",
+      "name": "担保方式与覆盖金额校验",
+      "rules": [],
+      "check": {
+        "type": "numeric",
+        "value": "guarantee.coveredAmount",
+        "pass": {
+          "op": ">=",
+          "value": "business.billAmount"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "担保方式 {guarantee.guaranteeType}；担保覆盖金额 {money:guarantee.coveredAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "F03",
+      "kind": "business",
+      "domain": "担保及到期兑付",
+      "name": "担保品权属证明校验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "担保物权属证明 {guarantee.ownershipProof}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "F04",
+      "kind": "business",
+      "domain": "担保及到期兑付",
+      "name": "担保品评估价值校验",
+      "rules": [],
+      "check": {
+        "type": "numeric",
+        "value": "guarantee.appraisedValue",
+        "pass": {
+          "op": ">=",
+          "value": "business.billAmount"
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "担保物评估价值 {money:guarantee.appraisedValue} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "F05",
+      "kind": "business",
+      "domain": "担保及到期兑付",
+      "name": "到期兑付安排校验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "申请书承诺 {business.paymentCommitment}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G01",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "交易对手经营状态校验",
+      "rules": [],
+      "check": {
+        "type": "bool",
+        "value": "counterparty.businessStatus",
+        "passValue": "存续",
+        "failRisk": "high",
+        "disposal": "",
+        "desc": ""
+      },
+      "evidence": "交易对手经营状态 {counterparty.businessStatus}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G02",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "关联关系识别校验",
+      "rules": [],
+      "check": {
+        "type": "numeric",
+        "value": "group.relatedPartyAmount",
+        "pass": {
+          "op": "<=",
+          "value": 0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "关联交易金额 {money:group.relatedPartyAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G03",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "关联交易定价公允性校验",
+      "rules": [
+        "R26"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "关联交易定价证明 {group.fairnessProofNo}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G04",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "关联资金占用校验",
+      "rules": [],
+      "check": {
+        "type": "numeric",
+        "value": "group.relatedFundsOccupation",
+        "pass": {
+          "op": "<=",
+          "value": 0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "关联资金占用 {money:group.relatedFundsOccupation} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G05",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "反洗钱名单筛查",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "反洗钱名单 未命中",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G06",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "并表范围校验",
+      "rules": [
+        "R82"
+      ],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "并表范围 {group.consolidationScope}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "G07",
+      "kind": "business",
+      "domain": "交易对手、关联及反洗钱",
+      "name": "集团客户集中度校验",
+      "rules": [],
+      "check": {
+        "type": "numeric",
+        "value": "group.relatedPartyAmount",
+        "pass": {
+          "op": "<=",
+          "value": 0
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "关联交易金额 {money:group.relatedPartyAmount} 元",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "H01",
+      "kind": "business",
+      "domain": "外部环境与行业",
+      "name": "产能利用率校验",
+      "rules": [
+        "R21"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "industry.capacityUtilization",
+        "pass": {
+          "op": ">=",
+          "value": 0.7
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "产能利用率 {pct:industry.capacityUtilization}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "H02",
+      "kind": "business",
+      "domain": "外部环境与行业",
+      "name": "产销率校验",
+      "rules": [
+        "R21"
+      ],
+      "check": {
+        "type": "numeric",
+        "value": "industry.salesRate",
+        "pass": {
+          "op": ">=",
+          "value": 0.95
+        },
+        "failRisk": "high",
+        "warnRisk": "medium"
+      },
+      "evidence": "产销率 {pct:industry.salesRate}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "H03",
+      "kind": "business",
+      "domain": "外部环境与行业",
+      "name": "信用利差与CDS校验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "CDS 数据 {customer.cdsData}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "H04",
+      "kind": "business",
+      "domain": "外部环境与行业",
+      "name": "公开信息来源核验",
+      "rules": [],
+      "check": {
+        "type": "always",
+        "result": "pass"
+      },
+      "evidence": "信息来源 {customer.sourceType}；查询日期 {customer.sourceQueryDate}",
+      "issueId": null,
+      "desc": "",
+      "disposal": ""
+    },
+    {
+      "id": "AD01",
+      "kind": "approval",
+      "domain": "审批决策",
+      "name": "拒绝准入",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "approval_reject"
+      },
+      "evidence": "",
+      "issueId": null,
+      "desc": "",
+      "disposal": "拒绝本次业务"
+    },
+    {
+      "id": "AD02",
+      "kind": "approval",
+      "domain": "审批决策",
+      "name": "退回补件",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "approval_return"
+      },
+      "evidence": "",
+      "issueId": null,
+      "desc": "",
+      "disposal": "按材料清单补齐影像件后重新提交"
+    },
+    {
+      "id": "AD03",
+      "kind": "approval",
+      "domain": "审批决策",
+      "name": "转人工复核",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "approval_manual"
+      },
+      "evidence": "",
+      "issueId": null,
+      "desc": "",
+      "disposal": "转人工复核"
+    },
+    {
+      "id": "AD04",
+      "kind": "approval",
+      "domain": "审批决策",
+      "name": "风险预警",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "approval_warn"
+      },
+      "evidence": "",
+      "issueId": null,
+      "desc": "",
+      "disposal": "风险预警"
+    },
+    {
+      "id": "AD05",
+      "kind": "approval",
+      "domain": "审批决策",
+      "name": "放行出票",
+      "rules": [],
+      "check": {
+        "type": "custom",
+        "function": "approval_pass"
+      },
+      "evidence": "",
+      "issueId": null,
+      "desc": "",
+      "disposal": "放行出票"
+    }
+  ]
+}

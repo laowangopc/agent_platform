@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uap:analytics:1.0.0",
+  "title": "Governed analytics query contract",
+  "description": "Input schemas. Server performs current authorization, immutable package/snapshot binding, metadata validation and bounded deterministic execution. Decimal filter inputs may use plain decimal strings; decimal result cells use exact-decimal-string-v1. All filters use AND. There is no arbitrary SQL or expression execution.",
+  "$ref": "#/$defs/query",
+  "$defs": {
+    "field": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(\\$id|[A-Za-z0-9_](?:[A-Za-z0-9_-]|\\\\\\.){0,119})(?:\\.(\\$id|[A-Za-z0-9_](?:[A-Za-z0-9_-]|\\\\\\.){0,119})){0,3}$",
+      "description": "A dot separates relationships; a literal dot in a field name is escaped as \\. . Catalog names already contain the required escaping."
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "objectType": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 30
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "$ref": "#/$defs/field"
+              },
+              "op": {
+                "enum": [
+                  "eq",
+                  "ne",
+                  "gt",
+                  "gte",
+                  "lt",
+                  "lte",
+                  "contains",
+                  "startsWith",
+                  "in",
+                  "isNull",
+                  "isNotNull"
+                ]
+              },
+              "value": {},
+              "parameter": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+              }
+            },
+            "required": [
+              "field",
+              "op"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        },
+        "parameters": {
+          "type": "object",
+          "maxProperties": 20
+        },
+        "groupBy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 5
+        },
+        "aggregates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "pattern": "^[A-Za-z$][A-Za-z0-9_.:@$-]{0,199}$"
+              },
+              "operation": {
+                "enum": [
+                  "count",
+                  "sum",
+                  "avg",
+                  "min",
+                  "max"
+                ]
+              },
+              "field": {
+                "$ref": "#/$defs/field"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "alias",
+              "operation"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        },
+        "metricRefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+              },
+              "version": {
+                "type": "string",
+                "maxLength": 40,
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "id",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 10
+        },
+        "orderBy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "direction": {
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            },
+            "required": [
+              "field"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 5
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "snapshotId",
+        "objectType"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "packageId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "packageVersion": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "objectType": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "aggregation": {
+          "enum": [
+            "count",
+            "sum",
+            "avg",
+            "min",
+            "max"
+          ]
+        },
+        "field": {
+          "$ref": "#/$defs/field"
+        },
+        "allowedDimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name",
+        "packageId",
+        "packageVersion",
+        "objectType",
+        "aggregation"
+      ],
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "visibility": {
+          "enum": [
+            "PRIVATE",
+            "TENANT"
+          ]
+        },
+        "query": {
+          "$ref": "#/$defs/query"
+        },
+        "parameterDefinitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "date"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "defaultValue": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "name",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "date"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "defaultValue": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-limits": {
+    "relationshipHops": 3,
+    "resultRows": 1000,
+    "sourceRows": 10000,
+    "snapshotObjects": 50000,
+    "groups": 10000
+  },
+  "x-card-execution": {
+    "allowedOverrides": [
+      "parameters",
+      "offset",
+      "limit"
+    ],
+    "immutableBindings": [
+      "query.snapshotId",
+      "query.metricRefs"
+    ],
+    "readScope": "current-grants-intersection",
+    "sharedResultsCached": false,
+    "parameterInFilters": "IN with scalar parameters is rejected when saving"
+  },
+  "x-storage": {
+    "metricUpdate": "PUT {expectedRevision,definition}",
+    "cardUpdate": "PUT {expectedRevision,definition}",
+    "publishedMetricImmutable": true,
+    "cardOwner": "server-identity"
+  },
+  "x-calculation-policy": {
+    "missing": "excluded from field aggregates; all-missing sum/avg/min/max remain null; count is zero",
+    "sumMinMax": "exact",
+    "numericCells": "plain decimal strings",
+    "average": "DECIMAL128, 34 significant digits"
+  }
+}

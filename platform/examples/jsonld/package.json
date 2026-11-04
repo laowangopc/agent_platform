@@ -1,0 +1,96 @@
+{
+  "id": "semantic-exchange-demo",
+  "version": "1.0.0",
+  "name": "通用语义交换示例（合成数据）",
+  "classification": "SYNTHETIC_EXAMPLE",
+  "ontology": {
+    "turtle": "@prefix ex: <urn:exchange:> . @prefix owl: <http://www.w3.org/2002/07/owl#> . ex:Party a owl:Class . ex:Record a owl:Class . ex:name a owl:DatatypeProperty . ex:owner a owl:ObjectProperty . ex:amount a owl:DatatypeProperty . ex:currency a owl:DatatypeProperty . ex:asOf a owl:DatatypeProperty .",
+    "shapes": "@prefix ex: <urn:exchange:> . @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . ex:RecordShape a sh:NodeShape ; sh:targetClass ex:Record ; sh:property [ sh:path ex:amount ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:minInclusive 0 ] ."
+  },
+  "objectTypes": [
+    {
+      "id": "Party",
+      "name": "业务主体",
+      "classIri": "urn:exchange:Party",
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "propertyIri": "urn:exchange:name",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Record",
+      "name": "业务记录",
+      "classIri": "urn:exchange:Record",
+      "fields": [
+        {
+          "name": "owner",
+          "label": "所属主体",
+          "propertyIri": "urn:exchange:owner",
+          "type": "string",
+          "refType": "Party",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "label": "金额",
+          "propertyIri": "urn:exchange:amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "label": "币种",
+          "propertyIri": "urn:exchange:currency",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "asOf",
+          "label": "业务日期（ISO 文本）",
+          "propertyIri": "urn:exchange:asOf",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "rules": [],
+  "skills": [],
+  "agents": [],
+  "jsonLdContexts": [
+    {
+      "id": "exchange-objects",
+      "version": "1.0.0",
+      "digest": "b53493c12c53940e7078ba0f7136ed33289d938a57a0d7c3ec1200ad1bd5fbf6",
+      "context": {
+        "id": "@id",
+        "type": "@type",
+        "Party": "urn:exchange:Party",
+        "Record": "urn:exchange:Record",
+        "name": "urn:exchange:name",
+        "owner": {
+          "@id": "urn:exchange:owner",
+          "@type": "@id"
+        },
+        "amount": {
+          "@id": "urn:exchange:amount",
+          "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "currency": "urn:exchange:currency",
+        "asOf": {
+          "@id": "urn:exchange:asOf",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      }
+    }
+  ],
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "JSON-LD 功能验证合成数据"
+  }
+}

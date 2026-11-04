@@ -1,0 +1,13 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY semantic/pom.xml ./pom.xml
+COPY semantic/src ./src
+RUN mvn -B -ntp package -DskipTests
+FROM eclipse-temurin:21.0.9_10-jre-jammy
+RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/semantic && chown -R 10001:10001 /var/lib/uap
+WORKDIR /app
+COPY --from=build /build/target/semantic-service-1.0.0.jar /app/semantic.jar
+USER 10001:10001
+ENV UAP_SEMANTIC_HOST=0.0.0.0 UAP_SEMANTIC_DATA=/var/lib/uap/semantic
+EXPOSE 8091
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=20", "-Dfile.encoding=UTF-8", "-jar", "/app/semantic.jar"]

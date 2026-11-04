@@ -1,0 +1,80 @@
+# Requires Docker Compose 2.24.4+ for !reset. Certificates stay outside this tree.
+services:
+  studio:
+    ports: !reset []
+  keycloak:
+    command: [start, --import-realm]
+    ports: !reset []
+    environment:
+      KC_HOSTNAME: ${UAP_PUBLIC_IDENTITY_URL:?required}
+      KC_HOSTNAME_STRICT: 'true'
+      KC_HTTP_ENABLED: 'true'
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: ${UAP_GATEWAY_IP:-172.30.240.2}
+  temporal-ui:
+    ports: !reset []
+  minio:
+    ports: !reset []
+  gateway:
+    image: nginx:1.28.0-alpine
+    user: '101:101'
+    entrypoint: [sh, /etc/uap/tls-entrypoint.sh]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+      - /var/cache/nginx:size=64m
+      - /var/run:size=8m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    ports:
+      - '${UAP_HTTPS_BIND_IP:-127.0.0.1}:${UAP_HTTPS_PORT:-443}:8443'
+    environment:
+      UAP_STUDIO_HOSTNAME: ${UAP_STUDIO_HOSTNAME:?required}
+      UAP_IDENTITY_HOSTNAME: ${UAP_IDENTITY_HOSTNAME:?required}
+      UAP_HTTPS_PORT: ${UAP_HTTPS_PORT:-443}
+    volumes:
+      - type: bind
+        source: ./tls-entrypoint.sh
+        target: /etc/uap/tls-entrypoint.sh
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./nginx.production.conf.template
+        target: /etc/uap/nginx.production.conf.template
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${UAP_STUDIO_TLS_CERT_FILE:?required}
+        target: /etc/uap/tls/studio.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${UAP_STUDIO_TLS_KEY_FILE:?required}
+        target: /etc/uap/tls/studio.key
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${UAP_IDENTITY_TLS_CERT_FILE:?required}
+        target: /etc/uap/tls/identity.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${UAP_IDENTITY_TLS_KEY_FILE:?required}
+        target: /etc/uap/tls/identity.key
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      studio: {condition: service_started}
+      keycloak: {condition: service_healthy}
+    networks:
+      backend:
+        ipv4_address: ${UAP_GATEWAY_IP:-172.30.240.2}
+      ingress: {}
+networks:
+  backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${UAP_BACKEND_SUBNET:-172.30.240.0/24}
+  ingress: {}

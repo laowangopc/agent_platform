@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/CapabilitySpec.schema.json",
+  "title": "CapabilitySpec",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "adapter": {
+      "type": "string"
+    },
+    "effect": {
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "approvalPolicy": {
+      "enum": [
+        "none",
+        "human",
+        "automatic"
+      ]
+    },
+    "inputSchema": {
+      "type": [
+        "object",
+        "boolean"
+      ]
+    },
+    "outputSchema": {
+      "type": [
+        "object",
+        "boolean"
+      ]
+    },
+    "tenants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedHosts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "timeoutSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 300
+    },
+    "idempotency": {
+      "enum": [
+        "required",
+        "read_only"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "configDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "connectionId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "connectionRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "sourceMode": {
+      "enum": [
+        "mock",
+        "live",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "dataVersion": {
+      "type": "string"
+    },
+    "requiresChangeControl": {
+      "type": "boolean"
+    },
+    "writeGuarantees": {
+      "type": "object",
+      "properties": {
+        "atomicVersionCheck": {
+          "type": "boolean"
+        },
+        "idempotency": {
+          "type": "boolean"
+        },
+        "effectQuery": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "operationSpec": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+        },
+        "administratorVerified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method",
+        "effect",
+        "operationId",
+        "administratorVerified"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "adapter",
+    "effect"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "effect": {
+            "const": "write"
+          }
+        },
+        "required": [
+          "effect"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approvalPolicy": {
+            "enum": [
+              "human",
+              "automatic"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

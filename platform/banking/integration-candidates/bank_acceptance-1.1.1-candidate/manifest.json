@@ -1,0 +1,86 @@
+{
+  "version": "1.1.1-candidate",
+  "status": "SOURCE_CANDIDATE_UNTESTED",
+  "businessApproval": "NOT_ASSERTED",
+  "counts": {
+    "rules": 88,
+    "functions": 14
+  },
+  "files": [
+    {
+      "path": "integration_adapter.json",
+      "sha256": "31a605d74db36769b8a46246138df2cddbc640124751f71e8b7026d09d8799ec",
+      "bytes": 17145
+    },
+    {
+      "path": "ontology/bank_acceptance/metadata/ontology_info.json",
+      "sha256": "222cb6d7e42b5eb81fb1676bec6030304bc6096caef210cdfb88d42fed336fe8",
+      "bytes": 4015
+    },
+    {
+      "path": "ontology/bank_acceptance/rules/action_def.json",
+      "sha256": "cdd4d9950057a9025a13dd0242d3acc6e03f4e7dbae97100a8be598566d170bd",
+      "bytes": 9423
+    },
+    {
+      "path": "ontology/bank_acceptance/rules/function_mappings.json",
+      "sha256": "809e1d45b1f862d5f1dea270d021f26ac042c45716610771c4e6e2207ac1065a",
+      "bytes": 9787
+    },
+    {
+      "path": "ontology/bank_acceptance/rules/functions.json",
+      "sha256": "49c5a4173cbf378676efcb78b141436457b813610f7b79ba2ff3af9a8d29b2b0",
+      "bytes": 17965
+    },
+    {
+      "path": "ontology/bank_acceptance/rules/rule_clauses.json",
+      "sha256": "ddef6a85acc152753c5db8e23153b9b587a1e699d4ab0b497d2e3b43fbec2a0c",
+      "bytes": 156102
+    },
+    {
+      "path": "ontology/bank_acceptance/schema/ontology_schema.json",
+      "sha256": "7a21e2f546cc519e96b4d474e8c7ad99dca049726a520fe38afb17c0dd788eae",
+      "bytes": 66332
+    },
+    {
+      "path": "ontology/registry.json",
+      "sha256": "2df0f083fe349158ac32104b49dbc7a0edd07937d6c2d19051104e9cc67e75e3",
+      "bytes": 865
+    },
+    {
+      "path": "provenance/original-change-log.json",
+      "sha256": "1873ca7f5d96f3733f53f0b65e61d6598d23ba4687084aba164d2b1f945b0fd0",
+      "bytes": 2717
+    },
+    {
+      "path": "provenance/original-functions.json",
+      "sha256": "49c5a4173cbf378676efcb78b141436457b813610f7b79ba2ff3af9a8d29b2b0",
+      "bytes": 17965
+    },
+    {
+      "path": "provenance/original-README.md",
+      "sha256": "4d0023c56059b19e34efe007b3d73bdd2308eb2a3ba9ad4adde365239a59ec70",
+      "bytes": 2764
+    },
+    {
+      "path": "provenance/original-rule_clauses.json",
+      "sha256": "1454beae2699603b401007ca8fcd2bad554d9d4ef01bc2dae215b12988d427cb",
+      "bytes": 148306
+    },
+    {
+      "path": "README.md",
+      "sha256": "a9f890c1b6acc428fa35bce9769e8cb9091c06360439634902838e9522105f18",
+      "bytes": 457
+    },
+    {
+      "path": "sources/低风险银承汇票判定口径补充.md",
+      "sha256": "85563e457412f1c597bac9d59f2d656d7d91e9f615cc4360ef77e4429f07ccec",
+      "bytes": 5739
+    },
+    {
+      "path": "sources/低风险银承汇票实务口径梳理.md",
+      "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+      "bytes": 5668
+    }
+  ]
+}

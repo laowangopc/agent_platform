@@ -1,0 +1,33 @@
+ontologyId: bank_acceptance
+ontologyName: 银承汇票低风险准入
+ontologyVersion: v1.1.1-candidate
+versionPolicy: pinned
+status: candidate
+dataSource:
+  lookup: data_api
+  businessData:
+    lookup: explicit-frozen-connection
+    tokenEnv: MVP_MANAGED_TOKEN
+    credentialFallback: false
+  schema:
+    env: BANK_ACCEPTANCE_SCHEMA
+    pattern: ontologys/run-*/ontology/bank_acceptance/schema/ontology_schema.json
+  rules:
+    env: BANK_ACCEPTANCE_RULES
+    pattern: ontologys/run-*/ontology/bank_acceptance/rules/rule_clauses.json
+  actionDef:
+    pattern: ontologys/run-*/ontology/bank_acceptance/rules/action_def.json
+  functions:
+    pattern: ontologys/run-*/ontology/bank_acceptance/rules/functions.json
+checkitems: references/checkitems.json
+ruleCount: 88
+checkItemCount: 88
+allowedQueries:
+- local_snapshot
+allowedRuleIds: all
+allowReasoning: false
+requireEvidence: true
+unresolved:
+- 候选尚未业务审核/测试；必须显式导入固定本体版本。
+- 必须配置真实业务HTTP响应到TBox原始事实的ontologyFactMapping；没有映射或事实不全保持PARTIAL。
+executionMode: rules

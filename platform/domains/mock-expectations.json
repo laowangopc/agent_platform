@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0",
+  "classification": "SYNTHETIC_MOCK_SYNC_EXPECTATIONS",
+  "expectationMethod": "Independent banking fixture oracle; declared complete cross-industry baseline. No runtime results are copied into expectations.",
+  "applications": {
+    "bank-corporate-account": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "bank-credit-exposure": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "fail",
+        "time-consistent": "fail",
+        "source-complete": "pass",
+        "drawn-limit": "unknown",
+        "guarantee-positive": "unknown",
+        "exposure-limit": "unknown",
+        "no-double-count": "pass"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "bank-credit-materials": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "enterprise-proof": "pass",
+        "person-proof": "pass",
+        "finance-period": "pass",
+        "finance-balanced": "pass",
+        "guarantee-subject": "pass",
+        "guarantee-rights": "pass",
+        "material-current": "pass",
+        "conflict-resolved": "pass"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "bank-knowledge": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "source-located": "unknown",
+        "reviewed-claim": "unknown",
+        "scope-applicable": "unknown",
+        "time-current": "unknown",
+        "candidate-isolated": "pass",
+        "gap-explicit": "unknown",
+        "rights-known": "unknown",
+        "term-distinct": "unknown"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "bank-sme-presign": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "approved-offer": "unknown",
+        "parties-match": "pass",
+        "loan-elements": "pass",
+        "guarantee-clauses": "unknown",
+        "professional-review": "unknown",
+        "rectification-closed": "unknown",
+        "presign-decision": "unknown",
+        "no-sign-disburse": "pass"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "bank-wealth-suitability": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "assessment-current": "pass",
+        "product-current": "pass",
+        "risk-match": "pass",
+        "investor-type": "pass",
+        "liquidity-match": "pass",
+        "disclosure-provided": "pass",
+        "template-current": "pass",
+        "no-trade": "pass"
+      },
+      "requiredSkillIds": [
+        "business-completeness"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "read",
+        "result",
+        "done"
+      ]
+    },
+    "manufacturing": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "requiredSkillIds": [
+        "assess-domain"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "rules",
+        "result",
+        "done"
+      ]
+    },
+    "human-resources": {
+      "version": "1.1.0",
+      "inputs": {},
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "requiredSkillIds": [
+        "assess-domain"
+      ],
+      "requiredStepIds": [
+        "fields",
+        "rules",
+        "result",
+        "done"
+      ]
+    }
+  }
+}

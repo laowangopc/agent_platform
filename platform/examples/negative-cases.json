@@ -1,0 +1,45 @@
+{
+  "classification": "SYNTHETIC_NEGATIVE_CASES",
+  "cases": [
+    {
+      "id": "invalid-reference",
+      "description": "Package agent refers to an absent skill; import must return 400"
+    },
+    {
+      "id": "missing-required-object-field",
+      "description": "Object lacks declared required field; mutation must return 400"
+    },
+    {
+      "id": "stale-object-revision",
+      "description": "Concurrent update with stale expectedVersion must return 409"
+    },
+    {
+      "id": "cross-tenant-read",
+      "description": "Other tenant cannot read package, snapshot, run or artifact"
+    },
+    {
+      "id": "inconsistent-ontology",
+      "description": "Inconsistent snapshot must remain INVALID and cannot create a completed run"
+    },
+    {
+      "id": "missing-model-route",
+      "description": "model mode without configured model fails and creates no report"
+    },
+    {
+      "id": "approval-required",
+      "description": "Human or action requiresApproval policy blocks execution until recorded approval"
+    },
+    {
+      "id": "external-action-not-configured",
+      "description": "Absent action adapter must be NOT_RUN or explicit failure, never action success"
+    },
+    {
+      "id": "external-sparql-service",
+      "description": "SPARQL SERVICE and mutation are denied"
+    },
+    {
+      "id": "missing-decision-input",
+      "description": "Missing FEEL input returns unknown, never pass"
+    }
+  ]
+}

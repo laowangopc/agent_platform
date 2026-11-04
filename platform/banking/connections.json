@@ -1,0 +1,629 @@
+{
+  "connections": [
+    {
+      "id": "bank-customers-mock",
+      "name": "银行 Mock 统一业务快照 / customers",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/customers",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-accounts-mock",
+      "name": "银行 Mock 统一业务快照 / accounts",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/accounts",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-facilities-mock",
+      "name": "银行 Mock 统一业务快照 / facilities",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/facilities",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-products-mock",
+      "name": "银行 Mock 统一业务快照 / products",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/products",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-rates-mock",
+      "name": "银行 Mock 统一业务快照 / rates",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/rates",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-documents-mock",
+      "name": "银行 Mock 统一业务快照 / documents",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/documents",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-transactions-mock",
+      "name": "银行 Mock 统一业务快照 / transactions",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/transactions",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-relationships-mock",
+      "name": "银行 Mock 统一业务快照 / relationships",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/relationships",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-collaterals-mock",
+      "name": "银行 Mock 统一业务快照 / collaterals",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/collaterals",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-kyc_reviews-mock",
+      "name": "银行 Mock 统一业务快照 / kyc_reviews",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/kyc_reviews",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-business_events-mock",
+      "name": "银行 Mock 统一业务快照 / business_events",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "rows",
+            "sourceMode"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/business_events",
+        "requestFields": [
+          "id",
+          "customerId"
+        ]
+      }
+    },
+    {
+      "id": "bank-effect-query-mock",
+      "name": "银行合成变更效果对账",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "read",
+        "method": "GET",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "status",
+            "sourceMode"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "APPLIED",
+                "NOT_FOUND"
+              ]
+            },
+            "sourceMode": {
+              "const": "mock"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/effects",
+        "requestFields": [
+          "idempotencyKey"
+        ]
+      }
+    },
+    {
+      "id": "bank-customer-update-mock",
+      "name": "银行合成客户资料受控变更",
+      "adapter": "http",
+      "scope": "shared",
+      "config": {
+        "sourceMode": "mock",
+        "provider": "banking-mock",
+        "dataVersion": "1.0.0",
+        "tenants": [
+          "__TENANT__"
+        ],
+        "allowedHosts": [
+          "__MOCK_HOST__"
+        ],
+        "timeoutSeconds": 3,
+        "effect": "write",
+        "method": "POST",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "receiptId",
+            "status",
+            "sourceMode",
+            "previousSourceVersion",
+            "sourceVersion",
+            "changeRequestId",
+            "templateDigest",
+            "approvalDigest",
+            "idempotencyKey"
+          ],
+          "properties": {
+            "status": {
+              "const": "APPLIED"
+            },
+            "sourceMode": {
+              "const": "mock"
+            },
+            "receiptId": {
+              "type": "string"
+            }
+          }
+        },
+        "url": "__MOCK_BASE_URL__/v1/customer-updates",
+        "idempotency": "required",
+        "requestFields": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest",
+          "expectedRevision"
+        ],
+        "approvalPolicy": "human",
+        "requiresChangeControl": true,
+        "writeGuarantees": {
+          "atomicVersionCheck": true,
+          "idempotency": true,
+          "effectQuery": true
+        },
+        "operationSpec": {
+          "method": "POST",
+          "effect": "write",
+          "administratorVerified": true,
+          "operationId": "syntheticCustomerUpdate"
+        }
+      }
+    }
+  ],
+  "sourceMode": "mock",
+  "credentialEnvironment": "BANKING_MOCK_TOKEN"
+}

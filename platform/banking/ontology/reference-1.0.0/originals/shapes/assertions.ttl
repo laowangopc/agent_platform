@@ -1,0 +1,51 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cb:AssertionShape a sh:NodeShape ;
+  sh:targetClass cb:Assertion ;
+  sh:property [ sh:path cb:assertedSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path cb:assertedPredicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path cb:assertedObject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path cb:sourceDocument ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class cb:SourceDocumentVersion ] ;
+  sh:property [ sh:path cb:sourceLocator ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:quote ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:scope ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:technicalStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:temporalStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:rightsStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:generatedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path cb:sourceGraph ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:sparql [
+    sh:message "changeMonth只能为YYYY-MM字符串；不能把月份精度补成具体日期。"@zh ;
+    sh:select """PREFIX cb: <urn:china-banking:core:>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this WHERE {
+        $this cb:assertedPredicate cb:changeMonth ; cb:assertedObject ?month .
+        FILTER (!isLiteral(?month) || datatype(?month) != xsd:string || !regex(str(?month), "^[0-9]{4}-(0[1-9]|1[0-2])$"))
+      }"""
+  ] ;
+  sh:sparql [
+    sh:message "changeMonth声明必须明确factualTimePrecision为month。"@zh ;
+    sh:select """PREFIX cb: <urn:china-banking:core:>
+      SELECT $this WHERE {
+        $this cb:assertedPredicate cb:changeMonth .
+        FILTER NOT EXISTS { $this cb:factualTimePrecision "month" }
+      }"""
+  ] .
+
+cb:ReleasedAssertionShape a sh:NodeShape ;
+  sh:targetClass cb:ReleasedAssertion ;
+  sh:property [ sh:path cb:reviewStatus ; sh:hasValue "business_approved" ] .
+
+cb:SourceDocumentVersionShape a sh:NodeShape ;
+  sh:targetClass cb:SourceDocumentVersion ;
+  sh:property [ sh:path cb:sourceUrl ; sh:minCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+  sh:property [ sh:path cb:localPath ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:rawPath ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:bodySha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-fA-F]{64}$" ] ;
+  sh:property [ sh:path cb:rawSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-fA-F]{64}$" ] ;
+  sh:property [ sh:path cb:acquiredAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path cb:publicationStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:publishedAt ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:gYear ] ) ] .

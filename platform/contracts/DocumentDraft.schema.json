@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/DocumentDraft.schema.json",
+  "title": "DocumentDraft",
+  "type": "object",
+  "properties": {
+    "templateId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "templateVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "draftText": {
+      "type": "string"
+    },
+    "draftHtml": {
+      "type": "string"
+    },
+    "status": {
+      "const": "DRAFT_ONLY"
+    },
+    "signable": {
+      "const": false
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "missingFields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+      },
+      "uniqueItems": true
+    },
+    "templateDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inputDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshotDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bindingDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "draftDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshotId": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "packageVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "sourceMode": {
+      "enum": [
+        "mock",
+        "live",
+        "mixed",
+        "unknown"
+      ]
+    }
+  },
+  "required": [
+    "templateId",
+    "templateVersion",
+    "draftText",
+    "draftHtml",
+    "status",
+    "signable",
+    "complete",
+    "missingFields",
+    "templateDigest",
+    "inputDigest",
+    "snapshotDigest",
+    "bindingDigest",
+    "draftDigest",
+    "snapshotId",
+    "runId",
+    "packageId",
+    "packageVersion",
+    "citations",
+    "sourceMode"
+  ],
+  "additionalProperties": false
+}

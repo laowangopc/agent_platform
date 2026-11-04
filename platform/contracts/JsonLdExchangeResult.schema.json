@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/JsonLdExchangeResult.schema.json",
+  "title": "JsonLdExchangeResult",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "documentDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "contextDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "tripleCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "manifestDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "document",
+    "documentDigest",
+    "contextDigest",
+    "tripleCount",
+    "manifest",
+    "manifestDigest"
+  ],
+  "additionalProperties": false
+}

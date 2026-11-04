@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/EvidenceResult.schema.json",
+  "title": "EvidenceResult",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "context": {
+      "$ref": "https://uap.local/schema/ExecutionContext.schema.json"
+    },
+    "packageDigest": {
+      "type": "string"
+    },
+    "snapshotDigest": {
+      "type": "string"
+    },
+    "snapshotId": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "value": {},
+          "reason": {
+            "type": "string"
+          },
+          "engine": {}
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "decisionEngines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modelRoute": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actionExecution": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resultDigest": {
+      "type": "string"
+    },
+    "sourceMode": {
+      "enum": [
+        "mock",
+        "live",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "resolvedDomainProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "definition": {
+            "type": "object",
+            "properties": {
+              "standards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sourceUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2000
+                    },
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "reviewStatus": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "serviceDomains": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "ownerTeam": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "ownerTeam"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "serviceDomainId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "capabilityId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "effect": {
+                      "enum": [
+                        "read",
+                        "write"
+                      ]
+                    },
+                    "inputSchema": {
+                      "type": [
+                        "object",
+                        "boolean"
+                      ]
+                    },
+                    "outputSchema": {
+                      "type": [
+                        "object",
+                        "boolean"
+                      ]
+                    },
+                    "preconditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "idempotency": {
+                      "type": "string"
+                    },
+                    "evidenceRequirements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "standardMappings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "serviceDomainId",
+                    "capabilityId",
+                    "effect",
+                    "inputSchema",
+                    "outputSchema"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "serviceDomains",
+              "operations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "digest",
+          "definition"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resolvedSemanticMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "definition": {
+            "type": "object",
+            "properties": {
+              "standards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sourceUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2000
+                    },
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "reviewStatus": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "mappings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                    },
+                    "sourceIri": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2000
+                    },
+                    "targetIri": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2000
+                    },
+                    "relation": {
+                      "enum": [
+                        "equivalent",
+                        "broader",
+                        "narrower",
+                        "related"
+                      ]
+                    },
+                    "reviewStatus": {
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected"
+                      ]
+                    },
+                    "source": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sourceIri",
+                    "targetIri",
+                    "relation",
+                    "reviewStatus"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "mappings"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "digest",
+          "definition"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assemblyManifest": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "skillExecution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "context",
+    "packageDigest",
+    "snapshotId"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,96 @@
+{
+ "schemaVersion": "1.0.0",
+ "changes": [
+  {
+   "suggestionId": "AS-1",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "保留 R5、R6，R5 priority=10，R6 priority=0，RG-2 改为 priority-override"
+  },
+  {
+   "suggestionId": "AS-2",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "保留 R7、R8，R7 priority=10，R8 priority=0，RG-3 改为 additive 顺序组"
+  },
+  {
+   "suggestionId": "AS-3",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "保留 R39、R43，删除 R40、R41、R42，RG-8 改为保证金预警组"
+  },
+  {
+   "suggestionId": "AS-4",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "R16 参数保持 65"
+  },
+  {
+   "suggestionId": "AS-5",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "R35 保持全额口径，不新增比例下限规则"
+  },
+  {
+   "suggestionId": "AS-6",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T14:45:00+00:00",
+   "detail": "R15 保持现状"
+  },
+  {
+   "suggestionId": "AS-7",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T15:05:00+00:00",
+   "detail": "新增 acceptanceBusiness.riskCategory（低风险/一般风险）、marginMethod（全额保证金/全额质押/差额保证金），新增 R86、R87、R88 规则"
+  },
+  {
+   "suggestionId": "MS-1",
+   "decision": "reject",
+   "result": "rejected",
+   "appliedAt": "2026-10-28T15:20:00+00:00",
+   "detail": "保留两条材料要件，未做合并"
+  },
+  {
+   "suggestionId": "MS-2",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T15:20:00+00:00",
+   "detail": "确认 R17 单条规则，规则集未变更"
+  },
+  {
+   "suggestionId": "MS-3",
+   "decision": "accept",
+   "result": "applied",
+   "appliedAt": "2026-10-28T15:20:00+00:00",
+   "detail": "确认六条底线原则复用既有规则，规则集未新增"
+  },
+  {
+   "suggestionId": "GM-L-0001",
+   "decision": "reject",
+   "result": "rejected",
+   "appliedAt": "2026-10-28T15:26:00+00:00",
+   "detail": "保留两条角色链接，模型未变更"
+  },
+  {
+   "suggestionId": "GM-L-0002",
+   "decision": "reject",
+   "result": "rejected",
+   "appliedAt": "2026-10-28T15:26:00+00:00",
+   "detail": "保留两条角色链接，模型未变更"
+  },
+  {
+   "suggestionId": "GM-L-0003",
+   "decision": "reject",
+   "result": "rejected",
+   "appliedAt": "2026-10-28T15:26:00+00:00",
+   "detail": "保留两条角色链接，模型未变更"
+  }
+ ]
+}

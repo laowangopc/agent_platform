@@ -1,0 +1,1 @@
+SELECT DISTINCT ?security ?loan WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { ?security <urn:china-banking:core:securesObligation> ?loan . } }

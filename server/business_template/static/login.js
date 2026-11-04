@@ -1,0 +1,4 @@
+'use strict';
+fetch('/api/public/instance').then(r=>r.json()).then(c=>{document.querySelector('#loginTitle').textContent=c.title;document.title='登录 · '+c.title;});
+document.querySelector('#showPassword').addEventListener('change',e=>{document.querySelector('[name=password]').type=e.target.checked?'text':'password';});
+document.querySelector('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button'),error=document.querySelector('#loginError');button.disabled=true;error.textContent='';try{const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const data=await response.json();if(!response.ok)throw Error(data.detail||'登录失败');location.assign('/business');}catch(exc){error.textContent=exc.message;}finally{button.disabled=false;}});

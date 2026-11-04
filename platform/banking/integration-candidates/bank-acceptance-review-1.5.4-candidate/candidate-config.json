@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "integration-skill-adapter-v1",
+  "name": "bank_acceptance_review",
+  "displayName": "银承审核候选1.5.4",
+  "entry": "scripts/generate_report.py",
+  "adapter": "bank-acceptance-family-v1",
+  "trusted": false,
+  "status": "DRAFT",
+  "requires": [],
+  "ontologyMode": "pinned",
+  "ontologyBinding": {
+    "id": "bank_acceptance",
+    "version": "SELECT_EXPLICIT_IMPORTED_LIBRARY_VERSION",
+    "executionMode": "rules"
+  },
+  "ontologyFactMapping": {},
+  "requiresBusinessFactMapping": true,
+  "ontologyResponseAdapter": "bank-acceptance-customer-v1",
+  "ontologyRevisionHeader": "X-Application-Revision",
+  "ontologySelection": {},
+  "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "businessApproval": "NOT_ASSERTED"
+}

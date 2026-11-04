@@ -1,0 +1,12 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY core/pom.xml ./pom.xml
+COPY core/src ./src
+RUN mvn -B -ntp package -DskipTests
+FROM eclipse-temurin:21.0.9_10-jre-jammy
+RUN useradd --uid 10001 --create-home uap
+WORKDIR /app
+COPY --from=build /build/target/core-1.0.0.jar /app/core.jar
+USER 10001:10001
+EXPOSE 8088
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]

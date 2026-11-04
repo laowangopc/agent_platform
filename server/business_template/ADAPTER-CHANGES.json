@@ -1,0 +1,41 @@
+{
+  "changes": [
+    {
+      "path": "bank_core/adapter.py",
+      "originalSha256": "3021cc5ad078e2aca7e55753e465f6b016e5cf8368636e331bb1f35d2312ca24",
+      "actualSha256": "35bee0ae32ac61ac24cfca909d6efbd5519804b96ab8e45066119d53d37f08a4"
+    },
+    {
+      "path": "bank_core/agent_chat.py",
+      "originalSha256": "944095830d9bdf3caa4c420e3403d9e5ebc4f9bbf40da0a2f6f87d190d6b5c5d",
+      "actualSha256": "2e4f56649e10ee96d12ac36a843c23b0875a510a4ce77d777d1364343420b285"
+    },
+    {
+      "path": "bank_core/app.py",
+      "originalSha256": "1178c5d81e58f698508eef626b888f0b36d855d87933f55cacf4a7b6626d8cbc",
+      "actualSha256": "597975559814daf2f3f23a8c7b9ec6d778e8d12e527d151973a6d14440e3326a"
+    },
+    {
+      "path": "bank_core/auth.py",
+      "originalSha256": "e0a5c5d00eb05ec8158b7b035bb12815320c13bd7c1b873560edfd8418541ab4",
+      "actualSha256": "c4765a7d02b0bc904db4a4984e5c28b118922b4b4b48750b3a1a2b2459db5286"
+    },
+    {
+      "path": "bank_core/connection.py",
+      "originalSha256": "ee6cbb8797d3d147f410daac6c8fbd14e2efe8c39bd0ae87601e4a6080e1ec6c",
+      "actualSha256": "41358eeed98bd37729d14481b61530e04198e414f07f5644af5ee31e9273811a"
+    },
+    {
+      "path": "bank_core/network.py",
+      "originalSha256": null,
+      "actualSha256": "c719dbdd020daba97c9db7926dd942066fc67c8f11269fb22dc87a79e3ad170e"
+    },
+    {
+      "path": "static/app.js",
+      "originalSha256": "6d104208aba78fa82a9e26877849b4ede95434129afae4b4a407cdd6fa730a19",
+      "actualSha256": "21035537353c1cc34187acf792a8bb7d102a06f935c82210ce44915972feb5dd"
+    }
+  ],
+  "reason": "Explicit instance routing, CA and independent business administrator credentials; preserve platform partial state separately from original-report delivery",
+  "originalTemplateModified": false
+}

@@ -1,0 +1,140 @@
+{
+  "id": "small_business_loan",
+  "label": "小微企业贷款",
+  "businessType": "SMALL_BUSINESS_LOAN",
+  "inputSchema": "small-business-loan-customer/v1",
+  "reviewInstruction": "请执行小微企业贷款资料审查并生成报告。",
+  "columns": [
+    {
+      "path": "applicationId",
+      "label": "申请编号"
+    },
+    {
+      "path": "loan.amount",
+      "label": "申请金额",
+      "type": "money"
+    },
+    {
+      "path": "loan.termMonths",
+      "label": "期限（月）"
+    },
+    {
+      "path": "loan.purpose",
+      "label": "借款用途"
+    }
+  ],
+  "fields": [
+    {
+      "path": "businessDate",
+      "label": "业务日期",
+      "type": "date"
+    },
+    {
+      "path": "loan.amount.amountMinor",
+      "label": "申请金额（分）",
+      "type": "integer"
+    },
+    {
+      "path": "loan.termMonths",
+      "label": "期限（月）",
+      "type": "integer"
+    },
+    {
+      "path": "loan.purpose",
+      "label": "借款用途",
+      "type": "text"
+    }
+  ],
+  "sections": [
+    {
+      "path": "customer",
+      "label": "客户信息"
+    },
+    {
+      "path": "loan",
+      "label": "贷款申请"
+    },
+    {
+      "path": "materials",
+      "label": "申请材料"
+    }
+  ],
+  "materials": [
+    {
+      "kind": "LICENSE",
+      "label": "营业执照"
+    },
+    {
+      "kind": "LOAN_APPLICATION",
+      "label": "借款申请书"
+    },
+    {
+      "kind": "FINANCIAL_STATEMENT",
+      "label": "财务报表"
+    }
+  ],
+  "dataNotice": "小微贷款只用于证明模板可换业务；示例标准答案来自TEST_ONLY验收约定，不代表任何银行制度。",
+  "fieldLabels": {
+    "id": "记录编号",
+    "name": "名称",
+    "role": "主体角色",
+    "amount": "金额",
+    "amountMinor": "金额（分）",
+    "currency": "币种",
+    "minorUnit": "最小单位",
+    "businessDate": "业务日期",
+    "applicationId": "申请编号",
+    "application": "申请要素",
+    "customer": "客户",
+    "parties": "业务主体",
+    "materials": "电子材料",
+    "branchName": "经办机构",
+    "branchCode": "机构代码",
+    "operator": "经办人员",
+    "submittedAt": "提交时间",
+    "billAmount": "票面金额",
+    "maturityDate": "汇票到期日",
+    "purpose": "业务用途",
+    "applicantId": "申请人编号",
+    "payeeId": "收款人编号",
+    "acceptingBankId": "承兑行编号",
+    "billType": "票据类型",
+    "billForm": "票据形式",
+    "issueDate": "出票日期",
+    "termMonths": "期限（月）",
+    "loan": "贷款申请",
+    "creditCode": "统一社会信用代码",
+    "kind": "材料类型",
+    "documentStatus": "材料收件",
+    "structuredStatus": "结构化状态",
+    "informationReviewStatus": "信息核验",
+    "recordCount": "关联记录数",
+    "contractAmount": "合同金额",
+    "totalAmount": "价税合计",
+    "amountWithTax": "含税金额",
+    "signDate": "签订日期",
+    "signedOn": "签订日期",
+    "invoiceNo": "发票号码",
+    "contractId": "合同编号",
+    "sellerId": "销售方编号",
+    "buyerId": "购买方编号",
+    "requiredAmount": "应缴保证金",
+    "depositedAmount": "已缴保证金",
+    "frozenAmount": "冻结金额",
+    "freezeStatus": "冻结状态",
+    "freezeReference": "冻结凭证号",
+    "frozenOn": "冻结日期",
+    "period": "报告期间",
+    "assets": "总资产",
+    "liabilities": "总负债",
+    "operatingCashFlow": "经营现金流",
+    "audited": "是否审计",
+    "auditOpinion": "审计意见",
+    "createdAt": "创建时间",
+    "legalRepresentative": "法定代表人",
+    "licenseExpiry": "执照到期日",
+    "currentOverdue": "当前逾期",
+    "businessAbnormal": "经营异常",
+    "majorUnresolvedLitigation": "重大未结诉讼"
+  }
+}

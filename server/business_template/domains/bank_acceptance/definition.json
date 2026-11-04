@@ -1,0 +1,340 @@
+{
+  "id": "bank_acceptance",
+  "label": "银承汇票",
+  "businessType": "ELECTRONIC_BANK_ACCEPTANCE",
+  "inputSchema": "bank-acceptance-customer/v1",
+  "reviewInstruction": "请执行银承风险审查并生成报告。",
+  "columns": [
+    {
+      "path": "applicationId",
+      "label": "申请编号"
+    },
+    {
+      "path": "application.billAmount",
+      "label": "票面金额",
+      "type": "money"
+    },
+    {
+      "path": "application.maturityDate",
+      "label": "汇票到期日"
+    },
+    {
+      "path": "application.branchName",
+      "label": "经办机构"
+    }
+  ],
+  "fields": [
+    {
+      "path": "businessDate",
+      "label": "业务日期",
+      "type": "date"
+    },
+    {
+      "path": "application.billAmount.amountMinor",
+      "label": "票面金额（分）",
+      "type": "integer"
+    },
+    {
+      "path": "application.maturityDate",
+      "label": "汇票到期日",
+      "type": "date"
+    },
+    {
+      "path": "application.purpose",
+      "label": "业务用途",
+      "type": "text"
+    }
+  ],
+  "sections": [
+    {
+      "path": "application",
+      "label": "出票与申请"
+    },
+    {
+      "path": "parties",
+      "label": "业务主体",
+      "columns": [
+        {
+          "path": "name",
+          "label": "主体名称"
+        },
+        {
+          "path": "role",
+          "label": "主体角色"
+        },
+        {
+          "path": "id",
+          "label": "主体编号"
+        }
+      ]
+    },
+    {
+      "path": "contracts",
+      "label": "贸易合同",
+      "columns": [
+        {
+          "path": "id",
+          "label": "合同编号"
+        },
+        {
+          "path": "buyerId",
+          "label": "购买方"
+        },
+        {
+          "path": "sellerId",
+          "label": "销售方"
+        },
+        {
+          "path": "amount",
+          "label": "合同金额",
+          "type": "money"
+        }
+      ]
+    },
+    {
+      "path": "invoices",
+      "label": "发票"
+    },
+    {
+      "path": "margin",
+      "label": "保证金"
+    },
+    {
+      "path": "transactions",
+      "label": "资金流水"
+    },
+    {
+      "path": "financials",
+      "label": "财务资料",
+      "columns": [
+        {
+          "path": "period",
+          "label": "报告期间"
+        },
+        {
+          "path": "assets",
+          "label": "总资产",
+          "type": "money"
+        },
+        {
+          "path": "liabilities",
+          "label": "总负债",
+          "type": "money"
+        },
+        {
+          "path": "operatingCashFlow",
+          "label": "经营现金流",
+          "type": "money"
+        }
+      ]
+    },
+    {
+      "path": "externalChecks",
+      "label": "外部核查"
+    },
+    {
+      "path": "materials",
+      "label": "电子材料",
+      "columns": [
+        {
+          "path": "name",
+          "label": "材料名称"
+        },
+        {
+          "path": "documentStatus",
+          "label": "材料收件"
+        },
+        {
+          "path": "informationReviewStatus",
+          "label": "信息核验"
+        },
+        {
+          "path": "recordCount",
+          "label": "业务记录数"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "kind": "SIGNING_APPLICATION",
+      "label": "签约申请"
+    },
+    {
+      "kind": "ACCEPTANCE_AGREEMENT",
+      "label": "承兑合同票据"
+    },
+    {
+      "kind": "LICENSE",
+      "label": "营业执照"
+    },
+    {
+      "kind": "IDENTITY",
+      "label": "法人身份证明"
+    },
+    {
+      "kind": "ACCOUNT",
+      "label": "开户证明"
+    },
+    {
+      "kind": "CREDIT_REPORT",
+      "label": "征信报告"
+    },
+    {
+      "kind": "EXTERNAL_RISK",
+      "label": "外部风险记录"
+    },
+    {
+      "kind": "PERMIT",
+      "label": "特殊行业许可"
+    },
+    {
+      "kind": "COMPANY_ARTICLES",
+      "label": "公司章程"
+    },
+    {
+      "kind": "SIGNATURE_SPECIMEN",
+      "label": "股东签章样本"
+    },
+    {
+      "kind": "PUBLIC_SHAREHOLDERS",
+      "label": "企业公示股东"
+    },
+    {
+      "kind": "PUBLIC_OFFICERS",
+      "label": "企业公示人员"
+    },
+    {
+      "kind": "CORPORATE_RESOLUTION",
+      "label": "股东董事决议"
+    },
+    {
+      "kind": "AUTHORIZATION",
+      "label": "授权委托书"
+    },
+    {
+      "kind": "AUDIT_REPORT",
+      "label": "近三年审计财报"
+    },
+    {
+      "kind": "FINANCIAL_STATEMENT",
+      "label": "最近一期财报"
+    },
+    {
+      "kind": "FINANCIAL_SUPPLEMENT",
+      "label": "财务补充科目"
+    },
+    {
+      "kind": "CONTRACT",
+      "label": "购销合同"
+    },
+    {
+      "kind": "CONTRACT_GOODS",
+      "label": "购销合同商品"
+    },
+    {
+      "kind": "INVOICE",
+      "label": "增值税发票"
+    },
+    {
+      "kind": "LOGISTICS",
+      "label": "交付佐证"
+    },
+    {
+      "kind": "MARGIN",
+      "label": "保证金凭证"
+    },
+    {
+      "kind": "SOURCE",
+      "label": "保证金流水"
+    },
+    {
+      "kind": "MARGIN_ACCOUNT_AGREEMENT",
+      "label": "保证金专户协议"
+    },
+    {
+      "kind": "GUARANTEE",
+      "label": "到期兑付与担保"
+    },
+    {
+      "kind": "GROUP_PROFILE",
+      "label": "集团关联资料"
+    },
+    {
+      "kind": "OPERATING_METRICS",
+      "label": "行业经营指标"
+    },
+    {
+      "kind": "COUNTERPARTY_PROFILE",
+      "label": "交易对手资料"
+    },
+    {
+      "kind": "APPLICATION",
+      "label": "银承申请书"
+    }
+  ],
+  "dataNotice": "模板自带独立生成的合成业务，不含现有活动库、客户Excel或既有报告；原银承业务规则继续以独立来源核验。",
+  "fieldLabels": {
+    "id": "记录编号",
+    "name": "名称",
+    "role": "主体角色",
+    "amount": "金额",
+    "amountMinor": "金额（分）",
+    "currency": "币种",
+    "minorUnit": "最小单位",
+    "businessDate": "业务日期",
+    "applicationId": "申请编号",
+    "application": "申请要素",
+    "customer": "客户",
+    "parties": "业务主体",
+    "materials": "电子材料",
+    "branchName": "经办机构",
+    "branchCode": "机构代码",
+    "operator": "经办人员",
+    "submittedAt": "提交时间",
+    "billAmount": "票面金额",
+    "maturityDate": "汇票到期日",
+    "purpose": "业务用途",
+    "applicantId": "申请人编号",
+    "payeeId": "收款人编号",
+    "acceptingBankId": "承兑行编号",
+    "billType": "票据类型",
+    "billForm": "票据形式",
+    "issueDate": "出票日期",
+    "termMonths": "期限（月）",
+    "loan": "贷款申请",
+    "creditCode": "统一社会信用代码",
+    "kind": "材料类型",
+    "documentStatus": "材料收件",
+    "structuredStatus": "结构化状态",
+    "informationReviewStatus": "信息核验",
+    "recordCount": "关联记录数",
+    "contractAmount": "合同金额",
+    "totalAmount": "价税合计",
+    "amountWithTax": "含税金额",
+    "signDate": "签订日期",
+    "signedOn": "签订日期",
+    "invoiceNo": "发票号码",
+    "contractId": "合同编号",
+    "sellerId": "销售方编号",
+    "buyerId": "购买方编号",
+    "requiredAmount": "应缴保证金",
+    "depositedAmount": "已缴保证金",
+    "frozenAmount": "冻结金额",
+    "freezeStatus": "冻结状态",
+    "freezeReference": "冻结凭证号",
+    "frozenOn": "冻结日期",
+    "period": "报告期间",
+    "assets": "总资产",
+    "liabilities": "总负债",
+    "operatingCashFlow": "经营现金流",
+    "audited": "是否审计",
+    "auditOpinion": "审计意见",
+    "createdAt": "创建时间",
+    "legalRepresentative": "法定代表人",
+    "licenseExpiry": "执照到期日",
+    "currentOverdue": "当前逾期",
+    "businessAbnormal": "经营异常",
+    "majorUnresolvedLitigation": "重大未结诉讼"
+  }
+}

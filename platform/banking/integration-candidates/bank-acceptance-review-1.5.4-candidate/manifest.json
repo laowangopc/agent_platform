@@ -1,0 +1,76 @@
+{
+  "version": "1.5.4-candidate",
+  "status": "SOURCE_CANDIDATE_UNTESTED",
+  "businessApproval": "NOT_ASSERTED",
+  "counts": {
+    "rules": 88,
+    "functions": 14
+  },
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "086519320e24d0d91460ca2011c88783ba8fae9b06675f2dde58f654ad231ff0",
+      "bytes": 267
+    },
+    {
+      "path": "assets/report-template.html",
+      "sha256": "551861186a47ddf5c20637716628f73fd40fdc674e52450d4599842927b0bb2b",
+      "bytes": 23222
+    },
+    {
+      "path": "assets/report.css",
+      "sha256": "dff2f21f60d0e0c6f3f34b9cf63ba16dd6a7fc9eba5e6b6a32f31fed3dad992c",
+      "bytes": 10359
+    },
+    {
+      "path": "candidate-config.json",
+      "sha256": "5220f69e96e95734d407bdecbe46512831248dcf493ccde5e3c589e616e96221",
+      "bytes": 798
+    },
+    {
+      "path": "references/checkitems.json",
+      "sha256": "c7bb3a77b995ab147b43c8ba043637950db84585cd5a4587c21998696d22ec46",
+      "bytes": 77210
+    },
+    {
+      "path": "references/domains.json",
+      "sha256": "68d3942236b03ff37e570dbdf05dd7c455aed865a2e247b7b16d36b8e4804bf1",
+      "bytes": 6703
+    },
+    {
+      "path": "references/materials.template.json",
+      "sha256": "9fe9c94d199e216aab78e017cbef74ceddafde52b4a41cad757f2af87c4c2a72",
+      "bytes": 927
+    },
+    {
+      "path": "references/ontology-binding.yaml",
+      "sha256": "7145d3215d017ed1fd27c53843f8c81fc601dff9ab1d563830ed75b7e44d038d",
+      "bytes": 1113
+    },
+    {
+      "path": "scripts/build_domains.py",
+      "sha256": "89b90d6135a2a71170b1a9fa9ef00391155cc58feda20be8d3e49c759d13c594",
+      "bytes": 7460
+    },
+    {
+      "path": "scripts/build_report_html.py",
+      "sha256": "bb47dd261786e919aecfa1ae6b4cfed35591267c2c1df8ca1e1292337bde4d26",
+      "bytes": 18720
+    },
+    {
+      "path": "scripts/data_api.py",
+      "sha256": "23f1bee1e77c8f392be8c2bdf4d5d2ca5fe40e9254affeec3fc20630af86fe3c",
+      "bytes": 25039
+    },
+    {
+      "path": "scripts/generate_report.py",
+      "sha256": "5432379722973e4382e39f264efc8f933e736cfdaa5eebebb38f795774f80eb3",
+      "bytes": 79370
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "ddcfe81fa65eaba7e9696f1b1f635780f67731272ab99bb69b1720786ab81e90",
+      "bytes": 770
+    }
+  ]
+}

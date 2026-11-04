@@ -1,0 +1,14 @@
+/* One existing Framed sheet: this module adds no sidebar, top bar, or identity. */
+:host{display:block;min-width:0;background:transparent;--ground:#fff;--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--mono:"Cascadia Code",Consolas,monospace;--text:#202a32;--muted:#626b73;--faint:#626b73;--primary:#1d1f20;--accent:#245ee7;--border:#e6eaed;--rule:#edf0f2;--control:#cdd3d8;--raised:#f5f7f8;--active:#e7eaed;font:400 14px/1.5 var(--font)}
+.workbench-body{min-width:0}.workbench-tabs{display:flex;flex-direction:row;gap:20px;overflow:auto;border-bottom:1px solid var(--border);margin-bottom:24px;padding:0;scrollbar-width:thin}
+.workbench-tabs button{white-space:nowrap;flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 0 12px;min-height:40px;font-size:14px;color:var(--muted)}
+.workbench-tabs button.active{color:var(--text);border-bottom-color:var(--accent)}
+.page-header{margin-bottom:20px;align-items:flex-start}.page-header h2{font-size:20px;font-weight:600;line-height:1.4}.page-header p{margin-top:4px}.page-header #header-actions{flex:none}
+nav.tabs{flex-direction:row}.panel,.card{border-radius:8px}.badge{font-size:12px}.scope-note{margin-top:12px}textarea{font-family:var(--font)}
+.advanced-config textarea,.advanced-details textarea,textarea.code,#asset-config,#debug-inputs,#run-inputs,#replay-changes{font-family:var(--mono)}
+[data-workbench-admin-field]{display:none!important}.workbench-model-default{margin-top:24px}.workbench-model-default h3{font-size:16px;font-weight:600}.workbench-model-default .field:last-child{margin-bottom:0}
+.workbench-body [hidden]{display:none!important}#toast{z-index:1100}.context-help-popover{max-width:min(360px,calc(100vw - 24px))}dialog{font:inherit;color:var(--text);z-index:1000}
+@media(max-width:640px){.workbench-tabs{gap:16px;margin-bottom:20px}.workbench-tabs button{min-height:44px}.page-header{gap:12px}.page-header h2{font-size:20px}.page-header #header-actions{flex:none}.page-header #header-actions button{min-height:40px}button{min-height:40px}.form-grid{grid-template-columns:minmax(0,1fr)}.summary-strip{gap:12px}.overview-columns{grid-template-columns:minmax(0,1fr)}}
+/* The mobile toolbar's full-width input rule must not enlarge this checkbox. */
+@media(max-width:640px){.toolbar>label.inline:has(>#show-history){display:inline-flex;align-items:center;flex:none;flex-wrap:nowrap;gap:8px;white-space:nowrap}.toolbar>label.inline>#show-history{width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;max-height:18px;flex:0 0 18px;margin:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

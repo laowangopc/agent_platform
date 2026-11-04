@@ -1,0 +1,169 @@
+{
+  "source": "E:\\屹通\\templates\\bank-business",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "bank_core/__init__.py",
+      "sha256": "c82707861d3ef65dd81c4cce32f78914c48b5ec4f828336d62544b4e4dada246",
+      "bytes": 71
+    },
+    {
+      "path": "bank_core/adapter.py",
+      "sha256": "3021cc5ad078e2aca7e55753e465f6b016e5cf8368636e331bb1f35d2312ca24",
+      "bytes": 8965
+    },
+    {
+      "path": "bank_core/agent_chat.py",
+      "sha256": "944095830d9bdf3caa4c420e3403d9e5ebc4f9bbf40da0a2f6f87d190d6b5c5d",
+      "bytes": 18197
+    },
+    {
+      "path": "bank_core/app.py",
+      "sha256": "1178c5d81e58f698508eef626b888f0b36d855d87933f55cacf4a7b6626d8cbc",
+      "bytes": 24031
+    },
+    {
+      "path": "bank_core/auth.py",
+      "sha256": "e0a5c5d00eb05ec8158b7b035bb12815320c13bd7c1b873560edfd8418541ab4",
+      "bytes": 3576
+    },
+    {
+      "path": "bank_core/batch_execution.py",
+      "sha256": "fa5c9831d37119ef1546b5801f2732d5f7ba60d9d72328c2e88202cd51699a64",
+      "bytes": 2428
+    },
+    {
+      "path": "bank_core/common.py",
+      "sha256": "24aa9001347ea7940077700831ca8449b6749cade92a6b20b6bc9a2d1981623f",
+      "bytes": 731
+    },
+    {
+      "path": "bank_core/connection.py",
+      "sha256": "ee6cbb8797d3d147f410daac6c8fbd14e2efe8c39bd0ae87601e4a6080e1ec6c",
+      "bytes": 9598
+    },
+    {
+      "path": "bank_core/data_api.py",
+      "sha256": "8aade9dffe72665302a7899a240f3d43d327e7c491c18461d9258bb299d19a36",
+      "bytes": 7529
+    },
+    {
+      "path": "bank_core/domain.py",
+      "sha256": "b01235dc41815c9bd2c038fe28bc748e1710e0e51e86603cdce507b4961d2773",
+      "bytes": 4255
+    },
+    {
+      "path": "bank_core/materials.py",
+      "sha256": "854928b0e5eccc49c820834c5ad11fca9c80f93420c94693dedc5a38194e0e4e",
+      "bytes": 12124
+    },
+    {
+      "path": "bank_core/reports.py",
+      "sha256": "f9a9978af0c797725aaf19bf90f1b676dc4a488e6ac9404c38b4bb59903fe53c",
+      "bytes": 3298
+    },
+    {
+      "path": "bank_core/scoring.py",
+      "sha256": "fc48e0385be818a9ef3f55df247a72eec88ffa8a1bce7d13a537f850bd64d30d",
+      "bytes": 1831
+    },
+    {
+      "path": "bank_core/store.py",
+      "sha256": "01d8aae319f41069eb3d70258a3b156b6ca1b69ca34faf6ab079403add47ea95",
+      "bytes": 10938
+    },
+    {
+      "path": "domains/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "domains/bank_acceptance/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "domains/bank_acceptance/definition.json",
+      "sha256": "d645f0ab4e44156d1cc3bb0273792b7ad1ca28b028b0bc2eb4370fb115b4f33a",
+      "bytes": 8163
+    },
+    {
+      "path": "domains/bank_acceptance/hooks.py",
+      "sha256": "02913c54adaa2f0cf9ec452976c2b8f6d3d102b394166433ddc8de5ad68d8149",
+      "bytes": 199
+    },
+    {
+      "path": "domains/bank_acceptance/report_html.py",
+      "sha256": "34a73dc20ab676de9fa22e50d743370c193b389f4e34cb293de6ce88e96cf8c2",
+      "bytes": 16491
+    },
+    {
+      "path": "domains/bank_acceptance/report_v2.py",
+      "sha256": "ffd44502a6c4ae0871cad86f6c1e8f7499a406fbaf8a00a66db44cc7da82aaf9",
+      "bytes": 12544
+    },
+    {
+      "path": "domains/bank_acceptance/seed.json",
+      "sha256": "879ee23b550c6dc8cd472f504161fdd51dd1e0dd2f19ec9fb766071defc1aed2",
+      "bytes": 218373
+    },
+    {
+      "path": "domains/small_business_loan/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "domains/small_business_loan/definition.json",
+      "sha256": "24a82cb876e7979018ebeee84b5a765e86ea20dd2f607d8a8b1fd71319a48be2",
+      "bytes": 3937
+    },
+    {
+      "path": "domains/small_business_loan/seed.json",
+      "sha256": "e535ae235a6247cc6b1aa04f74a78c7e415da5d752be94bdb7beb800c5aeee13",
+      "bytes": 4199
+    },
+    {
+      "path": "static/app.css",
+      "sha256": "f5a6425ab770555b11857725860f94638ff8fd65b4a5ee5010c317436342d0a5",
+      "bytes": 9926
+    },
+    {
+      "path": "static/app.js",
+      "sha256": "6d104208aba78fa82a9e26877849b4ede95434129afae4b4a407cdd6fa730a19",
+      "bytes": 31192
+    },
+    {
+      "path": "static/brand/yitong-logo.png",
+      "sha256": "ab6d90c942fdbe33e2b73d16d42ab997dd5b2f4f285a7e60a2327439b5ed7fcb",
+      "bytes": 6756
+    },
+    {
+      "path": "static/index.html",
+      "sha256": "29d5c08ad79eb50ec1f6e54af4fa7e3c2577c8728000d94374fd2f9daa089d08",
+      "bytes": 1292
+    },
+    {
+      "path": "static/login.css",
+      "sha256": "b963523a6b9c149a2916e144d804c3ddd7020dffc7bee5ac14e23c67a9eafa4b",
+      "bytes": 7230
+    },
+    {
+      "path": "static/login.html",
+      "sha256": "724133e146672bbf62cc886e402b9949f9a676267e60173f6c0c1b9c28c8333b",
+      "bytes": 1440
+    },
+    {
+      "path": "static/login.js",
+      "sha256": "3989124cb55d69181b8eb1852a573c5217ce646e45c153781545c2a1cc726e2d",
+      "bytes": 920
+    },
+    {
+      "path": "static/records.css",
+      "sha256": "fdf3f3e13938a293b01f34baead195ac4dd68d02a8c8417412965bdd0fa99feb",
+      "bytes": 749
+    }
+  ],
+  "runtimeCopied": false,
+  "syntheticSeedOnly": true,
+  "changes": "Server deployment adapter kept separately; original template unchanged"
+}

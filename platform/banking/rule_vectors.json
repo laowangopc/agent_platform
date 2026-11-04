@@ -1,0 +1,3190 @@
+{
+  "version": "1.0.0",
+  "scope": "SCALAR_RULE_INPUT_VECTORS_ONLY_NOT_BUSINESS_CHAIN_ACCEPTANCE",
+  "executionStatus": "NOT_RUN",
+  "packages": {
+    "bank-knowledge": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "source-located-violation",
+        "description": "来源可定位：violation",
+        "inputs": {
+          "sourceLocated": false,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "fail",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "source-located-missing-evidence",
+        "description": "来源可定位：missing-evidence",
+        "inputs": {
+          "sourceLocated": null,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "unknown",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "reviewed-claim-violation",
+        "description": "发布事实已审阅：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": false,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "fail",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "reviewed-claim-missing-evidence",
+        "description": "发布事实已审阅：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": null,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "unknown",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "scope-applicable-violation",
+        "description": "机构与业务适用范围匹配：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": false,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "fail",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "scope-applicable-missing-evidence",
+        "description": "机构与业务适用范围匹配：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": null,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "unknown",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "time-current-violation",
+        "description": "来源时点匹配：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": false,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "fail",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "time-current-missing-evidence",
+        "description": "来源时点匹配：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": null,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "unknown",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "candidate-isolated-violation",
+        "description": "候选图与业务图隔离：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": false,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "fail",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "candidate-isolated-missing-evidence",
+        "description": "候选图与业务图隔离：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": null,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "unknown",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "gap-explicit-violation",
+        "description": "信息不足显式标记：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": false,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "fail",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "gap-explicit-missing-evidence",
+        "description": "信息不足显式标记：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": null,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "unknown",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "rights-known-violation",
+        "description": "用途权利边界已说明：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": false,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "fail",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "rights-known-missing-evidence",
+        "description": "用途权利边界已说明：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": null,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "unknown",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "term-distinct-violation",
+        "description": "术语与业务概念未混同：violation",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": false
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "term-distinct-missing-evidence",
+        "description": "术语与业务概念未混同：missing-evidence",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": null
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "来源可定位违规同时候选图与业务图隔离信息不足",
+        "inputs": {
+          "sourceLocated": false,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": null,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "fail",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "unknown",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "发布事实已审阅违规同时信息不足显式标记信息不足",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": false,
+          "scopeApplicable": true,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": null,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "fail",
+          "scope-applicable": "pass",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "unknown",
+          "rights-known": "pass",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "机构与业务适用范围匹配违规同时用途权利边界已说明信息不足",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": false,
+          "timeApplicable": true,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": null,
+          "termBoundaryPreserved": true
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "fail",
+          "time-current": "pass",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "unknown",
+          "term-distinct": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "来源时点匹配违规同时术语与业务概念未混同信息不足",
+        "inputs": {
+          "sourceLocated": true,
+          "claimReviewed": true,
+          "scopeApplicable": true,
+          "timeApplicable": false,
+          "candidateIsolated": true,
+          "gapExplicit": true,
+          "rightsRecorded": true,
+          "termBoundaryPreserved": null
+        },
+        "expectedDecisions": {
+          "source-located": "pass",
+          "reviewed-claim": "pass",
+          "scope-applicable": "pass",
+          "time-current": "fail",
+          "candidate-isolated": "pass",
+          "gap-explicit": "pass",
+          "rights-known": "pass",
+          "term-distinct": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ],
+    "bank-corporate-account": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "registration-proof-violation",
+        "description": "主体登记材料存在：violation",
+        "inputs": {
+          "registrationProvided": false,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "fail",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "registration-proof-missing-evidence",
+        "description": "主体登记材料存在：missing-evidence",
+        "inputs": {
+          "registrationProvided": null,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "unknown",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "representative-proof-violation",
+        "description": "法定代表人身份证明存在：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": false,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "fail",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "representative-proof-missing-evidence",
+        "description": "法定代表人身份证明存在：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": null,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "unknown",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "authority-proof-violation",
+        "description": "办理授权及签字资料存在：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": false,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "fail",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "authority-proof-missing-evidence",
+        "description": "办理授权及签字资料存在：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": null,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "unknown",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "ubo-proof-violation",
+        "description": "受益所有人材料完整：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": false,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "fail",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "ubo-proof-missing-evidence",
+        "description": "受益所有人材料完整：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": null,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "unknown",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "evidence-current-violation",
+        "description": "材料在有效期内：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": false,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "fail",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "evidence-current-missing-evidence",
+        "description": "材料在有效期内：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": null,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "unknown",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "identity-consistent-violation",
+        "description": "名称与身份标识一致：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": false,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "fail",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "identity-consistent-missing-evidence",
+        "description": "名称与身份标识一致：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": null,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "unknown",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "template-applicable-violation",
+        "description": "开户材料模板适用：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": false,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "fail",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "template-applicable-missing-evidence",
+        "description": "开户材料模板适用：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": null,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "unknown",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-account-open-violation",
+        "description": "操作止于资料和工单：violation",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": true
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-account-open-missing-evidence",
+        "description": "操作止于资料和工单：missing-evidence",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": null
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "主体登记材料存在违规同时材料在有效期内信息不足",
+        "inputs": {
+          "registrationProvided": false,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": null,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "fail",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "unknown",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "法定代表人身份证明存在违规同时名称与身份标识一致信息不足",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": false,
+          "authorizationProvided": true,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": null,
+          "templateApplicable": true,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "fail",
+          "authority-proof": "pass",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "unknown",
+          "template-applicable": "pass",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "办理授权及签字资料存在违规同时开户材料模板适用信息不足",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": false,
+          "uboProvided": true,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": null,
+          "opensRealAccount": false
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "fail",
+          "ubo-proof": "pass",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "unknown",
+          "no-account-open": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "受益所有人材料完整违规同时操作止于资料和工单信息不足",
+        "inputs": {
+          "registrationProvided": true,
+          "representativeProvided": true,
+          "authorizationProvided": true,
+          "uboProvided": false,
+          "evidenceCurrent": true,
+          "identityConsistent": true,
+          "templateApplicable": true,
+          "opensRealAccount": null
+        },
+        "expectedDecisions": {
+          "registration-proof": "pass",
+          "representative-proof": "pass",
+          "authority-proof": "pass",
+          "ubo-proof": "fail",
+          "evidence-current": "pass",
+          "identity-consistent": "pass",
+          "template-applicable": "pass",
+          "no-account-open": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ],
+    "bank-credit-materials": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "enterprise-proof-violation",
+        "description": "企业主体证明：violation",
+        "inputs": {
+          "enterpriseProvided": false,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "fail",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "enterprise-proof-missing-evidence",
+        "description": "企业主体证明：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": null,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "unknown",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "person-proof-violation",
+        "description": "关联人员身份及授权：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": false,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "fail",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "person-proof-missing-evidence",
+        "description": "关联人员身份及授权：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": null,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "unknown",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "finance-period-violation",
+        "description": "财务材料期间一致：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": false,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "fail",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "finance-period-missing-evidence",
+        "description": "财务材料期间一致：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": null,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "unknown",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "finance-balanced-violation",
+        "description": "财务勾稽校验：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": false,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "fail",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "finance-balanced-missing-evidence",
+        "description": "财务勾稽校验：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": null,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "unknown",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-subject-violation",
+        "description": "担保主体关联明确：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": false,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "fail",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-subject-missing-evidence",
+        "description": "担保主体关联明确：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": null,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "unknown",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-rights-violation",
+        "description": "担保权属材料存在：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": false,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "fail",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-rights-missing-evidence",
+        "description": "担保权属材料存在：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": null,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "unknown",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "material-current-violation",
+        "description": "资料未过期：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": false,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "fail",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "material-current-missing-evidence",
+        "description": "资料未过期：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": null,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "unknown",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "conflict-resolved-violation",
+        "description": "多源冲突已处理：violation",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": false
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "conflict-resolved-missing-evidence",
+        "description": "多源冲突已处理：missing-evidence",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": null
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "企业主体证明违规同时担保主体关联明确信息不足",
+        "inputs": {
+          "enterpriseProvided": false,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": null,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "fail",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "unknown",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "关联人员身份及授权违规同时担保权属材料存在信息不足",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": false,
+          "financialPeriodMatches": true,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": null,
+          "materialsCurrent": true,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "fail",
+          "finance-period": "pass",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "unknown",
+          "material-current": "pass",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "财务材料期间一致违规同时资料未过期信息不足",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": false,
+          "financialReconciled": true,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": null,
+          "conflictResolved": true
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "fail",
+          "finance-balanced": "pass",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "unknown",
+          "conflict-resolved": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "财务勾稽校验违规同时多源冲突已处理信息不足",
+        "inputs": {
+          "enterpriseProvided": true,
+          "personsProvided": true,
+          "financialPeriodMatches": true,
+          "financialReconciled": false,
+          "guaranteeSubjectMatches": true,
+          "guaranteeTitleProvided": true,
+          "materialsCurrent": true,
+          "conflictResolved": null
+        },
+        "expectedDecisions": {
+          "enterprise-proof": "pass",
+          "person-proof": "pass",
+          "finance-period": "pass",
+          "finance-balanced": "fail",
+          "guarantee-subject": "pass",
+          "guarantee-rights": "pass",
+          "material-current": "pass",
+          "conflict-resolved": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ],
+    "bank-credit-exposure": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "subject-linked-violation",
+        "description": "客户及担保关联主体明确：violation",
+        "inputs": {
+          "subjectLinked": false,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "fail",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "subject-linked-missing-evidence",
+        "description": "客户及担保关联主体明确：missing-evidence",
+        "inputs": {
+          "subjectLinked": null,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "unknown",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "currency-consistent-violation",
+        "description": "币种相同或有已审汇率：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": false,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "fail",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "currency-consistent-missing-evidence",
+        "description": "币种相同或有已审汇率：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": null,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "unknown",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "time-consistent-violation",
+        "description": "数据时点可比：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": false,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "fail",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "time-consistent-missing-evidence",
+        "description": "数据时点可比：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": null,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "unknown",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "source-complete-violation",
+        "description": "额度及用信数据完整：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": false,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "fail",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "source-complete-missing-evidence",
+        "description": "额度及用信数据完整：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": null,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "unknown",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "drawn-limit-violation",
+        "description": "用信不超过样例额度：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000001,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "fail",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "drawn-limit-missing-evidence",
+        "description": "用信不超过样例额度：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": null,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "unknown",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-positive-violation",
+        "description": "担保暴露非负：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": -1,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "fail",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-positive-missing-evidence",
+        "description": "担保暴露非负：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": null,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "unknown",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "exposure-limit-violation",
+        "description": "敞口不超过样例限额：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000001,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "fail",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "exposure-limit-missing-evidence",
+        "description": "敞口不超过样例限额：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": null,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "unknown",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-double-count-violation",
+        "description": "交叉担保未重复计数：violation",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": false,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-double-count-missing-evidence",
+        "description": "交叉担保未重复计数：missing-evidence",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": null,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "客户及担保关联主体明确违规同时用信不超过样例额度信息不足",
+        "inputs": {
+          "subjectLinked": false,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": null,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "fail",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "unknown",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "币种相同或有已审汇率违规同时担保暴露非负信息不足",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": false,
+          "timeConsistent": true,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": null,
+          "totalExposure": 1000000,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "fail",
+          "time-consistent": "pass",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "unknown",
+          "exposure-limit": "pass",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "数据时点可比违规同时敞口不超过样例限额信息不足",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": false,
+          "sourceComplete": true,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": null,
+          "noDoubleCounting": true,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "fail",
+          "source-complete": "pass",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "unknown",
+          "no-double-count": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "额度及用信数据完整违规同时交叉担保未重复计数信息不足",
+        "inputs": {
+          "subjectLinked": true,
+          "currencyConsistent": true,
+          "timeConsistent": true,
+          "sourceComplete": false,
+          "drawnAmount": 1000000,
+          "guaranteeAmount": 0,
+          "totalExposure": 1000000,
+          "noDoubleCounting": null,
+          "creditLimit": 1000000
+        },
+        "expectedDecisions": {
+          "subject-linked": "pass",
+          "currency-consistent": "pass",
+          "time-consistent": "pass",
+          "source-complete": "fail",
+          "drawn-limit": "pass",
+          "guarantee-positive": "pass",
+          "exposure-limit": "pass",
+          "no-double-count": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ],
+    "bank-wealth-suitability": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "assessment-current-violation",
+        "description": "风险测评未失效：violation",
+        "inputs": {
+          "assessmentCurrent": false,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "fail",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "assessment-current-missing-evidence",
+        "description": "风险测评未失效：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": null,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "unknown",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "product-current-violation",
+        "description": "产品和披露版本有效：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": false,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "fail",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "product-current-missing-evidence",
+        "description": "产品和披露版本有效：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": null,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "unknown",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "risk-match-violation",
+        "description": "客户与产品风险等级匹配：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": false,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "fail",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "risk-match-missing-evidence",
+        "description": "客户与产品风险等级匹配：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": null,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "unknown",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "investor-type-violation",
+        "description": "投资者类别匹配：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": false,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "fail",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "investor-type-missing-evidence",
+        "description": "投资者类别匹配：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": null,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "unknown",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "liquidity-match-violation",
+        "description": "期限和流动性需求匹配：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": false,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "fail",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "liquidity-match-missing-evidence",
+        "description": "期限和流动性需求匹配：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": null,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "unknown",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "disclosure-provided-violation",
+        "description": "风险揭示和费用材料存在：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": false,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "fail",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "disclosure-provided-missing-evidence",
+        "description": "风险揭示和费用材料存在：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": null,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "unknown",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "template-current-violation",
+        "description": "适当性规则模板已批准：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": false,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "fail",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "template-current-missing-evidence",
+        "description": "适当性规则模板已批准：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": null,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "unknown",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-trade-violation",
+        "description": "操作不构成交易委托：violation",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": true
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-trade-missing-evidence",
+        "description": "操作不构成交易委托：missing-evidence",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": null
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "风险测评未失效违规同时期限和流动性需求匹配信息不足",
+        "inputs": {
+          "assessmentCurrent": false,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": null,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "fail",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "unknown",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "产品和披露版本有效违规同时风险揭示和费用材料存在信息不足",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": false,
+          "riskMatches": true,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": null,
+          "templateApplicable": true,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "fail",
+          "risk-match": "pass",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "unknown",
+          "template-current": "pass",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "客户与产品风险等级匹配违规同时适当性规则模板已批准信息不足",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": false,
+          "investorTypeMatches": true,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": null,
+          "placesOrder": false
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "fail",
+          "investor-type": "pass",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "unknown",
+          "no-trade": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "投资者类别匹配违规同时操作不构成交易委托信息不足",
+        "inputs": {
+          "assessmentCurrent": true,
+          "productCurrent": true,
+          "riskMatches": true,
+          "investorTypeMatches": false,
+          "liquidityMatches": true,
+          "disclosureProvided": true,
+          "templateApplicable": true,
+          "placesOrder": null
+        },
+        "expectedDecisions": {
+          "assessment-current": "pass",
+          "product-current": "pass",
+          "risk-match": "pass",
+          "investor-type": "fail",
+          "liquidity-match": "pass",
+          "disclosure-provided": "pass",
+          "template-current": "pass",
+          "no-trade": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ],
+    "bank-sme-presign": [
+      {
+        "id": "complete-rule-vector",
+        "description": "所有样例规则满足的独立基准向量",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "approved-offer-violation",
+        "description": "已取得适用授信要素：violation",
+        "inputs": {
+          "offerApproved": false,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "fail",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "approved-offer-missing-evidence",
+        "description": "已取得适用授信要素：missing-evidence",
+        "inputs": {
+          "offerApproved": null,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "unknown",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "parties-match-violation",
+        "description": "主体和角色与材料一致：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": false,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "fail",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "parties-match-missing-evidence",
+        "description": "主体和角色与材料一致：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": null,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "unknown",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "loan-elements-violation",
+        "description": "金额期限利率和币种完整：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": false,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "fail",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "loan-elements-missing-evidence",
+        "description": "金额期限利率和币种完整：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": null,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "unknown",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-clauses-violation",
+        "description": "担保条款与批准条件相符：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": false,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "fail",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "guarantee-clauses-missing-evidence",
+        "description": "担保条款与批准条件相符：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": null,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "unknown",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "professional-review-violation",
+        "description": "专业审查已完成：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": false,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "fail",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "professional-review-missing-evidence",
+        "description": "专业审查已完成：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": null,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "unknown",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "rectification-closed-violation",
+        "description": "整改事项已关闭：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": false,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "fail",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "rectification-closed-missing-evidence",
+        "description": "整改事项已关闭：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": null,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "unknown",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "presign-decision-violation",
+        "description": "签前决定绑定当前正文版本：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": false,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "fail",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "presign-decision-missing-evidence",
+        "description": "签前决定绑定当前正文版本：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": null,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "unknown",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-sign-disburse-violation",
+        "description": "范围不含签署用印放款：violation",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": true
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "fail"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "no-sign-disburse-missing-evidence",
+        "description": "范围不含签署用印放款：missing-evidence",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": null
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-1",
+        "description": "已取得适用授信要素违规同时专业审查已完成信息不足",
+        "inputs": {
+          "offerApproved": false,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": null,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "fail",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "unknown",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-2",
+        "description": "主体和角色与材料一致违规同时整改事项已关闭信息不足",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": false,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": null,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "fail",
+          "loan-elements": "pass",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "unknown",
+          "presign-decision": "pass",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-3",
+        "description": "金额期限利率和币种完整违规同时签前决定绑定当前正文版本信息不足",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": false,
+          "guaranteeClausesMatch": true,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": null,
+          "executesSigningOrDisbursement": false
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "fail",
+          "guarantee-clauses": "pass",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "unknown",
+          "no-sign-disburse": "pass"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      },
+      {
+        "id": "compound-defect-4",
+        "description": "担保条款与批准条件相符违规同时范围不含签署用印放款信息不足",
+        "inputs": {
+          "offerApproved": true,
+          "partiesMatch": true,
+          "loanElementsComplete": true,
+          "guaranteeClausesMatch": false,
+          "professionalReviewComplete": true,
+          "rectificationClosed": true,
+          "presignDecisionBound": true,
+          "executesSigningOrDisbursement": null
+        },
+        "expectedDecisions": {
+          "approved-offer": "pass",
+          "parties-match": "pass",
+          "loan-elements": "pass",
+          "guarantee-clauses": "fail",
+          "professional-review": "pass",
+          "rectification-closed": "pass",
+          "presign-decision": "pass",
+          "no-sign-disburse": "unknown"
+        },
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+      }
+    ]
+  }
+}

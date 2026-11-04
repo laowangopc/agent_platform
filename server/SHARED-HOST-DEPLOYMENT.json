@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0",
+  "recordedAt": "2026-11-04T10:18:33.096409+08:00",
+  "status": "READ_ONLY_PREFLIGHT_COMPLETE_DEPLOYMENT_NOT_STARTED",
+  "userInstruction": "当前的中间件服务尽量复用，但不要改动业务服务",
+  "target": {
+    "host": "124.221.210.78",
+    "username": "ubuntu",
+    "sourceThread": "01a1a40a-f1bb-7133-af20-3ac6f4ab9b1a",
+    "sshHostKeyVerification": "Existing known_hosts, reject missing/mismatched keys",
+    "privateKeyStorage": "Authorized key used in memory only; no key value or key archive in deliverables"
+  },
+  "scope": "Existing MVP Agent API and two new TEST_ONLY business instances; existing host business services are protected",
+  "deploymentStarted": false,
+  "serverMutationsPerformed": false,
+  "modelInvoked": false,
+  "installedHostRuntime": {
+    "python": "3.12.3",
+    "systemd": "255",
+    "docker": "29.1.3",
+    "compose": "2.40.3",
+    "pythonVenvAvailable": true,
+    "pythonEnsurepipAvailable": false
+  },
+  "reuseDecisions": [
+    {
+      "component": "Docker and Compose",
+      "mode": "EXISTING_RUNTIME_SERVICE",
+      "currentIntegrationState": "NOT_DEPLOYED",
+      "boundary": "No daemon restart, upgrade, network reconfiguration or cleanup; future UAP resources use independent names"
+    },
+    {
+      "component": "systemd and Python",
+      "mode": "EXISTING_HOST_RUNTIME_PRIVATE_DEPENDENCIES",
+      "currentIntegrationState": "NOT_DEPLOYED",
+      "boundary": "Private dependency installation under UAP root; no system Python or global site-packages changes; offline pip bootstrap must be adapted"
+    },
+    {
+      "component": "Caddy",
+      "mode": "EXISTING_IMAGE_NEW_UAP_INSTANCE",
+      "currentIntegrationState": "NOT_DEPLOYED",
+      "image": "caddy@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d",
+      "imageId": "sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d",
+      "observedVersion": "2.10.2",
+      "boundary": "Existing business-owned gateway instances, configuration, routes, certificates and lifecycle remain unchanged"
+    },
+    {
+      "component": "PostgreSQL",
+      "mode": "NO_NEW_DEPENDENCY_FOR_CURRENT_MVP",
+      "currentIntegrationState": "NOT_USED",
+      "boundary": "Current MVP uses SQLite. Existing PostgreSQL services are owned by other business projects; no credentials read, new connection, role, schema, migration or volume access"
+    },
+    {
+      "component": "Redis",
+      "mode": "NO_NEW_DEPENDENCY_FOR_CURRENT_MVP",
+      "currentIntegrationState": "NOT_USED",
+      "boundary": "Existing business Redis is not an authorized shared cache pool. No environment/credential reads, FLUSH commands or eviction/config changes"
+    },
+    {
+      "component": "SQLite",
+      "mode": "PER_INSTANCE_PRIVATE_DATABASE",
+      "currentIntegrationState": "NOT_DEPLOYED_ON_THIS_HOST",
+      "boundary": "Platform and two new test instances remain separate; platform accesses business facts through authorized HTTP APIs"
+    }
+  ],
+  "plannedNewUapResources": {
+    "root": "/opt/yitong-uap",
+    "gatewayHttpsPort": 9443,
+    "backendPorts": [
+      18094,
+      18095,
+      18096,
+      18097
+    ],
+    "backendExposure": "loopback or dedicated UAP network only; no business database network joining",
+    "portChecksValidAt": "2026-11-04T02:11:56.652105+00:00",
+    "portsWereFreeAtAudit": true,
+    "dnsAndCertificate": "New host/IP certificate and separate business origins required; not configured",
+    "resourceLimits": "Set per UAP process/container before launch; no capacity/latency guarantee from this audit"
+  },
+  "protectedExistingResources": {
+    "existingContainerCount": 53,
+    "existingRunningContainerCount": 34,
+    "containerNames": [
+      "content-preflight-beta",
+      "content-preflight-beta-v44-rollback",
+      "content-preflight-beta-v45-rollback",
+      "content-preflight-beta-v46-rollback",
+      "content-preflight-beta-v47-rollback-063cbbe788ea90b7",
+      "content-preflight-beta-v47-rollback-9baa1c878b149ed1",
+      "content-preflight-beta-v47-rollback-f7a0a44258b9ca25",
+      "female-workbench-s0-api-1",
+      "female-workbench-s0-avatar-init-1",
+      "female-workbench-s0-data-rights-worker-1",
+      "female-workbench-s0-export-init-1",
+      "female-workbench-s0-gateway-1",
+      "female-workbench-s0-health-monitor-1",
+      "female-workbench-s0-postgres-1",
+      "female-workbench-s0-redis-1",
+      "geo-saas-staging-analysis-worker-1",
+      "geo-saas-staging-api-1",
+      "geo-saas-staging-artifact-init-1",
+      "geo-saas-staging-collection-worker-1",
+      "geo-saas-staging-gateway-1",
+      "geo-saas-staging-migrator-1",
+      "geo-saas-staging-postgres-1",
+      "geo-saas-staging-redis-1",
+      "geo-saas-staging-web-1",
+      "opc-platform-maxkb-1",
+      "opc-platform-twenty-db-1",
+      "opc-platform-twenty-redis-1",
+      "opc-platform-twenty-server-1",
+      "opc-platform-twenty-worker-1",
+      "opc-website-opc-website-1",
+      "prj-202608-003-wiki",
+      "wealth-flow-api-1",
+      "wealth-flow-postgres-1",
+      "wechat-build-20260831T174200",
+      "wechat-build-20260831T200000",
+      "wechat-build-20260831T205441",
+      "wechat-h5-build-20260831T112000",
+      "wechat-h5-build-20260831T112000-r2",
+      "wechat-h5-build-20260831T163300",
+      "weizhi-template-showcase",
+      "weizhi-wechat-h5",
+      "weizhihub-browser",
+      "weizhihub-browser-network",
+      "weizhihub-browser-us-route",
+      "weizhihub-browser-vpn",
+      "weizhihub-browser-vpn-previous-20261011-r4",
+      "weizhihub-browser-vpn-previous-20261011-r5",
+      "weizhihub-fulfillment",
+      "weizhihub-mail",
+      "weizhihub-mail-prepublic-20260923",
+      "weizhihub-store",
+      "weizhihub-webmail",
+      "weizhihub-webmail-tls"
+    ],
+    "reservedExistingListenerPorts": [
+      80,
+      443,
+      8443
+    ],
+    "protectedMetadataFields": [
+      "id",
+      "image",
+      "imageId",
+      "state",
+      "startedAt",
+      "restartCount",
+      "ports"
+    ],
+    "gatewayConfigDigests": {
+      "weizhihub-webmail-tls": [
+        {
+          "path": "/etc/caddy/Caddyfile",
+          "sha256": "aed0ff8db2f1988364c9d4ef43a79516de4e4e3fce95adf9811dcce0743642dd"
+        }
+      ],
+      "weizhi-template-showcase": [
+        {
+          "path": "/etc/caddy/Caddyfile",
+          "sha256": "fbefe5dbad600bd8a2f8fcb04fe3da0da394beaee70a0693be10775e83d72689"
+        }
+      ],
+      "geo-saas-staging-gateway-1": [
+        {
+          "path": "/etc/caddy/Caddyfile",
+          "sha256": "222bf35a63d15daef33ce3db1a1060e012f045c27597c677f665014f2d46e640"
+        }
+      ],
+      "prj-202608-003-wiki": [
+        {
+          "path": "/etc/caddy/Caddyfile",
+          "sha256": "182d5868fc4dd653b1c4cf8726c3a95cf2fc4cd44c2b5f05dd167c184c0d493d"
+        }
+      ]
+    },
+    "prohibitedActions": [
+      "restart/stop/recreate existing business containers or host Docker daemon",
+      "modify existing business Compose files, images, networks, volumes, certificates or credentials",
+      "upgrade system runtime or global packages",
+      "use existing business database/Redis credentials or data",
+      "Docker system/image/volume global prune",
+      "modify host global proxy, firewall, swap, sysctl or established shared-gateway routes"
+    ]
+  },
+  "validation": {
+    "scope": "Container identity/image/state/start/restart/ports plus readable Caddy configuration digests; no business functional tests",
+    "result": "UNCHANGED_IN_CAPTURED_FIELDS",
+    "changesObserved": [],
+    "businessFunctionalRegression": "NOT_RUN",
+    "appCodeChanged": false,
+    "oldRegressionRerun": false
+  },
+  "evidence": [
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\middleware-audit-20261104T021034Z.json",
+      "bytes": 50899,
+      "sha256": "c09772fa1988fad31042ec0bc9a023c20903fcd96ff052473db476bba935c675"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\preflight-20261104T021158Z.json",
+      "bytes": 4022,
+      "sha256": "b8b3f04c459aeb27e500b5d7e61bd07a4bfc1aea44674c29aff405c0a86aa64f"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\service-preservation-20261104T021729Z.json",
+      "bytes": 28165,
+      "sha256": "171fb67634dc4eff91210a5e47334d7d7aba4c0465bd7266a19180f5a772207e"
+    }
+  ],
+  "pending": [
+    "New-host installer, gateway adapter and private offline pip bootstrap",
+    "New-host TLS certificate, business hostnames and client/cloud network access",
+    "DeepSeek explicit egress proxy configuration and real model check",
+    "MVP acceptance after actual installation; existing service metadata comparison before/after deployment"
+  ],
+  "note": "This profile records a verified reuse boundary. It is not proof of installation, live model access or business acceptance.",
+  "formalArchive": {
+    "target": "Z:/屹通/项目/通用智能体平台/20261104-新服务器中间件复用核验",
+    "status": "PENDING_Z_NOT_MOUNTED",
+    "credentialValuesIncluded": false
+  }
+}

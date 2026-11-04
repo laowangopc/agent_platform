@@ -1,0 +1,4 @@
+interface:
+  display_name: "银承汇票业务审核报告"
+  short_description: "按银承审批规则库生成 88 项检查项的审核报告 HTML"
+  default_prompt: "使用 $bank-acceptance-review-v1-1 为指定业务编号生成银承汇票业务审核报告。"

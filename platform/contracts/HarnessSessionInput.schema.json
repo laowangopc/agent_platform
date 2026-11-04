@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/HarnessSessionInput.schema.json",
+  "title": "HarnessSessionInput",
+  "type": "object",
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "agentId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "snapshotId": {
+      "type": "string"
+    },
+    "contextPolicy": {
+      "type": "object",
+      "properties": {
+        "maxCharacters": {
+          "type": "integer",
+          "minimum": 4000,
+          "maximum": 80000
+        },
+        "recentTurns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "memoryEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "packageId",
+    "version",
+    "agentId"
+  ],
+  "additionalProperties": false
+}

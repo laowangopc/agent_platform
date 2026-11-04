@@ -1,0 +1,42 @@
+# Synthetic banking API is reachable only on this environment's internal network.
+services:
+  banking-mock:
+    image: uap/banking-mock:1.0.0
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.banking-mock
+    command: [python, -m, uvicorn, banking.mock.app:app, --host, 0.0.0.0, --port, '8094']
+    environment:
+      BANKING_MOCK_DATA: /data/banking-mock.sqlite
+      BANKING_MOCK_TOKEN: ${BANKING_MOCK_TOKEN:?required}
+      BANKING_MOCK_FAULT_DELAY: ${BANKING_MOCK_FAULT_DELAY:-5}
+      UAP_DATA_MODE: mock
+      UAP_ENVIRONMENT_ID: ${UAP_ENVIRONMENT_ID:?required}
+    volumes: [banking-mock-data:/data]
+    read_only: true
+    tmpfs: [/tmp:size=32m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 64
+    restart: unless-stopped
+    networks: [backend]
+    labels:
+      io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
+      io.uap.data-mode: mock
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8094/health',timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 20
+  worker:
+    depends_on:
+      banking-mock: {condition: service_healthy}
+  temporal-worker:
+    depends_on:
+      banking-mock: {condition: service_healthy}
+volumes:
+  banking-mock-data:
+    labels:
+      io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
+      io.uap.data-mode: mock

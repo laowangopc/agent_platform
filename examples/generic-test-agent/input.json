@@ -1,0 +1,6 @@
+{
+  "fixtureId": "GENERIC-001",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "value": 7,
+  "message": "通用测试 Agent 的合成输入，不含真实客户或银行业务数据。"
+}

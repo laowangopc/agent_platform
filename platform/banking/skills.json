@@ -1,0 +1,238 @@
+{
+  "id": "banking-foundation",
+  "version": "1.0.0",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "skills": [
+    {
+      "id": "trace-source-evidence",
+      "name": "查询授权快照与来源",
+      "version": "1.0.0",
+      "instructions": "查询固定快照；返回来源、审阅状态、数据时点和缺口。用户材料和候选不自动成为已审事实。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array"
+          },
+          "sourceMode": {
+            "enum": [
+              "mock",
+              "live"
+            ]
+          }
+        }
+      },
+      "toolIds": [
+        "bank.customer.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "assess-configured-rules",
+      "name": "执行版本化确定性规则",
+      "version": "1.0.0",
+      "instructions": "读取引擎决策，不自行计算、改写阈值或将unknown转为fail。阈值来自适用模板，不来自通用常识。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prepare-remediation",
+      "name": "生成补件与整改建议",
+      "version": "1.0.0",
+      "instructions": "仅提出缺项、责任角色、所需证据与可追溯建议；持久工单由平台变更请求接口创建。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode",
+          "issues"
+        ]
+      },
+      "toolIds": [
+        "decision.issues"
+      ],
+      "dependencies": [
+        "assess-configured-rules"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-material-source",
+      "name": "读取授权材料数据",
+      "version": "1.0.0",
+      "instructions": "读取材料清单和来源，正式核验状态仅取真实授权复核记录。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.documents.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-customer-network",
+      "name": "读取客户关系网络",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的法定代表人、实际控制人、受益所有人、保证人与授权经办人关系；关系缺失保持未知，不从姓名推断。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.relationships.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-account-activity",
+      "name": "读取账户与交易活动",
+      "version": "1.0.0",
+      "instructions": "读取授权账户及已入账交易，保留币种、业务日期、方向、金额和对手方；不能把交易样例当作正式流水。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.accounts.read",
+        "bank.transactions.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-credit-security",
+      "name": "读取授信与担保物",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的授信、用信、担保和担保物；金额汇总须按主体、币种和时点校验，不能把合成额度解释为授信批准。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.facilities.read",
+        "bank.collaterals.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-kyc-timeline",
+      "name": "读取 KYC 审查和业务事件",
+      "version": "1.0.0",
+      "instructions": "读取客户 KYC 审查状态及业务事件时间线；待补材料、待复核和已完成必须分开呈现。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.kyc_reviews.read",
+        "bank.business_events.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    }
+  ]
+}

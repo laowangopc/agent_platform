@@ -1,0 +1,1407 @@
+{
+  "id": "bank-knowledge",
+  "version": "1.0.0",
+  "name": "银行知识助手",
+  "description": "概念、来源、审阅状态、时间与知识缺口；不把候选提升为制度。合成业务验收包，正式银行模板待提供。",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings"
+  },
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:bank-knowledge:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCase a owl:Class .\nex:caseTitle a owl:DatatypeProperty .\nex:caseStatus a owl:DatatypeProperty .\nex:targetCustomerId a owl:DatatypeProperty .\nex:selectedProductId a owl:DatatypeProperty .\nex:evaluationDate a owl:DatatypeProperty .\nex:requestedTermMonths a owl:DatatypeProperty .\nex:sourceLocated a owl:DatatypeProperty .\nex:claimReviewed a owl:DatatypeProperty .\nex:scopeApplicable a owl:DatatypeProperty .\nex:timeApplicable a owl:DatatypeProperty .\nex:candidateIsolated a owl:DatatypeProperty .\nex:gapExplicit a owl:DatatypeProperty .\nex:rightsRecorded a owl:DatatypeProperty .\nex:termBoundaryPreserved a owl:DatatypeProperty .\n<urn:china-banking:core:Party> a owl:Class .\nex:customerId a owl:DatatypeProperty .\nex:customerName a owl:DatatypeProperty .\nex:sourceVersion a owl:DatatypeProperty .\nex:sourceAsOf a owl:DatatypeProperty .\nex:customerActive a owl:DatatypeProperty .\nex:riskTolerance a owl:DatatypeProperty .\nex:professionalInvestor a owl:DatatypeProperty .\nex:assessmentValidUntil a owl:DatatypeProperty .\nex:maximumTermMonths a owl:DatatypeProperty .\nex:EvidenceItem a owl:Class .\nex:kind a owl:DatatypeProperty .\nex:digest a owl:DatatypeProperty .\nex:validUntil a owl:DatatypeProperty .\nex:evidenceStatus a owl:DatatypeProperty .\nex:subjectObjectId a owl:DatatypeProperty .\nex:period a owl:DatatypeProperty .\nex:assets a owl:DatatypeProperty .\nex:liabilities a owl:DatatypeProperty .\nex:equity a owl:DatatypeProperty .\nex:relatedSubjectId a owl:DatatypeProperty .\n<urn:uap:bank-knowledge:BankingCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n<urn:uap:bank-knowledge:EvidenceItem> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n",
+    "shapes": "@prefix ex: <urn:uap:bank-knowledge:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCaseShape a sh:NodeShape ; sh:targetClass ex:BankingCase ; sh:property [ sh:path ex:caseTitle ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:caseStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:targetCustomerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:selectedProductId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evaluationDate ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:requestedTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceLocated ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:claimReviewed ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:scopeApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:timeApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:candidateIsolated ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:gapExplicit ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:rightsRecorded ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:termBoundaryPreserved ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .\nex:CustomerShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:Party> ; sh:property [ sh:path ex:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceVersion ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceAsOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:riskTolerance ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:professionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assessmentValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:maximumTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] .\nex:EvidenceItemShape a sh:NodeShape ; sh:targetClass ex:EvidenceItem ; sh:property [ sh:path ex:kind ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:digest ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:validUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evidenceStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:subjectObjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:period ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assets ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:liabilities ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:equity ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:relatedSubjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] .\n"
+  },
+  "ontologyReferences": [
+    {
+      "bundleId": "china-banking-ontology",
+      "version": "1.0.0",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "objectTypes": [
+    {
+      "id": "BankingCase",
+      "name": "业务事项",
+      "fields": [
+        {
+          "name": "caseTitle",
+          "label": "caseTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caseStatus",
+          "label": "caseStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetCustomerId",
+          "label": "targetCustomerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectedProductId",
+          "label": "selectedProductId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evaluationDate",
+          "label": "evaluationDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requestedTermMonths",
+          "label": "requestedTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceLocated",
+          "label": "sourceLocated",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "claimReviewed",
+          "label": "claimReviewed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "scopeApplicable",
+          "label": "scopeApplicable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "timeApplicable",
+          "label": "timeApplicable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "candidateIsolated",
+          "label": "candidateIsolated",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "gapExplicit",
+          "label": "gapExplicit",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "rightsRecorded",
+          "label": "rightsRecorded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "termBoundaryPreserved",
+          "label": "termBoundaryPreserved",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Customer",
+      "name": "客户来源记录",
+      "fields": [
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerName",
+          "label": "customerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceVersion",
+          "label": "sourceVersion",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceAsOf",
+          "label": "sourceAsOf",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerActive",
+          "label": "customerActive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskTolerance",
+          "label": "riskTolerance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "professionalInvestor",
+          "label": "professionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "assessmentValidUntil",
+          "label": "assessmentValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maximumTermMonths",
+          "label": "maximumTermMonths",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "classIri": "urn:china-banking:core:Party"
+    },
+    {
+      "id": "EvidenceItem",
+      "name": "材料证据",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "digest",
+          "label": "digest",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validUntil",
+          "label": "validUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceStatus",
+          "label": "evidenceStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subjectObjectId",
+          "label": "subjectObjectId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "period",
+          "label": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "assets",
+          "label": "assets",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "liabilities",
+          "label": "liabilities",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "equity",
+          "label": "equity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "relatedSubjectId",
+          "label": "relatedSubjectId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "BankingCase",
+      "id": "synthetic-case-001",
+      "values": {
+        "caseTitle": "银行知识助手合成事项",
+        "caseStatus": "DRAFT",
+        "targetCustomerId": "synthetic-enterprise-001",
+        "selectedProductId": "synthetic-product-001",
+        "evaluationDate": "2026-10-24",
+        "requestedTermMonths": 12,
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-change-request",
+      "values": {
+        "kind": "change-request",
+        "digest": "6a24f4861184fb7b3ce974754d8de774ce0738e4691c9926674fa2250524d019",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-work-item-proof",
+      "values": {
+        "kind": "work-item-proof",
+        "digest": "ba5af2cf11f58c1342ae36ee86c8d9a1f378da63b36834ff87b03025bdb834fb",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "source-located",
+      "name": "来源可定位",
+      "expression": "if sourceLocated = null then null else sourceLocated = true",
+      "inputs": {}
+    },
+    {
+      "id": "reviewed-claim",
+      "name": "发布事实已审阅",
+      "expression": "if claimReviewed = null then null else claimReviewed = true",
+      "inputs": {}
+    },
+    {
+      "id": "scope-applicable",
+      "name": "机构与业务适用范围匹配",
+      "expression": "if scopeApplicable = null then null else scopeApplicable = true",
+      "inputs": {}
+    },
+    {
+      "id": "time-current",
+      "name": "来源时点匹配",
+      "expression": "if timeApplicable = null then null else timeApplicable = true",
+      "inputs": {}
+    },
+    {
+      "id": "candidate-isolated",
+      "name": "候选图与业务图隔离",
+      "expression": "if candidateIsolated = null then null else candidateIsolated = true",
+      "inputs": {}
+    },
+    {
+      "id": "gap-explicit",
+      "name": "信息不足显式标记",
+      "expression": "if gapExplicit = null then null else gapExplicit = true",
+      "inputs": {}
+    },
+    {
+      "id": "rights-known",
+      "name": "用途权利边界已说明",
+      "expression": "if rightsRecorded = null then null else rightsRecorded = true",
+      "inputs": {}
+    },
+    {
+      "id": "term-distinct",
+      "name": "术语与业务概念未混同",
+      "expression": "if termBoundaryPreserved = null then null else termBoundaryPreserved = true",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "trace-source-evidence",
+      "name": "查询授权快照与来源",
+      "version": "1.0.0",
+      "instructions": "查询固定快照；返回来源、审阅状态、数据时点和缺口。用户材料和候选不自动成为已审事实。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array"
+          },
+          "sourceMode": {
+            "enum": [
+              "mock",
+              "live"
+            ]
+          }
+        }
+      },
+      "toolIds": [
+        "bank.customer.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "assess-configured-rules",
+      "name": "执行版本化确定性规则",
+      "version": "1.0.0",
+      "instructions": "读取引擎决策，不自行计算、改写阈值或将unknown转为fail。阈值来自适用模板，不来自通用常识。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prepare-remediation",
+      "name": "生成补件与整改建议",
+      "version": "1.0.0",
+      "instructions": "仅提出缺项、责任角色、所需证据与可追溯建议；持久工单由平台变更请求接口创建。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode",
+          "issues"
+        ]
+      },
+      "toolIds": [
+        "decision.issues"
+      ],
+      "dependencies": [
+        "assess-configured-rules"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-material-source",
+      "name": "读取授权材料数据",
+      "version": "1.0.0",
+      "instructions": "读取材料清单和来源，正式核验状态仅取真实授权复核记录。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.documents.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-customer-network",
+      "name": "读取客户关系网络",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的法定代表人、实际控制人、受益所有人、保证人与授权经办人关系；关系缺失保持未知，不从姓名推断。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.relationships.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-account-activity",
+      "name": "读取账户与交易活动",
+      "version": "1.0.0",
+      "instructions": "读取授权账户及已入账交易，保留币种、业务日期、方向、金额和对手方；不能把交易样例当作正式流水。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.accounts.read",
+        "bank.transactions.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-credit-security",
+      "name": "读取授信与担保物",
+      "version": "1.0.0",
+      "instructions": "读取固定快照中的授信、用信、担保和担保物；金额汇总须按主体、币种和时点校验，不能把合成额度解释为授信批准。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.facilities.read",
+        "bank.collaterals.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "read-kyc-timeline",
+      "name": "读取 KYC 审查和业务事件",
+      "version": "1.0.0",
+      "instructions": "读取客户 KYC 审查状态及业务事件时间线；待补材料、待复核和已完成必须分开呈现。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.kyc_reviews.read",
+        "bank.business_events.read"
+      ],
+      "dependencies": [
+        "trace-source-evidence"
+      ],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "query-banking-ontology",
+      "name": "查询银行概念及来源审阅状态",
+      "version": "1.0.0",
+      "toolIds": [
+        "ontology.query"
+      ],
+      "dependencies": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "queryId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "instructions": "仅执行已发布本体中的固定CQ，保留候选与知识缺口；绝不据空发布图认定银行没有该业务。"
+    }
+  ],
+  "agents": [
+    {
+      "id": "bank-knowledge-agent",
+      "name": "银行知识助手",
+      "instructions": "概念、来源、审阅状态、时间与知识缺口；不把候选提升为制度。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。",
+      "skillIds": [
+        "trace-source-evidence",
+        "assess-configured-rules",
+        "prepare-remediation",
+        "read-material-source",
+        "read-customer-network",
+        "read-account-activity",
+        "read-credit-security",
+        "read-kyc-timeline",
+        "query-banking-ontology"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-customer-record",
+      "name": "受控客户资料变更",
+      "toolId": "bank.customer.update",
+      "effect": "write",
+      "requiresApproval": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "expectedSourceVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object"
+          },
+          "changeRequestId": {
+            "type": "string"
+          },
+          "templateDigest": {
+            "type": "string"
+          },
+          "approvalDigest": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "workflows": [],
+  "pages": [
+    {
+      "id": "cases",
+      "name": "业务事项",
+      "kind": "list",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "customers",
+      "name": "客户记录",
+      "kind": "list",
+      "objectType": "Customer"
+    },
+    {
+      "id": "evidence",
+      "name": "资料证据",
+      "kind": "list",
+      "objectType": "EvidenceItem"
+    },
+    {
+      "id": "report",
+      "name": "结论与依据",
+      "kind": "report",
+      "objectType": "BankingCase"
+    }
+  ],
+  "report": {
+    "title": "银行知识助手 · 来源与结论",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1100px;margin:32px auto;color:#18324c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d8;padding:8px}.notice{padding:16px;background:#fff1c2}.unknown{color:#886000}.fail{color:#a02020}.pass{color:#176845}</style><body><h1>{{ title }}</h1><p class=\"notice\">来源模式：{{ context.sourceMode | default('unknown') }}。本包为银行业务合成验收模板，不代表任何银行正式制度或真实客户结论；缺少已批准正式模板时不得正式执行。</p><p>{{ result.summary }}</p><p>包：{{ context.packageId }} / {{ context.version }}；快照：{{ context.snapshotId }}；证据摘要：{{ evidenceDigest }}</p><h2>确定性结果</h2><table><tr><th>检查</th><th>状态</th><th>说明</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('') }}</td></tr>{% endfor %}</table><h2>来源与证据</h2><ul>{% for f in result.facts %}<li>{{ f.id }} · {{ f.type }} · {{ f.citationId | default('') }}</li>{% endfor %}</ul><h2>边界及缺项</h2><ul>{% for l in result.limitations %}<li>{{ l }}</li>{% endfor %}</ul><p>报告完成不代表开户、授信批准、交易、合同生效、签署、用印或放款。</p></body></html>"
+  },
+  "inputBindings": [
+    {
+      "name": "sourceLocated",
+      "expression": "null"
+    },
+    {
+      "name": "claimReviewed",
+      "expression": "null"
+    },
+    {
+      "name": "scopeApplicable",
+      "expression": "null"
+    },
+    {
+      "name": "timeApplicable",
+      "expression": "null"
+    },
+    {
+      "name": "candidateIsolated",
+      "expression": "true"
+    },
+    {
+      "name": "gapExplicit",
+      "expression": "null"
+    },
+    {
+      "name": "rightsRecorded",
+      "expression": "null"
+    },
+    {
+      "name": "termBoundaryPreserved",
+      "expression": "null"
+    },
+    {
+      "name": "skills",
+      "expression": "{ \"query-banking-ontology\": { queryId: if requestInputs.queryId = null then \"CQ07\" else requestInputs.queryId } }"
+    }
+  ],
+  "tests": [
+    {
+      "id": "complete-rule-vector",
+      "description": "所有样例规则满足的独立基准向量",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "source-located-violation",
+      "description": "来源可定位：violation",
+      "inputs": {
+        "sourceLocated": false,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "fail",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "source-located-missing-evidence",
+      "description": "来源可定位：missing-evidence",
+      "inputs": {
+        "sourceLocated": null,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "unknown",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "reviewed-claim-violation",
+      "description": "发布事实已审阅：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": false,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "fail",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "reviewed-claim-missing-evidence",
+      "description": "发布事实已审阅：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": null,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "unknown",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "scope-applicable-violation",
+      "description": "机构与业务适用范围匹配：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": false,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "fail",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "scope-applicable-missing-evidence",
+      "description": "机构与业务适用范围匹配：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": null,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "unknown",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "time-current-violation",
+      "description": "来源时点匹配：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": false,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "fail",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "time-current-missing-evidence",
+      "description": "来源时点匹配：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": null,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "unknown",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "candidate-isolated-violation",
+      "description": "候选图与业务图隔离：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": false,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "fail",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "candidate-isolated-missing-evidence",
+      "description": "候选图与业务图隔离：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": null,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "unknown",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "gap-explicit-violation",
+      "description": "信息不足显式标记：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": false,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "fail",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "gap-explicit-missing-evidence",
+      "description": "信息不足显式标记：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": null,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "unknown",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "rights-known-violation",
+      "description": "用途权利边界已说明：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": false,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "fail",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "rights-known-missing-evidence",
+      "description": "用途权利边界已说明：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": null,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "unknown",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "term-distinct-violation",
+      "description": "术语与业务概念未混同：violation",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": false
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "fail"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "term-distinct-missing-evidence",
+      "description": "术语与业务概念未混同：missing-evidence",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": null
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-1",
+      "description": "来源可定位违规同时候选图与业务图隔离信息不足",
+      "inputs": {
+        "sourceLocated": false,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": null,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "fail",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "unknown",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-2",
+      "description": "发布事实已审阅违规同时信息不足显式标记信息不足",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": false,
+        "scopeApplicable": true,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": null,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "fail",
+        "scope-applicable": "pass",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "unknown",
+        "rights-known": "pass",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-3",
+      "description": "机构与业务适用范围匹配违规同时用途权利边界已说明信息不足",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": false,
+        "timeApplicable": true,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": null,
+        "termBoundaryPreserved": true
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "fail",
+        "time-current": "pass",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "unknown",
+        "term-distinct": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-4",
+      "description": "来源时点匹配违规同时术语与业务概念未混同信息不足",
+      "inputs": {
+        "sourceLocated": true,
+        "claimReviewed": true,
+        "scopeApplicable": true,
+        "timeApplicable": false,
+        "candidateIsolated": true,
+        "gapExplicit": true,
+        "rightsRecorded": true,
+        "termBoundaryPreserved": null
+      },
+      "expectedDecisions": {
+        "source-located": "pass",
+        "reviewed-claim": "pass",
+        "scope-applicable": "pass",
+        "time-current": "fail",
+        "candidate-isolated": "pass",
+        "gap-explicit": "pass",
+        "rights-known": "pass",
+        "term-distinct": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    }
+  ],
+  "businessApp": {
+    "name": "银行知识助手",
+    "description": "概念、来源、审阅状态、时间与知识缺口；不把候选提升为制度",
+    "agentId": "bank-knowledge-agent",
+    "mode": "deterministic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "queryId": {
+          "enum": [
+            "CQ01",
+            "CQ02",
+            "CQ03",
+            "CQ04",
+            "CQ05",
+            "CQ06",
+            "CQ07",
+            "CQ08",
+            "CQ09",
+            "CQ10",
+            "CQ11",
+            "CQ12",
+            "CQ13",
+            "CQ14",
+            "CQ15",
+            "CQ16",
+            "CQ17",
+            "CQ18"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "samplePrompts": [
+      "分析当前事项，说明来源、缺失材料和适用边界。"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "customers-sync",
+      "connectionId": "bank-customers-mock",
+      "objectType": "Customer",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "customerId": "id",
+        "customerName": "name",
+        "sourceVersion": "sourceVersion",
+        "sourceAsOf": "asOf",
+        "customerActive": "active",
+        "riskTolerance": "riskTolerance",
+        "professionalInvestor": "professionalInvestor",
+        "assessmentValidUntil": "assessmentValidUntil",
+        "maximumTermMonths": "maximumTermMonths"
+      }
+    },
+    {
+      "id": "documents-sync",
+      "connectionId": "bank-documents-mock",
+      "objectType": "EvidenceItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "kind": "kind",
+        "digest": "digest",
+        "validUntil": "validUntil",
+        "evidenceStatus": "status",
+        "subjectObjectId": "customerId",
+        "period": "period",
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "relatedSubjectId": "relatedSubjectId"
+      }
+    }
+  ],
+  "dependencies": [],
+  "capabilityBindings": [
+    {
+      "id": "bank.customer.read",
+      "connectionId": "bank-customers-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.accounts.read",
+      "connectionId": "bank-accounts-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.facilities.read",
+      "connectionId": "bank-facilities-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.documents.read",
+      "connectionId": "bank-documents-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.transactions.read",
+      "connectionId": "bank-transactions-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.relationships.read",
+      "connectionId": "bank-relationships-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.collaterals.read",
+      "connectionId": "bank-collaterals-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.kyc_reviews.read",
+      "connectionId": "bank-kyc_reviews-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.business_events.read",
+      "connectionId": "bank-business_events-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.customer.update",
+      "connectionId": "bank-customer-update-mock",
+      "connectionRevision": 1,
+      "effect": "write"
+    }
+  ],
+  "exampleRun": {
+    "agentId": "bank-knowledge-agent",
+    "mode": "deterministic",
+    "prompt": "核验合成业务事项，生成带来源和缺口说明的报告。",
+    "inputs": {
+      "sourceLocated": true,
+      "claimReviewed": true,
+      "scopeApplicable": true,
+      "timeApplicable": true,
+      "candidateIsolated": true,
+      "gapExplicit": true,
+      "rightsRecorded": true,
+      "termBoundaryPreserved": true
+    }
+  }
+}

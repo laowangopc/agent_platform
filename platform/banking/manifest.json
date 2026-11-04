@@ -1,0 +1,67 @@
+{
+  "id": "banking-applications",
+  "version": "1.0.0",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "sourceMode": "mock",
+  "applications": {
+    "packages/bank-knowledge.json": {
+      "sha256": "e647324ac775d377696c45a4d4131ba8d6598df07c4bf4f4971abf7b190d402e",
+      "goldenCases": 21
+    },
+    "packages/bank-corporate-account.json": {
+      "sha256": "8851b98c4c9ef4786b19b4b8ada151fced731d6669f7c7a731a4f2117654e57b",
+      "goldenCases": 21
+    },
+    "packages/bank-credit-materials.json": {
+      "sha256": "6ff605a16ef6ffe594bdd2a9010a09643fdf6ea79bfc0b9b4de7487cba7c5002",
+      "goldenCases": 21
+    },
+    "packages/bank-credit-exposure.json": {
+      "sha256": "4ed0af10cf510d72173b5bf050ae13370a97da888db13184689c708796970728",
+      "goldenCases": 21
+    },
+    "packages/bank-wealth-suitability.json": {
+      "sha256": "a809b2cdc0e6f53748938a2622be4a70cf24491b0b7ce672d8486184935276ef",
+      "goldenCases": 21
+    },
+    "packages/bank-sme-presign.json": {
+      "sha256": "edb9785bccfaf3fdaf2128fbf4fb293144c61f43ad70c113ba1e798a023570ed",
+      "goldenCases": 21
+    }
+  },
+  "sharedSkills": {
+    "path": "skills.json",
+    "sha256": "5355c4774412575abb19e12cf21c7e64ad13ee41b6e0ab82c0b5fce91694e030"
+  },
+  "templates": {
+    "path": "templates.json",
+    "sha256": "b9a380b02014843463db41f5472db1575778b6b1fcbe1df368275d4acedf8003"
+  },
+  "connections": {
+    "path": "connections.json",
+    "sha256": "e0e5b62dcb0ec2fac64dd28f9dbbd53c9134e90ecc97eb5f10ae50dad8f21c3c"
+  },
+  "ruleVectors": {
+    "path": "rule_vectors.json",
+    "scope": "SCALAR_RULE_INPUTS_ONLY",
+    "sha256": "98b80dcce3ed0efb56c713a83a606ed18c243acbddbd3ce994c3e1f15a1e1872"
+  },
+  "publicData": {
+    "path": "public-data/sources.json",
+    "sha256": "50f1c7ab0e9f2b872c5a23396d2948b03c975c42d632125322817da5c2148889"
+  },
+  "formalBankRulesIncluded": false,
+  "formalGate": "approved templates, genuine evidence, source CAS/idempotency/effect query and application acceptance required",
+  "businessCases": {
+    "path": "business_cases.json",
+    "cases": 154,
+    "sha256": "4d3d02803b1d06384b921c6e7b9834627336683b3aaf959ad38e086c4d38808d",
+    "executionStatus": "NOT_RUN"
+  },
+  "modelEvaluation": {
+    "path": "model-evaluation.json",
+    "sha256": "4d3d02803b1d06384b921c6e7b9834627336683b3aaf959ad38e086c4d38808d",
+    "routesQualified": [],
+    "executionStatus": "NOT_RUN"
+  }
+}

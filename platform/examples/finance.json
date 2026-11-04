@@ -1,0 +1,850 @@
+{
+  "id": "finance",
+  "version": "1.0.0",
+  "name": "金融业务包",
+  "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
+  "classification": "SYNTHETIC_EXAMPLE",
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:finance:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Enterprise a owl:Class .\nex:Loan a owl:Class .\nex:Guarantee a owl:Class .\nex:Exposure a owl:Class .\nex:BusinessEntity a owl:Class .\nex:Enterprise rdfs:subClassOf ex:BusinessEntity .\nex:enterpriseName a owl:DatatypeProperty .\nex:enterpriseActive a owl:DatatypeProperty .\nex:borrower a owl:ObjectProperty ; rdfs:domain ex:Loan ; rdfs:range ex:Enterprise .\nex:principal a owl:DatatypeProperty .\nex:loanCurrency a owl:DatatypeProperty .\nex:overdueDays a owl:DatatypeProperty .\nex:guaranteedLoan a owl:ObjectProperty ; rdfs:domain ex:Guarantee ; rdfs:range ex:Loan .\nex:guaranteedAmount a owl:DatatypeProperty .\nex:guaranteeCurrency a owl:DatatypeProperty .\nex:exposureEnterprise a owl:ObjectProperty ; rdfs:domain ex:Exposure ; rdfs:range ex:Enterprise .\nex:totalExposure a owl:DatatypeProperty .\nex:creditLimit a owl:DatatypeProperty .\n",
+    "shapes": "@prefix ex: <urn:uap:finance:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:EnterpriseShape a sh:NodeShape ; sh:targetClass ex:Enterprise ; sh:property [ sh:path ex:enterpriseName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:enterpriseActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:LoanShape a sh:NodeShape ; sh:targetClass ex:Loan ; sh:property [ sh:path ex:borrower ; sh:nodeKind sh:IRI ; sh:class ex:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:principal ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:loanCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:overdueDays ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:GuaranteeShape a sh:NodeShape ; sh:targetClass ex:Guarantee ; sh:property [ sh:path ex:guaranteedLoan ; sh:nodeKind sh:IRI ; sh:class ex:Loan ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:guaranteedAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:guaranteeCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:ExposureShape a sh:NodeShape ; sh:targetClass ex:Exposure ; sh:property [ sh:path ex:exposureEnterprise ; sh:nodeKind sh:IRI ; sh:class ex:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:totalExposure ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:creditLimit ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+  },
+  "objectTypes": [
+    {
+      "id": "Enterprise",
+      "name": "Enterprise",
+      "fields": [
+        {
+          "name": "enterpriseName",
+          "label": "enterpriseName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "enterpriseActive",
+          "label": "enterpriseActive",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Loan",
+      "name": "Loan",
+      "fields": [
+        {
+          "name": "borrower",
+          "label": "borrower",
+          "type": "string",
+          "required": true,
+          "refType": "Enterprise"
+        },
+        {
+          "name": "principal",
+          "label": "principal",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "loanCurrency",
+          "label": "loanCurrency",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "overdueDays",
+          "label": "overdueDays",
+          "type": "integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Guarantee",
+      "name": "Guarantee",
+      "fields": [
+        {
+          "name": "guaranteedLoan",
+          "label": "guaranteedLoan",
+          "type": "string",
+          "required": true,
+          "refType": "Loan"
+        },
+        {
+          "name": "guaranteedAmount",
+          "label": "guaranteedAmount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "guaranteeCurrency",
+          "label": "guaranteeCurrency",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Exposure",
+      "name": "Exposure",
+      "fields": [
+        {
+          "name": "exposureEnterprise",
+          "label": "exposureEnterprise",
+          "type": "string",
+          "required": true,
+          "refType": "Enterprise"
+        },
+        {
+          "name": "totalExposure",
+          "label": "totalExposure",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "creditLimit",
+          "label": "creditLimit",
+          "type": "number",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "Enterprise",
+      "id": "enterprise-001",
+      "values": {
+        "enterpriseName": "合成企业一",
+        "enterpriseActive": true
+      }
+    },
+    {
+      "type": "Loan",
+      "id": "loan-001",
+      "values": {
+        "borrower": "enterprise-001",
+        "principal": 800000,
+        "loanCurrency": "CNY",
+        "overdueDays": 0
+      }
+    },
+    {
+      "type": "Guarantee",
+      "id": "guarantee-001",
+      "values": {
+        "guaranteedLoan": "loan-001",
+        "guaranteedAmount": 900000,
+        "guaranteeCurrency": "CNY"
+      }
+    },
+    {
+      "type": "Exposure",
+      "id": "exposure-001",
+      "values": {
+        "exposureEnterprise": "enterprise-001",
+        "totalExposure": 800000,
+        "creditLimit": 1000000
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "exposure-limit",
+      "name": "敞口不超过授信限额",
+      "expression": "if totalExposure = null or creditLimit = null then null else totalExposure <= creditLimit",
+      "inputs": {}
+    },
+    {
+      "id": "guarantee-coverage",
+      "name": "担保金额覆盖要求",
+      "expression": "if guaranteedAmount = null or requiredGuarantee = null then null else guaranteedAmount >= requiredGuarantee",
+      "inputs": {}
+    },
+    {
+      "id": "overdue-policy",
+      "name": "逾期天数政策",
+      "expression": "if overdueDays = null then null else overdueDays <= 30",
+      "inputs": {}
+    },
+    {
+      "id": "enterprise-active",
+      "name": "企业状态有效",
+      "expression": "if enterpriseActive = null then null else enterpriseActive = true",
+      "inputs": {}
+    },
+    {
+      "id": "currency-match",
+      "name": "贷款与担保币种一致",
+      "expression": "if loanCurrency = null or guaranteeCurrency = null then null else loanCurrency = guaranteeCurrency",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "assess-domain",
+      "name": "Evaluate domain rules",
+      "description": "Query a pinned data snapshot and execute configured domain decisions; synthetic example",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "totalExposure": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "creditLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "guaranteedAmount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "requiredGuarantee": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overdueDays": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "enterpriseActive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "loanCurrency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guaranteeCurrency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "array"
+          }
+        }
+      },
+      "toolIds": []
+    }
+  ],
+  "agents": [
+    {
+      "id": "domain-analyst",
+      "name": "Domain analyst",
+      "instructions": "Use the pinned package and data snapshot. Keep source facts, deterministic rule results and model narrative separate. Missing evidence is unknown. Never issue unsupported business approval.",
+      "skillIds": [
+        "assess-domain"
+      ]
+    }
+  ],
+  "actions": [],
+  "workflows": [
+    {
+      "id": "assessment",
+      "name": "Rule assessment",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "next": [
+            "exposure-limit"
+          ]
+        },
+        {
+          "id": "exposure-limit",
+          "type": "rule",
+          "ruleId": "exposure-limit",
+          "next": [
+            "guarantee-coverage"
+          ]
+        },
+        {
+          "id": "guarantee-coverage",
+          "type": "rule",
+          "ruleId": "guarantee-coverage",
+          "next": [
+            "overdue-policy"
+          ]
+        },
+        {
+          "id": "overdue-policy",
+          "type": "rule",
+          "ruleId": "overdue-policy",
+          "next": [
+            "enterprise-active"
+          ]
+        },
+        {
+          "id": "enterprise-active",
+          "type": "rule",
+          "ruleId": "enterprise-active",
+          "next": [
+            "currency-match"
+          ]
+        },
+        {
+          "id": "currency-match",
+          "type": "rule",
+          "ruleId": "currency-match",
+          "next": [
+            "end"
+          ]
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "next": []
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "enterprise-list",
+      "name": "Enterprise list",
+      "kind": "list",
+      "objectType": "Enterprise"
+    },
+    {
+      "id": "loan-list",
+      "name": "Loan list",
+      "kind": "list",
+      "objectType": "Loan"
+    },
+    {
+      "id": "guarantee-list",
+      "name": "Guarantee list",
+      "kind": "list",
+      "objectType": "Guarantee"
+    },
+    {
+      "id": "exposure-list",
+      "name": "Exposure list",
+      "kind": "list",
+      "objectType": "Exposure"
+    },
+    {
+      "id": "relations",
+      "name": "Relations",
+      "kind": "graph",
+      "objectType": "Enterprise"
+    },
+    {
+      "id": "report",
+      "name": "Evidence report",
+      "kind": "report",
+      "objectType": "Enterprise"
+    }
+  ],
+  "report": {
+    "title": "金融业务包 · 合成数据执行报告",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1000px;margin:40px auto;color:#172536}h1{color:#164b6a}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd6dc}.notice{background:#fff3cf;padding:16px}.pass{color:#086443}.fail{color:#a62828}.unknown{color:#936500}</style><body><h1>{{ title }}</h1><p class=\"notice\">合成业务示例，仅用于平台验收；不代表真实业务结论、生产资格或正式审批。</p><p>{{ result.summary }}</p><p>模型调用：{{ result.modelUsed }}；执行依据摘要：{{ evidenceDigest }}</p><h2>规则与决策</h2><table><tr><th>规则</th><th>状态</th><th>原因</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason }}</td></tr>{% endfor %}</table><h2>来源对象</h2><table><tr><th>对象类型</th><th>标识</th><th>版本</th><th>证据</th></tr>{% for f in result.facts %}<tr><td>{{ f.type }}</td><td>{{ f.id }}</td><td>{{ f.revision }}</td><td>{{ f.citationId }}</td></tr>{% endfor %}</table><h2>验证边界</h2><ul>{% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}</ul></body></html>"
+  },
+  "tests": [
+    {
+      "id": "exposure-limit-normal",
+      "description": "Synthetic business acceptance: exposure-limit, normal",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "exposure-limit-violation",
+      "description": "Synthetic business acceptance: exposure-limit, violation",
+      "inputs": {
+        "totalExposure": 1000001,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "fail",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "exposure-limit-boundary",
+      "description": "Synthetic business acceptance: exposure-limit, boundary",
+      "inputs": {
+        "totalExposure": 1000000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "exposure-limit-missing-evidence",
+      "description": "Synthetic business acceptance: exposure-limit, missing-evidence",
+      "inputs": {
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "unknown",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "guarantee-coverage-normal",
+      "description": "Synthetic business acceptance: guarantee-coverage, normal",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "guarantee-coverage-violation",
+      "description": "Synthetic business acceptance: guarantee-coverage, violation",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 799999,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "fail",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "guarantee-coverage-boundary",
+      "description": "Synthetic business acceptance: guarantee-coverage, boundary",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 800000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "guarantee-coverage-missing-evidence",
+      "description": "Synthetic business acceptance: guarantee-coverage, missing-evidence",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "unknown",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "overdue-policy-normal",
+      "description": "Synthetic business acceptance: overdue-policy, normal",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "overdue-policy-violation",
+      "description": "Synthetic business acceptance: overdue-policy, violation",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 31,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "fail",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "overdue-policy-boundary",
+      "description": "Synthetic business acceptance: overdue-policy, boundary",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 30,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "overdue-policy-missing-evidence",
+      "description": "Synthetic business acceptance: overdue-policy, missing-evidence",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "unknown",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "enterprise-active-normal",
+      "description": "Synthetic business acceptance: enterprise-active, normal",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "enterprise-active-violation",
+      "description": "Synthetic business acceptance: enterprise-active, violation",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": false,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "fail",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "enterprise-active-boundary",
+      "description": "Synthetic business acceptance: enterprise-active, boundary",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "enterprise-active-missing-evidence",
+      "description": "Synthetic business acceptance: enterprise-active, missing-evidence",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "unknown",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "currency-match-normal",
+      "description": "Synthetic business acceptance: currency-match, normal",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "currency-match-violation",
+      "description": "Synthetic business acceptance: currency-match, violation",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "USD"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "fail"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "currency-match-boundary",
+      "description": "Synthetic business acceptance: currency-match, boundary",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY",
+        "guaranteeCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "currency-match-missing-evidence",
+      "description": "Synthetic business acceptance: currency-match, missing-evidence",
+      "inputs": {
+        "totalExposure": 800000,
+        "creditLimit": 1000000,
+        "guaranteedAmount": 900000,
+        "requiredGuarantee": 800000,
+        "overdueDays": 0,
+        "enterpriseActive": true,
+        "loanCurrency": "CNY"
+      },
+      "expectedDecisions": {
+        "exposure-limit": "pass",
+        "guarantee-coverage": "pass",
+        "overdue-policy": "pass",
+        "enterprise-active": "pass",
+        "currency-match": "unknown"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    }
+  ],
+  "exampleRun": {
+    "agentId": "domain-analyst",
+    "prompt": "评估本领域合成数据，列出确定性规则结果、缺失证据与来源，生成报告。",
+    "inputs": {
+      "totalExposure": 800000,
+      "creditLimit": 1000000,
+      "guaranteedAmount": 900000,
+      "requiredGuarantee": 800000,
+      "overdueDays": 0,
+      "enterpriseActive": true,
+      "loanCurrency": "CNY",
+      "guaranteeCurrency": "CNY"
+    },
+    "mode": "deterministic"
+  },
+  "inputBindings": [
+    {
+      "name": "totalExposure",
+      "expression": "if count(objects[type = \"Loan\"]) = 0 then null else sum(objects[type = \"Loan\"].values.principal)"
+    },
+    {
+      "name": "creditLimit",
+      "expression": "if count(objects[type = \"Exposure\"]) = 0 then null else sum(objects[type = \"Exposure\"].values.creditLimit)"
+    },
+    {
+      "name": "guaranteedAmount",
+      "expression": "if count(objects[type = \"Guarantee\"]) = 0 then null else sum(objects[type = \"Guarantee\"].values.guaranteedAmount)"
+    },
+    {
+      "name": "requiredGuarantee",
+      "expression": "totalExposure"
+    },
+    {
+      "name": "overdueDays",
+      "expression": "if count(objects[type = \"Loan\"]) = 0 then null else max(objects[type = \"Loan\"].values.overdueDays)"
+    },
+    {
+      "name": "enterpriseActive",
+      "expression": "if count(objects[type = \"Enterprise\"]) = 0 then null else every e in objects[type = \"Enterprise\"] satisfies e.values.enterpriseActive = true"
+    },
+    {
+      "name": "loanCurrency",
+      "expression": "if count(objects[type = \"Loan\"]) = 0 then null else objects[type = \"Loan\"][1].values.loanCurrency"
+    },
+    {
+      "name": "guaranteeCurrency",
+      "expression": "if count(objects[type = \"Guarantee\"]) = 0 then null else objects[type = \"Guarantee\"][1].values.guaranteeCurrency"
+    }
+  ]
+}

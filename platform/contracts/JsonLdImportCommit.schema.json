@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/JsonLdImportCommit.schema.json",
+  "title": "JsonLdImportCommit",
+  "type": "object",
+  "properties": {
+    "expectedDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "expectedDigest"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+{"authMode":"oidc","issuer":"http://localhost:8180/realms/uap","clientId":"uap-studio"}

@@ -1,0 +1,403 @@
+{
+ "comment": "Action-Box 动作注册表（action_def）：网关配置 + 目录页数据源。status: designed=仅设计 / registered=已挂skill或部分实现 / implemented=引擎有execute代码。implementedAs 指向引擎动作名。ont=动作所属本体域。",
+ "version": "0.1",
+ "date": "2026-10-28",
+ "actions": [
+  {
+   "actionId": "ACT-01",
+   "name": "退回补件",
+   "apiName": "ReturnSupplement",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R7 命中经营异常名录入册退回补件",
+    "R44 章程缺失或失效",
+    "R45 决议与章程权限不符",
+    "R46 申请书有效期不通过",
+    "R87 个体工商户申请非低风险业务"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-02",
+   "name": "转人工复核",
+   "apiName": "ManualReview",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    },
+    {
+     "name": "复核要点",
+     "type": "enum",
+     "required": true,
+     "enum": [
+      "征信",
+      "经营异常",
+      "诉讼",
+      "授权",
+      "财务",
+      "贸易背景",
+      "保证金",
+      "交易对手"
+     ],
+     "desc": "复核聚焦的风险域"
+    }
+   ],
+   "guardRules": [
+    "R5 征信当前逾期",
+    "R8 经营异常名录复核",
+    "R10 重大未结诉讼",
+    "R52、R54、R56 偿债指标严重不足",
+    "R59、R61、R63、R65、R67 杠杆与保障指标超预警线",
+    "R68、R69、R70 营运效率恶化",
+    "R82 并表不合规",
+    "R84 疑似空壳交易对手",
+    "R88 一般风险差额保证金需担保品评估"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-03",
+   "name": "拒绝准入",
+   "apiName": "RejectAcceptance",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R6 征信当前逾期直接拒绝",
+    "R9 严重违法失信名单",
+    "R35 保证金未足额",
+    "R50 保证金溯源不合格",
+    "R57 资产负债率超70%",
+    "R86 低风险业务保证金方式不符"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-04",
+   "name": "放行出票",
+   "apiName": "ApproveIssuance",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R47 发票正在开具且已提供税务证明",
+    "无审核拒绝类校验结果命中"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-05",
+   "name": "标记发票候补",
+   "apiName": "TagInvoiceSupplement",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "候补截止日",
+     "type": "date",
+     "required": true,
+     "desc": "自出票日起30天"
+    }
+   ],
+   "guardRules": [
+    "R47 发票候补放行",
+    "R48 超期未补交触发预警"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-06",
+   "name": "冻结客户开票资格",
+   "apiName": "FreezeCustomerIssuance",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "客户编号",
+     "type": "string",
+     "required": true,
+     "desc": "客户实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R48 发票候补超30天未补交"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-07",
+   "name": "录入反洗钱线索",
+   "apiName": "RecordAmlCase",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R50 保证金溯源不合格",
+    "R85 资金快进快出预警"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-08",
+   "name": "保证金冻结",
+   "apiName": "FreezeMarginDeposit",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "保证金金额",
+     "type": "number",
+     "required": true,
+     "desc": "单位：元"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R35 保证金足额",
+    "R36 冻结手续完备"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-09",
+   "name": "保证金专户管理",
+   "apiName": "ManageMarginAccount",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "管理部门",
+     "type": "string",
+     "required": true,
+     "desc": "负责保证金专户管理的部门"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R37 专户独立设置",
+    "R38 管理部门已指定"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-10",
+   "name": "担保品评估",
+   "apiName": "CollateralAppraisal",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "处理意见",
+     "type": "text",
+     "required": true,
+     "desc": "处置结论与依据规则"
+    }
+   ],
+   "guardRules": [
+    "R88 一般风险且差额保证金需纳入担保品评估"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  },
+  {
+   "actionId": "ACT-11",
+   "name": "业务风险分类确认",
+   "apiName": "ConfirmRiskCategory",
+   "chain": "银承准入审查",
+   "chainName": "银承准入审查链",
+   "level": "L1",
+   "status": "designed",
+   "params": [
+    {
+     "name": "业务编号",
+     "type": "string",
+     "required": true,
+     "desc": "银承业务实例 id"
+    },
+    {
+     "name": "业务风险分类",
+     "type": "enum",
+     "required": true,
+     "enum": [
+      "低风险",
+      "一般风险"
+     ],
+     "desc": "决定保证金方式与担保品要求"
+    },
+    {
+     "name": "保证金方式",
+     "type": "enum",
+     "required": true,
+     "enum": [
+      "全额保证金",
+      "全额质押",
+      "差额保证金"
+     ]
+    }
+   ],
+   "guardRules": [
+    "R86 低风险业务必须全额保证金或全额质押",
+    "R87 个体工商户仅限低风险",
+    "R88 一般风险差额保证金转人工复核"
+   ],
+   "servingSkill": null,
+   "skillBoundary": null,
+   "implementedAs": null,
+   "ont": "bank_acceptance"
+  }
+ ]
+}

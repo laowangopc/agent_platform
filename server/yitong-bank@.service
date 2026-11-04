@@ -1,0 +1,25 @@
+[Unit]
+Description=Yitong isolated bank business %i
+After=network.target yitong-agent-api.service
+
+[Service]
+Type=simple
+User=yitong-%i
+Group=yitong-%i
+WorkingDirectory=/opt/yitong-uap/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=YITONG_BUSINESS_SETTINGS=/opt/yitong-uap/shared/business/%i/private/settings.json
+ExecStart=/opt/yitong-uap/runtime/venv/bin/python -B -m server.business
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWriteDirectories=/opt/yitong-uap/shared/business
+MemoryLimit=512M
+
+[Install]
+WantedBy=multi-user.target

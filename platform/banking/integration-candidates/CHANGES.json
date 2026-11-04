@@ -1,0 +1,328 @@
+{
+  "status": "SOURCE_CANDIDATES_UNTESTED",
+  "changes": [
+    {
+      "candidate": "bank_acceptance-1.1.1-candidate",
+      "path": "README.md",
+      "originalSha256": "d0bc0bcc67cbb571942013f99a354f7b1dbcfecac0ae1f0dd5d7eca1a6c4d0f9",
+      "candidateSha256": "a9f890c1b6acc428fa35bce9769e8cb9091c06360439634902838e9522105f18",
+      "changes": [
+        "candidate revision; see source mappings"
+      ]
+    },
+    {
+      "candidate": "bank_acceptance-1.1.1-candidate",
+      "path": "ontology/registry.json",
+      "originalSha256": "fbeffec597db71b9504e8c31246db50fd25ddaa48554bf08ef97775a5fe33b1c",
+      "candidateSha256": "2df0f083fe349158ac32104b49dbc7a0edd07937d6c2d19051104e9cc67e75e3",
+      "changes": [
+        "candidate revision; see source mappings"
+      ]
+    },
+    {
+      "candidate": "bank_acceptance-1.1.1-candidate",
+      "path": "ontology/bank_acceptance/metadata/ontology_info.json",
+      "originalSha256": "7302d493430cea3c1d72c115b9a8baf0236ab400b24f65deaa449b022736dda1",
+      "candidateSha256": "222cb6d7e42b5eb81fb1676bec6030304bc6096caef210cdfb88d42fed336fe8",
+      "changes": [
+        "candidate revision; see source mappings"
+      ]
+    },
+    {
+      "candidate": "bank_acceptance-1.1.1-candidate",
+      "path": "ontology/bank_acceptance/rules/rule_clauses.json",
+      "originalSha256": "1454beae2699603b401007ca8fcd2bad554d9d4ef01bc2dae215b12988d427cb",
+      "candidateSha256": "ddef6a85acc152753c5db8e23153b9b587a1e699d4ab0b497d2e3b43fbec2a0c",
+      "changes": [
+        "candidate revision; see source mappings"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "SKILL.md",
+      "originalSha256": "3c3649d057791290b8c080191bebec3df7d571c6fef46fd2b1fd0f856fd18934",
+      "candidateSha256": "ddcfe81fa65eaba7e9696f1b1f635780f67731272ab99bb69b1720786ab81e90",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "references/checkitems.json",
+      "originalSha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+      "candidateSha256": "c7bb3a77b995ab147b43c8ba043637950db84585cd5a4587c21998696d22ec46",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "references/domains.json",
+      "originalSha256": "ab4d85a331b9654bad53432a412131ef3d437d02d4d5da23571e161a0ebfe69d",
+      "candidateSha256": "68d3942236b03ff37e570dbdf05dd7c455aed865a2e247b7b16d36b8e4804bf1",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "references/materials.template.json",
+      "originalSha256": "9e1cad349d7cf3cf13c8547a7f0d62e88dcf47634896839a91e56b7b7f74500e",
+      "candidateSha256": "9fe9c94d199e216aab78e017cbef74ceddafde52b4a41cad757f2af87c4c2a72",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "references/ontology-binding.yaml",
+      "originalSha256": "1679b55c814c5b091c9b4c788c7172de750269f2701bacdb0332a44b0f6c1f93",
+      "candidateSha256": "7145d3215d017ed1fd27c53843f8c81fc601dff9ab1d563830ed75b7e44d038d",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "scripts/build_domains.py",
+      "originalSha256": "409ac8aa1542705e976b5d7638ce8cb7a5e3703037d988e4ce6318007cad9b66",
+      "candidateSha256": "89b90d6135a2a71170b1a9fa9ef00391155cc58feda20be8d3e49c759d13c594",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "scripts/build_report_html.py",
+      "originalSha256": "f107282a38f23d2b27436ab5eea23f0fdac76dac9c6466d8b05a74c5b136c100",
+      "candidateSha256": "bb47dd261786e919aecfa1ae6b4cfed35591267c2c1df8ca1e1292337bde4d26",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "scripts/data_api.py",
+      "originalSha256": "85c50504e9dcc21ec2c926147b951a4dd4f881f527869339f993fa74a0488213",
+      "candidateSha256": "23f1bee1e77c8f392be8c2bdf4d5d2ca5fe40e9254affeec3fc20630af86fe3c",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    },
+    {
+      "candidate": "bank-acceptance-review-1.5.4-candidate",
+      "path": "scripts/generate_report.py",
+      "originalSha256": "2ed65dda342c81b2fa610fce226b23b0c4f129abe02837d0367a84db4df5e7a8",
+      "candidateSha256": "5432379722973e4382e39f264efc8f933e736cfdaa5eebebb38f795774f80eb3",
+      "changes": [
+        "in-memory credential/fallback removal",
+        "candidate revision",
+        "explicit frozen runtime only"
+      ]
+    }
+  ],
+  "ruleMappings": [
+    {
+      "ruleId": "R40",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R40].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 48,
+          "text": "| 保证金来源于信贷资金 | 拒绝 | 监管明确要求保证金应为自有资金，不得以贷款资金缴存；违反则构成保证金来源不合规，银行可能面临处罚 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "ruleId": "R41",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R41].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 49,
+          "text": "| 保证金来源于贴现资金 | 拒绝 | 央行明确：具有贷款业务资质机构发放的贴现资金（含银承、商承贴现）不得用作承兑业务保证金 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    },
+    {
+      "ruleId": "R42",
+      "change": "restore omitted explicit rule",
+      "sourceEvidence": {
+        "skill": {
+          "path": "references/checkitems.json",
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "pointer": "items[id=R42].check"
+        },
+        "ontologySource": {
+          "path": "sources/低风险银承汇票实务口径梳理.md",
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "line": 50,
+          "text": "| 保证金来源于关联方划转 | 转人工复核（追溯关联方资金来源，确认是否为自有资金） | 关联方划转本身不必然违规，但需穿透核查最终来源是否触及信贷/贴现资金；若无法排除，则拒绝 |"
+        },
+        "fieldMapping": {
+          "from": "margin.fundSource",
+          "to": "marginDeposit.fundSource",
+          "basis": "original T-Box guarantee source property"
+        },
+        "businessApproval": "NOT_ASSERTED"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "package": "ontology",
+      "path": "manifest.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/abox-decision.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/adjudication-log.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/adjustment-suggestions.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/change-log.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/merge-suggestions.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/review-decisions.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/rule-group-decisions.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/source-map.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/tbox-rbox-freeze.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/tbox-rbox-review.html",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/tbox-rbox-validation.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "audit/validation-report.json",
+      "reason": "old manifest/audit verdict not applicable to candidate"
+    },
+    {
+      "package": "ontology",
+      "path": "sources/低风险银承汇票材料及专家规则清单.xlsx",
+      "reason": "not an explicitly reviewed text semantic/source asset"
+    },
+    {
+      "package": "ontology",
+      "path": "sources/银承汇票签约审批数据.xlsx",
+      "reason": "not an explicitly reviewed text semantic/source asset"
+    },
+    {
+      "package": "skill",
+      "path": ".gitignore",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    },
+    {
+      "package": "skill",
+      "path": "references/maintenance.md",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    },
+    {
+      "package": "skill",
+      "path": "references/report-data.template.json",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    },
+    {
+      "package": "skill",
+      "path": "references/report-template.md",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    },
+    {
+      "package": "skill",
+      "path": "references/rule-map.md",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    },
+    {
+      "package": "skill",
+      "path": "scripts/__pycache__/data_api.cpython-314.pyc",
+      "reason": "not required runtime source; no cache/history/local key/identity example copied"
+    }
+  ],
+  "secretLiteralCountRemoved": 1,
+  "secretValuesRecorded": false,
+  "runtimeImported": false,
+  "businessApproved": false,
+  "originalHistoryConflict": {
+    "path": "audit/change-log.json",
+    "entry": "AS-3",
+    "originalDecision": "2026-10-28保留R39/R43并删除R40–R42",
+    "candidatePolicy": "按用户2026-11-03授权、Skill实际检查定义与原来源负面清单恢复；未冒充原包已有或业务复核通过"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "classification": "SYNTHETIC_EXAMPLE",
+  "generator": "generate_examples.py",
+  "files": [
+    {
+      "path": "finance.json",
+      "sha256": "3ae667c2c59a6c6108e7d3f227ae39c25a81402492b41998b225f8b40e0a33d1",
+      "bytes": 27713,
+      "domain": "finance",
+      "version": "1.0.0",
+      "classification": "SYNTHETIC_EXAMPLE",
+      "goldenCases": 20,
+      "objects": 4,
+      "source": "generate_examples.py; no third-party data"
+    },
+    {
+      "path": "manufacturing.json",
+      "sha256": "2517c9c43b8ddf9af565f7813350536d5bdb7528a232570e64f0f0e1be1f5314",
+      "bytes": 28882,
+      "domain": "manufacturing",
+      "version": "1.0.0",
+      "classification": "SYNTHETIC_EXAMPLE",
+      "goldenCases": 20,
+      "objects": 5,
+      "source": "generate_examples.py; no third-party data"
+    },
+    {
+      "path": "human-resources.json",
+      "sha256": "388b7658faaa85ec483a53397fd6c6527e748317a6e644869d8905ed576b67b7",
+      "bytes": 27978,
+      "domain": "human-resources",
+      "version": "1.0.0",
+      "classification": "SYNTHETIC_EXAMPLE",
+      "goldenCases": 20,
+      "objects": 4,
+      "source": "generate_examples.py; no third-party data"
+    }
+  ],
+  "totalGoldenCases": 60
+}

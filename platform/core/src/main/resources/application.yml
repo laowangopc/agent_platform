@@ -1,0 +1,66 @@
+server:
+  address: ${UAP_CORE_HOST:127.0.0.1}
+  port: ${UAP_CORE_PORT:8088}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  profiles:
+    default: local
+  datasource:
+    url: ${UAP_DATABASE_URL:jdbc:h2:file:D:/CodexRuntime/universal-agent-platform/data/core;AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${UAP_DATABASE_USER:sa}
+    password: ${UAP_DATABASE_PASSWORD:}
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+springdoc:
+  api-docs:
+    path: /api/openapi
+  swagger-ui:
+    path: /api/swagger-ui
+uap:
+  async-enabled: ${UAP_ASYNC_ENABLED:false}
+  max-active-tasks: ${UAP_MAX_ACTIVE_TASKS:5}
+  dev-token: ${UAP_DEV_TOKEN:}
+  dev-subject: ${UAP_DEV_SUBJECT:local-developer}
+  dev-tenant: ${UAP_DEV_TENANT:local}
+  dev-roles: ${UAP_DEV_ROLES:ADMIN,BUILDER,OPERATOR,REVIEWER}
+  # Local OIDC is opt-in; when set, local Core validates JWTs from this issuer
+  # instead of accepting the developer token. Production always uses the
+  # production issuer configuration below.
+  local-oidc-issuer: ${UAP_LOCAL_OIDC_ISSUER:}
+  local-oidc-enabled: ${UAP_LOCAL_OIDC_ENABLED:false}
+  service-token: ${UAP_SERVICE_TOKEN:}
+  semantic-url: ${UAP_SEMANTIC_URL:http://127.0.0.1:8091}
+  worker-url: ${UAP_WORKER_URL:http://127.0.0.1:8092}
+  allowed-origins: ${UAP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  outbox-enabled: ${UAP_OUTBOX_ENABLED:true}
+  secret-key: ${UAP_SECRET_KEY:}
+  opa-decision-url: ${UAP_OPA_DECISION_URL:}
+  jwt-audience: ${UAP_JWT_AUDIENCE:uap-core}
+  bootstrap-admin-issuer: ${UAP_BOOTSTRAP_ADMIN_ISSUER:}
+  bootstrap-admin-subject: ${UAP_BOOTSTRAP_ADMIN_SUBJECT:}
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+  datasource:
+    url: ${UAP_DATABASE_URL}
+    username: ${UAP_DATABASE_USER}
+    password: ${UAP_DATABASE_PASSWORD}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${UAP_JWT_ISSUER}

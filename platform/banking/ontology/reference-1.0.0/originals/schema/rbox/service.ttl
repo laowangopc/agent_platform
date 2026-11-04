@@ -1,0 +1,24 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:providesOffering a owl:ObjectProperty ; rdfs:label "提供供给"@zh ; rdfs:comment "机构提供有版本范围的供给，不表示客户已获准。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:ProductOffering .
+
+cb:realizesProductSpecification a owl:ObjectProperty ; rdfs:label "实现产品定义"@zh ; rdfs:comment "供给所实现的通用规格。"@zh ; rdfs:domain cb:ProductOffering ; rdfs:range cb:ProductSpecification .
+
+cb:eligibleSubjectCategory a owl:ObjectProperty ; rdfs:label "适用主体类别"@zh ; rdfs:comment "来源列示类别，不代表特定客户已满足所有条件。"@zh ; rdfs:domain cb:ProductOffering ; rdfs:range cb:SubjectCategory .
+
+cb:hasBusinessFamily a owl:ObjectProperty ; rdfs:label "所属业务族"@zh ; rdfs:comment "供给、定义或目录的业务分类，不是机构隶属。"@zh ; rdfs:range cb:BusinessFamily .
+
+cb:hasChannel a owl:ObjectProperty ; rdfs:label "使用渠道"@zh ; rdfs:comment "来源明确支持的渠道，不扩展为所有供给。"@zh ; rdfs:range cb:Channel .
+
+cb:requiresMaterial a owl:ObjectProperty ; rdfs:label "要求材料"@zh ; rdfs:comment "指定版本要求的材料，不表示已提交或通过。"@zh ; rdfs:range cb:MaterialRequirement .
+
+cb:hasPolicyStatement a owl:ObjectProperty ; rdfs:label "具有原文要求"@zh ; rdfs:comment "供给关联的来源要求文本，不自动执行批准。"@zh ; rdfs:domain cb:ProductOffering ; rdfs:range cb:PolicyStatement .
+
+cb:policyText a owl:DatatypeProperty ; rdfs:label "要求原文"@zh ; rdfs:comment "公开来源记载的要求文本，保留范围与证据。"@zh ; rdfs:domain cb:PolicyStatement ; rdfs:range xsd:string .

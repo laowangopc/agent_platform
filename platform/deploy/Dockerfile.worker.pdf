@@ -1,0 +1,13 @@
+FROM ghcr.io/astral-sh/uv:0.8.22 AS uv
+FROM python:3.12.12-slim-bookworm
+COPY --from=uv /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
+RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/worker /opt/playwright && chown -R 10001:10001 /var/lib/uap /opt/playwright
+WORKDIR /app
+COPY worker/pyproject.toml worker/uv.lock ./
+COPY worker/uap_worker ./uap_worker
+RUN uv sync --locked --extra postgres-checkpoints --no-dev --group pdf --index-url https://pypi.tuna.tsinghua.edu.cn/simple && /app/.venv/bin/playwright install --with-deps chromium && rm -rf /root/.cache/uv /var/lib/apt/lists/*
+ENV PATH=/app/.venv/bin:$PATH UAP_WORKER_DATA=/var/lib/uap/worker
+USER 10001:10001
+EXPOSE 8092
+CMD ["uvicorn", "uap_worker.app:app", "--host", "0.0.0.0", "--port", "8092"]

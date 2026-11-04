@@ -1,0 +1,723 @@
+{
+  "id": "banking-foundation",
+  "version": "1.1.0",
+  "name": "银行公共基础包",
+  "protocolVersion": "2.0",
+  "packageKind": "industry",
+  "ontology": {
+    "turtle": "",
+    "shapes": ""
+  },
+  "objectTypes": [],
+  "seedObjects": [],
+  "rules": [],
+  "skills": [
+    {
+      "id": "validate-input-completeness",
+      "name": "通用输入完整性核验",
+      "version": "1.1.0",
+      "instructions": "检查已绑定记录的字段是否缺失；信息不足不等于业务拒绝，不赋予任何业务批准。",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "record"
+        ],
+        "properties": {
+          "record": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "complete",
+              "information_insufficient"
+            ]
+          }
+        }
+      },
+      "toolIds": [],
+      "dependencies": [],
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "input",
+        "steps": [
+          {
+            "id": "input",
+            "type": "validate",
+            "schema": {
+              "type": "object",
+              "required": [
+                "record"
+              ],
+              "properties": {
+                "record": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "value": {
+              "$path": "input"
+            },
+            "next": "check"
+          },
+          {
+            "id": "check",
+            "type": "condition",
+            "inputs": {
+              "record": {
+                "$path": "input.record"
+              }
+            },
+            "expression": "if record = null or count(get entries(record)) = 0 then null else if some item in get entries(record) satisfies item.value = null or item.value = \"\" then null else true",
+            "onTrue": "complete",
+            "onFalse": "missing",
+            "onUnknown": "missing"
+          },
+          {
+            "id": "complete",
+            "type": "return",
+            "value": {
+              "$literal": {
+                "status": "complete"
+              }
+            }
+          },
+          {
+            "id": "missing",
+            "type": "return",
+            "value": {
+              "$literal": {
+                "status": "information_insufficient"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "trace-source-evidence",
+      "name": "查询授权快照与来源",
+      "version": "1.1.0",
+      "instructions": "查询固定快照；返回来源、审阅状态、数据时点和缺口。用户材料和候选不自动成为已审事实。 本版本使用固定查询参数读取当前授权快照的完整结果；过滤须通过已声明领域查询或字段映射配置，不隐式透传任意调用参数。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array"
+          },
+          "sourceMode": {
+            "enum": [
+              "mock",
+              "live"
+            ]
+          }
+        }
+      },
+      "toolIds": [
+        "bank.customer.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "read0",
+        "steps": [
+          {
+            "id": "read0",
+            "name": "读取授权数据",
+            "type": "tool",
+            "toolId": "bank.customer.read",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "return",
+            "value": {
+              "$path": "steps.read0"
+            }
+          }
+        ],
+        "outputSemanticBindings": [
+          {
+            "path": "rows",
+            "required": true,
+            "sourceRequired": true,
+            "conceptIri": "urn:china-banking:core:Party"
+          }
+        ]
+      }
+    },
+    {
+      "id": "assess-configured-rules",
+      "name": "执行版本化确定性规则",
+      "version": "1.1.0",
+      "instructions": "读取引擎决策，不自行计算、改写阈值或将unknown转为fail。阈值来自适用模板，不来自通用常识。 本版本使用固定查询参数读取当前授权快照的完整结果；过滤须通过已声明领域查询或字段映射配置，不隐式透传任意调用参数。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "read0",
+        "steps": [
+          {
+            "id": "read0",
+            "name": "读取授权数据",
+            "type": "tool",
+            "toolId": "decision.results",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "return",
+            "value": {
+              "$path": "steps.read0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "prepare-remediation",
+      "name": "生成补件与整改建议",
+      "version": "1.1.0",
+      "instructions": "仅提出缺项、责任角色、所需证据与可追溯建议；持久工单由平台变更请求接口创建。 本版本使用固定查询参数读取当前授权快照的完整结果；过滤须通过已声明领域查询或字段映射配置，不隐式透传任意调用参数。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "snapshotId",
+          "sourceMode",
+          "issues"
+        ]
+      },
+      "toolIds": [
+        "decision.issues"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "read0",
+        "steps": [
+          {
+            "id": "read0",
+            "name": "读取授权数据",
+            "type": "tool",
+            "toolId": "decision.issues",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "return",
+            "value": {
+              "$path": "steps.read0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-material-source",
+      "name": "读取授权材料数据",
+      "version": "1.1.0",
+      "instructions": "读取材料清单和来源，正式核验状态仅取真实授权复核记录。 本版本使用固定查询参数读取当前授权快照的完整结果；过滤须通过已声明领域查询或字段映射配置，不隐式透传任意调用参数。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.documents.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "read0",
+        "steps": [
+          {
+            "id": "read0",
+            "name": "读取授权数据",
+            "type": "tool",
+            "toolId": "bank.documents.read",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "return",
+            "value": {
+              "$path": "steps.read0"
+            }
+          }
+        ],
+        "outputSemanticBindings": [
+          {
+            "path": "rows",
+            "required": true,
+            "sourceRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-customer-network",
+      "name": "读取客户关系网络",
+      "version": "1.1.0",
+      "instructions": "读取固定快照中的法定代表人、实际控制人、受益所有人、保证人与授权经办人关系；关系缺失保持未知，不从姓名推断。 本版本使用固定查询参数读取当前授权快照的完整结果；过滤须通过已声明领域查询或字段映射配置，不隐式透传任意调用参数。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "rows",
+          "sourceMode"
+        ]
+      },
+      "toolIds": [
+        "bank.relationships.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "read0",
+        "steps": [
+          {
+            "id": "read0",
+            "name": "读取授权数据",
+            "type": "tool",
+            "toolId": "bank.relationships.read",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "return",
+            "value": {
+              "$path": "steps.read0"
+            }
+          }
+        ],
+        "outputSemanticBindings": [
+          {
+            "path": "rows",
+            "required": true,
+            "sourceRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-account-activity",
+      "name": "读取账户与交易活动",
+      "version": "1.1.0",
+      "instructions": "读取授权账户及已入账交易，保留币种、业务日期、方向、金额和对手方；不能把交易样例当作正式流水。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "outputs"
+        ],
+        "properties": {
+          "outputs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "rows",
+                "sourceMode"
+              ]
+            }
+          }
+        }
+      },
+      "toolIds": [
+        "bank.accounts.read",
+        "bank.transactions.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "outputSemanticBindings": [
+        {
+          "path": "outputs.0.rows",
+          "required": true,
+          "sourceRequired": true
+        },
+        {
+          "path": "outputs.1.rows",
+          "required": true,
+          "sourceRequired": true
+        }
+      ]
+    },
+    {
+      "id": "read-credit-security",
+      "name": "读取授信与担保物",
+      "version": "1.1.0",
+      "instructions": "读取固定快照中的授信、用信、担保和担保物；金额汇总须按主体、币种和时点校验，不能把合成额度解释为授信批准。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "outputs"
+        ],
+        "properties": {
+          "outputs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "rows",
+                "sourceMode"
+              ]
+            }
+          }
+        }
+      },
+      "toolIds": [
+        "bank.facilities.read",
+        "bank.collaterals.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "outputSemanticBindings": [
+        {
+          "path": "outputs.0.rows",
+          "required": true,
+          "sourceRequired": true
+        },
+        {
+          "path": "outputs.1.rows",
+          "required": true,
+          "sourceRequired": true
+        }
+      ]
+    },
+    {
+      "id": "read-kyc-timeline",
+      "name": "读取 KYC 审查和业务事件",
+      "version": "1.1.0",
+      "instructions": "读取客户 KYC 审查状态及业务事件时间线；待补材料、待复核和已完成必须分开呈现。",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "outputs"
+        ],
+        "properties": {
+          "outputs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "rows",
+                "sourceMode"
+              ]
+            }
+          }
+        }
+      },
+      "toolIds": [
+        "bank.kyc_reviews.read",
+        "bank.business_events.read"
+      ],
+      "dependencies": [],
+      "metadata": {
+        "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+        "sharedLibrary": "banking-foundation",
+        "sharedVersion": "1.1.0"
+      },
+      "outputSemanticBindings": [
+        {
+          "path": "outputs.0.rows",
+          "required": true,
+          "sourceRequired": true
+        },
+        {
+          "path": "outputs.1.rows",
+          "required": true,
+          "sourceRequired": true
+        }
+      ]
+    }
+  ],
+  "agents": [],
+  "actions": [],
+  "workflows": [],
+  "pages": [],
+  "tests": [],
+  "mappings": [],
+  "inputBindings": [],
+  "dependencies": [],
+  "capabilityBindings": [
+    {
+      "id": "bank.customer.read",
+      "connectionId": "bank-customers-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.accounts.read",
+      "connectionId": "bank-accounts-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.facilities.read",
+      "connectionId": "bank-facilities-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.documents.read",
+      "connectionId": "bank-documents-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.transactions.read",
+      "connectionId": "bank-transactions-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.relationships.read",
+      "connectionId": "bank-relationships-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.collaterals.read",
+      "connectionId": "bank-collaterals-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.kyc_reviews.read",
+      "connectionId": "bank-kyc_reviews-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.business_events.read",
+      "connectionId": "bank-business_events-mock",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.customer.update",
+      "connectionId": "bank-customer-update-mock",
+      "connectionRevision": 1,
+      "effect": "write"
+    }
+  ],
+  "report": {
+    "title": "银行公共基础包",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><body><h1>{{ title }}</h1><p>{{ result.summary }}</p></body></html>"
+  },
+  "ontologyReferences": [
+    {
+      "bundleId": "china-banking-ontology",
+      "version": "1.0.0",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "bundleId": "banking-standard-alignment",
+      "version": "1.1.0",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "domainProfileReferences": [
+    {
+      "profileId": "banking-service-domains",
+      "version": "1.1.0",
+      "digest": "7a3f1668858df22d2ed96449dd889b98f7e8dc61eda6c08b5040462061a87300"
+    }
+  ],
+  "semanticMappingReferences": [
+    {
+      "mappingId": "banking-core-to-standards",
+      "version": "1.1.0",
+      "digest": "cee8047a2ec4535001fe4992a15bf1085773a3b86c1a92e315e5cf52cac15c03"
+    }
+  ],
+  "installation": {
+    "parametersSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "parameterBindings": [],
+    "connectionSlots": [
+      {
+        "id": "bank-customer-read",
+        "capabilityIds": [
+          "bank.customer.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-accounts-read",
+        "capabilityIds": [
+          "bank.accounts.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-facilities-read",
+        "capabilityIds": [
+          "bank.facilities.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-documents-read",
+        "capabilityIds": [
+          "bank.documents.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-transactions-read",
+        "capabilityIds": [
+          "bank.transactions.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-relationships-read",
+        "capabilityIds": [
+          "bank.relationships.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-collaterals-read",
+        "capabilityIds": [
+          "bank.collaterals.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-kyc_reviews-read",
+        "capabilityIds": [
+          "bank.kyc_reviews.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-business_events-read",
+        "capabilityIds": [
+          "bank.business_events.read"
+        ],
+        "effect": "read",
+        "required": true
+      },
+      {
+        "id": "bank-customer-update",
+        "capabilityIds": [
+          "bank.customer.update"
+        ],
+        "effect": "write",
+        "required": true
+      }
+    ],
+    "substitutionSlots": []
+  }
+}

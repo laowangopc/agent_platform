@@ -1,0 +1,845 @@
+{
+  "id": "human-resources",
+  "version": "1.0.0",
+  "name": "人力业务包",
+  "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
+  "classification": "SYNTHETIC_EXAMPLE",
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:human-resources:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Position a owl:Class .\nex:Person a owl:Class .\nex:Skill a owl:Class .\nex:Qualification a owl:Class .\nex:Agent a owl:Class .\nex:Person rdfs:subClassOf ex:Agent .\nex:positionName a owl:DatatypeProperty .\nex:requiredSkill a owl:ObjectProperty ; rdfs:domain ex:Position ; rdfs:range ex:Skill .\nex:minimumExperience a owl:DatatypeProperty .\nex:requiredSkillLevel a owl:DatatypeProperty .\nex:personName a owl:DatatypeProperty .\nex:assignedPosition a owl:ObjectProperty ; rdfs:domain ex:Person ; rdfs:range ex:Position .\nex:possessedSkill a owl:ObjectProperty ; rdfs:domain ex:Person ; rdfs:range ex:Skill .\nex:experienceYears a owl:DatatypeProperty .\nex:employeeActive a owl:DatatypeProperty .\nex:allocationPercent a owl:DatatypeProperty .\nex:skillName a owl:DatatypeProperty .\nex:skillLevel a owl:DatatypeProperty .\nex:qualifiedPerson a owl:ObjectProperty ; rdfs:domain ex:Qualification ; rdfs:range ex:Person .\nex:qualificationName a owl:DatatypeProperty .\nex:qualificationCurrent a owl:DatatypeProperty .\n",
+    "shapes": "@prefix ex: <urn:uap:human-resources:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:PositionShape a sh:NodeShape ; sh:targetClass ex:Position ; sh:property [ sh:path ex:positionName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredSkill ; sh:nodeKind sh:IRI ; sh:class ex:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:minimumExperience ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredSkillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:PersonShape a sh:NodeShape ; sh:targetClass ex:Person ; sh:property [ sh:path ex:personName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:assignedPosition ; sh:nodeKind sh:IRI ; sh:class ex:Position ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:possessedSkill ; sh:nodeKind sh:IRI ; sh:class ex:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:experienceYears ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:employeeActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:allocationPercent ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:SkillShape a sh:NodeShape ; sh:targetClass ex:Skill ; sh:property [ sh:path ex:skillName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:skillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:QualificationShape a sh:NodeShape ; sh:targetClass ex:Qualification ; sh:property [ sh:path ex:qualifiedPerson ; sh:nodeKind sh:IRI ; sh:class ex:Person ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:qualificationName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:qualificationCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+  },
+  "objectTypes": [
+    {
+      "id": "Position",
+      "name": "Position",
+      "fields": [
+        {
+          "name": "positionName",
+          "label": "positionName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "requiredSkill",
+          "label": "requiredSkill",
+          "type": "string",
+          "required": true,
+          "refType": "Skill"
+        },
+        {
+          "name": "minimumExperience",
+          "label": "minimumExperience",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "requiredSkillLevel",
+          "label": "requiredSkillLevel",
+          "type": "integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Person",
+      "name": "Person",
+      "fields": [
+        {
+          "name": "personName",
+          "label": "personName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "assignedPosition",
+          "label": "assignedPosition",
+          "type": "string",
+          "required": true,
+          "refType": "Position"
+        },
+        {
+          "name": "possessedSkill",
+          "label": "possessedSkill",
+          "type": "string",
+          "required": true,
+          "refType": "Skill"
+        },
+        {
+          "name": "experienceYears",
+          "label": "experienceYears",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "employeeActive",
+          "label": "employeeActive",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "allocationPercent",
+          "label": "allocationPercent",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Skill",
+      "name": "Skill",
+      "fields": [
+        {
+          "name": "skillName",
+          "label": "skillName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "skillLevel",
+          "label": "skillLevel",
+          "type": "integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "Qualification",
+      "name": "Qualification",
+      "fields": [
+        {
+          "name": "qualifiedPerson",
+          "label": "qualifiedPerson",
+          "type": "string",
+          "required": true,
+          "refType": "Person"
+        },
+        {
+          "name": "qualificationName",
+          "label": "qualificationName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "qualificationCurrent",
+          "label": "qualificationCurrent",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "Skill",
+      "id": "skill-001",
+      "values": {
+        "skillName": "合成质量检验技能",
+        "skillLevel": 4
+      }
+    },
+    {
+      "type": "Position",
+      "id": "position-001",
+      "values": {
+        "positionName": "合成检验岗位",
+        "requiredSkill": "skill-001",
+        "minimumExperience": 3,
+        "requiredSkillLevel": 3
+      }
+    },
+    {
+      "type": "Person",
+      "id": "person-001",
+      "values": {
+        "personName": "合成人员一",
+        "assignedPosition": "position-001",
+        "possessedSkill": "skill-001",
+        "experienceYears": 5,
+        "employeeActive": true,
+        "allocationPercent": 80
+      }
+    },
+    {
+      "type": "Qualification",
+      "id": "qualification-001",
+      "values": {
+        "qualifiedPerson": "person-001",
+        "qualificationName": "合成资格证书",
+        "qualificationCurrent": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "experience-match",
+      "name": "工作经验满足岗位",
+      "expression": "if experienceYears = null or minimumExperience = null then null else experienceYears >= minimumExperience",
+      "inputs": {}
+    },
+    {
+      "id": "skill-level",
+      "name": "技能等级满足岗位",
+      "expression": "if skillLevel = null or requiredSkillLevel = null then null else skillLevel >= requiredSkillLevel",
+      "inputs": {}
+    },
+    {
+      "id": "qualification-current",
+      "name": "资格有效",
+      "expression": "if qualificationCurrent = null then null else qualificationCurrent = true",
+      "inputs": {}
+    },
+    {
+      "id": "person-active",
+      "name": "人员在岗有效",
+      "expression": "if employeeActive = null then null else employeeActive = true",
+      "inputs": {}
+    },
+    {
+      "id": "allocation-cap",
+      "name": "人员分配未超载",
+      "expression": "if allocationPercent = null then null else allocationPercent <= 100",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "assess-domain",
+      "name": "Evaluate domain rules",
+      "description": "Query a pinned data snapshot and execute configured domain decisions; synthetic example",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "experienceYears": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minimumExperience": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "skillLevel": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "requiredSkillLevel": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "qualificationCurrent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "employeeActive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "allocationPercent": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "array"
+          }
+        }
+      },
+      "toolIds": []
+    }
+  ],
+  "agents": [
+    {
+      "id": "domain-analyst",
+      "name": "Domain analyst",
+      "instructions": "Use the pinned package and data snapshot. Keep source facts, deterministic rule results and model narrative separate. Missing evidence is unknown. Never issue unsupported business approval.",
+      "skillIds": [
+        "assess-domain"
+      ]
+    }
+  ],
+  "actions": [],
+  "workflows": [
+    {
+      "id": "assessment",
+      "name": "Rule assessment",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "next": [
+            "experience-match"
+          ]
+        },
+        {
+          "id": "experience-match",
+          "type": "rule",
+          "ruleId": "experience-match",
+          "next": [
+            "skill-level"
+          ]
+        },
+        {
+          "id": "skill-level",
+          "type": "rule",
+          "ruleId": "skill-level",
+          "next": [
+            "qualification-current"
+          ]
+        },
+        {
+          "id": "qualification-current",
+          "type": "rule",
+          "ruleId": "qualification-current",
+          "next": [
+            "person-active"
+          ]
+        },
+        {
+          "id": "person-active",
+          "type": "rule",
+          "ruleId": "person-active",
+          "next": [
+            "allocation-cap"
+          ]
+        },
+        {
+          "id": "allocation-cap",
+          "type": "rule",
+          "ruleId": "allocation-cap",
+          "next": [
+            "end"
+          ]
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "next": []
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "position-list",
+      "name": "Position list",
+      "kind": "list",
+      "objectType": "Position"
+    },
+    {
+      "id": "person-list",
+      "name": "Person list",
+      "kind": "list",
+      "objectType": "Person"
+    },
+    {
+      "id": "skill-list",
+      "name": "Skill list",
+      "kind": "list",
+      "objectType": "Skill"
+    },
+    {
+      "id": "qualification-list",
+      "name": "Qualification list",
+      "kind": "list",
+      "objectType": "Qualification"
+    },
+    {
+      "id": "relations",
+      "name": "Relations",
+      "kind": "graph",
+      "objectType": "Position"
+    },
+    {
+      "id": "report",
+      "name": "Evidence report",
+      "kind": "report",
+      "objectType": "Position"
+    }
+  ],
+  "report": {
+    "title": "人力业务包 · 合成数据执行报告",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1000px;margin:40px auto;color:#172536}h1{color:#164b6a}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd6dc}.notice{background:#fff3cf;padding:16px}.pass{color:#086443}.fail{color:#a62828}.unknown{color:#936500}</style><body><h1>{{ title }}</h1><p class=\"notice\">合成业务示例，仅用于平台验收；不代表真实业务结论、生产资格或正式审批。</p><p>{{ result.summary }}</p><p>模型调用：{{ result.modelUsed }}；执行依据摘要：{{ evidenceDigest }}</p><h2>规则与决策</h2><table><tr><th>规则</th><th>状态</th><th>原因</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id, true) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('', true) }}</td></tr>{% endfor %}</table><h2>来源对象</h2><table><tr><th>对象类型</th><th>标识</th><th>版本</th><th>证据</th></tr>{% for f in result.facts %}<tr><td>{{ f.type }}</td><td>{{ f.id }}</td><td>{{ f.revision | default('', true) }}</td><td>{{ f.citationId }}</td></tr>{% endfor %}</table><h2>验证边界</h2><ul>{% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}</ul></body></html>"
+  },
+  "tests": [
+    {
+      "id": "experience-match-normal",
+      "description": "Synthetic business acceptance: experience-match, normal",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "experience-match-violation",
+      "description": "Synthetic business acceptance: experience-match, violation",
+      "inputs": {
+        "experienceYears": 2,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "fail",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "experience-match-boundary",
+      "description": "Synthetic business acceptance: experience-match, boundary",
+      "inputs": {
+        "experienceYears": 3,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "experience-match-missing-evidence",
+      "description": "Synthetic business acceptance: experience-match, missing-evidence",
+      "inputs": {
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "unknown",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "skill-level-normal",
+      "description": "Synthetic business acceptance: skill-level, normal",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "skill-level-violation",
+      "description": "Synthetic business acceptance: skill-level, violation",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 2,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "fail",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "skill-level-boundary",
+      "description": "Synthetic business acceptance: skill-level, boundary",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 3,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "skill-level-missing-evidence",
+      "description": "Synthetic business acceptance: skill-level, missing-evidence",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "unknown",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "qualification-current-normal",
+      "description": "Synthetic business acceptance: qualification-current, normal",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "qualification-current-violation",
+      "description": "Synthetic business acceptance: qualification-current, violation",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": false,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "fail",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "qualification-current-boundary",
+      "description": "Synthetic business acceptance: qualification-current, boundary",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "qualification-current-missing-evidence",
+      "description": "Synthetic business acceptance: qualification-current, missing-evidence",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "unknown",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "person-active-normal",
+      "description": "Synthetic business acceptance: person-active, normal",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "person-active-violation",
+      "description": "Synthetic business acceptance: person-active, violation",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": false,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "fail",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "person-active-boundary",
+      "description": "Synthetic business acceptance: person-active, boundary",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "person-active-missing-evidence",
+      "description": "Synthetic business acceptance: person-active, missing-evidence",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "unknown",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "allocation-cap-normal",
+      "description": "Synthetic business acceptance: allocation-cap, normal",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 80
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "allocation-cap-violation",
+      "description": "Synthetic business acceptance: allocation-cap, violation",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 101
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "fail"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "allocation-cap-boundary",
+      "description": "Synthetic business acceptance: allocation-cap, boundary",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true,
+        "allocationPercent": 100
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "allocation-cap-missing-evidence",
+      "description": "Synthetic business acceptance: allocation-cap, missing-evidence",
+      "inputs": {
+        "experienceYears": 5,
+        "minimumExperience": 3,
+        "skillLevel": 4,
+        "requiredSkillLevel": 3,
+        "qualificationCurrent": true,
+        "employeeActive": true
+      },
+      "expectedDecisions": {
+        "experience-match": "pass",
+        "skill-level": "pass",
+        "qualification-current": "pass",
+        "person-active": "pass",
+        "allocation-cap": "unknown"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    }
+  ],
+  "exampleRun": {
+    "agentId": "domain-analyst",
+    "prompt": "评估本领域合成数据，列出确定性规则结果、缺失证据与来源，生成报告。",
+    "inputs": {
+      "experienceYears": 5,
+      "minimumExperience": 3,
+      "skillLevel": 4,
+      "requiredSkillLevel": 3,
+      "qualificationCurrent": true,
+      "employeeActive": true,
+      "allocationPercent": 80
+    },
+    "mode": "deterministic"
+  },
+  "inputBindings": [
+    {
+      "name": "experienceYears",
+      "expression": "if count(objects[type = \"Person\"]) = 0 then null else min(objects[type = \"Person\"].values.experienceYears)"
+    },
+    {
+      "name": "minimumExperience",
+      "expression": "if count(objects[type = \"Position\"]) = 0 then null else max(objects[type = \"Position\"].values.minimumExperience)"
+    },
+    {
+      "name": "skillLevel",
+      "expression": "if count(objects[type = \"Skill\"]) = 0 then null else min(objects[type = \"Skill\"].values.skillLevel)"
+    },
+    {
+      "name": "requiredSkillLevel",
+      "expression": "if count(objects[type = \"Position\"]) = 0 then null else max(objects[type = \"Position\"].values.requiredSkillLevel)"
+    },
+    {
+      "name": "qualificationCurrent",
+      "expression": "if count(objects[type = \"Qualification\"]) = 0 then null else every q in objects[type = \"Qualification\"] satisfies q.values.qualificationCurrent = true"
+    },
+    {
+      "name": "employeeActive",
+      "expression": "if count(objects[type = \"Person\"]) = 0 then null else every p in objects[type = \"Person\"] satisfies p.values.employeeActive = true"
+    },
+    {
+      "name": "allocationPercent",
+      "expression": "if count(objects[type = \"Person\"]) = 0 then null else max(objects[type = \"Person\"].values.allocationPercent)"
+    },
+    {
+      "name": "skillGap",
+      "expression": "if requiredSkillLevel = null or skillLevel = null then null else max([0, requiredSkillLevel - skillLevel])"
+    }
+  ]
+}

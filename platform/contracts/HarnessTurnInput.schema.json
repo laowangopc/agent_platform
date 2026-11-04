@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/HarnessTurnInput.schema.json",
+  "title": "HarnessTurnInput",
+  "type": "object",
+  "properties": {
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16000
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clientTurnId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+    }
+  },
+  "required": [
+    "prompt",
+    "expectedRevision",
+    "clientTurnId"
+  ],
+  "additionalProperties": false
+}

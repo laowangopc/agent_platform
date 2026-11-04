@@ -1,0 +1,166 @@
+{
+  "recordedAt": "2026-11-03T22:51:59.375383+08:00",
+  "status": "PASS",
+  "archiveRoot": "Z:\\屹通\\项目\\通用智能体平台\\20261103-MVP-v0.3符合性评估",
+  "mode": "READ_ONLY_REVIEW",
+  "requirementsVersion": "v0.3",
+  "requirementsSha256": "dce02ba7846f6be377c46f50fccc1ba26ea5e38a15d357e0ce685fea7ffea027",
+  "productSourceUnchanged": true,
+  "requirementsUnchanged": true,
+  "featureIdsReviewed": 13,
+  "scenarioIdsReviewed": 29,
+  "realModelInvoked": false,
+  "utf8Readback": "PASS",
+  "credentialLeakScan": "PASS",
+  "conclusion": "FULL_V03_MVP_REQUIREMENTS_NOT_MET",
+  "verifiedFiles": 24,
+  "verifiedBytes": 444183,
+  "files": [
+    {
+      "path": "MVP-v0.3符合性评估-20261103.md",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\reviews\\MVP-v0.3符合性评估-20261103.md",
+      "bytes": 23096,
+      "sha256": "9bf257fa31d58ca8f00bc581849229824c03908a6cd785dc2922c524d838f1c6"
+    },
+    {
+      "path": "inputs/SOURCE-REVISION.json",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\SOURCE-REVISION.json",
+      "bytes": 1416,
+      "sha256": "78375590d54f3a63ad24cd3abff098558b814bf57b4ae8aba316819b2ae60c69"
+    },
+    {
+      "path": "inputs/SERVER-DEPLOYMENT.json",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\SERVER-DEPLOYMENT.json",
+      "bytes": 5294,
+      "sha256": "bdcf0522ade2ba828fe5a73594fc0b307c32e9f333515d3748a1a00136bc418d"
+    },
+    {
+      "path": "source/server/app.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\server\\app.py",
+      "bytes": 8721,
+      "sha256": "8646196db7417048f40a44de2770dc4f5a7d1852b4cea0d78947d547fd632e67"
+    },
+    {
+      "path": "source/server/yitong-agent-api.service",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\server\\yitong-agent-api.service",
+      "bytes": 695,
+      "sha256": "6a1537a61e01fc76bd3a60e0b993bc71833696523e674b6396b186ec98d1862b"
+    },
+    {
+      "path": "source/integration_mvp/app.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\app.py",
+      "bytes": 27566,
+      "sha256": "2381d59b4c6fe0f63af1c600ec88d3d4817727b99dbb0af76b3a39147cede5c9"
+    },
+    {
+      "path": "source/integration_mvp/runtime.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\runtime.py",
+      "bytes": 83318,
+      "sha256": "72dbeb2ce6409fe03b41f7dd519addb04a17dbcb44ce302082c46f5fd580baef"
+    },
+    {
+      "path": "source/integration_mvp/connection_checks.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\connection_checks.py",
+      "bytes": 7426,
+      "sha256": "bb846142f5fe409c8fd5eaeec1d7813d66b9f5c04d945bcbd59c0b2c407b15be"
+    },
+    {
+      "path": "source/integration_mvp/script_host.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\script_host.py",
+      "bytes": 21406,
+      "sha256": "7e71e5abd42cf1562a0993315671be0e05dfbf1aa445e40620d3641e4a2d0da0"
+    },
+    {
+      "path": "source/integration_mvp/skill_runtime.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\skill_runtime.py",
+      "bytes": 52900,
+      "sha256": "cbfcfb6cc9aa3cee2e4f5ca783dc19537fa287af0fbb52e43608f2a7bdeca639"
+    },
+    {
+      "path": "source/tests/test_acceptance.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\tests\\test_acceptance.py",
+      "bytes": 15551,
+      "sha256": "7922d33399c0a86d03cbaa9d37a00840f21b52aca27bb42454cfc19b52900082"
+    },
+    {
+      "path": "source/tests/test_ontology_completion.py",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\tests\\test_ontology_completion.py",
+      "bytes": 17749,
+      "sha256": "83be717d73fffdf73fb5b6c5e6bad9ea3c8b9d0cb235694452044b2efe957e7e"
+    },
+    {
+      "path": "source/web/index.html",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\worker\\integration_mvp\\web\\index.html",
+      "bytes": 312,
+      "sha256": "31fb715b855738fd6a0883f0fc7e2618c66a57c85b49f67c9f4b6ca5541807fe"
+    },
+    {
+      "path": "source/candidates/README.md",
+      "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\banking\\integration-candidates\\README.md",
+      "bytes": 1324,
+      "sha256": "6a5f8db4c66f0cfef9648d98b986951e48228b2f701918dc3d7aab47c60fa501"
+    },
+    {
+      "path": "inputs/智能体平台联调MVP-需求规格说明书.v0.3.md",
+      "source": "E:\\屹通\\docs\\本体认知平台\\智能体平台联调MVP-需求规格说明书.md",
+      "bytes": 82123,
+      "sha256": "dce02ba7846f6be377c46f50fccc1ba26ea5e38a15d357e0ce685fea7ffea027"
+    },
+    {
+      "path": "evidence/designated-asset-readonly-inventory.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\requirements-v03-audit-20261103\\designated-asset-readonly-inventory.json",
+      "bytes": 7298,
+      "sha256": "1a2bf849aaff246e5ea979ed0b96efd4baf670eaf97fabc5d41ebbd302195dfa"
+    },
+    {
+      "path": "evidence/executed-test-index.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\requirements-v03-audit-20261103\\executed-test-index.json",
+      "bytes": 37223,
+      "sha256": "49b3231cc53692db3cd3e6ea09aedd9300b8dd9f42613e13accec3488cf0cc12"
+    },
+    {
+      "path": "evidence/live-readonly-snapshot.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\requirements-v03-audit-20261103\\live-readonly-snapshot.json",
+      "bytes": 7512,
+      "sha256": "bd1a3fd676f53e084cfad71a41819f496b7b7f9f0fb7808648167bf6ede20ff3"
+    },
+    {
+      "path": "evidence/review-verification.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\requirements-v03-audit-20261103\\review-verification.json",
+      "bytes": 2905,
+      "sha256": "32ba193af65ff59f736c472572c00b16f559469d7d8332349d362a042b9ca535"
+    },
+    {
+      "path": "evidence/deployment-final-regression-20261103/junit.xml",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\deployment-final-regression-20261103\\junit.xml",
+      "bytes": 33178,
+      "sha256": "c4d634daffc53a2e56cd60ceb930b3c013d2b24f7b77e0ff9a3c774190e8ba90"
+    },
+    {
+      "path": "evidence/deployment-final-regression-20261103/pytest.log",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\deployment-final-regression-20261103\\pytest.log",
+      "bytes": 354,
+      "sha256": "44f39bb579143ff5e16789cb959bf514c5264bd645105de2808e3279d8c3f8a0"
+    },
+    {
+      "path": "evidence/server-api-acceptance-r2/before-restart.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\server-api-acceptance-r2\\before-restart.json",
+      "bytes": 1878,
+      "sha256": "30b8e4e8d82c859e7879eda9efb71551a4970bffce36828f756ce7589ca22b72"
+    },
+    {
+      "path": "evidence/server-api-acceptance-r2/after-restart.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\server-api-acceptance-r2\\after-restart.json",
+      "bytes": 867,
+      "sha256": "1b95cd1c551d6f32477891b78ad4148f0e59d5a457dba614bdb94a4d039f9fee"
+    },
+    {
+      "path": "evidence/configured-agent-20261103T123913636254Z/summary.json",
+      "source": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\configured-agent-20261103T123913636254Z\\summary.json",
+      "bytes": 4071,
+      "sha256": "52c2327c5fc29516f784aad912fb56a701910c2550cedf3eba0b11e1b081638f"
+    }
+  ],
+  "runtimeEvidenceRetained": "D:\\CodexRuntime\\yitong-universal-agent-platform\\evidence\\requirements-v03-audit-20261103",
+  "temporaryFilesDeleted": []
+}

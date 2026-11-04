@@ -1,0 +1,31 @@
+package io.uap.core;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Value;
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+import java.util.*;
+@Component
+public class RemoteServices {
+ final String semantic,worker,token; final Json json;
+ final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).followRedirects(HttpClient.Redirect.NEVER).build();
+ public RemoteServices(Json j,@Value("${uap.semantic-url}")String s,@Value("${uap.worker-url}")String w,@Value("${uap.service-token}")String t){json=j;semantic=s;worker=w;token=t;}
+ public Map<String,Object> semantic(String path,Map<String,Object> payload){return post(semantic,path,payload);}
+ public Map<String,Object> worker(String path,Map<String,Object> payload){return post(worker,path,payload);}
+ public Map<String,Object> workerGet(String path){return json.read(new String(send(worker,path,"GET",null,null),java.nio.charset.StandardCharsets.UTF_8));}
+ public byte[] workerBytes(String path,Map<String,Object> payload){return send(worker,path,"POST",json.write(payload).getBytes(java.nio.charset.StandardCharsets.UTF_8),"application/json");}
+ public Map<String,Object> workerFile(String path,String name,byte[] file,Map<String,String> fields){
+  try{String boundary="uap-"+UUID.randomUUID();var out=new java.io.ByteArrayOutputStream();for(var entry:fields.entrySet()){out.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+entry.getKey()+"\"\r\n\r\n"+entry.getValue()+"\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));}String safe=name.replaceAll("[^A-Za-z0-9._-]","_");out.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\""+safe+"\"\r\nContent-Type: application/octet-stream\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));out.write(file);out.write(("\r\n--"+boundary+"--\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));return json.read(new String(send(worker,path,"POST",out.toByteArray(),"multipart/form-data; boundary="+boundary),java.nio.charset.StandardCharsets.UTF_8));}catch(ApiException e){throw e;}catch(Exception e){throw new ApiException(503,"UPLOAD_FORWARD_FAILED","Document could not be sent to the extraction service");}
+ }
+ private byte[] send(String base,String path,String method,byte[] body,String contentType){if(token.isBlank())throw new ApiException(503,"SERVICE_AUTH_UNCONFIGURED","Configure UAP_SERVICE_TOKEN for authenticated internal service calls");try{var builder=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(90)).header("X-UAP-Service-Token",token);if(contentType!=null)builder.header("Content-Type",contentType);var response=client.send(builder.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body)).build(),HttpResponse.BodyHandlers.ofByteArray());if(response.statusCode()<200||response.statusCode()>=300)throw rejection(response.statusCode(),new String(response.body(),java.nio.charset.StandardCharsets.UTF_8));return response.body();}catch(ApiException e){throw e;}catch(Exception e){throw new ApiException(503,"SERVICE_UNAVAILABLE","Internal service unavailable or timed out; no successful effect is assumed");}}
+ private Map<String,Object> post(String base,String path,Map<String,Object> payload){
+  if(token.isBlank())throw new ApiException(503,"SERVICE_AUTH_UNCONFIGURED","Configure UAP_SERVICE_TOKEN for authenticated internal service calls");
+  try{var req=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(path.equals("/harness/execute")?240:90)).header("Content-Type","application/json").header("X-UAP-Service-Token",token).POST(HttpRequest.BodyPublishers.ofString(json.write(payload))).build();
+   var res=client.send(req,HttpResponse.BodyHandlers.ofString());
+   if(res.statusCode()<200||res.statusCode()>=300)throw rejection(res.statusCode(),res.body());
+   return path.startsWith("/exchange/jsonld/")?json.readData(res.body()):json.read(res.body());
+  }catch(ApiException e){throw e;}catch(Exception e){throw new ApiException(503,"SERVICE_UNAVAILABLE","Internal service unavailable or timed out; no successful effect is assumed");}
+ }
+ private ApiException rejection(int status,String body){String code="UPSTREAM_FAILURE";try{var error=json.read(body);Object nested=error.get("error");if(nested instanceof Map<?,?>)error=Json.map(nested);String candidate=Json.str(error,"code");if(candidate.matches("[A-Z][A-Z0-9_]{1,79}"))code=candidate;}catch(Exception ignored){}return new ApiException(status>=400&&status<500?status:502,code,"Internal service rejected request (HTTP "+status+")");}
+ public Map<String,Object> health(String base){try{var b=HttpRequest.newBuilder(URI.create(base+"/health")).timeout(Duration.ofSeconds(3));if(!token.isBlank())b.header("X-UAP-Service-Token",token);var r=client.send(b.GET().build(),HttpResponse.BodyHandlers.ofString());if(r.statusCode()!=200)return Map.of("status","UNAVAILABLE","httpStatus",r.statusCode());return Map.of("status","REACHABLE","details",json.read(r.body()));}catch(Exception e){return Map.of("status","UNAVAILABLE","reason","Connection failed or timed out");}}
+}

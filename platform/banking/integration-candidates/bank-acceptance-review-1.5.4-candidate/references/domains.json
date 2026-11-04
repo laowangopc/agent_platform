@@ -1,0 +1,273 @@
+{
+  "version": "1.0.0",
+  "sourceOntology": "bank_acceptance",
+  "sourceOntologyVersion": "v1.1.1-candidate",
+  "generatedAt": "2026-10-29 16:14",
+  "schemaPath": "ontologys/run-*/ontology/bank_acceptance/schema/ontology_schema.json",
+  "rulesPath": "ontologys/run-*/ontology/bank_acceptance/rules/rule_clauses.json",
+  "domains": [
+    {
+      "name": "主体资格与信用",
+      "content": "营业执照、法定代表人、征信与外部核查状态；企业公示股东与股东签章样本记录的企业股东或其法定代表人",
+      "ontology": {
+        "domains": [
+          "A 主体资格域"
+        ],
+        "strata": [
+          "S1_主体资格校验"
+        ],
+        "types": [
+          "customer",
+          "shareholder",
+          "companyOfficer"
+        ],
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R10",
+          "R87"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "内部授权与申请要件",
+      "content": "董事会或股东会就办理本次银承业务及提供担保作出的决议，用于校验内部授权有效性；经办人、委托事项与委托有效期",
+      "ontology": {
+        "domains": [
+          "B 内部授权域"
+        ],
+        "strata": [
+          "S2_授权与财务校验"
+        ],
+        "types": [
+          "internalResolution",
+          "authorizationLetter"
+        ],
+        "rules": [
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R44",
+          "R45",
+          "R46"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "财务状况与偿债能力",
+      "content": "偿债、盈利、营运与财务结构指标，用于财务风险校验",
+      "ontology": {
+        "domains": [
+          "C 财务资料域"
+        ],
+        "strata": [
+          "S2_授权与财务校验"
+        ],
+        "types": [
+          "financialStatement"
+        ],
+        "rules": [
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R51",
+          "R52",
+          "R53",
+          "R54",
+          "R55",
+          "R56",
+          "R57",
+          "R58",
+          "R59",
+          "R60",
+          "R61",
+          "R62",
+          "R63",
+          "R64",
+          "R65",
+          "R66",
+          "R67",
+          "R68",
+          "R69",
+          "R70",
+          "R71",
+          "R72",
+          "R73",
+          "R74",
+          "R75",
+          "R76",
+          "R77",
+          "R78",
+          "R79",
+          "R80",
+          "R81",
+          "R82",
+          "R83"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "贸易背景与交易真实性",
+      "content": "买卖双方、合同金额、签订日期、结算方式与经营范围匹配度，是真实贸易背景的核心证据；购销合同项下的商品明细行",
+      "ontology": {
+        "domains": [
+          "D 贸易背景域"
+        ],
+        "strata": [
+          "S3_贸易背景校验"
+        ],
+        "types": [
+          "tradeContract",
+          "contractItem",
+          "invoice",
+          "tradeEvidence"
+        ],
+        "rules": [
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
+          "R30",
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R47",
+          "R48",
+          "R49"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "保证金与资金来源",
+      "content": "缴存金额、资金来源、流水时点、冻结与专户状态，是信用敞口与监管合规校验对象；保证金缴存的资金流水",
+      "ontology": {
+        "domains": [
+          "E 保证金域"
+        ],
+        "strata": [
+          "S4_保证金校验"
+        ],
+        "types": [
+          "marginDeposit",
+          "marginFlow"
+        ],
+        "rules": [
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R50",
+          "R85",
+          "R86",
+          "R88"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "担保及到期兑付",
+      "content": "银承汇票到期付款来源、预计可用金额及担保方式、保证人、担保品与覆盖金额",
+      "ontology": {
+        "domains": [
+          "H 担保与关联关系域"
+        ],
+        "strata": [],
+        "types": [
+          "guarantee"
+        ],
+        "rules": [
+          "R88"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "交易对手、关联及反洗钱",
+      "content": "申请人与集团母公司、交易对手的关联关系；营业执照、法定代表人、征信与外部核查状态",
+      "ontology": {
+        "domains": [
+          "H 担保与关联关系域",
+          "A 主体资格域"
+        ],
+        "strata": [
+          "S1_主体资格校验"
+        ],
+        "types": [
+          "groupRelation",
+          "customer"
+        ],
+        "rules": [
+          "R26",
+          "R82",
+          "R84"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    },
+    {
+      "name": "外部环境与行业",
+      "content": "产能利用率、产销率、毛利率、信用利差CDS数据与行业政策",
+      "ontology": {
+        "domains": [
+          "C 财务资料域"
+        ],
+        "strata": [
+          "S2_授权与财务校验"
+        ],
+        "types": [
+          "financialStatement"
+        ],
+        "rules": [
+          "R21",
+          "R72",
+          "R73",
+          "R74",
+          "R75",
+          "R76",
+          "R77",
+          "R78",
+          "R79",
+          "R80",
+          "R81",
+          "R82",
+          "R83"
+        ],
+        "missingRules": [],
+        "contentSource": "schema.types[*].desc（承载/描述句）+ rules[*]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "report": {
+    "reportId": "",
+    "dataDate": "",
+    "generatedAt": "",
+    "version": "v1.0",
+    "ruleLibVersion": "bank-acceptance v1.1.1-candidate"
+  },
+  "status": {
+    "营业执照": "unknown",
+    "法定代表人身份证明": "unknown",
+    "开户许可证/基本存款账户信息": "unknown",
+    "征信报告": "unknown",
+    "涉诉/失信/经营异常查询": "unknown",
+    "公司章程": "unknown",
+    "银行承兑汇票申请书": "unknown",
+    "董事会/股东会决议": "unknown",
+    "授权委托书": "unknown",
+    "近三年审计报告及财务报表": "unknown",
+    "最近一期财务报表": "unknown",
+    "商品/劳务交易合同（含商品明细）": "unknown",
+    "增值税发票": "unknown",
+    "交付佐证（送货单/入库单/验收单等）": "unknown",
+    "保证金缴存凭证、资金来源说明与流水、专户协议": "unknown"
+  },
+  "categories": []
+}

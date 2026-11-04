@@ -1,0 +1,1 @@
+SELECT DISTINCT ?department ?manager WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { ?department <urn:china-banking:core:reportsTo> ?manager . } }

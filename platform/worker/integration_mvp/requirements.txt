@@ -1,0 +1,8 @@
+# Historical pre-merge direct versions; use ../pyproject.toml and ../uv.lock to install the unified Worker.
+fastapi==0.161.1
+httpx==0.28.1
+jsonschema==4.26.0
+packaging==26.3
+pycryptodome==3.23.0
+PyYAML==6.0.3
+uvicorn==0.54.0

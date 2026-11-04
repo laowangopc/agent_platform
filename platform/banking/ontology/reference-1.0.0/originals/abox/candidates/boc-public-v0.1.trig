@@ -1,0 +1,1292 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix boc: <urn:china-banking:boc:> .
+@prefix ev: <urn:china-banking:evidence:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# Candidate envelopes and source snapshots only; no business publication.
+<urn:china-banking:graph:candidates:boc:v0.1> {
+  <urn:china-banking:evidence:source-boc-2025-annual-report-v1>
+    a cb:SourceDocumentVersion ;
+    rdfs:label "中国银行股份有限公司2025年年度报告（A股）" ;
+    cb:sourceUrl <https://pic.bankofchina.com/bocappd/report/202603/P020260330667255171149.pdf> ;
+    cb:rawPath "资料/官方原件/boc-2025-annual-report-ranges.pdf" ;
+    cb:rawSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:localPath "资料/官方正文/boc-2025-annual-report-ranges.md" ;
+    cb:bodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:acquiredAt "2026-10-23T21:45:50.230086+08:00"^^xsd:dateTime ;
+    cb:publicationStatus "known" ;
+    cb:scope "BOC only" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:publishedAt "2026-03-30"^^xsd:date ;
+    cb:documentVersion "2025年度" .
+
+  <urn:china-banking:evidence:source-boc-charter-202512-v1>
+    a cb:SourceDocumentVersion ;
+    rdfs:label "中国银行股份有限公司章程（2025年12月修订）" ;
+    cb:sourceUrl <https://pic.bankofchina.com/bocappd/report/202512/P020251204654310737152.pdf> ;
+    cb:rawPath "资料/官方原件/boc-charter-202512.pdf" ;
+    cb:rawSha256 "a5d1fb332e592b4815e941cc34fda5619666711cbd8e83012435bad9cba1696e" ;
+    cb:localPath "资料/官方正文/boc-charter-202512.md" ;
+    cb:bodySha256 "ea9cf2eaef103afb005e67f6f2dffdfc1ac6e14ecc055507e226b71fed2db499" ;
+    cb:acquiredAt "2026-10-23T21:48:05.730003+08:00"^^xsd:dateTime ;
+    cb:publicationStatus "unknown" ;
+    cb:scope "BOC only" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:documentDate "2025-12-02"^^xsd:date ;
+    cb:documentVersion "2025年12月修订" .
+
+  <urn:china-banking:evidence:source-boc-corporate-account-service-v1>
+    a cb:SourceDocumentVersion ;
+    rdfs:label "企业账户服务" ;
+    cb:sourceUrl <https://www.boc.cn/cbservice/cb1/202010/t20201010_18548699.html> ;
+    cb:rawPath "资料/官方原件/boc-corporate-account-service.html" ;
+    cb:rawSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:localPath "资料/官方正文/boc-corporate-account-service.md" ;
+    cb:bodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:acquiredAt "2026-10-23T21:45:50.521963+08:00"^^xsd:dateTime ;
+    cb:publicationStatus "unknown" ;
+    cb:scope "BOC only" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" .
+
+  <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1>
+    a cb:SourceDocumentVersion ;
+    rdfs:label "理财产品代销业务" ;
+    cb:sourceUrl <https://www.boc.cn/pbservice/pb3/202409/t20240912_25152706.html> ;
+    cb:rawPath "资料/官方原件/boc-personal-wealth-distribution.html" ;
+    cb:rawSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:localPath "资料/官方正文/boc-personal-wealth-distribution.md" ;
+    cb:bodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:acquiredAt "2026-10-23T21:45:50.745266+08:00"^^xsd:dateTime ;
+    cb:publicationStatus "unknown" ;
+    cb:scope "BOC only" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" .
+
+  <urn:china-banking:evidence:source-boc-corporate-index-v1>
+    a cb:SourceDocumentVersion ;
+    rdfs:label "中国银行网站_公司金融" ;
+    cb:sourceUrl <https://www.boc.cn/cbservice/> ;
+    cb:rawPath "资料/官方原件/boc-corporate-index.html" ;
+    cb:rawSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:localPath "资料/官方正文/boc-corporate-index.md" ;
+    cb:bodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:acquiredAt "2026-10-23T21:43:09.713131+08:00"^^xsd:dateTime ;
+    cb:publicationStatus "unknown" ;
+    cb:scope "BOC only" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" .
+
+  ev:assertion-0001
+    a cb:Assertion ;
+    cb:assertedSubject boc:Board ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:GovernanceBody ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "year" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025" ;
+    cb:curationNote "名称/类型候选；不证明部门汇报关系。" .
+
+  ev:assertion-0002
+    a cb:Assertion ;
+    cb:assertedSubject boc:AuditCommittee ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:GovernanceBody ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "year" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025" .
+
+  ev:assertion-0003
+    a cb:Assertion ;
+    cb:assertedSubject boc:GovernanceChange202509 ;
+    cb:assertedPredicate cb:changeMonth ;
+    cb:assertedObject "2025-09" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "event-month" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" ;
+    cb:curationNote "月份精度；不得补为2025-09-01，不外推全行业。" .
+
+  ev:assertion-0004
+    a cb:Assertion ;
+    cb:assertedSubject boc:GovernanceChange202509 ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:GovernanceChange ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "event-month" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" .
+
+  ev:assertion-0005
+    a cb:Assertion ;
+    cb:assertedSubject boc:GovernanceChange202509 ;
+    cb:assertedPredicate cb:governanceBody ;
+    cb:assertedObject boc:SupervisoryBoard ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "event-month" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" .
+
+  ev:assertion-0006
+    a cb:Assertion ;
+    cb:assertedSubject boc:GovernanceChange202509 ;
+    cb:assertedPredicate cb:dutiesExercisedBy ;
+    cb:assertedObject boc:AuditCommittee ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "event-month" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" .
+
+  ev:assertion-0007
+    a cb:Assertion ;
+    cb:assertedSubject boc:GovernanceChange202509 ;
+    cb:assertedPredicate cb:changeDescription ;
+    cb:assertedObject "不再设立监事会" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "event-month" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" .
+
+  ev:assertion-0008
+    a cb:Assertion ;
+    cb:assertedSubject boc:Board ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "董事会" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "year" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025" .
+
+  ev:assertion-0009
+    a cb:Assertion ;
+    cb:assertedSubject boc:AuditCommittee ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "董事会审计委员会" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "year" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025" .
+
+  ev:assertion-0010
+    a cb:Assertion ;
+    cb:assertedSubject boc:SupervisoryBoard ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "监事会" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-2025-annual-report-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-2025-annual-report-ranges.md:L3712-L3713; PDF90/印刷89" ;
+    cb:quote "根据《公司法》等有关要求，本行自 2025 年 9 月起不再设立监事会，由董事会审计委员会\n行使《公司法》及其他法律、监管法规规定的监事会职权，魏晗光女士、贾祥森先生、惠平" ;
+    cb:sourceSha256 "d1a400e6aa5594a0277d5845825c7cbab85c078d99c6427fe52e589f4da5eba0" ;
+    cb:sourceBodySha256 "14897ff1bbf2ccb37343c01fe60092550ebb344a03e5ef4bf0cc6fda17016705" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "month" ;
+    cb:temporalStatus "historical-event-context" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:factualTime "2025-09" ;
+    cb:curationNote "事件所涉及的历史治理主体，不构成该日期后仍设监事会的声明。" .
+
+  ev:assertion-0011
+    a cb:Assertion ;
+    cb:assertedSubject boc:BOC ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "中国银行股份有限公司" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-charter-202512-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-charter-202512.md:L113; 章程相应条文" ;
+    cb:quote "第三条  本行注册名称： 中国银行股份有限公司； 简称： 中国银行； 英文全称：BANK " ;
+    cb:sourceSha256 "a5d1fb332e592b4815e941cc34fda5619666711cbd8e83012435bad9cba1696e" ;
+    cb:sourceBodySha256 "ea9cf2eaef103afb005e67f6f2dffdfc1ac6e14ecc055507e226b71fed2db499" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0012
+    a cb:Assertion ;
+    cb:assertedSubject boc:BOC ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:LegalEntity ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-charter-202512-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-charter-202512.md:L117; 章程相应条文" ;
+    cb:quote "第五条  本行为永久存续的股份有限公司。 " ;
+    cb:sourceSha256 "a5d1fb332e592b4815e941cc34fda5619666711cbd8e83012435bad9cba1696e" ;
+    cb:sourceBodySha256 "ea9cf2eaef103afb005e67f6f2dffdfc1ac6e14ecc055507e226b71fed2db499" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据股份有限公司表述作候选类型归类，待业务审阅。" .
+
+  ev:assertion-0013
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateAccountOffering ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:ProductOffering ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "公开开户服务供给，不是任何特定客户账户或协议。" .
+
+  ev:assertion-0014
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateAccountOffering ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "企业账户服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L1" ;
+    cb:quote "# 企业账户服务" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0015
+    a cb:Assertion ;
+    cb:assertedSubject boc:BOC ;
+    cb:assertedPredicate cb:providesOffering ;
+    cb:assertedObject boc:CorporateAccountOffering ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0016
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateAccountOffering ;
+    cb:assertedPredicate cb:eligibleSubjectCategory ;
+    cb:assertedObject cb:EnterpriseLegalPersonCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "原文服务对象类别；不声明任何类别全部为法人。" .
+
+  ev:assertion-0017
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateAccountOffering ;
+    cb:assertedPredicate cb:eligibleSubjectCategory ;
+    cb:assertedObject cb:NonLegalPersonEnterpriseCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "原文服务对象类别；不声明任何类别全部为法人。" .
+
+  ev:assertion-0018
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateAccountOffering ;
+    cb:assertedPredicate cb:eligibleSubjectCategory ;
+    cb:assertedObject cb:SoleProprietorCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "原文服务对象类别；不声明任何类别全部为法人。" .
+
+  ev:assertion-0019
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:ProductOffering ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L21-L22" ;
+    cb:quote "2018年以来，理财行业开启净值化转型，原商业银行的资产管理业务陆续由独立设置的理财子公司运营。此后商业银行作为理财产品主要销售渠道，均通过代理销售的方式销售合作理财公司发行的理财产品，具体包括理财产品的签约、认购、申购和赎回业务。\n2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "理财代理销售服务供给，不是银行发行的具体理财产品。" .
+
+  ev:assertion-0020
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "理财产品代销业务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L1" ;
+    cb:quote "# 理财产品代销业务" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0021
+    a cb:Assertion ;
+    cb:assertedSubject boc:BOC ;
+    cb:assertedPredicate cb:providesOffering ;
+    cb:assertedObject boc:WealthDistributionOffering ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0022
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate cb:issuerCategory ;
+    cb:assertedObject cb:WealthManagementCompanyCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L21" ;
+    cb:quote "2018年以来，理财行业开启净值化转型，原商业银行的资产管理业务陆续由独立设置的理财子公司运营。此后商业银行作为理财产品主要销售渠道，均通过代理销售的方式销售合作理财公司发行的理财产品，具体包括理财产品的签约、认购、申购和赎回业务。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "发行主体类别，不凭页面推断具体发行人；不推导BOC发行/管理。" .
+
+  ev:assertion-0023
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate cb:hasChannel ;
+    cb:assertedObject cb:BranchCounterChannel ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0024
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate cb:hasChannel ;
+    cb:assertedObject cb:ElectronicChannel ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0025
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate cb:distributionMode ;
+    cb:assertedObject "代理销售" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L21-L22" ;
+    cb:quote "2018年以来，理财行业开启净值化转型，原商业银行的资产管理业务陆续由独立设置的理财子公司运营。此后商业银行作为理财产品主要销售渠道，均通过代理销售的方式销售合作理财公司发行的理财产品，具体包括理财产品的签约、认购、申购和赎回业务。\n2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0026
+    a cb:Assertion ;
+    cb:assertedSubject boc:WealthDistributionOffering ;
+    cb:assertedPredicate cb:underlyingProductRiskDescription ;
+    cb:assertedObject "不保证本金支付和收益水平" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L17" ;
+    cb:quote "理财产品是一种由理财公司按照约定条件和实际投资收益情况向投资者支付收益、不保证本金支付和收益水平的非保本资产管理产品。理财公司是指在我国境内依法设立的商业银行理财子公司，以及国家金融监管总局批准设立的其他主要从事理财业务的非银行金融机构。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "原文描述理财公司产品；不把购买渠道转换成保本或收益保证。" .
+
+  ev:assertion-0027
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:ServiceCatalogue ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L1" ;
+    cb:quote "# 中国银行网站_公司金融" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "BOC官网公司金融目录快照，不等于完整业务分类或机构树。" .
+
+  ev:assertion-0028
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "公司金融" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L1" ;
+    cb:quote "# 中国银行网站_公司金融" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" .
+
+  ev:assertion-0029
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:CorporateFinancingFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L45" ;
+    cb:quote "公司融资服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0030
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:TradeFinanceFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L49" ;
+    cb:quote "贸易金融服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0031
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:CorporateMarketsFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L54" ;
+    cb:quote "公司金融市场服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0032
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:RmbSettlementFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L57" ;
+    cb:quote "人民币结算服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0033
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:CorporateAccountsDepositsFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L61" ;
+    cb:quote "账户与存款" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0034
+    a cb:Assertion ;
+    cb:assertedSubject boc:CorporateServiceCatalogue ;
+    cb:assertedPredicate cb:hasBusinessFamily ;
+    cb:assertedObject cb:PensionServicesFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L66" ;
+    cb:quote "养老金服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "仅编码官网可见栏目，不声明分类穷尽或正式组织归属。" .
+
+  ev:assertion-0035
+    a cb:Assertion ;
+    cb:assertedSubject cb:EnterpriseLegalPersonCategory ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "企业法人" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0036
+    a cb:Assertion ;
+    cb:assertedSubject cb:EnterpriseLegalPersonCategory ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:SubjectCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0037
+    a cb:Assertion ;
+    cb:assertedSubject cb:NonLegalPersonEnterpriseCategory ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "非法人企业" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0038
+    a cb:Assertion ;
+    cb:assertedSubject cb:NonLegalPersonEnterpriseCategory ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:SubjectCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0039
+    a cb:Assertion ;
+    cb:assertedSubject cb:SoleProprietorCategory ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "个体工商户" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0040
+    a cb:Assertion ;
+    cb:assertedSubject cb:SoleProprietorCategory ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:SubjectCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-account-service-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-account-service.md:L16" ;
+    cb:quote "中国银行（下称“我行”）为企业法人、非法人企业、个体工商户（以下统称企业）提供开立企业账户服务。我行将对企业提交的开户证明文件的真实性、完整性、有效性和合规性进行审核，对企业开户意愿的真实性进行审核。同时，企业开户申请人应与身份证明文件所属人一致，对开立基本存款账户唯一性负责。" ;
+    cb:sourceSha256 "d6476457c3d01054919ee606723d89ba268b7bd89763dce5881f8a7782113585" ;
+    cb:sourceBodySha256 "3f7f4ec5386be53c013864e92808f28b836ab907ee36ae70442b5e9b4cfb1dec" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0041
+    a cb:Assertion ;
+    cb:assertedSubject cb:WealthManagementCompanyCategory ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "理财公司" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L21" ;
+    cb:quote "2018年以来，理财行业开启净值化转型，原商业银行的资产管理业务陆续由独立设置的理财子公司运营。此后商业银行作为理财产品主要销售渠道，均通过代理销售的方式销售合作理财公司发行的理财产品，具体包括理财产品的签约、认购、申购和赎回业务。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0042
+    a cb:Assertion ;
+    cb:assertedSubject cb:WealthManagementCompanyCategory ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:SubjectCategory ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L21" ;
+    cb:quote "2018年以来，理财行业开启净值化转型，原商业银行的资产管理业务陆续由独立设置的理财子公司运营。此后商业银行作为理财产品主要销售渠道，均通过代理销售的方式销售合作理财公司发行的理财产品，具体包括理财产品的签约、认购、申购和赎回业务。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0043
+    a cb:Assertion ;
+    cb:assertedSubject cb:BranchCounterChannel ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "线下网点" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0044
+    a cb:Assertion ;
+    cb:assertedSubject cb:BranchCounterChannel ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:Channel ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0045
+    a cb:Assertion ;
+    cb:assertedSubject cb:ElectronicChannel ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "电子渠道" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0046
+    a cb:Assertion ;
+    cb:assertedSubject cb:ElectronicChannel ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:Channel ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-personal-wealth-distribution-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-personal-wealth-distribution.md:L22" ;
+    cb:quote "2019年8月，中国银行作为全行业首批开展理财产品代理销售业务的银行，目前已建立起覆盖线下网点和电子渠道全渠道的理财产品销售渠道体系、覆盖各类型各期限理财产品的全产品货架体系、覆盖全产品生命周期的销售服务体系、覆盖全服务流程的消费者权益保障体系。" ;
+    cb:sourceSha256 "0d4a73509404773e1fb256f9e34b47144761126538b9e633befe93b4936ba262" ;
+    cb:sourceBodySha256 "c36a2374ea560b64188643da3fa179859f28d47e1f08a127fc3ba7c1b3bff2ba" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0047
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateFinancingFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "公司融资服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L45" ;
+    cb:quote "公司融资服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0048
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateFinancingFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L45" ;
+    cb:quote "公司融资服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0049
+    a cb:Assertion ;
+    cb:assertedSubject cb:TradeFinanceFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "贸易金融服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L49" ;
+    cb:quote "贸易金融服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0050
+    a cb:Assertion ;
+    cb:assertedSubject cb:TradeFinanceFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L49" ;
+    cb:quote "贸易金融服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0051
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateMarketsFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "公司金融市场服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L54" ;
+    cb:quote "公司金融市场服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0052
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateMarketsFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L54" ;
+    cb:quote "公司金融市场服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0053
+    a cb:Assertion ;
+    cb:assertedSubject cb:RmbSettlementFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "人民币结算服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L57" ;
+    cb:quote "人民币结算服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0054
+    a cb:Assertion ;
+    cb:assertedSubject cb:RmbSettlementFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L57" ;
+    cb:quote "人民币结算服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0055
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateAccountsDepositsFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "账户与存款" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L61" ;
+    cb:quote "账户与存款" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0056
+    a cb:Assertion ;
+    cb:assertedSubject cb:CorporateAccountsDepositsFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L61" ;
+    cb:quote "账户与存款" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0057
+    a cb:Assertion ;
+    cb:assertedSubject cb:PensionServicesFamily ;
+    cb:assertedPredicate rdfs:label ;
+    cb:assertedObject "养老金服务" ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L66" ;
+    cb:quote "养老金服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+  ev:assertion-0058
+    a cb:Assertion ;
+    cb:assertedSubject cb:PensionServicesFamily ;
+    cb:assertedPredicate rdf:type ;
+    cb:assertedObject cb:BusinessFamily ;
+    cb:sourceDocument <urn:china-banking:evidence:source-boc-corporate-index-v1> ;
+    cb:sourceLocator "资料/官方正文/boc-corporate-index.md:L66" ;
+    cb:quote "养老金服务" ;
+    cb:sourceSha256 "23d6e220bc591318d65ee0660e110109496980a04883e8a00a326f2f68c16e53" ;
+    cb:sourceBodySha256 "cc79569af164b2a1b18cf511563b61acf08ef5f06a3ad6845a896c4d895316ed" ;
+    cb:scope "BOC only" ;
+    cb:reviewStatus "pending_business_review" ;
+    cb:rightsStatus "public_copyright_permission_not_verified" ;
+    cb:generatedBy <urn:china-banking:evidence:curation-codex-20261024> ;
+    cb:factualTimePrecision "unknown" ;
+    cb:temporalStatus "snapshot-only" ;
+    cb:technicalStatus "candidate_structured_not_business_reviewed" ;
+    cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> ;
+    cb:assertionStatus "candidate" ;
+    cb:curationNote "依据原文目录／类别名称创建稳定检索资源；不认定外部本体等价。" .
+
+}

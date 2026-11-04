@@ -1,0 +1,24 @@
+{
+  "classification": "OPTIONAL_EXTERNAL_INTEGRATION_NOT_EXECUTED",
+  "applyTo": {
+    "packageId": "manufacturing",
+    "newVersion": "1.1.0"
+  },
+  "capabilityBindings": [
+    {
+      "id": "manufacturing.adjust-work-order",
+      "connectionId": "manufacturing-write",
+      "connectionRevision": 1,
+      "effect": "write"
+    }
+  ],
+  "actions": [
+    {
+      "id": "adjust-work-order",
+      "name": "外部制造系统工单调整",
+      "effect": "write",
+      "requiresApproval": true,
+      "toolId": "manufacturing.adjust-work-order"
+    }
+  ]
+}

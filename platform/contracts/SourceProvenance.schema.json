@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/SourceProvenance.schema.json",
+  "title": "SourceProvenance",
+  "type": "object",
+  "properties": {
+    "sourceMode": {
+      "enum": [
+        "mock",
+        "live",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "capabilityId": {
+      "type": "string"
+    },
+    "connectionId": {
+      "type": "string"
+    },
+    "connectionRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dataVersion": {
+      "type": "string"
+    },
+    "retrievedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "environmentId": {
+      "type": "string"
+    },
+    "objectKey": {
+      "type": "string"
+    },
+    "objectRevision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "sourceMode"
+  ],
+  "additionalProperties": true
+}

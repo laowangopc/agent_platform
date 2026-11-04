@@ -1,0 +1,2355 @@
+{
+  "version": "0.2",
+  "counts": {
+    "types": 19,
+    "properties": 295,
+    "links": 24
+  },
+  "pending": {
+    "propertyField": "295 / 295 已命名（待业务确认后冻结）",
+    "propertyType": "词表对齐 bomp：str/enum/float/date/text/bool/link/array<link>（ID/string 退役→str，number→float）",
+    "linkField": "24 / 24 已命名（待业务确认后冻结）",
+    "unlabeledLinks": [],
+    "overlayUnmatched": []
+  },
+  "types": {
+    "customer": {
+      "name": "企业客户",
+      "domain": {
+        "code": "A",
+        "name": "A 主体资格域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "作为银承申请人、出票人、收款人、交易对手的主体，承载营业执照、法定代表人、征信与外部核查状态。",
+      "note": "",
+      "labelField": "customerName",
+      "properties": [
+        {
+          "name": "客户名称",
+          "type": "str",
+          "field": "customerName",
+          "note": "主体名称"
+        },
+        {
+          "name": "机构信用代码",
+          "type": "str",
+          "field": "creditCode",
+          "note": "贷款卡或机构信用代码证上的稳定标识，用于客户身份核验"
+        },
+        {
+          "name": "主体类型",
+          "type": "str",
+          "field": "entityType",
+          "note": "企业法人、个体工商户等；来源只明确个体工商户与低风险业务的对应关系"
+        },
+        {
+          "name": "法定代表人",
+          "type": "str",
+          "field": "legalRepresentative",
+          "note": "法定代表人身份证明载明的法定代表人"
+        },
+        {
+          "name": "营业执照有效",
+          "type": "bool",
+          "field": "licenseValid",
+          "note": "营业执照是否在有效期内"
+        },
+        {
+          "name": "营业执照到期日",
+          "type": "date",
+          "field": "licenseExpiryDate",
+          "note": "营业执照登记的有效期截止日"
+        },
+        {
+          "name": "经营范围",
+          "type": "text",
+          "field": "businessScope",
+          "note": "营业执照登记的经营范围，用于与合同货物描述比对"
+        },
+        {
+          "name": "承兑行开户",
+          "type": "bool",
+          "field": "depositAccountAtAcceptingBank",
+          "note": "是否在承兑行开立基本或一般存款账户"
+        },
+        {
+          "name": "征信当前逾期",
+          "type": "bool",
+          "field": "hasCurrentOverdue",
+          "note": "征信报告中当前是否存在逾期"
+        },
+        {
+          "name": "经营异常名录",
+          "type": "bool",
+          "field": "inBusinessAbnormalList",
+          "note": "是否被纳入经营异常名录（查询时点快照）"
+        },
+        {
+          "name": "严重违法失信名单",
+          "type": "bool",
+          "field": "inSeriousIllegalList",
+          "note": "是否被列入严重违法失信名单（查询时点快照）"
+        },
+        {
+          "name": "重大未结诉讼",
+          "type": "bool",
+          "field": "hasMajorPendingLitigation",
+          "note": "是否存在重大未结诉讼（查询时点快照）"
+        },
+        {
+          "name": "实控人失信被执行",
+          "type": "bool",
+          "field": "controllerJudgmentDefault",
+          "note": "实际控制人是否存在失信被执行记录"
+        },
+        {
+          "name": "纳税评级",
+          "type": "str",
+          "field": "taxRating",
+          "note": "纳税信用评级"
+        },
+        {
+          "name": "章程现行有效",
+          "type": "bool",
+          "field": "charterValid",
+          "note": "公司章程是否现行有效且已提供"
+        },
+        {
+          "name": "章程规定决议权限",
+          "type": "enum",
+          "field": "charterAuthority",
+          "note": "章程规定的重大事项决议权限",
+          "domain": [
+            "董事会或股东会决议",
+            "法定代表人决定"
+          ]
+        },
+        {
+          "name": "成立日期",
+          "type": "date",
+          "field": "establishedDate",
+          "note": "交易对手的工商成立日期"
+        },
+        {
+          "name": "成立月数",
+          "type": "float",
+          "field": "companyAgeMonths",
+          "note": "单位：月；由成立日期计算的成立时长，派生字段；由函数计算，规则 R84 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "社保缴纳人数",
+          "type": "float",
+          "field": "socialInsuranceHeadcount",
+          "note": "单位：人；社保缴纳人数"
+        },
+        {
+          "name": "有固定资产",
+          "type": "bool",
+          "field": "hasFixedAssets",
+          "note": "是否拥有固定资产"
+        },
+        {
+          "name": "有子公司",
+          "type": "bool",
+          "field": "hasSubsidiary",
+          "note": "企业是否拥有子公司"
+        },
+        {
+          "name": "注册地",
+          "type": "str",
+          "field": "registrationAddress",
+          "note": ""
+        },
+        {
+          "name": "所属行业",
+          "type": "str",
+          "field": "industry",
+          "note": ""
+        },
+        {
+          "name": "实际控制人",
+          "type": "str",
+          "field": "actualController",
+          "note": ""
+        },
+        {
+          "name": "经营状态",
+          "type": "str",
+          "field": "businessStatus",
+          "note": ""
+        },
+        {
+          "name": "营业执照编号",
+          "type": "str",
+          "field": "licenseNo",
+          "note": ""
+        },
+        {
+          "name": "法定代表人证件类型",
+          "type": "str",
+          "field": "legalRepIdType",
+          "note": ""
+        },
+        {
+          "name": "法定代表人证件号码",
+          "type": "str",
+          "field": "legalRepIdNo",
+          "note": ""
+        },
+        {
+          "name": "法定代表人证件有效期",
+          "type": "date",
+          "field": "legalRepIdExpiry",
+          "note": ""
+        },
+        {
+          "name": "法人资格证明",
+          "type": "str",
+          "field": "legalRepProof",
+          "note": ""
+        },
+        {
+          "name": "账户名称",
+          "type": "str",
+          "field": "accountName",
+          "note": ""
+        },
+        {
+          "name": "开户行",
+          "type": "str",
+          "field": "accountBank",
+          "note": ""
+        },
+        {
+          "name": "银行账号",
+          "type": "str",
+          "field": "bankAccountNo",
+          "note": ""
+        },
+        {
+          "name": "账户类型",
+          "type": "str",
+          "field": "accountType",
+          "note": ""
+        },
+        {
+          "name": "开户证明编号",
+          "type": "str",
+          "field": "accountProofNo",
+          "note": ""
+        },
+        {
+          "name": "账户状态",
+          "type": "str",
+          "field": "accountStatus",
+          "note": ""
+        },
+        {
+          "name": "征信查询日期",
+          "type": "date",
+          "field": "creditQueryDate",
+          "note": ""
+        },
+        {
+          "name": "当前逾期金额",
+          "type": "float",
+          "field": "currentOverdueAmount",
+          "note": ""
+        },
+        {
+          "name": "存量有息负债",
+          "type": "float",
+          "field": "existingInterestBearingDebt",
+          "note": ""
+        },
+        {
+          "name": "外部风险查询日期",
+          "type": "date",
+          "field": "riskQueryDate",
+          "note": ""
+        },
+        {
+          "name": "失信被执行人",
+          "type": "bool",
+          "field": "inDishonestList",
+          "note": ""
+        },
+        {
+          "name": "涉诉金额",
+          "type": "float",
+          "field": "litigationAmount",
+          "note": ""
+        },
+        {
+          "name": "信用利差CDS数据",
+          "type": "str",
+          "field": "cdsData",
+          "note": ""
+        },
+        {
+          "name": "特殊行业许可证名称",
+          "type": "str",
+          "field": "specialLicenseName",
+          "note": ""
+        },
+        {
+          "name": "特殊行业许可范围",
+          "type": "text",
+          "field": "specialLicenseScope",
+          "note": ""
+        },
+        {
+          "name": "特殊行业许可证编号",
+          "type": "str",
+          "field": "specialLicenseNo",
+          "note": ""
+        },
+        {
+          "name": "特殊行业许可证有效期",
+          "type": "date",
+          "field": "specialLicenseExpiry",
+          "note": ""
+        },
+        {
+          "name": "公司章程版本",
+          "type": "str",
+          "field": "charterVersion",
+          "note": ""
+        },
+        {
+          "name": "公司章程生效日期",
+          "type": "date",
+          "field": "charterEffectiveDate",
+          "note": ""
+        },
+        {
+          "name": "担保决策要求",
+          "type": "text",
+          "field": "guaranteeDecisionRequirement",
+          "note": ""
+        },
+        {
+          "name": "银承金额权限",
+          "type": "float",
+          "field": "amountAuthority",
+          "note": ""
+        },
+        {
+          "name": "签署权限",
+          "type": "text",
+          "field": "signAuthority",
+          "note": ""
+        },
+        {
+          "name": "企业信息来源链接",
+          "type": "str",
+          "field": "sourceLink",
+          "note": ""
+        },
+        {
+          "name": "企业信息来源类型",
+          "type": "str",
+          "field": "sourceType",
+          "note": ""
+        },
+        {
+          "name": "企业信息来源检索日期",
+          "type": "date",
+          "field": "sourceQueryDate",
+          "note": ""
+        }
+      ]
+    },
+    "materialRequirement": {
+      "name": "材料要件",
+      "domain": {
+        "code": "F",
+        "name": "F 材料受理域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "材料清单中列明的一项应提交材料的名称、内容要求、规避风险点与专家规则要点。",
+      "note": "",
+      "labelField": "materialName",
+      "properties": [
+        {
+          "name": "材料名称",
+          "type": "str",
+          "field": "materialName",
+          "note": "应提交材料的名称"
+        },
+        {
+          "name": "内容要求",
+          "type": "text",
+          "field": "contentRequirement",
+          "note": "材料的具体内容与形式要求"
+        },
+        {
+          "name": "风险点",
+          "type": "text",
+          "field": "riskPoint",
+          "note": "该材料用于规避的风险点"
+        },
+        {
+          "name": "专家规则要点",
+          "type": "text",
+          "field": "ruleHint",
+          "note": "材料清单中列出的专家规则要点"
+        },
+        {
+          "name": "备注",
+          "type": "str",
+          "field": "requirementLevel",
+          "note": "必要材料、可选材料、信贷系统取数、若有必要等备注"
+        }
+      ]
+    },
+    "materialCategory": {
+      "name": "材料类别",
+      "domain": {
+        "code": "F",
+        "name": "F 材料受理域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "材料清单按责任边界划分的类别，如主体资格类材料、内部授权类材料、财务资料类、贸易背景类材料、保证金类材料。",
+      "note": "",
+      "labelField": "categoryName",
+      "properties": [
+        {
+          "name": "类别名称",
+          "type": "str",
+          "field": "categoryName",
+          "note": "材料类别名称"
+        },
+        {
+          "name": "类别序号",
+          "type": "float",
+          "field": "categoryOrder",
+          "note": "材料清单中的类别顺序号"
+        }
+      ]
+    },
+    "acceptanceBusiness": {
+      "name": "银承业务",
+      "domain": {
+        "code": "G",
+        "name": "G 业务与准入判定域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "一笔低风险银行承兑汇票业务，承载汇票金额、期限、用途、保证金比例、业务日期与到期日，是准入校验的判定对象。",
+      "note": "",
+      "labelField": "businessNo",
+      "properties": [
+        {
+          "name": "业务编号",
+          "type": "str",
+          "field": "businessNo",
+          "note": "银承业务唯一标识"
+        },
+        {
+          "name": "汇票金额",
+          "type": "float",
+          "field": "billAmount",
+          "note": "单位：元；票面金额"
+        },
+        {
+          "name": "汇票期限",
+          "type": "float",
+          "field": "termMonths",
+          "note": "单位：月；申请书载明的汇票期限"
+        },
+        {
+          "name": "用途",
+          "type": "text",
+          "field": "purpose",
+          "note": "汇票用途"
+        },
+        {
+          "name": "保证金比例",
+          "type": "float",
+          "field": "marginRatio",
+          "note": "单位：%；申请书载明的保证金比例"
+        },
+        {
+          "name": "业务日期",
+          "type": "date",
+          "field": "businessDate",
+          "note": "银承业务办理日期"
+        },
+        {
+          "name": "汇票到期日",
+          "type": "date",
+          "field": "dueDate",
+          "note": "汇票到期日"
+        },
+        {
+          "name": "累计开立银承金额",
+          "type": "float",
+          "field": "cumulativeBillAmount",
+          "note": "单位：元；同一合同项下累计开立的银承金额"
+        },
+        {
+          "name": "到期无条件兑付承诺",
+          "type": "bool",
+          "field": "paymentCommitment",
+          "note": "银承申请书是否载明到期无条件兑付承诺"
+        },
+        {
+          "name": "三方主体一致",
+          "type": "bool",
+          "field": "subjectConsistent",
+          "note": "合同买方=申请人、合同卖方=收款人、发票销方=出票人、发票购方=收款人；由函数计算，规则 R22 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "时间逻辑一致",
+          "type": "bool",
+          "field": "timeLogicConsistent",
+          "note": "合同签订日早于业务日、合同在有效期内、营业执照到期日晚于业务到期日；由函数计算，规则 R3 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "金额逻辑自洽",
+          "type": "bool",
+          "field": "amountLogicConsistent",
+          "note": "合同金额≥发票金额≥汇票金额；由函数计算，规则 R28 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "合同金额覆盖累计开立",
+          "type": "bool",
+          "field": "contractAmountCovered",
+          "note": "合同金额≥累计开立银承金额；由函数计算，规则 R23 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "申请书签署日期",
+          "type": "date",
+          "field": "applicationSignDate",
+          "note": "银承申请书签署日期"
+        },
+        {
+          "name": "申请书日期有效",
+          "type": "bool",
+          "field": "applicationDateValid",
+          "note": "申请书签署日期不晚于业务办理日期且早于汇票到期日，派生字段；由函数计算，规则 R46 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "业务风险分类",
+          "type": "enum",
+          "field": "riskCategory",
+          "note": "低风险或一般风险",
+          "domain": [
+            "低风险",
+            "一般风险"
+          ]
+        },
+        {
+          "name": "保证金方式",
+          "type": "enum",
+          "field": "marginMethod",
+          "note": "全额保证金、全额质押或差额保证金",
+          "domain": [
+            "全额保证金",
+            "全额质押",
+            "差额保证金"
+          ]
+        },
+        {
+          "name": "发票候补超期",
+          "type": "bool",
+          "field": "invoiceSupplementOverdue",
+          "note": "发票候补超过出票日起30天仍未补交，派生字段；由函数计算，规则 R48 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "承兑行",
+          "type": "str",
+          "field": "acceptingBank",
+          "note": ""
+        },
+        {
+          "name": "拟签约日期",
+          "type": "date",
+          "field": "plannedSignDate",
+          "note": ""
+        },
+        {
+          "name": "经办人",
+          "type": "str",
+          "field": "handlerName",
+          "note": ""
+        },
+        {
+          "name": "承兑合同编号",
+          "type": "str",
+          "field": "acceptanceContractNo",
+          "note": ""
+        },
+        {
+          "name": "出票人开户银行",
+          "type": "str",
+          "field": "bankBranch",
+          "note": ""
+        },
+        {
+          "name": "出票人账户",
+          "type": "str",
+          "field": "draftAccountNo",
+          "note": ""
+        },
+        {
+          "name": "出票时间",
+          "type": "date",
+          "field": "draftIssueDate",
+          "note": ""
+        },
+        {
+          "name": "票据包号",
+          "type": "str",
+          "field": "draftPackageNo",
+          "note": ""
+        },
+        {
+          "name": "票据区间号",
+          "type": "str",
+          "field": "rangeNo",
+          "note": ""
+        },
+        {
+          "name": "承兑合同签订日期",
+          "type": "date",
+          "field": "acceptanceContractDate",
+          "note": ""
+        },
+        {
+          "name": "银承申请书编号",
+          "type": "str",
+          "field": "applicationNo",
+          "note": ""
+        }
+      ]
+    },
+    "internalResolution": {
+      "name": "内部决议",
+      "domain": {
+        "code": "B",
+        "name": "B 内部授权域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "董事会或股东会就办理本次银承业务及提供担保作出的决议，用于校验内部授权有效性。",
+      "note": "",
+      "labelField": "resolutionTitle",
+      "properties": [
+        {
+          "name": "决议名称",
+          "type": "str",
+          "field": "resolutionTitle",
+          "note": "决议的标题或事项"
+        },
+        {
+          "name": "决议类型",
+          "type": "enum",
+          "field": "resolutionType",
+          "note": "董事会决议或股东会决议",
+          "domain": [
+            "董事会决议",
+            "股东会决议"
+          ]
+        },
+        {
+          "name": "决议日期",
+          "type": "date",
+          "field": "resolutionDate",
+          "note": "决议签署日期"
+        },
+        {
+          "name": "同意办理承兑",
+          "type": "bool",
+          "field": "approvesAcceptance",
+          "note": "决议是否明确同意办理本次银行承兑汇票业务"
+        },
+        {
+          "name": "同意提供担保",
+          "type": "bool",
+          "field": "approvesGuarantee",
+          "note": "决议是否同意为本次业务提供担保"
+        },
+        {
+          "name": "签章齐全",
+          "type": "bool",
+          "field": "sealedComplete",
+          "note": "决议签章是否齐全有效"
+        },
+        {
+          "name": "符合章程权限",
+          "type": "bool",
+          "field": "charterCompliant",
+          "note": "决议类型与签署人是否符合章程规定的决议权限，派生字段；由函数计算，规则 R45 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "决议编号",
+          "type": "str",
+          "field": "resolutionNo",
+          "note": ""
+        },
+        {
+          "name": "决议机构",
+          "type": "str",
+          "field": "resolutionOrg",
+          "note": ""
+        },
+        {
+          "name": "批准金额",
+          "type": "float",
+          "field": "approvalAmount",
+          "note": ""
+        },
+        {
+          "name": "表决结果",
+          "type": "str",
+          "field": "votingResult",
+          "note": ""
+        },
+        {
+          "name": "决议签署人",
+          "type": "str",
+          "field": "signerName",
+          "note": ""
+        }
+      ]
+    },
+    "authorizationLetter": {
+      "name": "授权委托书",
+      "domain": {
+        "code": "B",
+        "name": "B 内部授权域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "非法定代表人亲自办理时出具的授权书，承载经办人、委托事项与委托有效期。",
+      "note": "",
+      "labelField": "agentName",
+      "properties": [
+        {
+          "name": "经办人",
+          "type": "str",
+          "field": "agentName",
+          "note": "授权委托书载明的经办人姓名"
+        },
+        {
+          "name": "委托人",
+          "type": "str",
+          "field": "principalName",
+          "note": "出具授权委托书的主体"
+        },
+        {
+          "name": "经办人身份一致",
+          "type": "bool",
+          "field": "agentMatched",
+          "note": "授权委托书与经办人身份证件是否对应"
+        },
+        {
+          "name": "委托事项一致",
+          "type": "bool",
+          "field": "matterMatched",
+          "note": "委托事宜与本次办理事项是否一致"
+        },
+        {
+          "name": "委托有效期截止日",
+          "type": "date",
+          "field": "authorizationExpiryDate",
+          "note": "委托授权的有效期截止日"
+        },
+        {
+          "name": "覆盖业务办理",
+          "type": "bool",
+          "field": "validUntilBusiness",
+          "note": "委托有效期是否覆盖银承业务办理日期；由函数计算，规则 R15 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "委托书编号",
+          "type": "str",
+          "field": "letterNo",
+          "note": ""
+        },
+        {
+          "name": "被授权人证件编号",
+          "type": "str",
+          "field": "agentIdNo",
+          "note": ""
+        },
+        {
+          "name": "授权事项",
+          "type": "text",
+          "field": "authorizedMatter",
+          "note": ""
+        },
+        {
+          "name": "授权金额",
+          "type": "float",
+          "field": "authorizationAmount",
+          "note": ""
+        },
+        {
+          "name": "授权起始日",
+          "type": "date",
+          "field": "authorizationStartDate",
+          "note": ""
+        }
+      ]
+    },
+    "financialStatement": {
+      "name": "财务报表",
+      "domain": {
+        "code": "C",
+        "name": "C 财务资料域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "经审计或最近一期的财务报表，承载偿债、盈利、营运与财务结构指标，用于财务风险校验。",
+      "note": "",
+      "labelField": "statementType",
+      "properties": [
+        {
+          "name": "报表类型",
+          "type": "str",
+          "field": "statementType",
+          "note": "近三年审计报告及财务报表、最近一期财务报表等"
+        },
+        {
+          "name": "报告期",
+          "type": "str",
+          "field": "reportPeriod",
+          "note": "财务报表所属期间"
+        },
+        {
+          "name": "经审计",
+          "type": "bool",
+          "field": "audited",
+          "note": "报表是否经审计"
+        },
+        {
+          "name": "资产负债率",
+          "type": "float",
+          "field": "debtRatio",
+          "note": "单位：%；总负债/总资产"
+        },
+        {
+          "name": "流动比率",
+          "type": "float",
+          "field": "currentRatio",
+          "note": "流动资产/流动负债"
+        },
+        {
+          "name": "速动比率",
+          "type": "float",
+          "field": "quickRatio",
+          "note": "速动资产/流动负债"
+        },
+        {
+          "name": "现金比率",
+          "type": "float",
+          "field": "cashRatio",
+          "note": "现金及现金等价物/流动负债"
+        },
+        {
+          "name": "权益乘数",
+          "type": "float",
+          "field": "equityMultiplier",
+          "note": "总资产/所有者权益"
+        },
+        {
+          "name": "产权比率",
+          "type": "float",
+          "field": "debtToEquityRatio",
+          "note": "总负债/所有者权益"
+        },
+        {
+          "name": "有形净值债务率",
+          "type": "float",
+          "field": "tangibleNetWorthDebtRatio",
+          "note": "总负债/有形净资产"
+        },
+        {
+          "name": "利息保障倍数",
+          "type": "float",
+          "field": "interestCoverage",
+          "note": "息税前利润/利息费用"
+        },
+        {
+          "name": "债务保障比率",
+          "type": "float",
+          "field": "debtServiceCoverage",
+          "note": "经营现金流/债务本息"
+        },
+        {
+          "name": "经营现金流净额",
+          "type": "float",
+          "field": "operatingCashFlowNet",
+          "note": "单位：元；经营活动产生的现金流量净额"
+        },
+        {
+          "name": "净杠杆率",
+          "type": "float",
+          "field": "netLeverage",
+          "note": "单位：倍"
+        },
+        {
+          "name": "流动性安全垫",
+          "type": "float",
+          "field": "liquidityBuffer",
+          "note": "单位：倍"
+        },
+        {
+          "name": "自由现金流债务比",
+          "type": "float",
+          "field": "fcfToDebt",
+          "note": "自由现金流/总有息债务"
+        },
+        {
+          "name": "产能利用率",
+          "type": "float",
+          "field": "capacityUtilization",
+          "note": "单位：%"
+        },
+        {
+          "name": "产销率",
+          "type": "float",
+          "field": "salesRate",
+          "note": "单位：%"
+        },
+        {
+          "name": "DSO变化天数",
+          "type": "float",
+          "field": "dsoChange",
+          "note": "单位：天；应收账款周转天数较上年同期变化"
+        },
+        {
+          "name": "DIO变化天数",
+          "type": "float",
+          "field": "dioChange",
+          "note": "单位：天；存货周转天数较上年同期变化"
+        },
+        {
+          "name": "CCC变化天数",
+          "type": "float",
+          "field": "cccChange",
+          "note": "单位：天；现金循环周期较上年同期变化"
+        },
+        {
+          "name": "减值占营业利润比",
+          "type": "float",
+          "field": "impairmentToOperatingProfit",
+          "note": "单位：%；资产减值损失/营业利润"
+        },
+        {
+          "name": "关联交易占比",
+          "type": "float",
+          "field": "relatedPartyTradeRatio",
+          "note": "单位：%；近半年新增关联方交易占企业总交易比例"
+        },
+        {
+          "name": "管理层变更次数",
+          "type": "float",
+          "field": "managementChangeCount",
+          "note": "单位：次；近一年法定代表人或财务负责人变更次数"
+        },
+        {
+          "name": "非主营收入占比",
+          "type": "float",
+          "field": "nonCoreRevenueRatio",
+          "note": "单位：%；新增非主营业务收入占比"
+        },
+        {
+          "name": "债务增速",
+          "type": "float",
+          "field": "debtGrowth",
+          "note": "单位：%；债务规模增速"
+        },
+        {
+          "name": "资产增速",
+          "type": "float",
+          "field": "assetGrowth",
+          "note": "单位：%；资产规模增速"
+        },
+        {
+          "name": "收入增速",
+          "type": "float",
+          "field": "revenueGrowth",
+          "note": "单位：%；营业收入增速"
+        },
+        {
+          "name": "利润增速",
+          "type": "float",
+          "field": "profitGrowth",
+          "note": "单位：%；利润增速"
+        },
+        {
+          "name": "现金流增速",
+          "type": "float",
+          "field": "cashFlowGrowth",
+          "note": "单位：%；经营现金流增速"
+        },
+        {
+          "name": "四个匹配合规",
+          "type": "bool",
+          "field": "fourMatchesCompliant",
+          "note": "债务与资产、收入与利润、现金流与利润、债务与营收四项增速匹配，派生字段；由函数计算，规则 R75 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "营业外收入占比",
+          "type": "float",
+          "field": "nonOperatingIncomeRatio",
+          "note": "单位：%；营业外收入/利润总额"
+        },
+        {
+          "name": "销售现金回收比",
+          "type": "float",
+          "field": "cashCollectionRatio",
+          "note": "销售商品提供劳务收到的现金/营业收入"
+        },
+        {
+          "name": "毛利率偏离行业",
+          "type": "float",
+          "field": "grossMarginDeviation",
+          "note": "单位：%；毛利率高于同行业平均水平的比例"
+        },
+        {
+          "name": "坏账计提充分",
+          "type": "bool",
+          "field": "badDebtProvisionCompliant",
+          "note": "账龄法坏账准备提取是否不低于监管要求"
+        },
+        {
+          "name": "无效资产占比",
+          "type": "float",
+          "field": "invalidAssetRatio",
+          "note": "单位：%；递延所得税资产、长期待摊费用与商誉之和/总资产"
+        },
+        {
+          "name": "长期股权投资占权益比",
+          "type": "float",
+          "field": "longTermEquityToEquityRatio",
+          "note": "单位：%；长期股权投资/所有者权益"
+        },
+        {
+          "name": "并表报告已提供",
+          "type": "bool",
+          "field": "consolidatedReportProvided",
+          "note": "是否提供并表审计报告"
+        },
+        {
+          "name": "内部交易抵销干净",
+          "type": "bool",
+          "field": "internalTransactionClean",
+          "note": "合并范围内内部交易抵销是否干净"
+        },
+        {
+          "name": "并表合规",
+          "type": "bool",
+          "field": "consolidationCompliant",
+          "note": "并表报告与内部交易抵销均合规，派生字段；由函数计算，规则 R82 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "会计年度",
+          "type": "str",
+          "field": "fiscalYear",
+          "note": ""
+        },
+        {
+          "name": "审计报告编号",
+          "type": "str",
+          "field": "auditReportNo",
+          "note": ""
+        },
+        {
+          "name": "审计意见",
+          "type": "str",
+          "field": "auditOpinion",
+          "note": ""
+        },
+        {
+          "name": "总资产",
+          "type": "float",
+          "field": "totalAssets",
+          "note": ""
+        },
+        {
+          "name": "总负债",
+          "type": "float",
+          "field": "totalLiabilities",
+          "note": ""
+        },
+        {
+          "name": "所有者权益",
+          "type": "float",
+          "field": "equityTotal",
+          "note": ""
+        },
+        {
+          "name": "流动资产",
+          "type": "float",
+          "field": "currentAssetsTotal",
+          "note": ""
+        },
+        {
+          "name": "流动负债",
+          "type": "float",
+          "field": "currentLiabilitiesTotal",
+          "note": ""
+        },
+        {
+          "name": "货币资金",
+          "type": "float",
+          "field": "cashBalance",
+          "note": ""
+        },
+        {
+          "name": "存货",
+          "type": "float",
+          "field": "inventory",
+          "note": ""
+        },
+        {
+          "name": "应收账款",
+          "type": "float",
+          "field": "accountsReceivable",
+          "note": ""
+        },
+        {
+          "name": "应付账款",
+          "type": "float",
+          "field": "accountsPayable",
+          "note": ""
+        },
+        {
+          "name": "有息债务",
+          "type": "float",
+          "field": "interestBearingDebt",
+          "note": ""
+        },
+        {
+          "name": "营业收入",
+          "type": "float",
+          "field": "revenue",
+          "note": ""
+        },
+        {
+          "name": "营业成本",
+          "type": "float",
+          "field": "operatingCost",
+          "note": ""
+        },
+        {
+          "name": "营业利润",
+          "type": "float",
+          "field": "operatingProfit",
+          "note": ""
+        },
+        {
+          "name": "净利润",
+          "type": "float",
+          "field": "netProfit",
+          "note": ""
+        },
+        {
+          "name": "利息费用",
+          "type": "float",
+          "field": "interestExpense",
+          "note": ""
+        },
+        {
+          "name": "资本性支出",
+          "type": "float",
+          "field": "capex",
+          "note": ""
+        },
+        {
+          "name": "资产减值损失",
+          "type": "float",
+          "field": "assetImpairment",
+          "note": ""
+        },
+        {
+          "name": "商誉",
+          "type": "float",
+          "field": "goodwill",
+          "note": ""
+        },
+        {
+          "name": "长期股权投资",
+          "type": "float",
+          "field": "longTermEquityInvestment",
+          "note": ""
+        },
+        {
+          "name": "其他应收款",
+          "type": "float",
+          "field": "otherReceivables",
+          "note": ""
+        },
+        {
+          "name": "关联方占款",
+          "type": "float",
+          "field": "relatedPartyReceivables",
+          "note": ""
+        },
+        {
+          "name": "报表日",
+          "type": "date",
+          "field": "statementDate",
+          "note": ""
+        },
+        {
+          "name": "折旧摊销",
+          "type": "float",
+          "field": "depreciationAmortization",
+          "note": ""
+        },
+        {
+          "name": "非经常性损益",
+          "type": "float",
+          "field": "nonRecurringGains",
+          "note": ""
+        },
+        {
+          "name": "递延所得税资产",
+          "type": "float",
+          "field": "deferredTaxAsset",
+          "note": ""
+        },
+        {
+          "name": "长期待摊费用",
+          "type": "float",
+          "field": "longTermPrepaid",
+          "note": ""
+        },
+        {
+          "name": "关联交易收入",
+          "type": "float",
+          "field": "relatedPartyRevenue",
+          "note": ""
+        },
+        {
+          "name": "统计期间",
+          "type": "str",
+          "field": "period",
+          "note": ""
+        },
+        {
+          "name": "毛利率",
+          "type": "float",
+          "field": "grossMargin",
+          "note": ""
+        }
+      ]
+    },
+    "tradeContract": {
+      "name": "交易合同",
+      "domain": {
+        "code": "D",
+        "name": "D 贸易背景域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "商品或劳务交易合同，承载买卖双方、合同金额、签订日期、结算方式与经营范围匹配度，是真实贸易背景的核心证据。",
+      "note": "",
+      "labelField": "contractNo",
+      "properties": [
+        {
+          "name": "合同编号",
+          "type": "str",
+          "field": "contractNo",
+          "note": "合同唯一标识"
+        },
+        {
+          "name": "货物或劳务描述",
+          "type": "text",
+          "field": "goodsDesc",
+          "note": "合同标的描述，用于与经营范围比对"
+        },
+        {
+          "name": "合同金额",
+          "type": "float",
+          "field": "contractAmount",
+          "note": "单位：元"
+        },
+        {
+          "name": "签订日期",
+          "type": "date",
+          "field": "signDate",
+          "note": "合同签订日期"
+        },
+        {
+          "name": "合同到期日",
+          "type": "date",
+          "field": "contractExpiryDate",
+          "note": "合同有效期截止日"
+        },
+        {
+          "name": "明确银承结算",
+          "type": "bool",
+          "field": "acceptedByBankBill",
+          "note": "合同是否明确可采用银行承兑汇票结算"
+        },
+        {
+          "name": "结算方式",
+          "type": "str",
+          "field": "settlementMethod",
+          "note": "合同约定的结算方式"
+        },
+        {
+          "name": "与经营范围匹配度",
+          "type": "float",
+          "field": "scopeMatchRatio",
+          "note": "单位：%；货物描述与买卖双方经营范围的匹配比例"
+        },
+        {
+          "name": "交易对手为关联方",
+          "type": "bool",
+          "field": "isRelatedParty",
+          "note": "合同交易对手是否为申请人关联方"
+        },
+        {
+          "name": "价格公允性证明",
+          "type": "bool",
+          "field": "priceFairnessProof",
+          "note": "关联交易是否提供价格公允性证明"
+        }
+      ]
+    },
+    "invoice": {
+      "name": "增值税发票",
+      "domain": {
+        "code": "D",
+        "name": "D 贸易背景域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "增值税发票，承载销方购方、发票金额、品名规格数量、查验次数与真伪核验结果。",
+      "note": "",
+      "labelField": "invoiceNo",
+      "properties": [
+        {
+          "name": "发票号码",
+          "type": "str",
+          "field": "invoiceNo",
+          "note": "增值税发票唯一标识"
+        },
+        {
+          "name": "发票金额",
+          "type": "float",
+          "field": "invoiceAmount",
+          "note": "单位：元"
+        },
+        {
+          "name": "开票日期",
+          "type": "date",
+          "field": "issueDate",
+          "note": "发票开具日期"
+        },
+        {
+          "name": "品名规格数量一致",
+          "type": "bool",
+          "field": "goodsMatched",
+          "note": "发票品名规格数量与合同是否一致"
+        },
+        {
+          "name": "查验次数",
+          "type": "float",
+          "field": "checkCount",
+          "note": "单位：次；该发票被查验的累计次数"
+        },
+        {
+          "name": "真伪核验通过",
+          "type": "bool",
+          "field": "verified",
+          "note": "发票真伪核验结果"
+        },
+        {
+          "name": "重复使用",
+          "type": "bool",
+          "field": "reused",
+          "note": "同一张发票是否已对应其他银承业务"
+        },
+        {
+          "name": "单价偏离比例",
+          "type": "float",
+          "field": "priceDeviationRatio",
+          "note": "单位：%；发票单价相对合同的偏离比例"
+        },
+        {
+          "name": "发票开具中",
+          "type": "bool",
+          "field": "invoicingInProgress",
+          "note": "增值税发票是否已发起开票、正在开具中"
+        },
+        {
+          "name": "税务证明已提供",
+          "type": "bool",
+          "field": "taxProofProvided",
+          "note": "是否提供开具红字发票信息表或税务系统截图"
+        },
+        {
+          "name": "已补交",
+          "type": "bool",
+          "field": "supplemented",
+          "note": "候补发票是否已补交原件"
+        },
+        {
+          "name": "发票商品数量",
+          "type": "float",
+          "field": "invoiceQuantity",
+          "note": ""
+        },
+        {
+          "name": "发票含税单价",
+          "type": "float",
+          "field": "invoiceUnitPrice",
+          "note": ""
+        }
+      ]
+    },
+    "tradeEvidence": {
+      "name": "交易佐证单据",
+      "domain": {
+        "code": "D",
+        "name": "D 贸易背景域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "送货单、入库单、对账单、货运单据、验收证明等真实交易的补充佐证材料。",
+      "note": "",
+      "labelField": "evidenceNo",
+      "properties": [
+        {
+          "name": "单据编号",
+          "type": "str",
+          "field": "evidenceNo",
+          "note": "佐证单据唯一标识"
+        },
+        {
+          "name": "单据类型",
+          "type": "enum",
+          "field": "evidenceType",
+          "note": "送货单、入库单、对账单、货运单据、验收证明",
+          "domain": [
+            "送货单",
+            "入库单",
+            "对账单",
+            "货运单据",
+            "验收证明"
+          ]
+        },
+        {
+          "name": "单据日期",
+          "type": "date",
+          "field": "evidenceDate",
+          "note": "佐证单据记载的日期"
+        },
+        {
+          "name": "货品与合同一致",
+          "type": "bool",
+          "field": "evidenceGoodsMatched",
+          "note": "佐证单据货品与合同是否一致"
+        },
+        {
+          "name": "数量与合同一致",
+          "type": "bool",
+          "field": "evidenceQuantityMatched",
+          "note": "佐证单据数量与合同是否一致"
+        },
+        {
+          "name": "单据日期有效",
+          "type": "bool",
+          "field": "evidenceDateValid",
+          "note": "物流单据日期处于合同签订日至发票开具日之间并满足容差，派生字段；由函数计算，规则 R49 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "佐证商品名称",
+          "type": "text",
+          "field": "evidenceGoodsDesc",
+          "note": ""
+        },
+        {
+          "name": "佐证数量",
+          "type": "float",
+          "field": "evidenceQuantity",
+          "note": ""
+        },
+        {
+          "name": "交易双方",
+          "type": "str",
+          "field": "tradeParties",
+          "note": ""
+        }
+      ]
+    },
+    "marginDeposit": {
+      "name": "保证金",
+      "domain": {
+        "code": "E",
+        "name": "E 保证金域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "为银承业务缴存的保证金记录，承载缴存金额、资金来源、流水时点、冻结与专户状态，是信用敞口与监管合规校验对象。",
+      "note": "",
+      "labelField": "depositNo",
+      "properties": [
+        {
+          "name": "缴存记录编号",
+          "type": "str",
+          "field": "depositNo",
+          "note": "保证金缴存记录唯一标识"
+        },
+        {
+          "name": "保证金金额",
+          "type": "float",
+          "field": "depositAmount",
+          "note": "单位：元；实际到账的保证金金额"
+        },
+        {
+          "name": "资金来源",
+          "type": "enum",
+          "field": "fundSource",
+          "note": "自有资金、信贷资金、贴现资金、关联方划转",
+          "domain": [
+            "自有资金",
+            "信贷资金",
+            "贴现资金",
+            "关联方划转"
+          ]
+        },
+        {
+          "name": "流水距业务天数",
+          "type": "float",
+          "field": "flowDaysToBusiness",
+          "note": "单位：天；保证金入账流水日期距银承业务日期的天数"
+        },
+        {
+          "name": "溯源手数",
+          "type": "float",
+          "field": "traceHands",
+          "note": "单位：手；保证金资金来源向上溯源的层数"
+        },
+        {
+          "name": "冻结手续完备",
+          "type": "bool",
+          "field": "frozen",
+          "note": "保证金冻结手续是否完备"
+        },
+        {
+          "name": "专户独立设置",
+          "type": "bool",
+          "field": "accountSegregated",
+          "note": "保证金账户是否独立设置、不得挪用或提前支取"
+        },
+        {
+          "name": "管理部门",
+          "type": "str",
+          "field": "custodyDepartment",
+          "note": "负责保证金专户管理的部门"
+        },
+        {
+          "name": "足额",
+          "type": "bool",
+          "field": "amountSufficient",
+          "note": "保证金金额是否达到应缴金额；由函数计算，规则 R35 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "溯源合格",
+          "type": "bool",
+          "field": "traceQualified",
+          "note": "保证金3手内可穿透至企业同名自有账户或非关联方经营账户，派生字段；由函数计算，规则 R50 读取该结论",
+          "derived": true
+        },
+        {
+          "name": "流入至转出天数",
+          "type": "float",
+          "field": "quickTransferDays",
+          "note": "单位：天；资金流入至转出的间隔天数"
+        },
+        {
+          "name": "转出比例",
+          "type": "float",
+          "field": "quickTransferRatio",
+          "note": "单位：%；资金流入后转出的金额占比"
+        },
+        {
+          "name": "保证金比例",
+          "type": "float",
+          "field": "depositRatio",
+          "note": ""
+        },
+        {
+          "name": "应缴保证金金额",
+          "type": "float",
+          "field": "requiredAmount",
+          "note": ""
+        },
+        {
+          "name": "保证金到账时间",
+          "type": "date",
+          "field": "arrivalDate",
+          "note": ""
+        },
+        {
+          "name": "保证金专户账号",
+          "type": "str",
+          "field": "marginAccountNo",
+          "note": ""
+        },
+        {
+          "name": "冻结金额",
+          "type": "float",
+          "field": "frozenAmount",
+          "note": ""
+        },
+        {
+          "name": "冻结时间",
+          "type": "date",
+          "field": "frozenDate",
+          "note": ""
+        },
+        {
+          "name": "专户协议编号",
+          "type": "str",
+          "field": "agreementNo",
+          "note": ""
+        },
+        {
+          "name": "专户独立管理约定",
+          "type": "text",
+          "field": "segregatedAgreement",
+          "note": ""
+        },
+        {
+          "name": "不得挪用约定",
+          "type": "text",
+          "field": "nonTransferAgreement",
+          "note": ""
+        },
+        {
+          "name": "不得提前支取约定",
+          "type": "text",
+          "field": "nonEarlyWithdrawal",
+          "note": ""
+        },
+        {
+          "name": "专户协议生效日期",
+          "type": "date",
+          "field": "agreementEffectiveDate",
+          "note": ""
+        }
+      ]
+    },
+    "checkResult": {
+      "name": "校验结果",
+      "domain": {
+        "code": "G",
+        "name": "G 业务与准入判定域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "针对一笔银承业务的一次校验记录，承载校验项、是否通过、结论说明与建议处置，多条校验结论并存。",
+      "note": "",
+      "labelField": "checkItem",
+      "properties": [
+        {
+          "name": "校验项",
+          "type": "str",
+          "field": "checkItem",
+          "note": "本次校验的校验项名称"
+        },
+        {
+          "name": "是否通过",
+          "type": "bool",
+          "field": "passed",
+          "note": "校验是否通过"
+        },
+        {
+          "name": "结论说明",
+          "type": "text",
+          "field": "resultDesc",
+          "note": "校验结论与不合规说明"
+        },
+        {
+          "name": "建议处置",
+          "type": "enum",
+          "field": "disposalType",
+          "note": "通过、退回补件、审核拒绝、转人工复核、风险预警",
+          "domain": [
+            "通过",
+            "退回补件",
+            "审核拒绝",
+            "转人工复核",
+            "风险预警"
+          ]
+        },
+        {
+          "name": "校验日期",
+          "type": "date",
+          "field": "checkedAt",
+          "note": "校验执行日期"
+        }
+      ]
+    },
+    "expertRuleCategory": {
+      "name": "专家规则类别",
+      "domain": {
+        "code": "G",
+        "name": "G 业务与准入判定域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "专家规则清单中的一类规则，按对应材料与核心风险点归类，用于规则检索与准入校验编排。",
+      "note": "",
+      "labelField": "ruleCategoryName",
+      "properties": [
+        {
+          "name": "类别名称",
+          "type": "str",
+          "field": "ruleCategoryName",
+          "note": "专家规则类别名称，如主体信用—还款意愿与诚信"
+        },
+        {
+          "name": "对应材料",
+          "type": "text",
+          "field": "relatedMaterials",
+          "note": "该类规则依赖的材料清单"
+        },
+        {
+          "name": "核心风险点",
+          "type": "text",
+          "field": "coreRisk",
+          "note": "该类规则针对的核心风险表现"
+        }
+      ]
+    },
+    "shareholder": {
+      "name": "股东",
+      "domain": {
+        "code": "A",
+        "name": "A 主体资格域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "企业公示股东与股东签章样本记录的企业股东或其法定代表人，含认缴出资、持股比例与签章样本",
+      "note": "",
+      "labelField": "shareholderName",
+      "properties": [
+        {
+          "name": "股东名称",
+          "type": "str",
+          "field": "shareholderName",
+          "note": "股东姓名或单位名称"
+        },
+        {
+          "name": "股东类型",
+          "type": "str",
+          "field": "shareholderType",
+          "note": "自然人股东或企业法人股东"
+        },
+        {
+          "name": "股东证件编号",
+          "type": "str",
+          "field": "credentialNo",
+          "note": "股东身份证号或统一社会信用代码"
+        },
+        {
+          "name": "签章样本",
+          "type": "str",
+          "field": "sealSample",
+          "note": "股东签字或盖章样本描述"
+        },
+        {
+          "name": "签章样本编号",
+          "type": "str",
+          "field": "sampleNo",
+          "note": "签章样本编号"
+        },
+        {
+          "name": "签章样本日期",
+          "type": "date",
+          "field": "sampleDate",
+          "note": "签章样本采集日期"
+        },
+        {
+          "name": "股东公示报告日期",
+          "type": "date",
+          "field": "reportDate",
+          "note": "企业公示信息报告日期"
+        },
+        {
+          "name": "股东证照类型",
+          "type": "str",
+          "field": "credentialType",
+          "note": "股东身份证或营业执照类型"
+        },
+        {
+          "name": "认缴出资额",
+          "type": "float",
+          "field": "subscribedCapital",
+          "note": "股东认缴出资额，单位元"
+        },
+        {
+          "name": "持股比例",
+          "type": "float",
+          "field": "shareRatio",
+          "note": "股东持股比例，取值 0-1"
+        }
+      ]
+    },
+    "companyOfficer": {
+      "name": "企业公示人员",
+      "domain": {
+        "code": "A",
+        "name": "A 主体资格域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "企业公示的人员及其职位，用于核验法定代表人、财务负责人等治理结构",
+      "note": "",
+      "labelField": "officerName",
+      "properties": [
+        {
+          "name": "人员公示报告日期",
+          "type": "date",
+          "field": "officerReportDate",
+          "note": "人员公示信息报告日期"
+        },
+        {
+          "name": "人员序号",
+          "type": "float",
+          "field": "officerSeqNo",
+          "note": "公示人员序号"
+        },
+        {
+          "name": "公示人员姓名",
+          "type": "str",
+          "field": "officerName",
+          "note": "企业公示人员姓名"
+        },
+        {
+          "name": "公示人员职位",
+          "type": "str",
+          "field": "position",
+          "note": "如董事长/法定代表人、财务负责人"
+        }
+      ]
+    },
+    "contractItem": {
+      "name": "购销合同商品明细",
+      "domain": {
+        "code": "D",
+        "name": "D 贸易背景域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "购销合同项下的商品明细行，含数量、单价、金额与交货时间",
+      "note": "",
+      "labelField": "goodsName",
+      "properties": [
+        {
+          "name": "商品序号",
+          "type": "float",
+          "field": "itemSeqNo",
+          "note": "合同商品明细行序号"
+        },
+        {
+          "name": "商品名称",
+          "type": "str",
+          "field": "goodsName",
+          "note": "合同商品名称"
+        },
+        {
+          "name": "计量单位",
+          "type": "str",
+          "field": "measureUnit",
+          "note": "如套、箱、件、台"
+        },
+        {
+          "name": "商品数量",
+          "type": "float",
+          "field": "itemQuantity",
+          "note": "合同商品数量"
+        },
+        {
+          "name": "含税单价",
+          "type": "float",
+          "field": "itemUnitPriceInclTax",
+          "note": "合同商品含税单价，单位元"
+        },
+        {
+          "name": "不含税金额",
+          "type": "float",
+          "field": "itemAmountExclTax",
+          "note": "合同商品不含税金额，单位元"
+        },
+        {
+          "name": "税额",
+          "type": "float",
+          "field": "itemTaxAmount",
+          "note": "合同商品税额，单位元"
+        },
+        {
+          "name": "商品总金额",
+          "type": "float",
+          "field": "itemTotalAmount",
+          "note": "商品行含税总金额，单位元"
+        },
+        {
+          "name": "交货时间",
+          "type": "date",
+          "field": "deliveryDate",
+          "note": "约定交货日期"
+        },
+        {
+          "name": "商品备注",
+          "type": "text",
+          "field": "itemNote",
+          "note": "合同商品行备注"
+        }
+      ]
+    },
+    "marginFlow": {
+      "name": "保证金资金流水",
+      "domain": {
+        "code": "E",
+        "name": "E 保证金域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "保证金缴存的资金流水，含交易时间、金额、付款方、资金性质与上游流水编号，用于来源穿透",
+      "note": "",
+      "labelField": "flowNo",
+      "properties": [
+        {
+          "name": "流水编号",
+          "type": "str",
+          "field": "flowNo",
+          "note": "资金流水唯一编号"
+        },
+        {
+          "name": "交易时间",
+          "type": "date",
+          "field": "tradeDate",
+          "note": "流水交易日期"
+        },
+        {
+          "name": "流水金额",
+          "type": "float",
+          "field": "flowAmount",
+          "note": "单笔流水金额，单位元"
+        },
+        {
+          "name": "付款方",
+          "type": "str",
+          "field": "payerName",
+          "note": "流水付款方名称"
+        },
+        {
+          "name": "收款账户",
+          "type": "str",
+          "field": "payeeAccountNo",
+          "note": "流水收款账户账号"
+        },
+        {
+          "name": "资金性质",
+          "type": "str",
+          "field": "fundNature",
+          "note": "如企业结算账户划转保证金、销售回款"
+        },
+        {
+          "name": "上游流水编号",
+          "type": "str",
+          "field": "upstreamFlowNo",
+          "note": "保证金资金来源的上游流水编号"
+        }
+      ]
+    },
+    "guarantee": {
+      "name": "到期兑付与担保",
+      "domain": {
+        "code": "H",
+        "name": "H 担保与关联关系域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "银承汇票到期付款来源、预计可用金额及担保方式、保证人、担保品与覆盖金额",
+      "note": "",
+      "labelField": "repaymentSource",
+      "properties": [
+        {
+          "name": "到期付款来源",
+          "type": "str",
+          "field": "repaymentSource",
+          "note": "到期兑付资金的主要来源"
+        },
+        {
+          "name": "预计可用金额",
+          "type": "float",
+          "field": "availableAmount",
+          "note": "到期预计可用于兑付的金额，单位元"
+        },
+        {
+          "name": "担保方式",
+          "type": "str",
+          "field": "guaranteeType",
+          "note": "如 100%保证金质押"
+        },
+        {
+          "name": "保证人",
+          "type": "str",
+          "field": "guarantorName",
+          "note": "担保人或出质人"
+        },
+        {
+          "name": "担保品名称",
+          "type": "str",
+          "field": "collateralName",
+          "note": "担保品名称"
+        },
+        {
+          "name": "权属证明",
+          "type": "str",
+          "field": "ownershipProof",
+          "note": "担保品权属证明编号"
+        },
+        {
+          "name": "评估价值",
+          "type": "float",
+          "field": "appraisedValue",
+          "note": "担保品评估价值，单位元"
+        },
+        {
+          "name": "覆盖金额",
+          "type": "float",
+          "field": "coveredAmount",
+          "note": "担保实际覆盖的票面金额，单位元"
+        }
+      ]
+    },
+    "groupRelation": {
+      "name": "集团关联关系",
+      "domain": {
+        "code": "H",
+        "name": "H 担保与关联关系域"
+      },
+      "provenance": {
+        "code": "own",
+        "name": "行内自产"
+      },
+      "abstract": false,
+      "desc": "申请人与集团母公司、交易对手的关联关系，含关联交易金额、价格公允性、并表范围与关联资金占用",
+      "note": "",
+      "labelField": "counterpartyName",
+      "properties": [
+        {
+          "name": "集团编号",
+          "type": "str",
+          "field": "groupNo",
+          "note": "集团客户编号"
+        },
+        {
+          "name": "母公司",
+          "type": "str",
+          "field": "parentCompanyName",
+          "note": "集团母公司名称"
+        },
+        {
+          "name": "交易对手",
+          "type": "str",
+          "field": "counterpartyName",
+          "note": "关联交易对手名称"
+        },
+        {
+          "name": "关联交易金额",
+          "type": "float",
+          "field": "relatedPartyAmount",
+          "note": "与交易对手关联交易金额，单位元"
+        },
+        {
+          "name": "价格公允性证明",
+          "type": "str",
+          "field": "fairnessProofNo",
+          "note": "价格公允性证明材料编号"
+        },
+        {
+          "name": "并表范围",
+          "type": "text",
+          "field": "consolidationScope",
+          "note": "集团合并报表范围说明"
+        },
+        {
+          "name": "关联资金占用",
+          "type": "float",
+          "field": "relatedFundsOccupation",
+          "note": "关联方资金占用金额，单位元"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "from": "acceptanceBusiness",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "acceptanceBusiness.applicantRef",
+      "rbox": "acceptanceBusiness_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "acceptanceBusiness",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "acceptanceBusiness.payeeRef",
+      "rbox": "acceptanceBusiness_customer2",
+      "card": "N:1"
+    },
+    {
+      "from": "acceptanceBusiness",
+      "to": "tradeContract",
+      "kind": "assoc",
+      "field": "acceptanceBusiness.contractRef",
+      "rbox": "acceptanceBusiness_tradeContract",
+      "card": "N:1"
+    },
+    {
+      "from": "tradeContract",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "tradeContract.buyerRef",
+      "rbox": "tradeContract_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "tradeContract",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "tradeContract.sellerRef",
+      "rbox": "tradeContract_customer2",
+      "card": "N:1"
+    },
+    {
+      "from": "invoice",
+      "to": "tradeContract",
+      "kind": "assoc",
+      "field": "invoice.contractRef",
+      "rbox": "invoice_tradeContract",
+      "card": "N:1"
+    },
+    {
+      "from": "invoice",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "invoice.sellerRef",
+      "rbox": "invoice_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "invoice",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "invoice.buyerRef",
+      "rbox": "invoice_customer2",
+      "card": "N:1"
+    },
+    {
+      "from": "invoice",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "invoice.invoiceBizRef",
+      "rbox": "invoice_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "tradeEvidence",
+      "to": "tradeContract",
+      "kind": "assoc",
+      "field": "tradeEvidence.evidenceContractRef",
+      "rbox": "tradeEvidence_tradeContract",
+      "card": "N:1"
+    },
+    {
+      "from": "marginDeposit",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "marginDeposit.marginBizRef",
+      "rbox": "marginDeposit_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "financialStatement",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "financialStatement.customerRef",
+      "rbox": "financialStatement_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "internalResolution",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "internalResolution.resolutionBizRef",
+      "rbox": "internalResolution_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "authorizationLetter",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "authorizationLetter.authorizationBizRef",
+      "rbox": "authorizationLetter_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "materialRequirement",
+      "to": "materialCategory",
+      "kind": "assoc",
+      "field": "materialRequirement.categoryRef",
+      "rbox": "materialRequirement_materialCategory",
+      "card": "N:1"
+    },
+    {
+      "from": "checkResult",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "checkResult.checkBizRef",
+      "rbox": "checkResult_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "checkResult",
+      "to": "materialRequirement",
+      "kind": "assoc",
+      "field": "checkResult.materialRef",
+      "rbox": "checkResult_materialRequirement",
+      "card": "N:1"
+    },
+    {
+      "from": "shareholder",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "shareholder.customerRef",
+      "rbox": "shareholder_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "companyOfficer",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "companyOfficer.customerRef",
+      "rbox": "companyOfficer_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "contractItem",
+      "to": "tradeContract",
+      "kind": "assoc",
+      "field": "contractItem.contractRef",
+      "rbox": "contractItem_tradeContract",
+      "card": "N:1"
+    },
+    {
+      "from": "marginFlow",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "marginFlow.bizRef",
+      "rbox": "marginFlow_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "marginFlow",
+      "to": "customer",
+      "kind": "assoc",
+      "field": "marginFlow.customerRef",
+      "rbox": "marginFlow_customer",
+      "card": "N:1"
+    },
+    {
+      "from": "guarantee",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "guarantee.bizRef",
+      "rbox": "guarantee_acceptanceBusiness",
+      "card": "N:1"
+    },
+    {
+      "from": "groupRelation",
+      "to": "acceptanceBusiness",
+      "kind": "assoc",
+      "field": "groupRelation.bizRef",
+      "rbox": "groupRelation_acceptanceBusiness",
+      "card": "N:1"
+    }
+  ]
+}

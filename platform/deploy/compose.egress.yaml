@@ -1,0 +1,10 @@
+# Explicit administrator opt-in. This bridge is NOT a destination firewall.
+services:
+  worker:
+    networks: [backend, egress]
+  temporal-worker:
+    networks: [backend, egress]
+networks:
+  egress:
+    external: true
+    name: ${UAP_EGRESS_NETWORK:?required}

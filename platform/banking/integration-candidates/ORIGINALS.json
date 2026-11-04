@@ -1,0 +1,190 @@
+{
+  "sources": {
+    "ontology": {
+      "path": "F:\\Users\\xiaoniba\\Desktop\\bank_acceptance-v1.1.0",
+      "files": {
+        "manifest.json": {
+          "sha256": "4d2cb58f293f596485533c5900fa8f2c3d5bfa8854cf68a58363f84d86192d8a",
+          "bytes": 5238
+        },
+        "README.md": {
+          "sha256": "d0bc0bcc67cbb571942013f99a354f7b1dbcfecac0ae1f0dd5d7eca1a6c4d0f9",
+          "bytes": 2818
+        },
+        "audit/abox-decision.json": {
+          "sha256": "06e0e7749d7e6ca76d8497d2e4b5a23e0ae1f6abb96e81f0106a14ddd4234703",
+          "bytes": 320
+        },
+        "audit/adjudication-log.json": {
+          "sha256": "10a5390d347cebe0cf9c5d75423c17eb45c6cf48782737b7dfd422d1f8aeb480",
+          "bytes": 1544
+        },
+        "audit/adjustment-suggestions.json": {
+          "sha256": "28c1a2330d1c045cff9c5c3fd3518bb39abf63a67329ae4a99a3a9b5180b095d",
+          "bytes": 5177
+        },
+        "audit/change-log.json": {
+          "sha256": "1873ca7f5d96f3733f53f0b65e61d6598d23ba4687084aba164d2b1f945b0fd0",
+          "bytes": 2717
+        },
+        "audit/merge-suggestions.json": {
+          "sha256": "638172739d9413a38352c10107d90cb7c9d74f9627a55c6bf3ec9700902e92a6",
+          "bytes": 4309
+        },
+        "audit/review-decisions.json": {
+          "sha256": "edba21f1f1bc31bd89e7839c23afaa0540400295690ad6f6f2209ce7ff4218d6",
+          "bytes": 3530
+        },
+        "audit/rule-group-decisions.json": {
+          "sha256": "a8c6b705693323e0fd5940b107aa3f9464d213fee7cfd84a790779ac9ab5ee2a",
+          "bytes": 13280
+        },
+        "audit/source-map.json": {
+          "sha256": "71e7366542092d79d7485f1cb821e87f13be7b3a9abfb55c7744f7e24a498688",
+          "bytes": 99286
+        },
+        "audit/tbox-rbox-freeze.json": {
+          "sha256": "2a1d92776ea4708e9884d21f8a3654115d6e0b09d9e3216e656414f5e23cb1b0",
+          "bytes": 1364
+        },
+        "audit/tbox-rbox-review.html": {
+          "sha256": "7268648549bb673ad2f0bba039671550b135f4717152d623d05e590a44129c43",
+          "bytes": 792313
+        },
+        "audit/tbox-rbox-validation.json": {
+          "sha256": "4f5d9581a0ac2e994492e740ab0b4d949486c8c1bfa53fdb374dd24477884a59",
+          "bytes": 1182
+        },
+        "audit/validation-report.json": {
+          "sha256": "882f6b706e0ace57296c531e7b618e73b7e4098638b08410fd16363e306a590d",
+          "bytes": 1452
+        },
+        "ontology/registry.json": {
+          "sha256": "fbeffec597db71b9504e8c31246db50fd25ddaa48554bf08ef97775a5fe33b1c",
+          "bytes": 704
+        },
+        "sources/低风险银承汇票判定口径补充.md": {
+          "sha256": "85563e457412f1c597bac9d59f2d656d7d91e9f615cc4360ef77e4429f07ccec",
+          "bytes": 5739
+        },
+        "sources/低风险银承汇票实务口径梳理.md": {
+          "sha256": "b4eeb9bec1e0d965c203540f040cd87a97fe0fe2b3ac75044014e47188e02dca",
+          "bytes": 5668
+        },
+        "sources/低风险银承汇票材料及专家规则清单.xlsx": {
+          "sha256": "9b555bc7f0ebf8092b853d76a00a8f532886b81d1c4dc1fbddfec49899dc38c3",
+          "bytes": 17229
+        },
+        "sources/银承汇票签约审批数据.xlsx": {
+          "sha256": "8cf1f3796bfce95bd90febf6e5ef9f2a2093cfcae4944fc5468dcd9b89672c9e",
+          "bytes": 75709
+        },
+        "ontology/bank_acceptance/metadata/ontology_info.json": {
+          "sha256": "7302d493430cea3c1d72c115b9a8baf0236ab400b24f65deaa449b022736dda1",
+          "bytes": 3917
+        },
+        "ontology/bank_acceptance/rules/action_def.json": {
+          "sha256": "cdd4d9950057a9025a13dd0242d3acc6e03f4e7dbae97100a8be598566d170bd",
+          "bytes": 9423
+        },
+        "ontology/bank_acceptance/rules/functions.json": {
+          "sha256": "49c5a4173cbf378676efcb78b141436457b813610f7b79ba2ff3af9a8d29b2b0",
+          "bytes": 17965
+        },
+        "ontology/bank_acceptance/rules/rule_clauses.json": {
+          "sha256": "1454beae2699603b401007ca8fcd2bad554d9d4ef01bc2dae215b12988d427cb",
+          "bytes": 148306
+        },
+        "ontology/bank_acceptance/schema/ontology_schema.json": {
+          "sha256": "7a21e2f546cc519e96b4d474e8c7ad99dca049726a520fe38afb17c0dd788eae",
+          "bytes": 66332
+        }
+      }
+    },
+    "skill": {
+      "path": "F:\\Users\\xiaoniba\\Desktop\\bank-acceptance-review-v1-1",
+      "files": {
+        ".gitignore": {
+          "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+          "bytes": 19
+        },
+        "SKILL.md": {
+          "sha256": "3c3649d057791290b8c080191bebec3df7d571c6fef46fd2b1fd0f856fd18934",
+          "bytes": 11580
+        },
+        "agents/openai.yaml": {
+          "sha256": "086519320e24d0d91460ca2011c88783ba8fae9b06675f2dde58f654ad231ff0",
+          "bytes": 267
+        },
+        "assets/report-template.html": {
+          "sha256": "551861186a47ddf5c20637716628f73fd40fdc674e52450d4599842927b0bb2b",
+          "bytes": 23222
+        },
+        "assets/report.css": {
+          "sha256": "dff2f21f60d0e0c6f3f34b9cf63ba16dd6a7fc9eba5e6b6a32f31fed3dad992c",
+          "bytes": 10359
+        },
+        "references/checkitems.json": {
+          "sha256": "1b6cbd83ea1de2f5c252032347a49ac8c819474f4d06493efa29c845221510c8",
+          "bytes": 77200
+        },
+        "references/domains.json": {
+          "sha256": "ab4d85a331b9654bad53432a412131ef3d437d02d4d5da23571e161a0ebfe69d",
+          "bytes": 6693
+        },
+        "references/maintenance.md": {
+          "sha256": "59c6187ae4cd825a9d45daebaad9249ecfca6cb986d08063e929817b4e480077",
+          "bytes": 4118
+        },
+        "references/materials.template.json": {
+          "sha256": "9e1cad349d7cf3cf13c8547a7f0d62e88dcf47634896839a91e56b7b7f74500e",
+          "bytes": 917
+        },
+        "references/ontology-binding.yaml": {
+          "sha256": "1679b55c814c5b091c9b4c788c7172de750269f2701bacdb0332a44b0f6c1f93",
+          "bytes": 2521
+        },
+        "references/report-data.template.json": {
+          "sha256": "c4ec9bcd2a19a2ee79a24f4a87ad73e6f02ec52d95c896b68ed328c368460dff",
+          "bytes": 6210
+        },
+        "references/report-template.md": {
+          "sha256": "04edcd615494205e619bad4a75e937fd18fb6f99b8802903c592de4b973eb516",
+          "bytes": 9315
+        },
+        "references/rule-map.md": {
+          "sha256": "09f173c9982861dba618271b7ecdc36516b041f2bb4aabbb426a252af5bcb44e",
+          "bytes": 13035
+        },
+        "scripts/build_domains.py": {
+          "sha256": "409ac8aa1542705e976b5d7638ce8cb7a5e3703037d988e4ce6318007cad9b66",
+          "bytes": 7391
+        },
+        "scripts/build_report_html.py": {
+          "sha256": "f107282a38f23d2b27436ab5eea23f0fdac76dac9c6466d8b05a74c5b136c100",
+          "bytes": 19552
+        },
+        "scripts/data_api.py": {
+          "sha256": "85c50504e9dcc21ec2c926147b951a4dd4f881f527869339f993fa74a0488213",
+          "bytes": 30100
+        },
+        "scripts/generate_report.py": {
+          "sha256": "2ed65dda342c81b2fa610fce226b23b0c4f129abe02837d0367a84db4df5e7a8",
+          "bytes": 85019
+        },
+        "scripts/__pycache__/data_api.cpython-314.pyc": {
+          "sha256": "ff3dfecae0fd9724b84e5bdd203b66398862ec89aa4fe576029542b76bb6ac2a",
+          "bytes": 46169
+        }
+      }
+    }
+  },
+  "originalRules": 85,
+  "skillReferencedRules": 88,
+  "originalMissingRules": [
+    "R40",
+    "R41",
+    "R42"
+  ],
+  "sourceOnly": true
+}

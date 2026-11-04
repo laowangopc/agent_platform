@@ -1,0 +1,11 @@
+# Always retained on restore/rollback until a source reconciliation has completed.
+services:
+  core:
+    environment:
+      UAP_EXTERNAL_WRITES_FROZEN: 'true'
+  worker:
+    environment:
+      UAP_EXTERNAL_WRITES_FROZEN: 'true'
+  temporal-worker:
+    environment:
+      UAP_EXTERNAL_WRITES_FROZEN: 'true'

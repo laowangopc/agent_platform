@@ -1,0 +1,19 @@
+{
+  "default": null,
+  "ontologies": [
+    {
+      "id": "bank_acceptance",
+      "name": "银承汇票低风险准入",
+      "icon": "🏦",
+      "cat": "risk",
+      "on": false,
+      "desc": "以材料清单、专家规则清单和签约审批业务数据为来源，贯通低风险银行承兑汇票业务的主体资格、内部授权、财务资料、贸易背景、保证金五大类材料审查，以及签约申请、承兑合同与票据、到期兑付担保、集团关联与准入校验、风险点识别和处置。",
+      "schema": "ontology/bank_acceptance/schema/ontology_schema.json",
+      "objectsDir": "ontology/bank_acceptance/objects",
+      "rules": "ontology/bank_acceptance/rules/rule_clauses.json",
+      "version": "v1.1.1-candidate"
+    }
+  ],
+  "candidateStatus": "SOURCE_CANDIDATE_UNTESTED",
+  "businessApproval": "NOT_ASSERTED"
+}

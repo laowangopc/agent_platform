@@ -1,0 +1,7 @@
+{
+  "protocol": "chat-completions",
+  "baseUrl": "https://YOUR_API_HOST/v1",
+  "model": "YOUR_MODEL_NAME",
+  "apiKeyFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/model-api-key.txt",
+  "parameters": {}
+}

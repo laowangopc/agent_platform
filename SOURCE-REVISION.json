@@ -1,0 +1,208 @@
+{
+  "revisionId": "20261104-mvp-gap-r3.1-d12",
+  "recordedAt": "2026-11-03T18:28:40.7195854Z",
+  "basedOnSourceSha256": "e10b74b2f74d00da854036ed465a325f3a39f24b6a8b9ca8ceefbf5554d18389",
+  "changes": [
+    {
+      "path": "worker/integration_mvp/app.py",
+      "bytes": 27654,
+      "sha256": "5d50a6cf7ffc0197e9393948d6129349e54cc130056f4496399b8016b6eb61fe"
+    },
+    {
+      "path": "worker/integration_mvp/configuration.py",
+      "bytes": 4120,
+      "sha256": "5df9641d6766cfb899f23c65140b58609c5d3857c3ac5ac9b4ef6ccfcaf3dc9e"
+    },
+    {
+      "path": "worker/integration_mvp/connection_checks.py",
+      "bytes": 8419,
+      "sha256": "49e482d31a567ca8a7dfb89e8da0d0df4a58e7a70d6d8cbae059e976c68db5c1"
+    },
+    {
+      "path": "worker/integration_mvp/network.py",
+      "bytes": 10082,
+      "sha256": "2e4e0512e25aa50fd85ef3e1e5478af22b09ac7d2ae09ff0569fc92f777052c2",
+      "operation": "add"
+    },
+    {
+      "path": "worker/integration_mvp/runtime.py",
+      "bytes": 87253,
+      "sha256": "c3c268a89d7cb1051630485151c6e2bb79fe062bf49b79d43013f9e09191afa7"
+    },
+    {
+      "path": "worker/integration_mvp/script_host.py",
+      "bytes": 23334,
+      "sha256": "07bd1f60307579722cb0a076696dc0c07f4bf2bdf0e7d1e56835321f109cd62f"
+    },
+    {
+      "path": "worker/integration_mvp/skill_runtime.py",
+      "bytes": 53787,
+      "sha256": "1f4266ac6320b5997d753b2879d239357319b60f2609e8bf06c1cc6c6ffa7912"
+    },
+    {
+      "path": "worker/integration_mvp/store.py",
+      "bytes": 70385,
+      "sha256": "daccd14f0706237f06c544990865fac7519f6318f2fd6f5c3d5f92fa128b18f9"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_acceptance.py",
+      "bytes": 15689,
+      "sha256": "f0be1b0398017dbf68d8a2cde54a46ea91161cbda9a800f54f914d31b1be6a31"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_runtime.py",
+      "bytes": 16800,
+      "sha256": "747078db9c4d9e3c1a056ee578ccae86714c80b6b89ccd53019cce80156b01b9"
+    },
+    {
+      "path": "worker/integration_mvp/web/app.js",
+      "bytes": 18792,
+      "sha256": "fec15509f63e950dd290fcb507b2ff0170419c1f9d69b8a899bb2c996e129f6a"
+    },
+    {
+      "path": "worker/integration_mvp/web/forms.js",
+      "bytes": 78740,
+      "sha256": "be670610d42905a6f9cf9bd1553d8e571cc5da5711f707d075db8e41f61d210b"
+    },
+    {
+      "path": "worker/integration_mvp/web/platform-model.js",
+      "bytes": 4604,
+      "sha256": "a9a9676f3af949b0b20ceeec6fed1ee5dbe49b703c65cf32314a62896ad3b008"
+    }
+  ],
+  "reason": "MVP v0.3 gap completion; see explicit difference ledger; preserve baseline failures and incompatible original assets",
+  "originalFilesReceipt": "D:/CodexRuntime/yitong-universal-agent-platform/evidence/capability-name-mapping-fix-20261103/baseline.json",
+  "testState": "LOCAL_PASSED_237_TESTS_14_SUBTESTS_1_SKIP_0_WARNINGS_SERVER_R3_LAST_HEALTH_PASS_NETWORK_DOWN_R31_PACKAGE_PREPARED_NO_ACTIVATION",
+  "formalReleaseGate": false,
+  "testEvidence": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/regression-r31-final-20261104T014307/junit.xml",
+  "previousRevisionId": "20261103-server-api-r2",
+  "serverDeploymentState": "SERVER-DEPLOYMENT.json",
+  "gapCompletionState": "GAP-COMPLETION.json",
+  "projectChanges": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4326,
+      "sha256": "c83e930b45fc031207a1ef9c70e450b263d8fde04079fd77824e3efef496cbce"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6971,
+      "sha256": "77b43a27e0f87b4da1a3b44afd04a7d372a7996e2ae27ed95dd019902f851ff2"
+    },
+    {
+      "path": "GAP-COMPLETION-VERIFICATION.md",
+      "bytes": 6917,
+      "sha256": "63697633e5fa33f896ae0e650ee664fd674d3ea48a968eafdd65c2a65bc44ad5"
+    },
+    {
+      "path": "GAP-COMPLETION.json",
+      "bytes": 7571,
+      "sha256": "d3147e9b1354a5399c9e09fafe668e7568edf49d7341625768ff56d777f24958"
+    },
+    {
+      "path": "SERVER-DEPLOYMENT.json",
+      "bytes": 8751,
+      "sha256": "2f48a1a8e3149a56a426abf4dbe32733f8b7f81ac87a889907e6c909ca4e8f1c"
+    },
+    {
+      "path": "reviews/MVP-v0.3差异与补齐台账.md",
+      "bytes": 7888,
+      "sha256": "cf75b7b96dd077d6f6b8597ebc51cd5bcf380805204fab8954723334a8b6ccc9"
+    },
+    {
+      "path": "server/API-接入说明.md",
+      "bytes": 9496,
+      "sha256": "fa54ee800af895d5b55d231eafc01a8bae69d1c8fb63c6783243e11b2501a19a"
+    },
+    {
+      "path": "server/business.py",
+      "bytes": 1589,
+      "sha256": "5d8ca800c3d2afc2af9a041dced016616c756b0af5b0df07f73887d9327cd31c"
+    },
+    {
+      "path": "server/business_template/bank_core/app.py",
+      "bytes": 24066,
+      "sha256": "597975559814daf2f3f23a8c7b9ec6d778e8d12e527d151973a6d14440e3326a"
+    },
+    {
+      "path": "server/business_template/bank_core/auth.py",
+      "bytes": 4755,
+      "sha256": "c4765a7d02b0bc904db4a4984e5c28b118922b4b4b48750b3a1a2b2459db5286"
+    },
+    {
+      "path": "server/yitong-bank@.service",
+      "bytes": 639,
+      "sha256": "46baae149a1e5c064a878a91648240bfba385e0dc6b15ca699002e5a8f8b1105"
+    },
+    {
+      "path": "server/upgrade-r3.1.sh",
+      "bytes": 12257,
+      "sha256": "820c26b6fd020f89b28175d444f48f6de749033e26bc5425f36e861fbe9d6669"
+    },
+    {
+      "path": "tools/build_gap_release.py",
+      "bytes": 11723,
+      "sha256": "34e351f97351440733ecbc6d6d0ec4c7e0c500670139ace4d495629f8ba1cffe"
+    },
+    {
+      "path": "tools/upgrade_gap_server.py",
+      "bytes": 3152,
+      "sha256": "066b6f26246a99e43e4f2a4761843914f8ee23499e4e9f75785ddaddc992cfd1"
+    },
+    {
+      "path": "tests/test_business_admin_auth.py",
+      "bytes": 3300,
+      "sha256": "bf9441fff8d28eefd115298f334abe725e16b37aa28ea16e51fd39378103198c"
+    },
+    {
+      "path": "server/SHARED-HOST-DEPLOYMENT.json",
+      "bytes": 9338,
+      "sha256": "a92313bd769beaf83f9c0e5b1bd26d260282c801155d012100e43fbe39a2a43f"
+    },
+    {
+      "path": "server/中间件复用与业务保护.md",
+      "bytes": 4659,
+      "sha256": "da7d653a2d7460011c95bd4fe434f8fbdc8d91a2f5e637a9925ed8382ab9d07f"
+    }
+  ],
+  "projectChangeBackupReceipts": [
+    "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/source-before-d12-auth-20261104T010111/BACKUP-MANIFEST.json",
+    "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/source-before-windows-codepage-20261104T013543/BACKUP-MANIFEST.json"
+  ],
+  "deploymentPolicyRevision": {
+    "id": "20261104-shared-host-middleware-reuse",
+    "recordedAt": "2026-11-04T10:19:23.246120+08:00",
+    "status": "DOCUMENTED_WITH_READ_ONLY_HOST_EVIDENCE",
+    "appCodeChanged": false,
+    "testsRerun": false,
+    "reason": "User requests middleware reuse without changing existing business services",
+    "backupManifest": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\source-before-reuse-policy-20261104T021524Z\\BACKUP-MANIFEST.json",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4326,
+        "sha256": "c83e930b45fc031207a1ef9c70e450b263d8fde04079fd77824e3efef496cbce"
+      },
+      {
+        "path": "README.md",
+        "bytes": 6971,
+        "sha256": "77b43a27e0f87b4da1a3b44afd04a7d372a7996e2ae27ed95dd019902f851ff2"
+      },
+      {
+        "path": "SERVER-DEPLOYMENT.json",
+        "bytes": 8751,
+        "sha256": "2f48a1a8e3149a56a426abf4dbe32733f8b7f81ac87a889907e6c909ca4e8f1c"
+      },
+      {
+        "path": "server/SHARED-HOST-DEPLOYMENT.json",
+        "bytes": 9338,
+        "sha256": "a92313bd769beaf83f9c0e5b1bd26d260282c801155d012100e43fbe39a2a43f"
+      },
+      {
+        "path": "server/中间件复用与业务保护.md",
+        "bytes": 4659,
+        "sha256": "da7d653a2d7460011c95bd4fe434f8fbdc8d91a2f5e637a9925ed8382ab9d07f"
+      }
+    ]
+  }
+}

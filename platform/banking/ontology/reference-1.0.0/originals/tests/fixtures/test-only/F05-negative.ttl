@@ -1,0 +1,6 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 不应从两跳的directUnitOf/structuralPartOf关系推出审批权。
+tst:unit1 a cb:OperatingUnit ; cb:directUnitOf tst:unit2 .
+tst:unit2 a cb:OperatingUnit ; cb:directUnitOf tst:unit3 .

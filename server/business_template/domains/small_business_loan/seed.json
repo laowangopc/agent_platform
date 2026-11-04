@@ -1,0 +1,142 @@
+[
+  {
+    "family": "TEST-LOAN-FAMILY-1",
+    "scenario": "complete",
+    "title": "资料已收件",
+    "split": "regression",
+    "data": {
+      "applicationId": "TEST-LOAN-001",
+      "businessDate": "2026-11-02",
+      "businessType": "SMALL_BUSINESS_LOAN",
+      "customer": {
+        "id": "TEST-LOAN-CUSTOMER-1",
+        "name": "合成小微企业1"
+      },
+      "loan": {
+        "amount": {
+          "amountMinor": 100000001,
+          "currency": "CNY",
+          "minorUnit": "分"
+        },
+        "termMonths": 12,
+        "purpose": "采购经营用原材料"
+      },
+      "materials": [
+        {
+          "id": "TEST-LOAN-001-LICENSE",
+          "kind": "LICENSE",
+          "documentStatus": "RECEIVED",
+          "informationReviewStatus": "PENDING"
+        }
+      ],
+      "provenance": {
+        "dataClassification": "SYNTHETIC_TEST_ONLY",
+        "source": "模板跨业务验证样例"
+      },
+      "unmappedField": null
+    },
+    "gold": {
+      "status": "CONFIRMED",
+      "source": "TEST_ONLY模板验收约定：缺营业执照返回SUPPLEMENT与MISSING_LICENSE；其余返回MANUAL与空风险。该约定仅用于验证传输和评分，未执行银行制度。",
+      "disposition": "MANUAL",
+      "riskCodes": [],
+      "facts": {
+        "applicationId": "TEST-LOAN-001"
+      }
+    }
+  },
+  {
+    "family": "TEST-LOAN-FAMILY-2",
+    "scenario": "missing_license",
+    "title": "缺营业执照",
+    "split": "regression",
+    "data": {
+      "applicationId": "TEST-LOAN-002",
+      "businessDate": "2026-11-02",
+      "businessType": "SMALL_BUSINESS_LOAN",
+      "customer": {
+        "id": "TEST-LOAN-CUSTOMER-2",
+        "name": "合成小微企业2"
+      },
+      "loan": {
+        "amount": {
+          "amountMinor": 100000002,
+          "currency": "CNY",
+          "minorUnit": "分"
+        },
+        "termMonths": 12,
+        "purpose": "采购经营用原材料"
+      },
+      "materials": [
+        {
+          "id": "TEST-LOAN-002-LICENSE",
+          "kind": "LICENSE",
+          "documentStatus": "MISSING",
+          "informationReviewStatus": "PENDING"
+        }
+      ],
+      "provenance": {
+        "dataClassification": "SYNTHETIC_TEST_ONLY",
+        "source": "模板跨业务验证样例"
+      },
+      "unmappedField": null
+    },
+    "gold": {
+      "status": "CONFIRMED",
+      "source": "TEST_ONLY模板验收约定：缺营业执照返回SUPPLEMENT与MISSING_LICENSE；其余返回MANUAL与空风险。该约定仅用于验证传输和评分，未执行银行制度。",
+      "disposition": "SUPPLEMENT",
+      "riskCodes": [
+        "MISSING_LICENSE"
+      ],
+      "facts": {
+        "applicationId": "TEST-LOAN-002"
+      }
+    }
+  },
+  {
+    "family": "TEST-LOAN-FAMILY-3",
+    "scenario": "complete",
+    "title": "资料已收件",
+    "split": "holdout",
+    "data": {
+      "applicationId": "TEST-LOAN-003",
+      "businessDate": "2026-11-02",
+      "businessType": "SMALL_BUSINESS_LOAN",
+      "customer": {
+        "id": "TEST-LOAN-CUSTOMER-3",
+        "name": "合成小微企业3"
+      },
+      "loan": {
+        "amount": {
+          "amountMinor": 100000003,
+          "currency": "CNY",
+          "minorUnit": "分"
+        },
+        "termMonths": 12,
+        "purpose": "采购经营用原材料"
+      },
+      "materials": [
+        {
+          "id": "TEST-LOAN-003-LICENSE",
+          "kind": "LICENSE",
+          "documentStatus": "RECEIVED",
+          "informationReviewStatus": "PENDING"
+        }
+      ],
+      "provenance": {
+        "dataClassification": "SYNTHETIC_TEST_ONLY",
+        "source": "模板跨业务验证样例"
+      },
+      "unmappedField": null
+    },
+    "gold": {
+      "status": "CONFIRMED",
+      "source": "TEST_ONLY模板验收约定：缺营业执照返回SUPPLEMENT与MISSING_LICENSE；其余返回MANUAL与空风险。该约定仅用于验证传输和评分，未执行银行制度。",
+      "disposition": "MANUAL",
+      "riskCodes": [],
+      "facts": {
+        "applicationId": "TEST-LOAN-003"
+      }
+    }
+  }
+]

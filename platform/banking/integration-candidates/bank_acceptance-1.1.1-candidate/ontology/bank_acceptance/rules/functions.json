@@ -1,0 +1,551 @@
+{
+ "comment": "本体工程函数声明（注解层）：name/kind/signature/inputs/outputs/boundary/notes/implementedAs 在此声明，随本体版本走。结构字段 calledBy 不在此维护——平台函数目录由 fnscan 扫描规则体与动作目录的 FN-xx 提及派生（调用点即真相）。kind: 判定=出结论 / 计算=出数值 / 切片=出口径。status: implemented=代码存在 / designed=仅设计占位。",
+ "functions": [
+  {
+   "functionId": "FN-1",
+   "name": "三方主体一致性判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "subjectConsistent(合同买方, 合同卖方, 发票销方, 发票购方, 银承申请人, 银承收款人, 票据出票人) → bool",
+   "inputs": [
+    {
+     "name": "合同买方",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "合同买方客户 id"
+    },
+    {
+     "name": "合同卖方",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "合同卖方客户 id"
+    },
+    {
+     "name": "发票销方",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行",
+     "desc": "发票销方客户 id"
+    },
+    {
+     "name": "发票购方",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行",
+     "desc": "发票购方客户 id"
+    },
+    {
+     "name": "银承申请人",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "银承申请人客户 id"
+    },
+    {
+     "name": "银承收款人",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "银承收款人客户 id"
+    },
+    {
+     "name": "票据出票人",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第32行",
+     "desc": "票据出票人客户 id"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.subjectConsistent"
+   ],
+   "implementedAs": null,
+   "boundary": "七项主体标识任一为空时输出 null，不判否；仅当合同买方=申请人、合同卖方=收款人、发票销方=出票人、发票购方=收款人全部成立时输出 true",
+   "notes": "对应规则 R22"
+  },
+  {
+   "functionId": "FN-2",
+   "name": "时间逻辑一致性判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "timeLogicConsistent(合同签订日, 合同到期日, 营业执照到期日, 业务日期, 汇票到期日) → bool",
+   "inputs": [
+    {
+     "name": "合同签订日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "合同签订日期"
+    },
+    {
+     "name": "合同到期日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "合同有效期截止日"
+    },
+    {
+     "name": "营业执照到期日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第3行",
+     "desc": "营业执照有效期截止日"
+    },
+    {
+     "name": "业务日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第33行",
+     "desc": "银承业务办理日期"
+    },
+    {
+     "name": "汇票到期日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第33行",
+     "desc": "汇票到期日"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.timeLogicConsistent"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一日期时输出 null；成立条件为合同签订日早于业务日期、业务日期不晚于合同到期日、营业执照到期日晚于汇票到期日",
+   "notes": "对应规则 R3"
+  },
+  {
+   "functionId": "FN-3",
+   "name": "金额逻辑自洽判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "amountLogicConsistent(合同金额, 发票金额, 汇票金额) → bool",
+   "inputs": [
+    {
+     "name": "合同金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第34行",
+     "desc": "单位：元"
+    },
+    {
+     "name": "发票金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第24行",
+     "desc": "单位：元，多张发票取合计"
+    },
+    {
+     "name": "汇票金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第34行",
+     "desc": "单位：元"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.amountLogicConsistent"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一金额时输出 null；成立条件为合同金额≥发票金额≥汇票金额；发票合计口径由调用方决定是否按合同归集",
+   "notes": "对应规则 R28"
+  },
+  {
+   "functionId": "FN-4",
+   "name": "合同金额覆盖累计开立判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "contractAmountCovered(合同金额, 累计开立银承金额) → bool",
+   "inputs": [
+    {
+     "name": "合同金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "单位：元"
+    },
+    {
+     "name": "累计开立银承金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第22行",
+     "desc": "同一合同项下累计开票金额，单位：元"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.contractAmountCovered"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一金额时输出 null；成立条件为合同金额≥累计开立银承金额",
+   "notes": "对应规则 R23"
+  },
+  {
+   "functionId": "FN-5",
+   "name": "保证金足额判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "amountSufficient(保证金到账金额, 汇票金额, 保证金比例) → bool",
+   "inputs": [
+    {
+     "name": "保证金到账金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第28行",
+     "desc": "单位：元"
+    },
+    {
+     "name": "汇票金额",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第28行",
+     "desc": "单位：元"
+    },
+    {
+     "name": "保证金比例",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第28行",
+     "desc": "单位：%"
+    }
+   ],
+   "outputs": [
+    "marginDeposit.amountSufficient"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一输入时输出 null；应缴金额=汇票金额×保证金比例，到账金额≥应缴金额时输出 true；全额保证金场景比例取 100",
+   "notes": "对应规则 R35"
+  },
+  {
+   "functionId": "FN-6",
+   "name": "委托有效期覆盖判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "validUntilBusiness(委托有效期截止日, 业务日期) → bool",
+   "inputs": [
+    {
+     "name": "委托有效期截止日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第14行",
+     "desc": "授权委托书载明的有效期截止日"
+    },
+    {
+     "name": "业务日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票材料及专家规则清单》 Sheet1第14行",
+     "desc": "银承业务办理日期"
+    }
+   ],
+   "outputs": [
+    "authorizationLetter.validUntilBusiness"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一日期时输出 null；业务日期不晚于委托有效期截止日时输出 true；原文字面“＜”方向经业务裁决按覆盖口径执行",
+   "notes": "对应规则 R15"
+  },
+  {
+   "functionId": "FN-7",
+   "name": "决议符合章程权限判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "charterCompliant(章程规定决议权限, 决议类型, 决议签署人) → bool",
+   "inputs": [
+    {
+     "name": "章程规定决议权限",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、1",
+     "desc": "董事会或股东会决议 / 法定代表人决定"
+    },
+    {
+     "name": "决议类型",
+     "type": "string",
+     "required": false,
+     "source": "《低风险银承汇票判定口径补充》 一、1",
+     "desc": "内部决议的决议类型"
+    },
+    {
+     "name": "决议签署人",
+     "type": "string",
+     "required": false,
+     "source": "《低风险银承汇票判定口径补充》 一、1",
+     "desc": "决议签署主体"
+    }
+   ],
+   "outputs": [
+    "internalResolution.charterCompliant"
+   ],
+   "implementedAs": null,
+   "boundary": "章程未载明权限时输出 null；章程要求董事会或股东会决议而决议类型与之不符，或签署人／机构与章程规定不符时输出 false",
+   "notes": "对应规则 R45"
+  },
+  {
+   "functionId": "FN-8",
+   "name": "申请书有效期判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "applicationDateValid(申请书签署日期, 业务日期, 汇票到期日) → bool",
+   "inputs": [
+    {
+     "name": "申请书签署日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、2",
+     "desc": "银承申请书签署日期"
+    },
+    {
+     "name": "业务日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、2",
+     "desc": "银承业务办理日期"
+    },
+    {
+     "name": "汇票到期日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、2",
+     "desc": "汇票到期日"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.applicationDateValid"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一日期时输出 null；成立条件为申请书签署日期≤业务日期＜汇票到期日",
+   "notes": "对应规则 R46"
+  },
+  {
+   "functionId": "FN-9",
+   "name": "发票候补超期判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "invoiceSupplementOverdue(出票日, 补交日, 候补期限天数) → bool",
+   "inputs": [
+    {
+     "name": "出票日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、3",
+     "desc": "汇票出票日"
+    },
+    {
+     "name": "补交日",
+     "type": "date",
+     "required": false,
+     "source": "《低风险银承汇票判定口径补充》 一、3",
+     "desc": "发票原件补交日期，未补交为空"
+    },
+    {
+     "name": "候补期限天数",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、3",
+     "desc": "自出票日起允许候补的天数"
+    }
+   ],
+   "outputs": [
+    "acceptanceBusiness.invoiceSupplementOverdue"
+   ],
+   "implementedAs": null,
+   "boundary": "出票日为空时输出 null；未补交且基准日距出票日超过候补期限时输出 true；已补交输出 false",
+   "notes": "对应规则 R48"
+  },
+  {
+   "functionId": "FN-10",
+   "name": "佐证单据日期判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "evidenceDateValid(单据日期, 合同签订日, 发票开具日, 容差天数) → bool",
+   "inputs": [
+    {
+     "name": "单据日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、4",
+     "desc": "物流单据日期"
+    },
+    {
+     "name": "合同签订日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、4",
+     "desc": "交易合同签订日期"
+    },
+    {
+     "name": "发票开具日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、4",
+     "desc": "对应发票开票日期"
+    },
+    {
+     "name": "容差天数",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、4",
+     "desc": "允许的前后容差天数"
+    }
+   ],
+   "outputs": [
+    "tradeEvidence.evidenceDateValid"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一日期时输出 null；单据日期落在合同签订日前容差至发票开具日后容差区间内时输出 true",
+   "notes": "对应规则 R49"
+  },
+  {
+   "functionId": "FN-11",
+   "name": "保证金溯源合格判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "traceQualified(溯源手数, 穿透账户性质, 最终资金来源) → bool",
+   "inputs": [
+    {
+     "name": "溯源手数",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、5",
+     "desc": "资金流转跨账户层数"
+    },
+    {
+     "name": "穿透账户性质",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、5",
+     "desc": "企业同名自有账户 / 非关联方经营账户 / 其他"
+    },
+    {
+     "name": "最终资金来源",
+     "type": "string",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 一、5",
+     "desc": "自有资金 / 信贷资金 / 贴现资金 / 理财资金 / 其他"
+    }
+   ],
+   "outputs": [
+    "marginDeposit.traceQualified"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一输入时输出 null；溯源手数不超过上限且穿透至企业同名自有账户或非关联方经营账户、最终来源非信贷贴现理财资金时输出 true",
+   "notes": "对应规则 R50"
+  },
+  {
+   "functionId": "FN-12",
+   "name": "交易对手成立月数计算",
+   "kind": "计算",
+   "status": "designed",
+   "signature": "companyAgeMonths(成立日期, 基准日) → number",
+   "inputs": [
+    {
+     "name": "成立日期",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 五、2",
+     "desc": "工商登记成立日期"
+    },
+    {
+     "name": "基准日",
+     "type": "date",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 五、2",
+     "desc": "计算成立月数的基准日期"
+    }
+   ],
+   "outputs": [
+    "customer.companyAgeMonths"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一日期时输出 null；按月向下取整计算，基准日早于成立日期时输出 null",
+   "notes": "对应规则 R84"
+  },
+  {
+   "functionId": "FN-13",
+   "name": "四个匹配判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "fourMatchesCompliant(债务增速, 资产增速, 收入增速, 利润增速, 现金流增速) → bool",
+   "inputs": [
+    {
+     "name": "债务增速",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 三、3",
+     "desc": "单位：%"
+    },
+    {
+     "name": "资产增速",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 三、3",
+     "desc": "单位：%"
+    },
+    {
+     "name": "收入增速",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 三、3",
+     "desc": "单位：%"
+    },
+    {
+     "name": "利润增速",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 三、3",
+     "desc": "单位：%"
+    },
+    {
+     "name": "现金流增速",
+     "type": "number",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 三、3",
+     "desc": "单位：%"
+    }
+   ],
+   "outputs": [
+    "financialStatement.fourMatchesCompliant"
+   ],
+   "implementedAs": null,
+   "boundary": "缺任一增速时输出 null；四项关系（债务≤资产、收入≤利润、现金流≥利润、债务≤营收）全部成立时输出 true",
+   "notes": "对应规则 R75"
+  },
+  {
+   "functionId": "FN-14",
+   "name": "并表合规判定",
+   "kind": "判定",
+   "status": "designed",
+   "signature": "consolidationCompliant(是否有子公司, 并表报告已提供, 内部交易抵销干净) → bool",
+   "inputs": [
+    {
+     "name": "是否有子公司",
+     "type": "boolean",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 四、3",
+     "desc": "客户是否拥有子公司"
+    },
+    {
+     "name": "并表报告已提供",
+     "type": "boolean",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 四、3",
+     "desc": "是否已提供并表审计报告"
+    },
+    {
+     "name": "内部交易抵销干净",
+     "type": "boolean",
+     "required": true,
+     "source": "《低风险银承汇票判定口径补充》 四、3",
+     "desc": "合并范围内内部交易抵销是否干净"
+    }
+   ],
+   "outputs": [
+    "financialStatement.consolidationCompliant"
+   ],
+   "implementedAs": null,
+   "boundary": "任一输入未知时输出 null；有子公司但未提供并表报告或内部交易抵销不干净时输出 false；无子公司时输出 true",
+   "notes": "对应规则 R82"
+  }
+ ]
+}

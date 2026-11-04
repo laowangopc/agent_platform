@@ -1,0 +1,1040 @@
+{
+  "id": "manufacturing",
+  "version": "1.1.0",
+  "name": "制造业务包",
+  "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
+  "classification": "SYNTHETIC_EXAMPLE",
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:manufacturing:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Order a owl:Class .\nex:Material a owl:Class .\nex:Inventory a owl:Class .\nex:Equipment a owl:Class .\nex:AdjustmentWorkOrder a owl:Class .\nex:Asset a owl:Class .\nex:Equipment rdfs:subClassOf ex:Asset .\nex:orderNumber a owl:DatatypeProperty .\nex:orderedMaterial a owl:ObjectProperty ; rdfs:domain ex:Order ; rdfs:range ex:Material .\nex:requiredQuantity a owl:DatatypeProperty .\nex:materialName a owl:DatatypeProperty .\nex:materialQualified a owl:DatatypeProperty .\nex:stockMaterial a owl:ObjectProperty ; rdfs:domain ex:Inventory ; rdfs:range ex:Material .\nex:availableQuantity a owl:DatatypeProperty .\nex:equipmentName a owl:DatatypeProperty .\nex:equipmentAvailable a owl:DatatypeProperty .\nex:remainingCapacity a owl:DatatypeProperty .\nex:adjustedOrder a owl:ObjectProperty ; rdfs:domain ex:AdjustmentWorkOrder ; rdfs:range ex:Order .\nex:assignedEquipment a owl:ObjectProperty ; rdfs:domain ex:AdjustmentWorkOrder ; rdfs:range ex:Equipment .\nex:requestedQuantity a owl:DatatypeProperty .\nex:adjustmentAuthorized a owl:DatatypeProperty .\n",
+    "shapes": "@prefix ex: <urn:uap:manufacturing:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:OrderShape a sh:NodeShape ; sh:targetClass ex:Order ; sh:property [ sh:path ex:orderNumber ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:orderedMaterial ; sh:nodeKind sh:IRI ; sh:class ex:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:MaterialShape a sh:NodeShape ; sh:targetClass ex:Material ; sh:property [ sh:path ex:materialName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:materialQualified ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:InventoryShape a sh:NodeShape ; sh:targetClass ex:Inventory ; sh:property [ sh:path ex:stockMaterial ; sh:nodeKind sh:IRI ; sh:class ex:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:availableQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:EquipmentShape a sh:NodeShape ; sh:targetClass ex:Equipment ; sh:property [ sh:path ex:equipmentName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:equipmentAvailable ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:remainingCapacity ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:AdjustmentWorkOrderShape a sh:NodeShape ; sh:targetClass ex:AdjustmentWorkOrder ; sh:property [ sh:path ex:adjustedOrder ; sh:nodeKind sh:IRI ; sh:class ex:Order ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:assignedEquipment ; sh:nodeKind sh:IRI ; sh:class ex:Equipment ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requestedQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:adjustmentAuthorized ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+  },
+  "objectTypes": [
+    {
+      "id": "Order",
+      "name": "订单",
+      "fields": [
+        {
+          "name": "orderNumber",
+          "label": "orderNumber",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "orderedMaterial",
+          "label": "orderedMaterial",
+          "type": "string",
+          "required": true,
+          "refType": "Material"
+        },
+        {
+          "name": "requiredQuantity",
+          "label": "requiredQuantity",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "classIri": "urn:uap:manufacturing:Order"
+    },
+    {
+      "id": "Material",
+      "name": "物料",
+      "fields": [
+        {
+          "name": "materialName",
+          "label": "materialName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "materialQualified",
+          "label": "materialQualified",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "classIri": "urn:uap:manufacturing:Material"
+    },
+    {
+      "id": "Inventory",
+      "name": "库存",
+      "fields": [
+        {
+          "name": "stockMaterial",
+          "label": "stockMaterial",
+          "type": "string",
+          "required": true,
+          "refType": "Material"
+        },
+        {
+          "name": "availableQuantity",
+          "label": "availableQuantity",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "classIri": "urn:uap:manufacturing:Inventory"
+    },
+    {
+      "id": "Equipment",
+      "name": "设备",
+      "fields": [
+        {
+          "name": "equipmentName",
+          "label": "equipmentName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "equipmentAvailable",
+          "label": "equipmentAvailable",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "remainingCapacity",
+          "label": "remainingCapacity",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "classIri": "urn:uap:manufacturing:Equipment"
+    },
+    {
+      "id": "AdjustmentWorkOrder",
+      "name": "调整工单",
+      "fields": [
+        {
+          "name": "adjustedOrder",
+          "label": "adjustedOrder",
+          "type": "string",
+          "required": true,
+          "refType": "Order"
+        },
+        {
+          "name": "assignedEquipment",
+          "label": "assignedEquipment",
+          "type": "string",
+          "required": true,
+          "refType": "Equipment"
+        },
+        {
+          "name": "requestedQuantity",
+          "label": "requestedQuantity",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "adjustmentAuthorized",
+          "label": "adjustmentAuthorized",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "classIri": "urn:uap:manufacturing:AdjustmentWorkOrder"
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "Material",
+      "id": "material-001",
+      "values": {
+        "materialName": "合成钢材",
+        "materialQualified": true
+      }
+    },
+    {
+      "type": "Order",
+      "id": "order-001",
+      "values": {
+        "orderNumber": "SYN-ORDER-001",
+        "orderedMaterial": "material-001",
+        "requiredQuantity": 100
+      }
+    },
+    {
+      "type": "Inventory",
+      "id": "stock-001",
+      "values": {
+        "stockMaterial": "material-001",
+        "availableQuantity": 120
+      }
+    },
+    {
+      "type": "Equipment",
+      "id": "equipment-001",
+      "values": {
+        "equipmentName": "合成设备一",
+        "equipmentAvailable": true,
+        "remainingCapacity": 120
+      }
+    },
+    {
+      "type": "AdjustmentWorkOrder",
+      "id": "adjustment-001",
+      "values": {
+        "adjustedOrder": "order-001",
+        "assignedEquipment": "equipment-001",
+        "requestedQuantity": 100,
+        "adjustmentAuthorized": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "inventory-cover",
+      "name": "库存满足订单",
+      "expression": "if availableQuantity = null or requiredQuantity = null then null else availableQuantity >= requiredQuantity",
+      "inputs": {}
+    },
+    {
+      "id": "material-qualified",
+      "name": "物料质量有效",
+      "expression": "if materialQualified = null then null else materialQualified = true",
+      "inputs": {}
+    },
+    {
+      "id": "equipment-ready",
+      "name": "设备可用",
+      "expression": "if equipmentAvailable = null then null else equipmentAvailable = true",
+      "inputs": {}
+    },
+    {
+      "id": "capacity-cover",
+      "name": "产能满足需求",
+      "expression": "if remainingCapacity = null or requiredCapacity = null then null else remainingCapacity >= requiredCapacity",
+      "inputs": {}
+    },
+    {
+      "id": "adjustment-authorized",
+      "name": "调整工单已授权",
+      "expression": "if adjustmentAuthorized = null then null else adjustmentAuthorized = true",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "assess-domain",
+      "name": "领域信息与规则核验",
+      "description": "Query a pinned data snapshot and execute configured domain decisions; synthetic example",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "availableQuantity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "requiredQuantity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "materialQualified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "equipmentAvailable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "remainingCapacity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "requiredCapacity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "adjustmentAuthorized": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "materialShortfall": {}
+        },
+        "required": [
+          "availableQuantity",
+          "requiredQuantity",
+          "materialQualified",
+          "equipmentAvailable",
+          "remainingCapacity",
+          "requiredCapacity",
+          "adjustmentAuthorized",
+          "materialShortfall"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "array"
+          }
+        }
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "version": "1.1.0",
+      "dependencies": [
+        "validate-input-completeness"
+      ],
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "fields",
+        "steps": [
+          {
+            "id": "fields",
+            "type": "bind",
+            "values": {
+              "availableQuantity": {
+                "$path": "input.availableQuantity"
+              },
+              "requiredQuantity": {
+                "$path": "input.requiredQuantity"
+              },
+              "materialQualified": {
+                "$path": "input.materialQualified"
+              },
+              "equipmentAvailable": {
+                "$path": "input.equipmentAvailable"
+              },
+              "remainingCapacity": {
+                "$path": "input.remainingCapacity"
+              },
+              "requiredCapacity": {
+                "$path": "input.requiredCapacity"
+              },
+              "adjustmentAuthorized": {
+                "$path": "input.adjustmentAuthorized"
+              },
+              "materialShortfall": {
+                "$path": "input.materialShortfall"
+              }
+            },
+            "next": "complete"
+          },
+          {
+            "id": "complete",
+            "type": "skill",
+            "skillId": "validate-input-completeness",
+            "inputs": {
+              "record": {
+                "$path": "steps.fields"
+              }
+            },
+            "next": "rules"
+          },
+          {
+            "id": "rules",
+            "type": "tool",
+            "toolId": "decision.results",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "result",
+            "type": "bind",
+            "values": {
+              "completeness": {
+                "$path": "steps.complete"
+              },
+              "decisions": {
+                "$path": "steps.rules.decisions"
+              },
+              "snapshotId": {
+                "$path": "steps.rules.snapshotId"
+              },
+              "sourceMode": {
+                "$path": "steps.rules.sourceMode"
+              }
+            },
+            "next": "done"
+          },
+          {
+            "id": "done",
+            "type": "return",
+            "value": {
+              "$path": "steps.result"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "domain-analyst",
+      "name": "制造业务核验助手",
+      "instructions": "使用锁定快照及领域规则，区分事实、确定性规则与模型建议；缺少信息保持未知；不提出无依据批准。",
+      "skillIds": [
+        "assess-domain",
+        "validate-input-completeness"
+      ]
+    }
+  ],
+  "actions": [],
+  "workflows": [
+    {
+      "id": "assessment",
+      "name": "制造业务核验流程",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "next": [
+            "inventory-cover"
+          ]
+        },
+        {
+          "id": "inventory-cover",
+          "type": "rule",
+          "ruleId": "inventory-cover",
+          "next": [
+            "material-qualified"
+          ]
+        },
+        {
+          "id": "material-qualified",
+          "type": "rule",
+          "ruleId": "material-qualified",
+          "next": [
+            "equipment-ready"
+          ]
+        },
+        {
+          "id": "equipment-ready",
+          "type": "rule",
+          "ruleId": "equipment-ready",
+          "next": [
+            "capacity-cover"
+          ]
+        },
+        {
+          "id": "capacity-cover",
+          "type": "rule",
+          "ruleId": "capacity-cover",
+          "next": [
+            "adjustment-authorized"
+          ]
+        },
+        {
+          "id": "adjustment-authorized",
+          "type": "rule",
+          "ruleId": "adjustment-authorized",
+          "next": [
+            "end"
+          ]
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "next": []
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "order-list",
+      "name": "Order list",
+      "kind": "list",
+      "objectType": "Order"
+    },
+    {
+      "id": "material-list",
+      "name": "Material list",
+      "kind": "list",
+      "objectType": "Material"
+    },
+    {
+      "id": "inventory-list",
+      "name": "Inventory list",
+      "kind": "list",
+      "objectType": "Inventory"
+    },
+    {
+      "id": "equipment-list",
+      "name": "Equipment list",
+      "kind": "list",
+      "objectType": "Equipment"
+    },
+    {
+      "id": "adjustmentworkorder-list",
+      "name": "AdjustmentWorkOrder list",
+      "kind": "list",
+      "objectType": "AdjustmentWorkOrder"
+    },
+    {
+      "id": "relations",
+      "name": "Relations",
+      "kind": "graph",
+      "objectType": "Order"
+    },
+    {
+      "id": "report",
+      "name": "Evidence report",
+      "kind": "report",
+      "objectType": "Order"
+    }
+  ],
+  "report": {
+    "title": "制造业务包 · 合成数据执行报告",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1000px;margin:40px auto;color:#172536}h1{color:#164b6a}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd6dc}.notice{background:#fff3cf;padding:16px}.pass{color:#086443}.fail{color:#a62828}.unknown{color:#936500}</style><body><h1>{{ title }}</h1><p class=\"notice\">合成业务示例，仅用于平台验收；不代表真实业务结论、生产资格或正式审批。</p><p>{{ result.summary }}</p><p>模型调用：{{ result.modelUsed }}；执行依据摘要：{{ evidenceDigest }}</p><h2>规则与决策</h2><table><tr><th>规则</th><th>状态</th><th>原因</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id, true) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('', true) }}</td></tr>{% endfor %}</table><h2>来源对象</h2><table><tr><th>对象类型</th><th>标识</th><th>版本</th><th>证据</th></tr>{% for f in result.facts %}<tr><td>{{ f.type }}</td><td>{{ f.id }}</td><td>{{ f.revision | default('', true) }}</td><td>{{ f.citationId }}</td></tr>{% endfor %}</table><h2>验证边界</h2><ul>{% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}</ul></body></html>"
+  },
+  "tests": [
+    {
+      "id": "inventory-cover-normal",
+      "description": "Synthetic business acceptance: inventory-cover, normal",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "inventory-cover-violation",
+      "description": "Synthetic business acceptance: inventory-cover, violation",
+      "inputs": {
+        "availableQuantity": 99,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "fail",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "inventory-cover-boundary",
+      "description": "Synthetic business acceptance: inventory-cover, boundary",
+      "inputs": {
+        "availableQuantity": 100,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "inventory-cover-missing-evidence",
+      "description": "Synthetic business acceptance: inventory-cover, missing-evidence",
+      "inputs": {
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "unknown",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "material-qualified-normal",
+      "description": "Synthetic business acceptance: material-qualified, normal",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "material-qualified-violation",
+      "description": "Synthetic business acceptance: material-qualified, violation",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": false,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "fail",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "material-qualified-boundary",
+      "description": "Synthetic business acceptance: material-qualified, boundary",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "material-qualified-missing-evidence",
+      "description": "Synthetic business acceptance: material-qualified, missing-evidence",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "unknown",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "equipment-ready-normal",
+      "description": "Synthetic business acceptance: equipment-ready, normal",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "equipment-ready-violation",
+      "description": "Synthetic business acceptance: equipment-ready, violation",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": false,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "fail",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "equipment-ready-boundary",
+      "description": "Synthetic business acceptance: equipment-ready, boundary",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "equipment-ready-missing-evidence",
+      "description": "Synthetic business acceptance: equipment-ready, missing-evidence",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "unknown",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "capacity-cover-normal",
+      "description": "Synthetic business acceptance: capacity-cover, normal",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "capacity-cover-violation",
+      "description": "Synthetic business acceptance: capacity-cover, violation",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 99,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "fail",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "capacity-cover-boundary",
+      "description": "Synthetic business acceptance: capacity-cover, boundary",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 100,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "capacity-cover-missing-evidence",
+      "description": "Synthetic business acceptance: capacity-cover, missing-evidence",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "unknown",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "adjustment-authorized-normal",
+      "description": "Synthetic business acceptance: adjustment-authorized, normal",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "adjustment-authorized-violation",
+      "description": "Synthetic business acceptance: adjustment-authorized, violation",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": false
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "fail"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "adjustment-authorized-boundary",
+      "description": "Synthetic business acceptance: adjustment-authorized, boundary",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100,
+        "adjustmentAuthorized": true
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    },
+    {
+      "id": "adjustment-authorized-missing-evidence",
+      "description": "Synthetic business acceptance: adjustment-authorized, missing-evidence",
+      "inputs": {
+        "availableQuantity": 120,
+        "requiredQuantity": 100,
+        "materialQualified": true,
+        "equipmentAvailable": true,
+        "remainingCapacity": 120,
+        "requiredCapacity": 100
+      },
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "unknown"
+      },
+      "classification": "SYNTHETIC_GOLDEN"
+    }
+  ],
+  "exampleRun": {
+    "agentId": "domain-analyst",
+    "prompt": "评估本领域合成数据，列出确定性规则结果、缺失证据与来源，生成报告。",
+    "inputs": {
+      "availableQuantity": 120,
+      "requiredQuantity": 100,
+      "materialQualified": true,
+      "equipmentAvailable": true,
+      "remainingCapacity": 120,
+      "requiredCapacity": 100,
+      "adjustmentAuthorized": true
+    },
+    "mode": "deterministic"
+  },
+  "inputBindings": [
+    {
+      "name": "availableQuantity",
+      "expression": "if count(objects[type = \"Inventory\"]) = 0 then null else sum(objects[type = \"Inventory\"].values.availableQuantity)"
+    },
+    {
+      "name": "requiredQuantity",
+      "expression": "if count(objects[type = \"Order\"]) = 0 then null else sum(objects[type = \"Order\"].values.requiredQuantity)"
+    },
+    {
+      "name": "materialQualified",
+      "expression": "if count(objects[type = \"Material\"]) = 0 then null else every m in objects[type = \"Material\"] satisfies m.values.materialQualified = true"
+    },
+    {
+      "name": "equipmentAvailable",
+      "expression": "if count(objects[type = \"Equipment\"]) = 0 then null else every e in objects[type = \"Equipment\"] satisfies e.values.equipmentAvailable = true"
+    },
+    {
+      "name": "remainingCapacity",
+      "expression": "if count(objects[type = \"Equipment\"]) = 0 then null else sum(objects[type = \"Equipment\"].values.remainingCapacity)"
+    },
+    {
+      "name": "requiredCapacity",
+      "expression": "requiredQuantity"
+    },
+    {
+      "name": "adjustmentAuthorized",
+      "expression": "if count(objects[type = \"AdjustmentWorkOrder\"]) = 0 then null else every a in objects[type = \"AdjustmentWorkOrder\"] satisfies a.values.adjustmentAuthorized = true"
+    },
+    {
+      "name": "materialShortfall",
+      "expression": "if requiredQuantity = null or availableQuantity = null then null else max([0, requiredQuantity - availableQuantity])"
+    }
+  ],
+  "protocolVersion": "2.0",
+  "packageKind": "application",
+  "domainProfileReferences": [],
+  "semanticMappingReferences": [],
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "显式合成样例，供跨行业机制验证，不属于真实企业数据。"
+  },
+  "businessApp": {
+    "name": "制造业务核验",
+    "agentId": "domain-analyst",
+    "mode": "deterministic",
+    "description": "缺料与设备约束核验",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "executionTests": [
+    {
+      "id": "complete-domain-snapshot",
+      "agentId": "domain-analyst",
+      "mode": "deterministic",
+      "inputs": {},
+      "prompt": "缺料与设备约束核验",
+      "expectedDecisions": {
+        "inventory-cover": "pass",
+        "material-qualified": "pass",
+        "equipment-ready": "pass",
+        "capacity-cover": "pass",
+        "adjustment-authorized": "pass"
+      },
+      "classification": "SYNTHETIC_COMPLETE_SNAPSHOT",
+      "assertions": [
+        {
+          "path": "result.skills.0.output.snapshotId",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.0.output.sourceMode",
+          "operator": "equals",
+          "expected": "mock"
+        },
+        {
+          "path": "evidence.skillExecution.0.planDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "evidence.toolExecution.0.sourceProvenance.sourceDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.0.output.decisions.0.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.0.output.decisions.1.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.0.output.decisions.2.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.0.output.decisions.3.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.0.output.decisions.4.status",
+          "operator": "equals",
+          "expected": "pass"
+        }
+      ]
+    }
+  ]
+}

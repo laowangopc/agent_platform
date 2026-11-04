@@ -1,0 +1,113 @@
+{
+  "schema": "banking.mock.public-data.v1",
+  "fixtureRevision": "1.4.0-100-customer-portfolio",
+  "purpose": "Use public organization and product context together with synthetic bank records to exercise the banking applications.",
+  "runtimeMode": "mock",
+  "sources": [
+    {
+      "id": "boc-local-ontology-corpus",
+      "provider": "中国银行官网公开页面与披露文件",
+      "entrypoint": "E:/屹通/knowledge/中国银行/本体/manifests/sources-v0.1.json",
+      "dataOrigin": "public_source",
+      "fields": ["机构与产品名称", "公开服务描述", "公开治理与披露事实"],
+      "mappingTargets": ["OntologyBundle", "KnowledgeEvidence"],
+      "verificationStatus": "local_snapshot_present_business_review_pending",
+      "licenseStatus": "review_required",
+      "useBoundary": "公开研究和证据追溯；不能替代银行内部制度、客户关系或准入规则"
+    },
+    {
+      "id": "public-cn-byd-2024",
+      "provider": "比亚迪官方投资者关系披露",
+      "url": "https://www.bydglobal.com/cn/InvestorRelations.html",
+      "dataOrigin": "public_source",
+      "businessAsOf": "2024-12-31",
+      "fields": ["公开企业名称", "股票代码", "上市市场", "行业与注册地区"],
+      "mappingTargets": ["Customer.publicOrganizationProfile"],
+      "verificationStatus": "url_registered_not_value_verified",
+      "sourceDigestKind": "descriptor_not_raw_file",
+      "licenseStatus": "review_required",
+      "useBoundary": "企业公开画像；不证明其为中国银行客户，不产生账户、授信或KYC事实"
+    },
+    {
+      "id": "public-cn-haier-2024",
+      "provider": "海尔智家官方投资者关系披露",
+      "url": "https://www.haier.com/cn/about-haier/investor/",
+      "dataOrigin": "public_source",
+      "businessAsOf": "2024-12-31",
+      "fields": ["公开企业名称", "股票代码", "上市市场", "行业与注册地区"],
+      "mappingTargets": ["Customer.publicOrganizationProfile"],
+      "verificationStatus": "url_registered_not_value_verified",
+      "sourceDigestKind": "descriptor_not_raw_file",
+      "licenseStatus": "review_required",
+      "useBoundary": "企业公开画像；不证明其为中国银行客户，不产生账户、授信或KYC事实"
+    },
+    {
+      "id": "public-cn-catl-2024",
+      "provider": "宁德时代官方投资者关系披露",
+      "url": "https://www.catl.com/investor/",
+      "dataOrigin": "public_source",
+      "businessAsOf": "2024-12-31",
+      "fields": ["公开企业名称", "股票代码", "上市市场", "行业与注册地区"],
+      "mappingTargets": ["Customer.publicOrganizationProfile"],
+      "verificationStatus": "url_registered_not_value_verified",
+      "sourceDigestKind": "descriptor_not_raw_file",
+      "licenseStatus": "review_required",
+      "useBoundary": "企业公开画像；不证明其为中国银行客户，不产生账户、授信或KYC事实"
+    },
+    {
+      "id": "public-cn-pboc-lpr-2025-10",
+      "provider": "中国人民银行公开利率发布",
+      "url": "http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html",
+      "dataOrigin": "public_source",
+      "businessAsOf": "2025-10-20",
+      "fields": ["人民币参考利率", "生效期间"],
+      "mappingTargets": ["RateReference"],
+      "verificationStatus": "url_registered_not_value_verified",
+      "sourceDigestKind": "descriptor_not_raw_file",
+      "licenseStatus": "review_required",
+      "useBoundary": "参考利率和日期链路；不能直接作为某客户定价或银行内部利率政策"
+    },
+    {
+      "id": "boc-corporate-account-service",
+      "provider": "中国银行官网企业账户服务公开页面",
+      "url": "https://www.boc.cn/cbservice/cb1/202010/t20201010_18548699.html",
+      "entrypoint": "E:/屹通/knowledge/中国银行/本体/资料/官方正文/boc-corporate-account-service.md",
+      "dataOrigin": "public_source",
+      "fields": ["公开服务名称", "公开服务说明"],
+      "mappingTargets": ["Product.publicServiceReference", "KnowledgeEvidence"],
+      "verificationStatus": "local_snapshot_present_business_review_pending",
+      "sourceDigestKind": "local_body_sha256_available_in_ontology_manifest",
+      "licenseStatus": "review_required",
+      "useBoundary": "公开业务目录和知识检索；准入条件、内部流程和客户关系保持未知"
+    },
+    {
+      "id": "boc-personal-wealth-distribution",
+      "provider": "中国银行官网理财产品代销公开页面",
+      "url": "https://www.boc.cn/pbservice/pb3/202409/t20240912_25152706.html",
+      "entrypoint": "E:/屹通/knowledge/中国银行/本体/资料/官方正文/boc-personal-wealth-distribution.md",
+      "dataOrigin": "public_source",
+      "fields": ["公开服务名称", "公开服务说明"],
+      "mappingTargets": ["Product.publicServiceReference", "KnowledgeEvidence"],
+      "verificationStatus": "local_snapshot_present_business_review_pending",
+      "sourceDigestKind": "local_body_sha256_available_in_ontology_manifest",
+      "licenseStatus": "review_required",
+      "useBoundary": "公开业务目录和知识检索；客户风险等级、产品准入、期限和收益不能从目录页面推断"
+    }
+  ],
+  "derivedRecords": {
+    "dataClass": "synthetic_business",
+    "dataOrigin": "public_derived_synthetic",
+    "transformVersion": "public-derived-fixture-1.0.0",
+    "records": ["synthetic-public-account-*", "synthetic-public-facility-*", "public-financial-*"],
+    "note": "账户、余额、授信额度、用信、担保和财务数字是用于验证页面、规则、缺口、勾稽和报告链路的合成值，不是公开来源证明的中国银行业务事实。"
+  },
+  "privateRecords": {
+    "dataClass": "synthetic_business",
+    "dataOrigin": "synthetic_fixture",
+    "records": ["synthetic-enterprise-*", "synthetic-person-*", "synthetic-account-*", "synthetic-transaction-*", "synthetic-material-*", "synthetic-kyc-review-*", "synthetic-event-*"],
+    "note": "身份、联系方式、受益所有人、账户、交易、客户风险测评、授信、担保物、审查和审批材料继续使用合成数据；当前统一业务快照约含100个客户。"
+  },
+  "blockedByEnvironment": [
+    "当前外网访问受本机代理拒绝；发行前仍需下载原始公开文件、核对数字、锁定原文件SHA256并复核许可证。"
+  ]
+}

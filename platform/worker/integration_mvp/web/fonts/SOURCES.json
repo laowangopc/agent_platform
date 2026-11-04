@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "usage": "Self-hosted original font binaries; no browser requests to Google Fonts. CJK uses the Windows Microsoft YaHei/system fallback.",
+  "commit": "6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec",
+  "downloadedAt": "2026-11-02T12:55:07.2902529Z",
+  "files": [
+    {
+      "widths": "75% 100%",
+      "file": "IBMPlexSans-Variable.ttf",
+      "bytes": 537244,
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "weights": "100 700",
+      "kind": "variable TrueType",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf",
+      "family": "IBM Plex Sans"
+    },
+    {
+      "widths": null,
+      "file": "IBMPlexMono-Regular.ttf",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "weights": "400",
+      "kind": "TrueType",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "family": "IBM Plex Mono"
+    },
+    {
+      "widths": null,
+      "file": "OFL-IBMPlexSans.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "weights": null,
+      "kind": "license",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/ibmplexsans/OFL.txt",
+      "family": "IBM Plex Sans"
+    },
+    {
+      "widths": null,
+      "file": "OFL-IBMPlexMono.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "weights": null,
+      "kind": "license",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/ibmplexmono/OFL.txt",
+      "family": "IBM Plex Mono"
+    }
+  ],
+  "license": "SIL Open Font License 1.1"
+}
