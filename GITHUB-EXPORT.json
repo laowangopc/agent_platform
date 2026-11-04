@@ -4348,8 +4348,8 @@
     },
     {
       "path": "tools/issue_token.py",
-      "bytes": 4907,
-      "sha256": "c15ea0a73975a06a7bd0cc563d0d3dd1f7add5afd6c27eee6a63595223118083"
+      "bytes": 6131,
+      "sha256": "b1354fea020a15a8b80df96f32346a62c62f0ad903981cde823c41716fc06b76"
     },
     {
       "path": "tools/live_agent.py",
@@ -4363,8 +4363,8 @@
     },
     {
       "path": "tools/shared_host_deploy.py",
-      "bytes": 18879,
-      "sha256": "8312815200d8dcd38272e9727cd9583f5255da11423275c340280757b965d917"
+      "bytes": 19080,
+      "sha256": "4b7dbb595cb7898333a8055378cbd00d98742d7e006525beb9ab7734ccb20e9f"
     },
     {
       "path": "tools/upgrade_gap_server.py",
@@ -4383,5 +4383,5 @@
     }
   ],
   "publicationMethod": "New commit preserving the existing remote history; isolated staging; original project unchanged",
-  "refreshedAt": "2026-11-04T02:40:30.689226+00:00"
+  "refreshedAt": "2026-11-04T02:47:59.957664+00:00"
 }

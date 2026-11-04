@@ -2,15 +2,41 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
 import secrets
+import socket
 import ssl
 import uuid
+from urllib.parse import urlsplit
 
 import httpx
+
+
+@contextmanager
+def local_tunnel_resolution(base_url, port=0):
+    """Change only the socket destination; retain URL, TLS identity and token scope."""
+    if not port:
+        yield
+        return
+    if isinstance(port, bool) or not 1024 <= port <= 65535:
+        raise ValueError('Local tunnel port must be 1024 to 65535')
+    parsed = urlsplit(base_url)
+    if parsed.scheme != 'https' or not parsed.hostname:
+        raise ValueError('The original HTTPS platform URL is required')
+    original = socket.getaddrinfo
+    def resolve(host, remote_port, *args, **kwargs):
+        if host == parsed.hostname and int(remote_port) == (parsed.port or 443):
+            return original('127.0.0.1', port, *args, **kwargs)
+        return original(host, remote_port, *args, **kwargs)
+    socket.getaddrinfo = resolve
+    try:
+        yield
+    finally:
+        socket.getaddrinfo = original
 
 
 def issue(client, admin_token, caller_id, agents, days=30, capabilities=None):
@@ -66,6 +92,8 @@ def main():
     parser.add_argument('--agent', action='append', required=True)
     parser.add_argument('--days', type=int, default=30)
     parser.add_argument('--report-download', action='store_true')
+    parser.add_argument('--local-tunnel-port', type=int, default=0,
+                        help='Optional loopback SSH tunnel; preserve base URL, TLS verification and credential target')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
@@ -76,7 +104,7 @@ def main():
     context = ssl.create_default_context(cafile=str(args.ca))
     admin = args.admin_token_file.read_text(encoding='utf-8-sig').strip()
     caps = ['agent:chat'] + (['agent:chat/report'] if args.report_download else [])
-    with httpx.Client(base_url=args.base_url, verify=context, trust_env=False, timeout=30) as client:
+    with local_tunnel_resolution(args.base_url, args.local_tunnel_port), httpx.Client(base_url=args.base_url, verify=context, trust_env=False, timeout=30) as client:
         result = issue(client, admin, args.caller, args.agent, args.days, caps)
     with args.out.open('x', encoding='utf-8') as output:
         output.write(result.pop('token'))

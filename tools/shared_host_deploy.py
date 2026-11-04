@@ -119,6 +119,8 @@ def prepare():
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
     from verify_source import verify
+    if (WORK/'current-release.txt').exists() or (PRIVATE/'tls-ca-key.pem').exists():
+        raise ValueError('A prepared bootstrap already exists; preserve active credentials and reuse its manifest')
     source=verify()
     if source['status']!='PASS': raise ValueError('Product source verification failed')
     release=stamp()+'-shared-r1'
