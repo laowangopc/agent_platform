@@ -1,6 +1,6 @@
 {
   "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/github-publication-20261112",
-  "state": "ACTIVE",
+  "state": "COMPLETE",
   "createdAt": "2026-11-12T11:30:04.762332+00:00",
   "scope": "User requested complete project GitHub upload including operation manual and all project documentation. Reuse existing private laowangopc/agent_platform and preserve main history. Read source and active claims without editing their files; include no runtime secrets, installed dependencies or local databases.",
   "exclusiveFiles": [
@@ -22,6 +22,10 @@
     },
     {
       "path": ".gitattributes",
+      "sha256": null
+    },
+    {
+      "path": "docs/github-publication-20261112-receipt.json",
       "sha256": null
     }
   ],
@@ -48,5 +52,17 @@
     "Manual text/44 referenced screenshot hashes/PDF validated",
     "Scan actual Git staged blobs and archive members, never print secret values",
     "Remote tree and fetched Git blobs agree with committed source snapshot"
-  ]
+  ],
+  "completedAt": "2026-11-12T12:00:26.763673+00:00",
+  "repository": "laowangopc/agent_platform",
+  "contentCommit": "ee04cc4fea4e49406634650aba912f3998e4e552",
+  "verifiedPublishedFileCount": 15548,
+  "verifiedManualScreenshots": 44,
+  "receipt": "docs/github-publication-20261112-receipt.json",
+  "scopeExclusions": [
+    "Runtime credentials and installed dependencies",
+    "Bank-function archive containing runtime SQLite"
+  ],
+  "remainingUserWork": [],
+  "publicationReceiptCommit": "This claim and receipt are recorded after the independently verified content commit; final Git HEAD is verified separately."
 }

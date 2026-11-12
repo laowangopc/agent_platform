@@ -1,14 +1,14 @@
 {
   "schemaVersion": "uap.github-source-export/2",
-  "snapshotAt": "2026-11-12T11:48:29.516437+00:00",
+  "snapshotAt": "2026-11-12T12:00:26.974356+00:00",
   "repository": "laowangopc/agent_platform",
   "visibility": "PRIVATE",
   "branch": "main",
-  "previousRemoteCommit": "893b0bfa3c1ae9562325b7727a1f2ad3489fb039",
+  "previousRemoteCommit": "ee04cc4fea4e49406634650aba912f3998e4e552",
   "sourceRoot": "E:\\屹通\\项目\\通用智能体平台",
   "scope": "Complete current platform engineering source, tests, reproducible assets, operation manual screenshots/PDF, technical and API documents, deployment scripts and shareable delivery evidence",
-  "sourceFileCountExcludingThisManifest": 15547,
-  "sourceBytesExcludingThisManifest": 607248570,
+  "sourceFileCountExcludingThisManifest": 15548,
+  "sourceBytesExcludingThisManifest": 607253935,
   "files": [
     {
       "path": ".gitattributes",
@@ -142,6 +142,13 @@
       "mode": "100644",
       "sha256": "cbeecb4c58a75bb46f40f4b898a0e93de9aef6b93d4cab17c06e3cc2475b835e",
       "bytes": 8091
+    },
+    {
+      "path": "docs/github-publication-20261112-receipt.json",
+      "gitBlobSha1": "52a175b2efbe2b8f36f87bfec9a90583c0fda501",
+      "mode": "100644",
+      "sha256": "6f3ff0bc19ead7e62b304625374c52e6e99f3895a87e0a01077c3fcc1f8f96c8",
+      "bytes": 4633
     },
     {
       "path": "docs/github-publication-20261112.md",
@@ -102821,10 +102828,10 @@
     },
     {
       "path": "reviews/github-publication-20261112-file-claims.json",
-      "gitBlobSha1": "b5313d6ece8b750195a901ed28f08b1d79e89306",
+      "gitBlobSha1": "1663e66e0faafbbe3991d8a0c5fdf542ab2bde84",
       "mode": "100644",
-      "sha256": "b9d241ae16bd008cf67f6bdc4ebc0219ede7a248d9c4e7247b4f176eff557d5c",
-      "bytes": 2212
+      "sha256": "affc9f7891ce9a0bf54fe283017c372b3d001c3d7e645002f75b1edaaa4e1a43",
+      "bytes": 2944
     },
     {
       "path": "reviews/ontology-reasoning-20261109-file-claims.json",
@@ -108878,5 +108885,9 @@
   "otherActiveWorkAtSnapshot": [],
   "validationBoundary": "Source publication only. Frozen current files and historical evidence are retained, without claiming new cloud deployment, full regression or bank acceptance. Other tasks may commit later changes independently.",
   "thirdPartyRights": "Private project use; preserve fixed source/NOTICE/license records, no public redistribution grant inferred.",
-  "formalArchive": "PENDING_Z_UNAVAILABLE"
+  "formalArchive": "PENDING_Z_UNAVAILABLE",
+  "initialRepositoryBaseCommit": "893b0bfa3c1ae9562325b7727a1f2ad3489fb039",
+  "verifiedContentPublicationCommit": "ee04cc4fea4e49406634650aba912f3998e4e552",
+  "verifiedContentFileCount": 15548,
+  "publicationReceipt": "docs/github-publication-20261112-receipt.json"
 }

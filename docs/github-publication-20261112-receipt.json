@@ -1,0 +1,105 @@
+{
+  "status": "PASS_PRIVATE_GITHUB_COMPLETE_TREE_AND_ORIGINAL_DOCUMENT_READBACK",
+  "verifiedAt": "2026-11-12T11:58:56.640603+00:00",
+  "repository": "laowangopc/agent_platform",
+  "url": "https://github.com/laowangopc/agent_platform",
+  "visibility": "PRIVATE",
+  "branch": "main",
+  "commit": "ee04cc4fea4e49406634650aba912f3998e4e552",
+  "totalFiles": 15548,
+  "remoteTreeTruncated": false,
+  "everyFileGitBlobAndModeMatches": true,
+  "originalHistoryPreserved": true,
+  "filesSourceBytesExcludingManifest": 607248570,
+  "manual": {
+    "version": "1.9（图文版）",
+    "screenshots": 44,
+    "sourceSha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c",
+    "pdfSha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493",
+    "pdfBytes": 2159027,
+    "frozenGitBlobValidation": "PASS"
+  },
+  "rawOriginalsReadback": [
+    {
+      "path": ".gitignore",
+      "gitBlobSha1": "c1ec2509262b221a37e196f0f1572195e3a7588c",
+      "sha256": "189d9c3da60cc5938838a267bef20636366dc175bc0897b2203423237d29f049",
+      "bytes": 975,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": ".gitattributes",
+      "gitBlobSha1": "a9b4aeb9ce62a156c71264e538b80da374065fa1",
+      "sha256": "ba7fd2aa8081190d079d7df50b81ec71de9ae80d04048f8c3a70ab446978e26e",
+      "bytes": 325,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "docs/github-publication-20261112.md",
+      "gitBlobSha1": "2d7a14b6abbbabef3ce93ac57743160ac3259536",
+      "sha256": "40e5ec6ceb48354f3f62b168329c774e1e0b49979a168f28438bcb6514ec5644",
+      "bytes": 3558,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "gitBlobSha1": "11eb15acc2892ef58a3e28a61c599ae3f7778440",
+      "sha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c",
+      "bytes": 58676,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "gitBlobSha1": "f66d12a0b80cea0c9953be9281e59e335bec24dc",
+      "sha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493",
+      "bytes": 2159027,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "platform/docs/manual-images/01-login.png",
+      "gitBlobSha1": "c3ada05fb30f1c79f886503e32992975415e1a32",
+      "sha256": "d2a11f09fdb3d3f961d683f71950538b15a8afab29c960bb657a65912782028d",
+      "bytes": 56789,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "platform/docs/manual-images/38-customer-identity.png",
+      "gitBlobSha1": "8d59dd8a617b8519467ea4665dfa8083ee2df760",
+      "sha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c",
+      "bytes": 100341,
+      "remoteReadback": "PASS"
+    },
+    {
+      "path": "resources/wealth-loan-a31-20261112/wealth_loan-ontology-package-v1.0.3-20261112.zip",
+      "gitBlobSha1": "e093df81b831643511b6b4052cce38a6561c814e",
+      "sha256": "75cecff867cdd640dcb6e23c7cfca24c683bdfd01ff89985b5d4a4784cdc508d",
+      "bytes": 656839,
+      "remoteReadback": "PASS"
+    }
+  ],
+  "secretRuntimeFilesExcluded": true,
+  "cloudServicesModifiedByPublication": false,
+  "sourcePublicationDoesNotEqualBusinessAcceptance": true,
+  "recordType": "Verified content publication receipt",
+  "contentCommit": "ee04cc4fea4e49406634650aba912f3998e4e552",
+  "receiptCommitNote": "This file and final coordination state are a subsequent metadata commit. The source content commit above remains immutable.",
+  "sourceFormattingCheck": {
+    "status": "DIAGNOSTICS_RETAINED",
+    "exitCode": 2,
+    "details": "Historic source/assets include Markdown spacing and blank-line diagnostics. Original bytes and failure logs retained; no source formatting was rewritten merely to upload.",
+    "productSourceReformatted": false
+  },
+  "publicationValidation": [
+    "Every one of 15548 content snapshot files matched the remote Git blob and mode",
+    "Manual Markdown, PDF, two screenshots, publication guide, Git rules and latest ontology ZIP downloaded as original blobs and matched byte for byte",
+    "All 44 manual screenshot hashes validated against their source manifest",
+    "Actual source and nested archives scanned; specific synthetic test values and environment references reviewed",
+    "Original main ancestry and private repository status verified"
+  ],
+  "notPerformed": [
+    "New deployment",
+    "New model or bank business validation",
+    "Full product regression by this publication task"
+  ],
+  "formalArchive": "PENDING_Z_UNAVAILABLE"
+}
