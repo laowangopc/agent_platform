@@ -1,0 +1,68 @@
+{
+  "revisionId": "20261112-orchestration-deploy-v1",
+  "recordedAt": "2026-11-12T23:37:56.463765+00:00",
+  "baseCommit": "4dee7d8597ef2fbb21a1c899ac408555b83ab421",
+  "scope": "Deploy tooling for the orchestration adapters (operator workstation over existing SSH) and fixes to server/orchestration-runtime.py. Nothing was run on a server.",
+  "fixes": [
+    "consumer release read from effective systemd settings (drop-ins), for worker, temporal-worker and dsh, not the dsh base unit only",
+    "adopt writes drop-ins instead of editing base unit files",
+    "installed runtime directories were created 0700 by mkdtemp; now 0755 so service users can read them"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/orchestration-contract.yml",
+      "bytes": 1973,
+      "sha256": "ef452b5dae6e90859551dc4cc005adc971fe77003dbca85bc1f51fc4e5fd0f06",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/平台更新计划与编排组件升级方案-20261112.md",
+      "bytes": 29414,
+      "sha256": "ad5a950b80d236dd6896f1d6af965f1e58f4185386ad7e2614f194433c79628f",
+      "operation": "modify"
+    },
+    {
+      "path": "server/orchestration-overlay-20261112.json",
+      "bytes": 3998,
+      "sha256": "b0051ff8f459086089d8e0ea0fe1aba139dd3d19587ccccfb08ca4b626b44f52",
+      "operation": "add"
+    },
+    {
+      "path": "server/orchestration-runtime.py",
+      "bytes": 20858,
+      "sha256": "ae3ee1170fc8012214cb354bf9376d10ed8c0a2e407fa1f0f42d3831f0970ac8",
+      "operation": "modify"
+    },
+    {
+      "path": "server/orchestration_deploy_remote.py",
+      "bytes": 19507,
+      "sha256": "fdaec6ed52eba1926193e6a7a8bf70ede3aeca4f6c0b2f67242a528faf2f2710",
+      "operation": "add"
+    },
+    {
+      "path": "tools/build_orchestration_overlay.py",
+      "bytes": 2729,
+      "sha256": "687e690031da6464cf2bd8dba12e3285e76d3102a74829f6ef0a7c0d46234594",
+      "operation": "add"
+    },
+    {
+      "path": "tools/deploy_orchestration.py",
+      "bytes": 7641,
+      "sha256": "25ad5792ca638de5d7bfcdb795d801cda19ab3282ea55e56fd621de8e8f5d1e7",
+      "operation": "add"
+    },
+    {
+      "path": "tools/rehearse_orchestration_deploy.py",
+      "bytes": 12093,
+      "sha256": "aad10e1e2618fe9932574e80316510d5dca7f6a2c63a8ad97db50e13a8a359a5",
+      "operation": "add"
+    }
+  ],
+  "verification": {
+    "deployRehearsal": "10/10 checks on a fake host with systemctl/journalctl/docker shims and stub health endpoints (tools/rehearse_orchestration_deploy.py)",
+    "install": "contract tests 6/6 including previous state DB; Worker Harness tests 7 passed against the installed runtime (TEST_ONLY model replies)",
+    "contractSuite": "tools/orchestration_contract.sh passed (5 passed, 1 skipped; Worker 7 passed)",
+    "notVerified": "real SSH connection and real systemd/docker on the host; first real step is the read-only inspect",
+    "modelCalls": 0
+  }
+}

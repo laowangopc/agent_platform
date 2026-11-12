@@ -12,6 +12,11 @@ on:
       - 'platform/worker/uv.lock'
       - 'tools/orchestration_*'
       - 'server/orchestration-runtime.py'
+      - 'server/orchestration_deploy_remote.py'
+      - 'server/orchestration-overlay-*.json'
+      - 'tools/deploy_orchestration.py'
+      - 'tools/build_orchestration_overlay.py'
+      - 'tools/rehearse_orchestration_deploy.py'
       - '.github/workflows/orchestration-*.yml'
   push:
     branches: [main]
@@ -30,6 +35,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # the deploy rehearsal builds its "live" release from the baseline commit
       - uses: actions/setup-node@v4
         with:
           node-version: '24.11.1'   # same as the server toolchain
@@ -39,3 +46,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Contract tests
         run: tools/orchestration_contract.sh "$RUNNER_TEMP/orchestration"
+      - name: Deploy rehearsal (fake host; no SSH, systemd or docker)
+        run: |
+          python3 tools/rehearse_orchestration_deploy.py --work "$RUNNER_TEMP/rehearsal" \
+            --superagent-src "$RUNNER_TEMP/orchestration/superagent" \
+            --worker-python "$RUNNER_TEMP/orchestration/venv/bin/python"

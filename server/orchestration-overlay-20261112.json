@@ -1,0 +1,108 @@
+{
+  "revisionId": "20261112-orchestration-adapters-v1",
+  "baselineCommit": "b3cb2808b87262f863a808eb804a06d0828a6756",
+  "note": "Overlay on the release the live Worker runs; build scripts, workflows and docs are not part of the switch.",
+  "files": [
+    {
+      "path": "platform/collaboration/orchestration.lock.json",
+      "sha256": "46b3953e37bd41ed8c5f26a4ca6c2c79b3cdd464e9b38cbf8b551eeda5f96ae2",
+      "bytes": 933,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/orchestration.mjs",
+      "sha256": "8b40f00c8839489bff1c1f4da7287111ddd6be631a13dcb0adc6e5dbfdaa8aaa",
+      "bytes": 1206,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/adapters/dsh-0.2/index.mjs",
+      "sha256": "ccc9a3200e7090f2cf97c40100d075883dfac3bed6c43d0b10b2037be99c9056",
+      "bytes": 7660,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/adapters/superagent-8c32a9d/index.mjs",
+      "sha256": "075aca3403996869b1a860d0775982c4cd52d81df8a3082a3f08e19ed422b50f",
+      "bytes": 4418,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/dsh-runtime/package.json",
+      "sha256": "63255a685feba8513222bf3feaa042fccd81310b649d45fc98c215826efa664a",
+      "bytes": 561,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/dsh-runtime/package-lock.json",
+      "sha256": "eea7a0fdd0ffae7e78347a6034f9fd1e88150cad56d1889c577e1a5d6a6cc2d0",
+      "bytes": 213088,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/tests/orchestration.contract.test.mjs",
+      "sha256": "cc1bd5c3bf4a64bb13fbd0a6cfa16a021d32200a49f9e36480006d282fa72cdd",
+      "bytes": 5469,
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/capability-runner.mjs",
+      "sha256": "1b0551f10c2178d143303bf597e07242d80bc97d885d1b9cc3ac4088a984babe",
+      "bytes": 5144,
+      "operation": "modify",
+      "baseSha256": "0373244f487b0974692cd23487b8d14da9e89a24955dfedc49db3042c5fecd9a"
+    },
+    {
+      "path": "platform/collaboration/team-runtime.mjs",
+      "sha256": "02168be9ac34e2980fd412613fe54e8797e3ee8d45d7f2a28ab8da8eeec8f896",
+      "bytes": 25387,
+      "operation": "modify",
+      "baseSha256": "17050a373acb7f174d293b74c4ced15d0b4eba6ecd24e7aaac5a8fb215394e0c"
+    },
+    {
+      "path": "platform/collaboration/host.mjs",
+      "sha256": "eff8ca09c7ba26535e8a51669f8ddebe3d4df6b7fef9f7c28ef62f31a222ac49",
+      "bytes": 6003,
+      "operation": "modify",
+      "baseSha256": "9b0f8a40577648eb5f6a864898fee1b109754cf0997039b930ca1235dd8dc5ba"
+    },
+    {
+      "path": "platform/worker/integration_mvp/harness_runtime.py",
+      "sha256": "234568bca78548c100bd9703e0a717e7d6b9dbf5b74fc11686bb10179578eb8e",
+      "bytes": 19679,
+      "operation": "modify",
+      "baseSha256": "a321f203cfa239f80844a0fa2efec2c535c098fd269e581ff9c0fdb92891da49"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_harness_runtime.py",
+      "sha256": "01d1f2e6b25a46714087a5831308d448661eb24ace731a6ecd8dddd789e0104a",
+      "bytes": 6663,
+      "operation": "modify",
+      "baseSha256": "06fb1d5e5e246adec38912f55279fdc13d5dca8dd67787da708c3a19648ed903"
+    },
+    {
+      "path": "server/orchestration-runtime.py",
+      "sha256": "ae3ee1170fc8012214cb354bf9376d10ed8c0a2e407fa1f0f42d3831f0970ac8",
+      "bytes": 20858,
+      "operation": "add"
+    },
+    {
+      "path": "server/orchestration_deploy_remote.py",
+      "sha256": "fdaec6ed52eba1926193e6a7a8bf70ede3aeca4f6c0b2f67242a528faf2f2710",
+      "bytes": 19507,
+      "operation": "add"
+    },
+    {
+      "path": "tools/orchestration_lock.py",
+      "sha256": "952a748fa4593665b98186db02bb72d80540004a3193551c47572fa93da824aa",
+      "bytes": 8719,
+      "operation": "add"
+    },
+    {
+      "path": "tools/orchestration_contract.sh",
+      "sha256": "b3ac41f045aa70a360e8c08866314520d4a9afaa8fd8887351a6ea9cef673a88",
+      "bytes": 2127,
+      "operation": "add"
+    }
+  ]
+}
