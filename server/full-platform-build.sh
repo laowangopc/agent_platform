@@ -15,9 +15,8 @@ mkdir -p "$src/platform/studio/node_modules"
 cd "$src/platform/studio"
 npm ci --ignore-scripts > "$root/incoming/studio-install.log" 2>&1
 UAP_STUDIO_BASE=/platform/ npm run build > "$root/incoming/studio-build.log" 2>&1
-cd "$root/runtime/dsh"
-if [ ! -f package.json ]; then printf '{"name":"uap-dsh-host","private":true,"type":"module"}\n' > package.json; fi
-npm install --ignore-scripts --save-exact @deepseek-ai/dsh-sdk-minimal@0.2.2-alpha.3 @deepseek-ai/dsh-experimental-agent-team-profile@0.2.2-alpha.3 @deepseek-ai/dsh-llm-pi-ai@0.2.2-alpha.3 tsx@4.20.6 zod@4.4.3 > "$root/incoming/dsh-install.log" 2>&1
+# Harness / Super-agent versions come only from platform/collaboration/orchestration.lock.json.
+python3 "$src/server/orchestration-runtime.py" --root "$root" install --source "$src" > "$root/incoming/dsh-install.log" 2>&1
 for i in $(seq 1 300); do [ -f "$root/cache/microsoft-jdk-21.0.9-linux-x64.tar.gz" ] && break; sleep 2; done
 tar -xzf "$root/cache/microsoft-jdk-21.0.9-linux-x64.tar.gz" -C "$root/toolchain"
 export JAVA_HOME

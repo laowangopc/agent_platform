@@ -1,0 +1,157 @@
+{
+  "revisionId": "20261112-orchestration-adapters-v1",
+  "recordedAt": "2026-11-12T16:01:36.459851+00:00",
+  "baseCommit": "b3cb2808b87262f863a808eb804a06d0828a6756",
+  "scope": "Orchestration lock, adapters, contract tests and server runtime tool. Source change only: not built, installed or switched on any server.",
+  "notMergedIntoSourceRevision": "SOURCE-REVISION.json is shared with other sessions and already fails tools/verify_source.py at the base commit (16 mismatched, 18 unlisted files from other work); these changes are recorded here instead.",
+  "changes": [
+    {
+      "path": "collaboration/adapters/dsh-0.2/index.mjs",
+      "bytes": 7660,
+      "sha256": "ccc9a3200e7090f2cf97c40100d075883dfac3bed6c43d0b10b2037be99c9056",
+      "operation": "add",
+      "reason": "Harness 0.2.x adapter: module names, mount order, lock/version/duplicate checks, start-time refusal"
+    },
+    {
+      "path": "collaboration/adapters/superagent-8c32a9d/index.mjs",
+      "bytes": 4418,
+      "sha256": "075aca3403996869b1a860d0775982c4cd52d81df8a3082a3f08e19ed422b50f",
+      "operation": "add",
+      "reason": "Super-agent adapter: confines internal source imports, Engine/Store checks, state DB read check"
+    },
+    {
+      "path": "collaboration/capability-runner.mjs",
+      "bytes": 5144,
+      "sha256": "1b0551f10c2178d143303bf597e07242d80bc97d885d1b9cc3ac4088a984babe",
+      "operation": "modify",
+      "reason": "Mounts Harness through the adapter; hard-coded version check replaced by lock check"
+    },
+    {
+      "path": "collaboration/dsh-runtime/package-lock.json",
+      "bytes": 213088,
+      "sha256": "eea7a0fdd0ffae7e78347a6034f9fd1e88150cad56d1889c577e1a5d6a6cc2d0",
+      "operation": "add",
+      "reason": "Committed npm lockfile for npm ci"
+    },
+    {
+      "path": "collaboration/dsh-runtime/package.json",
+      "bytes": 561,
+      "sha256": "63255a685feba8513222bf3feaa042fccd81310b649d45fc98c215826efa664a",
+      "operation": "add",
+      "reason": "Generated from the lock"
+    },
+    {
+      "path": "collaboration/host.mjs",
+      "bytes": 6003,
+      "sha256": "eff8ca09c7ba26535e8a51669f8ddebe3d4df6b7fef9f7c28ef62f31a222ac49",
+      "operation": "modify",
+      "reason": "Uses the coordination adapter instead of importing upstream internal source"
+    },
+    {
+      "path": "collaboration/orchestration.lock.json",
+      "bytes": 933,
+      "sha256": "46b3953e37bd41ed8c5f26a4ca6c2c79b3cdd464e9b38cbf8b551eeda5f96ae2",
+      "operation": "add",
+      "reason": "Single source of pinned Harness npm packages and Super-agent commit; spawn/fork packages pinned explicitly (devDependencies of team packages, missing from the previous install recipe)"
+    },
+    {
+      "path": "collaboration/orchestration.mjs",
+      "bytes": 1206,
+      "sha256": "8b40f00c8839489bff1c1f4da7287111ddd6be631a13dcb0adc6e5dbfdaa8aaa",
+      "operation": "add",
+      "reason": "Loads the lock and the adapters it names"
+    },
+    {
+      "path": "collaboration/team-runtime.mjs",
+      "bytes": 25387,
+      "sha256": "02168be9ac34e2980fd412613fe54e8797e3ee8d45d7f2a28ab8da8eeec8f896",
+      "operation": "modify",
+      "reason": "Mounts Harness Team through the adapter; runtime label from lock"
+    },
+    {
+      "path": "collaboration/tests/orchestration.contract.test.mjs",
+      "bytes": 5469,
+      "sha256": "cc1bd5c3bf4a64bb13fbd0a6cfa16a021d32200a49f9e36480006d282fa72cdd",
+      "operation": "add",
+      "reason": "Adapter contract tests (no model, no network)"
+    },
+    {
+      "path": "worker/integration_mvp/harness_runtime.py",
+      "bytes": 19679,
+      "sha256": "234568bca78548c100bd9703e0a717e7d6b9dbf5b74fc11686bb10179578eb8e",
+      "operation": "modify",
+      "reason": "RUNTIME_ID from lock; binding records lock and adapter digests"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_harness_runtime.py",
+      "bytes": 6663,
+      "sha256": "01d1f2e6b25a46714087a5831308d448661eb24ace731a6ecd8dddd789e0104a",
+      "operation": "modify",
+      "reason": "Expected runtime version read from lock"
+    }
+  ],
+  "outsidePlatformSource": [
+    {
+      "path": ".github/workflows/orchestration-contract.yml",
+      "bytes": 1299,
+      "sha256": "fbd7bf0e25a83f6739a8d7afa3ae3469addc9922248a84e16ab8b59432f78ffa",
+      "operation": "add"
+    },
+    {
+      "path": ".github/workflows/orchestration-upstream.yml",
+      "bytes": 4748,
+      "sha256": "a1bd07313d714214694cd59e168c3430a6cb4adccadb62b4f7f805320ff9b107",
+      "operation": "add"
+    },
+    {
+      "path": "server/full-platform-bootstrap.py",
+      "bytes": 2984,
+      "sha256": "1a2d17431938fe9de5d590868c2f137fc9d5d5324bfa47343996120a6ee257c7",
+      "operation": "modify"
+    },
+    {
+      "path": "server/full-platform-build-components.py",
+      "bytes": 2193,
+      "sha256": "6f996f7587b97ea80fcd6db167bc2f4b1de02db8f2edc9b58b6f6c774c1ddb61",
+      "operation": "modify"
+    },
+    {
+      "path": "server/full-platform-build.sh",
+      "bytes": 1720,
+      "sha256": "bb30ea3a997c81e155b2753690fda6e70970d513acb5d3a1470b0620febdafa6",
+      "operation": "modify"
+    },
+    {
+      "path": "server/full-platform-seal.py",
+      "bytes": 5435,
+      "sha256": "8072cb30254c1ac30a124b707c1d23e279615e67ed4cc7001738f71bbc913d11",
+      "operation": "modify"
+    },
+    {
+      "path": "server/orchestration-runtime.py",
+      "bytes": 15625,
+      "sha256": "3dea14520bb9a4229b7c5fce1d8d23ce2672fa0c20ad6a2741ed67c1841002e3",
+      "operation": "add"
+    },
+    {
+      "path": "tools/orchestration_contract.sh",
+      "bytes": 2127,
+      "sha256": "b3ac41f045aa70a360e8c08866314520d4a9afaa8fd8887351a6ea9cef673a88",
+      "operation": "add"
+    },
+    {
+      "path": "tools/orchestration_lock.py",
+      "bytes": 8719,
+      "sha256": "952a748fa4593665b98186db02bb72d80540004a3193551c47572fa93da824aa",
+      "operation": "add"
+    }
+  ],
+  "verification": {
+    "adapterContractTests": "5 passed, 1 skipped (previous state DB not provided) via tools/orchestration_contract.sh; 6/6 at rehearsal install with a state DB",
+    "workerNativeHarness": "7 passed against real @deepseek-ai/dsh-*@0.2.2-alpha.3 with TEST_ONLY model replies; 5 passed against 0.2.2-rc.1 in an upgrade simulation",
+    "workerSuites": "tests 503 passed; integration_mvp/tests 242 passed, 1 skipped (Windows original), 14 subtests",
+    "repoTests": "114 passed, 3 failed, 4 skipped; identical on the base commit; 4 files not collected on both (Pillow absent in Worker venv)",
+    "serverRehearsal": "install/adopt/switch/refuse/rollback on a scratch root with --no-systemctl; no systemd or real server touched",
+    "modelCalls": 0
+  }
+}

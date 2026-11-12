@@ -14,7 +14,7 @@ for name in ('core','semantic'):
 for name in ['worker-tests-final.log','studio-build-final-2.log','superagent-upstream-final.log','core-build-last.log','semantic-build-2.log','object-store-build-2.log']:
  p=ROOT/'incoming'/name
  if p.exists():(output/name).write_bytes(p.read_bytes())
-for name,p in {'dsh-package-lock.json':ROOT/'runtime/dsh/package-lock.json','build-input-manifest.json':ROOT/'cache/input-manifest.json','minio-build-manifest.txt':ROOT/'cache/minio-build-manifest.txt','mc-build-manifest.txt':ROOT/'cache/mc-build-manifest.txt','middleware-verification.json':STATE/'middleware-verification.json','runtime-services.json':STATE/'runtime-services.json'}.items():
+for name,p in {'dsh-package-lock.json':(ROOT/'runtime/orchestration/current/dsh/package-lock.json' if (ROOT/'runtime/orchestration/current').exists() else ROOT/'runtime/dsh/package-lock.json'),'build-input-manifest.json':ROOT/'cache/input-manifest.json','minio-build-manifest.txt':ROOT/'cache/minio-build-manifest.txt','mc-build-manifest.txt':ROOT/'cache/mc-build-manifest.txt','middleware-verification.json':STATE/'middleware-verification.json','runtime-services.json':STATE/'runtime-services.json'}.items():
  if p.exists():(output/name).write_bytes(p.read_bytes())
 files=[]
 for folder,dirs,names in os.walk(SOURCE):

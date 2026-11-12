@@ -1,0 +1,41 @@
+name: orchestration-contract
+
+# Adapter contract tests for the pinned DeepSeek Harness / Super-agent versions.
+# Build and test only: this workflow never connects to or deploys on a server.
+on:
+  pull_request:
+    paths:
+      - 'platform/collaboration/**'
+      - 'platform/worker/integration_mvp/harness_runtime.py'
+      - 'platform/worker/integration_mvp/tests/test_harness_runtime.py'
+      - 'platform/worker/integration_mvp/tests/test_direct_capabilities.py'
+      - 'platform/worker/uv.lock'
+      - 'tools/orchestration_*'
+      - 'server/orchestration-runtime.py'
+      - '.github/workflows/orchestration-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'platform/collaboration/**'
+      - 'platform/worker/integration_mvp/harness_runtime.py'
+      - 'tools/orchestration_*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'   # same as the server toolchain
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Contract tests
+        run: tools/orchestration_contract.sh "$RUNNER_TEMP/orchestration"

@@ -6,9 +6,12 @@ INPUTS={
  'node-v24.11.1-linux-x64.tar.xz':'https://nodejs.org/dist/v24.11.1/node-v24.11.1-linux-x64.tar.xz',
  'maven-3.9.9.tar.gz':'https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz',
  'temurin-21.0.9_10.tar.gz':'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.9%2B10/OpenJDK21U-jdk_x64_linux_hotspot_21.0.9_10.tar.gz',
- 'harness-8bd0733.tar.gz':'https://codeload.github.com/deepseek-ai/deepseek-harness/tar.gz/8bd073392eef6f54e921a093b95076248eb08cbb',
- 'superagent-8c32a9d.tar.gz':'https://codeload.github.com/deepseek-ai/dsh-superagent-prototype/tar.gz/8c32a9dc5d72c033816c6a8110b37f40cf94fba4',
 }
+# Upstream orchestration sources are pinned only in platform/collaboration/orchestration.lock.json.
+LOCK=json.loads((pathlib.Path(__file__).resolve().parents[1]/'platform/collaboration/orchestration.lock.json').read_text())
+for key,name in (('harness','harness'),('superagent','superagent')):
+ section=LOCK[key].get('referenceSource',LOCK[key]);commit=section['commit']
+ INPUTS[name+'-'+commit[:7]+'.tar.gz']='https://codeload.github.com/'+section['repo']+'/tar.gz/'+commit
 def fetch(item):
  name,url=item;p=CACHE/name
  if not p.exists():

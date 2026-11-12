@@ -1,0 +1,98 @@
+name: orchestration-upstream
+
+# Daily: look for newer DeepSeek Harness / Super-agent releases. When there is a consistent newer set,
+# pin it on a branch, run the full contract suite, and open a draft PR with the result.
+# Nothing is merged or deployed automatically; switching the server stays a confirmed manual step.
+on:
+  schedule:
+    - cron: '17 1 * * *'   # 09:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check upstream
+        id: upstream
+        run: |
+          python3 tools/orchestration_lock.py upstream > "$RUNNER_TEMP/upstream.json"
+          cat "$RUNNER_TEMP/upstream.json"
+          python3 - "$RUNNER_TEMP/upstream.json" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          harness = r.get('harnessConsistentCandidate') or ''
+          superagent = r['superagent']['head'] if r['superagent']['newer'] else ''
+          print(f'harness={harness}')
+          print(f'superagent={superagent}')
+          print('update=' + ('true' if harness or superagent else 'false'))
+          print('branch=orchestration/upgrade-' + (harness or 'same') + '-' + (superagent[:7] or 'same'))
+          EOF
+
+      - name: Skip when the upgrade branch already exists
+        if: steps.upstream.outputs.update == 'true'
+        id: existing
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.upstream.outputs.branch }}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"; echo "Branch already open; nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pin candidate versions
+        if: steps.upstream.outputs.update == 'true' && steps.existing.outputs.exists == 'false'
+        env:
+          HARNESS: ${{ steps.upstream.outputs.harness }}
+          SUPERAGENT: ${{ steps.upstream.outputs.superagent }}
+        run: |
+          git switch -c "${{ steps.upstream.outputs.branch }}"
+          if [ -n "$HARNESS" ]; then
+            pins=$(python3 -c "import json;l=json.load(open('platform/collaboration/orchestration.lock.json'));print(' '.join(n+'=$HARNESS' for n in l['harness']['packages'] if n.startswith('@deepseek-ai/')))")
+            python3 tools/orchestration_lock.py set $pins
+          fi
+          if [ -n "$SUPERAGENT" ]; then python3 tools/orchestration_lock.py set-superagent "$SUPERAGENT"; fi
+          git diff --stat
+
+      - name: Contract tests on the candidate
+        if: steps.upstream.outputs.update == 'true' && steps.existing.outputs.exists == 'false'
+        id: contract
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          tools/orchestration_contract.sh "$RUNNER_TEMP/orchestration" 2>&1 | tee "$RUNNER_TEMP/contract.log"
+
+      - name: Open draft PR
+        if: steps.upstream.outputs.update == 'true' && steps.existing.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.contract.outcome }}
+        run: |
+          git config user.name 'orchestration-upstream'
+          git config user.email 'orchestration-upstream@users.noreply.github.com'
+          git add platform/collaboration/orchestration.lock.json platform/collaboration/dsh-runtime
+          git commit -m "Pin orchestration upstream: ${{ steps.upstream.outputs.branch }}"
+          git push -u origin "${{ steps.upstream.outputs.branch }}"
+          {
+            echo "Automated upstream follow. Contract tests: **${OUTCOME}**."
+            echo
+            echo 'If tests failed, the log names the missing export/module/method: fix the adapter for that version,'
+            echo 'or add `platform/collaboration/adapters/<new-version>/` and point the lock at it.'
+            echo 'Merging does not deploy. Server install/switch follows docs/平台更新计划与编排组件升级方案-20261112.md.'
+            echo
+            echo '<details><summary>Upstream report</summary>'; echo; echo '```json'; cat "$RUNNER_TEMP/upstream.json"; echo '```'; echo '</details>'
+            echo; echo '<details><summary>Contract log (tail)</summary>'; echo; echo '```'; tail -n 80 "$RUNNER_TEMP/contract.log" || true; echo '```'; echo '</details>'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --draft --title "Orchestration upstream: ${{ steps.upstream.outputs.branch }} (${OUTCOME})" --body-file "$RUNNER_TEMP/body.md"

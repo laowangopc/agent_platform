@@ -18,8 +18,8 @@ def java():
  return results
 def studio():return build('studio',[['npm','run','build']],SOURCE/'platform/studio')
 def dsh():
- cwd=ROOT/'runtime/dsh';cwd.mkdir(parents=True,exist_ok=True)
- if not (cwd/'package.json').exists():(cwd/'package.json').write_text('{"name":"uap-dsh-host","private":true,"type":"module"}')
- return build('dsh-dependencies',[['npm','install','--ignore-scripts','--save-exact','@deepseek-ai/dsh-sdk-minimal@0.2.2-alpha.3','@deepseek-ai/dsh-experimental-agent-team-profile@0.2.2-alpha.3','@deepseek-ai/dsh-llm-pi-ai@0.2.2-alpha.3','tsx@4.20.6','zod@4.4.3']],cwd)
+ # Versions come only from platform/collaboration/orchestration.lock.json. Installs an immutable
+ # runtime/orchestration/<digest>/ and runs the adapter contract tests; never switches or touches runtime/dsh.
+ return build('orchestration-runtime',[[sys.executable,str(SOURCE/'server/orchestration-runtime.py'),'--root',str(ROOT),'install','--source',str(SOURCE)]],SOURCE)
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
  for result in pool.map(lambda f:f(),(java,studio,dsh)):print(json.dumps(result),flush=True)
