@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "source": "worker-fallback-contract",
+  "agentBudget": {"maxSteps": 6, "maxToolCalls": 16, "maxTokens": 20000, "timeoutSeconds": 90}
+}

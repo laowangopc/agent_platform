@@ -1,0 +1,43 @@
+{
+  "status": "LOCAL_PACKAGE_REPAIRED_AND_VERIFIED",
+  "completed_at": "2026-11-12T11:09:54.895110+08:00",
+  "domain_id": "wealth_loan",
+  "package_version": "1.0.1",
+  "package": {
+    "path": "wealth_loan-ontology-package-v1.0.1-20261112.zip",
+    "sha256": "efd73ecb389f0658543d2443a257d422389b2eb3c3c7ad56f61f2e33a8853893",
+    "bytes": 504162,
+    "members": 84
+  },
+  "validation": {
+    "passed": 60,
+    "failed": 0,
+    "manifest_hashes_verified": true,
+    "all_instantiated_links_resolve": true,
+    "cloud_tools_modified": false,
+    "cloud_recommendation_engine_tested": false
+  },
+  "source": {
+    "original_zip_sha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+    "original_preserved": true,
+    "bank_snapshot_revision": 5517,
+    "authorized_customers": [
+      "P3401000002"
+    ],
+    "bank_instance_count": 574,
+    "stale_or_unknown_promoted": false
+  },
+  "files": [
+    {
+      "path": "wealth_loan-ontology-package-v1.0.1-20261112.zip",
+      "sha256": "efd73ecb389f0658543d2443a257d422389b2eb3c3c7ad56f61f2e33a8853893",
+      "bytes": 504162
+    },
+    {
+      "path": "本体包修复说明.md",
+      "sha256": "b589d34fa0678754476365888d72e8d840e82e7204895efd6dfcda1aa1631592",
+      "bytes": 4643
+    }
+  ],
+  "archive_status": "LOCAL_SAVED_Z_UNAVAILABLE"
+}

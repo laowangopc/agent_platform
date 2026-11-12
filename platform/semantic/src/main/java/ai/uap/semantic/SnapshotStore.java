@@ -81,13 +81,16 @@ final class SnapshotStore {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));
     }
     static String inputDigest(Map<String,Object> input)throws Exception{
-        if(!input.containsKey("datasetTrig"))return digest(Json.string(input,"turtle")+"\u0000"+Json.string(input,"shapes"));
+        if(!input.containsKey("datasetTrig")&&!input.containsKey("sourceDocuments")&&!input.containsKey("validationPlan")&&!input.containsKey("aboxManifest"))return digest(Json.string(input,"turtle")+"\u0000"+Json.string(input,"shapes"));
         var selected=new LinkedHashMap<String,Object>();for(String key:List.of("turtle","shapes","datasetTrig","objectTurtle","validationProfile","resolvedOntologyManifest","queries","projection","asOf"))selected.put(key,input.get(key));
+        if(input.containsKey("sourceDocuments")){selected.put("sourceDocuments",input.get("sourceDocuments"));selected.put("turtle",Json.string(input,"turtle"));selected.put("shapes",Json.string(input,"shapes"));}
+        if(input.containsKey("aboxManifest"))selected.put("aboxManifest",input.get("aboxManifest"));
+        if(input.containsKey("validationPlan")){selected.put("validationPlan",input.get("validationPlan"));selected.put("turtle",Json.string(input,"turtle"));selected.put("shapes",Json.string(input,"shapes"));}
         return digest(Json.MAPPER.writeValueAsString(canonical(selected)));
     }
     static Map<String, Object> publicView(Map<String, Object> stored) {
         Map<String, Object> out = new LinkedHashMap<>(stored);
         out.put("integrity", integrity(stored));
-        out.remove("turtle"); out.remove("shapes"); out.remove("derivedTurtle");out.remove("datasetTrig");out.remove("objectTurtle");out.remove("queries");out.remove("projection");return out;
+        out.remove("turtle"); out.remove("shapes"); out.remove("derivedTurtle");out.remove("datasetTrig");out.remove("objectTurtle");out.remove("queries");out.remove("projection");out.remove("sourceDocuments");return out;
     }
 }

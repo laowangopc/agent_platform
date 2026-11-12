@@ -1,0 +1,1139 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------------< io.uap:core >-----------------------------
+[INFO] Building core 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 22 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 76 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/main/java/io/uap/core/SecurityConfiguration.java:[44,20] withObjectPostProcessor(org.springframework.security.config.annotation.ObjectPostProcessor<?>) in org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer has been deprecated and marked for removal
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/main/java/io/uap/core/SecurityConfiguration.java: /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/main/java/io/uap/core/SecurityConfiguration.java uses or overrides a deprecated API.
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/main/java/io/uap/core/SecurityConfiguration.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java: /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java uses unchecked or unsafe operations.
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.uap.core.OidcServiceAvailabilityTest
+13:04:59.291 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.uap.core.OidcServiceAvailabilityTest]: OidcServiceAvailabilityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:04:59.465 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.OidcServiceAvailabilityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:04:59.811+08:00  INFO 3979793 --- [           main] i.uap.core.OidcServiceAvailabilityTest   : Starting OidcServiceAvailabilityTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:04:59.812+08:00  INFO 3979793 --- [           main] i.uap.core.OidcServiceAvailabilityTest   : No active profile set, falling back to 1 default profile: "local"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/opt/yitong-uap/full/cache/m2/net/bytebuddy/byte-buddy-agent/1.15.11/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-12T13:05:01.827+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-12T13:05:02.001+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:oidc-availability user=SA
+2026-11-12T13:05:02.003+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-12T13:05:02.068+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:oidc-availability (H2 2.3)
+2026-11-12T13:05:02.077+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:02.109+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:02.112+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.021s)
+2026-11-12T13:05:02.119+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:02.153+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:02.166+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:02.191+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:02.202+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:02.208+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:02.214+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:02.221+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:02.230+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:02.237+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:02.245+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:02.261+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:02.265+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:02.270+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:02.280+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:02.286+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:02.290+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:02.294+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:02.297+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:02.302+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:02.309+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:02.315+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:02.329+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:02.339+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.066s)
+2026-11-12T13:05:03.370+08:00  INFO 3979793 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-12T13:05:03.370+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-12T13:05:03.371+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-12T13:05:03.396+08:00  INFO 3979793 --- [           main] i.uap.core.OidcServiceAvailabilityTest   : Started OidcServiceAvailabilityTest in 3.83 seconds (process running for 4.881)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.369 s -- in io.uap.core.OidcServiceAvailabilityTest
+[INFO] Running io.uap.core.WorkbenchBridgeTest
+2026-11-12T13:05:03.547+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.WorkbenchBridgeTest]: WorkbenchBridgeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:03.557+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.WorkbenchBridgeTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:03.594+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchBridgeTest          : Starting WorkbenchBridgeTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:03.595+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchBridgeTest          : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:03.818+08:00  INFO 3979793 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-12T13:05:03.819+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-12T13:05:03.819+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-12T13:05:03.824+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchBridgeTest          : Started WorkbenchBridgeTest in 0.263 seconds (process running for 5.309)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in io.uap.core.WorkbenchBridgeTest
+[INFO] Running io.uap.core.RuleGovernanceValidatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in io.uap.core.RuleGovernanceValidatorTest
+[INFO] Running io.uap.core.CoreIntegrationTest
+2026-11-12T13:05:04.278+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.CoreIntegrationTest]: CoreIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:04.280+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.CoreIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:04.301+08:00  INFO 3979793 --- [           main] io.uap.core.CoreIntegrationTest          : Starting CoreIntegrationTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:04.301+08:00  INFO 3979793 --- [           main] io.uap.core.CoreIntegrationTest          : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:04.545+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-12T13:05:04.548+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:core-tests user=SA
+2026-11-12T13:05:04.549+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-12T13:05:04.552+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:core-tests (H2 2.3)
+2026-11-12T13:05:04.553+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:04.562+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:04.563+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.007s)
+2026-11-12T13:05:04.564+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:04.570+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:04.575+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:04.585+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:04.592+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:04.595+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:04.598+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:04.603+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:04.608+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:04.612+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:04.617+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:04.628+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:04.631+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:04.634+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:04.639+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:04.644+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:04.647+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:04.650+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:04.652+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:04.656+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:04.659+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:04.663+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:04.668+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:04.672+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.037s)
+2026-11-12T13:05:04.931+08:00  INFO 3979793 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-12T13:05:04.931+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-12T13:05:04.932+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-12T13:05:04.939+08:00  INFO 3979793 --- [           main] io.uap.core.CoreIntegrationTest          : Started CoreIntegrationTest in 0.657 seconds (process running for 6.424)
+2026-11-12T13:05:05.620+08:00  INFO 3979793 --- [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 659 ms
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.266 s -- in io.uap.core.CoreIntegrationTest
+[INFO] Running io.uap.core.PageDefinitionValidatorTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in io.uap.core.PageDefinitionValidatorTest
+[INFO] Running io.uap.core.CustomerChangeControlTest
+2026-11-12T13:05:06.552+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.CustomerChangeControlTest]: CustomerChangeControlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:06.553+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.CustomerChangeControlTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:06.573+08:00  INFO 3979793 --- [           main] io.uap.core.CustomerChangeControlTest    : Starting CustomerChangeControlTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:06.573+08:00  INFO 3979793 --- [           main] io.uap.core.CustomerChangeControlTest    : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:06.729+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-12T13:05:06.731+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:change-control user=SA
+2026-11-12T13:05:06.732+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-12T13:05:06.733+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:change-control (H2 2.3)
+2026-11-12T13:05:06.734+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:06.739+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:06.739+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.004s)
+2026-11-12T13:05:06.740+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:06.743+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:06.744+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:06.749+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:06.753+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:06.755+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:06.757+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:06.760+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:06.763+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:06.766+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:06.770+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:06.776+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:06.778+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:06.780+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:06.784+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:06.787+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:06.789+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:06.791+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:06.793+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:06.795+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:06.798+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:06.801+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:06.804+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:06.807+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.018s)
+2026-11-12T13:05:06.958+08:00  INFO 3979793 --- [           main] io.uap.core.CustomerChangeControlTest    : Started CustomerChangeControlTest in 0.401 seconds (process running for 8.442)
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.663 s -- in io.uap.core.CustomerChangeControlTest
+[INFO] Running io.uap.core.NumericTurtleLexicalTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in io.uap.core.NumericTurtleLexicalTest
+[INFO] Running io.uap.core.HarnessSessionTest
+2026-11-12T13:05:07.350+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.HarnessSessionTest]: HarnessSessionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:07.351+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.HarnessSessionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:07.365+08:00  INFO 3979793 --- [           main] io.uap.core.HarnessSessionTest           : Starting HarnessSessionTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:07.366+08:00  INFO 3979793 --- [           main] io.uap.core.HarnessSessionTest           : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:07.527+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-11-12T13:05:07.529+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:harness-session-tests user=SA
+2026-11-12T13:05:07.530+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-11-12T13:05:07.531+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:harness-session-tests (H2 2.3)
+2026-11-12T13:05:07.532+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:07.537+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:07.538+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.004s)
+2026-11-12T13:05:07.538+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:07.541+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:07.543+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:07.548+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:07.552+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:07.553+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:07.556+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:07.558+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:07.561+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:07.564+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:07.567+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:07.573+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:07.574+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:07.576+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:07.579+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:07.582+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:07.584+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:07.586+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:07.588+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:07.590+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:07.593+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:07.596+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:07.599+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:07.601+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.016s)
+2026-11-12T13:05:07.775+08:00  INFO 3979793 --- [           main] io.uap.core.HarnessSessionTest           : Started HarnessSessionTest in 0.422 seconds (process running for 9.26)
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.982 s -- in io.uap.core.HarnessSessionTest
+[INFO] Running io.uap.core.BankSourceBindingTest
+2026-11-12T13:05:08.335+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.BankSourceBindingTest]: BankSourceBindingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:08.340+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.BankSourceBindingTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:08.363+08:00  INFO 3979793 --- [           main] io.uap.core.BankSourceBindingTest        : Starting BankSourceBindingTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:08.364+08:00  INFO 3979793 --- [           main] io.uap.core.BankSourceBindingTest        : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:08.515+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-11-12T13:05:08.517+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn40: url=jdbc:h2:mem:bank-source-binding user=SA
+2026-11-12T13:05:08.517+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-11-12T13:05:08.518+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:bank-source-binding (H2 2.3)
+2026-11-12T13:05:08.519+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:08.523+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:08.523+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.003s)
+2026-11-12T13:05:08.523+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:08.526+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:08.528+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:08.531+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:08.534+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:08.536+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:08.538+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:08.540+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:08.542+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:08.544+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:08.547+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:08.552+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:08.554+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:08.556+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:08.559+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:08.562+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:08.563+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:08.565+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:08.566+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:08.569+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:08.572+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:08.574+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:08.577+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:08.579+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.016s)
+2026-11-12T13:05:08.751+08:00  INFO 3979793 --- [           main] io.uap.core.BankSourceBindingTest        : Started BankSourceBindingTest in 0.408 seconds (process running for 10.236)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.431 s -- in io.uap.core.BankSourceBindingTest
+[INFO] Running io.uap.core.LocalIssuerBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.uap.core.LocalIssuerBoundaryTest
+[INFO] Running io.uap.core.SourceAndQueueTest
+2026-11-12T13:05:08.771+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.SourceAndQueueTest]: SourceAndQueueTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:08.772+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.SourceAndQueueTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:08.787+08:00  INFO 3979793 --- [           main] io.uap.core.SourceAndQueueTest           : Starting SourceAndQueueTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:08.787+08:00  INFO 3979793 --- [           main] io.uap.core.SourceAndQueueTest           : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:08.928+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-11-12T13:05:08.929+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection conn50: url=jdbc:h2:mem:source-queue user=SA
+2026-11-12T13:05:08.930+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-11-12T13:05:08.931+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:source-queue (H2 2.3)
+2026-11-12T13:05:08.931+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:08.935+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:08.935+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.003s)
+2026-11-12T13:05:08.936+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:08.939+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:08.940+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:08.944+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:08.948+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:08.949+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:08.951+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:08.953+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:08.956+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:08.958+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:08.960+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:08.972+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:08.974+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:08.975+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:08.978+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:08.981+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:08.982+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:08.984+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:08.985+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:08.987+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:08.989+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:08.992+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:08.994+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:08.997+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.019s)
+2026-11-12T13:05:09.145+08:00  INFO 3979793 --- [           main] io.uap.core.SourceAndQueueTest           : Started SourceAndQueueTest in 0.37 seconds (process running for 10.63)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in io.uap.core.SourceAndQueueTest
+[INFO] Running io.uap.core.BankingServiceTest
+2026-11-12T13:05:09.190+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.BankingServiceTest]: BankingServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:09.191+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.BankingServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:09.205+08:00  INFO 3979793 --- [           main] io.uap.core.BankingServiceTest           : Starting BankingServiceTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:09.205+08:00  INFO 3979793 --- [           main] io.uap.core.BankingServiceTest           : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:09.364+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-11-12T13:05:09.366+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection conn60: url=jdbc:h2:mem:banking-session user=SA
+2026-11-12T13:05:09.366+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-11-12T13:05:09.367+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:banking-session (H2 2.3)
+2026-11-12T13:05:09.368+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:09.373+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:09.374+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.005s)
+2026-11-12T13:05:09.375+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:09.377+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:09.378+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:09.382+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:09.386+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:09.388+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:09.390+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:09.393+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:09.396+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:09.399+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:09.401+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:09.407+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:09.408+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:09.409+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:09.413+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:09.416+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:09.418+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:09.419+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:09.420+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:09.422+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:09.424+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:09.426+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:09.428+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:09.430+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.013s)
+2026-11-12T13:05:09.570+08:00  INFO 3979793 --- [           main] io.uap.core.BankingServiceTest           : Started BankingServiceTest in 0.377 seconds (process running for 11.055)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.400 s -- in io.uap.core.BankingServiceTest
+[INFO] Running io.uap.core.OntologyBundleLifecycleTest
+2026-11-12T13:05:09.591+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.OntologyBundleLifecycleTest]: OntologyBundleLifecycleTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:09.592+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.OntologyBundleLifecycleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:09.604+08:00  INFO 3979793 --- [           main] i.uap.core.OntologyBundleLifecycleTest   : Starting OntologyBundleLifecycleTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:09.604+08:00  INFO 3979793 --- [           main] i.uap.core.OntologyBundleLifecycleTest   : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:09.783+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-11-12T13:05:09.785+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection conn70: url=jdbc:h2:mem:ontology-lifecycle user=SA
+2026-11-12T13:05:09.786+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-11-12T13:05:09.787+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:ontology-lifecycle (H2 2.3)
+2026-11-12T13:05:09.788+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:09.791+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:09.792+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.003s)
+2026-11-12T13:05:09.792+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:09.795+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:09.796+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:09.799+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:09.802+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:09.803+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:09.805+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:09.807+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:09.808+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:09.810+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:09.812+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:09.817+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:09.818+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:09.820+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:09.822+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:09.825+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:09.826+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:09.828+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:09.830+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:09.831+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:09.833+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:09.835+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:09.841+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:09.843+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.011s)
+2026-11-12T13:05:09.988+08:00  INFO 3979793 --- [           main] i.uap.core.OntologyBundleLifecycleTest   : Started OntologyBundleLifecycleTest in 0.394 seconds (process running for 11.473)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.467 s -- in io.uap.core.OntologyBundleLifecycleTest
+[INFO] Running io.uap.core.RunDiagnosticsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.uap.core.RunDiagnosticsTest
+[INFO] Running io.uap.core.EnvironmentHarnessRoutingTest
+2026-11-12T13:05:10.062+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.EnvironmentHarnessRoutingTest]: EnvironmentHarnessRoutingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:10.063+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.EnvironmentHarnessRoutingTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:10.079+08:00  INFO 3979793 --- [           main] i.u.core.EnvironmentHarnessRoutingTest   : Starting EnvironmentHarnessRoutingTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:10.079+08:00  INFO 3979793 --- [           main] i.u.core.EnvironmentHarnessRoutingTest   : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:10.224+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Starting...
+2026-11-12T13:05:10.226+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-9 - Added connection conn80: url=jdbc:h2:mem:environment-harness user=SA
+2026-11-12T13:05:10.227+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Start completed.
+2026-11-12T13:05:10.228+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:environment-harness (H2 2.3)
+2026-11-12T13:05:10.229+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:10.234+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:10.235+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.004s)
+2026-11-12T13:05:10.235+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:10.238+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:10.240+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:10.252+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:10.257+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:10.259+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:10.261+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:10.263+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:10.266+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:10.268+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:10.270+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:10.275+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:10.277+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:10.279+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:10.282+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:10.284+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:10.286+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:10.288+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:10.289+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:10.291+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:10.293+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:10.296+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:10.299+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:10.302+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.014s)
+2026-11-12T13:05:10.442+08:00  INFO 3979793 --- [           main] i.u.core.EnvironmentHarnessRoutingTest   : Started EnvironmentHarnessRoutingTest in 0.377 seconds (process running for 11.927)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.540 s -- in io.uap.core.EnvironmentHarnessRoutingTest
+[INFO] Running io.uap.core.AgentAssetLifecycleTest
+2026-11-12T13:05:10.603+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.AgentAssetLifecycleTest]: AgentAssetLifecycleTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:10.605+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.AgentAssetLifecycleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:10.619+08:00  INFO 3979793 --- [           main] io.uap.core.AgentAssetLifecycleTest      : Starting AgentAssetLifecycleTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:10.619+08:00  INFO 3979793 --- [           main] io.uap.core.AgentAssetLifecycleTest      : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:10.744+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Starting...
+2026-11-12T13:05:10.745+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-10 - Added connection conn90: url=jdbc:h2:mem:lifecycle-core-tests user=SA
+2026-11-12T13:05:10.745+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Start completed.
+2026-11-12T13:05:10.746+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:lifecycle-core-tests (H2 2.3)
+2026-11-12T13:05:10.747+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:10.750+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:10.750+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:10.751+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:10.753+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:10.754+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:10.756+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:10.758+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:10.760+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:10.761+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:10.763+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:10.765+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:10.766+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:10.776+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:10.783+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:10.784+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:10.786+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:10.789+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:10.791+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:10.793+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:10.794+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:10.796+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:10.798+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:10.801+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:10.804+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:10.806+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:10.808+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.012s)
+2026-11-12T13:05:10.988+08:00  INFO 3979793 --- [           main] io.uap.core.AgentAssetLifecycleTest      : Started AgentAssetLifecycleTest in 0.381 seconds (process running for 12.473)
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.644 s -- in io.uap.core.AgentAssetLifecycleTest
+[INFO] Running io.uap.core.ScheduleServiceTest
+2026-11-12T13:05:11.250+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.ScheduleServiceTest]: ScheduleServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:11.251+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.ScheduleServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:11.263+08:00  INFO 3979793 --- [           main] io.uap.core.ScheduleServiceTest          : Starting ScheduleServiceTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:11.263+08:00  INFO 3979793 --- [           main] io.uap.core.ScheduleServiceTest          : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:11.451+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Starting...
+2026-11-12T13:05:11.452+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-11 - Added connection conn100: url=jdbc:h2:mem:schedule-admission user=SA
+2026-11-12T13:05:11.452+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Start completed.
+2026-11-12T13:05:11.453+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:schedule-admission (H2 2.3)
+2026-11-12T13:05:11.454+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:11.457+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:11.457+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:11.458+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:11.460+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:11.461+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:11.464+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:11.466+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:11.467+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:11.469+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:11.470+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:11.472+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:11.474+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:11.476+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:11.480+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:11.481+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:11.482+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:11.485+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:11.486+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:11.488+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:11.489+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:11.490+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:11.492+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:11.493+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:11.495+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:11.497+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:11.500+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.009s)
+2026-11-12T13:05:11.668+08:00  INFO 3979793 --- [           main] io.uap.core.ScheduleServiceTest          : Started ScheduleServiceTest in 0.415 seconds (process running for 13.153)
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.558 s -- in io.uap.core.ScheduleServiceTest
+[INFO] Running io.uap.core.ControlGateServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in io.uap.core.ControlGateServiceTest
+[INFO] Running io.uap.core.CoreExtensionsIntegrationTest
+2026-11-12T13:05:11.816+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.CoreExtensionsIntegrationTest]: CoreExtensionsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:11.817+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.CoreExtensionsIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:11.829+08:00  INFO 3979793 --- [           main] i.u.core.CoreExtensionsIntegrationTest   : Starting CoreExtensionsIntegrationTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:11.829+08:00  INFO 3979793 --- [           main] i.u.core.CoreExtensionsIntegrationTest   : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:11.959+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Starting...
+2026-11-12T13:05:11.960+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-12 - Added connection conn110: url=jdbc:h2:mem:core-extension-tests user=SA
+2026-11-12T13:05:11.960+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Start completed.
+2026-11-12T13:05:11.965+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:core-extension-tests (H2 2.3)
+2026-11-12T13:05:11.966+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:11.969+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:11.970+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.003s)
+2026-11-12T13:05:11.970+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:11.972+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:11.973+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:11.976+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:11.984+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:11.985+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:11.986+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:11.988+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:11.990+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:11.992+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:11.994+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:12.000+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:12.001+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:12.002+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:12.005+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:12.006+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:12.008+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:12.009+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:12.010+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:12.011+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:12.012+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:12.014+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:12.015+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:12.016+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.007s)
+2026-11-12T13:05:12.133+08:00  INFO 3979793 --- [           main] i.u.core.CoreExtensionsIntegrationTest   : Started CoreExtensionsIntegrationTest in 0.314 seconds (process running for 13.618)
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.758 s -- in io.uap.core.CoreExtensionsIntegrationTest
+[INFO] Running io.uap.core.CollaborationIntegrationTest
+2026-11-12T13:05:12.575+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.CollaborationIntegrationTest]: CollaborationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:12.576+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.CollaborationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:12.589+08:00  INFO 3979793 --- [           main] i.uap.core.CollaborationIntegrationTest  : Starting CollaborationIntegrationTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:12.589+08:00  INFO 3979793 --- [           main] i.uap.core.CollaborationIntegrationTest  : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:12.721+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Starting...
+2026-11-12T13:05:12.730+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-13 - Added connection conn120: url=jdbc:h2:mem:collaboration user=SA
+2026-11-12T13:05:12.730+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Start completed.
+2026-11-12T13:05:12.731+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:collaboration (H2 2.3)
+2026-11-12T13:05:12.732+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:12.735+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:12.735+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:12.735+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:12.738+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:12.738+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:12.741+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:12.742+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:12.743+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:12.745+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:12.746+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:12.747+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:12.749+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:12.750+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:12.754+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:12.755+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:12.756+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:12.758+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:12.759+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:12.760+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:12.761+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:12.762+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:12.763+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:12.764+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:12.766+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:12.767+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:12.768+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.005s)
+2026-11-12T13:05:12.897+08:00  INFO 3979793 --- [           main] i.uap.core.CollaborationIntegrationTest  : Started CollaborationIntegrationTest in 0.318 seconds (process running for 14.382)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.361 s -- in io.uap.core.CollaborationIntegrationTest
+[INFO] Running io.uap.core.WorkbenchWireTest
+2026-11-12T13:05:12.938+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.WorkbenchWireTest]: WorkbenchWireTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:12.939+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.WorkbenchWireTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:12.975+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchWireTest            : Starting WorkbenchWireTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:12.975+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchWireTest            : The following 1 profile is active: "local"
+2026-11-12T13:05:13.214+08:00  INFO 3979793 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-12T13:05:13.225+08:00  INFO 3979793 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-12T13:05:13.225+08:00  INFO 3979793 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-12T13:05:13.261+08:00  INFO 3979793 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-12T13:05:13.261+08:00  INFO 3979793 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 284 ms
+2026-11-12T13:05:13.316+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Starting...
+2026-11-12T13:05:13.318+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-14 - Added connection conn130: url=jdbc:h2:mem:workbench-wire user=SA
+2026-11-12T13:05:13.318+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Start completed.
+2026-11-12T13:05:13.320+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:workbench-wire (H2 2.3)
+2026-11-12T13:05:13.321+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:13.327+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:13.327+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.004s)
+2026-11-12T13:05:13.328+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:13.331+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:13.332+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:13.335+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:13.337+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:13.338+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:13.339+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:13.341+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:13.342+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:13.344+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:13.345+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:13.349+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:13.350+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:13.351+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:13.353+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:13.355+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:13.356+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:13.357+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:13.358+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:13.359+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:13.360+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:13.362+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:13.363+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:13.365+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.005s)
+2026-11-12T13:05:13.499+08:00  INFO 3979793 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41139 (http) with context path '/'
+2026-11-12T13:05:13.502+08:00  INFO 3979793 --- [           main] io.uap.core.WorkbenchWireTest            : Started WorkbenchWireTest in 0.552 seconds (process running for 14.987)
+2026-11-12T13:05:13.551+08:00  INFO 3979793 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-12T13:05:13.551+08:00  INFO 3979793 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-12T13:05:13.551+08:00  INFO 3979793 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.642 s -- in io.uap.core.WorkbenchWireTest
+[INFO] Running io.uap.core.ObjectPolicyReplacementTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.uap.core.ObjectPolicyReplacementTest
+[INFO] Running io.uap.core.DomainAssemblyLifecycleTest
+2026-11-12T13:05:13.586+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.DomainAssemblyLifecycleTest]: DomainAssemblyLifecycleTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:13.587+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.DomainAssemblyLifecycleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:13.598+08:00  INFO 3979793 --- [           main] i.uap.core.DomainAssemblyLifecycleTest   : Starting DomainAssemblyLifecycleTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:13.598+08:00  INFO 3979793 --- [           main] i.uap.core.DomainAssemblyLifecycleTest   : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:13.738+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-15 - Starting...
+2026-11-12T13:05:13.739+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-15 - Added connection conn140: url=jdbc:h2:mem:domain-assembly user=SA
+2026-11-12T13:05:13.739+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-15 - Start completed.
+2026-11-12T13:05:13.740+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:domain-assembly (H2 2.3)
+2026-11-12T13:05:13.741+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:13.744+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:13.744+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:13.744+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:13.746+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:13.747+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:13.749+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:13.750+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:13.751+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:13.753+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:13.754+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:13.755+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:13.757+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:13.758+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:13.761+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:13.762+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:13.763+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:13.765+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:13.766+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:13.767+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:13.768+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:13.769+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:13.770+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:13.771+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:13.773+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:13.774+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:13.775+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.003s)
+2026-11-12T13:05:13.959+08:00  INFO 3979793 --- [           main] i.uap.core.DomainAssemblyLifecycleTest   : Started DomainAssemblyLifecycleTest in 0.37 seconds (process running for 15.444)
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.588 s -- in io.uap.core.DomainAssemblyLifecycleTest
+[INFO] Running io.uap.core.DataScaleIntegrationTest
+2026-11-12T13:05:14.175+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.DataScaleIntegrationTest]: DataScaleIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:14.176+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.DataScaleIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:14.187+08:00  INFO 3979793 --- [           main] io.uap.core.DataScaleIntegrationTest     : Starting DataScaleIntegrationTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:14.187+08:00  INFO 3979793 --- [           main] io.uap.core.DataScaleIntegrationTest     : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:14.300+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-16 - Starting...
+2026-11-12T13:05:14.301+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-16 - Added connection conn150: url=jdbc:h2:mem:data-scale user=SA
+2026-11-12T13:05:14.301+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-16 - Start completed.
+2026-11-12T13:05:14.303+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:data-scale (H2 2.3)
+2026-11-12T13:05:14.303+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:14.306+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:14.307+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:14.307+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:14.309+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:14.310+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:14.312+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:14.314+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:14.316+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:14.317+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:14.319+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:14.320+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:14.321+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:14.323+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:14.326+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:14.327+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:14.328+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:14.330+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:14.332+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:14.333+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:14.334+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:14.335+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:14.336+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:14.337+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:14.345+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:14.348+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:14.350+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.003s)
+2026-11-12T13:05:14.466+08:00  INFO 3979793 --- [           main] io.uap.core.DataScaleIntegrationTest     : Started DataScaleIntegrationTest in 0.289 seconds (process running for 15.951)
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.406 s -- in io.uap.core.DataScaleIntegrationTest
+[INFO] Running io.uap.core.AnalyticsQueryEngineTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in io.uap.core.AnalyticsQueryEngineTest
+[INFO] Running io.uap.core.ReasoningServiceTest
+2026-11-12T13:05:14.622+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.ReasoningServiceTest]: ReasoningServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:14.624+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.ReasoningServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:14.642+08:00  INFO 3979793 --- [           main] io.uap.core.ReasoningServiceTest         : Starting ReasoningServiceTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:14.642+08:00  INFO 3979793 --- [           main] io.uap.core.ReasoningServiceTest         : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:14.819+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-17 - Starting...
+2026-11-12T13:05:14.821+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-17 - Added connection conn160: url=jdbc:h2:mem:reasoning-evidence user=SA
+2026-11-12T13:05:14.821+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-17 - Start completed.
+2026-11-12T13:05:14.823+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:reasoning-evidence (H2 2.3)
+2026-11-12T13:05:14.823+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:14.827+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:14.827+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:14.827+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:14.830+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:14.831+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:14.833+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:14.835+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:14.836+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:14.837+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:14.838+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:14.840+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:14.841+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:14.842+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:14.846+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:14.848+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:14.849+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:14.851+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:14.852+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:14.853+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:14.854+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:14.855+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:14.856+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:14.857+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:14.859+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:14.860+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:14.861+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.004s)
+2026-11-12T13:05:14.985+08:00  INFO 3979793 --- [           main] io.uap.core.ReasoningServiceTest         : Started ReasoningServiceTest in 0.358 seconds (process running for 16.47)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.436 s -- in io.uap.core.ReasoningServiceTest
+[INFO] Running io.uap.core.DraftServiceTest
+2026-11-12T13:05:15.059+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.DraftServiceTest]: DraftServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:15.060+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.DraftServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:15.073+08:00  INFO 3979793 --- [           main] io.uap.core.DraftServiceTest             : Starting DraftServiceTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:15.073+08:00  INFO 3979793 --- [           main] io.uap.core.DraftServiceTest             : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:15.185+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-18 - Starting...
+2026-11-12T13:05:15.186+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-18 - Added connection conn170: url=jdbc:h2:mem:draft-tests user=SA
+2026-11-12T13:05:15.186+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-18 - Start completed.
+2026-11-12T13:05:15.187+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:draft-tests (H2 2.3)
+2026-11-12T13:05:15.187+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:15.190+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:15.190+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:15.191+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:15.192+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:15.193+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:15.195+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:15.196+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:15.197+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:15.198+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:15.200+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:15.201+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:15.202+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:15.203+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:15.206+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:15.207+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:15.208+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:15.210+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:15.211+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:15.212+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:15.213+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:15.214+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:15.215+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:15.216+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:15.217+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:15.219+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:15.220+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.002s)
+2026-11-12T13:05:15.325+08:00  INFO 3979793 --- [           main] io.uap.core.DraftServiceTest             : Started DraftServiceTest in 0.263 seconds (process running for 16.81)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.368 s -- in io.uap.core.DraftServiceTest
+[INFO] Running io.uap.core.AnalyticsServiceTest
+2026-11-12T13:05:15.429+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.AnalyticsServiceTest]: AnalyticsServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:15.431+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.AnalyticsServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:15.446+08:00  INFO 3979793 --- [           main] io.uap.core.AnalyticsServiceTest         : Starting AnalyticsServiceTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:15.447+08:00  INFO 3979793 --- [           main] io.uap.core.AnalyticsServiceTest         : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:15.606+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-19 - Starting...
+2026-11-12T13:05:15.608+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-19 - Added connection conn180: url=jdbc:h2:mem:analytics-tests user=SA
+2026-11-12T13:05:15.608+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-19 - Start completed.
+2026-11-12T13:05:15.610+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:analytics-tests (H2 2.3)
+2026-11-12T13:05:15.610+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:15.613+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:15.614+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:15.614+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:15.616+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:15.617+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:15.619+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:15.621+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:15.622+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:15.623+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:15.624+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:15.625+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:15.627+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:15.628+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:15.631+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:15.632+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:15.633+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:15.635+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:15.636+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:15.637+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:15.638+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:15.639+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:15.640+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:15.641+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:15.642+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:15.643+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:15.644+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.002s)
+2026-11-12T13:05:15.752+08:00  INFO 3979793 --- [           main] io.uap.core.AnalyticsServiceTest         : Started AnalyticsServiceTest in 0.319 seconds (process running for 17.237)
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.433 s -- in io.uap.core.AnalyticsServiceTest
+[INFO] Running io.uap.core.SemanticExchangeIntegrationTest
+2026-11-12T13:05:15.863+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.SemanticExchangeIntegrationTest]: SemanticExchangeIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:15.865+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.SemanticExchangeIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:15.883+08:00  INFO 3979793 --- [           main] i.u.c.SemanticExchangeIntegrationTest    : Starting SemanticExchangeIntegrationTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:15.883+08:00  INFO 3979793 --- [           main] i.u.c.SemanticExchangeIntegrationTest    : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:16.024+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-20 - Starting...
+2026-11-12T13:05:16.025+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-20 - Added connection conn190: url=jdbc:h2:mem:jsonld-exchange user=SA
+2026-11-12T13:05:16.025+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-20 - Start completed.
+2026-11-12T13:05:16.026+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:jsonld-exchange (H2 2.3)
+2026-11-12T13:05:16.026+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:16.029+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:16.029+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:16.029+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:16.030+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:16.031+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:16.033+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:16.034+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:16.035+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:16.036+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:16.037+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:16.039+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:16.040+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:16.041+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:16.044+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:16.045+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:16.045+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:16.047+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:16.048+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:16.049+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:16.050+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:16.051+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:16.051+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:16.053+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:16.054+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:16.055+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:16.056+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.002s)
+2026-11-12T13:05:16.162+08:00  INFO 3979793 --- [           main] i.u.c.SemanticExchangeIntegrationTest    : Started SemanticExchangeIntegrationTest in 0.295 seconds (process running for 17.647)
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.430 s -- in io.uap.core.SemanticExchangeIntegrationTest
+[INFO] Running io.uap.core.ObjectHttpPrecisionTest
+2026-11-12T13:05:16.294+08:00  INFO 3979793 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.uap.core.ObjectHttpPrecisionTest]: ObjectHttpPrecisionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-12T13:05:16.297+08:00  INFO 3979793 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.uap.core.CoreApplication for test class io.uap.core.ObjectHttpPrecisionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.6)
+
+2026-11-12T13:05:16.310+08:00  INFO 3979793 --- [           main] io.uap.core.ObjectHttpPrecisionTest      : Starting ObjectHttpPrecisionTest using Java 21.0.9 with PID 3979793 (started by root in /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core)
+2026-11-12T13:05:16.310+08:00  INFO 3979793 --- [           main] io.uap.core.ObjectHttpPrecisionTest      : No active profile set, falling back to 1 default profile: "local"
+2026-11-12T13:05:16.459+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-21 - Starting...
+2026-11-12T13:05:16.461+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-21 - Added connection conn200: url=jdbc:h2:mem:object-http-precision user=SA
+2026-11-12T13:05:16.461+08:00  INFO 3979793 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-21 - Start completed.
+2026-11-12T13:05:16.462+08:00  INFO 3979793 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:object-http-precision (H2 2.3)
+2026-11-12T13:05:16.463+08:00  WARN 3979793 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-11-12T13:05:16.466+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-12T13:05:16.466+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.002s)
+2026-11-12T13:05:16.466+08:00  INFO 3979793 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-12T13:05:16.469+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-12T13:05:16.470+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - initial core"
+2026-11-12T13:05:16.472+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - assets governance execution"
+2026-11-12T13:05:16.474+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - mapping object ownership"
+2026-11-12T13:05:16.475+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - tabular imports"
+2026-11-12T13:05:16.476+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - agent asset lifecycle"
+2026-11-12T13:05:16.478+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - harness sessions"
+2026-11-12T13:05:16.479+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - ontology bundles"
+2026-11-12T13:05:16.481+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - change requests"
+2026-11-12T13:05:16.483+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "15 - environment bindings"
+2026-11-12T13:05:16.487+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "16 - durable execution jobs"
+2026-11-12T13:05:16.488+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "17 - runtime safety"
+2026-11-12T13:05:16.489+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "18 - platform users"
+2026-11-12T13:05:16.491+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "19 - domain assembly"
+2026-11-12T13:05:16.492+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "20 - snapshot lookup indexes"
+2026-11-12T13:05:16.500+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "21 - semantic exchange"
+2026-11-12T13:05:16.502+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "22 - business task history index"
+2026-11-12T13:05:16.502+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "23 - business action commands"
+2026-11-12T13:05:16.503+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "24 - analytics"
+2026-11-12T13:05:16.505+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "25 - business schedules"
+2026-11-12T13:05:16.506+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "26 - project collaboration"
+2026-11-12T13:05:16.507+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "27 - data history retention"
+2026-11-12T13:05:16.508+08:00  INFO 3979793 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v27 (execution time 00:00.005s)
+2026-11-12T13:05:16.618+08:00  INFO 3979793 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-12T13:05:16.619+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-12T13:05:16.619+08:00  INFO 3979793 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-12T13:05:16.624+08:00  INFO 3979793 --- [           main] io.uap.core.ObjectHttpPrecisionTest      : Started ObjectHttpPrecisionTest in 0.325 seconds (process running for 18.109)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.399 s -- in io.uap.core.ObjectHttpPrecisionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 319, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 22 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java: /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java uses unchecked or unsafe operations.
+[INFO] /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/src/test/java/io/uap/core/SemanticExchangeIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ core ---
+[INFO] Skipping execution of surefire because it has already been run for this configuration
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ core ---
+[INFO] Building jar: /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/target/core-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.4.6:repackage (repackage) @ core ---
+[INFO] Replacing main artifact /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/target/core-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/core/target/core-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.173 s
+[INFO] Finished at: 2026-11-12T13:05:19+08:00
+[INFO] ------------------------------------------------------------------------

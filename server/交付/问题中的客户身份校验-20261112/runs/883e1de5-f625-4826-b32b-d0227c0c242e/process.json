@@ -1,0 +1,383 @@
+{
+  "run": {
+    "id": "883e1de5-f625-4826-b32b-d0227c0c242e",
+    "status": "COMPLETED",
+    "createdAt": "2026-11-12T08:21:47.199562595Z",
+    "updatedAt": "2026-11-12T08:22:31.224393400Z",
+    "artifactId": "1c43a2d6-4afb-41e5-8caa-8eda8ef93557",
+    "version": "1.2.1",
+    "sourceMode": "mixed",
+    "summary": "已按更新后的条件执行 recommend-products Skill，最终状态为 RECOMMENDED（推荐）。平台工具结果给出 3 个银行理财产品，排序为：第 1 名 product_id PN19000100_A（产品份额 PN19000100_A，score 69）；第 2 名 product_id PNHY240370_C（产品份额 PNHY240370_C，score 69）；第 3 名 product_id PNHY250098_B（产品份额 PNHY250098_B，score 69）。三者的评分构成相同：document_available 贡献 15（weight 15，value 1），risk_headroom 贡献 4（weight 2，value 2）。本次候选数为 candidateCount 50，已确认 confirmedCount 3，未确认 unknownCount 5，candidateScopeComplete 为 false。工具结果明确 businessApproval 为 false，即未办理购买或贷款审批。上述排序和分值均直接取自工具输出，未做调整或重算。",
+    "modelUsed": true,
+    "errorCode": "",
+    "decision": {
+      "state": "RECOMMENDED",
+      "candidateCount": 50,
+      "confirmedCount": 3,
+      "unknownCount": 5,
+      "candidateScopeComplete": false,
+      "businessApproval": false,
+      "missingQuestions": [
+        "适用产品等级不高于客户能力"
+      ],
+      "product_indices": [
+        {
+          "dedupeKey": "Z7002421000054",
+          "kind": "bank_wealth",
+          "product_id": "PN19000100_A",
+          "product_share_id": "PN19000100_A",
+          "rank": 1,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ]
+        },
+        {
+          "dedupeKey": "Z7002424000322",
+          "kind": "bank_wealth",
+          "product_id": "PNHY240370_C",
+          "product_share_id": "PNHY240370_C",
+          "rank": 2,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ]
+        },
+        {
+          "dedupeKey": "Z7002425000082",
+          "kind": "bank_wealth",
+          "product_id": "PNHY250098_B",
+          "product_share_id": "PNHY250098_B",
+          "rank": 3,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ]
+        }
+      ],
+      "recommendations": [
+        {
+          "dedupeKey": "Z7002421000054",
+          "kind": "bank_wealth",
+          "product_id": "PN19000100_A",
+          "product_share_id": "PN19000100_A",
+          "rank": 1,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ],
+          "name": "徽银理财徽安活期化净值型理财产品190001"
+        },
+        {
+          "dedupeKey": "Z7002424000322",
+          "kind": "bank_wealth",
+          "product_id": "PNHY240370_C",
+          "product_share_id": "PNHY240370_C",
+          "rank": 2,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ],
+          "name": "（准高净值客户专属）徽安现金管理类理财产品32号"
+        },
+        {
+          "dedupeKey": "Z7002425000082",
+          "kind": "bank_wealth",
+          "product_id": "PNHY250098_B",
+          "product_share_id": "PNHY250098_B",
+          "rank": 3,
+          "score": "69",
+          "scoreComponents": [
+            {
+              "contribution": "15",
+              "metric": "document_available",
+              "missingPolicy": "zero",
+              "value": "1",
+              "weight": "15"
+            },
+            {
+              "contribution": "4",
+              "metric": "risk_headroom",
+              "missingPolicy": "zero",
+              "value": "2",
+              "weight": "2"
+            }
+          ],
+          "name": "（手机银行新客专属，夜市理财）徽安现金管理类理财产品40号_B"
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "seq": 443,
+      "type": "started",
+      "node": "runtime",
+      "createdAt": "2026-11-12T08:21:49.362708+00:00",
+      "data": {}
+    },
+    {
+      "seq": 444,
+      "type": "plan",
+      "node": "plan",
+      "createdAt": "2026-11-12T08:21:51.325518+00:00",
+      "data": {
+        "step": 1,
+        "action": "skill",
+        "skillId": "recommend-products"
+      }
+    },
+    {
+      "seq": 445,
+      "type": "tool-started",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:21:51.381791+00:00",
+      "data": {
+        "capabilityId": "bank.recommend.prepare",
+        "effect": "read",
+        "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5"
+      }
+    },
+    {
+      "seq": 446,
+      "type": "tool-completed",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:18.490009+00:00",
+      "data": {
+        "capabilityId": "bank.recommend.prepare"
+      }
+    },
+    {
+      "seq": 447,
+      "type": "tool-started",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:18.541548+00:00",
+      "data": {
+        "capabilityId": "semantic.shacl.validate",
+        "effect": "read",
+        "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5"
+      }
+    },
+    {
+      "seq": 448,
+      "type": "tool-completed",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:22.053046+00:00",
+      "data": {
+        "capabilityId": "semantic.shacl.validate"
+      }
+    },
+    {
+      "seq": 449,
+      "type": "tool-started",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:22.101960+00:00",
+      "data": {
+        "capabilityId": "strategy.rank",
+        "effect": "read",
+        "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5"
+      }
+    },
+    {
+      "seq": 450,
+      "type": "tool-completed",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:22.614051+00:00",
+      "data": {
+        "capabilityId": "strategy.rank"
+      }
+    },
+    {
+      "seq": 451,
+      "type": "tool-started",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:22.659965+00:00",
+      "data": {
+        "capabilityId": "recommendation.deliver",
+        "effect": "read",
+        "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5"
+      }
+    },
+    {
+      "seq": 452,
+      "type": "tool-completed",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:23.976451+00:00",
+      "data": {
+        "capabilityId": "recommendation.deliver"
+      }
+    },
+    {
+      "seq": 453,
+      "type": "skill-completed",
+      "node": "tool",
+      "createdAt": "2026-11-12T08:22:24.012609+00:00",
+      "data": {
+        "skillId": "recommend-products",
+        "outputDigest": "a2f1e49ed9472a8549a6f37ca463acefc667d649a46af92428116a1fa36cc955"
+      }
+    },
+    {
+      "seq": 454,
+      "type": "plan",
+      "node": "plan",
+      "createdAt": "2026-11-12T08:22:24.286290+00:00",
+      "data": {
+        "step": 2,
+        "action": "finish",
+        "skillId": ""
+      }
+    },
+    {
+      "seq": 455,
+      "type": "completed",
+      "node": "respond",
+      "createdAt": "2026-11-12T08:22:27.993091+00:00",
+      "data": {
+        "resultDigest": "69a9d938b0d22cdccebfb0d9e8086014c5fa099957f4079becb2feec887cef6d",
+        "artifactDigest": "6f04361f72e68a8bd8f145addc40e5fb18803bbce83a749ae8ca8a8f4ed2035a"
+      }
+    }
+  ],
+  "nextCursor": 455,
+  "steps": [
+    {
+      "capabilityId": "bank.recommend.prepare",
+      "status": "COMPLETED",
+      "effect": "read",
+      "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5",
+      "replayedReceipt": false,
+      "state": "RECOMMENDED",
+      "candidateCount": 50,
+      "unknownCount": 5,
+      "receiptDigest": "b5abef53d43d9f1a1ee397fd9c0e1727ec42e02652ecb7a471e57d4a98de52e0"
+    },
+    {
+      "capabilityId": "semantic.shacl.validate",
+      "status": "COMPLETED",
+      "effect": "read",
+      "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5",
+      "replayedReceipt": false,
+      "checkedFocusCount": 22,
+      "shapeVersion": "1.0.0",
+      "shapeDigest": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944"
+    },
+    {
+      "capabilityId": "strategy.rank",
+      "status": "COMPLETED",
+      "effect": "read",
+      "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5",
+      "replayedReceipt": false
+    },
+    {
+      "capabilityId": "recommendation.deliver",
+      "status": "COMPLETED",
+      "effect": "read",
+      "argumentsDigest": "9937f6a756c123434748eb93df75888dbf37d16d48f6b2f4bbbb35f24cd262e5",
+      "replayedReceipt": false,
+      "state": "RECOMMENDED",
+      "candidateCount": 50,
+      "unknownCount": 5
+    }
+  ],
+  "skills": [
+    {
+      "skillId": "recommend-products",
+      "guidanceLoaded": true,
+      "guidanceDigest": "d46ed591ab841cfc1f7845d5370b7b3d1ce5c781319de7d1f51099d0e59c66dc",
+      "status": "COMPLETED"
+    }
+  ],
+  "models": [
+    {
+      "provider": "deepseek",
+      "providerResponseModel": "deepseek-flash",
+      "schema": "product_recommendation_intent",
+      "providerResponseId": "612812cf-5adf-4111-8dd9-b1319f9a0c90"
+    },
+    {
+      "provider": "deepseek",
+      "providerResponseModel": "deepseek-flash",
+      "schema": "harness_report_narrative",
+      "providerResponseId": "08b84bb6-45aa-4566-b3fc-891bfe7b7311"
+    }
+  ],
+  "ruleCounts": {
+    "A31": {
+      "TRUE": 50
+    },
+    "D12": {
+      "TRUE": 50
+    },
+    "D17": {
+      "TRUE": 22,
+      "UNKNOWN": 5,
+      "FALSE": 23
+    }
+  }
+}

@@ -338,7 +338,7 @@ class Store:
 
     @staticmethod
     def _protocol_identity(namespace, record_id, owner):
-        if namespace not in {'mcp_session', 'a2a_task', 'mcp', 'a2a', 'workspace_policy'} or any(
+        if namespace not in {'mcp_session', 'a2a_task', 'mcp', 'a2a', 'workspace_policy','plugin_request','harness_dispatch','harness_model','harness_tool'} or any(
                 not isinstance(value, str) or not value or len(value) > 512 for value in (record_id, owner)):
             raise MVPError('PROTOCOL_RECORD_INVALID', '协议会话标识不正确', 400)
 
@@ -565,6 +565,21 @@ class Store:
             return [self._asset(row) for row in self._db.execute(
                 "SELECT * FROM assets WHERE kind=? ORDER BY id,version DESC", (kind,)).fetchall()]
 
+    def asset_page_candidates(self, kinds, before=None, limit=50, latest=True):
+        """A bounded SQLite keyset read; legacy list contracts remain available."""
+        kinds=tuple(kinds)
+        if not kinds or len(kinds)>16 or type(limit) is not int or not 1<=limit<=100:
+            raise MVPError('INVALID_ASSET_PAGE','资源分页参数无效',400)
+        sql='SELECT rowid AS page_row,* FROM assets a WHERE kind IN ('+','.join('?' for _ in kinds)+')'
+        args=list(kinds)
+        if before is not None:
+            sql+=' AND rowid<?';args.append(int(before))
+        if latest:
+            sql+=' AND NOT EXISTS (SELECT 1 FROM assets newer WHERE newer.kind=a.kind AND newer.id=a.id AND newer.version>a.version)'
+        sql+=' ORDER BY rowid DESC LIMIT ?';args.append(limit)
+        with self._lock:
+            return [(row['page_row'],self._asset(row)) for row in self._db.execute(sql,args).fetchall()]
+
     def set_asset_status(self, kind, id, version, status):
         status = str(status).upper()
         if status not in {"DRAFT", "AVAILABLE", "ACTIVE", "ENABLED", "DISABLED", "INACTIVE", "ARCHIVED"}:
@@ -715,7 +730,7 @@ class Store:
         db.execute("UPDATE runs SET data=? WHERE id=?", (_dump(run), run["runId"]))
 
     def create_run(self, request: dict, binding: dict, owner: str, task_id=None,
-                   replay_of=None, mode="live"):
+                   replay_of=None, mode="live", idempotency=None):
         if mode not in {"live", "isolated", "replay", "debug", "TEST_ONLY", "test"}:
             raise MVPError("INVALID_EXECUTION_MODE", "执行模式无效")
         if not isinstance(request, dict) or not isinstance(binding, dict) or not owner:
@@ -752,9 +767,23 @@ class Store:
                "environment": request.get("environment", "unspecified"),
                "redaction": {"request": request_redaction, "binding": binding_redaction}}
         with self._transaction() as db:
+            if idempotency is not None:
+                request_id,request_digest=idempotency
+                self._protocol_identity('plugin_request',request_id,str(owner))
+                previous=db.execute("SELECT data FROM protocol_records WHERE namespace='plugin_request' AND owner=? AND id=?",(str(owner),request_id)).fetchone()
+                if previous:
+                    record=json.loads(previous['data'])
+                    if record['requestDigest']!=request_digest:raise MVPError('REQUEST_ID_CONFLICT','请求编号已用于不同输入或资产绑定',409)
+                    existing=self._run(db,record['runId'])
+                    # Only the newly created, still-empty directory belongs to this failed reservation.
+                    probe_root=run_dir.resolve();expected_root=(self.root/'runs').resolve()
+                    if probe_root.parent==expected_root and not any(output.iterdir()):output.rmdir();run_dir.rmdir()
+                    return existing
             if replay_of is not None:
                 self._run(db, replay_of)
             db.execute("INSERT INTO runs VALUES (?,?)", (run_id, _dump(run)))
+            if idempotency is not None:
+                db.execute("INSERT INTO protocol_records VALUES ('plugin_request',?,?,?,?)",(str(owner),request_id,_dump({'runId':run_id,'requestDigest':request_digest}),_now()))
             self._append_event(db, run, "run", "CREATED", {"mode": mode, "replayOf": replay_of})
         return run
 
@@ -956,6 +985,11 @@ class Store:
             return [json.loads(row["data"]) for row in self._db.execute(
                 "SELECT data FROM events WHERE run_id=? AND seq>? ORDER BY seq",
                 (run_id, int(after))).fetchall()]
+
+    def spans(self,run_id):
+        with self._lock:
+            self._run(self._db,run_id)
+            return [json.loads(r['data']) for r in self._db.execute('SELECT data FROM spans WHERE run_id=? ORDER BY rowid',(run_id,)).fetchall()]
 
     def start_span(self, run_id, stage, inputs: dict, parent_span_id=None,
                    call_id=None, caller_type="platform", implementation=None):

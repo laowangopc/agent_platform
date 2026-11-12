@@ -2,7 +2,6 @@
 from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
-import ensurepip
 import hashlib
 import io
 import json
@@ -251,6 +250,7 @@ def prepare():
                 if path.is_symlink() or getattr(path.lstat(),'st_file_attributes',0)&0x400: raise ValueError('Linked source input')
                 put('source/'+path.relative_to(PROJECT).as_posix(),path.read_bytes())
         for path in sorted((RUNTIME/'deployment-tools/wheelhouse').glob('*.whl')): put('wheelhouse/'+path.name,path.read_bytes())
+        import ensurepip
         pip_wheel=next((Path(ensurepip.__file__).parent/'_bundled').glob('pip-*.whl'))
         put('wheelhouse/'+pip_wheel.name,pip_wheel.read_bytes())
         release_record={'release':release,'sourceSha256':source['sourceSha256'],'host':HOST,

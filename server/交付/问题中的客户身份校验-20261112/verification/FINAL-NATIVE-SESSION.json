@@ -1,0 +1,48 @@
+{
+  "customerConfirmation": {
+    "clientRequestId": "40dd34db-badf-40d8-81b5-f2fde183545b",
+    "questionDigest": "4da54a702089402dc8e517f6f761be227f30f8da58ab4087496b2e22d946fa47",
+    "source": "QUESTION_EXPLICIT_ID"
+  },
+  "customerConfirmed": true,
+  "customerId": "P3401000002",
+  "id": "bank-21fb29482b158eb82557709cad898b83a4b4",
+  "intent": {
+    "amount": {
+      "amount_minor": 6000000,
+      "currency": "CNY",
+      "scale": 2
+    },
+    "cash_need_date": "2027-12-31",
+    "channel": "mobile",
+    "compares_actual_cost": false,
+    "entry": "user_initiated",
+    "external_share": false,
+    "new_assessment_requested": false,
+    "preference": "balanced",
+    "principal_requirement": "accept_fluctuation",
+    "purchase_stage": "initial",
+    "requires_redemption": false,
+    "stage": "consultation",
+    "uses_existing_lots": false,
+    "uses_fast_redemption": false,
+    "uses_professional_treatment": false
+  },
+  "lastRunId": "883e1de5-f625-4826-b32b-d0227c0c242e",
+  "missingQuestions": [
+    "适用产品等级不高于客户能力"
+  ],
+  "mode": "wealth",
+  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+  "requiredFields": [
+    "customer_id",
+    "amount",
+    "purchase_stage",
+    "channel",
+    "stage",
+    "principal_requirement"
+  ],
+  "state": "RECOMMENDED",
+  "revision": 3,
+  "createdAt": "2026-11-12T08:18:45.387093235Z"
+}

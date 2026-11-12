@@ -1,0 +1,471 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/question-customer-identity-20261112",
+  "state": "COMPLETE_DEPLOYED_VERIFIED",
+  "createdAt": "2026-11-12T08:09:04.620536+00:00",
+  "scope": "User corrected real integration target identity: explicit customer ID in question verified against server grant, missing-ID preflight, continuous confirmed context, UI target display; no changes to external-bank-side owned files or bank service/customer permissions.",
+  "exclusiveFiles": [
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankQuestionIdentity.java",
+      "sha256": null,
+      "finalSha256": "f89164383d75533f05e2ad4e26e0218372a58955472893fda9701d6e7afe7fa8",
+      "finalBytes": 2437
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingService.java",
+      "sha256": "4fcade42f700d4bb4d4a5a74f57e37b02d3fd33e68886d472ab1de89f207cbfd",
+      "finalSha256": "ac47c2e50ec8434fef5c796e7863e4975bd25d4b8cb95eee58660115cdc72854",
+      "finalBytes": 10498
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+      "sha256": "f9366129717ded4e4c07ff064e97fcd978cf8eced5193af48677e192f045740b",
+      "finalSha256": "52699f02e4bd65f5384bad5bacc62440a9543be56104b5f31bca68e5ef287cfd",
+      "finalBytes": 21776
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+      "sha256": null,
+      "finalSha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f",
+      "finalBytes": 2478
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+      "sha256": "a63c8a1b5dbc8d4c42db270249ba6dbe01aecce180d23ddab9d785610808dfb5",
+      "finalSha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d",
+      "finalBytes": 4547
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+      "sha256": "a4ec10ca61c3e6b9c4d882155fb6ad7c8985ee4c8c3794fcdf325b194ca40db5",
+      "finalSha256": "84b41b3c348cd0c824177176a7dd051dcb0ad72dc4eac4758890f27ca2920414",
+      "finalBytes": 9936
+    },
+    {
+      "path": "platform/studio/src/AgentChatWorkspace.tsx",
+      "sha256": "d976c0ed60a8b8dee6e0bf6d76ec8c5c340cb533c136021eb57988f264b4d985",
+      "finalSha256": "c1717987b09db5ad3b755591b34c8190ae0618993c9d4ebefd7c181556c75acd",
+      "finalBytes": 20764
+    },
+    {
+      "path": "platform/studio/src/agentChatModel.ts",
+      "sha256": "5113771aaea7085139f2268ebb801142dbca711500852624eca2f69087a947bd",
+      "finalSha256": "5113771aaea7085139f2268ebb801142dbca711500852624eca2f69087a947bd",
+      "finalBytes": 2008
+    },
+    {
+      "path": "platform/studio/scripts/agent-chat.test.cjs",
+      "sha256": "beece4bc6092e3346b1bb06f8ebcbe75da72db2c153e024ac3af225d1879ff7d",
+      "finalSha256": "beece4bc6092e3346b1bb06f8ebcbe75da72db2c153e024ac3af225d1879ff7d",
+      "finalBytes": 1597
+    },
+    {
+      "path": "platform/studio/src/agent-chat.css",
+      "sha256": "7d8a07a28c400a5d15d7baad105d61995266afe900d8361b612f607f9e41ab27",
+      "finalSha256": "ede95d711a6d6b23d3fe04ee7e143727c83c09a51d1dd131811ac9ca9f0150d4",
+      "finalBytes": 8963
+    },
+    {
+      "path": "platform/studio/src/pageHelp.ts",
+      "sha256": "cae5a2f83e5fa2e3723b80292c9e41c70ea8a5c4c22e655252abefbd4f47bc8f",
+      "finalSha256": "01b09a8ff2ee5e9d98f4eaf6bf7282afe35e9efa16bacaf1e0ebb3f54557d868",
+      "finalBytes": 3674
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "c4fb0e88237a4d04e5dfb9af02447f1148c30452563d00f1346eab034064bf73",
+      "finalSha256": "d67b06b558391a695c06575e4845769573de39872be49ddb78b1852a24c87aae",
+      "finalBytes": 58410
+    },
+    {
+      "path": "platform/docs/manual-images/38-customer-identity.png",
+      "sha256": null,
+      "finalSha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c",
+      "finalBytes": 100341
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "sha256": "4984571aed5094ce2f1bac1a2219b6d71cdb546171cd940cc5b4452ddd26d35d",
+      "finalSha256": "85aa7b1eba20fb027f42b165f60f46bfca8d333ab7a4c62cdbfd769dac1bc4c0",
+      "finalBytes": 46572
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "3d8587dcfc2ac454c356354dc311a533e6bf8ddbef18e05690f72cbc1e0a87b0",
+      "finalSha256": "dd9188d0e639a098a6397210325d66883a88b39abd25173f766457df1bf32a55",
+      "finalBytes": 2159083
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "993a7fbae4e274b4171985f7c691b3acdcac2fdd169f416c5c0d481113faf3f5",
+      "finalSha256": "417038da36bbd8fc1d713c624ff1875f309fd3fae7ebe4a11ce735f02d7678d3",
+      "finalBytes": 611
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "f786bdab3062152d39cde2020ccf92858dd4edea6c028c1b32f3a6ffb28da45f",
+      "finalSha256": "6d88fbd9e89fbae1ca6a16f6ba7c011fac6f86c2bb446121324a92b9d630b5ea",
+      "finalBytes": 121901
+    },
+    {
+      "path": "tools/question_identity_delivery.py",
+      "sha256": null,
+      "finalSha256": "ad2bb46bfd1e01abfce85bf3050e48ae9afc13604559b53a1a6a69c45f150b59",
+      "finalBytes": 9629
+    },
+    {
+      "path": "server/问题中的客户身份校验-20261112.md",
+      "sha256": null,
+      "finalSha256": "c96006fca818fecafe359f5253a9e8df003952754f120641a2a43c78fb9e5abb",
+      "finalBytes": 7799
+    },
+    {
+      "path": "server/交付/问题中的客户身份校验-20261112",
+      "sha256": null,
+      "finalFiles": [
+        {
+          "path": "FINAL-HANDOFF.json",
+          "sha256": "3a78648fa814f403ded636a586e2a031b6bdf9916cf74869ac37e140a90b9c9d",
+          "bytes": 11451
+        },
+        {
+          "path": "MANIFEST.json",
+          "sha256": "7d80d433df24ee69bcd5e2dcbbdb1a1254a5fbeea4a30be715b5783606a7991e",
+          "bytes": 12308
+        },
+        {
+          "path": "PUBLICATION-RECEIPT.json",
+          "sha256": "b4097bccb6edc86000dcab19d7aa08aed5656d8d5eb2ce988ff52bd629d13ae8",
+          "bytes": 915
+        },
+        {
+          "path": "README.md",
+          "sha256": "c96006fca818fecafe359f5253a9e8df003952754f120641a2a43c78fb9e5abb",
+          "bytes": 7799
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/banking-result.json",
+          "sha256": "81d67f48a655bc4fe075ae9d6afe1d40d05259542f0e56020a60eebb1fdb0a85",
+          "bytes": 4715455
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/evidence.json",
+          "sha256": "c791be7661734747337f2cdab5d8e7fbed1718baf80df6c2089b8fb21ac60bf3",
+          "bytes": 10335414
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-evidence.http.json",
+          "sha256": "d741c45bb3a949c8b94ccc09dbd88b2dce44d9fc8118a9a3e3601f31b3fe8611",
+          "bytes": 6169069
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-report.http.html",
+          "sha256": "6f04361f72e68a8bd8f145addc40e5fb18803bbce83a749ae8ca8a8f4ed2035a",
+          "bytes": 2431
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-run.json",
+          "sha256": "7aca95f6d1d89071977643d891aada32b4441887a45fe68dfdfc153f4c0e43f7",
+          "bytes": 10720083
+        },
+        {
+          "path": "runs/883e1de5-f625-4826-b32b-d0227c0c242e/process.json",
+          "sha256": "9a7d6fdd206ebf2508f145feadf763beece0bb4d888e49104d03c04c72c49386",
+          "bytes": 11918
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/banking-result.json",
+          "sha256": "e88d93de61029cc756e547c5699356665cd74f11049fe8f1a146e843e9eace57",
+          "bytes": 4698080
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/evidence.json",
+          "sha256": "17a9bd070402cab7776fa3b7e57634c515ab4b9d62d4126f5e114a16d59ec61b",
+          "bytes": 10297586
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-evidence.http.json",
+          "sha256": "f92f723d7135b6e8917a0048c4f71dceed06dc4a3587c059b4def0c1d22318a2",
+          "bytes": 6145702
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-report.http.html",
+          "sha256": "0221006f0c292e9aeec47b793687530cad710ec063d22017fc8fe6022850801c",
+          "bytes": 2764
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-run.json",
+          "sha256": "62972d761f5bd590b749b54ac3e195c8dfeceee251d6bed5f7fdfc4f35a0a306",
+          "bytes": 10681989
+        },
+        {
+          "path": "runs/b3716530-6249-4878-b5b2-f49a550f3c2a/process.json",
+          "sha256": "48ce315be53f44b45722fb85758b67954fa91c8a29e75c0a17dbd17ee2282429",
+          "bytes": 12259
+        },
+        {
+          "path": "screenshots/final-customer-context.png",
+          "sha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c",
+          "bytes": 100341
+        },
+        {
+          "path": "screenshots/missing-customer-id.png",
+          "sha256": "e79bc2b66e94393430b950631841d252936a7b315d6d7b7957c5d547d82e96b9",
+          "bytes": 63672
+        },
+        {
+          "path": "screenshots/mobile-customer-context.png",
+          "sha256": "82bfe94725570dc28592b0094d661a3d52628ad38a0e224a7c6003123f49392f",
+          "bytes": 39732
+        },
+        {
+          "path": "source/platform/core/src/main/java/io/uap/core/BankingService.java",
+          "sha256": "ac47c2e50ec8434fef5c796e7863e4975bd25d4b8cb95eee58660115cdc72854",
+          "bytes": 10498
+        },
+        {
+          "path": "source/platform/core/src/main/java/io/uap/core/BankQuestionIdentity.java",
+          "sha256": "f89164383d75533f05e2ad4e26e0218372a58955472893fda9701d6e7afe7fa8",
+          "bytes": 2437
+        },
+        {
+          "path": "source/platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+          "sha256": "52699f02e4bd65f5384bad5bacc62440a9543be56104b5f31bca68e5ef287cfd",
+          "bytes": 21776
+        },
+        {
+          "path": "source/platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+          "sha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d",
+          "bytes": 4547
+        },
+        {
+          "path": "source/platform/core/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+          "sha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f",
+          "bytes": 2478
+        },
+        {
+          "path": "source/platform/core/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+          "sha256": "84b41b3c348cd0c824177176a7dd051dcb0ad72dc4eac4758890f27ca2920414",
+          "bytes": 9936
+        },
+        {
+          "path": "source/platform/docs/manual-downloads/manual.pdf",
+          "sha256": "dd9188d0e639a098a6397210325d66883a88b39abd25173f766457df1bf32a55",
+          "bytes": 2159083
+        },
+        {
+          "path": "source/platform/docs/manual-downloads/pdf-manifest.json",
+          "sha256": "417038da36bbd8fc1d713c624ff1875f309fd3fae7ebe4a11ce735f02d7678d3",
+          "bytes": 611
+        },
+        {
+          "path": "source/platform/docs/manual-images/38-customer-identity.png",
+          "sha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c",
+          "bytes": 100341
+        },
+        {
+          "path": "source/platform/docs/manual-images/manifest.json",
+          "sha256": "85aa7b1eba20fb027f42b165f60f46bfca8d333ab7a4c62cdbfd769dac1bc4c0",
+          "bytes": 46572
+        },
+        {
+          "path": "source/platform/docs/操作手册-业务人员与平台管理员.md",
+          "sha256": "d67b06b558391a695c06575e4845769573de39872be49ddb78b1852a24c87aae",
+          "bytes": 58410
+        },
+        {
+          "path": "source/platform/studio/scripts/agent-chat.test.cjs",
+          "sha256": "beece4bc6092e3346b1bb06f8ebcbe75da72db2c153e024ac3af225d1879ff7d",
+          "bytes": 1597
+        },
+        {
+          "path": "source/platform/studio/src/agent-chat.css",
+          "sha256": "ede95d711a6d6b23d3fe04ee7e143727c83c09a51d1dd131811ac9ca9f0150d4",
+          "bytes": 8963
+        },
+        {
+          "path": "source/platform/studio/src/agentChatModel.ts",
+          "sha256": "5113771aaea7085139f2268ebb801142dbca711500852624eca2f69087a947bd",
+          "bytes": 2008
+        },
+        {
+          "path": "source/platform/studio/src/AgentChatWorkspace.tsx",
+          "sha256": "c1717987b09db5ad3b755591b34c8190ae0618993c9d4ebefd7c181556c75acd",
+          "bytes": 20764
+        },
+        {
+          "path": "source/platform/studio/src/pageHelp.ts",
+          "sha256": "01b09a8ff2ee5e9d98f4eaf6bf7282afe35e9efa16bacaf1e0ebb3f54557d868",
+          "bytes": 3674
+        },
+        {
+          "path": "source/server/问题中的客户身份校验-20261112.md",
+          "sha256": "c96006fca818fecafe359f5253a9e8df003952754f120641a2a43c78fb9e5abb",
+          "bytes": 7799
+        },
+        {
+          "path": "source/SOURCE-REVISION.json",
+          "sha256": "6d88fbd9e89fbae1ca6a16f6ba7c011fac6f86c2bb446121324a92b9d630b5ea",
+          "bytes": 121901
+        },
+        {
+          "path": "source/tools/question_identity_delivery.py",
+          "sha256": "ad2bb46bfd1e01abfce85bf3050e48ae9afc13604559b53a1a6a69c45f150b59",
+          "bytes": 9629
+        },
+        {
+          "path": "verification/ACTIVATION.json",
+          "sha256": "6c3e05298d6cb2f8c5f8b98359da426d9adf8dbca335e3c69143c39049222470",
+          "bytes": 797
+        },
+        {
+          "path": "verification/CORE-CURRENT.json",
+          "sha256": "a2286e0860fcb8e5ec63cedab33b92838b6f6a8dc58e600edbc6817991eae1ec",
+          "bytes": 2364
+        },
+        {
+          "path": "verification/CORE-REGRESSION.json",
+          "sha256": "c28825c950706b6cb64ee5ef920c7ca5d3c2b72835d1f559ab5dddcf8fda12b3",
+          "bytes": 484
+        },
+        {
+          "path": "verification/FINAL-BROWSER-READBACK-R2.json",
+          "sha256": "01d4b9b12b007b2f0ba12402ac017bd5ad27929342a47e228ba07f348a49c3f6",
+          "bytes": 920
+        },
+        {
+          "path": "verification/FINAL-BROWSER-READBACK.json",
+          "sha256": "03e10a1a929ce70305040c7654b6e867e13a1995dabb2be5067fc43dbe89bd64",
+          "bytes": 1142
+        },
+        {
+          "path": "verification/FINAL-LIVE-SESSION.json",
+          "sha256": "58068db6298c90addd6466531af366598c703a039fba1e96ba9932651f3c3a66",
+          "bytes": 17528
+        },
+        {
+          "path": "verification/FINAL-NATIVE-SESSION.json",
+          "sha256": "de77a87944f1272f48d0505afa086cd1d1623698fc811ea1d5df511d14d27641",
+          "bytes": 1418
+        },
+        {
+          "path": "verification/FINAL-RELEASE-SOURCE-MANIFEST.json",
+          "sha256": "5c65d5b7ff382282106b181e8f87fb0efa2a4ec13e427977af9734689b221fa1",
+          "bytes": 194893
+        },
+        {
+          "path": "verification/FULL-SOURCE-CLOUD-READBACK.json",
+          "sha256": "072b9f9f535114b7ec1e74ff3b164dff98ed8355ab7d9050e8e15ebbf110f596",
+          "bytes": 288
+        },
+        {
+          "path": "verification/IDENTITY-BOUNDARY-ACCEPTANCE.json",
+          "sha256": "455625249730d03b647a3a5bc74d2edcc22ec33bcdf07d532a40aa1535b24ae3",
+          "bytes": 1960
+        },
+        {
+          "path": "verification/INVALID-ID-ZERO-EXECUTION-PROOF.json",
+          "sha256": "b71fe2f8603bc659e46d583b66d700c0d98bd63d46a633288436a7fc01622538",
+          "bytes": 170
+        },
+        {
+          "path": "verification/LIVE-BROWSER-ACCEPTANCE.json",
+          "sha256": "e594d241f66e91c7fc780d1428b60fca090c5253c4e79a66df45da86b1a15e48",
+          "bytes": 863
+        },
+        {
+          "path": "verification/LIVE-BROWSER-RESUMED.json",
+          "sha256": "a747650108d121623e4fca8f567913f0e8bbe16f1ac2b180912f36dd1697f5f9",
+          "bytes": 902
+        },
+        {
+          "path": "verification/LIVE-CURRENT.json",
+          "sha256": "5169ddf479b179583fa9b6d773cd9cf71440e3dce7d426b337ce68d9e230a50a",
+          "bytes": 9827
+        },
+        {
+          "path": "verification/LIVE-EXECUTION-ACCEPTANCE.json",
+          "sha256": "c74b16a2e2e537bcfc5808978f5cf69e75c1ded182ad8d789602425180c42b4f",
+          "bytes": 2704
+        },
+        {
+          "path": "verification/MANUAL-ONLINE-ACCEPTANCE.json",
+          "sha256": "827e9a1d2db8654363e391b9777ffe97eb7cc2c9a8b5d38dd111df632432905c",
+          "bytes": 420
+        },
+        {
+          "path": "verification/manual-pdf-final.log",
+          "sha256": "3655c485d16e95ffd2bf906db21f3f383512674aa952154e0f1def1924411073",
+          "bytes": 578
+        },
+        {
+          "path": "verification/missing-id-preflight.json",
+          "sha256": "86987ba13e8582af489ba465472210e8306e8b80856fb6d79d633f76b0cb1f57",
+          "bytes": 1546
+        },
+        {
+          "path": "verification/ORIGINAL-HTTP-ARTIFACTS.json",
+          "sha256": "fd8c2b8d659fb1eb52bde53e299e05877a04145b8fc1fc6e89a61f36901bfa0b",
+          "bytes": 2055
+        },
+        {
+          "path": "verification/PER-RUN-CUSTOMER-BINDING.json",
+          "sha256": "ff580ae9d8792f048eac9bdfb0c4a5921e73c4498265329ce43167c3f6da2b72",
+          "bytes": 778
+        },
+        {
+          "path": "verification/RELEASE-SOURCE-REVISION.json",
+          "sha256": "3d1963029449542ae26704153ce2d58b371885afc33ccfa88c6ff706bc1955e3",
+          "bytes": 122072
+        },
+        {
+          "path": "verification/SERVICE-PROTECTION-FINAL.json",
+          "sha256": "77fb99968264ea939125fe1cae8ad2b0aa50adf64a075c2e556c6461223acd5e",
+          "bytes": 418
+        },
+        {
+          "path": "verification/SOURCE-VERIFY-FINAL.json",
+          "sha256": "a15e293b17e1e8ef19c1e106aa40836afa1a26fcf707a553728f803276b0c91d",
+          "bytes": 127755
+        },
+        {
+          "path": "verification/studio-build-sealed.log",
+          "sha256": "dbe160363a6c438a87e5b120c26746418713a9aa1d2b59f26cb10451bfacdc9e",
+          "bytes": 25787
+        },
+        {
+          "path": "verification/studio-test.log",
+          "sha256": "39f7b5ce3c83771fe21426acb0f8ab053ca4d0075d33fe7a2c9fc9f7c3eb8fa4",
+          "bytes": 16302
+        },
+        {
+          "path": "verification/tsc.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "verification-scripts/final-readback-r2.mjs",
+          "sha256": "8c91225ded37b31d4a1f85f845e66d68fe0206727006a0d496b06a1b13696805",
+          "bytes": 4567
+        },
+        {
+          "path": "verification-scripts/live-identity-browser.mjs",
+          "sha256": "805afd88c8f0cb6469c7992854a4c6af1672dd23b2680ca4c38777b0db4aa354",
+          "bytes": 5967
+        },
+        {
+          "path": "verification-scripts/resume-identity-browser.mjs",
+          "sha256": "62e0abad4d8c7b1e455b4c53d5d7c47721193307854f1cb9b006e7f2ec0b7e43",
+          "bytes": 5069
+        },
+        {
+          "path": "问题中的客户身份校验-20261112.zip",
+          "sha256": "001be169ebcf9a6893d25a3715fcdb1ce46f567f63dcbc2b00bd7588d97e6e04",
+          "bytes": 9165892
+        }
+      ]
+    }
+  ],
+  "completedAt": "2026-11-12T08:34:34.087804+00:00",
+  "deliveryReceipt": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\问题中的客户身份校验-20261112\\PUBLICATION-RECEIPT.json",
+  "sourceScope": "Own claim changes deployed; external user-context WIP not claimed"
+}

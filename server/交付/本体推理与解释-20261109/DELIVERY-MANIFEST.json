@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-09T12:45:40.851299+00:00",
+  "status": "PASS",
+  "sourceRevision": "20261109-ontology-reasoning-v2",
+  "sourceFileCount": 1248,
+  "sourceReadbackVerified": true,
+  "packages": [
+    {
+      "file": "完整源码.zip",
+      "sha256": "ed0acc706e6d4117d1fa88a04da3f39fae171e623ced21a423684487492a1de8",
+      "bytes": 16585231
+    },
+    {
+      "file": "验证证据.zip",
+      "sha256": "14334a42fee3bad5d1a8899404f96f3f059e61f4a6d9862df2efc6b7ab69f61e",
+      "bytes": 2216626
+    }
+  ],
+  "credentialValuesIncluded": false,
+  "privateServerBackupIncluded": false,
+  "longTermArchive": "PENDING_Z_UNAVAILABLE",
+  "sourcePackagingNote": "Full source includes corrected cumulative source metadata and completed handoff. Active Core/Semantic/Studio use immutable V1 artifacts; final Worker uses V2 with identical published capability digest."
+}

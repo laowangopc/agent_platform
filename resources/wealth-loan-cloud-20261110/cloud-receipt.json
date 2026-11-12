@@ -1,0 +1,68 @@
+{
+  "status": "CLOUD_SOURCE_ASSETS_PUBLISHED",
+  "recordedAt": "2026-11-10T10:37:18.844942+00:00",
+  "platformApi": "https://124.221.210.78:9443/platform/api",
+  "cloudRoot": "/opt/yitong-uap/full/resources/wealth-loan-1.0.0-20261110",
+  "ontology": {
+    "id": "wealth-loan",
+    "version": "1.0.0",
+    "status": "DRAFT",
+    "revision": 1,
+    "digest": "94db028763d81de939fe45f2297643928c3a1d0c830571b89d9a67754f38e763",
+    "sourceRegistered": true,
+    "nativeRuntimePublished": false,
+    "format": "ontology-builder JSON"
+  },
+  "toolPackage": {
+    "id": "bank-data-tools-source-1.0.0",
+    "version": "1.0.0",
+    "toolDefinitions": 17,
+    "registryAssetsPublished": true,
+    "executionConnectionsCreated": 0,
+    "bankSourceState": "PENDING_CONNECTION"
+  },
+  "registryIds": [
+    "wealth-loan-source-1.0.0",
+    "bank-data-tools-source-1.0.0",
+    "bank.customer.list-1.0.0",
+    "bank.account.list-1.0.0",
+    "bank.product.list-1.0.0",
+    "bank.holding.list-1.0.0",
+    "bank.loan.list-1.0.0",
+    "bank.risk_assessment.list-1.0.0",
+    "bank.label.list-1.0.0",
+    "bank.event.list-1.0.0",
+    "bank.relationship.list-1.0.0",
+    "bank.transaction.list-1.0.0",
+    "bank.qualification.list-1.0.0",
+    "bank.quote.list-1.0.0",
+    "bank.calendar.list-1.0.0",
+    "bank.entities.batch-1.0.0",
+    "bank.snapshot.read-1.0.0",
+    "bank.facts.check-1.0.0",
+    "bank.changes.list-1.0.0"
+  ],
+  "sourceArchive": {
+    "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\wealth_loan-ontology-package-v1.0.0-20261110.zip",
+    "sha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+    "bytes": 987655
+  },
+  "classification": "SOURCE_ASSET_PUBLICATION_ONLY",
+  "providedBankDataUsed": false,
+  "bankDataMigrated": false,
+  "credentialChanges": false,
+  "servicesRestarted": false,
+  "modelCalls": 0,
+  "formalBusinessAcceptance": false,
+  "remaining": [
+    "Bank data service reachable endpoint and server-side credentials",
+    "Custom JSON-to-native executable ontology/decision adapter",
+    "Six designed functions, twelve designed actions, three designed CQ groups",
+    "Serving Skill binding; final business output ordered product indices only"
+  ],
+  "strictCAHttpsReadback": true,
+  "originalAttachmentModifiedByThisTask": false,
+  "originalAttachmentPathAvailableAtCompletion": false,
+  "canonicalSourceSnapshotSha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+  "canonicalSourceSnapshotVerified": true
+}

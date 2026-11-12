@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/SemanticValidationPlan.schema.json",
+  "title": "SemanticValidationPlan",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "defaultView": {
+      "enum": [
+        "asserted",
+        "derived"
+      ],
+      "default": "derived"
+    },
+    "shapes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shapeIri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000
+          },
+          "view": {
+            "enum": [
+              "asserted",
+              "derived"
+            ]
+          },
+          "expectedFocusNodes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2000
+            },
+            "maxItems": 10000
+          },
+          "minimumTargets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "allowEmpty": {
+            "type": "boolean"
+          },
+          "scopeReason": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "shapeIri"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "allowEmpty": {
+                  "const": true
+                }
+              },
+              "required": [
+                "allowEmpty"
+              ]
+            },
+            "then": {
+              "required": [
+                "scopeReason"
+              ],
+              "properties": {
+                "scopeReason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              }
+            }
+          }
+        ]
+      },
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false
+}

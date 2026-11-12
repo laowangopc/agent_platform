@@ -1,0 +1,186 @@
+{
+  "status": "COMPLETED_MOBILE_BANK_22_AUTHORIZED_CUSTOMERS_READ_SCOPE",
+  "at": "2026-11-12T10:25:32.084555+00:00",
+  "authorizationDecision": "Current side-conversation user confirmed synchronizing the authorization package 22 into the existing mobile-bank application",
+  "apiBase": "https://124.221.210.78:9443/api/open/v1",
+  "chatEndpoint": "POST /agent/chat",
+  "streamEndpoint": "POST /agent/chat/stream",
+  "originalRunEndpoint": "GET /agent/runs/{id}?userId={bankUserId}",
+  "downloadEndpoint": "GET /report/download?file={originalFile}&userId={bankUserId}",
+  "applicationId": "mobile-bank-bff",
+  "requiredRequestFields": [
+    "agent",
+    "userId",
+    "question",
+    "requestId"
+  ],
+  "agents": [
+    "bank-wealth-agent",
+    "bank-loan-agent",
+    "bank-recommendation-agent"
+  ],
+  "userCustomers": {
+    "P3401000001": "P3401000001",
+    "P3401000002": "P3401000002",
+    "P3401000003": "P3401000003",
+    "P3401000004": "P3401000004",
+    "P3401000005": "P3401000005",
+    "P3401000006": "P3401000006",
+    "P3401000007": "P3401000007",
+    "P3401000008": "P3401000008",
+    "P3401000009": "P3401000009",
+    "P3401000010": "P3401000010",
+    "P3401000011": "P3401000011",
+    "P3401000012": "P3401000012",
+    "P3401000013": "P3401000013",
+    "P3401000014": "P3401000014",
+    "P3401000015": "P3401000015",
+    "P3401000016": "P3401000016",
+    "P3401000017": "P3401000017",
+    "P3401000018": "P3401000018",
+    "P3401000019": "P3401000019",
+    "P3401000020": "P3401000020",
+    "cust_27183384b96277b0c23d4d19": "cust_27183384b96277b0c23d4d19",
+    "cust_78d625ee17fd35a2bd6f3c87": "cust_78d625ee17fd35a2bd6f3c87"
+  },
+  "customerCount": 22,
+  "scopeRevision": "20261112-mobile-bank-all22-r1",
+  "credential": {
+    "file": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\external-bank-api-side-20261112\\business-token.txt",
+    "permissions": [
+      "agent:chat",
+      "agent:chat/report"
+    ],
+    "expiresAt": "2026-12-11T00:49:22.641Z",
+    "rotated": false,
+    "plaintextIncluded": false
+  },
+  "caFile": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+  "schema": {
+    "version": "2.0.0",
+    "structureChanged": false,
+    "onlineOpenApi": "https://124.221.210.78:9443/api/open/v1/banking/openapi.json",
+    "originalSampleDescription": "OpenAPI includes initial single-customer example text; current customer scope is governed by customer-scope.json and actual server mappings; immutable runtime source untouched"
+  },
+  "verification": {
+    "publicScopeAccepted": 22,
+    "liveCoreScopeAccepted": 22,
+    "cloudBankCustomerReads": 22,
+    "cloudBankHttpRecords": 44,
+    "outOfScopeRejected": 2,
+    "missingUserRejected": true,
+    "crossCustomerOwnershipChecks": 63,
+    "historicalArtifactUnchanged": {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\external-bank-all-customers-20261112\\history\\original-evidence.json",
+      "bytes": 6120551,
+      "sha256": "caa750ef81f1b34f747ee05cebcd57c0881750dcd63c69b594f095aca0033379",
+      "runId": "6614d064-6b4c-4079-9827-4d8922014deb"
+    },
+    "testOnlySpecializedRegression": {
+      "passed": 45,
+      "failed": 0
+    },
+    "realModelSamples": [
+      {
+        "userId": "P3401000001",
+        "runId": "5ed0d15f-94d4-4e3a-8eb2-3b3a772c6dee",
+        "status": "FAILED",
+        "businessState": "FAILED",
+        "error": {
+          "code": "NARRATIVE_NUMBER_UNSUPPORTED",
+          "message": "原运行未能完成，请保留该编号核对执行记录。"
+        },
+        "receipt": null,
+        "modelRoutes": null,
+        "skills": null,
+        "tools": null,
+        "bankHttpRecords": null
+      },
+      {
+        "userId": "cust_27183384b96277b0c23d4d19",
+        "runId": "be9d8a82-d36c-4ee0-a2d1-c9b512538680",
+        "status": "PARTIAL",
+        "businessState": "NEED_DATA",
+        "error": null,
+        "receipt": {
+          "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\external-bank-all-customers-20261112\\real-runs\\be9d8a82-d36c-4ee0-a2d1-c9b512538680\\evidence.json",
+          "bytes": 5620679,
+          "sha256": "62ee2309d34ae105562bb132b0a9822c667bb14e29375181c2dc5a4bb313b881",
+          "runId": "be9d8a82-d36c-4ee0-a2d1-c9b512538680"
+        },
+        "modelRoutes": [
+          {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "schema": "product_recommendation_intent",
+            "providerResponseId": "ce7785aa-282f-491d-9f62-2d4f58326801"
+          },
+          {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "schema": "harness_report_narrative",
+            "providerResponseId": "da2fdf72-fdbd-46ef-86bd-879f99776148"
+          }
+        ],
+        "skills": [
+          {
+            "skillId": "recommend-products",
+            "guidanceLoaded": true,
+            "toolExecuted": true,
+            "outputChecked": true,
+            "status": "COMPLETED"
+          }
+        ],
+        "tools": [
+          {
+            "capabilityId": "bank.recommend.prepare",
+            "status": "COMPLETED"
+          },
+          {
+            "capabilityId": "semantic.shacl.validate",
+            "status": "COMPLETED"
+          },
+          {
+            "capabilityId": "strategy.rank",
+            "status": "COMPLETED"
+          },
+          {
+            "capabilityId": "recommendation.deliver",
+            "status": "COMPLETED"
+          }
+        ],
+        "bankHttpRecords": 127
+      }
+    ],
+    "sameRequestIdTwoCustomersIndependent": true,
+    "additionalSampleIsolationChecks": 5,
+    "all22ModelRecommendationExecuted": false
+  },
+  "protection": {
+    "status": "PASS_UNCHANGED_SERVICES_AND_BUSINESS_CONTAINERS",
+    "otherBusinessContainers": 55,
+    "containerMetadataAndGatewayConfigsUnchanged": true,
+    "platformServicesUnchanged": 6,
+    "serviceRestarts": 0,
+    "publicPortsAdded": []
+  },
+  "runtimeCodeChanged": false,
+  "sourceBankAuthorizationChanged": false,
+  "credentialsChanged": false,
+  "platformCustomerAccountsCreated": 0,
+  "rollback": "Under an exclusive file lock, verify current afterSha256; restore only externalApplications.mobile-bank-p3401000002 from the private backup while preserving all other current sections. Do not restore the full profile over other work or delete historical runs.",
+  "privateBackup": "/opt/yitong-uap/full/shared/external-bank-private-20261112/mobile-all22-20261112/bank-profile-before.json",
+  "sourceDataLabels": "Preserved original bank scenario/TEST_ONLY/public research; no bank production approval",
+  "openItems": [
+    "One sampled model run failed NARRATIVE_NUMBER_UNSUPPORTED; original failed run preserved, gate unchanged",
+    "Other sampled run PARTIAL/NEED_DATA; customer data missing is not replaced with recommendations",
+    "All-22 individual model recommendations and concurrent capacity acceptance not executed",
+    "Trusted mobile bank session to userId mapping and client-side integration remain with BFF owner",
+    "Formal Z archive pending unavailable volume"
+  ],
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\external-bank-all-customers-20261112",
+  "handoffDocument": "E:\\屹通\\项目\\通用智能体平台\\server\\手机银行22客户授权同步-20261112.md",
+  "cloudDeliveryZip": "/opt/yitong-uap/full/deliveries/external-bank-all-customers-20261112/mobile-bank-22-customers-20261112.zip",
+  "publicationReceipt": "PUBLICATION-RECEIPT.json beside this file contains actual cloud ZIP readback"
+}

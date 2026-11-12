@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS_NEW_CORE_ACTUALLY_LOADED\", \"source\": \"/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1\", \"pid\": \"654139\", \"jar\": \"/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1/platform/core/target/core-1.0.0.jar\", \"override\": \"/etc/systemd/system/yitong-uap-full-core.service.d/zzzzzzzzzzzzzzzzzzzzzzzzz-bank-all-customers-main-final.conf\", \"bankSourceGateCompiled\": true, \"otherServiceRestarted\": false}\n",
+  "stderr": ""
+}

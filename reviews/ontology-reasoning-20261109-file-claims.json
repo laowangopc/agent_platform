@@ -1,0 +1,265 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/ontology-reasoning-20261109",
+  "state": "COMPLETE",
+  "createdAt": "2026-11-09T11:14:10.168841+00:00",
+  "exclusiveFiles": [
+    {
+      "path": "platform/semantic/pom.xml",
+      "sha256": "1568da0484ad998c8020e9218d08897151d77daab448a383f30e2b18eac59c72",
+      "finalSha256": "478c4f7c3d773398f09da0fb19603716855dc033c19b73ed8ec2e2f8e8c2b5dc"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "sha256": "b27ed204949e22f95a74e6f58a54065660f73a1ae24ffcf6c4c0398f3d7a338a",
+      "finalSha256": "d8e31e9ce0cbc55f5eaed532ffea7a41915931a62a9a4b8c6637aff8e3035008"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "sha256": "1962aa35c525b1e6e183e711274bdb85a8886591ecf912c958c76199c466cc4e",
+      "finalSha256": "bb772ea4185e6bcfe788e767760424cc621eb0177c006f0472a7d22ed224b826"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SnapshotStore.java",
+      "sha256": "8ec435d762b29b3bf6dad336b463e1db498e892bb23b6309aecbc4cf952c7933",
+      "finalSha256": "e08289264b8b8764523de46b47955c0891d3ae71806a6a4484d9bdc21ddfde21"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ReasoningEngine.java",
+      "sha256": null,
+      "finalSha256": "d321d634c79b67aef5efb26ee718ccaf44532e0eff31f9828428b1383acd7003"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ReasoningEngineTest.java",
+      "sha256": null,
+      "finalSha256": "39bb3be569828cf383bab833a95cc29625c4f3f2ef8957f343ea3e18f36e5cde"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ReasoningHttpTest.java",
+      "sha256": null,
+      "finalSha256": "4255f4782c071ca80f90692f0b1ce74f2949d67b6a0236eeff38db451e43b9c5"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "sha256": "ac91a52430a01d9943f02360fc8fd34505fbef4a5bd71126bdfc43dad6f4a9fd",
+      "finalSha256": "cdc3d2fa06c4f51a1b1d8ee1fc718e6ab75b902f7b1a6602e9a38c77f813d5bf"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "sha256": "5a85e8ac8d807a41d4dc34a0480bf699b3faae211c7ab5f2c35a83640aead3fb",
+      "finalSha256": "400edba1248594e99d766a7bfed41d7c8a76a86a536bc5c34f091d63c2aa531b"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "sha256": null,
+      "finalSha256": "7913f845c1ada30c2bc74fee0693f96c5a736f574961ebc4ed454925a0e0c11e"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningController.java",
+      "sha256": null,
+      "finalSha256": "0a98b6d56ab2aa5adea6f41151fbbd1750257fb9dcef5e3c8151206c5d64c8b8"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ReasoningServiceTest.java",
+      "sha256": null,
+      "finalSha256": "f7ad997afeac204992c2b5f3f471d1b0de7fe9b9fb8beb99dd40db9aca04cfc4"
+    },
+    {
+      "path": "platform/worker/uap_worker/capabilities.py",
+      "sha256": "454d7bf5b3fa56f4747733c38434f407a3cc3790a4be2a8cf7e55abea77479d7",
+      "finalSha256": "046fcaf07d28170082fbca95ce78faa08530b12732e715ff0bf86b8d24e9b662"
+    },
+    {
+      "path": "platform/worker/tests/test_reasoning_capability.py",
+      "sha256": null,
+      "finalSha256": "512781f6a251e066b3e4bb552155f526dace5152f269fdc931be95038e55abf6"
+    },
+    {
+      "path": "platform/studio/src/Semantic.tsx",
+      "sha256": "076c6ae9739dae9139d531761026885af52fdc725c9aa0d1eadf3c917fd4a07a",
+      "finalSha256": "90a6ed84dff6b40ec32003bed4f624f0fadab029ee9902dd9395f51c1800ec04"
+    },
+    {
+      "path": "platform/studio/src/ReasoningPanel.tsx",
+      "sha256": null,
+      "finalSha256": "dfa21ba4da78f4224e93a618b16ef0e2270975a4244fcd101e9d3dbc278a8187"
+    },
+    {
+      "path": "platform/studio/src/ReasoningResult.tsx",
+      "sha256": null,
+      "finalSha256": "b6699cfc4799592cd085e7a9189b6c8e1d9f0f7d8f9c20a1724a80a11dbbd54b"
+    },
+    {
+      "path": "platform/studio/scripts/reasoning.test.cjs",
+      "sha256": null,
+      "finalSha256": "2249f10f5bfd23ee5413c0129484494b94a38167ead7e6510dd3724715318993"
+    },
+    {
+      "path": "platform/contracts/ReasoningRequest.schema.json",
+      "sha256": null,
+      "finalSha256": "6844d198f2d8495f23caca237fef8de7f871ea505a222e2d46073ae1c304c1b7"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "291869bfe3b7a47f1a5953b7a06e3b6f2f7654257fe49489e3565efb4215e1fe",
+      "finalSha256": "d4a0459870bff58214e99ab4dd7c81c743e8de8b7a9bfc87745e81332fa03a49"
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "sha256": null,
+      "finalSha256": "f22d999250e6b79550bcb2547ed42e7bd828fc68137622b71adbe41523059bde"
+    },
+    {
+      "path": "platform/docs/THIRD-PARTY-REASONING.md",
+      "sha256": null,
+      "finalSha256": "f9b1e48b44c67ff1a4a2841d375390b09e62bfedbb47d6a910e6a7e9e2eb1f8c"
+    },
+    {
+      "path": "platform/docs/FUNCTION-CATALOG.md",
+      "sha256": "3e9d892a279ac6e00fce7f58fc6bd2f7dfe8a013a19e9dc9afdf37cedc09c54d",
+      "finalSha256": "a3c93e9f11b57a2352c6ba05ee4dc890d06f8da5d8a02368424cf94be51686eb"
+    },
+    {
+      "path": "resources/ontology-reasoning/UPSTREAM-MANIFEST.json",
+      "sha256": null,
+      "finalSha256": "712d0bac806aab9b2c2d3ba4e6ea86e959535df4c7a1b4dab7c4d03f563f507f"
+    },
+    {
+      "path": "tools/ontology_reasoning_delivery.py",
+      "sha256": null,
+      "finalSha256": "69117b40164f457a7e77aa25156c2ea0595709c9efd7a3b8decd65f0731eabd7"
+    },
+    {
+      "path": "tools/verify_reasoning_delivery.py",
+      "sha256": null,
+      "finalSha256": "92939830e452252c367b8e7ce4aa3ca44c3e0eb61208a13446d48eb92b55b85c"
+    },
+    {
+      "path": "server/本体推理与解释-接入交接-20261109.md",
+      "sha256": null,
+      "finalSha256": "fe0886a6383376d3851dea437fecf206c4fe9a9c9362335ce0a9ebd21f995787"
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "69b03b3050affc1e6e79b7c7e74ce05a224e049f9902054544cf9669e77a473d",
+      "finalSha256": "d338e0ff376874b3d009de26f208f4244d53f89e9950f76b4baf43a8e1176223"
+    },
+    {
+      "path": "platform/docs/history/操作手册-业务人员与平台管理员-v1.3-20261108.md",
+      "sha256": null,
+      "finalSha256": "291869bfe3b7a47f1a5953b7a06e3b6f2f7654257fe49489e3565efb4215e1fe"
+    },
+    {
+      "path": "platform/docs/manual-images/36-reasoning-input.png",
+      "sha256": null,
+      "finalSha256": "34741b1fa1324ddd6d37a1d95cb04c30c82e3b68d4aa87d6b53c2fda69927eb8"
+    },
+    {
+      "path": "platform/docs/manual-images/37-reasoning-evidence.png",
+      "sha256": null,
+      "finalSha256": "a9ee45c935e306d8d522f3ed923bb46850fc34986904a0cd90b4d04156fcf17e"
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "sha256": "28aff4cde4f94351f81fce4492b2fad7210e421cf45cf7107c5879cf321c5323",
+      "finalSha256": "673d267049d2e9e63a32e4ff330b89e5c591603cacc5bfd1c43a43f44832a706"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "d9b6a869353a6c8598bc5d3fa382ffcd1fd70fb145833718f0bc90e57776523f",
+      "finalSha256": "d9d7815e3b1843e107305299ef6069d00c2a0de9d6b606a6792529d7db391955"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "bc2d67eb5dbe46b4399cceaf3206820e76305b54dfd0d7e7581c95e900523284",
+      "finalSha256": "39a30715462cc1bc2fe2abe321c0cdd5c9b34a453ee7b1aa9a1ca0a83e27a6a1"
+    },
+    {
+      "path": "platform/studio/scripts/manualAssets.mjs",
+      "sha256": "8010e973141b74ec7687d54b86f93e325d4ed6f2f5105c8c0091fb4ab8bda92c",
+      "finalSha256": "b7fd066fdcad6f170f6bad36ec686bc521f7251492598e61f6dbfb80906f9882"
+    },
+    {
+      "path": "resources/ontology-reasoning/owlexplanation-5.0.1-sources.jar",
+      "sha256": null,
+      "finalSha256": "ed49dc48598384bed4fd7792c9290df91e771b57acb37dd66ff05f1114069931"
+    },
+    {
+      "path": "resources/ontology-reasoning/telemetry-5.0.0-sources.jar",
+      "sha256": null,
+      "finalSha256": "eb7e316a9a89bb404c42a11030e139a6743c3e7b683f6f7b6a396143a15ca290"
+    },
+    {
+      "path": "resources/ontology-reasoning/LICENSE-owlexplanation.txt",
+      "sha256": null,
+      "finalSha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61"
+    },
+    {
+      "path": "resources/ontology-reasoning/LICENSE-telemetry.txt",
+      "sha256": null,
+      "finalSha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DraftService.java",
+      "sha256": "d06035d679c4903ad8e6430ad649f7d93c2da0b04cb07ca5309288e2e86044b5",
+      "finalSha256": "9a4205cd6a76c385937233514679fdb2d366bdac6f7a72168dd06ab7776c2180"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AnalyticsService.java",
+      "sha256": "f063d05f21239fc5345a32a6b86f696096888ed2ffd4c4bcbc7663ef00b64896",
+      "finalSha256": "570c87eb58723431a2d6dd23529ed465600705f99481d123d5071d2d17020b74"
+    },
+    {
+      "path": "platform/studio/scripts/build_manual_pdf.py",
+      "sha256": "3256c4c0c51205bf223118e9d022a98d105d47d57e903fd29fc640e36c8caa88",
+      "finalSha256": "01755d00bcf603ae4bf583ef6624f3954c677b8ce31f1ad83988b2ead66bb6ae"
+    },
+    {
+      "path": "platform/worker/uap_worker/definitions.py",
+      "sha256": "10c2ef34da1db3fd7dcd11db6528914b33df8c506d59cb67b3f15c2aaa170c56",
+      "finalSha256": "ea1950db3442e435b9301d3ffb6cf2370560f066b87e1a3d897a2510128e5c9f"
+    },
+    {
+      "path": "server/activate-ontology-reasoning.py",
+      "sha256": null,
+      "finalSha256": "b8bfcebffc93edb204d2a1513ebb7e6e1126e471e16df5b8d610b00364efef77"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "f0e1c94d45a115ea8288ca0d2f5614066005710945d9765a37f13adc603f7d93",
+      "finalSha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4"
+    },
+    {
+      "path": "docs/source-revisions/20261108-manual-illustrated-v2.json",
+      "sha256": null,
+      "finalSha256": "69b03b3050affc1e6e79b7c7e74ce05a224e049f9902054544cf9669e77a473d"
+    },
+    {
+      "path": "docs/source-revisions/20261109-ontology-reasoning-v1.json",
+      "sha256": null,
+      "finalSha256": "a37ef5ddc28aedf6a3f12d6a1c8ab7fd3cbbd20960651a0bdaa452c6f5535da7"
+    },
+    {
+      "path": "server/交付/本体推理与解释-20261109/完整源码.zip",
+      "sha256": null,
+      "finalSha256": "ed0acc706e6d4117d1fa88a04da3f39fae171e623ced21a423684487492a1de8"
+    },
+    {
+      "path": "server/交付/本体推理与解释-20261109/验证证据.zip",
+      "sha256": null,
+      "finalSha256": "14334a42fee3bad5d1a8899404f96f3f059e61f4a6d9862df2efc6b7ab69f61e"
+    },
+    {
+      "path": "server/交付/本体推理与解释-20261109/DELIVERY-MANIFEST.json",
+      "sha256": null,
+      "finalSha256": "7a1ebbf4daed1a55f4def8169d72fcfbd3f63295e7942f784afe98c26f12e48b"
+    },
+    {
+      "path": "server/交付/本体推理与解释-20261109/FINAL-HANDOFF.json",
+      "sha256": null,
+      "finalSha256": "b85f2961926d42435c50934f5ae6985e3cde9fb3fe9440ecd55f316a3e58235f"
+    }
+  ],
+  "scope": "UAP ontology explanations, bounded expressions, evidence, Agent tools, UI and manual; no Product Studio or other business changes",
+  "closedAt": "2026-11-09T12:49:22.540182+00:00",
+  "completionEvidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\ontology-reasoning-20261109\\FINAL-HANDOFF.json"
+}

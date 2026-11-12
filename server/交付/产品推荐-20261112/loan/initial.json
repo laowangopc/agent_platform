@@ -1,0 +1,10 @@
+{
+  "protocolVersion": "uap.banking/1",
+  "runId": "a23eb7c6-4bb1-473a-834b-7528bed1b1aa",
+  "status": "CREATED",
+  "state": "CREATED",
+  "decision": {},
+  "artifactId": "",
+  "originalRunPath": "/runs/a23eb7c6-4bb1-473a-834b-7528bed1b1aa",
+  "businessApproval": false
+}

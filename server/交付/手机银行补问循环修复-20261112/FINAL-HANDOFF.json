@@ -1,0 +1,191 @@
+{
+  "status": "COMPLETED_CLARIFICATION_LOOP_FIXED_AND_VERIFIED_ON_ACTUAL_5215",
+  "at": "2026-11-12T11:11:00.276846+00:00",
+  "problem": "Actual P3401000001 question was three-way purchase stage rendered as generic text; yes was ambiguous; model lacked the actual previous question context; internal technical narrative was shown as customer copy",
+  "changes": [
+    "Typed follow-up number/select fields with explicit options",
+    "BFF validates options and sends the selected Chinese answer",
+    "Core persists actual prior questions in server-owned run context; model short answers do not invent category choices",
+    "Concise customer-facing NEED_INPUT answer; original narrative/artifact remains immutable"
+  ],
+  "apiBase": "https://124.221.210.78:9443/api/open/v1",
+  "openApiVersion": "2.1.0",
+  "identityProtocol": "uap.external-bank-agent/2",
+  "bankScopeCount": 22,
+  "credentialFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/external-bank-api-side-20261112/business-token.txt",
+  "credentialUnchanged": true,
+  "credentialExpiresAt": "2026-12-11T00:49:22.641Z",
+  "runtimeRelease": {
+    "core": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1",
+    "api": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-api-v4",
+    "previousCore": "/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1",
+    "previousApi": "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-api-v3",
+    "previousWorker": "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-core-v1/platform/worker"
+  },
+  "localBank": {
+    "url": "http://127.0.0.1:5215/",
+    "businessUrl": "http://127.0.0.1:5215/app/",
+    "pid": 36044,
+    "existingDatabasePreserved": true,
+    "existingSessionRowsPreserved": true,
+    "envFileUnchanged": true,
+    "frontendSourceChanged": false,
+    "frontendRebuildRequired": false,
+    "companionSourceFiles": [
+      "server/platform-recommendations.mjs",
+      "server/platform-question-fields.mjs"
+    ]
+  },
+  "validation": {
+    "platformSpecializedTests": {
+      "passed": 52,
+      "failed": 0
+    },
+    "bankBffSpecializedTests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "coreTests": {
+      "passed": 359,
+      "failed": 0
+    },
+    "workerTests": {
+      "passed": 733,
+      "skipped": 1,
+      "subtestsPassed": 14,
+      "skipReason": "Original physical attachment root unavailable"
+    },
+    "isolatedBrowser": {
+      "checks": 12,
+      "viewport": "390x844",
+      "unhandledPageErrors": 0,
+      "browserReason": "Browser plugin not available; existing Playwright and Edge",
+      "actualModel": true,
+      "fakeNetworkResponses": false,
+      "runs": [
+        {
+          "runId": "6deec8da-28db-41b5-94f0-524044fa296c",
+          "status": "PARTIAL",
+          "businessState": "NEED_INPUT",
+          "cardCount": 0,
+          "bankCalls": 0,
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112\\runs\\6deec8da-28db-41b5-94f0-524044fa296c\\evidence.json",
+            "bytes": 45913,
+            "sha256": "06739006539226cde1c9e70d8acf9eb2545472be279bf2c97fbfcaf9268a5d34",
+            "runId": "6deec8da-28db-41b5-94f0-524044fa296c"
+          }
+        },
+        {
+          "runId": "285a9d19-d609-4d52-a769-1140d3a17092",
+          "status": "SUCCEEDED",
+          "businessState": "RECOMMENDED",
+          "cardCount": 3,
+          "bankCalls": 130,
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112\\runs\\285a9d19-d609-4d52-a769-1140d3a17092\\evidence.json",
+            "bytes": 6247455,
+            "sha256": "e0009f030805590d3addab961bcf3c1e41465ac707677ddc19ea485df252d80c",
+            "runId": "285a9d19-d609-4d52-a769-1140d3a17092"
+          }
+        }
+      ]
+    },
+    "actual5215Browser": {
+      "checks": 10,
+      "viewport": "390x844",
+      "unhandledPageErrors": 0,
+      "cards": 3,
+      "fakeNetworkResponses": false,
+      "runs": [
+        {
+          "runId": "dcc64992-9cc1-4ead-9e68-6361a9da376b",
+          "status": "PARTIAL",
+          "businessState": "NEED_INPUT",
+          "cardCount": 0,
+          "bankCalls": 0,
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112\\runs\\dcc64992-9cc1-4ead-9e68-6361a9da376b\\evidence.json",
+            "bytes": 45914,
+            "sha256": "18b0b8b47e78c73826a97ebdeb557aca84038f36d749fd323064d1eb26b2a6f2",
+            "runId": "dcc64992-9cc1-4ead-9e68-6361a9da376b"
+          }
+        },
+        {
+          "runId": "283993ae-1656-4269-a341-604ef205c4d0",
+          "status": "SUCCEEDED",
+          "businessState": "RECOMMENDED",
+          "cardCount": 3,
+          "bankCalls": 130,
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112\\runs\\283993ae-1656-4269-a341-604ef205c4d0\\evidence.json",
+            "bytes": 6247456,
+            "sha256": "2599f7952267d2839e3372a851d3b08906619cf6443745db9c37ff10db461d74",
+            "runId": "283993ae-1656-4269-a341-604ef205c4d0"
+          }
+        }
+      ]
+    },
+    "all22IdentityAndOldArtifact": {
+      "all22Accepted": 22,
+      "crossCustomerChecks": [
+        {
+          "userId": "P3401000002",
+          "otherCustomerRunDenied": true
+        },
+        {
+          "userId": "cust_27183384b96277b0c23d4d19",
+          "otherCustomerRunDenied": true
+        }
+      ],
+      "oldUserOriginalEvidenceUnchanged": {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112\\original-user\\evidence.json",
+        "bytes": 46830,
+        "sha256": "9b9743bfc34d60bf67313261fda7a1955f1ac74ad20702bf371887de084657cf",
+        "runId": "ebac8f41-9ad5-41ce-bf12-8f3b3c6246db"
+      },
+      "newGenerationRequests": 0
+    }
+  },
+  "serviceProtection": {
+    "otherBusinessContainers": 55,
+    "unchanged": true,
+    "gatewayChanged": false,
+    "protectedUnits": {
+      "yitong-uap-full-temporal-worker": {
+        "MainPID": "27196",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker"
+      },
+      "yitong-product-studio": {
+        "MainPID": "308668",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/product-studio/current"
+      },
+      "yitong-uap-full-dsh": {
+        "MainPID": "3352369",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261105T043142381374Z-harness-v1/platform/collaboration"
+      }
+    },
+    "finalUnchanged": true
+  },
+  "originalUserRunsPreserved": [
+    "c4cc9413-5d78-4f24-9124-625cd924e291",
+    "ebac8f41-9ad5-41ce-bf12-8f3b3c6246db"
+  ],
+  "businessAssetPackageUnchanged": "wealth-loan-recommendation-runtime@1.2.1; published capability digests unchanged",
+  "sourceDataBoundary": "Bank scenario and TEST_ONLY/public research labels retained; these recommendation results are not production bank approval or transaction execution",
+  "remaining": [
+    "All22 per-customer model and concurrency acceptance not executed",
+    "Single Word/PDF original physical-attachment test skipped due unavailable original root",
+    "Old numeric-gate failures and incomplete candidate data are retained, not declared universally solved",
+    "Formal Z archive unavailable"
+  ],
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "handoffDocument": "E:\\屹通\\项目\\通用智能体平台\\server\\手机银行补问循环修复-20261112.md",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/bank-clarification-loop-20261112/mobile-bank-clarification-fix-20261112.zip",
+  "publicationReceipt": "PUBLICATION-RECEIPT.json beside this file is written only after actual cloud ZIP byte/member readback",
+  "runtimeEvidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-clarification-loop-20261112",
+  "rollback": "Remove only these three systemd overrides and restart only the listed UAP services; no profile/DB rollback or history deletion."
+}

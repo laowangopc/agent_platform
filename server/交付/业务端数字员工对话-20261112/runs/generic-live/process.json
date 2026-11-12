@@ -1,0 +1,48 @@
+{
+  "run": {
+    "id": "b1291fd6-adf3-4b3e-83fd-6e318f33542f",
+    "status": "FAILED",
+    "createdAt": "2026-11-12T07:31:14.539294790Z",
+    "updatedAt": "2026-11-12T07:31:15.452834734Z",
+    "artifactId": "",
+    "version": "1.0.0",
+    "sourceMode": "unknown",
+    "summary": "",
+    "modelUsed": false,
+    "errorCode": "CAPABILITY_SCHEMA_INVALID"
+  },
+  "events": [
+    {
+      "seq": 315,
+      "type": "started",
+      "node": "runtime",
+      "createdAt": "2026-11-12T07:31:15.365851+00:00",
+      "data": {}
+    },
+    {
+      "seq": 316,
+      "type": "plan",
+      "node": "plan",
+      "createdAt": "2026-11-12T07:31:15.415059+00:00",
+      "data": {
+        "step": 1,
+        "action": "skill",
+        "skillId": "check-ontology"
+      }
+    },
+    {
+      "seq": 317,
+      "type": "failed",
+      "node": "runtime",
+      "createdAt": "2026-11-12T07:31:15.445328+00:00",
+      "data": {
+        "code": "CAPABILITY_SCHEMA_INVALID"
+      }
+    }
+  ],
+  "nextCursor": 317,
+  "steps": [],
+  "skills": [],
+  "models": [],
+  "ruleCounts": {}
+}

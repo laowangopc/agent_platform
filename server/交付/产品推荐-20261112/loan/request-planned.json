@@ -1,0 +1,19 @@
+{
+  "clientRequestId": "request-1",
+  "expectedRevision": 1,
+  "message": "咨询装修贷款，金额10万元，36个月，信用方式，自有住房。",
+  "intent": {
+    "amount": {
+      "amount_minor": 10000000,
+      "currency": "CNY",
+      "scale": 2
+    },
+    "term_months": 36,
+    "purpose": "decoration",
+    "guarantee": "credit",
+    "channel": "mobile",
+    "stage": "consultation",
+    "decoration_house_relation": "self"
+  },
+  "executionMode": "deterministic"
+}

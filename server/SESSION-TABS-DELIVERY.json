@@ -1,0 +1,145 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T19:17:57.495909+00:00",
+  "localDate": "2026-11-08",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261108-session-tabs-v2",
+  "source": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T191202Z",
+  "changes": [
+    "Session tabs remain clickable without an active session",
+    "Conversation/progress/notes show actionable empty state and new-session action",
+    "Session execution and data contracts unchanged"
+  ],
+  "frontendTests": 160,
+  "liveChecks": {
+    "sessionEmptyState": 10
+  },
+  "totalLiveBrowserAndReadonlyChecks": 10,
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "verificationScope": "Real authentication and GETs; no model calls or business writes",
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "5b2d1e69417e245cc0238f874b9024041d5d01712c9094ecac8e80f9bf5f9cd4",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "265a4f0d65b95767eb8feeb1c4720bfbcbe6e51df041e7d5b252bc353ac193cc",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "d911a04a58f1584423a53aed17802f42b516e587c24147da1254288ffdf8559b",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineRelease": "/opt/yitong-uap/full/releases/20261107T184038417361Z-workspace-focus-v1",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/studio/src/HarnessSessions.tsx"
+    ],
+    "newFiles": [
+      "server/会话分区空状态修复-20261108.md"
+    ],
+    "removedFiles": [],
+    "runtimeChanges": "Studio static mount only"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/session-tabs-20261108",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/session-tabs-20261108/38f619dda2df295c",
+    "package": "/opt/yitong-uap/full/shared/deliveries/session-tabs-20261108/evidence-38f619dda2df295ceb8350f07539da0cb061bc6c6a2b617c3c7ddd2d2f2886de.zip",
+    "sha256": "38f619dda2df295ceb8350f07539da0cb061bc6c6a2b617c3c7ddd2d2f2886de",
+    "bytes": 17171442,
+    "filesVerified": 37
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-会话分区空状态修复",
+    "packageSha256": "38f619dda2df295ceb8350f07539da0cb061bc6c6a2b617c3c7ddd2d2f2886de",
+    "filesVerifiedInsidePackage": 37,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-会话分区空状态修复\\session-tabs-evidence.zip",
+        "bytes": 17171442,
+        "sha256": "38f619dda2df295ceb8350f07539da0cb061bc6c6a2b617c3c7ddd2d2f2886de",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-会话分区空状态修复\\HANDOFF.md",
+        "bytes": 692,
+        "sha256": "9d9dc775dc3a3f19261752d712ed8bae1c237960bda412ac5b175470948fbe42",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-会话分区空状态修复\\EVIDENCE-MANIFEST.json",
+        "bytes": 6018,
+        "sha256": "99540c0a60cd0eac84cacb33c84014cd35a5cf41528da0b058d896d4c9477eb9",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-会话分区空状态修复\\session-tabs-empty-state.png",
+        "bytes": 48284,
+        "sha256": "694fbcd23ca674a9ddd4de74fccfe8c15c90f5090c55a6c658ed9a689cd63f84",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\会话分区空状态修复-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\session-tabs-20261108",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 54210084,
+    "localDFreeBytes": 127843454976,
+    "sourceReleaseBytes": 301616207,
+    "cleanup": "Current and previous static releases retained; no unrelated data removed",
+    "previousRelease": "20261107T184038417361Z-workspace-focus-v1"
+  },
+  "notExecuted": [
+    "Real business writes or model calls",
+    "Firefox/Safari",
+    "Production acceptance"
+  ]
+}

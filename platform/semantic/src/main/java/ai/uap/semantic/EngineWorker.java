@@ -42,6 +42,8 @@ public final class EngineWorker {
                 case "ontology-query" -> OntologyEngine.query(request);
                 case "classify" -> OntologyEngine.reason(request,true);
                 case "satisfiable" -> OntologyEngine.reason(request,false);
+                case "reason" -> ReasoningEngine.run(request);
+                case "reason-vocabulary" -> ReasoningEngine.vocabulary(request);
                 case "jsonld-decode" -> JsonLdExchange.decode(request);
                 case "jsonld-encode" -> JsonLdExchange.encode(request);
                 case "jsonld-contexts" -> JsonLdExchange.validateContexts(request);
@@ -108,54 +110,33 @@ public final class EngineWorker {
     }
 
     static Map<String, Object> validate(Map<String, Object> request) throws Exception {
-        String turtle = Json.string(request, "turtle");
-        Model asserted = rdf(turtle);
-        List<String> violations = new ArrayList<>();
-        String shapesText = Json.string(request, "shapes");
-        boolean conforms = true;
-        Map<String,Object> shapeValidation=Map.of("valid",true,"sparqlConstraintCount",0,"allConstraintsExecuted",true);
-        if (!shapesText.isBlank()) {
-            Model shapeModel = rdf(shapesText);
-            Model qualityData=ModelFactory.createDefaultModel().add(asserted);
-            if(!Json.string(request,"datasetTrig").isBlank()){
-                var dataset=OntologyEngine.dataset(Json.string(request,"datasetTrig"));dataset.listNames().forEachRemaining(name->qualityData.add(dataset.getNamedModel(name)));
-            }
-            Model typed=ModelFactory.createInfModel(org.apache.jena.reasoner.ReasonerRegistry.getRDFSReasoner(),qualityData);
-            var quality=OntologyEngine.shacl(shapeModel,typed,"trusted-sparql".equals(Json.string(request,"validationProfile")));
-            shapeValidation=quality;
-            conforms=Boolean.TRUE.equals(quality.get("valid"));
-            for(Object entry:OntologyEngine.array(quality.get("violations")))violations.add(entry.toString());
+        String turtle=Json.string(request,"turtle");Model asserted=rdf(turtle);
+        var plan=ValidationViews.plan(request.get("validationPlan"));
+        Model qualityData=ModelFactory.createDefaultModel().add(asserted);
+        if(!Json.string(request,"datasetTrig").isBlank()&&!request.containsKey("aboxManifest")){
+            var dataset=OntologyEngine.dataset(Json.string(request,"datasetTrig"));qualityData.add(dataset.getDefaultModel());dataset.listNames().forEachRemaining(name->qualityData.add(dataset.getNamedModel(name)));
         }
-        OWLOntology ont = ontology(turtle);
-        OWLProfileReport profile = new OWL2DLProfile().checkOntology(ont);
-        List<String> errors = new ArrayList<>();
-        profile.getViolations().forEach(v -> errors.add(v.toString()));
-        Boolean consistent = null;
-        Model derived = ModelFactory.createDefaultModel();
-        if (profile.isInProfile()) {
-            OWLReasoner reasoner = new Reasoner.ReasonerFactory().createReasoner(ont);
-            try {
-                consistent = reasoner.isConsistent();
-                if (consistent && "snapshot".equals(Json.string(request, "operation")))
-                    materialize(ont, reasoner, asserted, derived);
-            } finally { reasoner.dispose(); }
+        Model extra=request.containsKey("aboxManifest")?ModelFactory.createDefaultModel():ValidationViews.instanceProjection(asserted,qualityData);
+        OWLOntology ont=ontology(turtle+"\n"+OntologyEngine.ttl(extra));
+        OWLProfileReport profile=new OWL2DLProfile().checkOntology(ont);List<String> errors=new ArrayList<>();profile.getViolations().forEach(v->errors.add(v.toString()));
+        Boolean consistent=null;Model derived=ModelFactory.createDefaultModel();
+        if(profile.isInProfile()){
+            OWLReasoner reasoner=new Reasoner.ReasonerFactory().createReasoner(ont);
+            try{consistent=reasoner.isConsistent();if(consistent)materialize(ont,reasoner,ModelFactory.createDefaultModel().add(asserted).add(extra),derived);}
+            finally{reasoner.dispose();}
         }
-        Map<String, Object> result = new LinkedHashMap<>();
-        result.put("valid", conforms && profile.isInProfile() && Boolean.TRUE.equals(consistent));
-        result.put("consistent", consistent);
-        result.put("profile", profile.isInProfile() ? "OWL2_DL" : "UNSUPPORTED");
-        result.put("violations", violations);
-        result.put("shapeValidation",shapeValidation);
-        result.put("errors", errors);
-        result.put("engine", Json.engines());
-        result.put("assertedCount", asserted.size());
-        if ("snapshot".equals(Json.string(request, "operation"))) {
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            RDFDataMgr.write(bytes, derived, Lang.NTRIPLES);
-            result.put("derivedTurtle", bytes.toString(StandardCharsets.UTF_8));
-            result.put("derivedCount", derived.size());
-            result.put("materialization", "Finite positive types, sameAs and named object-property facts only. Does not enumerate anonymous existential witnesses or all OWL consequences.");
+        Model shapeModel=Json.string(request,"shapes").isBlank()?ModelFactory.createDefaultModel():rdf(Json.string(request,"shapes"));
+        var quality=ValidationViews.validate(shapeModel,qualityData,ValidationViews.derived(qualityData,derived),"trusted-sparql".equals(Json.string(request,"validationProfile")),plan);
+        var result=new LinkedHashMap<String,Object>();result.put("valid",Boolean.TRUE.equals(quality.get("valid"))&&profile.isInProfile()&&Boolean.TRUE.equals(consistent));
+        result.put("consistent",consistent);result.put("profile",profile.isInProfile()?"OWL2_DL":"UNSUPPORTED");result.put("violations",quality.get("violations"));result.put("shapeValidation",quality);result.put("errors",errors);result.put("engine",Json.engines());result.put("assertedCount",asserted.size());
+        result.put("controlProtocol",SemanticControls.VERSION);result.put("controls",SemanticControls.validation(result,quality));
+        if(request.containsKey("queries")){
+            var declared=ValidationViews.objects(request.get("queries"));var checks=new ArrayList<Map<String,Object>>();var dataset=OntologyEngine.dataset(Json.string(request,"datasetTrig"));
+            for(var q:declared){String asOf=Json.string(request,"asOf");if(asOf.isBlank())asOf=Json.string(q,"bundleAsOf");var answer=OntologyEngine.query(new LinkedHashMap<>(Map.of("datasetTrig",OntologyEngine.trig(dataset),"query",q,"asOf",asOf)));var errorsForQuery=QueryContracts.check(q,answer,Map.of("prefixes",OntologyEngine.map(q.get("contractPrefixes"))),asOf);checks.add(Map.of("id",Json.string(q,"id"),"passed",errorsForQuery.isEmpty(),"failures",errorsForQuery,"typedRows",answer.get("typedRows"),"rows",answer.get("rows"),"executionStatus","completed"));}
+            boolean valid=checks.stream().allMatch(x->Boolean.TRUE.equals(x.get("passed")));result.put("queries",checks);result.put("declaredQueryCount",declared.size());result.put("executedQueryCount",checks.size());var controls=new ArrayList<>(OntologyEngine.maps(result.get("controls")));controls.add(SemanticControls.check("CTL-ONT-CQ",valid,"PINNED_SNAPSHOT_CQ","queries"));result.put("controls",controls);result.put("valid",Boolean.TRUE.equals(result.get("valid"))&&valid);
         }
+        result.put("validationProfileVersion",ValidationViews.VERSION);result.put("effectiveExecutionProfile",Map.of("version",ValidationViews.VERSION,"assertedView",request.containsKey("aboxManifest")?"pinned schema and explicitly selected instance assertions":"pinned normalized RDF plus explicitly locked dataset graphs","derivedView","HermiT finite named individual facts plus RDFS","validationPlan",plan,"reasoner","HermiT 1.4.5.519","querySemantics","explicit or finite materialized graph; separate DL entailment"));
+        if("snapshot".equals(Json.string(request,"operation"))){result.put("derivedTurtle",OntologyEngine.ttl(derived));result.put("derivedCount",derived.size());result.put("materialization","Finite positive types, sameAs and named object-property facts only. Does not enumerate anonymous existential witnesses or all OWL consequences.");}
         return result;
     }
 

@@ -1,0 +1,94 @@
+{
+  "recordedAt": "2026-11-04T12:15:21.731573+08:00",
+  "status": "USER_CORRECTION_RECORDED_CLOUD_PRODUCT_DEPLOYMENT_NOT_STARTED",
+  "source": "User message on2026-11-04 in this chat",
+  "retiredTarget": {
+    "host": "192.168.0.76",
+    "status": "RETIRED_USER_REPORTED",
+    "data": "CLEARED_USER_REPORTED",
+    "furtherProbeOrRedeployAllowedByCurrentTask": false
+  },
+  "currentProductTarget": {
+    "userLabel": "74服务器",
+    "network": "INTERNAL_ONLY_USER_REPORTED",
+    "fullAddressVerified": false,
+    "readOrModified": false,
+    "dataMigrationPerformed": false
+  },
+  "uapTarget": {
+    "host": "124.221.210.78",
+    "role": "Existing Agent platform",
+    "unchangedByThisAssessment": true
+  },
+  "cloudProductColocation": {
+    "host": "124.221.210.78",
+    "state": "ASSESSED_NOT_DEPLOYED",
+    "recommendation": "Reuse existing host for an isolated product-studio integration environment",
+    "capacityObserved": {
+      "cpuCount": 8,
+      "memoryBytes": {
+        "MemTotal": 16235974656,
+        "MemAvailable": 9518383104,
+        "SwapTotal": 2084564992,
+        "SwapFree": 34455552
+      },
+      "rootDisk": {
+        "total": 285230424064,
+        "used": 154920439808,
+        "free": 118589943808
+      },
+      "load": [
+        1.314453125,
+        0.6279296875,
+        0.39111328125
+      ],
+      "ports": {
+        "9443": "IN_USE",
+        "9444": "AVAILABLE",
+        "9445": "AVAILABLE",
+        "18088": "AVAILABLE",
+        "18089": "AVAILABLE"
+      },
+      "services": {
+        "yitong-uap-api.service": "active",
+        "yitong-uap-bank@bank-acceptance.service": "active",
+        "yitong-uap-bank@small-loan.service": "active"
+      },
+      "productRootExists": false,
+      "oldStyleProductRootExists": false,
+      "privatePythonReusedForFuture": "/opt/yitong-uap/runtime/venv/bin/python",
+      "nodeOnHost": null
+    },
+    "noProductionLoadGuarantee": true,
+    "boundary": "Independent product account/directories/database/processes, resource limits, workspace and preview origins; existing business services unchanged",
+    "reservedPorts": "NONE; observed9444/9445 and18088/18089 free at capture, recheck before installation",
+    "tlsAndIdentity": "Separate product workspace/preview origins and corresponding certificates required; do not reuse Agent Token as workspace administrator login",
+    "apiAccess": "Colocation can use explicit local-service API routing. Current product-studio Token is scoped tohttps://124.221.210.78:9443; HTTP loopback requires separately issued target-scoped credentials, not an implicit target change",
+    "browserValidation": "Product side retains own browser validation; cloud host has no host Node in this capture; reuse approved cached images/private runtime if deployed",
+    "dataBoundary": "Do not overwrite or assume emptiness of74. Treat any migration of its current source/data separately from cloud environment creation."
+  },
+  "acceptanceImpact": {
+    "previous192168076NetworkFailure": "HISTORICAL_PROBE_OF_RETIRED_TARGET_NOT_CURRENT_BLOCKER",
+    "currentCrossSystemAcceptance": "NOT_RUN_ON_NEW_PRODUCT_TARGET",
+    "agentRealModelAndArtifactAcceptance": "Existing verified results retained, no rerun implied"
+  },
+  "mutations": {
+    "server": false,
+    "productCode": false,
+    "productData": false,
+    "ownedUapDocuments": true
+  },
+  "formalArchive": {
+    "status": "PENDING_Z_NOT_MOUNTED",
+    "target": "Z:/屹通/项目/通用智能体平台/20261104-产研接入支持-r1"
+  },
+  "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/deployment-target-review-20261104/RESULT.json",
+  "currentObservedProductDeployment": {
+    "recordedAt": "2026-11-04T15:30:15.469613+08:00",
+    "httpsOrigin": "https://124.221.210.78:9444",
+    "previewOrigin": "https://124.221.210.78:9445",
+    "observation": "Existing product UI reached by Playwright; generated/downloaded 3 material formats. Product deployment performed by its owner in other work, not this task.",
+    "thisTaskProductSourceOrDeploymentMutations": false,
+    "previous76And74Entries": "HISTORICAL_RETIRED_TARGETS_NO_FURTHER_PROBE"
+  }
+}

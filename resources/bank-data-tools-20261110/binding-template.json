@@ -1,0 +1,128 @@
+{
+  "status": "MERGE_FRAGMENT_NOT_A_COMPLETE_DOMAIN_PACKAGE",
+  "connectionRevisionNotice": "1 applies only to a newly created connection; replace with the actual registered revision before publication",
+  "capabilityBindings": [
+    {
+      "id": "bank.customer.list",
+      "connectionId": "bank-data-customer-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.account.list",
+      "connectionId": "bank-data-account-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.product.list",
+      "connectionId": "bank-data-product-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.holding.list",
+      "connectionId": "bank-data-holding-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.loan.list",
+      "connectionId": "bank-data-loan-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.risk_assessment.list",
+      "connectionId": "bank-data-risk-assessment-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.label.list",
+      "connectionId": "bank-data-label-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.event.list",
+      "connectionId": "bank-data-event-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.relationship.list",
+      "connectionId": "bank-data-relationship-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.transaction.list",
+      "connectionId": "bank-data-transaction-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.qualification.list",
+      "connectionId": "bank-data-qualification-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.quote.list",
+      "connectionId": "bank-data-quote-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.calendar.list",
+      "connectionId": "bank-data-calendar-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.entities.batch",
+      "connectionId": "bank-data-entities-batch",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.snapshot.read",
+      "connectionId": "bank-data-snapshot-read",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.facts.check",
+      "connectionId": "bank-data-facts-check",
+      "connectionRevision": 1,
+      "effect": "read"
+    },
+    {
+      "id": "bank.changes.list",
+      "connectionId": "bank-data-changes-list",
+      "connectionRevision": 1,
+      "effect": "read"
+    }
+  ],
+  "availableSkillToolIds": [
+    "bank.customer.list",
+    "bank.account.list",
+    "bank.product.list",
+    "bank.holding.list",
+    "bank.loan.list",
+    "bank.risk_assessment.list",
+    "bank.label.list",
+    "bank.event.list",
+    "bank.relationship.list",
+    "bank.transaction.list",
+    "bank.qualification.list",
+    "bank.quote.list",
+    "bank.calendar.list",
+    "bank.entities.batch",
+    "bank.snapshot.read",
+    "bank.facts.check",
+    "bank.changes.list"
+  ],
+  "skillOutputNotice": "These are tool facts. The future recommendation Skill returns only the ordered product index array."
+}

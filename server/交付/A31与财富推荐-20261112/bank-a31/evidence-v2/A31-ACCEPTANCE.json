@@ -1,0 +1,452 @@
+{
+  "status": "PASS_PLATFORM_SERVER_A31",
+  "host": "124.221.210.78",
+  "recordedAt": "2026-11-12T06:18:21.296267+00:00",
+  "contractVersion": "1.2.1",
+  "checkCode": "financial_suitability_ok",
+  "evaluationMode": "BANK_DIRECT_RESULT",
+  "customer": "P3401000002",
+  "outcomes": [
+    {
+      "case": "positive",
+      "amountMinor": 1000000,
+      "status": "PASS",
+      "value": true,
+      "typedValue": {
+        "type": "boolean",
+        "boolean_value": true
+      },
+      "reasonCode": "A31_AMOUNT_WITHIN_REVIEWED_PAYMENT_CAPACITY",
+      "assessmentRecordId": "bank-record:a31-assessment:P3401000002:9d6ebcdf1e0b0590953f",
+      "aggregateStatusNotUsed": true,
+      "actualInputs": {
+        "requested_amount": {
+          "amount_minor": 1000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "financial_review": {
+          "customer_id": "P3401000002",
+          "subject_customer_id": "P3401000002",
+          "subject_scope": "CUSTOMER_SELF_ONLY",
+          "method_id": "A31_SCENARIO_NET_PAYMENT_CAPACITY_V1",
+          "review_id": "SCENARIO-A31-FIN-02",
+          "review_status": "CONFIRMED_FOR_PROJECT_SCENARIO",
+          "review_origin": "INDEPENDENT_PROJECT_SCENARIO_FINANCIAL_PROFILE_NOT_LOAN_OR_ACCOUNT_LEDGER",
+          "asset_as_of": "2026-11-12",
+          "review_period": {
+            "from": "2026-11-12",
+            "to": "2027-02-10"
+          },
+          "verified_liquid_assets": {
+            "amount_minor": 40000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "encumbered_assets": {
+            "amount_minor": 2000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "mandatory_payments": {
+            "amount_minor": 6000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "protected_reserve": {
+            "amount_minor": 8000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "input_sources": {
+            "verified_liquid_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.verified_liquid_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "encumbered_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.encumbered_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "mandatory_payments": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.mandatory_payments",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "protected_reserve": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.protected_reserve",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            }
+          },
+          "review_notes": "独立编制的银行项目场景财务评估输入；仅本客户，已约定各扣除项目不重叠；不从账户余额、薪资或贷款标签推导，不代表真实客户财产核验。"
+        },
+        "financial_reviews": []
+      },
+      "calculation": {
+        "formula": "capacity = max(0, verified_liquid_assets - encumbered_assets - mandatory_payments - protected_reserve); PASS iff requested_amount <= capacity",
+        "operator": "<=",
+        "deductions": {
+          "amount_minor": 16000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "capacity_amount": {
+          "amount_minor": 24000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "requested_amount": {
+          "amount_minor": 1000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "matched": true
+      },
+      "validThrough": "2026-11-12T06:31:05.581Z"
+    },
+    {
+      "case": "boundary",
+      "amountMinor": 24000000,
+      "status": "PASS",
+      "value": true,
+      "typedValue": {
+        "type": "boolean",
+        "boolean_value": true
+      },
+      "reasonCode": "A31_AMOUNT_WITHIN_REVIEWED_PAYMENT_CAPACITY",
+      "assessmentRecordId": "bank-record:a31-assessment:P3401000002:04c9bfb9eb65ebdeabcd",
+      "aggregateStatusNotUsed": true,
+      "actualInputs": {
+        "requested_amount": {
+          "amount_minor": 24000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "financial_review": {
+          "customer_id": "P3401000002",
+          "subject_customer_id": "P3401000002",
+          "subject_scope": "CUSTOMER_SELF_ONLY",
+          "method_id": "A31_SCENARIO_NET_PAYMENT_CAPACITY_V1",
+          "review_id": "SCENARIO-A31-FIN-02",
+          "review_status": "CONFIRMED_FOR_PROJECT_SCENARIO",
+          "review_origin": "INDEPENDENT_PROJECT_SCENARIO_FINANCIAL_PROFILE_NOT_LOAN_OR_ACCOUNT_LEDGER",
+          "asset_as_of": "2026-11-12",
+          "review_period": {
+            "from": "2026-11-12",
+            "to": "2027-02-10"
+          },
+          "verified_liquid_assets": {
+            "amount_minor": 40000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "encumbered_assets": {
+            "amount_minor": 2000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "mandatory_payments": {
+            "amount_minor": 6000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "protected_reserve": {
+            "amount_minor": 8000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "input_sources": {
+            "verified_liquid_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.verified_liquid_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "encumbered_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.encumbered_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "mandatory_payments": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.mandatory_payments",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "protected_reserve": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.protected_reserve",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            }
+          },
+          "review_notes": "独立编制的银行项目场景财务评估输入；仅本客户，已约定各扣除项目不重叠；不从账户余额、薪资或贷款标签推导，不代表真实客户财产核验。"
+        },
+        "financial_reviews": []
+      },
+      "calculation": {
+        "formula": "capacity = max(0, verified_liquid_assets - encumbered_assets - mandatory_payments - protected_reserve); PASS iff requested_amount <= capacity",
+        "operator": "<=",
+        "deductions": {
+          "amount_minor": 16000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "capacity_amount": {
+          "amount_minor": 24000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "requested_amount": {
+          "amount_minor": 24000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "matched": true
+      },
+      "validThrough": "2026-11-12T06:33:18.502Z"
+    },
+    {
+      "case": "over-boundary",
+      "amountMinor": 24000001,
+      "status": "FAIL",
+      "value": false,
+      "typedValue": {
+        "type": "boolean",
+        "boolean_value": false
+      },
+      "reasonCode": "A31_AMOUNT_EXCEEDS_REVIEWED_PAYMENT_CAPACITY",
+      "assessmentRecordId": "bank-record:a31-assessment:P3401000002:0e30594091f57063c260",
+      "aggregateStatusNotUsed": true,
+      "actualInputs": {
+        "requested_amount": {
+          "amount_minor": 24000001,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "financial_review": {
+          "customer_id": "P3401000002",
+          "subject_customer_id": "P3401000002",
+          "subject_scope": "CUSTOMER_SELF_ONLY",
+          "method_id": "A31_SCENARIO_NET_PAYMENT_CAPACITY_V1",
+          "review_id": "SCENARIO-A31-FIN-02",
+          "review_status": "CONFIRMED_FOR_PROJECT_SCENARIO",
+          "review_origin": "INDEPENDENT_PROJECT_SCENARIO_FINANCIAL_PROFILE_NOT_LOAN_OR_ACCOUNT_LEDGER",
+          "asset_as_of": "2026-11-12",
+          "review_period": {
+            "from": "2026-11-12",
+            "to": "2027-02-10"
+          },
+          "verified_liquid_assets": {
+            "amount_minor": 40000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "encumbered_assets": {
+            "amount_minor": 2000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "mandatory_payments": {
+            "amount_minor": 6000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "protected_reserve": {
+            "amount_minor": 8000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "input_sources": {
+            "verified_liquid_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.verified_liquid_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "encumbered_assets": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.encumbered_assets",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "mandatory_payments": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.mandatory_payments",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            },
+            "protected_reserve": {
+              "entity_type": "bank_record",
+              "source_record_id": "bank-record:financial-capacity:P3401000002",
+              "locator": "facts.protected_reserve",
+              "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+              "source_as_of": "2026-11-12",
+              "valid_through": "2026-12-12T00:00:00+08:00"
+            }
+          },
+          "review_notes": "独立编制的银行项目场景财务评估输入；仅本客户，已约定各扣除项目不重叠；不从账户余额、薪资或贷款标签推导，不代表真实客户财产核验。"
+        },
+        "financial_reviews": []
+      },
+      "calculation": {
+        "formula": "capacity = max(0, verified_liquid_assets - encumbered_assets - mandatory_payments - protected_reserve); PASS iff requested_amount <= capacity",
+        "operator": "<=",
+        "deductions": {
+          "amount_minor": 16000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "capacity_amount": {
+          "amount_minor": 24000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "requested_amount": {
+          "amount_minor": 24000001,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "matched": false
+      },
+      "validThrough": "2026-11-12T06:33:19.795Z"
+    },
+    {
+      "case": "missing-amount",
+      "amountMinor": null,
+      "status": "UNKNOWN",
+      "value": null,
+      "typedValue": {
+        "type": "unknown"
+      },
+      "reasonCode": "A31_REQUIRED_CONTEXT_MISSING",
+      "assessmentRecordId": "bank-record:a31-assessment:P3401000002:fac422cea7dff5fe9dc8",
+      "aggregateStatusNotUsed": true
+    }
+  ],
+  "evidenceVersionReadbacks": [
+    {
+      "case": "positive",
+      "entityType": "qualification",
+      "id": "bank-check:P3401000002:financial_suitability_ok:9d6ebcdf1e0b0590953f",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "positive",
+      "entityType": "product_document",
+      "id": "bank-document:policies:financial-payment-capacity-a31-v1",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "positive",
+      "entityType": "bank_record",
+      "id": "bank-record:financial-capacity:P3401000002",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "positive",
+      "entityType": "bank_record",
+      "id": "bank-record:a31-assessment:P3401000002:9d6ebcdf1e0b0590953f",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "boundary",
+      "entityType": "qualification",
+      "id": "bank-check:P3401000002:financial_suitability_ok:04c9bfb9eb65ebdeabcd",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "boundary",
+      "entityType": "product_document",
+      "id": "bank-document:policies:financial-payment-capacity-a31-v1",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "boundary",
+      "entityType": "bank_record",
+      "id": "bank-record:financial-capacity:P3401000002",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "boundary",
+      "entityType": "bank_record",
+      "id": "bank-record:a31-assessment:P3401000002:04c9bfb9eb65ebdeabcd",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "over-boundary",
+      "entityType": "qualification",
+      "id": "bank-check:P3401000002:financial_suitability_ok:0e30594091f57063c260",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "over-boundary",
+      "entityType": "product_document",
+      "id": "bank-document:policies:financial-payment-capacity-a31-v1",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "over-boundary",
+      "entityType": "bank_record",
+      "id": "bank-record:financial-capacity:P3401000002",
+      "version": 1,
+      "readbackMatched": true
+    },
+    {
+      "case": "over-boundary",
+      "entityType": "bank_record",
+      "id": "bank-record:a31-assessment:P3401000002:0e30594091f57063c260",
+      "version": 1,
+      "readbackMatched": true
+    }
+  ],
+  "methodDocument": {
+    "id": "bank-document:policies:financial-payment-capacity-a31-v1",
+    "sha256": "652709a81f1f335beb9b83b42ba9434e00b17da83aed596f43b458adb966b339",
+    "bytes": 4049
+  },
+  "toolCalls": 53,
+  "authorizationRevision": "23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697",
+  "classification": "TEST_ONLY_BANK_RECORDS_SCENARIO_ONLY",
+  "businessApproval": false,
+  "credentialsChanged": false
+}

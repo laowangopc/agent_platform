@@ -1,0 +1,120 @@
+{
+  "status": "PASS_TECHNICAL_EXECUTION",
+  "kind": "wealth-model",
+  "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+  "runStatus": "COMPLETED",
+  "state": "RECOMMENDED",
+  "candidateCount": 50,
+  "confirmedCount": 3,
+  "unknownCount": 5,
+  "A31": {
+    "TRUE": 50
+  },
+  "D12": {
+    "TRUE": 50
+  },
+  "D17": {
+    "TRUE": 22,
+    "UNKNOWN": 5,
+    "FALSE": 23
+  },
+  "products": [
+    {
+      "dedupeKey": "Z7002421000054",
+      "kind": "bank_wealth",
+      "product_id": "PN19000100_A",
+      "product_share_id": "PN19000100_A",
+      "rank": 1,
+      "score": "69",
+      "scoreComponents": [
+        {
+          "contribution": "15",
+          "metric": "document_available",
+          "missingPolicy": "zero",
+          "value": "1",
+          "weight": "15"
+        },
+        {
+          "contribution": "4",
+          "metric": "risk_headroom",
+          "missingPolicy": "zero",
+          "value": "2",
+          "weight": "2"
+        }
+      ]
+    },
+    {
+      "dedupeKey": "Z7002424000322",
+      "kind": "bank_wealth",
+      "product_id": "PNHY240370_C",
+      "product_share_id": "PNHY240370_C",
+      "rank": 2,
+      "score": "69",
+      "scoreComponents": [
+        {
+          "contribution": "15",
+          "metric": "document_available",
+          "missingPolicy": "zero",
+          "value": "1",
+          "weight": "15"
+        },
+        {
+          "contribution": "4",
+          "metric": "risk_headroom",
+          "missingPolicy": "zero",
+          "value": "2",
+          "weight": "2"
+        }
+      ]
+    },
+    {
+      "dedupeKey": "Z7002425000082",
+      "kind": "bank_wealth",
+      "product_id": "PNHY250098_B",
+      "product_share_id": "PNHY250098_B",
+      "rank": 3,
+      "score": "69",
+      "scoreComponents": [
+        {
+          "contribution": "15",
+          "metric": "document_available",
+          "missingPolicy": "zero",
+          "value": "1",
+          "weight": "15"
+        },
+        {
+          "contribution": "4",
+          "metric": "risk_headroom",
+          "missingPolicy": "zero",
+          "value": "2",
+          "weight": "2"
+        }
+      ]
+    }
+  ],
+  "artifactId": "4f3fa659-d57e-4eef-ae7c-98c333153699",
+  "evidencePath": "/artifacts/4f3fa659-d57e-4eef-ae7c-98c333153699/evidence",
+  "evidenceSha256": "8bc23cc98c65883a1ca397276455dd0edb42f8931bbd969a6b35847fa09443e6",
+  "evidenceBytes": 10317982,
+  "modelRoutes": 2,
+  "tools": [
+    "bank.recommend.prepare",
+    "semantic.shacl.validate",
+    "strategy.rank",
+    "recommendation.deliver"
+  ],
+  "shaclStatus": "PASSED",
+  "shaclFocusCount": 22,
+  "strategy": {
+    "bucket": 89,
+    "cohort": "bank-scenario-stable-subject-v1",
+    "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+    "percent": 0,
+    "selected": "baseline",
+    "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+    "strategyId": "wealth-source-ranking",
+    "strategyVersion": "1.0.0"
+  },
+  "idempotentOriginalReused": true,
+  "businessApproval": false
+}

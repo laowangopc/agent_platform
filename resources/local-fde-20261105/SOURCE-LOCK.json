@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "uap-archive-reference/v1",
+  "archive": "D:/codex-home/backups/fde-skills/FDE-Skills-20261105-20261105T070247Z.zip",
+  "sha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+  "bytes": 92372582,
+  "entryPrefix": "FDE-Skills-20261105-20261105T070247Z/",
+  "checksumManifest": {
+    "bytes": 3058831,
+    "sha256": "76cf9dc80fb59779655afefa4c81347f8bc8b1f2eff4f42e07eca5ccbc86b751"
+  },
+  "selectionManifest": {
+    "bytes": 5515807,
+    "sha256": "95c7f64baa12019ff0901a20d81756436c295491c19e7978f3f23b9b49fe5db5"
+  },
+  "userSkills": 40,
+  "referencedEntries": [
+    {
+      "path": "skills/interview-script/SKILL.md",
+      "sha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+      "bytes": 4817
+    },
+    {
+      "path": "skills/synthesize-research/SKILL.md",
+      "sha256": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c",
+      "bytes": 16135
+    },
+    {
+      "path": "skills/transcribe/SKILL.md",
+      "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+      "bytes": 2834
+    },
+    {
+      "path": "skills/ai-docs/SKILL.md",
+      "sha256": "68ec80a17b5b6c7aa5d329b4197d2821605f2206562313e4eb859bcbc7c9630b",
+      "bytes": 8285
+    },
+    {
+      "path": "skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "d459d0509f44b1aefaad2e7f758dc9c1a3ea4538adc5b1b519e44150c7e9ee9e",
+      "bytes": 47257
+    },
+    {
+      "path": "skills/frontend-design/SKILL.md",
+      "sha256": "35c43b9d10c2388dbb228047ad028c989a14033750812125f351c85aa42c7a4a",
+      "bytes": 8315
+    },
+    {
+      "path": "skills/frontend-app-builder/SKILL.md",
+      "sha256": "9273de02827b29534be28fb2b37154c1571ac38b4e20d3ef5482b7e22af67394",
+      "bytes": 31802
+    },
+    {
+      "path": "skills/frontend-testing-debugging/SKILL.md",
+      "sha256": "03724620cf7e7de425b607a5492f572d867b1cf5d9c92c74bf50d057d7415e0b",
+      "bytes": 9800
+    },
+    {
+      "path": "skills/playwright/SKILL.md",
+      "sha256": "c52cc95125b720cdc3c9829b0294c2752d4ae9b85a5282aa153da8bba929af87",
+      "bytes": 3918
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "bytes": 9530
+    },
+    {
+      "path": "skills/vercel-react-best-practices/SKILL.md",
+      "sha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+      "bytes": 7251
+    },
+    {
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+      "bytes": 1231
+    },
+    {
+      "path": "skills/ppt-master/SKILL.md",
+      "sha256": "f724dd83bb1b2bd22ecc63fb946e52aa9454bf79cc5fe11ce923231165595c4f",
+      "bytes": 10470
+    },
+    {
+      "path": "skills/pdf/SKILL.md",
+      "sha256": "724b72c932053fd87133144405b00fbeec30285ee770168328c8f591ec89c134",
+      "bytes": 2584
+    },
+    {
+      "path": "skills/guizang-ppt-skill/SKILL.md",
+      "sha256": "be0d3b32cfcb95925362706805477eb8baab7a1ce3b9a3fd037e5c5ee139df5e",
+      "bytes": 43757
+    },
+    {
+      "path": "skills/artifact-template-ms-solution/SKILL.md",
+      "sha256": "d5de38443dcfdbaae97f6791643d33f60495ae639568390f58b5695a14008c9a",
+      "bytes": 1470
+    },
+    {
+      "path": "skills/artifact-template-work-report/SKILL.md",
+      "sha256": "d9ee061390d850afe95aaf3ada0ded61a7d42cd6854c360bf3d0ae261badb136",
+      "bytes": 1635
+    },
+    {
+      "path": "skills/drawio-flowchart/SKILL.md",
+      "sha256": "7a2c5dd58010a0984a276cdbd741eaefb023541d755b2b7855c39d5eb8b8b933",
+      "bytes": 3641
+    },
+    {
+      "path": "skills/baoyu-image-gen/SKILL.md",
+      "sha256": "72a813bcc5e7e0e3314f1af4993f18968f5a0841372feb64619d4fa08c2d4ada",
+      "bytes": 20957
+    },
+    {
+      "path": "skills/baoyu-infographic/SKILL.md",
+      "sha256": "f6121cbf49a3e2ef62aa69b79d09f98786d2f90b6bb450aa42ebaaa1fd76d4ab",
+      "bytes": 20291
+    },
+    {
+      "path": "skills/baoyu-article-illustrator/SKILL.md",
+      "sha256": "5f99fc77bdf524fe0cfff36f17844ce6425ae2c45cb139836fe77727dcb65370",
+      "bytes": 17450
+    },
+    {
+      "path": "skills/baoyu-cover-image/SKILL.md",
+      "sha256": "f4534d931bd394e5a4fb0d2c1318a6efd3d9d87dd80027517688dea84ce9e5fd",
+      "bytes": 18218
+    },
+    {
+      "path": "skills/figma-design-to-code/SKILL.md",
+      "sha256": "936bbe68b4731d4a8748db15f85247efde232c8ae0902857c2c79a9ed40649ea",
+      "bytes": 4983
+    },
+    {
+      "path": "skills/figma-generate-design/SKILL.md",
+      "sha256": "4585464c09bed50215151e468ab8476848adcf56da017811ddcbfff199ee0b56",
+      "bytes": 33620
+    },
+    {
+      "path": "skills/figma-generate-library/SKILL.md",
+      "sha256": "30ec309c6615064b04f7fc50452da5e8d66714fceae795b249a1c9ada87f4032",
+      "bytes": 24089
+    },
+    {
+      "path": "skills/figma-code-connect/SKILL.md",
+      "sha256": "8ab45f7f158f9695ff58627ae950e89859abc58e99cd080ccacf384aca286485",
+      "bytes": 27197
+    },
+    {
+      "path": "skills/figma-use/SKILL.md",
+      "sha256": "7de62bb574c7acf3241643e0aafcea13e48ff06a12ef5203447eda3584e6ff4f",
+      "bytes": 35188
+    },
+    {
+      "path": "skills/write-spec/SKILL.md",
+      "sha256": "ca6670913878b4ac4582727562bfced5271492a5a800d934f68c9e7bc1cd4dcc",
+      "bytes": 12326
+    },
+    {
+      "path": "skills/openspec-explore/SKILL.md",
+      "sha256": "0c97108351cff3bc0b84b53c173cfa6615b5fbcb67742140940bd7f2858e6231",
+      "bytes": 23819
+    },
+    {
+      "path": "skills/openspec-new-change/SKILL.md",
+      "sha256": "d850e0126c5406df099efba86b7d4d6cb77cd983c03cda0618090fc51c95dc2c",
+      "bytes": 5894
+    },
+    {
+      "path": "skills/openspec-continue-change/SKILL.md",
+      "sha256": "68f15a5a04c64627c27721f9d123037c6c022c268a25a8f4a6219ec5d52aef9e",
+      "bytes": 10770
+    },
+    {
+      "path": "skills/openspec-apply-change/SKILL.md",
+      "sha256": "148b9d1929b5b10303633f564e71135fa2e094882d39c90cf04e9555c7b78b99",
+      "bytes": 11384
+    },
+    {
+      "path": "skills/openspec-update-change/SKILL.md",
+      "sha256": "abd47ed5f096d1da4755cd34ab4f9de4640d1dc9026c0aaed6d646ce447fb2f6",
+      "bytes": 11704
+    },
+    {
+      "path": "skills/openspec-ff-change/SKILL.md",
+      "sha256": "fa6d22b4a280f703e65ff502b05702649fb084a8b81ac371fca3e9b5ec56d0c3",
+      "bytes": 11684
+    },
+    {
+      "path": "skills/openspec-sync-specs/SKILL.md",
+      "sha256": "6f951016a31d8400669573a1d154bb7275b71aee31e0891b1565c942b0df4a4f",
+      "bytes": 15826
+    },
+    {
+      "path": "skills/openspec-archive-change/SKILL.md",
+      "sha256": "c3df5c96f8e829ed16952689de041d215b7d5749b0b261b1531c685d4ee68bed",
+      "bytes": 16645
+    },
+    {
+      "path": "skills/openspec-bulk-archive-change/SKILL.md",
+      "sha256": "5b7db8d06dcd212be2322c35cfcbd89bdd4e8a7f23af59f745ab4de66b6d16a4",
+      "bytes": 22320
+    },
+    {
+      "path": "skills/openspec-verify-change/SKILL.md",
+      "sha256": "b7cffa7efb886ba77e41e6225df7e69bc58e9be1fa7a081398012f7207cb5ad9",
+      "bytes": 20530
+    },
+    {
+      "path": "skills/openspec-onboard/SKILL.md",
+      "sha256": "49d2c3ab683be2d72da58a4b07fb01f944c9062f2e106d20c5c74fe458b07c15",
+      "bytes": 19473
+    },
+    {
+      "path": "skills/openspec-propose/SKILL.md",
+      "sha256": "3649c686b6afa5743998ae468cae29d343726fb5f27b657fc8bdd66b5a4ea1de",
+      "bytes": 16749
+    }
+  ],
+  "licenseEvidence": [
+    {
+      "archiveEntry": "licenses/anthropics-knowledge-work-plugins/LICENSE",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "bytes": 11607,
+      "textType": "Apache-2.0-text"
+    },
+    {
+      "archiveEntry": "licenses/superpowers/LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "bytes": 1070,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "THIRD_PARTY_NOTICES.md",
+      "sha256": "c1decfa41bfc758ee88a9d959b818840c90cb8978c52bb23da61ab7977897ed6",
+      "bytes": 961,
+      "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+    },
+    {
+      "archiveEntry": "skills/frontend-design/LICENSE.txt",
+      "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549",
+      "bytes": 10351,
+      "textType": "Apache-2.0-text"
+    },
+    {
+      "archiveEntry": "skills/guizang-ppt-skill/LICENSE",
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+      "bytes": 35184,
+      "textType": "AGPL-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-apply-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-archive-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-bulk-archive-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-continue-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-explore/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-ff-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-new-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-onboard/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-propose/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-sync-specs/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-update-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/openspec-verify-change/LICENSE",
+      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+      "bytes": 1079,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/pdf/LICENSE.txt",
+      "sha256": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
+      "bytes": 10977,
+      "textType": "Apache-2.0-text"
+    },
+    {
+      "archiveEntry": "skills/playwright/LICENSE.txt",
+      "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+      "bytes": 11552,
+      "textType": "Apache-2.0-text"
+    },
+    {
+      "archiveEntry": "skills/ppt-master/LICENSE",
+      "sha256": "cd9cf27f52d3c336dd42e13f4a1df453da118e25e15520bbe02f91d75531e91b",
+      "bytes": 1090,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/ppt-master/scripts/pptx_shapes/data/NOTICE.md",
+      "sha256": "0bbf6c0a65a24f3d0d554e23dbc1b9acf18a92ed52745b5b65f74487dfbe1b7d",
+      "bytes": 2419,
+      "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+    },
+    {
+      "archiveEntry": "skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md",
+      "sha256": "3ebee5443665936ec90c9dc32641e7b5def0465ac8d215df901a96b6e202f11d",
+      "bytes": 5782,
+      "textType": "MIT-text"
+    },
+    {
+      "archiveEntry": "skills/ppt-master/templates/sounds/THIRD_PARTY_NOTICES.md",
+      "sha256": "9a21083354651d65e25cb2069ebfd0947a71efc3b992db8167a6a2108c92ca42",
+      "bytes": 3275,
+      "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+    },
+    {
+      "archiveEntry": "skills/transcribe/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "bytes": 10776,
+      "textType": "Apache-2.0-text"
+    },
+    {
+      "archiveEntry": "skills/write-spec/LICENSE",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "bytes": 11607,
+      "textType": "Apache-2.0-text"
+    }
+  ],
+  "templateInputs": [
+    {
+      "id": "artifact-template-ms-solution",
+      "entry": "skills/artifact-template-ms-solution/assets/reference.pptx",
+      "sha256": "c0bd37a67cf325d27e047e8cdc7d842ffdfe2adac90d02c959ede8a5a13b3b34",
+      "bytes": 12707299
+    },
+    {
+      "id": "artifact-template-work-report",
+      "entry": "skills/artifact-template-work-report/assets/reference.pptx",
+      "sha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b",
+      "bytes": 1905563
+    }
+  ],
+  "execution": "No code from archive was executed. Canonical archive reused without extracting or duplicating runtime."
+}

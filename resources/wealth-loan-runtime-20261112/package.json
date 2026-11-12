@@ -1,0 +1,86 @@
+{
+  "id": "wealth-loan-recommendation-runtime",
+  "version": "1.0.0",
+  "name": "理财与贷款推荐 · 银行事实核验",
+  "protocolVersion": "1.0",
+  "ontology": {
+    "turtle": "@prefix owl:<http://www.w3.org/2002/07/owl#>. <urn:wealth-loan:Recommendation> a owl:Class.",
+    "shapes": ""
+  },
+  "objectTypes": [],
+  "seedObjects": [],
+  "rules": [],
+  "skills": [
+    {
+      "id": "recommend-products",
+      "name": "理财与贷款推荐核验",
+      "description": "只读取得授权客户的银行事实，执行固定本体组合，未知/过期时补充资料；不授信、不购买。",
+      "instructions": "本次输入是已确认的intent和mode。必须调用bank.recommend.evaluate，保留state、product_indices、缺项及源数据标签。NEED_DATA不是没有合适产品；不能用模型常识补PASS。完成一次后结束，不重复调用银行工具。",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "mode",
+          "intent"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "wealth",
+              "loan"
+            ]
+          },
+          "intent": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "state",
+          "product_indices",
+          "summary"
+        ]
+      },
+      "toolIds": [
+        "bank.recommend.evaluate"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "wealth-loan-recommender",
+      "name": "理财与贷款核验助手",
+      "instructions": "根据本次mode与intent原样调用一次recommend-products技能，收到结果后finish。不得修改金额和用途，不向用户承诺购买、收益或审批。最终解释只引用tool-1的state与证据；NEED_DATA明确需要补充数据。",
+      "skillIds": [
+        "recommend-products"
+      ],
+      "budget": {
+        "maxSteps": 3,
+        "maxToolCalls": 2,
+        "maxTokens": 60000,
+        "timeoutSeconds": 180
+      }
+    }
+  ],
+  "actions": [],
+  "workflows": [],
+  "tests": [],
+  "metadata": {
+    "sourceOntology": "wealth-loan@1.0.0",
+    "executionScope": "Fixed source decision-tree adapter; original archive unchanged; no source sample objects imported",
+    "bankContract": "1.1.0",
+    "syntheticSourceLabelsPreserved": true,
+    "ontologySourceRefs": [
+      {
+        "bundleId": "wealth-loan",
+        "version": "1.0.0",
+        "digest": "94db028763d81de939fe45f2297643928c3a1d0c830571b89d9a67754f38e763"
+      }
+    ],
+    "packageResponsibility": "Reusable read-only bank recommendation capability pack; mobile application UI is owned by bank BFF/frontend",
+    "executionProtocol": "Existing governed compatibility Skill/tool runtime; not a protocol-2 assembled business application"
+  },
+  "packageKind": "industry"
+}

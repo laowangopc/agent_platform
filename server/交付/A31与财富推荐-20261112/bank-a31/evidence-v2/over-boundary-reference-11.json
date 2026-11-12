@@ -1,0 +1,108 @@
+{
+  "data": {
+    "data": {
+      "id": "bank-record:financial-capacity:P3401000002",
+      "customer_id": "P3401000002",
+      "source_business_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+      "record_type": "financial_capacity",
+      "required_scope": "checks:read",
+      "status": "RECORDED",
+      "facts": {
+        "customer_id": "P3401000002",
+        "subject_customer_id": "P3401000002",
+        "subject_scope": "CUSTOMER_SELF_ONLY",
+        "method_id": "A31_SCENARIO_NET_PAYMENT_CAPACITY_V1",
+        "review_id": "SCENARIO-A31-FIN-02",
+        "review_status": "CONFIRMED_FOR_PROJECT_SCENARIO",
+        "review_origin": "INDEPENDENT_PROJECT_SCENARIO_FINANCIAL_PROFILE_NOT_LOAN_OR_ACCOUNT_LEDGER",
+        "asset_as_of": "2026-11-12",
+        "review_period": {
+          "from": "2026-11-12",
+          "to": "2027-02-10"
+        },
+        "verified_liquid_assets": {
+          "amount_minor": 40000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "encumbered_assets": {
+          "amount_minor": 2000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "mandatory_payments": {
+          "amount_minor": 6000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "protected_reserve": {
+          "amount_minor": 8000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "input_sources": {
+          "verified_liquid_assets": {
+            "entity_type": "bank_record",
+            "source_record_id": "bank-record:financial-capacity:P3401000002",
+            "locator": "facts.verified_liquid_assets",
+            "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+            "source_as_of": "2026-11-12",
+            "valid_through": "2026-12-12T00:00:00+08:00"
+          },
+          "encumbered_assets": {
+            "entity_type": "bank_record",
+            "source_record_id": "bank-record:financial-capacity:P3401000002",
+            "locator": "facts.encumbered_assets",
+            "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+            "source_as_of": "2026-11-12",
+            "valid_through": "2026-12-12T00:00:00+08:00"
+          },
+          "mandatory_payments": {
+            "entity_type": "bank_record",
+            "source_record_id": "bank-record:financial-capacity:P3401000002",
+            "locator": "facts.mandatory_payments",
+            "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+            "source_as_of": "2026-11-12",
+            "valid_through": "2026-12-12T00:00:00+08:00"
+          },
+          "protected_reserve": {
+            "entity_type": "bank_record",
+            "source_record_id": "bank-record:financial-capacity:P3401000002",
+            "locator": "facts.protected_reserve",
+            "source_system": "BANK_FINANCIAL_PROFILE_REVIEW",
+            "source_as_of": "2026-11-12",
+            "valid_through": "2026-12-12T00:00:00+08:00"
+          }
+        },
+        "review_notes": "独立编制的银行项目场景财务评估输入；仅本客户，已约定各扣除项目不重叠；不从账户余额、薪资或贷款标签推导，不代表真实客户财产核验。"
+      },
+      "evidence": [],
+      "valid_through": "2026-12-12T00:00:00+08:00",
+      "fact_basis": "BANK_BUSINESS_SCENARIO_20261112"
+    },
+    "meta": {
+      "entity_type": "bank_record",
+      "entity_id": "bank-record:financial-capacity:P3401000002",
+      "customer_id": "P3401000002",
+      "source_system": "bank-unified-business-scenario",
+      "source_record_id": "bank-record:financial-capacity:P3401000002",
+      "source_version": "20261112.1:a1d45ec60a840549",
+      "source_as_of": "2026-11-12T00:00:00+08:00",
+      "observed_at": "2026-11-12T05:23:43.087Z",
+      "effective_from": "2026-11-12T00:00:00+08:00",
+      "effective_to": null,
+      "expires_at": "2026-12-12T00:00:00+08:00",
+      "data_mode": "TEST_ONLY_BANK_RECORDS",
+      "quality": "CURRENT",
+      "version": 1,
+      "etag": "411b0908c4e6bd0614a3f798004c6202c995041851a280f30acc208f3dc8b915",
+      "deleted": false
+    }
+  },
+  "meta": {
+    "schema_version": "bank-data/v1",
+    "request_id": "30ec741f-0388-4cc0-948f-9ab5403a7105",
+    "queried_at": "2026-11-12T06:18:20.703Z",
+    "data_owner": "BANK_BUSINESS_DATA_SERVICES"
+  }
+}

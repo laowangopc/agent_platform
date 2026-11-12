@@ -1,0 +1,157 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T12:14:01.507536+00:00",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261107-form-focus-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T120636851345Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T120929Z",
+  "changes": [
+    "Stable single mode switch per editor",
+    "On-demand field help and default reset",
+    "Relevant basic fields and named advanced sections",
+    "Bounded modal scroll with visible actions"
+  ],
+  "frontendTests": 116,
+  "localBrowserChecks": 51,
+  "stagedBrowserChecks": 51,
+  "liveBrowserChecks": 51,
+  "verificationScope": "Actual authentication and real read-only APIs with browser-only synthetic unsaved drafts; actual live static bundle; no model calls or business writes",
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "strictTlsChecks": 3,
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T120636851345Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "changedFiles": [
+      "SOURCE-REVISION.json",
+      "docs/source-revisions/20261107-page-refresh-v1.json",
+      "platform/studio/DESIGN.md",
+      "platform/studio/src/EditorParts.tsx",
+      "platform/studio/src/FieldHelp.tsx",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/PackageDraftForm.tsx",
+      "platform/studio/src/experience-system.css",
+      "platform/studio/src/formGuidance.ts",
+      "platform/studio/src/style.css"
+    ],
+    "priorReleaseFinalizationMetadata": [
+      "AGENTS.md",
+      "server/PAGE-REFRESH-DELIVERY.json",
+      "server/双工作台刷新入口去重-20261107.md"
+    ],
+    "protectedBackendIdentityFiles": 325,
+    "backendIdentityUnchanged": true,
+    "refreshBehaviorUnchanged": true,
+    "dependencyLockUnchanged": true,
+    "removedFiles": 0
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/form-focus-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/form-focus-20261107/c6fd5870a43dd44c",
+    "package": "/opt/yitong-uap/full/shared/deliveries/form-focus-20261107/evidence-c6fd5870a43dd44ced075d9f24d8463ef2817312beabbf1c97ade63b68be7ded.zip",
+    "packageSha256": "c6fd5870a43dd44ced075d9f24d8463ef2817312beabbf1c97ade63b68be7ded",
+    "packageBytes": 18282009,
+    "filesVerified": 81
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单精简与编辑切换",
+    "packageSha256": "c6fd5870a43dd44ced075d9f24d8463ef2817312beabbf1c97ade63b68be7ded",
+    "filesVerifiedInsidePackage": 81,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单精简与编辑切换\\form-focus-evidence.zip",
+        "bytes": 18282009,
+        "sha256": "c6fd5870a43dd44ced075d9f24d8463ef2817312beabbf1c97ade63b68be7ded",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单精简与编辑切换\\HANDOFF.md",
+        "bytes": 5228,
+        "sha256": "cb80f53d0d4bf718d0bf6c3e32fda8ceb82a418899828de8869959b74d5392e0",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单精简与编辑切换\\EVIDENCE-MANIFEST.json",
+        "bytes": 13326,
+        "sha256": "efa15dbc65352651a8e74a1c0bbbde2fca1b6bed6d030df20c618701c1242a9f",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单精简与编辑切换\\live-form-detail.png",
+        "bytes": 13495,
+        "sha256": "15e2f982cdac6f9087ce6514fc1057591f2a75e1bb1309487728d21fbb0977ea",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\表单精简与编辑切换修复-20261107.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\form-focus-20261107",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 56588352,
+    "localDFreeBytes": 128601509888,
+    "sourceReleaseBytes": 300423658,
+    "supersededBackupOperations": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T062851Z",
+        "sha256": "5335eeb8f3618b029cab505a4387d52d78739e81ca06349153533085c4952c1b",
+        "bytes": 1364,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261106T053204482900Z-data-scale-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-06T06:28:51",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "cleanup": "Current source, dist, necessary rollback, original failures and screenshots retained; one unreferenced superseded static-mount snapshot removed after verification"
+  },
+  "notExecuted": [
+    "Real successful business save or model execution",
+    "Firefox/Safari",
+    "All historical business-specific forms",
+    "Production business acceptance"
+  ],
+  "knownWarnings": [
+    "Existing bundle-size warning",
+    "Existing dependency audit warning; lockfile unchanged"
+  ],
+  "failuresPreserved": [
+    "First source/form value assertion used key-order-sensitive comparison; corrected to deep value comparison without dropping checks"
+  ]
+}

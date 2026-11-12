@@ -1,0 +1,45 @@
+{
+  "kind": "plugin-workflow",
+  "id": "fde-figma-optional",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "Figma 设计连接（可选）",
+    "description": "Figma 设计连接（可选）；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "figma-optional/v1",
+    "stages": [
+      "选择目标文件与节点",
+      "校验文件授权",
+      "读取设计上下文",
+      "按任务选择代码或设计写入"
+    ],
+    "permissions": [
+      "connector:figma:read"
+    ],
+    "defaultRequired": false,
+    "configurationState": "NOT_CONFIGURED",
+    "missing": [
+      "platform-credential-ref",
+      "authorized-file-key",
+      "node-id-for-design-to-code"
+    ],
+    "supportedReadHost": "api.figma.com",
+    "sourceWriteAutomation": "NOT_INSTALLED"
+  }
+}

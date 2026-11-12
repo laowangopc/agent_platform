@@ -14,7 +14,7 @@ export default function WorkspaceMenu({title,children}:{title:string;children:(c
   return()=>viewport.removeEventListener('change',changed);
  },[]);
  return <>
-  <Button className="mobile-menu-toggle" aria-label="打开导航" aria-expanded={open} aria-controls={id} icon={<MenuOutlined/>} onClick={()=>setOpen(true)}>导航</Button>
+  <Button className="mobile-menu-toggle" aria-label="打开导航" aria-expanded={open} aria-controls={id} icon={<MenuOutlined aria-hidden="true"/>} onClick={()=>setOpen(true)}><span className="nav-toggle-label">导航</span></Button>
   <Drawer rootClassName="workspace-drawer" title={title} placement="left" width="min(360px, 100vw)" open={open} onClose={close} keyboard forceRender closable={false} extra={<Button type="text" onClick={close}>关闭导航</Button>}>
    <div id={id} className="workspace-drawer-content">{children(close)}</div>
   </Drawer>

@@ -1,0 +1,12 @@
+{
+  "version": "1.9（图文版）",
+  "updated": "2026-11-12",
+  "sourceSha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c",
+  "imageManifestSha256": "85aa7b1eba20fb027f42b165f60f46bfca8d333ab7a4c62cdbfd769dac1bc4c0",
+  "pdfSha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493",
+  "pdfBytes": 2159027,
+  "screenshotReferences": 44,
+  "generator": "ReportLab, embedded Chinese font and actual screenshots",
+  "pdf": "manual.pdf",
+  "notPerformed": "Screenshots are not independent business acceptance; execution classification is recorded per figure"
+}

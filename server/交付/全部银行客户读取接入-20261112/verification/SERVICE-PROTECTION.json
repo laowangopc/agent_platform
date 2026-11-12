@@ -1,0 +1,11 @@
+{
+  "status": "PASS_NON_UAP_SERVICES_AND_GATEWAYS_UNCHANGED",
+  "baselineSource": "question-customer-identity-20261112/protected-after.json",
+  "nonUapContainersUnchanged": 55,
+  "businessGatewayConfigsUnchanged": 5,
+  "thisTaskChangedUnits": [
+    "yitong-uap-full-core"
+  ],
+  "independentWorkerAndApiUpdate": "Owned by external-bank-user-context task; same fixed dependency reused, not counted as this task change",
+  "bankCredentialUnchanged": true
+}

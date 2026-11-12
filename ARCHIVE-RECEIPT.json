@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-11-03T20:47:56.601162+08:00",
+  "status": "PASS",
+  "archiveRoot": "Z:\\屹通\\项目\\通用智能体平台\\20261103-通用测试Agent闭环-r1",
+  "sourceRoot": "E:\\屹通\\项目\\通用智能体平台",
+  "runtimeRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform",
+  "containers": [
+    {
+      "file": "source.zip",
+      "bytes": 10535636,
+      "sha256": "71da465c79909ecaf40455cd3cd46ab3fdf14a528008b7af471c2cc0a2f446c4",
+      "verifiedMembers": 784
+    },
+    {
+      "file": "evidence.zip",
+      "bytes": 2668036,
+      "sha256": "92572a69ff7abb50528889505fba7212eae8d286a3fa0687d47a657dce887cd8",
+      "verifiedMembers": 824
+    }
+  ],
+  "sourceMembersVerified": 784,
+  "evidenceMembersVerified": 824,
+  "documents": [
+    {
+      "file": "README.md",
+      "bytes": 3844,
+      "sha256": "dbd2ac7f15a6443a42c7d87ee938888ec9a38fc2870c77bb0a244b3c4e5c483b"
+    },
+    {
+      "file": "VERIFICATION.md",
+      "bytes": 6768,
+      "sha256": "61b73eba6c2c625cfb9fe74dba389a1cfb602f6b685dd490ca56ca5d447dd986"
+    },
+    {
+      "file": "SESSION-MANIFEST.json",
+      "bytes": 9447,
+      "sha256": "b50aab4c50e903751234acab7f710da8df68b79e9054fe57439d21874ffe0f71"
+    },
+    {
+      "file": "SOURCE-MANIFEST.json",
+      "bytes": 139647,
+      "sha256": "9c3694bbb15cf863d4e354f30a9bb3851a5b453336929bf78189e9f236611934"
+    },
+    {
+      "file": "SOURCE-REVISION.json",
+      "bytes": 1184,
+      "sha256": "130f1ee3e0c02b2aae7101665214e3ee5a41c0e40e789ab1105dec150d70c422"
+    }
+  ],
+  "contentsSha256": "428d2d8429b197caca3ea03bbcdf0ec9bf34a3a64eb59f2dd8ea75b1e3d0ac10",
+  "utf8Readback": "PASS",
+  "userCredentialOccurrencesInArchiveInputs": 0,
+  "dataAndDependenciesCopied": false,
+  "privateCredentialCopied": false,
+  "fullPlatformStarted": false,
+  "sourceZipExcludesMutableArchiveControlFiles": [
+    "SESSION-MANIFEST.json",
+    "ARCHIVE-RECEIPT.json"
+  ],
+  "canonicalSessionManifest": "SESSION-MANIFEST.json at archive root",
+  "historyPreserved": [
+    "First model-answer contradiction",
+    "Red regression failure",
+    "Failed initial dependency installation",
+    "Two environment skips"
+  ],
+  "finalMeasuredRuntimeLogicalBytes": 200657209,
+  "finalMeasuredRuntimeMiB": 191.36
+}

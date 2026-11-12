@@ -1,0 +1,149 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T18:53:11.211956+00:00",
+  "localDate": "2026-11-08",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261108-run-records-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T184038417361Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T174957256691Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T184546Z",
+  "changes": [
+    "Recent records use actual run kind, result summary, source status and short identifier",
+    "Collaboration runs no longer collapse to the “工作任务” fallback",
+    "Original run detail navigation and identifiers are preserved"
+  ],
+  "frontendTests": 160,
+  "liveChecks": {
+    "overview": 6
+  },
+  "totalLiveBrowserAndReadonlyChecks": 6,
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "verificationScope": "Real authentication and /data/runs GET; no model calls or business writes",
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T184038417361Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "f1bc175570edd5688c1743a31ae6e496658ce2ff1483428c3b7d4ecdd9c0d30d",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "f0c643b5010db87587207ebc4f4e4f9aa499bb9a99628c5eacf135a7ee9c5f67",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "b3e383d63690614030a5ed4d17c8dd5771dd73a0233f8ba39c3191a58857ab05",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineRelease": "/opt/yitong-uap/full/releases/20261107T165705537879Z-workspace-focus-v1",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261107T184038417361Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/studio/src/WorkspaceOverview.tsx",
+      "platform/studio/src/workspace-chrome.css"
+    ],
+    "newFiles": [
+      "platform/studio/src/runPresentation.ts",
+      "platform/studio/scripts/run_presentation.test.cjs",
+      "server/运行记录标题与摘要修复-20261108.md"
+    ],
+    "protectedBackendIdentityAndLockFiles": "unchanged by scope; static Studio only",
+    "runtimeChanges": "UAP static gateway mount only"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/run-records-20261108",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/run-records-20261108/8aa5b454dc424f73",
+    "package": "/opt/yitong-uap/full/shared/deliveries/run-records-20261108/evidence-8aa5b454dc424f730bfbf467041fece8e9868b815078d2d8a94e50e076d35977.zip",
+    "sha256": "8aa5b454dc424f730bfbf467041fece8e9868b815078d2d8a94e50e076d35977",
+    "bytes": 17117370,
+    "filesVerified": 37
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-运行记录标题与摘要修复",
+    "packageSha256": "8aa5b454dc424f730bfbf467041fece8e9868b815078d2d8a94e50e076d35977",
+    "filesVerifiedInsidePackage": 37,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-运行记录标题与摘要修复\\run-records-evidence.zip",
+        "bytes": 17117370,
+        "sha256": "8aa5b454dc424f730bfbf467041fece8e9868b815078d2d8a94e50e076d35977",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-运行记录标题与摘要修复\\HANDOFF.md",
+        "bytes": 1404,
+        "sha256": "5679ec6e754c6bbdd46c611a32771ae5b565e84be2d12067af9738f6a3a5d96f",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-运行记录标题与摘要修复\\EVIDENCE-MANIFEST.json",
+        "bytes": 6069,
+        "sha256": "c38ac90b638c074907a0a809a70efeda1a037f6f8074a1893ffc94fb93697fd9",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-运行记录标题与摘要修复\\overview-run-records.png",
+        "bytes": 87425,
+        "sha256": "5caff4e2e3e6a1d901e4df3a5490b6f1beaeb92f63c9c2afb6deb6512a80688c",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\运行记录标题与摘要修复-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\run-records-20261108",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 56753122,
+    "localDFreeBytes": 127909007360,
+    "sourceReleaseBytes": 301389787,
+    "cleanup": "No unrelated data or active rollback release removed; current and previous release retained",
+    "previousRelease": "20261107T174957256691Z-workspace-focus-v1"
+  },
+  "notExecuted": [
+    "Real business writes or model calls",
+    "Firefox/Safari",
+    "Historical run list pagination beyond first page",
+    "Production business acceptance"
+  ]
+}

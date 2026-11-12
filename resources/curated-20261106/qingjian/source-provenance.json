@@ -1,0 +1,67 @@
+{
+  "source": "E:\\屹通\\demo\\不良资产清收\\claude\\清鉴-离线演示-v1.2.html",
+  "source_sha256": "49ae27a82727eca38df8a8e208acbdb7fc5c24a80aec848379664d8dafb5dfd6",
+  "source_modified": false,
+  "fonts": [
+    {
+      "path": "assets/fonts/sans-400.woff2",
+      "source_family": "Noto Sans SC",
+      "family": "QJ Sans",
+      "weight": "400",
+      "sha256": "36033ee27ce41d88a46399bf6e2169aa51720024b076ac1e2bc5651b25552f63",
+      "bytes": 224820
+    },
+    {
+      "path": "assets/fonts/sans-500.woff2",
+      "source_family": "Noto Sans SC",
+      "family": "QJ Sans",
+      "weight": "500",
+      "sha256": "c5a815934ee92fc6d3668556afcabef0aeead1ccd230972f88376c3b62c6fec5",
+      "bytes": 224700
+    },
+    {
+      "path": "assets/fonts/sans-700.woff2",
+      "source_family": "Noto Sans SC",
+      "family": "QJ Sans",
+      "weight": "700",
+      "sha256": "d99ebfdb4d4a26db5d1e75b62f9b3774e7613d1ca0761763f6023fe86abb756d",
+      "bytes": 226740
+    },
+    {
+      "path": "assets/fonts/serif-400.woff2",
+      "source_family": "Noto Serif SC",
+      "family": "QJ Serif",
+      "weight": "400",
+      "sha256": "b6806c047c86221745242c15f8f74b69181affeb59801aea3aa7030cf16114ac",
+      "bytes": 302648
+    },
+    {
+      "path": "assets/fonts/serif-700.woff2",
+      "source_family": "Noto Serif SC",
+      "family": "QJ Serif",
+      "weight": "700",
+      "sha256": "3065f03f14cc58f97e98d2b18c1d86690cc76769d63a89e431e0c812abd6fb7e",
+      "bytes": 309148
+    },
+    {
+      "path": "assets/fonts/numbers-500.woff2",
+      "source_family": "Barlow",
+      "family": "QJ Numbers",
+      "weight": "500",
+      "sha256": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8",
+      "bytes": 22008
+    },
+    {
+      "path": "assets/fonts/numbers-600.woff2",
+      "source_family": "Barlow",
+      "family": "QJ Numbers",
+      "weight": "600",
+      "sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3",
+      "bytes": 22772
+    }
+  ],
+  "avatar": {
+    "path": "assets/assistant.svg",
+    "sha256": "bb8dfa5e1b4e0aef94fd30e140983e4ca5d6c99fe42e7c49460542c419c47186"
+  }
+}

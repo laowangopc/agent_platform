@@ -1,0 +1,8 @@
+/* Extracted from the user-selected reference; no remote requests. */
+@font-face{font-family:'QJ Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/sans-400.woff2') format('woff2')}
+@font-face{font-family:'QJ Sans';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/sans-500.woff2') format('woff2')}
+@font-face{font-family:'QJ Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/sans-700.woff2') format('woff2')}
+@font-face{font-family:'QJ Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/serif-400.woff2') format('woff2')}
+@font-face{font-family:'QJ Serif';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/serif-700.woff2') format('woff2')}
+@font-face{font-family:'QJ Numbers';font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;src:url('fonts/numbers-500.woff2') format('woff2')}
+@font-face{font-family:'QJ Numbers';font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;src:url('fonts/numbers-600.woff2') format('woff2')}

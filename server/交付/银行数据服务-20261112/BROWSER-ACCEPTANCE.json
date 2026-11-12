@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "browser": "Browser plugin not available; existing Playwright and Edge",
+  "classification": "REAL_CLOUD_PLATFORM_REAL_MODEL_RUN_SOURCE_LABELS_PRESERVED",
+  "checks": [
+    {
+      "name": "Original real-model run visible",
+      "pass": true
+    },
+    {
+      "name": "Report is readable",
+      "pass": true
+    },
+    {
+      "name": "Need-data and source labels preserved",
+      "pass": true
+    },
+    {
+      "name": "Browser downloaded the original full evidence",
+      "pass": true,
+      "detail": {
+        "runId": "d5de0fcf-0fed-408d-8d84-de7d7e5c2b7f",
+        "artifactId": "ae720d71-d725-4f1d-8899-bf60a55f0460"
+      }
+    },
+    {
+      "name": "Downloaded evidence contains real provider responses",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/bank-data-integration-20261112/cloud-v7-bank-report.png",
+      "sha256": "080e9c05dc47e75e6f2d7dbd8e6cc302bbbad598395bd511fd6609645e0a50d7",
+      "bytes": 238615,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T03:30:26.628Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/bank-data-integration-20261112/cloud-v7-bank-evidence.png",
+      "sha256": "12551d510cfe2d70a706edcea6249ab3f7a8aaf6f02f4250f1c7d0fe7720ca0a",
+      "bytes": 102867,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T03:30:27.344Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/bank-data-integration-20261112/browser-v7-original-evidence.json",
+      "sha256": "98ccb3465a3cd923e910e0ae891b1a93d9d511c0ba1b0b8b357bebd2e77002f4",
+      "bytes": 1048121,
+      "kind": "ORIGINAL_EVIDENCE_DOWNLOAD"
+    }
+  ],
+  "errors": [],
+  "bankBusinessAcceptance": false
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "uap-increment-source-lock/v1",
+  "files": [
+    {
+      "path": "assets.json",
+      "bytes": 24812,
+      "sha256": "3bfb686f9fc994d719c4dcf4a4a40ee43bcf158a684d130dbac2af9138b9907d"
+    },
+    {
+      "path": "catalog.json",
+      "bytes": 17129,
+      "sha256": "6b9a694aee4c16f9645ca54849e95bcca97542e67519ecb65b2286f35c5d4fa1"
+    },
+    {
+      "path": "DEDUPLICATION.json",
+      "bytes": 2449,
+      "sha256": "bed0d5f449fd325c4d724df2293c6ef4e870e7f02da31560f68f1e513db16b6c"
+    },
+    {
+      "path": "distributions/axe-core-4.11.0/axe.min.js",
+      "bytes": 559816,
+      "sha256": "e9e5863c33a874f09bc01acd9234b7e3c871479f5eef8802fa582544465e6d01"
+    },
+    {
+      "path": "distributions/axe-core-4.11.0/LICENSE",
+      "bytes": 15921,
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    },
+    {
+      "path": "distributions/axe-core-4.11.0/package.json",
+      "bytes": 6821,
+      "sha256": "fcb422339fc993faea31642bf75ede519bcba8a344dbba6fdc1a6e610896eeef"
+    },
+    {
+      "path": "distributions/axe-core-4.11.0/README.md",
+      "bytes": 10463,
+      "sha256": "babe94289c34c91d46d8062d3db046a50de11f9ad99f7f04aa64973655c34151"
+    },
+    {
+      "path": "LICENSE-ADOPTION.json",
+      "bytes": 910,
+      "sha256": "65363d93f0dcc849407395942d9f654b597b66dba362f91bdf777f048133c6e0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8822,
+      "sha256": "5879d930abacc0035dc7648758c92c6dcd7ed999b271bd89d6563e3f211be991"
+    },
+    {
+      "path": "templates/ledger-report.json",
+      "bytes": 523,
+      "sha256": "7d4cb8a0aaf0d449ee6056daabad1343b7af23dad1858907062ea0135912c181"
+    },
+    {
+      "path": "upstream/dequelabs__axe-core/doc/API.md",
+      "bytes": 49527,
+      "sha256": "18f0e672e15e0ebf07651baf2d48e8e6c1d08ea03382c91db1aae94191ee7e2a"
+    },
+    {
+      "path": "upstream/dequelabs__axe-core/LICENSE",
+      "bytes": 15921,
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    },
+    {
+      "path": "upstream/dequelabs__axe-core/README.md",
+      "bytes": 10519,
+      "sha256": "b994303ff0df0a44d9bd2fb0faf2ff49670844379f3796047f48e8cb8b9edfaf"
+    },
+    {
+      "path": "upstream/frictionlessdata__datapackage/LICENSE.md",
+      "bytes": 1210,
+      "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+    },
+    {
+      "path": "upstream/frictionlessdata__datapackage/README.md",
+      "bytes": 942,
+      "sha256": "01e07b17b7f74cd05afd48cf3246e02cfbc14d4cd3d3b347bd5d3929c1421865"
+    },
+    {
+      "path": "upstream/frictionlessdata__frictionless-py/docs/guides/validating-data.md",
+      "bytes": 15082,
+      "sha256": "8144e5d73f2e03fe157bd3962a96e7168e36006f6b718d1b7377a8ea72cfc5fe"
+    },
+    {
+      "path": "upstream/frictionlessdata__frictionless-py/LICENSE.md",
+      "bytes": 1097,
+      "sha256": "5f9048803ee2da9e8ab18f365e056a2b0c42ac4afab85381ccf0564e6a6025b1"
+    },
+    {
+      "path": "upstream/frictionlessdata__frictionless-py/README.md",
+      "bytes": 3618,
+      "sha256": "cb199cc84a2c4c114c9c407e98e098a926c7e52cae4e17556f8cbee25eef61b1"
+    },
+    {
+      "path": "upstream/jmcnamara__XlsxWriter/LICENSE.txt",
+      "bytes": 1349,
+      "sha256": "79cd3a88b65ecd9996f4bbfb7f3adf0a75df366aa1d3bbb7fe150b9e43d5b4c7"
+    },
+    {
+      "path": "upstream/promptfoo__promptfoo/LICENSE",
+      "bytes": 1053,
+      "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44"
+    },
+    {
+      "path": "upstream/promptfoo__promptfoo/README.md",
+      "bytes": 4599,
+      "sha256": "7fd57809624e22da73bf6b6feb027c9e09aec74e0099bdea711fe2e276e87c4a"
+    },
+    {
+      "path": "upstream/promptfoo__promptfoo/site/docs/configuration/expected-outputs/index.md",
+      "bytes": 44382,
+      "sha256": "d3458d41360ce3bbc9d18cc0ed8cf1aed232ee512ae6c40f9dcbd1d27a453485"
+    },
+    {
+      "path": "upstream/promptfoo__promptfoo/site/docs/configuration/test-cases.md",
+      "bytes": 25367,
+      "sha256": "074139c0c829a20a318cec83e92b9b1962c22ce4bb8ac6c55d51665299ec6a60"
+    }
+  ],
+  "canonicalPriorPacks": [
+    "resources/github-20261105",
+    "resources/curated-20261106"
+  ],
+  "licenseEvidence": "Original notices in upstream/ and distributions/; no public redistribution rights assumed",
+  "dependencies": "XlsxWriter 3.2.9 reused; new frictionless 5.18.1/openpyxl 3.1.5/axe-core 4.11.0 pinned independently from research HEAD"
+}

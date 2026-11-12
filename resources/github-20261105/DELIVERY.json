@@ -1,0 +1,352 @@
+{
+  "version": "20261105.1",
+  "createdAt": "2026-11-05T15:32:51.816474+08:00",
+  "scope": "new local resource pack only",
+  "summary": {
+    "createdAt": "2026-11-05T15:19:53.585376+08:00",
+    "repositoryCount": 48,
+    "adoptedRepositoryCount": 8,
+    "assetCount": 38,
+    "skills": 19,
+    "designGuidance": 10,
+    "webTokenProfiles": 9,
+    "sourceFilesCopied": 55,
+    "knowledgeTables": 8,
+    "knowledgeRows": 916,
+    "runtimeInstalled": false,
+    "livePlatformImported": false
+  },
+  "validation": {
+    "status": "PASS",
+    "assetImportCount": 38,
+    "actualBrowserCases": 27,
+    "passedBrowserCases": 27,
+    "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\VALIDATION-CURRENT.json",
+    "modelCalls": 0,
+    "livePlatformImported": false,
+    "prdDocumentCheck": "PASS; no warnings",
+    "keywordSearch": "PASS; example 金融 看板 配色 returned Financial Dashboard with source file and digest",
+    "visualComparison": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\LOCAL-THEME-COMPARISON.png"
+  },
+  "toolchain": {
+    "python": "3.12.13",
+    "playwright": "1.61.0",
+    "jsonschema": "4.26.0",
+    "browser": "Existing Microsoft Edge; actual version stored per quality report"
+  },
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "utf8Readback": "PASS",
+  "files": [
+    {
+      "path": "ADOPTION-EVIDENCE.json",
+      "bytes": 24885,
+      "sha256": "d116c97bc4a48f07b23e3194ce571802ee035dd395011efc569efd4fcae35456"
+    },
+    {
+      "path": "assets.json",
+      "bytes": 203971,
+      "sha256": "1f155b1595d6ffe04c1ce8ee3d2ed52f288abd582a8893b1a2cd88fdfcb1fb1e"
+    },
+    {
+      "path": "catalog.json",
+      "bytes": 87097,
+      "sha256": "54287b2e2911b7454988fdee21acf7a6dfb1b1b6036b63f715017b1ae0fe4f1d"
+    },
+    {
+      "path": "knowledge-tables.json",
+      "bytes": 2319,
+      "sha256": "f7c47b5ca8049a7da3683c4221440b2b3859d00dc7e9a9fe6dca50e2f8649150"
+    },
+    {
+      "path": "library.py",
+      "bytes": 6023,
+      "sha256": "d3fa499b57ded5ea7780c92fa0896d73c062b9acb9cafe135534bd7668f7d9da"
+    },
+    {
+      "path": "README.md",
+      "bytes": 31830,
+      "sha256": "2a547039e344ef4b4f2aaf63c6a7582e0391988dcf07acf1e0551edd8831a8a0"
+    },
+    {
+      "path": "SOURCE-LOCK.json",
+      "bytes": 34184,
+      "sha256": "40e72bf94af66727cada7aee1fcce9f734ceefa5447917a752a0c68c52d4ac93"
+    },
+    {
+      "path": "upstream/ant-design__ant-design/components/theme/themes/seed.ts",
+      "bytes": 1967,
+      "sha256": "a39bd3b0c29f23b22f4a78b68f0af7df46e90bb51e0f129c9da5e568fb0e11f1"
+    },
+    {
+      "path": "upstream/ant-design__ant-design/LICENSE",
+      "bytes": 1099,
+      "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/canvas-design/LICENSE.txt",
+      "bytes": 11345,
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/canvas-design/SKILL.md",
+      "bytes": 11939,
+      "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/frontend-design/LICENSE.txt",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/frontend-design/SKILL.md",
+      "bytes": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/mcp-builder/LICENSE.txt",
+      "bytes": 11345,
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/mcp-builder/SKILL.md",
+      "bytes": 11129,
+      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+      "bytes": 11345,
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/SKILL.md",
+      "bytes": 3124,
+      "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/arctic-frost.md",
+      "bytes": 544,
+      "sha256": "868a75a8fb5b2a61d0f0ab87c437fe632d3cbab6371c418f06aa2816ac109ae0"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/botanical-garden.md",
+      "bytes": 519,
+      "sha256": "222cb8e7496abc9b75b29453c809fb9839e7e4b01fa45deecdd896b38d087765"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/desert-rose.md",
+      "bytes": 496,
+      "sha256": "bd065b8629be3b64655183927e248e3d892a27b8d184b009cfba89c96102744f"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/forest-canopy.md",
+      "bytes": 506,
+      "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/golden-hour.md",
+      "bytes": 528,
+      "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/midnight-galaxy.md",
+      "bytes": 513,
+      "sha256": "0e134c4c0324df41e34ac314269aa6829cd378cf3c304b31858d0cd158d2f944"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/modern-minimalist.md",
+      "bytes": 549,
+      "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/ocean-depths.md",
+      "bytes": 555,
+      "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/sunset-boulevard.md",
+      "bytes": 558,
+      "sha256": "658af11ab04be4923692571081ffb42a428141ae537703117b9236d9f8ee22a3"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/tech-innovation.md",
+      "bytes": 547,
+      "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/web-artifacts-builder/LICENSE.txt",
+      "bytes": 11345,
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/web-artifacts-builder/SKILL.md",
+      "bytes": 3087,
+      "sha256": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/webapp-testing/LICENSE.txt",
+      "bytes": 11345,
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+    },
+    {
+      "path": "upstream/anthropics__skills/skills/webapp-testing/SKILL.md",
+      "bytes": 3913,
+      "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+    },
+    {
+      "path": "upstream/argyleink__open-props/LICENSE",
+      "bytes": 1068,
+      "sha256": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e"
+    },
+    {
+      "path": "upstream/argyleink__open-props/src/props.colors.js",
+      "bytes": 8304,
+      "sha256": "9197aaccf67264fa1f4acc6c19504f3b79fa7c4c1d684af7e29368dcca4cf39f"
+    },
+    {
+      "path": "upstream/Leonxlnx__taste-skill/LICENSE",
+      "bytes": 1065,
+      "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+    },
+    {
+      "path": "upstream/Leonxlnx__taste-skill/skills/taste-skill/SKILL.md",
+      "bytes": 21111,
+      "sha256": "f2fe0fb10f4c7d742866d1869a2ce4b16d14e9819612bf0245738705d806062f"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "bytes": 16646,
+      "sha256": "1bdfb422c97d5e813768af422750882b71ff1554978da0b8a43c95de242765f7"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/LICENSE",
+      "bytes": 1075,
+      "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/charts.csv",
+      "bytes": 23365,
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/colors.csv",
+      "bytes": 37940,
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/landing.csv",
+      "bytes": 25449,
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/products.csv",
+      "bytes": 76959,
+      "sha256": "5756125e2b0e0d2360926f175d0975c8cd846c7589e5e2ce02631ff645e66361"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/styles.csv",
+      "bytes": 150036,
+      "sha256": "a6b37e5925d20b4c4b885a8a24aead64e1fcc779c3f0be91cfbe350de5628953"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/typography.csv",
+      "bytes": 49997,
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ui-reasoning.csv",
+      "bytes": 77360,
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a"
+    },
+    {
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ux-guidelines.csv",
+      "bytes": 27516,
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/adapt.md",
+      "bytes": 11313,
+      "sha256": "5826bb4bca75d7b891bed17ff03bd3b685dff0e4f26d387fa6190d4ba3f065e4"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/animate.md",
+      "bytes": 5236,
+      "sha256": "94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/audit.md",
+      "bytes": 9584,
+      "sha256": "a24d86f22f23ac594c87dfffce68b03cb475efbae48a84652ad9023d96295df5"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/colorize.md",
+      "bytes": 4537,
+      "sha256": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/craft-floor.md",
+      "bytes": 4516,
+      "sha256": "ba01bbab98671095b76c2170324abdcceb55fd39fd281bc46daddc2b3c2b0753"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/critique.md",
+      "bytes": 45636,
+      "sha256": "7f67463a6417e6df65d4b77a8ac9c79e53324877bca4a96d1fc0985a2a454b7d"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/harden.md",
+      "bytes": 10748,
+      "sha256": "98244db22d907a134cac0c94ffb829ba480ba61cfac67ae155ac2f46444da7c9"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/layout.md",
+      "bytes": 5161,
+      "sha256": "64802d14087fc96b38ef3881fef8098b36068d07f3b942031637b18eef3dd2af"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/onboard.md",
+      "bytes": 7688,
+      "sha256": "eb713f3d6686bac6431dd874f7b02358b4cf08e879e11bf747d75660dedd685a"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/polish.md",
+      "bytes": 6646,
+      "sha256": "b8d49a3cab3428d9f351502e9c2c5802cef187e0d2af626ef3e1cd1837fd06bf"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/typeset.md",
+      "bytes": 6263,
+      "sha256": "c9943e06ca311258d8aa5a5c65f5beb7a46c57c5e9a2075d2a246bf1337f00bb"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/LICENSE",
+      "bytes": 10766,
+      "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+    },
+    {
+      "path": "upstream/pbakaus__impeccable/NOTICE.md",
+      "bytes": 503,
+      "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb"
+    },
+    {
+      "path": "upstream/radix-ui__colors/LICENSE",
+      "bytes": 1102,
+      "sha256": "d981bc30e0d78b9ffc8f279fcaa274ea0444ff51d983548a609397d5c8a42dc2"
+    },
+    {
+      "path": "upstream/radix-ui__colors/src/light.ts",
+      "bytes": 58664,
+      "sha256": "1a9725486609d36b469caa3b84b8de4348b7f2f05d45905127637b988329acbd"
+    },
+    {
+      "path": "upstream/shadcn-ui__ui/apps/v4/public/r/colors/slate.json",
+      "bytes": 8404,
+      "sha256": "633b8c993eada5ac71febce0ba3e344277ad5714bf01b88d503f84cde2c4941a"
+    },
+    {
+      "path": "upstream/shadcn-ui__ui/LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    }
+  ],
+  "sourceRevision": "This scoped manifest records only new resource files; root SOURCE-REVISION and imported baseline were not changed to avoid overlapping the main task."
+}

@@ -30,7 +30,7 @@ public class AnalyticsService {
   if(!p.text(row,"digest").equals(str(snap,"packageDigest")))throw ApiException.conflict("Snapshot package binding has changed");
   var digestInput=new LinkedHashMap<String,Object>();digestInput.put("packageDigest",snap.get("packageDigest"));digestInput.put("objects",snap.get("objects"));digestInput.put("turtle",p.text(stored,"turtle"));
   if(snap.containsKey("sourceOwnership")){digestInput.put("sourceSyncs",snap.get("sourceSyncs"));digestInput.put("sourceOwnership",snap.get("sourceOwnership"));}
-  for(String key:List.of("numericEncoding","purpose","assemblyId","sourceMode","sources","datasetTrig","objectTurtle","resolvedOntologyManifest","validationProfile","queries","asOf","shapes"))if(snap.containsKey(key))digestInput.put(key,snap.get(key));
+  for(String key:List.of("numericEncoding","purpose","assemblyId","sourceMode","sources","datasetTrig","objectTurtle","resolvedOntologyManifest","validationProfile","queries","asOf","shapes","sourceDocuments","validationPlan","aboxManifest"))if(snap.containsKey(key))digestInput.put(key,snap.get(key));
   if(!p.text(stored,"digest").equals(str(snap,"digest"))||!p.json.hash(p.json.write(digestInput)).equals(str(snap,"digest")))throw ApiException.conflict("Snapshot input integrity check failed");
   var pkg=p.rawPackage(who,packageId,version);var objects=list(snap.get("objects"));if(objects.size()>MAX_OBJECTS)throw limit("Snapshot exceeds the analytics object limit; use a smaller scoped snapshot");
   // Unlike the full-graph endpoint, analytics projects the archived snapshot through today's grants.

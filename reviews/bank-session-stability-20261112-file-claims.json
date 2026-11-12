@@ -1,0 +1,93 @@
+{
+  "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/bank-session-stability",
+  "state": "COMPLETE_THREE_REAL_SAME_CUSTOMER_RUNS_AND_ACTUAL_5215_VERIFIED",
+  "scope": "Reported same-customer repeated failure audit; compact verified recommendation context and explicit deterministic final-explanation degradation after model-only failure. Preserve original tool failures, unknowns, missing input, bank rules, identity and all old records. Improve evidence download label only in mobile BFF.",
+  "exclusiveFiles": [
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "finalSha256": "bb59fd04e991e865080d4366d232247588b3d0deede4ffd02e934bb34c4b2ffd",
+      "finalBytes": 33652
+    },
+    {
+      "path": "platform/worker/uap_worker/recommendation_response.py",
+      "finalSha256": "b3496bd98f2791309ee51a8ad19e03ed8f9f0fc1ecea99de5ef6e52b9bd4e089",
+      "finalBytes": 5336
+    },
+    {
+      "path": "platform/worker/tests/test_recommendation_response.py",
+      "finalSha256": "e62b2a9d0d99c0c290f58cccdd9cc519a53a0402b8f0ee4a3c543cf897f52c7c",
+      "finalBytes": 5350
+    },
+    {
+      "path": "server/bank_external.py",
+      "finalSha256": "0aa8c34fa50855cbf30c1e277f8822e6ffd07862c06e5c4517088bd42e3bed3b",
+      "finalBytes": 38118
+    },
+    {
+      "path": "tests/test_bank_external_api.py",
+      "finalSha256": "99ff8d3403b6b2382c81a52a9bbc3380c8383a8d0181a07e2fb568611dde22ef",
+      "finalBytes": 22551
+    },
+    {
+      "path": "resources/bank-external-api-20261112/openapi.json",
+      "finalSha256": "e9008e5f21451ccec225a73a69c9245362c8672641656f33ffc0fc7379ec9975",
+      "finalBytes": 35931
+    },
+    {
+      "path": "tools/bank_session_stability_delivery.py",
+      "finalSha256": "2ad5cbbcc319f0afd7994bda106fda25ace3e8e3bdebac5796c5590d902c0d11",
+      "finalBytes": 10753
+    },
+    {
+      "path": "server/手机银行会话稳定性修复-20261112.md",
+      "finalSha256": "8b18b91b7eb832a052b791ef00ccc42ae799986b38a104a20077972e54edc291",
+      "finalBytes": 7932
+    },
+    {
+      "path": "server/交付/手机银行会话稳定性修复-20261112"
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "finalSha256": "f0e507f9e8bc4c928b137a90d69c409b11cefcb452b38db818067f14013c4d39",
+      "finalBytes": 9509
+    }
+  ],
+  "mobileCompanionFiles": [
+    "E:/屹通/demo/澄川银行/Chengchuan-Banking-Agent/server/platform-recommendations.mjs"
+  ],
+  "actualAudit": "D:/CodexRuntime/yitong-universal-agent-platform/bank-session-stability-20261112/CLOUD-HISTORY.json; LOCAL-HISTORY.json; CHECKPOINT-DIAGNOSIS.json",
+  "validationBaseline": [
+    "Narrative-only failures never rerun bank tools or invent cards",
+    "Numeric and citation gate remains rejecting unsupported model text; rejection retained",
+    "Fail closed when tool chain incomplete/failed",
+    "Fresh real full-input samples repeatedly complete, actual mobile BFF verified",
+    "No reclassification of historical run results"
+  ],
+  "completedAt": "2026-11-12T11:44:12.994881+00:00",
+  "finalHandoff": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行会话稳定性修复-20261112\\FINAL-HANDOFF.json",
+  "publication": {
+    "status": "PASS_CLOUD_ZIP_FULL_READBACK",
+    "cloudZip": "/opt/yitong-uap/full/deliveries/bank-session-stability-20261112/mobile-bank-session-stability-20261112.zip",
+    "sha256": "65d9343b4afdf82c5cc3681ebd62f4cf8508c137f6613d6eb303446e2a513683",
+    "bytes": 3525754,
+    "zipEntries": 58,
+    "manifestFilesVerified": 57,
+    "credentialsIncluded": false,
+    "databasesIncluded": false,
+    "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行会话稳定性修复-20261112\\手机银行会话稳定性修复-20261112.zip"
+  },
+  "realRequestResults": {
+    "failed": 0,
+    "RECOMMENDED": 1,
+    "NEED_DATA": 2
+  },
+  "actualBrowser": {
+    "checks": 11,
+    "cards": 3,
+    "resultRunId": "fb9e8be5-10ac-45d8-a2a3-453cccc76f9c"
+  },
+  "bankScopeCount": 22,
+  "bankSourceRulesChanged": false,
+  "otherBusinessContainersPreserved": 55,
+  "outboundThreadMessagesSent": false
+}

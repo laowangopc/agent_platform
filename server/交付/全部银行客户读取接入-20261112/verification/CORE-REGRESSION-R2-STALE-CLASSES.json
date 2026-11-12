@@ -1,0 +1,17 @@
+{
+  "tests": 356,
+  "failures": 0,
+  "errors": 0,
+  "buildSuccess": true,
+  "lastLines": "[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  23.033 s\n[INFO] Finished at: 2026-11-12T17:03:20+08:00\n[INFO] ------------------------------------------------------------------------",
+  "scopeTests": [
+    {
+      "name": "io.uap.core.BankCustomerScopeTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "status": "NOT_ACCEPTED_STALE_COMPILED_TEST_CLASSES",
+  "reason": "Source declares7 BankCustomerScope tests but last XML reports6. Initial tar member mtime0 allowed incremental compiler to reuse classes. Full clean compilation required."
+}

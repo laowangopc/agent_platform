@@ -35,8 +35,8 @@ RESERVED_ARGUMENTS = {"token", "tokenfile", "credential", "credentialref", "auth
                       "apikey", "outputroot", "outroot", "outputdir", "runid", "baseurl", "url"}
 SAFE_MODEL_PARAMETERS = {"temperature", "top_p", "max_tokens", "max_completion_tokens", "seed",
                          "stop", "parallel_tool_calls", "reasoning_effort", "frequency_penalty",
-                         "presence_penalty"}
-UNKNOWN_CODES = {"MODEL_TIMEOUT", "HTTP_TIMEOUT", "SKILL_TIMEOUT", "SKILL_CLEANUP_UNCONFIRMED", "TRACE_WRITE_FAILED", "PERSISTENCE_FAILED", "NETWORK_PROXY_TIMEOUT"}
+                         "presence_penalty", "response_format"}
+UNKNOWN_CODES = {"MODEL_TIMEOUT", "HTTP_TIMEOUT", "SKILL_TIMEOUT", "SKILL_CLEANUP_UNCONFIRMED", "TRACE_WRITE_FAILED", "PERSISTENCE_FAILED", "NETWORK_PROXY_TIMEOUT", "HARNESS_RESULT_UNKNOWN"}
 TRACE_FAILURE_CODES = {"TRACE_WRITE_FAILED", "PERSISTENCE_FAILED"}
 
 
@@ -249,6 +249,15 @@ class Engine:
                 required.extend(binding[key].values())
             if any(str(asset.get("status", "DRAFT")).upper() != "AVAILABLE" for asset in required):
                 raise MVPError("DEPENDENCY_NOT_AVAILABLE", "完整运行所需资产尚未设为可用；草稿可进入独立诊断。")
+        if not debug:
+            from .reusable_assets import AssetRegistry,is_design
+            refs=copy.deepcopy(config.get('assetRefs',[]))
+            refs.extend({'kind':'skill','id':a['id'],'version':a['version'],'sha256':a['digest']}
+                for a in binding['skills'].values() if is_design('skill',a['config']))
+            if refs:
+                body={'references':refs,'consumerRef':'agent:'+agent['id']+'@'+str(agent['version'])}
+                if config.get('artifactFormat'):body['artifactFormat']=config['artifactFormat']
+                binding['reusableAssets']=AssetRegistry(self.store).bind_references(body)
         binding["executionQualification"] = "independent_diagnostic" if debug else "available_assets"
         if not debug:
             try:
@@ -259,6 +268,12 @@ class Engine:
             if network_asset:
                 freeze_profile(self.store, binding, network_asset['config'])
         self._tools(binding)  # Detect name collisions before any run.
+        if config.get('outputContract') is not None:
+            from .product_output import contract
+            contract(binding)
+        if config.get('agentRuntime')=='deepseek-harness':
+            from .harness_runtime import runtime_binding
+            binding['agentRuntime']=runtime_binding()
         return binding
 
     @staticmethod
@@ -302,6 +317,11 @@ class Engine:
         for kind in ("skill", "tool"):
             for aid, asset in binding.get(kind + "s", {}).items():
                 config = asset["config"]
+                if kind=='skill' and config.get('adapter')=='controlled-resource-v1':
+                    if binding.get('agent',{}).get('id')!='uap-controlled-resource-executor':raise MVPError('CONTROLLED_ENTRY_REQUIRED','此Skill须通过受控资源入口执行，不能当作任意脚本工具。',409)
+                    continue
+                if kind == 'skill' and config.get('adapter') in {'instructions-only-v1','product-studio-output-v1'}:
+                    continue  # Guidance and platform finalization are not model-selectable tools.
                 name = config.get("name") or (kind + "_" + aid)
                 if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
                     raise MVPError("TOOL_NAME_INVALID", "工具调用名称须为 1 至 64 位字母、数字、下划线或连字符。")
@@ -367,10 +387,12 @@ class Engine:
                     partial = result.pop("_partial", False)
                     unknown = result.pop("_unknown", False)
                     policy, policy_source = effective_policy(run["binding"], run["request"])
+                    completion_compatibility = [item for item in run['binding'].get('compatibility', [])
+                        if run['binding'].get('skills', {}).get(item['skillId'], {}).get('config', {}).get('adapter') != 'product-studio-output-v1']
                     completion = evaluate_completion(policy,
                         result.get("executedCapabilities", []), self.store.events(run_id), self.store.artifacts(run_id),
                         has_capabilities=bool(run["binding"].get("skills") or run["binding"].get("tools")),
-                        compatibility=run["binding"].get("compatibility"))
+                        compatibility=completion_compatibility)
                     completion.update(policy=policy, policySource=policy_source)
                     resource_usage = self._budgets[run_id].summary()
                     explicit_limits = run["binding"]["agent"]["config"].get("limits", {})
@@ -423,6 +445,9 @@ class Engine:
             self._replay_http_used = {item for item in self._replay_http_used if item[0] != run_id}
 
     async def _agent_loop(self, run, root_span, limits):
+        if run['binding'].get('agentRuntime') and run['binding']['agent']['config'].get('agentRuntime')=='deepseek-harness':
+            from .product_harness import execute_product
+            return await execute_product(self,run,root_span,limits)
         binding = run["binding"]
         model = binding.get("model")
         if not model:
@@ -432,7 +457,8 @@ class Engine:
         question = request.get("question", "")
         if not isinstance(question, str) or not question.strip():
             raise MVPError("QUESTION_REQUIRED", "请提供本次需要执行的请求。")
-        external = parse_business_question(question)
+        output_contract = binding['agent']['config'].get('outputContract')
+        external = {} if output_contract else parse_business_question(question)
         self.store.update_run(run["runId"], externalCorrelation=external)
         instructions = binding["agent"]["config"].get("systemPrompt", "你是联调助手。仅使用明确提供的工具；没有执行证据时说明未知，不宣称已执行。")
         messages = [{"role": "system", "content": instructions}]
@@ -455,6 +481,16 @@ class Engine:
                 self.store.event(run["runId"], "context", "SKILL_INSTRUCTIONS_INJECTED",
                     {"skill": {"id": skill["id"], "version": skill["version"], "digest": skill["digest"]},
                      "content": content, "executionEvidence": False}, parent_span_id=root_span)
+        for asset in binding.get('reusableAssets',{}).get('assets',[]):
+            if asset['kind']=='skill':continue  # Loaded through the existing Skill path above.
+            if asset['kind']=='knowledge':
+                self.store.event(run['runId'],'context','KNOWLEDGE_REFERENCE_BOUND',{'id':asset['id'],'version':asset['version'],'sha256':asset['digest'],'retrieved':False,'toolExecuted':False},parent_span_id=root_span)
+                continue  # Reference binding is not retrieval; never inject every record as prompt text.
+            messages.append({'role':'system','content':'固定版本任务资产（不能扩大工具权限）：\n'+canonical({
+                'kind':asset['kind'],'id':asset['id'],'version':asset['version'],'sha256':asset['digest'],'content':asset['config']})})
+            self.store.event(run['runId'],'context','REUSABLE_ASSET_CONTEXT_LOADED',{
+                'kind':asset['kind'],'id':asset['id'],'version':asset['version'],'sha256':asset['digest'],
+                'source':asset['config'].get('source'),'guidanceLoaded':True,'toolExecuted':False,'resultChecked':False},parent_span_id=root_span)
         history = request.get("history", [])
         if not isinstance(history, list) or any(not isinstance(m, dict) or m.get("role") not in {"user", "assistant"}
                                               or not isinstance(m.get("content"), str) or set(m) != {"role", "content"} for m in history):
@@ -472,6 +508,7 @@ class Engine:
         calls, seen_call_ids, unknown_effect = 0, set(), False
         partial = False  # Completion policy evaluates the required/actually used capabilities.
         executed = []
+        format_repair_used = False
         for round_no in range(1, limits["maxRounds"] + 1):
             reply, model_span = await self._model(run, model, messages, definitions, round_no, root_span, limits)
             message = reply["message"]
@@ -483,7 +520,42 @@ class Engine:
                     partial = True
                     self.store.event(run["runId"], "run", "EXECUTION_EVIDENCE_GAP",
                         {"reason": "模型未提出工具调用；最终文本仅为模型自述。", "sourceType": "platform_observation"}, parent_span_id=root_span)
-                return {"answer": message.get("content") or "", "rounds": round_no, "toolCalls": calls,
+                answer = message.get('content') or ''
+                if not isinstance(answer, str) or not answer.strip():
+                    raise MVPError('MODEL_OUTPUT_EMPTY', '模型没有返回有效回答；本次运行未完成。', 502)
+                if output_contract:
+                    from .product_output import contract, seal_output, validate_answer
+                    if output_contract.get('mode') == 'materials':
+                        _, _, output_schema = contract(binding)
+                        material_schema = output_schema['config']['schemas']['materials']
+                        try:
+                            validate_answer('materials', answer, material_schema)
+                        except MVPError as error:
+                            repairable = error.code in {'OUTPUT_JSON_INVALID', 'OUTPUT_SCHEMA_INVALID'}
+                            if not repairable or format_repair_used or round_no >= limits['maxRounds']:
+                                raise
+                            format_repair_used = True
+                            self.store.event(run['runId'], 'output', 'OUTPUT_FORMAT_REPAIR_REQUESTED', {
+                                'mode': 'materials', 'attempt': 1, 'maximumAttempts': 1,
+                                'error': {'code': error.code, 'message': error.message},
+                                'originalAnswerSha256': digest(answer), 'originalModelSpanId': model_span,
+                                'originalAnswerRetainedInProviderResponse': True,
+                                'sourceType': 'platform-fixed-orchestration',
+                            }, parent_span_id=root_span)
+                            messages.append({'role': 'assistant', 'content': answer})
+                            messages.append({'role': 'user', 'content':
+                                '这是同一次材料任务中唯一一次结构格式纠正。上一条回答未通过JSON或Schema校验：' + error.message +
+                                '\n请保留原业务内容、格式类型及未确认项，只纠正JSON结构；完整返回一个JSON对象。'
+                                'sections中每项的paragraphs必须是完整闭合的字符串数组；每个对象与数组都须闭合。'
+                                '不得返回围栏、额外解释或声称文件已生成。不要调用外部工具或重复执行文件生成。'
+                                '顶层只允许format、title、summary、sections或slides；type、answer、reportFiles等其他字段全部禁止。'
+                                '如果错误为additionalProperties，请删除报错的额外属性，不是把该属性改名或再次保留。'
+                                '\n固定Schema：' + canonical(material_schema)})
+                            continue
+                    observed = seal_output(self.store, run, answer, root_span)
+                    if observed:
+                        executed.append(observed)
+                return {"answer": answer, "rounds": round_no, "toolCalls": calls,
                         "executedCapabilities": executed, "reportFiles": self.store.artifacts(run["runId"]),
                         "modelOutputSource": "captured_evidence" if run.get("mode")=="isolated" else "provider_return",
                         "finalModelTextRecomputed":run.get("mode")!="isolated",

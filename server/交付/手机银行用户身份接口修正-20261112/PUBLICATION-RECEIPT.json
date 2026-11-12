@@ -1,0 +1,10 @@
+{
+  "status": "PASS_CLOUD_PACKAGE_FULL_READBACK",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/external-bank-user-context-20261112/mobile-bank-agent-user-context-v2.0.zip",
+  "bytes": 1220240,
+  "sha256": "f10e8147c8092a568eed6a409598ea1e0110cce3feb20f2efeb243dccf097c6c",
+  "zipEntries": 66,
+  "manifestEntriesVerified": 65,
+  "credentialsIncluded": false,
+  "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行用户身份接口修正-20261112\\手机银行用户身份接口-v2.0.zip"
+}

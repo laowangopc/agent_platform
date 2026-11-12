@@ -1,0 +1,22 @@
+{
+  "status": "FAIL",
+  "classification": "REAL_CLOUD_UI_IDENTITY_PREFLIGHT_AND_MANAGED_MODEL_BANK_SCENARIO",
+  "sessionId": "chat-482433361605134a7af0304aa5841b0fde9f",
+  "runIds": [
+    "b3716530-6249-4878-b5b2-f49a550f3c2a"
+  ],
+  "posts": 2,
+  "checks": [
+    {
+      "name": "New conversation does not preconfirm the configured customer",
+      "pass": true
+    },
+    {
+      "name": "Missing identity creates no run and no model response",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "failure": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.agent-process-sidebar').getByText('实际检查 22 个目标', { exact: true }) to be visible\u001b[22m\n\n    at D:\\CodexRuntime\\yitong-universal-agent-platform\\question-customer-identity-20261112\\live-identity-browser.mjs:13:219",
+  "businessApproval": false
+}

@@ -1,0 +1,259 @@
+{
+  "status": "PASS_AUTHORIZATION_PACKAGE_LOCAL_HTTP_ONLY",
+  "classification": "ACTUAL_STAGED_READ_ONLY_BANK_API_WITH_REUSED_APP_CREDENTIAL_NOT_CLOUD_DEPLOYMENT",
+  "authorizedCustomerCount": 22,
+  "customerListCount": 22,
+  "verifiedCustomerIds": [
+    "P3401000001",
+    "P3401000002",
+    "P3401000003",
+    "P3401000004",
+    "P3401000005",
+    "P3401000006",
+    "P3401000007",
+    "P3401000008",
+    "P3401000009",
+    "P3401000010",
+    "P3401000011",
+    "P3401000012",
+    "P3401000013",
+    "P3401000014",
+    "P3401000015",
+    "P3401000016",
+    "P3401000017",
+    "P3401000018",
+    "P3401000019",
+    "P3401000020",
+    "cust_27183384b96277b0c23d4d19",
+    "cust_78d625ee17fd35a2bd6f3c87"
+  ],
+  "isolatedSnapshotCustomers": [
+    "P3401000001",
+    "P3401000004"
+  ],
+  "anonymousStatus": 401,
+  "unknownCustomerStatus": 404,
+  "writeStatus": 403,
+  "sourceAdministrationStatus": 403,
+  "credentialChanged": false,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/token",
+      "status": 200,
+      "sha256": "872f3b8778c9092ee831e9ada5aab071fe6b856e1bc511c79db708249e7ef353",
+      "bytes": 521
+    },
+    {
+      "method": "GET",
+      "path": "/access-context",
+      "status": 200,
+      "sha256": "9979b213d32b2ccfadf174daec5d442da793f35ab383314241479f55bd33fedb",
+      "bytes": 78238
+    },
+    {
+      "method": "GET",
+      "path": "/customers?limit=200",
+      "status": 200,
+      "sha256": "15835a8a045b2008f1a84e4a27fe9058d33cc326072106bf7fd028ed30e55142",
+      "bytes": 56175
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000001?fields=id",
+      "status": 200,
+      "sha256": "44db7eedbe134d28adbd2c98e97c1f0e0ea372aa7e6b154e29a029c958300475",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000002?fields=id",
+      "status": 200,
+      "sha256": "76efa40904952a452ba81cab9c5f5df5837a6973863287c7b00e0ffbbae6e8b8",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000003?fields=id",
+      "status": 200,
+      "sha256": "541b1243e93133341edc4a2c0a75a116c89dad0f1f346e6594f34ad8ff7d1685",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000004?fields=id",
+      "status": 200,
+      "sha256": "8d5da5c367b8eb401cb3bd626223ca2434ddad1d639f6a85132159b53ceafd03",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000005?fields=id",
+      "status": 200,
+      "sha256": "9fcbc2b08bbea56f4f347c3a70c914139745fc935dd2a4961f41badb24735a18",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000006?fields=id",
+      "status": 200,
+      "sha256": "bbc498b2f4d8bab0485306ea5c422c81dd111e841601b404ea804d9770500bf9",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000007?fields=id",
+      "status": 200,
+      "sha256": "d68657f325b145ced45d58d1bbb4020cecbf444f39661b67bf83efbfe173fa09",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000008?fields=id",
+      "status": 200,
+      "sha256": "890720836cbe27a244937f6fc7c8a5bb341f56ebd4dac5800e872fc36461c55a",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000009?fields=id",
+      "status": 200,
+      "sha256": "3d8ae53b12374c88210f00bfee05b9edfec9f1e258dfb164fb3627d292b069ab",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000010?fields=id",
+      "status": 200,
+      "sha256": "d26c4572c2c6aa09680194c9b941a5196401c86ea2b515f1bde59189c02177d1",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000011?fields=id",
+      "status": 200,
+      "sha256": "4595d3733223f4f80a089359f3d5613b9e78e4f78f3f040b0f7d9c6fa48f4f25",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000012?fields=id",
+      "status": 200,
+      "sha256": "99d29d67e2d68c66fb429a3f23d4a69c5c57ac403074c61ff9970f13680400c1",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000013?fields=id",
+      "status": 200,
+      "sha256": "d42ed91d0490f15b394b8c10f71c8d79f227f69c1626596874b1c5ceff59b528",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000014?fields=id",
+      "status": 200,
+      "sha256": "691fe0ff1ad40f3975d1c531491521f2a6534dbc6dc9bd9eda15d7066726f120",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000015?fields=id",
+      "status": 200,
+      "sha256": "941d6c9f2311800b0f5d1a6bf02cd720511d790adf15c6fd7e4efb2531f5b64f",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000016?fields=id",
+      "status": 200,
+      "sha256": "1be058710cf2ab9db6202d51c6e3ede90deda5d117514cb82f46cf0e1e5230fc",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000017?fields=id",
+      "status": 200,
+      "sha256": "170fdd9ee470b8dc161d10eed9a6e7c5ed31672229553d6b5d0d060f030471aa",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000018?fields=id",
+      "status": 200,
+      "sha256": "540bd0ff385b3c1fc37c2c56dc7d985894d6fe205861c1edda105122d6a50036",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000019?fields=id",
+      "status": 200,
+      "sha256": "34dbc16ac724f2d0fa82107e229d568045c47fe7b2762de7ec0d9096aab0a633",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P3401000020?fields=id",
+      "status": 200,
+      "sha256": "f1ffba0eedef04e84c403ad262833dfd5b699c25823321367e43864892e69856",
+      "bytes": 748
+    },
+    {
+      "method": "GET",
+      "path": "/customers/cust_27183384b96277b0c23d4d19?fields=id",
+      "status": 200,
+      "sha256": "126743d00913c972d50d842929e9159a84910eade727caa110ac294230c81b04",
+      "bytes": 838
+    },
+    {
+      "method": "GET",
+      "path": "/customers/cust_78d625ee17fd35a2bd6f3c87?fields=id",
+      "status": 200,
+      "sha256": "335e376b626a7bd47e11a3b2bb95f0041ba5e2e63ce7823e6bb2b1a9ebdd9d5c",
+      "bytes": 838
+    },
+    {
+      "method": "POST",
+      "path": "/snapshot",
+      "status": 200,
+      "sha256": "d4a246f53125823841789bd8374bb44cf6807c7a01df6e0671e366a9aa75fa28",
+      "bytes": 5945
+    },
+    {
+      "method": "POST",
+      "path": "/snapshot",
+      "status": 200,
+      "sha256": "77b98ad8579b5f83edd1ab1b4babcaefdbfac5b8d2b83bb067ebca4b3165856a",
+      "bytes": 5943
+    },
+    {
+      "method": "GET",
+      "path": "/customers/P9999999999",
+      "status": 404,
+      "sha256": "ec7c0e137cc090de2d173f4b730c3458f66562df327934c3d70f1b1fb828b85d",
+      "bytes": 262
+    },
+    {
+      "method": "GET",
+      "path": "/customers",
+      "status": 401,
+      "sha256": "9cec8b8af11d36374f2d4e05bd52effcdf60c93fb75e28ec5d11e7fc00cfba75",
+      "bytes": 95
+    },
+    {
+      "method": "POST",
+      "path": "/customers",
+      "status": 403,
+      "sha256": "40b5c179f46bbce78d6eacac1193b9977c7eb80c1e782f6209ce78cdab77c00a",
+      "bytes": 102
+    },
+    {
+      "method": "GET",
+      "path": "/sources",
+      "status": 403,
+      "sha256": "fead291c779cb339bd79b32e29f024b3f51683dc465a5bb9dc1f9ed0c75695d4",
+      "bytes": 246
+    }
+  ],
+  "cloudVerified": false
+}

@@ -19,7 +19,7 @@
 | 是否同步 | 是（另有 SSE 流式端点，见第 6 节） |
 | 生产基址 | `http://<平台域名>:5173/api/open/v1`（测试环境另行提供） |
 
-> token 由平台签发，如 `${PLATFORM_ACCESS_TOKEN}`。token 仅在签发时明文显示一次，之后只能复制、无法找回。
+> token 由平台签发，如 `ock_bf505872419d6ee46233e61630c57d827d27638e27f4987a`。token 仅在签发时明文显示一次，之后只能复制、无法找回。
 
 ---
 
@@ -27,7 +27,7 @@
 
 ```bash
 curl -X POST http://<平台域名>:5173/api/open/v1/agent/chat \
-  -H "Authorization: Bearer ${PLATFORM_ACCESS_TOKEN}" \
+  -H "Authorization: Bearer ock_bf505872419d6ee46233e61630c57d827d27638e27f4987a" \
   -H "Content-Type: application/json" \
   -d '{"agent":"bomp","question":"你是谁"}'
 ```
@@ -120,7 +120,7 @@ curl -X POST http://<平台域名>:5173/api/open/v1/agent/chat \
 
 ```bash
 curl -o "报告A_个人不良贷款评估报告_XY20241206001.pdf" \
-  -H "Authorization: Bearer ${PLATFORM_ACCESS_TOKEN}" \
+  -H "Authorization: Bearer ock_bf505872419d6ee46233e61630c57d827d27638e27f4987a" \
   -G --data-urlencode "file=报告A_个人不良贷款评估报告_XY20241206001.pdf" \
   "http://192.168.0.26:5173/api/open/v1/report/download"
 ```

@@ -1,0 +1,39 @@
+{
+  "qingjian-source": {
+    "path": "qingjian/dist/清鉴风格-模板源码-v1.0.0.zip",
+    "name": "qingjian-template-source-v1.0.0.zip",
+    "label": "下载原始模板源码",
+    "sha256": "6a7326e38b29e240c0c1915cd9d7d5aff8ffd918d8799fc7b28b713453331974",
+    "bytes": 1384526
+  },
+  "qingjian-preview": {
+    "path": "qingjian/dist/清鉴风格-通用工作台-v1.0.0.html",
+    "name": "qingjian-offline-v1.0.0.html",
+    "label": "下载离线预览",
+    "sha256": "73c4a4fb4431b28dd45e5ba8b33ef7d95e6f361d1cc71d9a173c8cd758425ff4",
+    "bytes": 1886743
+  },
+  "qingjian-design": {
+    "path": "qingjian/DESIGN.md",
+    "name": "qingjian-design-v1.0.0.md",
+    "label": "查看设计规范",
+    "sha256": "5253cc484e04c4ec08095cd5e6667d29694f271d669b88814c7722d52c22e953",
+    "bytes": 4812
+  },
+  "ms-solution-original": {
+    "path": "templates/ms-solution.pptx",
+    "source": "sources/skills/artifact-template-ms-solution/assets/reference.pptx",
+    "name": "ms-solution-reference.pptx",
+    "label": "下载原始PPT底稿",
+    "sha256": "c0bd37a67cf325d27e047e8cdc7d842ffdfe2adac90d02c959ede8a5a13b3b34",
+    "bytes": 12707299
+  },
+  "work-report-original": {
+    "path": "templates/work-report.pptx",
+    "source": "sources/skills/artifact-template-work-report/assets/reference.pptx",
+    "name": "work-report-reference.pptx",
+    "label": "下载原始PPT底稿",
+    "sha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b",
+    "bytes": 1905563
+  }
+}

@@ -16,7 +16,7 @@ RESOURCE_DEFAULTS = {"maxTotalTokens": 100_000, "maxEventCount": 2000,
     "maxEventBytes": 64 * 1024 * 1024, "maxArtifactCount": 100,
     "maxArtifactBytes": 128 * 1024 * 1024}
 SAFE_PARAMETERS = {"temperature", "top_p", "max_tokens", "max_completion_tokens", "seed", "stop",
-    "parallel_tool_calls", "reasoning_effort", "frequency_penalty", "presence_penalty"}
+    "parallel_tool_calls", "reasoning_effort", "frequency_penalty", "presence_penalty", "response_format"}
 BUDGET_CODES = {"TOKEN_BUDGET_EXCEEDED", "COST_BUDGET_EXCEEDED", "COST_RATE_REQUIRED",
     "EVENT_BUDGET_EXCEEDED", "ARTIFACT_BUDGET_EXCEEDED", "RESOURCE_EVENT_LIMIT", "RESOURCE_ARTIFACT_LIMIT"}
 
@@ -110,8 +110,8 @@ def validate_execution_config(kind, config):
         if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") or any(c in path for c in ("?", "#", "\\")) or any(p in {".", ".."} for p in path.split("/")):
             error("TOOL_PATH_INVALID", "path", "请配置受控的站内路径。")
     elif kind == "model":
-        if config.get("protocol", "chat-completions") != "chat-completions":
-            error("MODEL_PROTOCOL_UNSUPPORTED", "protocol", "当前执行器仅支持 Chat Completions。")
+        if config.get("protocol", "chat-completions") not in {'chat-completions','siliconflow-images','siliconflow-audio'}:
+            error("MODEL_PROTOCOL_UNSUPPORTED", "protocol", "模型协议尚未安装执行器。")
         parameters = config.get("parameters", {})
         if not isinstance(parameters, dict):
             error("MODEL_PARAMETERS_INVALID", "parameters", "模型参数须为对象。")
@@ -125,11 +125,23 @@ def validate_execution_config(kind, config):
                     error("MODEL_PARAMETERS_INVALID", "parameters." + key, "输出 Token 上限须为正整数。")
             if "max_tokens" in parameters and "max_completion_tokens" in parameters:
                 error("MODEL_PARAMETERS_INVALID", "parameters", "请只配置一种输出 Token 上限。")
+            if 'response_format' in parameters and parameters['response_format'] != {'type':'json_object'}:
+                error('MODEL_PARAMETERS_INVALID','parameters.response_format','当前只支持明确的 JSON object 输出模式。')
         if "pricing" in config and not pricing_valid(config["pricing"]):
             error("MODEL_PRICING_INVALID", "pricing", "费率须含币种及非负的每百万输入、输出 Token 价格。")
     elif kind == "skill":
-        if config.get("adapter", "trusted-python-v1") not in {"trusted-python-v1", "bank-acceptance-v1.5.3", "bank-acceptance-family-v1"}:
+        adapter = config.get('adapter', 'trusted-python-v1')
+        controlled=adapter=='controlled-resource-v1' and config.get('assetSchema')=='uap-generic-asset/v1'
+        if controlled:
+            from .generic_assets import validate_generic
+            try:validate_generic('skill',config)
+            except Exception:error('CONTROLLED_RESOURCE_INVALID','execution','受控Skill须符合平台固定工具与Schema契约。')
+        if adapter not in {"trusted-python-v1", "bank-acceptance-v1.5.3", "bank-acceptance-family-v1", 'instructions-only-v1', 'product-studio-output-v1'} and not controlled:
             error("SKILL_ADAPTER_UNSUPPORTED", "adapter", "尚未安装此 Skill 的执行适配器。")
+        if adapter == 'instructions-only-v1' and (not isinstance(config.get('instructions'), str) or not config['instructions'].strip()):
+            error('SKILL_GUIDE_REQUIRED', 'instructions', '指引类 Skill 须保存实际指引正文。')
+        if adapter in {'instructions-only-v1', 'product-studio-output-v1','controlled-resource-v1'} and config.get('package'):
+            error('SKILL_ADAPTER_CONFLICT', 'package', '指引或平台固定运行器不能伪装为可调用脚本包。')
         if config.get("trusted") is not True:
             error("SKILL_TRUST_REQUIRED", "trusted", "执行前须明确确认可信代码来源。")
         if config.get("ontologyMode", "none") not in {"none", "pinned"}:
@@ -150,6 +162,15 @@ def validate_execution_config(kind, config):
             if invalid_scope:
                 error('ONTOLOGY_SCOPE_INVALID', 'ontologyExecutionScope', '请选择明确、不重复且非空的规则或函数执行范围。')
     elif kind == "agent":
+        if config.get('agentRuntime') is not None:
+            if config['agentRuntime']!='deepseek-harness' or not config.get('outputContract'):
+                error('AGENT_RUNTIME_UNSUPPORTED','agentRuntime','仅已安装的产研契约适配支持该原生运行时；禁止隐式回退。')
+        if config.get('outputContract') is not None:
+            contract = config['outputContract']
+            if (not isinstance(contract, dict) or set(contract) != {'protocol', 'mode', 'runtimeSkill'} or
+                    contract.get('protocol') != 'product-studio-v1' or contract.get('mode') not in {'chat','requirements','demo','materials'} or
+                    not isinstance(contract.get('runtimeSkill'), str) or not contract.get('runtimeSkill')):
+                error('OUTPUT_CONTRACT_INVALID', 'outputContract', '产研输出契约须明确版本、路由与运行器资产编号。')
         from .completion import normalize_policy
         try:
             normalize_policy(config.get("completionPolicy"))

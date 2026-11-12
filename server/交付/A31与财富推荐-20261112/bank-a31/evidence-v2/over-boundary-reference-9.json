@@ -1,0 +1,73 @@
+{
+  "data": {
+    "data": {
+      "id": "bank-check:P3401000002:financial_suitability_ok:0e30594091f57063c260",
+      "customer_id": "P3401000002",
+      "product_id": "PNHY220218_A",
+      "check": "financial_suitability_ok",
+      "status": "FAIL",
+      "reason_code": "A31_AMOUNT_EXCEEDS_REVIEWED_PAYMENT_CAPACITY",
+      "valid_through": "2026-11-12T06:33:19.795Z",
+      "fact_basis": "BANK_BUSINESS_SCENARIO_20261112",
+      "context": {
+        "product_id": "PNHY220218_A",
+        "product_share_id": "PNHY220218_A",
+        "channel": "mobile",
+        "stage": "candidate_admission",
+        "purchase_stage": "initial",
+        "amount": {
+          "amount_minor": 24000001,
+          "currency": "CNY",
+          "scale": 2
+        }
+      },
+      "value": {
+        "type": "boolean",
+        "boolean_value": false
+      },
+      "evidence": [
+        {
+          "entity_type": "product_document",
+          "entity_id": "bank-document:policies:financial-payment-capacity-a31-v1",
+          "version": 1
+        },
+        {
+          "entity_type": "bank_record",
+          "entity_id": "bank-record:financial-capacity:P3401000002",
+          "version": 1
+        },
+        {
+          "entity_type": "bank_record",
+          "entity_id": "bank-record:a31-assessment:P3401000002:0e30594091f57063c260",
+          "version": 1
+        }
+      ],
+      "check_definition_id": "financial_suitability_ok",
+      "assessment_record_id": "bank-record:a31-assessment:P3401000002:0e30594091f57063c260"
+    },
+    "meta": {
+      "entity_type": "qualification",
+      "entity_id": "bank-check:P3401000002:financial_suitability_ok:0e30594091f57063c260",
+      "customer_id": "P3401000002",
+      "source_system": "bank-unified-business-scenario",
+      "source_record_id": "bank-check:P3401000002:financial_suitability_ok:0e30594091f57063c260",
+      "source_version": "20261112.1:a7e44b812bbb505c",
+      "source_as_of": "2026-11-12T06:18:19.795Z",
+      "observed_at": "2026-11-12T06:18:19.795Z",
+      "effective_from": "2026-11-12T00:00:00+08:00",
+      "effective_to": null,
+      "expires_at": "2026-11-12T06:33:19.795Z",
+      "data_mode": "TEST_ONLY_BANK_RECORDS",
+      "quality": "CURRENT",
+      "version": 1,
+      "etag": "a38835b5073eef93c73e32975f6f90e9c155ed1678c6b842b97d12c3acc66c95",
+      "deleted": false
+    }
+  },
+  "meta": {
+    "schema_version": "bank-data/v1",
+    "request_id": "d0e439c2-6965-4619-9e36-956da0086e15",
+    "queried_at": "2026-11-12T06:18:20.345Z",
+    "data_owner": "BANK_BUSINESS_DATA_SERVICES"
+  }
+}

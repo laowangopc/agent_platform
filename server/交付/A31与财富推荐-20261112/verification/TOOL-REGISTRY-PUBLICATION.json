@@ -1,0 +1,20 @@
+{
+  "status": "PASS_NEW_TOOL_VERSION_PUBLISHED",
+  "version": "1.2.1",
+  "definitions": 79,
+  "created": 80,
+  "previousRowsUnchanged": 178,
+  "actualLiveVerifiedOperations": [
+    "bank.access.read",
+    "bank.bank_record.get",
+    "bank.check_definition.get",
+    "bank.facts.check",
+    "bank.facts.query",
+    "bank.product_document.content",
+    "bank.product_document.get",
+    "bank.qualification.get"
+  ],
+  "allOperationsLiveVerified": false,
+  "sourceOpenApiSha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f",
+  "archiveSha256": "f9a035abc14f1d1563e69a98ecdbf4f3bb0d387de37c6c1c5bdd8d78153e8801"
+}

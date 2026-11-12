@@ -1,0 +1,279 @@
+{
+  "kind": "design-template",
+  "id": "fde-work-report",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "工作汇报底稿",
+    "description": "工作汇报底稿；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "PPTX"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "inputStructure": {
+      "format": "native-pptx",
+      "sourceSha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b",
+      "exactTextRunsOnly": true
+    },
+    "placeholders": [],
+    "mutableRegions": [
+      "explicit-exact-text-runs"
+    ],
+    "examples": [],
+    "builtInDesign": {
+      "preserve": [
+        "masters",
+        "layouts",
+        "styles",
+        "images",
+        "charts",
+        "unchanged-parts"
+      ]
+    },
+    "compatibility": {
+      "formats": [
+        "PPTX"
+      ]
+    },
+    "overridePolicy": {
+      "allowed": [
+        "replacements"
+      ],
+      "conflicts": "reject"
+    },
+    "resourceBundle": {
+      "id": "fde-work-report",
+      "version": "1.0.0",
+      "tool": "presentation.template.fill",
+      "sha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b"
+    },
+    "sourceVersion": "1.0.0",
+    "textInventory": [
+      {
+        "slide": "ppt/slides/slide1.xml",
+        "values": [
+          "扬州鑫焱 | 电商设计团队",
+          "工作汇报与复盘",
+          "月度 / 季度 / 年中 / 年终管理层汇报模板",
+          "指标完成 | 重点成果 | 问题卡点 | 优化举措 | 工作安排"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide10.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "落地安排要明确节奏、负责人和验收口径",
+          "7月",
+          "搭建需求入口与指标看板",
+          "8月",
+          "完成主图/详情页模板库",
+          "9月",
+          "大促前置评审与案例沉淀",
+          "Q4",
+          "复盘机制固化与年度优化",
+          "使用时可替换为月度/季度节点、责任人、验收指标和依赖事项。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "工作安排"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide11.xml",
+        "values": [
+          "MANAGEMENT DISCUSSION",
+          "需要管理层确认的支持事项",
+          "01",
+          "排期机制",
+          "确认统一需求入口、优先级规则和紧急需求处理方式。",
+          "02",
+          "协作标准",
+          "推动业务侧 brief 完整度、反馈窗口和定稿确认口径。",
+          "03",
+          "资源投入",
+          "支持素材库建设、模板资产维护和重点节点专项人力。",
+          "让设计交付从被动响应走向经营支撑"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide2.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "本次汇报围绕结果、原因和行动展开",
+          "01",
+          "上半年整体复盘",
+          "作图指标、设计产能、交付质量与渠道覆盖表现",
+          "02",
+          "重点工作成果",
+          "活动视觉、商品图、详情页、专题页及爆款支持案例",
+          "03",
+          "未达标与卡点",
+          "指标缺口、流程阻塞、需求质量和跨部门协作问题",
+          "04",
+          "下阶段优化安排",
+          "目标、举措、排期、责任人与管理层支持事项",
+          "汇报目标",
+          "让管理层清楚看到上半年设计价值、当前瓶颈，以及下半年需要推进和支持的关键动作。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "目录"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide3.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "上半年交付保持增长，但结构性效率仍需优化",
+          "作图完成率",
+          "92%",
+          "较目标差 3pct",
+          "重点项目落地",
+          "18 项",
+          "大促/新品/专题",
+          "平均响应时长",
+          "1.8 天",
+          "较 Q1 优化 12%",
+          "返工占比",
+          "14%",
+          "需求前置不足",
+          "月度设计交付量趋势",
+          "管理层需要关注的判断",
+          "上半年设计侧能支撑大促和常规运营节奏，但未达标项集中在需求集中爆发、复用资产不足、跨部门确认链路过长。下半年应把优化重点放在标准化、前置评审和排期治理。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "整体概览"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide4.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "作图指标需要同时看完成率、质量和返工",
+          "关键指标完成情况",
+          "达成较好的指标",
+          "重点项目支持、活动视觉交付量、常规商品图响应速度表现稳定。",
+          "需要追赶的指标",
+          "复用率与一次通过率偏低，说明素材沉淀和需求澄清机制仍有提升空间。",
+          "下阶段关注",
+          "将指标从“做完”延伸到“做准、做快、可复用”，减少隐性返工。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "指标复盘"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide5.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "重点工作应展示对业务节点的设计支撑价值",
+          "大促活动视觉",
+          "618 / 开学季 / 女神节",
+          "商品主图升级",
+          "鞋服护具与健身器材",
+          "详情页与专题页",
+          "新品卖点、场景化表达",
+          "素材资产沉淀",
+          "模板库、组件、规范页",
+          "使用时可替换为真实案例截图、活动战报图、商品视觉前后对比或重点项目产出清单。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "重点成果"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide6.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "代表案例要讲清楚目标、动作和结果",
+          "案例视觉 / 商品图 / 专题页截图",
+          "业务目标",
+          "围绕大促节点提升点击效率，强化运动产品卖点与女性用户场景表达。",
+          "设计动作",
+          "统一主视觉、商品卡、详情页首屏和渠道 banner，降低跨渠道改稿成本。",
+          "结果指标",
+          "替换为真实曝光、点击率、转化率、交付时长或复用次数。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "案例展示"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide7.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "未达标项背后是需求、资源和标准三类问题",
+          "未达标项",
+          "表层表现",
+          "根因判断",
+          "改进方向",
+          "复用率不足",
+          "同类需求重复作图",
+          "资产分类与命名不统一",
+          "建立专题/主图/详情模块库",
+          "一次通过率低",
+          "反馈轮次偏多",
+          "需求信息缺失、评审后置",
+          "前置 brief 与关键节点评审",
+          "高峰期延期",
+          "大促前需求集中爆发",
+          "排期入口分散、优先级不清",
+          "统一排期池与紧急需求规则",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "问题分析"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide8.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "流程卡点集中在需求入口、确认链路和复盘沉淀",
+          "需求提交",
+          "信息不完整",
+          "排期评估",
+          "优先级摇摆",
+          "设计产出",
+          "临时改动多",
+          "业务确认",
+          "反馈分散",
+          "复盘沉淀",
+          "资产未归档",
+          "建议用统一 brief、需求分级、关键节点评审、素材归档四个动作，减少隐性返工并提升高峰期吞吐。",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "流程协作"
+        ]
+      },
+      {
+        "slide": "ppt/slides/slide9.xml",
+        "values": [
+          "YANGZHOU XINYAN | WORK REVIEW",
+          "下半年优化目标应绑定可衡量结果",
+          "效率",
+          "准时交付率提升至 95%+",
+          "排期池、需求分级、复用模板",
+          "质量",
+          "一次通过率提升至 90%+",
+          "前置评审、案例库、标准化 brief",
+          "资产",
+          "核心品类素材复用率提升至 80%+",
+          "主图、详情、活动视觉模块化",
+          "扬州鑫焱 | 电商设计工作汇报模板",
+          "优化目标"
+        ]
+      }
+    ],
+    "libraryFiles": [
+      {
+        "id": "work-report-original",
+        "name": "work-report-reference.pptx",
+        "label": "下载原始PPT底稿",
+        "sha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b",
+        "bytes": 1905563
+      }
+    ]
+  }
+}

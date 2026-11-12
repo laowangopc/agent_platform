@@ -7,7 +7,7 @@ const ts=require('../node_modules/typescript');
 const root=path.resolve(__dirname,'..');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
-function loadTs(file,context,imports=require){
+function loadTs(file,context,imports=require('node:module').createRequire(file)){
  const source=fs.readFileSync(file,'utf8'),module={exports:{}};
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
  vm.runInContext('(function(module,exports,require){'+code+'\n})',context)(module,module.exports,imports);
@@ -15,7 +15,7 @@ function loadTs(file,context,imports=require){
 }
 function apiRuntime(fetch){
  const context=vm.createContext({fetch,Response,Headers,ReadableStream,DOMException,AbortController,TextEncoder,TextDecoder,Event,window:{dispatchEvent(){}}});
- return loadTs(path.join(root,'src/api.ts'),context,id=>id==='./auth'?{SessionExpiredError:class extends Error{}}:{errorMessage:e=>e.message||String(e.status)});
+ return loadTs(path.join(root,'src/api.ts'),context,id=>id==='./deployment'?loadTs(path.join(root,'src/deployment.ts'),context):id==='./auth'?{SessionExpiredError:class extends Error{}}:{errorMessage:e=>e.message||String(e.status)});
 }
 
 test('workbench JSON, downloads and SSE share the existing in-memory authorization',async()=>{

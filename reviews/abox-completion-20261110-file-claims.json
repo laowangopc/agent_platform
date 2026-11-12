@@ -1,0 +1,426 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/abox-completion-20261110",
+  "state": "COMPLETE",
+  "createdAt": "2026-11-10T09:03:33.448663+00:00",
+  "scope": "Complete selected file ABox to DL reasoning and source evidence, compatibility, tests, whole UAP deployment, manual; no other services",
+  "exclusiveFiles": [
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ABoxProjection.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "sha256": "e3c43b137ef95d15c9578262654bc41cc8a22c600b5ad2299869c4480c07aeab",
+      "bytes": 23803
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "sha256": "fe2c45f06023f1a5708f3b952a03ce324f1d9c2489821d5869585eacbfa957ab",
+      "bytes": 17263
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "sha256": "494b226a3bf631d14ea1121a3afad5139e9d8773c0f7c648e851df52900b2c77",
+      "bytes": 14298
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SnapshotStore.java",
+      "sha256": "b60ea882c3eb4d17575d1f882d46c74712e49a882ca7920b879bb0b5c0d7c7ff",
+      "bytes": 6591
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ABoxProjectionTest.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ABoxHttpTest.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "sha256": "525bbb93ceae531b080280ebff56ed9315cbda0e64ce47e5e8c4e9d0294c74b0",
+      "bytes": 22626
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "sha256": "585babe15e501409346dc594f7f03abe1b3e56405a3f8287926cf47b1119fdd3",
+      "bytes": 46655
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DraftService.java",
+      "sha256": "4d55378a8a579909e263b8d981022af3c6aa29cfa3c4534115d82ddade60c0d5",
+      "bytes": 10430
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AnalyticsService.java",
+      "sha256": "9032d356808b7279d3ebea21c5e5f6107e65e3da282c4182447225444c10bc8a",
+      "bytes": 29182
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4",
+      "bytes": 52348
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "sha256": "52162c8859e9814c7f3c3cf6f511404b08ea61a66ddaf734ac93124792dd3e7d",
+      "bytes": 13790
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/OntologyBundleLifecycleTest.java",
+      "sha256": "dfe35f85fa0315d3fe7d0f3a13b2158f0164fdbdabbb6f2615d255bbce531ab4",
+      "bytes": 7778
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ReasoningServiceTest.java",
+      "sha256": "e96462be0e119cd9194a8f7c3af4ef405dc34e3af56d78f2533cc552cc7da7e2",
+      "bytes": 9404
+    },
+    {
+      "path": "platform/contracts/generate_schemas.py",
+      "sha256": "b218124bed44d62df9215cafa081205a917634018fb9714e42a08e8bda604d79",
+      "bytes": 31612
+    },
+    {
+      "path": "platform/contracts/OntologyBundle.schema.json",
+      "sha256": "b1490bc5f2ab9865f42c4891202f39ec99c214507df144ecad7eb0598a360b4f",
+      "bytes": 13970
+    },
+    {
+      "path": "platform/contracts/ABoxProjection.schema.json",
+      "sha256": null
+    },
+    {
+      "path": "platform/studio/src/contractGuides.ts",
+      "sha256": "28b5154adfb68067020aa6a43c872a03b9341e35fd90f47950f5bc2052437355",
+      "bytes": 13945
+    },
+    {
+      "path": "platform/studio/src/OntologyBundles.tsx",
+      "sha256": "7aafb6ec8d18fb230d4ed8245aea7053b5d1e74d35e66fc4e974688d917e9c1f",
+      "bytes": 17573
+    },
+    {
+      "path": "platform/studio/src/ReasoningResult.tsx",
+      "sha256": "3721d77ba3993d1f5f157d1e71994f0ea1ebe4eabd8f51760d3dab3318d012c3",
+      "bytes": 5914
+    },
+    {
+      "path": "platform/studio/src/ABoxEvidence.tsx",
+      "sha256": null
+    },
+    {
+      "path": "platform/studio/scripts/abox.test.cjs",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-ABOX.md",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "sha256": "dba2cdaa63e417541e4527d9f124d6b1e3b880b389cd7af29edf6494c8ccbac7",
+      "bytes": 7812
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "0e6b0b5514f25223eea1f694deaa29704456ca1141af0a8ca54f9a0b11efe67b",
+      "bytes": 52276
+    },
+    {
+      "path": "platform/docs/history/操作手册-业务人员与平台管理员-v1.5-20261110.md",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "sha256": "44367dcf23586dbdcf0185d8de6cd52528be9590e047d84cb536f71c5e319672",
+      "bytes": 42109
+    },
+    {
+      "path": "platform/docs/manual-images/40-abox-selection.png",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-images/41-abox-evidence.png",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "5db09b876dace77c56b7c49ac9e6f91f875259656df2a9baa9c87bd3e11958f4",
+      "bytes": 1815936
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "f29bd629e6dd3249e4c782f97794dc74aa60a9cd6b3ae527515f79d8064dd741",
+      "bytes": 611
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "bec782c0421eb72ec57907cd223d308ab0f563f294926b7472c1706b1d63b288",
+      "bytes": 108870
+    },
+    {
+      "path": "docs/source-revisions/20261110-semantic-controls-v2.json",
+      "sha256": null
+    },
+    {
+      "path": "tools/abox_delivery.py",
+      "sha256": null
+    },
+    {
+      "path": "tools/verify_abox.py",
+      "sha256": null
+    },
+    {
+      "path": "server/activate-abox.py",
+      "sha256": null
+    },
+    {
+      "path": "server/ABox实例推理与来源-20261110.md",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/ABox实例推理-20261110/FINAL-HANDOFF.json",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/ABox实例推理-20261110/DELIVERY-MANIFEST.json",
+      "sha256": null
+    },
+    {
+      "path": "platform/studio/scripts/reasoning.test.cjs",
+      "sha256": "accffc479b0e5d7dbff5a8a49a51d0640d4e20292d3143ec1d268415b698f02e",
+      "bytes": 2320
+    },
+    {
+      "path": "platform/studio/scripts/semantic-controls.test.cjs",
+      "sha256": "b04a58b66ac3eec881902a4f0266d2d70032710dfe452507f69072c35b6c94f9",
+      "bytes": 2171
+    },
+    {
+      "path": "platform/studio/src/Semantic.tsx",
+      "sha256": "48bbb8a9910963c2fa2940b703ae909351f9b2c98abc37e2a1bd8acbaa81bbac",
+      "bytes": 7181
+    }
+  ],
+  "completedAt": "2026-11-10T09:44:47.896468+00:00",
+  "release": "20261110T090556756673Z-abox-v1",
+  "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\abox-completion-20261110\\FINAL-HANDOFF.json",
+  "finalFiles": [
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ABoxProjection.java",
+      "bytes": 11812,
+      "sha256": "1a9286f42f447339c9f466a7f574e68ea73eb24cc0789823bfcb0bc37667e247"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "bytes": 25072,
+      "sha256": "4db15ef0445dbd51999943b09615c8f8825cc8675effd6da4751d67f3c9d6e33"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "bytes": 17467,
+      "sha256": "4cf9f21803e518d1386da67d99bee4718cf1539aef9f6ac2bbf13abdd7e5deab"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "bytes": 14495,
+      "sha256": "94dead4c199c898f3efe230596e63e289fec0e4db28c374d721b0067eadf6101"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SnapshotStore.java",
+      "bytes": 6824,
+      "sha256": "29cb73a8b21186fd49f5d18964e22223473cacf6229455630194236fb609ad56"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ABoxProjectionTest.java",
+      "bytes": 11005,
+      "sha256": "c74f5757925d7def700587ef2cb51e4c60e898fb248e79d2bb97cf91cd338ef1"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ABoxHttpTest.java",
+      "bytes": 4776,
+      "sha256": "6cbe4a838382ba7cc85dd66cc0717cb7b068e0ee5e89bdd16ca0c183236d867b"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "bytes": 23368,
+      "sha256": "24f291582a8e83430b9f45baff49d17a0f711cc21919c877a93c8ffe1dc04ca8"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "bytes": 46792,
+      "sha256": "298a64f1d96c1a066245b6cf1bcf33d4304c56b2a6e2b85ce61bc71eaf67b942"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DraftService.java",
+      "bytes": 10445,
+      "sha256": "b5246e11c40c2875bacda82ca8faf1bd943c5ce7fbabde7cf15432a505a294c5"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AnalyticsService.java",
+      "bytes": 29197,
+      "sha256": "89d253744b473f513c41337928634d14892c76d075f6b07e89a02535e93cfe2a"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 52348,
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "bytes": 13805,
+      "sha256": "24dd03790170d536ce1f405daa0bdde01532c1e067e1b05b023cad37ca97d073"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/OntologyBundleLifecycleTest.java",
+      "bytes": 9497,
+      "sha256": "c6b511068892b0e8cf6ee50c9f61df53065e79b8dbcb3a9c43b5cf9aa2465b7d"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ReasoningServiceTest.java",
+      "bytes": 10347,
+      "sha256": "440c872b470dea84a86812d4a15b72bb6f8e5977ed0dba0c40a0e1e646fe7e68"
+    },
+    {
+      "path": "platform/contracts/generate_schemas.py",
+      "bytes": 31918,
+      "sha256": "897d7bf16471e15b276d6cc3c0bde6755101943efd3236a1676d8bc85d8d8b1f"
+    },
+    {
+      "path": "platform/contracts/OntologyBundle.schema.json",
+      "bytes": 14758,
+      "sha256": "ec7e0bb84d55b562dbed6771176870fc9140311295a26fb55e11635e6f2fd1c3"
+    },
+    {
+      "path": "platform/contracts/ABoxProjection.schema.json",
+      "bytes": 596,
+      "sha256": "6eb544376a2f701d7657be564822b1c28c2ce49e808b517b3753d5cf0025558d"
+    },
+    {
+      "path": "platform/studio/src/contractGuides.ts",
+      "bytes": 14226,
+      "sha256": "2d7a1b53c04372f21cabf508a144ac11bf27c43ba9a445dad57982e7aaf16fd5"
+    },
+    {
+      "path": "platform/studio/src/OntologyBundles.tsx",
+      "bytes": 17971,
+      "sha256": "cb60e0020162687360c0d98ae46b96617e8fb129802946c0455814b7d2cb88bb"
+    },
+    {
+      "path": "platform/studio/src/ReasoningResult.tsx",
+      "bytes": 6086,
+      "sha256": "f727f426e1c5a686ef0653c3d46e8c3e0b19eed373fafd1c115f44c0745f8926"
+    },
+    {
+      "path": "platform/studio/src/ABoxEvidence.tsx",
+      "bytes": 1672,
+      "sha256": "1857261a964e9643c8264899c08992ad0d6e5e0c5592c25d6cf59cf4c2265e9c"
+    },
+    {
+      "path": "platform/studio/scripts/abox.test.cjs",
+      "bytes": 1239,
+      "sha256": "5e3b03823ac04b3ddebd355985eea4286103b6c041571553651753c4045d6448"
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-ABOX.md",
+      "bytes": 7299,
+      "sha256": "b97e69e3416756fb30cbd116ce0299108eab4782f7781ac05e909b9da678e2fe"
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "bytes": 8133,
+      "sha256": "de08b5345eb66ee2ba57e749079a3fad22ab2ce59c99379a8c076648e588084e"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 54518,
+      "sha256": "61d1e7584f6126d09482630cf09a1f9f1c7a8f8538819e626cf4bbd736e7e6db"
+    },
+    {
+      "path": "platform/docs/history/操作手册-业务人员与平台管理员-v1.5-20261110.md",
+      "bytes": 52276,
+      "sha256": "0e6b0b5514f25223eea1f694deaa29704456ca1141af0a8ca54f9a0b11efe67b"
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "bytes": 43955,
+      "sha256": "04168e330a848dd992390e43212dad923286e194d6299afa15ec5e27e7d0c9ae"
+    },
+    {
+      "path": "platform/docs/manual-images/40-abox-selection.png",
+      "bytes": 49769,
+      "sha256": "17bf0d6f8cbb86139b29e9ab952d39e4450a45802fcd850bacdf60ed9f022497"
+    },
+    {
+      "path": "platform/docs/manual-images/41-abox-evidence.png",
+      "bytes": 68711,
+      "sha256": "3e03b55270face0d59d2a209bdc69e799b515e78f860c0597d24f9a4b0f3188e"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1916777,
+      "sha256": "72042ebc08f1596b8dfb4c034863fd092304bbd0180bb4d16cce7d83265e9593"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 611,
+      "sha256": "6d810bb3a25519b1fd107aa544eadd8774318dda71e4fc30bce95286350717e9"
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "bytes": 112096,
+      "sha256": "9141abd5a49919e8ef99975ad0fe9941f2596bd29671cb12fd258577e2c00d38"
+    },
+    {
+      "path": "docs/source-revisions/20261110-semantic-controls-v2.json",
+      "bytes": 108870,
+      "sha256": "bec782c0421eb72ec57907cd223d308ab0f563f294926b7472c1706b1d63b288"
+    },
+    {
+      "path": "tools/abox_delivery.py",
+      "bytes": 9293,
+      "sha256": "f73879125138e34bd16f682af0e981284183a396f26694c1af979efd8d52c4bf"
+    },
+    {
+      "path": "tools/verify_abox.py",
+      "bytes": 11242,
+      "sha256": "12d8165f1cc3179b3eca36f48dd96ec23a9ad05babb8094b07c42ee98ebfd0d6"
+    },
+    {
+      "path": "server/activate-abox.py",
+      "bytes": 7912,
+      "sha256": "cac54d49f15470a796f27b57f7536161aae602f67a0fd710282c8273bf14da64"
+    },
+    {
+      "path": "server/ABox实例推理与来源-20261110.md",
+      "bytes": 9249,
+      "sha256": "c16c11af7809f96a37022882922927faa150f2032ed7a42f20933003c1a4d6d4"
+    },
+    {
+      "path": "server/交付/ABox实例推理-20261110/FINAL-HANDOFF.json",
+      "bytes": 13084,
+      "sha256": "064b69c1334e48303ccf8b3961ca7bde1fba1b37c9277a535c0e9d536c14d2fb"
+    },
+    {
+      "path": "server/交付/ABox实例推理-20261110/DELIVERY-MANIFEST.json",
+      "bytes": 20349,
+      "sha256": "960b39b52cf9151e994a6b60807a3e16d56eb1c72ade145da9f35e30cfac1036"
+    },
+    {
+      "path": "platform/studio/scripts/reasoning.test.cjs",
+      "bytes": 2363,
+      "sha256": "ea5a04ffb5488450aaa524a8a09e4f2dbe28c4ae16022b95fc1d26fc85c65640"
+    },
+    {
+      "path": "platform/studio/scripts/semantic-controls.test.cjs",
+      "bytes": 2219,
+      "sha256": "aa8b371c096ee03ec0ee9dce5768cd1aea6d59d2707fe83312aee54d7180027f"
+    },
+    {
+      "path": "platform/studio/src/Semantic.tsx",
+      "bytes": 7388,
+      "sha256": "bd2ffc7cbce90c37be7ccb376e9cbb704464f503ce7db918386257cbbcb4c2ee"
+    }
+  ]
+}

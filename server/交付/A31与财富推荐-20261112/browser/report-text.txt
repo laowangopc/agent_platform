@@ -1,0 +1,21 @@
+数据模式：混合来源数据；环境：yitong-live
+产品推荐与依据核验
+
+场景验证 · 保留银行来源标签 · 本次结果不代表购买或授信批准
+
+已执行 recommend-products Skill，工具结果状态为 RECOMMENDED。确定性排序返回三条银行理财类候选：rank 1 为 PN19000100_A（score 69），rank 2 为 PNHY240370_C（score 69），rank 3 为 PNHY250098_B（score 69）。每条候选的评分组成中，document_available 贡献为 15、值 1、权重 15、缺失策略 zero；risk_headroom 贡献为 4、值 2、权重 2、缺失策略 zero。工具结果同时记录 candidateCount 为 50、confirmedCount 为 3、unknownCount 为 5、candidateScopeComplete 为 false、sourceRevision 为 7578、businessApproval 为 false，摘要为“已完成本次场景规则核验与确定性排序”。提交的 ruleDecisions 为空，因此没有可引用的规则决策结论。该结果仅为咨询阶段的产品推荐，不构成购买办理或贷款审批；未补造任何通过结论或产品卡片。输出摘录为截断文本，本体绑定等其余细节未在可见证据中完整给出，需查看原始工具证据后再依赖。
+
+计算结果：RECOMMENDED
+
+候选 50 项；确认 3 项；需补充依据 5 项。
+
+顺序	精确产品编号	份额编号	得分
+1	PN19000100_A	PN19000100_A	69
+2	PNHY240370_C	PNHY240370_C	69
+3	PNHY250098_B	PNHY250098_B	69
+需补充信息
+适用产品等级不高于客户能力
+
+完整原子、SHACL回执、策略版本及工具记录见本运行的JSON证据下载。
+
+原证据摘要：f055d7c1d1e57ff5e1b76fa7eb90a76a07f0325b7ea08ee2f75fe86b509f1586

@@ -1,0 +1,7 @@
+interface:
+  display_name: "明数科技方案介绍 MS Solution"
+  short_description: "Create presentations with the 明数科技方案介绍 MS Solution template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-ms-solution to create a new presentation with this template."
+policy:
+  allow_implicit_invocation: true

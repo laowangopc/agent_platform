@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": "uap-curated-resource-delivery/v1",
+  "status": "DELIVERED_WITH_OPTIONAL_FIGMA_PENDING",
+  "recordedAt": "2026-11-06T10:36:03.069573+00:00",
+  "scope": "Tenant internal curated resource adoption and bounded execution; no production business acceptance",
+  "source": {
+    "release": "20261106T102045667109Z-curated-resources-v1",
+    "source": "/opt/yitong-uap/full/releases/20261106T102045667109Z-curated-resources-v1"
+  },
+  "publicUrl": "https://124.221.210.78:9443/platform/",
+  "apiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+  "ca": {
+    "status": "PASS",
+    "httpStatus": 200,
+    "hostnameVerified": true,
+    "chainVerified": true,
+    "caFile": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+    "caSha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+    "apiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+    "schemaVersion": "uap-design-capabilities/v1",
+    "authorizedAssets": 117,
+    "credentialPrinted": false,
+    "proxyPolicy": "urllib default system/proxy route"
+  },
+  "assetCounts": {
+    "skill": 37,
+    "design-template": 8,
+    "design-system": 1,
+    "plugin-workflow": 2
+  },
+  "publishedAssets": [
+    {
+      "kind": "skill",
+      "id": "fde-interview-script",
+      "version": "3",
+      "sha256": "141a6482009481106bf27d7ed0aa6a4a968985106b773f3579f0f324d33aaa47",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-synthesize-research",
+      "version": "3",
+      "sha256": "b0b55df0d5582cf7f833b3a90dfb6cb039a0d53e43981d13ab15c4691088cbb3",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-write-spec",
+      "version": "3",
+      "sha256": "de1f9866789cb4cff031d563a5798db496f1a9dbacbb97f757d1fdfddc341077",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ai-docs",
+      "version": "3",
+      "sha256": "fe3b60b6b16e4b699bd909e36b2d07ddc753008b088009bf2e18c303c9114be0",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ui-ux-pro-max",
+      "version": "3",
+      "sha256": "2d57451f1440dc577e165d1ac642834335a872eadcafcec93f129a3aed89a777",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-design",
+      "version": "3",
+      "sha256": "ad412bd8b86deaa77c5d0c79240bdf14f5eafc72f9cb39f8e6e20ec9cc8ae64e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-app-builder",
+      "version": "3",
+      "sha256": "82d1f8c4950759834c0d293db7da030bd6a1b125994ea05f8d21634757f58f63",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-testing-debugging",
+      "version": "3",
+      "sha256": "009602b9f340168a6ae7da0478b004fdc9a8dd38bc9990256015ca6f4d68dcf7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-playwright",
+      "version": "3",
+      "sha256": "931e7e2e9bd88aa5fa41cbcd479035b2d07ba8019afb94af845771388458ef61",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-systematic-debugging",
+      "version": "3",
+      "sha256": "fadffd535e56e642d92e206998d22d2c0cf48550cc796abde7766362cd0c0ce5",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-vercel-react-best-practices",
+      "version": "3",
+      "sha256": "2c47d9a74c568e7aa52b210a67ee5b201d0084c75c12cab8710b4c4b156979ba",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-web-design-guidelines",
+      "version": "3",
+      "sha256": "0a575f16d81f0abd7320e523abbb74793dd68499aad622a69d6e92ebd6405f95",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ppt-master",
+      "version": "3",
+      "sha256": "ed3abfb2457f623edd258d7be67af8892645e3d2e49578e4292cd4599f8f3268",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-pdf",
+      "version": "3",
+      "sha256": "34ddba347432c951cce0022757e18e09f08c33397e380cff087f6ff7fb01ca95",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-drawio-flowchart",
+      "version": "3",
+      "sha256": "49bfddbf93bfb6a7997c1174c00f83ad502d15e9eb72b0ace01f6c8d5f5d864e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-design-to-code",
+      "version": "3",
+      "sha256": "04515e75bc9ea390f5578e1b403ffbfe4096cf7896d3e8b7d3e3a2b97e297ce7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-generate-design",
+      "version": "3",
+      "sha256": "4ca98526928f0b46d8a3a3f32a8828933f747c7898ce0c2898fc15a58cd09d4a",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-generate-library",
+      "version": "3",
+      "sha256": "b9007386057797237d2b1cf641fd8cba7d162a52f537054796c4ccca4a99d308",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-code-connect",
+      "version": "3",
+      "sha256": "a1d98eaab4e69fcf6af37899ca7589d021c9206ffd11e64805d9fb873412d739",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-use",
+      "version": "3",
+      "sha256": "ab529e11a7754cf1bd5f95c7ced65d8a275e44d1ab731164f01f784f82549679",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-explore",
+      "version": "3",
+      "sha256": "d1237986bac9b01e9cf00d1a1803d21cd294da8f81b4cf444b6647255c66bcab",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-new-change",
+      "version": "3",
+      "sha256": "6e1893e7ab6412c9b322c04c8b34b209878b70a62cf948e591468c3d16c6437c",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-continue-change",
+      "version": "3",
+      "sha256": "0d81ad826418ddc3ffd41a0cbcb3fe2dad4a6e6b48c6d5a255045d41a7648545",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-apply-change",
+      "version": "3",
+      "sha256": "448ff2f4654ab9414d1d6fb6e7dce162cab0a8f262cc17f46f281df80d5ce421",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-update-change",
+      "version": "3",
+      "sha256": "1325ff94e7f26948a116b1e14d959acfb480049c862bc3fbc669719c8b4356a2",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-ff-change",
+      "version": "3",
+      "sha256": "9d59458c65e8c6417286a9eed904a6223212e7db26d33583fd8584c08335794a",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-sync-specs",
+      "version": "3",
+      "sha256": "ef6f140a25ed204b454d15147c1efbdcdd4b0b16e48f479553da09de5a3388bb",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-archive-change",
+      "version": "3",
+      "sha256": "f9f74f1a9e44cbe1d237bf791caf31c7ffe7ff94c3fb732a514486d1ceb0f2c1",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-bulk-archive-change",
+      "version": "3",
+      "sha256": "cedb392788d8f18acbc7c01f483e9d0b88add9fe184efb2678bd357d18b71e4e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-verify-change",
+      "version": "3",
+      "sha256": "bd54303b7fad3d1f5b98407503e4bc122b16a810300d71e5cbead3ec070f9f09",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-onboard",
+      "version": "3",
+      "sha256": "44c66d08341ac26e3f84cb543dfa8d65584c8cc7d4efa8a567955985a51226fb",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-propose",
+      "version": "3",
+      "sha256": "4ff897400ebe2c0225b05061ca4fec74f69736fefeb602dc041ff1b6d3a53574",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "fde-ms-solution",
+      "version": "1",
+      "sha256": "1de4c0d377165e50f5b0cbfb2bd54e983e79146c661ebbc9b4fd19641749f71f",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "fde-work-report",
+      "version": "1",
+      "sha256": "55b94ba349482cd16ab28a725e498a9bc9685211dea7fee02eebfd36671a3234",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ppt-template-fill",
+      "version": "2",
+      "sha256": "f9476e943c5da80fcca3a17442e9cc86ced27757aaba219f3bbbf63a4e7a8c23",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-system",
+      "id": "qingjian-workbench",
+      "version": "1",
+      "sha256": "2f9b3a4acbc578057c5cc2260fdffdb72821002c182732489d22bfeba3262303",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-workbench",
+      "version": "1",
+      "sha256": "51c1aa6a5c18585a46ba2dac53d69f9efb1a820d332872d6f230ba31c718d4a6",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-list",
+      "version": "1",
+      "sha256": "d9a43b025d2c4da677c8f4a2f31d59a931be36939c8b556d1a76303bd2710fec",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-detail",
+      "version": "1",
+      "sha256": "fe78939a90c85b4d149066b718369e46270ecf85d906b5d661a0f50a0902a303",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-verify",
+      "version": "1",
+      "sha256": "7a756920792ddee7f8768f2bf1be71d38024480c7c4782f6e17e0c8603cad7e2",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-report",
+      "version": "1",
+      "sha256": "553bcd182c93a81895a9cbb6a16b90879c1bcf739c9e51989eec8edc055dbc4d",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-capture",
+      "version": "1",
+      "sha256": "ef6d82a694a9e095f5c171fabcf63b21c995582ee32747c4d70578bfbf1fcbdd",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "qingjian-workbench-create",
+      "version": "2",
+      "sha256": "530c4340a0ff79caf3fbbf314310cbc695fe4ce9e84bee8aa5a0d8dad7e59413",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-validate",
+      "version": "2",
+      "sha256": "2cf663f280ccc46069edef737d34d1f51baeb7390c93bb627437faa9e0e2b301",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-image-create",
+      "version": "2",
+      "sha256": "37fbe244e4ea7ac95df84a35b0a99f16f5233113ae4c93e034bc3820fcca8be7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "fde-openspec-optional",
+      "version": "1",
+      "sha256": "0f7b79363660527c1c33884b643009e96b158020577bb3f4f071858578f432c4",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "fde-figma-optional",
+      "version": "1",
+      "sha256": "514899f0606f29313aaf72bd04948fe1d6744e9badd6d0832cd6fcb3967b2143",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-read",
+      "version": "2",
+      "sha256": "184b1df14239bff961c7274a36fe84dbc8cc95be402a072be172cea43656a736",
+      "status": "AVAILABLE",
+      "reused": true
+    }
+  ],
+  "successfulRuns": [
+    {
+      "name": "research",
+      "runId": "run_96a681968d9442548ba73c2594966bdc",
+      "status": "SUCCEEDED",
+      "files": 5,
+      "bytes": 43142
+    },
+    {
+      "name": "spec",
+      "runId": "run_4a50bfd29dfc42fba0eedf8b1247dbe8",
+      "status": "SUCCEEDED",
+      "files": 4,
+      "bytes": 31837
+    },
+    {
+      "name": "docs",
+      "runId": "run_a120cb2e432045809fdda7382cabc953",
+      "status": "SUCCEEDED",
+      "files": 7,
+      "bytes": 51866
+    },
+    {
+      "name": "ui-design",
+      "runId": "run_f04b0c02033840c8b5f142962e1996b4",
+      "status": "SUCCEEDED",
+      "files": 5,
+      "bytes": 34251
+    },
+    {
+      "name": "testing",
+      "runId": "run_ddaa0a145003454d86484225fdee4ace",
+      "status": "SUCCEEDED",
+      "files": 5,
+      "bytes": 38609
+    },
+    {
+      "name": "root-cause",
+      "runId": "run_fc148fa17e8d44ea8060926eb8135158",
+      "status": "SUCCEEDED",
+      "files": 5,
+      "bytes": 31396
+    },
+    {
+      "name": "r3-pdf-model",
+      "runId": "run_fd3fd37367a9474d830ea20c73665930",
+      "status": "SUCCEEDED",
+      "files": 6,
+      "bytes": 89957
+    },
+    {
+      "name": "r5-ppt-model",
+      "runId": "run_86afdfeab09d46cc99a830afcbb7f1ab",
+      "status": "SUCCEEDED",
+      "files": 13,
+      "bytes": 280610
+    },
+    {
+      "name": "r6-fde-ms-solution",
+      "runId": "run_c1c1439d08ba498e9bdfc4bfddf40da2",
+      "status": "SUCCEEDED",
+      "files": 47,
+      "bytes": 19571523
+    },
+    {
+      "name": "r6-fde-work-report",
+      "runId": "run_5284ff59bf48427caf6340a5ef3bfbf4",
+      "status": "SUCCEEDED",
+      "files": 18,
+      "bytes": 3303504
+    },
+    {
+      "name": "r6-flowchart-model",
+      "runId": "run_895bb3feb4854ba282a0a6524ec41b69",
+      "status": "SUCCEEDED",
+      "files": 14,
+      "bytes": 82699
+    },
+    {
+      "name": "r6-openspec-tools",
+      "runId": "run_58f1271850304e99977be9c982ee30c8",
+      "status": "SUCCEEDED",
+      "files": 5,
+      "bytes": 5036
+    },
+    {
+      "name": "r3-qingjian-workbench",
+      "runId": "run_49020d942802434ebe93149dc0ca081e",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1798744
+    },
+    {
+      "name": "r3-qingjian-list",
+      "runId": "run_0dc0d332aae94ef7b536555b080f4c7f",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1622431
+    },
+    {
+      "name": "r3-qingjian-detail",
+      "runId": "run_5104426b320d47be8f3d3a6bab7a90b6",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1768393
+    },
+    {
+      "name": "r3-qingjian-verify",
+      "runId": "run_57175201adde4681b3782ab8a90f7b5e",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1724477
+    },
+    {
+      "name": "r3-qingjian-report",
+      "runId": "run_193f4ccdb7d74a118a5ace35068c8a56",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1790882
+    },
+    {
+      "name": "r3-qingjian-capture",
+      "runId": "run_c9a24fb70ae34daab994ac18b6b38eb7",
+      "status": "SUCCEEDED",
+      "files": 9,
+      "bytes": 1609434
+    },
+    {
+      "name": "r4-image-tools",
+      "runId": "run_96e4072a5b684bed85f76015b4558b5b",
+      "status": "SUCCEEDED",
+      "files": 3,
+      "bytes": 131039
+    }
+  ],
+  "preservedFailedRuns": [
+    {
+      "name": "pdf-model",
+      "runId": "run_16138765adab4df6a11039bb3d1424c6",
+      "status": "FAILED",
+      "error": {
+        "code": "MODEL_HTTP_FAILED",
+        "message": "平台模型调用未取得可确认结果，未自动重发"
+      },
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\runs\\pdf-model\\result.json"
+    },
+    {
+      "name": "qingjian-workbench",
+      "runId": "run_85bf5cc1225c409eb0fa98f9a29d89c9",
+      "status": "FAILED",
+      "error": {
+        "code": "PROTOCOL_RECORD_INVALID",
+        "message": "协议会话标识不正确"
+      },
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\runs\\qingjian-workbench\\result.json"
+    },
+    {
+      "name": "r3-ppt-model",
+      "runId": "run_8fb7dfbd5c2e45488dad3b0cd39fad2e",
+      "status": "FAILED",
+      "error": {
+        "code": "HARNESS_EXECUTION_FAILED",
+        "message": "Invalid controlled tool name"
+      },
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\runs\\r3-ppt-model\\result.json"
+    },
+    {
+      "name": "r4-ppt-model",
+      "runId": "run_6e0679104929498680edb7fcffa5bcb1",
+      "status": "FAILED",
+      "error": {
+        "code": "CONTROLLED_TOOL_FAILED",
+        "message": "[Errno 13] Permission denied: '/opt/yitong-uap/full/shared/data/resource-jobs/run_6e0679104929498680edb7fcffa5bcb1_ce94658e/container.log'"
+      },
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\runs\\r4-ppt-model\\result.json"
+    },
+    {
+      "name": "r5-fde-ms-solution",
+      "runId": "run_9a9007626c604d389f27eae78435b809",
+      "status": "FAILED",
+      "error": {
+        "code": "CONTROLLED_TOOL_FAILED",
+        "message": "File name in directory '[Content_Types].xml' and header b'ppt/' differ."
+      },
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\runs\\r5-fde-ms-solution\\result.json"
+    }
+  ],
+  "fileEvidence": {
+    "files": 191,
+    "bytes": 34009830,
+    "manifest": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\DOWNLOAD-MANIFEST.json"
+  },
+  "modelJobs": {
+    "text": 9,
+    "image": 1,
+    "billingBoundary": "No automatic generation retries; download retries and original-run queries only"
+  },
+  "build": {
+    "status": "PASS",
+    "workerTests": 641,
+    "workerSkipped": [
+      {
+        "class": "integration_mvp.tests.test_acceptance",
+        "name": "test_s019_designated_desktop_packages_read_only_import_exact_manifest_rules_and_versions",
+        "reason": "当前明确指定的原件根目录不可用；实物校验未执行"
+      }
+    ],
+    "subtestsPassed": 14,
+    "frontendTests": 116,
+    "typescript": "PASS",
+    "sourceFiles": 14478,
+    "artifacts": 55,
+    "core": {
+      "tests": 294,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "Owned Core download route, Worker and whole Studio; identity and unrelated business unchanged"
+  },
+  "acceptanceFiles": [
+    "BUILD-ACCEPTANCE.json",
+    "CORE-BUILD-ACCEPTANCE.json",
+    "GUIDANCE-ACCEPTANCE.json",
+    "R6-DOCUMENTS-ACCEPTANCE.json",
+    "R3-QINGJIAN-ACCEPTANCE.json",
+    "R4-IMAGE-ACCEPTANCE.json",
+    "R6-CONTRACTS-ACCEPTANCE.json",
+    "LIVE-UI-ACCEPTANCE.json",
+    "ACTUAL-UI-ACCEPTANCE.json",
+    "CONCURRENT-READ-ACCEPTANCE.json",
+    "STRICT-TLS-ACCEPTANCE.json",
+    "PROTECTED-SERVICES-ACCEPTANCE.json",
+    "SOURCE-RECOVERY-ACCEPTANCE.json",
+    "CLEANUP-ACCEPTANCE.json",
+    "STORAGE-ACCEPTANCE.json",
+    "RUN-EVIDENCE.json",
+    "DOWNLOAD-MANIFEST.json"
+  ],
+  "credential": {
+    "file": "D:/CodexRuntime/yitong-universal-agent-platform/private/curated-resource-validation.json",
+    "permissions": [
+      "assets:read",
+      "workflows:execute",
+      "agent:chat/report"
+    ],
+    "media": [
+      "images:generate"
+    ],
+    "assetIds": 48,
+    "expiresAt": "2026-11-20T09:13:19.171Z",
+    "secretPrinted": false
+  },
+  "deployment": {
+    "status": "ACTIVATED_REQUIRES_ACCEPTANCE",
+    "source": "/opt/yitong-uap/full/releases/20261106T102045667109Z-curated-resources-v1",
+    "rollbackBackup": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z",
+    "sqliteBackupsVerified": [
+      "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z/sqlite/collaboration-budget.sqlite3",
+      "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z/sqlite/workbench-primary/state.sqlite3",
+      "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z/sqlite/workbench-primary/private/core-model-bindings.sqlite3"
+    ],
+    "coreBackupSha256": "b5e21610feffe830f1cb98f10454670504b78e1de8e4f5639db257b21dfebb2e",
+    "coreJarSha256": "8df51e3e41f22c6580e1c4e72d1fe6adb7e0bb2e55e2823cd60d3e1399f11535",
+    "changedServices": [
+      "yitong-uap-full-core.service",
+      "yitong-uap-full-worker.service",
+      "yitong-uap-gateway"
+    ],
+    "newServices": [
+      "yitong-uap-resource-tools.service"
+    ],
+    "coreChange": "Exact authenticated library-download path admission only; no database migration",
+    "identityLegacyAndBusinessChanged": false,
+    "previousStaticMount": "/opt/yitong-uap/full/releases/20261106T101313973538Z-curated-resources-v1/platform/studio/dist:/srv/platform:ro",
+    "newPublicPort": null,
+    "brokerBind": "127.0.0.1:19450",
+    "toolImage": "sha256:a5a51a3421eb5023d7afd9bd3547ce2c4036efa9ec3b7ba32373e6ff84258724",
+    "credentialsPrinted": false,
+    "coreChangeActual": [
+      "Exact fixed library-download route",
+      "Eager security headers to prevent asynchronous response-header mutation race"
+    ],
+    "noNewDatabaseMigration": true
+  },
+  "protectedServices": {
+    "status": "PASS",
+    "checks": [
+      {
+        "kind": "container",
+        "name": "content-preflight-beta",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v44-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v45-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v46-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-063cbbe788ea90b7",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-9baa1c878b149ed1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-f7a0a44258b9ca25",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-avatar-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-data-rights-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-export-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-health-monitor-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-analysis-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-artifact-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-collection-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-migrator-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-web-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-maxkb-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-db-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-server-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-website-opc-website-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "prj-202608-003-wiki",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wealth-flow-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wealth-flow-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T174200",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T200000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T205441",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T112000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T112000-r2",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T163300",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhi-template-showcase",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhi-wechat-h5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-network",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-us-route",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn-previous-20261011-r4",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn-previous-20261011-r5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-fulfillment",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-mail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-mail-prepublic-20260923",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-store",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-webmail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-webmail-tls",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "yitong-product-studio-gateway",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "yitong-product-studio-validator",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-full-dsh.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-full-semantic.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-api.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-design-browser.service",
+        "unchanged": true
+      }
+    ],
+    "ownSmokeClassification": [
+      {
+        "id": "abe97aa201eee17b5d41874a2383d8d6bb4841ff23bab9254ea7306a8c675c6f",
+        "classification": "Own --rm offline tool smoke, not a protected business service",
+        "current": "removed after smoke completion"
+      }
+    ],
+    "protectedContainers": 55,
+    "protectedServices": 4,
+    "intentionalChanges": [
+      "owned Core download route and eager safety headers",
+      "owned Worker",
+      "whole Studio static mount",
+      "owned loopback resource tool broker"
+    ],
+    "identityRestarted": false,
+    "otherBusinessChanged": false
+  },
+  "storage": {
+    "status": "PASS",
+    "local": [
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106",
+        "bytes": 296502302,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r2-20261106",
+        "bytes": 56148764,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r3-20261106",
+        "bytes": 56152844,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r4-20261106",
+        "bytes": 56152920,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r5-20261106",
+        "bytes": 56153758,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r6-20261106",
+        "bytes": 56158576,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r7-20261106",
+        "bytes": 56158694,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-r8-20261106",
+        "bytes": 56159274,
+        "classification": "immutable inputs and task evidence"
+      },
+      {
+        "path": "E:\\屹通\\项目\\通用智能体平台\\resources\\curated-20261106",
+        "bytes": 71413197,
+        "classification": "immutable inputs and task evidence"
+      }
+    ],
+    "localTotalBytes": 761000329,
+    "localDFreeBytes": 133917982720,
+    "remote": {
+      "paths": [
+        {
+          "path": "/opt/yitong-uap/full/runtime/curated-20261106",
+          "bytes": 143980599
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/data/resource-jobs",
+          "bytes": 45492984
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/data/resource-smoke",
+          "bytes": 9611720
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/deliveries/curated-20261106",
+          "bytes": 84361081
+        },
+        {
+          "path": "/opt/yitong-uap/full/releases/20261106T101313973538Z-curated-resources-v1",
+          "bytes": 416368635
+        },
+        {
+          "path": "/opt/yitong-uap/full/releases/20261106T102045667109Z-curated-resources-v1",
+          "bytes": 416303746
+        },
+        {
+          "path": "/opt/yitong-uap/full/cache/curated-tests-20261106T101313973538Z-curated-resources-v1",
+          "bytes": 42784528
+        },
+        {
+          "path": "/opt/yitong-uap/full/cache/curated-tests-20261106T102045667109Z-curated-resources-v1",
+          "bytes": 42784486
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T101632Z",
+          "bytes": 33451239
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z",
+          "bytes": 33451361
+        }
+      ],
+      "imageFullBytes": 1184304817,
+      "reusedBaseBytes": 949419467,
+      "additionalImageBytes": 234885350,
+      "serverFreeBytes": 98977034240,
+      "cleanupPolicy": "Only owned inactive reproducible builds/old validated backups; no global Docker prune, no shared cache or business deletion"
+    },
+    "reclaimedCloudBytes": 3609526272,
+    "zArchive": "PENDING_UNAVAILABLE",
+    "retention": "Source archives, current/rollback source, run failures and checked artifacts remain; keep latest two verified version backups"
+  },
+  "uncompleted": [
+    {
+      "item": "Figma live connection",
+      "status": "INPUT_REQUIRED",
+      "required": [
+        "authorized file URL or key",
+        "allowed nodes",
+        "local restricted credential file path"
+      ],
+      "installed": "optional methods and scoped read connector",
+      "notImplemented": "design write / MCP design-to-code / library synchronization"
+    },
+    {
+      "item": "Full OpenSpec repository modification",
+      "status": "OUTSIDE_CONTROLLED_SUBSET",
+      "implemented": "optional methods and isolated strict CLI spec validation"
+    },
+    {
+      "item": "Arbitrary Office editing and aesthetic/business acceptance",
+      "status": "NOT_CLAIMED"
+    },
+    {
+      "item": "Z formal archive",
+      "status": "PENDING_UNAVAILABLE"
+    }
+  ],
+  "handoffDocument": "E:\\屹通\\项目\\通用智能体平台\\server\\精选资源与清鉴模板-云端交接-20261106.md",
+  "rollback": {
+    "sourceRetained": [
+      "/opt/yitong-uap/full/releases/20261106T101313973538Z-curated-resources-v1",
+      "/opt/yitong-uap/full/releases/20261106T102045667109Z-curated-resources-v1"
+    ],
+    "backupsRetained": [
+      "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T101632Z",
+      "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z"
+    ],
+    "backupReadback": "SQLite integrity / pg_restore catalog / service config checks passed",
+    "liveRestoreDrill": "NOT_RUN"
+  },
+  "cloudDelivery": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/curated-20261106",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/curated-20261106/33cdbc293bdec232",
+    "package": "/opt/yitong-uap/full/shared/deliveries/curated-20261106/delivery-33cdbc293bdec232c6c6b07a173fcc2197f1a7decfb7a3face16a9236fa30298.zip",
+    "packageSha256": "33cdbc293bdec232c6c6b07a173fcc2197f1a7decfb7a3face16a9236fa30298",
+    "packageBytes": 37463442,
+    "entries": 347,
+    "remoteArtifactHashesVerified": 346,
+    "supplierCredentialsIncluded": false,
+    "zArchive": "PENDING_UNAVAILABLE",
+    "receiptFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\resource-absorption-20261106\\CLOUD-DELIVERY-RECEIPT.json",
+    "sealedPackageManifestNote": "Sealed archive predates remote hash receipt; companion receipt confirms completion"
+  },
+  "postCleanupOriginalReadback": {
+    "status": "PASS",
+    "classification": "Post-cleanup original run queries and original artifact hash readback; no model or writes",
+    "checks": [
+      {
+        "type": "originalRun",
+        "runId": "run_96a681968d9442548ba73c2594966bdc",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_96a681968d9442548ba73c2594966bdc",
+        "artifactId": "artifact_22d0776480d941e08457467ec3327352",
+        "bytes": 7700,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_4a50bfd29dfc42fba0eedf8b1247dbe8",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_4a50bfd29dfc42fba0eedf8b1247dbe8",
+        "artifactId": "artifact_61cba056c91c485ab382b93eb3fcfdaa",
+        "bytes": 7851,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_a120cb2e432045809fdda7382cabc953",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_a120cb2e432045809fdda7382cabc953",
+        "artifactId": "artifact_c61eac9d1c0b43968480fcf23b966b66",
+        "bytes": 7347,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_f04b0c02033840c8b5f142962e1996b4",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_f04b0c02033840c8b5f142962e1996b4",
+        "artifactId": "artifact_0163ba2c7aa242758eb9f186e43de412",
+        "bytes": 7484,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_ddaa0a145003454d86484225fdee4ace",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_ddaa0a145003454d86484225fdee4ace",
+        "artifactId": "artifact_7f878957d00e466bab19ee74d43a4b33",
+        "bytes": 7477,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_fc148fa17e8d44ea8060926eb8135158",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_fc148fa17e8d44ea8060926eb8135158",
+        "artifactId": "artifact_11716de9f2dc49019aef3029194e4599",
+        "bytes": 316,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_fd3fd37367a9474d830ea20c73665930",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_fd3fd37367a9474d830ea20c73665930",
+        "artifactId": "artifact_28e740abf8f64f07a1f7546bf0528fb0",
+        "bytes": 3553,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_86afdfeab09d46cc99a830afcbb7f1ab",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_86afdfeab09d46cc99a830afcbb7f1ab",
+        "artifactId": "artifact_a4ce1da3375040eda4fb07ad04cbc65e",
+        "bytes": 1644,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_c1c1439d08ba498e9bdfc4bfddf40da2",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_c1c1439d08ba498e9bdfc4bfddf40da2",
+        "artifactId": "artifact_d6fa8e02165540cd967442a0a9a10549",
+        "bytes": 551,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_5284ff59bf48427caf6340a5ef3bfbf4",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_5284ff59bf48427caf6340a5ef3bfbf4",
+        "artifactId": "artifact_d15000cda217483d9a33b3a56c9084d5",
+        "bytes": 491379,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_895bb3feb4854ba282a0a6524ec41b69",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_895bb3feb4854ba282a0a6524ec41b69",
+        "artifactId": "artifact_0d4fda9368f54f30b2ded9135ff2ce39",
+        "bytes": 669,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_58f1271850304e99977be9c982ee30c8",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_58f1271850304e99977be9c982ee30c8",
+        "artifactId": "artifact_d414269014e1491dbb9b3b903464cc33",
+        "bytes": 657,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_49020d942802434ebe93149dc0ca081e",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_49020d942802434ebe93149dc0ca081e",
+        "artifactId": "artifact_9d196218122642ae8ee047329d23ad14",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_0dc0d332aae94ef7b536555b080f4c7f",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_0dc0d332aae94ef7b536555b080f4c7f",
+        "artifactId": "artifact_b61dcd3d657b4108b1417679c52fd247",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_5104426b320d47be8f3d3a6bab7a90b6",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_5104426b320d47be8f3d3a6bab7a90b6",
+        "artifactId": "artifact_b60e4e71233a4cab8fa74d8384ee9571",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_57175201adde4681b3782ab8a90f7b5e",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_57175201adde4681b3782ab8a90f7b5e",
+        "artifactId": "artifact_77319f64378d4c739ac8b2b28f3f6ea9",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_193f4ccdb7d74a118a5ace35068c8a56",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_193f4ccdb7d74a118a5ace35068c8a56",
+        "artifactId": "artifact_1ae89417b36b450d91c2097ab353a040",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_c9a24fb70ae34daab994ac18b6b38eb7",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_c9a24fb70ae34daab994ac18b6b38eb7",
+        "artifactId": "artifact_eec87ed32a374fcd8d737e67002b5203",
+        "bytes": 1,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_96e4072a5b684bed85f76015b4558b5b",
+        "status": "SUCCEEDED",
+        "pass": true
+      },
+      {
+        "type": "originalFile",
+        "runId": "run_96e4072a5b684bed85f76015b4558b5b",
+        "artifactId": "artifact_3eb93d192dd94bf0aa8a569dfd2ca2c1",
+        "bytes": 127881,
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_16138765adab4df6a11039bb3d1424c6",
+        "status": "FAILED",
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_85bf5cc1225c409eb0fa98f9a29d89c9",
+        "status": "FAILED",
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_8fb7dfbd5c2e45488dad3b0cd39fad2e",
+        "status": "FAILED",
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_6e0679104929498680edb7fcffa5bcb1",
+        "status": "FAILED",
+        "pass": true
+      },
+      {
+        "type": "originalRun",
+        "runId": "run_9a9007626c604d389f27eae78435b809",
+        "status": "FAILED",
+        "pass": true
+      }
+    ],
+    "modelCalls": 0
+  },
+  "lifecycle": {
+    "status": "COMPLETE_WITH_OPTIONAL_CONNECTOR_PENDING",
+    "completedAt": "2026-11-06T10:38:41.714847+00:00",
+    "activeTemporaryProcesses": 0,
+    "reproducibleInputs": "Eight source/resource archives verified and retained on D",
+    "closedReferences": "All acceptance runs terminal; only production runtime/current and rollback retain active references",
+    "zArchive": "PENDING_UNAVAILABLE"
+  }
+}

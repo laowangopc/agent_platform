@@ -1,0 +1,981 @@
+{
+  "schemaVersion": "uap-resource-delivery/v1",
+  "source": "resources/github-20261105/SOURCE-LOCK.json",
+  "sourceLockSha256": "40e72bf94af66727cada7aee1fcce9f734ceefa5447917a752a0c68c52d4ac93",
+  "assets": [
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-frontend-design",
+      "version": "1",
+      "sha256": "95f6ebaf70865b570e7a96effd0aeeafe33f0c39292f0a2906f40fc5df7166b3",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-theme-factory",
+      "version": "1",
+      "sha256": "41f4a46c8a10410863d4f1477de0219e02f4354e158eaba17f24fae7793ea165",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-canvas-design",
+      "version": "1",
+      "sha256": "f3f105362cd4e72232eeea95d835ecff6aa9b80f458c1772739fa7ad7f73d2ba",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-webapp-testing",
+      "version": "1",
+      "sha256": "97f19f4f3d6367a4ab6757139cd18f84180f90b9867d5bbb087ef83b65f9cd9e",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-web-artifacts-builder",
+      "version": "1",
+      "sha256": "db36dd2b67f94f38fb84dfe5bd35ed5a19dd3b2489c591d14e3c6e206981df92",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-mcp-builder",
+      "version": "1",
+      "sha256": "1ed90925553245a0cdad07d0334b2ad011fa377ae2852c78fabbc719496f6c4f",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-audit",
+      "version": "1",
+      "sha256": "cc2640bcaceafca9b85165e75a79dc8fd2590f1aedce62741efd7b39f91f7d3f",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-critique",
+      "version": "1",
+      "sha256": "6c6f709b5b90437edf8a30e364940539c932cd027169b3514e50f1cf388212f8",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-polish",
+      "version": "1",
+      "sha256": "39839f106ef01d0cf6094aa915c3aaab1a425fa95a271ac2ab16fa4a2c8ac2c0",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-typeset",
+      "version": "1",
+      "sha256": "14d383038e13064db5b810622a4f4a6578ca4743dc565fff18fe113da2483408",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-layout",
+      "version": "1",
+      "sha256": "518f8b66e780993f5d7a403b291752af22d46a9e6066fb7ad841e9f3b2145357",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-colorize",
+      "version": "1",
+      "sha256": "6280f9e2961c535883cb6a127bd03c0caff79ad8938548bddd5ff9b07721977a",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-animate",
+      "version": "1",
+      "sha256": "d1b6bc15b5964d3c2534e11831acf3225017fc17077081071fdfbdc0081ec5b2",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-harden",
+      "version": "1",
+      "sha256": "9e42f3f535d2d69fe2167b10ddc990f4731168652bf88e14dec96f2b242ca8ad",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-onboard",
+      "version": "1",
+      "sha256": "adbf8f05beb915604fff9c3e1cda86d27d09c0b7b2096f48bd49d4fe3ca1f13e",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-adapt",
+      "version": "1",
+      "sha256": "c9059c747a20fb81aa6bbb9b885143894c350c89206479cc0fd1b1248655b9fb",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-craft-floor",
+      "version": "1",
+      "sha256": "ca33dcde4901a676a4c861299edf23e842db6e3c676703b155b25b663ecd87e2",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-uiux-design-selection",
+      "version": "1",
+      "sha256": "1c0a234ca3bb3075b439eb80a083e8c518a2a18a36a073b0cd6751de43a75433",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-taste-interface-design",
+      "version": "1",
+      "sha256": "ae452e87c74b16afd9bf14c0738332295e43c9966b5be3e75b3a187244b98e79",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-arctic-frost",
+      "version": "1",
+      "sha256": "4a05d88fcdffb9c0730c2fc0e400d1d957bf22717fbc09605c219d8515f2848d",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-botanical-garden",
+      "version": "1",
+      "sha256": "5668222c664298f8a2a5e23c244d415262d80db1cce612a70c1ff1e1a5b5458f",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-desert-rose",
+      "version": "1",
+      "sha256": "f2d9d18ea8933823bb8d9e8372e3967668cd13d8a1a0641c3e205fdaf38f4e5f",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-forest-canopy",
+      "version": "1",
+      "sha256": "6f3c0957d7e2b860720056691892c4520da0114b6568f46193b6e09e58736266",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-golden-hour",
+      "version": "1",
+      "sha256": "f0231ef1f3ad1d018f037668dad5616f2e5f0ce57fb67dbf46bdb569c7d1f736",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-midnight-galaxy",
+      "version": "1",
+      "sha256": "cd0575f050d8ac8c823664b3e4b2bd2f5e82eacfb1442da667b6309b6be56c07",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-modern-minimalist",
+      "version": "1",
+      "sha256": "26f4fbdf57a62b2768bec405ba2509c1cf9725b779069374b5af762770048b6a",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-ocean-depths",
+      "version": "1",
+      "sha256": "4acc77ec9a8c25d5b77aa18796b84e110b2362ecadde8819ab366e69cdc49df6",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-sunset-boulevard",
+      "version": "1",
+      "sha256": "8b177f77f4d49d527bc0a7c5602abd526621cf9ba74548798391e79704fb01a5",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-tech-innovation",
+      "version": "1",
+      "sha256": "d87e77001c8d437fba36e13f99bafa336c00a9de7fef3e03efc246dba894797b",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-blue",
+      "version": "1",
+      "sha256": "dface7a1c34507e8b2d06a692694549dc5c51144fc07277f8c3406aa9e6fe6a2",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-jade",
+      "version": "1",
+      "sha256": "87824009d958392d051f642429ee07cee8f7fe7a69b01799e242c3af30d75535",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-ocean-depths",
+      "version": "1",
+      "sha256": "604e5baf38f70c7b716bf6c5156f722239880fe41a69567ddb07b0092f04bed3",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-forest-canopy",
+      "version": "1",
+      "sha256": "b3d34fdf718307cd31ae477cf1aacd2a794e0dfd32f30f66c93c60d854527d91",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-modern-minimalist",
+      "version": "1",
+      "sha256": "cc6fbd2146216fa2c4b7143cf1045c0a862542b99f161bd5cec1777df8d9d05d",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-tech-innovation",
+      "version": "1",
+      "sha256": "b5c0bfe6e4363ba60d6ea347a45efda54a6b5152b9b211bd671864c4fdb31420",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-shadcn-slate",
+      "version": "1",
+      "sha256": "d2994dcef94f99f646ddec6f831c81366f1012cd9704aa5bf4f319bc4fe0d8f3",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-openprops-indigo",
+      "version": "1",
+      "sha256": "5a6a143a6950d6f44ac940ac75c2713f857e4dfd987efc652651d872ce710d0e",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-ant-enterprise",
+      "version": "1",
+      "sha256": "38ab86c8abd012370c1c25dbc580c026ef8d2c0474b79d28f24f4941580c1551",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-charts",
+      "version": "1",
+      "sha256": "fb89228200bd844a79b542aeab03c6ec7346de7efa6caf19017cb661f0853219",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-colors",
+      "version": "1",
+      "sha256": "4b4ca98a2d6de86fccb2383d2fe068e6075023c6aa192ef763fb3b626e73190e",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-landing",
+      "version": "1",
+      "sha256": "4e58aa0d3d4653119c5d2af0e9bf0360bf009ea04e872d08d94a7c2d9b671f07",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-products",
+      "version": "1",
+      "sha256": "c978d8c2d0d1a31ee9dd2856944471445f5ce56b39f3436cf948c7998a8e7de1",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-styles",
+      "version": "1",
+      "sha256": "717c3e0e1d8c680e63204ce6db664844dee9bb8d3f3f06ee1b50ba38456e9066",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-typography",
+      "version": "1",
+      "sha256": "4f391fefd40e6623379d5b8b0debfdad6bae1568e0f007db1c85db620388c6e5",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-ui-reasoning",
+      "version": "1",
+      "sha256": "3bdf4fbc0737a5ce512ca8a2528a96673ff294b7e8ef3c265245a77e50e35cc5",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "gh-design-knowledge-ux-guidelines",
+      "version": "1",
+      "sha256": "3a015d78ed325813e74486165a2e3e36657331879c2e3fa49aa6ed8186c6a2ee",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE",
+          "VIDEO"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    }
+  ],
+  "counts": {
+    "adaptedSkills": 19,
+    "crossMediaGuidance": 10,
+    "webThemes": 9,
+    "knowledgeTables": 8,
+    "knowledgeRows": 916
+  },
+  "evidenceBoundary": "Imported definitions are not automatic execution evidence; see fixed run evidence for actual use"
+}

@@ -31,11 +31,15 @@ def origin(value):
 
 def validate_profile(config):
     allowed = {'name', 'displayName', 'description', 'status', 'internalOrigins', 'externalOrigins', 'proxyUrl',
-               'proxyCredentialRef', 'caFile', 'caRef', 'routePolicy', 'differences'}
+               'proxyCredentialRef', 'caFile', 'caRef', 'routePolicy', 'differences', 'directAuthorizationRef'}
     if not isinstance(config, dict) or set(config) - allowed:
         raise MVPError('NETWORK_PROFILE_INVALID', '网络策略包含未支持字段。')
-    if config.get('routePolicy', 'proxy-required-external') != 'proxy-required-external':
-        raise MVPError('NETWORK_PROFILE_INVALID', '外部网络仅支持明确代理，不允许自动直连回退。')
+    policy=config.get('routePolicy', 'proxy-required-external')
+    if policy not in {'proxy-required-external','explicit-direct-allowlist'}:
+        raise MVPError('NETWORK_PROFILE_INVALID', '外部网络须使用登记代理或经明确授权的直连白名单。')
+    if policy == 'explicit-direct-allowlist' and (not isinstance(config.get('directAuthorizationRef'),str) or
+            not config['directAuthorizationRef'].strip() or config.get('proxyUrl') or config.get('proxyCredentialRef')):
+        raise MVPError('NETWORK_DIRECT_AUTHORIZATION_REQUIRED', '显式直连须保存管理员登记的用户授权依据，且不能配置代理回退。')
     groups = []
     for key in ('internalOrigins', 'externalOrigins'):
         values = config.get(key, [])
@@ -47,6 +51,8 @@ def validate_profile(config):
             if parsed.path not in {'', '/'} or parsed.query or parsed.fragment:
                 raise MVPError('NETWORK_PROFILE_INVALID', '网络来源只允许协议、主机和端口。')
             normalized.add(origin(value))
+            if key=='externalOrigins' and policy=='explicit-direct-allowlist' and parsed.scheme!='https':
+                raise MVPError('NETWORK_PROFILE_INVALID','外网显式直连仅开放已登记的HTTPS来源。')
         if len(values) != len(normalized):
             raise MVPError('NETWORK_PROFILE_INVALID', '网络来源不能重复。')
         groups.append(normalized)
@@ -142,16 +148,19 @@ def resolve_route(store, binding, config, target):
     destination = origin(target)
     direct = destination in {origin(v) for v in config.get('internalOrigins', [])}
     external = destination in {origin(v) for v in config.get('externalOrigins', [])}
+    authorized_direct = external and config.get('routePolicy')=='explicit-direct-allowlist'
     evidence = {'networkProfileRef': {'id': profile['id'], 'version': profile['version'], 'digest': profile['digest']},
-                'destinationRef': target, 'routeMode': 'DIRECT_INTERNAL' if direct else 'PROXY',
+                'destinationRef': target, 'routeMode': 'DIRECT_INTERNAL' if direct else 'DIRECT_EXTERNAL_AUTHORIZED' if authorized_direct else 'PROXY',
                 'proxyRef': None, 'caRef': config.get('caRef'), 'directFallback': False}
+    if authorized_direct:
+        evidence['directAuthorizationRef']=config['directAuthorizationRef']
     if not direct and not external:
         error = MVPError('NETWORK_TARGET_UNREGISTERED', '该来源未登记到当前网络策略，未发起请求。', 403)
         error.details = {**evidence, 'transportStage': 'ROUTE_POLICY'}
         raise error
     proxy = None
     secret = None
-    if external:
+    if external and not authorized_direct:
         proxy = config.get('proxyUrl')
         if not proxy:
             error = MVPError('NETWORK_PROXY_REQUIRED', '该外部服务必须经登记代理；代理尚未配置，未发起直连。', 503)

@@ -1,0 +1,113 @@
+{
+  "kind": "design-template",
+  "id": "qingjian-detail",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "清鉴 · 详情",
+    "description": "清鉴 · 详情；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "inputStructure": {
+      "format": "html-css-js-source",
+      "scene": "detail",
+      "files": [
+        "index.html",
+        "assets/tokens.css",
+        "assets/qingjian.css",
+        "assets/qingjian.js",
+        "fixtures.js",
+        "app.js"
+      ]
+    },
+    "placeholders": [
+      "config.id",
+      "config.name",
+      "config.labels",
+      "config.stages"
+    ],
+    "mutableRegions": [
+      "business-config",
+      "authorized-data-adapter"
+    ],
+    "examples": [
+      {
+        "name": "清收",
+        "dataMode": "TEST_ONLY"
+      },
+      {
+        "name": "合同审查",
+        "dataMode": "TEST_ONLY"
+      }
+    ],
+    "builtInDesign": {
+      "id": "qingjian-workbench",
+      "sourceVersion": "1.0.0",
+      "tokenContract": "qingjian-workbench/v1"
+    },
+    "compatibility": {
+      "formats": [
+        "HTML"
+      ],
+      "designSystems": [
+        {
+          "id": "qingjian-workbench",
+          "version": "1"
+        }
+      ],
+      "styleContract": "qingjian-workbench/v1"
+    },
+    "overridePolicy": {
+      "allowed": [
+        "config",
+        "shell",
+        "density"
+      ],
+      "conflicts": "reject"
+    },
+    "resourceBundle": {
+      "id": "qingjian-detail",
+      "version": "1.0.0",
+      "scene": "detail",
+      "tool": "template.qingjian.instantiate"
+    },
+    "sourceVersion": "1.0.0",
+    "libraryFiles": [
+      {
+        "id": "qingjian-source",
+        "name": "qingjian-template-source-v1.0.0.zip",
+        "label": "下载原始模板源码",
+        "sha256": "6a7326e38b29e240c0c1915cd9d7d5aff8ffd918d8799fc7b28b713453331974",
+        "bytes": 1384526
+      },
+      {
+        "id": "qingjian-preview",
+        "name": "qingjian-offline-v1.0.0.html",
+        "label": "下载离线预览",
+        "sha256": "73c4a4fb4431b28dd45e5ba8b33ef7d95e6f361d1cc71d9a173c8cd758425ff4",
+        "bytes": 1886743
+      },
+      {
+        "id": "qingjian-design",
+        "name": "qingjian-design-v1.0.0.md",
+        "label": "查看设计规范",
+        "sha256": "5253cc484e04c4ec08095cd5e6667d29694f271d669b88814c7722d52c22e953",
+        "bytes": 4812
+      }
+    ]
+  }
+}

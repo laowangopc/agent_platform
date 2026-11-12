@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "classification": "REAL_CLOUD_UI_IDENTITY_PREFLIGHT_AND_MANAGED_MODEL_BANK_SCENARIO",
+  "sessionId": "chat-482433361605134a7af0304aa5841b0fde9f",
+  "runIds": [
+    "b3716530-6249-4878-b5b2-f49a550f3c2a",
+    "883e1de5-f625-4826-b32b-d0227c0c242e"
+  ],
+  "posts": 3,
+  "checks": [
+    {
+      "name": "Original explicitly confirmed session recovered without replay",
+      "pass": true
+    },
+    {
+      "name": "Followup without ID continues the confirmed customer",
+      "pass": true
+    },
+    {
+      "name": "Only actual controlled tool and model results shown",
+      "pass": true
+    },
+    {
+      "name": "Customer remains readable on mobile",
+      "pass": true
+    },
+    {
+      "name": "Mobile does not overflow",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "businessApproval": false
+}

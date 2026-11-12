@@ -190,8 +190,18 @@ class OpenGateway:
                 binding = self.engine.resolve_binding(body["agent"])
             except MVPError as exc:
                 raise MVPError("ENGINE_UNAVAILABLE", "智能体执行配置暂不可用，请联系管理员。", 503) from exc
+            if binding.get('reusableAssets'):
+                from .reusable_assets import AssetRegistry
+                for asset in binding['reusableAssets']['assets']:
+                    AssetRegistry.permit(identity,asset['kind'],asset['id'])
+            if binding.get('agent', {}).get('config', {}).get('outputContract'):
+                from .product_output import MAX_QUESTION
+                if len(body['question']) > MAX_QUESTION:
+                    raise MVPError('QUESTION_TOO_LARGE', '产研请求超过 170000 字符，未静默截断或发起模型调用。', 413)
             request = {"agent": body["agent"], "question": body["question"], "conversationId": cid,
                        "submittedConversationId": body.get("conversationId"), "history": history}
+            if binding.get('agent',{}).get('config',{}).get('agentRuntime')=='deepseek-harness':
+                request.update(executionKind='product-harness',businessSystemId=identity['id'],requiredCapability='agent:chat')
             if protocol_ref is not None:
                 request['protocolRef'] = protocol_ref
             run = self.store.create_run(request, binding, identity["id"])
@@ -256,13 +266,11 @@ class OpenGateway:
 
     def response(self, run):
         if run.get('status') == 'CANCELED':
-            return JSONResponse({'code':'RUN_CANCELED', 'message':'运行已取消，已保留此前记录。',
-                'runId':run['runId'], 'taskId':run['taskId'], 'status':'CANCELED',
-                'conversationId':run['request'].get('conversationId'), 'queryURL':self.query_url(run['runId'])}, status_code=409)
+            return JSONResponse({**self.payload(run), 'code':'RUN_CANCELED', 'message':'运行已取消，已保留此前记录。',
+                'queryURL':self.query_url(run['runId'])}, status_code=409)
         if run.get("status") in FAILED:
-            return JSONResponse({"code": "ENGINE_UNAVAILABLE", "message": "本次执行未完成，已保留运行记录，请按运行编号查询详情。",
-                "runId": run["runId"], "taskId": run["taskId"], "status": run["status"],
-                "conversationId": run["request"]["conversationId"], "queryURL": self.query_url(run["runId"])}, status_code=503)
+            return JSONResponse({**self.payload(run), "code": "ENGINE_UNAVAILABLE", "message": "本次执行未完成，已保留运行记录，请按运行编号查询详情。",
+                "queryURL": self.query_url(run["runId"])}, status_code=503)
         payload = self.payload(run)
         if run.get("status") in PENDING:
             payload.update(pending=True, queryURL=self.query_url(run["runId"]),

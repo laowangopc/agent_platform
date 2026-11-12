@@ -1,0 +1,53 @@
+{
+  "kind": "skill",
+  "id": "fde-openspec-validate",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "按需规格检查",
+    "description": "按需规格检查；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "仅在项目显式选择OpenSpec时组织proposal、requirements与tasks，实际运行固定版本CLI验证。当前工具不自动修改业务源码、不合入、不归档。",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "workflow.openspec.validate"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "execute",
+        "instructions": "仅在项目显式选择OpenSpec时组织proposal、requirements与tasks，实际运行固定版本CLI验证。当前工具不自动修改业务源码、不合入、不归档。",
+        "completionCriteria": "实际制作与检查证据、原运行和工件摘要可读"
+      }
+    ],
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

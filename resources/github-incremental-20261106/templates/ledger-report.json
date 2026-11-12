@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "uap-xlsx-report-template/v1",
+  "name": "明细与汇总报表",
+  "style": {
+    "header": "#16324F",
+    "accent": "#2962D9",
+    "currencyFormat": "#,##0.00",
+    "font": "Noto Sans CJK SC"
+  },
+  "sheets": [
+    "明细",
+    "汇总"
+  ],
+  "input": "fixed schema fields and authorized rows",
+  "totals": "explicit aggregateFields only",
+  "rowLimit": 200,
+  "columnLimit": 12,
+  "textPolicy": "literal",
+  "source": "platform-authored bounded template over XlsxWriter API"
+}

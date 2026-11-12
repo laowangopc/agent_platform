@@ -1,0 +1,43 @@
+{
+  "status": "BANK_1_2_0_VERIFIED_LOCAL_ONTOLOGY_ADAPTED",
+  "completed_at": "2026-11-12T11:31:52.674322+08:00",
+  "package": {
+    "path": "wealth_loan-ontology-package-v1.0.2-20261112.zip",
+    "sha256": "8017a7584e0410385d4f4b7a4235cb1edcc72a20f9f14a715229bbe6d317879f",
+    "bytes": 645773,
+    "version": "1.0.2"
+  },
+  "validation": {
+    "local_checks_passed": 88,
+    "failed": 0,
+    "zip_manifest_hashes_verified": true,
+    "cloud_http_requests": 21,
+    "negative_channel_case": "FAIL_AS_EXPECTED",
+    "document_content_hashes_verified": 2,
+    "full_recommendation_evaluated": false,
+    "cloud_tools_modified": false
+  },
+  "source": {
+    "bank_contract": "1.2.0",
+    "entities": 34,
+    "snapshot_revision": 6488,
+    "authorized_customers": [
+      "P3401000002"
+    ],
+    "source_mode": "TEST_ONLY_BANK_RECORDS retained",
+    "previous_package_preserved": true
+  },
+  "files": [
+    {
+      "path": "wealth_loan-ontology-package-v1.0.2-20261112.zip",
+      "sha256": "8017a7584e0410385d4f4b7a4235cb1edcc72a20f9f14a715229bbe6d317879f",
+      "bytes": 645773
+    },
+    {
+      "path": "银行数据更新与本体适配说明.md",
+      "sha256": "c6242a078695ed98c537d12fc227fc11414fa977acb4770dd24bb939bdd6dea7",
+      "bytes": 7256
+    }
+  ],
+  "archive_status": "LOCAL_SAVED_Z_UNAVAILABLE"
+}

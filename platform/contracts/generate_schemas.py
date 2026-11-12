@@ -179,7 +179,24 @@ schemas['DomainPackage']['properties']['rules']['items']['properties']['governan
                                  'items': {'type': 'string',
                                            'pattern': '^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}\\.[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$'}}},
  'additionalProperties': False}
+# Versioned semantic validation views, CQ assertions and technical gate receipts.
+validation_shape=obj({'shapeIri':IRI,'view':{'enum':['asserted','derived']},'expectedFocusNodes':{**arr(IRI),'maxItems':10000},'minimumTargets':{'type':'integer','minimum':0,'maximum':10000},'allowEmpty':BOOL,'scopeReason':{'type':'string','maxLength':4000}},('shapeIri',))
+validation_shape['allOf']=[{'if':{'properties':{'allowEmpty':{'const':True}},'required':['allowEmpty']},'then':{'required':['scopeReason'],'properties':{'scopeReason':{'type':'string','minLength':1,'maxLength':4000}}}}]
+validation_plan=obj({'version':{'const':'1'},'defaultView':{'enum':['asserted','derived'],'default':'derived'},'shapes':{**arr(validation_shape),'maxItems':256}},('version',))
+schemas['SemanticValidationPlan']=validation_plan
+schemas['DomainPackage']['properties']['ontology']['properties']['validationPlan']=validation_plan
+term=obj({'termType':{'enum':['iri','literal','bnode']},'value':STR,'datatype':IRI,'language':STR},('termType','value'))
+query_contract=obj({'id':ID,'file':{'type':'string','pattern':r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.rq$'},'question':STR,'comparison':{'enum':['exact_set','multiset','ordered','numeric_tolerance','ask']},'expectedType':{'enum':['bindings','boolean']},'expectedBindings':arr({'type':'object','additionalProperties':term}),'expectedBoolean':BOOL,'tolerances':{'type':'object','additionalProperties':{'type':'string','pattern':r'^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$'}},'queryView':{'const':'pinned-dataset'},'min_rows':{'type':'integer','minimum':0},'max_rows':{'type':'integer','minimum':0},'required_values':arr(STR),'forbidden_values':arr(STR),'required_columns':arr(STR),'expectations_by_as_of':arr(ANY)},('id','file'),True)
+ontology_properties=schemas['OntologyBundle']['properties']['definition']['properties']
+ontology_properties.update({'asOf':{'type':'string','format':'date'},'validationPlan':validation_plan,'queryContracts':obj({'queries':{**arr(query_contract),'maxItems':256},'prefixes':{'type':'object','additionalProperties':STR},'version':STR,'scope':STR},('queries',),True),'queries':{**arr(query_contract),'maxItems':256}})
+abox_projection=obj({'version':{'const':'1'},'graphs':{**arr(IRI),'uniqueItems':True,'maxItems':128},'includeDefaultGraph':BOOL},('version',))
+schemas['ABoxProjection']=abox_projection
+ontology_properties['projection']={'type':'object','properties':{'abox':abox_projection},'additionalProperties':True}
+schemas['ControlReceipt']=obj({'controlId':STR,'executionStatus':{'enum':['completed','not_run','timeout','incomplete','not_supported','error']},'checkOutcome':{'enum':['pass','fail','not_applicable',None]},'applicability':{'enum':['required','conditional','not_applicable']},'controlResult':{'enum':['pass','fail','not_run','not_applicable']},'reasonCode':STR,'gateDecision':{'enum':['eligible','blocked']},'executionEvidenceRef':{'type':['string','null']},'applicabilityEvidenceRef':{'type':['string','null']},'bindingDigest':STR},('controlId','executionStatus','checkOutcome','applicability','controlResult','reasonCode','gateDecision'),True)
+import argparse
+_parser=argparse.ArgumentParser();_parser.add_argument('--only',nargs='*');_args=_parser.parse_args()
 for name,schema in schemas.items():
+    if _args.only is not None and name not in _args.only:continue
     schema={'$schema':'https://json-schema.org/draft/2020-12/schema','$id':BASE+name+'.schema.json','title':name,**schema}
     (ROOT/(name+'.schema.json')).write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'schemas':list(schemas),'schemaVersion':'2020-12','operation':'generation-only'}))

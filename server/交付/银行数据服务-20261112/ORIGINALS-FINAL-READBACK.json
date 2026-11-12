@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "runId": "b9b1d04f-e462-49ba-84ed-8f52a479bd5f",
+      "originalResponseUnchanged": true,
+      "artifactId": "e181ccdf-16ce-4253-a280-f339d0a7cf80",
+      "evidenceUnchanged": true,
+      "newModelCalls": 0
+    },
+    {
+      "runId": "38c1a047-2807-4423-a7d8-d200bdab6f69",
+      "originalResponseUnchanged": true,
+      "artifactId": "fbf5da71-fff0-435f-9f6b-d656bcbac167",
+      "evidenceUnchanged": true,
+      "newModelCalls": 0
+    },
+    {
+      "runId": "d5de0fcf-0fed-408d-8d84-de7d7e5c2b7f",
+      "originalResponseUnchanged": true,
+      "artifactId": "ae720d71-d725-4f1d-8899-bf60a55f0460",
+      "evidenceUnchanged": true,
+      "newModelCalls": 0
+    },
+    {
+      "runId": "fa862749-6412-4aba-ab27-3d7f2a543fa1",
+      "originalResponseUnchanged": true,
+      "artifactId": "8c92288c-8539-408b-96d7-819b00f3b4c1",
+      "evidenceUnchanged": true,
+      "newModelCalls": 0
+    }
+  ]
+}

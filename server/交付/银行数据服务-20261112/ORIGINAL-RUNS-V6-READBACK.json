@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "kind": "deterministic-loan",
+      "runId": "c361e0d3-d97f-4de6-b1c0-bf45dbe02e06",
+      "status": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "originalArtifactUnchanged": true,
+      "evidenceCanonicalSha256": "f423e8ce3e6e8b2668de608adb1144f0397c4a73892415123d7b325eb4d110f2"
+    },
+    {
+      "kind": "deterministic-wealth",
+      "runId": "f4f63102-175b-4b9f-bb2c-06f32d1aede1",
+      "status": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "originalArtifactUnchanged": true,
+      "evidenceCanonicalSha256": "3edfa172eb3be341c23699c474677b89f2be0f78ee5b1522dba313f13dde62d4"
+    },
+    {
+      "kind": "model-loan",
+      "runId": "9e74e529-e2c8-47cf-b0c6-c0f588c85707",
+      "status": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "originalArtifactUnchanged": true,
+      "evidenceCanonicalSha256": "128f32d4e131d4ea4be521264bf9ebb3976d8e97c7bc8337fe1bc202b804c954"
+    },
+    {
+      "kind": "model-wealth",
+      "runId": "bc0991c5-43ba-4268-bd76-a3640d48bd3d",
+      "status": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "originalArtifactUnchanged": true,
+      "evidenceCanonicalSha256": "bf704843bdcb3d400b32d068b7e022dc0022025c4921a3704314785dc76c2fa8"
+    }
+  ],
+  "newPaidModelCalls": 0
+}

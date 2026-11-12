@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CLOUD_ZIP_FULL_READBACK",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/bank-session-stability-20261112/mobile-bank-session-stability-20261112.zip",
+  "sha256": "65d9343b4afdf82c5cc3681ebd62f4cf8508c137f6613d6eb303446e2a513683",
+  "bytes": 3525754,
+  "zipEntries": 58,
+  "manifestFilesVerified": 57,
+  "credentialsIncluded": false,
+  "databasesIncluded": false,
+  "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行会话稳定性修复-20261112\\手机银行会话稳定性修复-20261112.zip"
+}

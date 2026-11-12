@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PLATFORM_MULTI_CUSTOMER_QUERY_DEPLOYED_SOURCE_AUTHORIZATION_PENDING\", \"source\": \"/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1\", \"operator\": \"usr-f5ff5083-eb44-4659-8e9e-6792c0636731\", \"platformCustomerCount\": 22, \"sourceConfirmedCustomerCount\": 1, \"sourceConfirmedCustomerIds\": [\"P3401000002\"], \"noSourcePermissionBypass\": true, \"credentialsUnchanged\": true, \"otherApplicationGrantsPreserved\": true, \"workerRestarted\": false, \"apiGatewayRestarted\": false, \"studioUntouched\": true, \"override\": \"/etc/systemd/system/yitong-uap-full-core.service.d/zzzzzzzzzzzzzzzzzzzz-bank-all-customers-main.conf\", \"backup\": \"/opt/yitong-uap/full/shared/private/bank-all-customers-before-20261112\", \"coreJarSha256\": \"9a1651fb3b569782b2f8f300654de866b8891391567d94a6f77d14f9bcba9c27\", \"coreTests\": 357}\n",
+  "stderr": ""
+}

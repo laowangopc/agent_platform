@@ -1,0 +1,160 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T13:20:52.215709+00:00",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261107-create-wizard-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T131535030020Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T124457445383Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T131757Z",
+  "changes": [
+    "Ordered four-step creation with real required fields on step one",
+    "Per-step validation and revisiting completed steps",
+    "Review before the sole final create action",
+    "Controlled source review, conditional required choices and single submission"
+  ],
+  "frontendTests": 126,
+  "localBrowserChecks": 45,
+  "stagedBrowserChecks": 45,
+  "liveBrowserChecks": 45,
+  "actualReadonlyChecks": 14,
+  "verificationScope": "Actual authentication and real GETs; unsaved browser drafts plus explicit 409/success create fixtures; no real cloud database writes or model calls",
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "strictTlsChecks": 3,
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "browserOnlyCreateAttempts": 2,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T131535030020Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "changedFiles": [
+      "SOURCE-REVISION.json",
+      "docs/source-revisions/20261107-field-hierarchy-v1.json",
+      "platform/studio/DESIGN.md",
+      "platform/studio/scripts/package_wizard_model.test.cjs",
+      "platform/studio/src/App.tsx",
+      "platform/studio/src/FormWizard.tsx",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/PackageCreateModal.tsx",
+      "platform/studio/src/PackageDraftForm.tsx",
+      "platform/studio/src/experience-system.css",
+      "platform/studio/src/packageWizardModel.ts"
+    ],
+    "priorReleaseFinalizationMetadata": [
+      "AGENTS.md",
+      "server/FIELD-HIERARCHY-DELIVERY.json",
+      "server/表单分区与填写项编辑-20261107.md"
+    ],
+    "protectedBackendIdentityFiles": 325,
+    "backendIdentityUnchanged": true,
+    "refreshAndSchemaEditorUnchanged": true,
+    "dependencyLockUnchanged": true,
+    "removedFiles": 0
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/create-wizard-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/create-wizard-20261107/3851737ec1269466",
+    "package": "/opt/yitong-uap/full/shared/deliveries/create-wizard-20261107/evidence-3851737ec12694661f9a6e595ad313bea9eb8c8dcb0c98b2d7c516e4b8345be2.zip",
+    "packageSha256": "3851737ec12694661f9a6e595ad313bea9eb8c8dcb0c98b2d7c516e4b8345be2",
+    "packageBytes": 17603921,
+    "filesVerified": 81
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-分步创建与必填校验",
+    "packageSha256": "3851737ec12694661f9a6e595ad313bea9eb8c8dcb0c98b2d7c516e4b8345be2",
+    "filesVerifiedInsidePackage": 81,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-分步创建与必填校验\\create-wizard-evidence.zip",
+        "bytes": 17603921,
+        "sha256": "3851737ec12694661f9a6e595ad313bea9eb8c8dcb0c98b2d7c516e4b8345be2",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-分步创建与必填校验\\HANDOFF.md",
+        "bytes": 5453,
+        "sha256": "f3b8cef24fafba251ec9bba5dce7f6529c866d3153128b03d6510fcb86beccdc",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-分步创建与必填校验\\EVIDENCE-MANIFEST.json",
+        "bytes": 13283,
+        "sha256": "9587415d666c029f02691c5255c191bbfb7f2901ba9c5556bdd9e1b36a43444a",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-分步创建与必填校验\\live-basic.png",
+        "bytes": 22589,
+        "sha256": "c21532ec72e747e9b2874fcb23741878e507950758b90e8114128f047541f2ad",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\分步创建与必填校验-20261107.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\create-wizard-20261107",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 55205804,
+    "localDFreeBytes": 128460832768,
+    "sourceReleaseBytes": 300634043,
+    "supersededBackupOperations": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T120929Z",
+        "sha256": "a2dd92c6ef37e05f735319990b5cbf5a58cb5e8863f3aedd225a173fc482ea6c",
+        "bytes": 1369,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-07T12:09:29",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "cleanup": "Current source, dist, necessary rollback, original failures and screenshots retained; one unreferenced superseded static-mount snapshot removed after verification"
+  },
+  "notExecuted": [
+    "Real successful cloud database write or model execution",
+    "Firefox/Safari",
+    "All historical imported packages",
+    "Production business acceptance"
+  ],
+  "knownWarnings": [
+    "Existing bundle-size warning",
+    "Existing dependency audit warning; lockfile unchanged"
+  ],
+  "failuresPreserved": [
+    "Input-capture error clearing restored an old controlled value on the first correction; fixed and diagnostics preserved. Select-scope and existing translated 409 error expectations corrected against actual DOM."
+  ]
+}

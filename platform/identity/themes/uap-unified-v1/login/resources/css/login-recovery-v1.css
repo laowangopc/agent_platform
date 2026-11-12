@@ -1,0 +1,4 @@
+.uap-auth-panel .uap-login-return{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;margin-top:24px;background:var(--uap-blue);border:1px solid var(--uap-blue);border-radius:7px;color:#fff;font-size:14px;text-decoration:none}
+.uap-auth-panel .uap-login-return:hover{background:#184ed2;color:#fff;text-decoration:none}
+.uap-auth-panel .uap-login-return:focus-visible{outline:3px solid #245ee740;outline-offset:3px}
+.uap-auth-panel #uap-login-recovery-status{line-height:1.8;color:var(--uap-muted);font-size:13px}

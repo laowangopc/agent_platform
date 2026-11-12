@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "baselineStableIds": 116,
+  "baselineVersions": 188,
+  "priorSurveyRepos": 48,
+  "newSurveyRepos": 18,
+  "assets": [
+    {
+      "kind": "skill",
+      "id": "ghx-tabular-validation",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "按字段类型、必填、范围、唯一性与主键检查结构化数据；错误原样记录。",
+      "upstreamPackageReused": false
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-xlsx-report",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "依据已授权结构化数据制作明细与汇总，独立回读并整份渲染。",
+      "upstreamPackageReused": true
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-static-accessibility",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "对提供的静态HTML/CSS运行axe-core及Chromium，保留问题节点与三方规则结果。",
+      "upstreamPackageReused": false
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-llm-evaluation-cases",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "把任务要求拆成输入变量、明确断言、反例和证据；不自动安装或调用评测供应商。",
+      "upstreamPackageReused": false
+    },
+    {
+      "kind": "design-template",
+      "id": "ghx-xlsx-ledger",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "可填入授权数据的明细、指定数值汇总和可选图表底稿；不是完整业务应用模板。",
+      "upstreamPackageReused": true
+    },
+    {
+      "kind": "knowledge",
+      "id": "ghx-tabular-contract-reference",
+      "decision": "NEW_COMPLEMENTARY_CAPABILITY",
+      "existingStableId": false,
+      "exactContentDuplicate": false,
+      "difference": "数据资源、字段约束、主键和版本摘要的参考术语，不替代业务口径。",
+      "upstreamPackageReused": false
+    }
+  ],
+  "upgradeCandidates": [],
+  "existingAssetsChanged": false,
+  "today48ResourcesReimported": false
+}

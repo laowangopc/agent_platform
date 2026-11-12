@@ -1,0 +1,41 @@
+{
+  "status": "PASS_HISTORICAL_RUN_READBACK",
+  "runs": [
+    {
+      "runId": "e0f29447-1531-498d-bd82-adf8a3d675ae",
+      "status": "PARTIAL",
+      "state": "NEED_DATA",
+      "artifactId": "59bd51fb-3818-4bf6-8b26-5b9a7e7df42b",
+      "packageVersion": "1.1.1",
+      "sourceBundle": "wealth-loan@1.0.2",
+      "stillQueryable": true
+    },
+    {
+      "runId": "03e1ca0f-3da0-4aaf-b7cc-481ef754fae4",
+      "status": "PARTIAL",
+      "state": "NEED_DATA",
+      "artifactId": "47a64089-a79b-42f9-b2eb-9a0c8fd3ce2d",
+      "packageVersion": "1.1.1",
+      "sourceBundle": "wealth-loan@1.0.2",
+      "stillQueryable": true
+    },
+    {
+      "runId": "c35271a7-2b0e-46a0-bf1d-a295bb6261be",
+      "status": "COMPLETED",
+      "state": "RECOMMENDED",
+      "artifactId": "7a243e84-d3e9-465b-b057-2d4d7d8c6498",
+      "packageVersion": "1.1.1",
+      "sourceBundle": "wealth-loan@1.0.2",
+      "stillQueryable": true
+    },
+    {
+      "runId": "26de8213-ae54-43ee-a29c-d4b2a0cf12da",
+      "status": "FAILED",
+      "state": "FAILED",
+      "artifactId": "",
+      "packageVersion": "1.2.0",
+      "sourceBundle": null,
+      "stillQueryable": true
+    }
+  ]
+}

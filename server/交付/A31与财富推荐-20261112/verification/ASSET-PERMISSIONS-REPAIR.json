@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS_SERVICE_IDENTITY_ASSET_READ\", \"ownedRoot\": \"/opt/yitong-uap/full/resources/wealth-loan-a31-closure-20261112\", \"files\": 107, \"mode\": \"root owner with read-only platform service group; no world-read\", \"workerRestartNeeded\": false}\n",
+  "stderr": ""
+}

@@ -51,6 +51,8 @@ public final class SemanticServer implements AutoCloseable {
                 case "/snapshot" -> snapshot(request);
                 case "/query" -> query(request);
                 case "/entails" -> entails(request);
+                case "/reason" -> reasoning(request);
+                case "/reason/vocabulary" -> reasoningVocabulary(request);
                 case "/decide" -> run("decide", request);
                 case "/rules/validate" -> run("rules-validate", request);
                 case "/ontology/compile" -> run("ontology-compile", request);
@@ -78,6 +80,8 @@ public final class SemanticServer implements AutoCloseable {
         return runner.call(work);
     }
     private Map<String, Object> snapshot(Map<String, Object> request) throws Exception {
+        try { ReasoningEngine.verifySources(request); }
+        catch(IllegalArgumentException invalid) { throw new ServiceException(422,"SOURCE_DOCUMENT_INVALID","Pinned source identity, size or digest is invalid"); }
         String id = Json.string(request, "id");
         String digest = SnapshotStore.inputDigest(request);
         Map<String, Object> existing = snapshots.existing(id, digest);
@@ -86,7 +90,7 @@ public final class SemanticServer implements AutoCloseable {
         Map<String, Object> stored = new LinkedHashMap<>();
         stored.put("id", id); stored.put("digest", digest); stored.put("createdAt", Instant.now().toString());
         stored.put("turtle", Json.string(request, "turtle")); stored.put("shapes", Json.string(request, "shapes"));
-        for(String key:List.of("datasetTrig","objectTurtle","validationProfile","resolvedOntologyManifest","queries","projection","asOf"))if(request.containsKey(key))stored.put(key,request.get(key));
+        for(String key:List.of("datasetTrig","objectTurtle","validationProfile","resolvedOntologyManifest","queries","projection","asOf","sourceDocuments","validationPlan","aboxManifest"))if(request.containsKey(key))stored.put(key,request.get(key));
         stored.put("derivedTurtle", validation.remove("derivedTurtle"));
         stored.put("assertedCount", validation.get("assertedCount")); stored.put("derivedCount", validation.get("derivedCount"));
         stored.put("consistent", validation.get("consistent")); stored.put("validation", validation); stored.put("engine", Json.engines());
@@ -104,6 +108,31 @@ public final class SemanticServer implements AutoCloseable {
         var stored=snapshots.get(Json.string(request,"id"));if(!SnapshotStore.fullyVerified(stored))throw new ServiceException(409,"SNAPSHOT_LEGACY_REBUILD_REQUIRED","Rebuild legacy snapshot before reasoning");
         var work=new LinkedHashMap<>(request);work.put("turtle",stored.get("turtle"));
         try{return run(operation,work);}catch(WorkerRunner.EngineTimeout e){return EngineWorker.answer(null,"TIMEOUT","Reasoner budget expired; no logical truth is returned",request);}
+    }
+    private Map<String,Object> reasoning(Map<String,Object> request)throws Exception {
+        var stored=snapshots.get(Json.string(request,"id"));
+        if(!SnapshotStore.fullyVerified(stored))throw new ServiceException(409,"SNAPSHOT_LEGACY_REBUILD_REQUIRED","Rebuild legacy snapshot before evidence reasoning");
+        var work=new LinkedHashMap<>(request);
+        work.put("turtle",stored.get("turtle"));
+        work.put("sourceDocuments",stored.getOrDefault("sourceDocuments",List.of()));
+        work.put("resolvedOntologyManifest",stored.getOrDefault("resolvedOntologyManifest",List.of()));
+        Map<String,Object> result;
+        try { result=new LinkedHashMap<>(run("reason",work)); }
+        catch(WorkerRunner.EngineTimeout e) {
+            result=new LinkedHashMap<>(EngineWorker.answer(null,"TIMEOUT","Reasoner budget expired; no logical truth is returned",request));
+            result.put("protocolVersion",ReasoningEngine.PROTOCOL);
+            result.put("proofTreeAvailable",false);
+            result.put("explanation",Map.of("status","TIMEOUT","justifications",List.of()));
+        }
+        result.put("snapshotIntegrity",SnapshotStore.integrity(stored));
+        result.put("semanticSnapshotDigest",stored.get("snapshotDigest"));
+        var validation=OntologyEngine.map(stored.get("validation"));boolean current=ValidationViews.VERSION.equals(validation.get("validationProfileVersion"));boolean ready=current&&"READY".equals(stored.get("status"))&&Boolean.TRUE.equals(validation.get("valid"));
+        result.put("snapshotStatus",stored.get("status"));result.put("inputQuality",current?(ready?"VERIFIED":"INVALID"):"LEGACY_NOT_REASSESSED");result.put("diagnosticOnly",!ready);result.put("businessAction",null);result.put("purpose",ready?"controlled_read_evidence":"diagnostic");
+        return result;
+    }
+    private Map<String,Object> reasoningVocabulary(Map<String,Object> request)throws Exception {
+        var stored=snapshots.get(Json.string(request,"id"));if(!SnapshotStore.fullyVerified(stored))throw new ServiceException(409,"SNAPSHOT_LEGACY_REBUILD_REQUIRED","Rebuild legacy snapshot before reasoning vocabulary queries");
+        return run("reason-vocabulary",Map.of("id",stored.get("id"),"turtle",stored.get("turtle"),"search",Json.string(request,"search")));
     }
     private Map<String, Object> query(Map<String, Object> request) throws Exception {
         Map<String, Object> snapshot = snapshots.get(Json.string(request, "id"));

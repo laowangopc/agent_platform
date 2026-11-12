@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "classification": "TEST_ONLY_UI_FIXTURES_ON_CANDIDATE_SOURCE_WITH_REAL_CLOUD_LOGIN",
+  "modelCalls": 0,
+  "bankCalls": 0,
+  "checks": [
+    {
+      "name": "Agent cards available",
+      "pass": true
+    },
+    {
+      "name": "Missing inputs preserved",
+      "pass": true
+    },
+    {
+      "name": "Followup and independent rule statuses visible",
+      "pass": true
+    },
+    {
+      "name": "Desktop no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Original conversation restored",
+      "pass": true
+    },
+    {
+      "name": "Mobile process drawer available",
+      "pass": true
+    },
+    {
+      "name": "Mobile no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

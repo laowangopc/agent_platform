@@ -1,0 +1,64 @@
+{
+  "id": "bank-data-read-tools",
+  "version": "1.2.0",
+  "contractVersion": "1.2.0",
+  "recordedAt": "2026-11-12T03:24:44.998235+00:00",
+  "sourceOpenApiSha256": "ffe1e192bb5acc26f59a70e2eb1087ef7ff5ce2005ada42d79904838e6e42f29",
+  "operationCount": 79,
+  "runtimeRefs": [
+    {
+      "path": "platform/worker/uap_worker/bank_data.py",
+      "sha256": "61f117c465e71364d3b91e4743bb2473aa0c8dc432146e29a0e3aeea1cecd1a2",
+      "bytes": 14637
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_recommendation.py",
+      "sha256": "73a31fcd477ddff162a9f488cd8d68dd4913557458667777255a64b75512ce74",
+      "bytes": 23432
+    },
+    {
+      "path": "resources/wealth-loan-runtime-20261112/model.json",
+      "sha256": "c6414901d1ea58490125c2609d90d0d233c87e1bb5cbd20b394bd0c7659e797d",
+      "bytes": 271916
+    },
+    {
+      "path": "resources/wealth-loan-runtime-20261112/package.json",
+      "sha256": "1d80fb6fd221e975db29c91be93e762d7725ef5fd6a73dd3a3e54c5d5c216e2b",
+      "bytes": 2981
+    }
+  ],
+  "files": [
+    {
+      "path": "build.py",
+      "sha256": "ec8d5ab067081ede49a05f3db0c11957ffe331c6baf56af1d6e1038cba40da82",
+      "bytes": 4096
+    },
+    {
+      "path": "catalog.json",
+      "sha256": "df9990ef247417e7d63a1c90fba1cdd5c410493e3b586b5d249b0619e3272130",
+      "bytes": 12049
+    },
+    {
+      "path": "operations.json",
+      "sha256": "7f67d1a3d4789599a5eaec7916297d4ce52a0d86a3982afbda2403de5f4b37af",
+      "bytes": 1053928
+    },
+    {
+      "path": "README.md",
+      "sha256": "1578825ac8bdb1b83bd91b0f77a7540e4b4afdf73ec74d1aa32f9df745abe86d",
+      "bytes": 2473
+    },
+    {
+      "path": "sources/bank-data.openapi.json",
+      "sha256": "ffe1e192bb5acc26f59a70e2eb1087ef7ff5ce2005ada42d79904838e6e42f29",
+      "bytes": 536490
+    },
+    {
+      "path": "tool-definitions.json",
+      "sha256": "f225057db826f3d4a0e7f1301e62fc124ff380f1c587178d8c3c13ff01bf833b",
+      "bytes": 1918212
+    }
+  ],
+  "credentialsIncluded": false,
+  "businessAcceptance": false
+}

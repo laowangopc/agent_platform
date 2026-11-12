@@ -1,0 +1,1167 @@
+{
+  "revisionId": "20261107-form-focus-v1",
+  "recordedAt": "2026-11-07T12:06:35.876021+00:00",
+  "basedOnSourceSha256": "e10b74b2f74d00da854036ed465a325f3a39f24b6a8b9ca8ceefbf5554d18389",
+  "previousRevision": {
+    "path": "docs/source-revisions/20261107-page-refresh-v1.json",
+    "sha256": "b2dbcba9d6f566b23b009d642dcb37ea16b2d95d99851fe467cd7805e4256c67"
+  },
+  "changes": [
+    {
+      "path": "collaboration/capability-runner.mjs",
+      "bytes": 5855,
+      "sha256": "0373244f487b0974692cd23487b8d14da9e89a24955dfedc49db3042c5fecd9a",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "collaboration/controlled-capabilities.mjs",
+      "bytes": 2790,
+      "sha256": "9b46b0757fb76a0aea9d546f59162134164b4f3b835fbc5ad708b5efbc86c239",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "collaboration/host.mjs",
+      "bytes": 6084,
+      "sha256": "9b0f8a40577648eb5f6a864898fee1b109754cf0997039b930ca1235dd8dc5ba",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "collaboration/team-runtime.mjs",
+      "bytes": 26394,
+      "sha256": "17050a373acb7f174d293b74c4ced15d0b4eba6ecd24e7aaac5a8fb215394e0c",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollaborationController.java",
+      "bytes": 3885,
+      "sha256": "f3e70eac548047c1ea064a4c7cd466637239045fcde63c12239b707f51711d25",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollaborationService.java",
+      "bytes": 21711,
+      "sha256": "220b27fb6ff5e817f0be6a99b894c8167cca95010bc8220799d9eb00d6756f9c",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollectionPageController.java",
+      "bytes": 693,
+      "sha256": "3a2d2cd68a4c5a041f50e1565011660e094e216218b013c3e47caf878b5c50d3",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollectionPageService.java",
+      "bytes": 15503,
+      "sha256": "325904bb2d6afcdd6255a30cf27e80dc7c2d4efbf31e95efde6177edcfb6d5ec",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/HistoryRetentionController.java",
+      "bytes": 1198,
+      "sha256": "e55d11b3bee34582438311a46e8410e3b69c0bc3c783c2a9753a8d030dc457d5",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/HistoryRetentionService.java",
+      "bytes": 11983,
+      "sha256": "7c96a73620f678f7d873e1bb3649d2406d9179c509d6e513a3f702a92e4cc2a5",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 52149,
+      "sha256": "f0e1c94d45a115ea8288ca0d2f5614066005710945d9765a37f13adc603f7d93",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/SecurityConfiguration.java",
+      "bytes": 10719,
+      "sha256": "2b5b58140b376f22909173a895d380fdbe7474759cbd7059786163a5eb34cb09",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/WorkbenchPaths.java",
+      "bytes": 1230,
+      "sha256": "d9e7651d6a493f1b7819354f9c1663aa113f709db78e24ceea56a27e5802f1ec",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "core/src/main/resources/db/migration/V26__project_collaboration.sql",
+      "bytes": 1547,
+      "sha256": "3b176bfa25e1ea254436e1921cd1ecbe18c2571244a03353bf9362af459c1b63",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/resources/db/migration/V27__data_history_retention.sql",
+      "bytes": 1283,
+      "sha256": "8bd7bc4241301ca077e377505ce1e3ac6051200ef48cb3da21498133fbc32aca",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/test/java/io/uap/core/CollaborationIntegrationTest.java",
+      "bytes": 5780,
+      "sha256": "faf3d5c189ff0fd81bb33cd55e24ebbf514d00089d0fc5dd9dcafcd9fe161d1e",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/test/java/io/uap/core/DataScaleIntegrationTest.java",
+      "bytes": 10626,
+      "sha256": "363fe757cbc2eab5dc2619098a78f36c36a082fee482b1a7a55da716808bc51d",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "core/src/test/java/io/uap/core/WorkbenchBridgeTest.java",
+      "bytes": 10233,
+      "sha256": "2c9c939eda0d216839629c3dc7d847a99e930fbf8a458cc940d2b51bfb4d2987",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "deploy/Dockerfile.studio",
+      "bytes": 733,
+      "sha256": "a7a3d0a3fd0f1d0a36af1bfc417b5b3c724de636e3a70bce09501b19fb0f96f9",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/UPSTREAM.json",
+      "bytes": 2127,
+      "sha256": "4e29786f6e4b46c424aa79bf6f0916c99652bf7538060a04419f620e248753ae",
+      "operation": "add",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/error.ftl",
+      "bytes": 1667,
+      "sha256": "a4f95df9dcbef47b81fbc5b869fb976d8695e3ed442391588500bd38e9a79995",
+      "operation": "add",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/messages/messages_en.properties",
+      "bytes": 537,
+      "sha256": "4e3cf10e0d01e559f2ef05f14561854bdc048b01c51b37fc6bf25d7626fb4e43",
+      "operation": "add",
+      "reason": "UAP login theme: native language labels without duplicate translations; hide Edge native password reveal in favor of inherited accessible Keycloak toggle"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/messages/messages_zh_CN.properties",
+      "bytes": 546,
+      "sha256": "8a1bdb4232e363bffe1bd263e3852bb9c86d4c922ab26f4bb60299b14c2f1b05",
+      "operation": "add",
+      "reason": "UAP login theme: native language labels without duplicate translations; hide Edge native password reveal in favor of inherited accessible Keycloak toggle"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/login-controls-v1.css",
+      "bytes": 168,
+      "sha256": "2c28ed5fcda3cc73cfdb4864651cfc901058ca2e1f2cd6d96f0b6865f83675a4",
+      "operation": "add",
+      "reason": "UAP login theme: native language labels without duplicate translations; hide Edge native password reveal in favor of inherited accessible Keycloak toggle"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/login-recovery-v1.css",
+      "bytes": 551,
+      "sha256": "bbb62855ec4066528e8b5e2465776426980dbdc00b323d90a892647c9f3c8dcf",
+      "operation": "add",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/uap-login-r2.css",
+      "bytes": 10913,
+      "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/uap-login.css",
+      "bytes": 10913,
+      "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/js/login-recovery-v1.js",
+      "bytes": 1147,
+      "sha256": "a0726e920041259bd897a6e8f762dc1597f3d85acfb83e22643bd4fcb72868d7",
+      "operation": "add",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/template.ftl",
+      "bytes": 11724,
+      "sha256": "c78152ef418ef99f9b8af363d3f1dcffbfd8283683f7a6effed4607429c7a535",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/theme.properties",
+      "bytes": 140,
+      "sha256": "86e6cbc9b0eb47e083d654490b2b4a45fc336ca8ba42137170bad4d26c2d984f",
+      "operation": "add",
+      "reason": "UAP login theme: native language labels without duplicate translations; hide Edge native password reveal in favor of inherited accessible Keycloak toggle"
+    },
+    {
+      "path": "studio/DESIGN.md",
+      "bytes": 11588,
+      "sha256": "ba73bc4df9893c10529b2e40f3bf829d8a847fea0b9c976dea89fceab76dd230",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/index.html",
+      "bytes": 435,
+      "sha256": "0db8fd722e68aadf80f069842b1aa46a25d9c98bfdf5c62060d4c1fc78a0d7a6",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/scripts/auth_callback.test.cjs",
+      "bytes": 8108,
+      "sha256": "a84c5ce1f01dbcd158a4bc0428dfa4a50cb928d78eb879f8605ecb6b542fd9c6",
+      "operation": "modify",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "studio/scripts/auth_session.test.cjs",
+      "bytes": 12199,
+      "sha256": "7643081bb8375a9438516dd99132dd900fabf7917518d51edd9ea6f138657561",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/scripts/form_guidance.test.cjs",
+      "bytes": 3904,
+      "sha256": "248aa31755f738dfa4b847ee422cdf9b72564b5d6b4f06e6ce2665159509044f",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/scripts/json_editor_model.test.cjs",
+      "bytes": 4456,
+      "sha256": "677d9bedf6654e1cc33fecf140ef9baa2cdc5dd531b422ad7069c7c736bf989a",
+      "operation": "add",
+      "reason": "Form and source editing share one definition; guarded draft saves and Windows navigation import compatibility"
+    },
+    {
+      "path": "studio/scripts/login_recovery.test.cjs",
+      "bytes": 3273,
+      "sha256": "22b8cf4b9166ca5e29360830f15780cde195e2e9a88810139ad5eedbe905c7d7",
+      "operation": "add",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "studio/scripts/product_language.test.cjs",
+      "bytes": 1585,
+      "sha256": "38d397182d5b4158f34a094a559d11fcb759529571bf7b8e4752edd13d7e9b15",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/scripts/workbench_mount.test.cjs",
+      "bytes": 7855,
+      "sha256": "ac8dc2d9fc772f63aa53dbf10560ebcfcc98829c4a39e290174eead207ad52a5",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/scripts/workspace_navigation.test.cjs",
+      "bytes": 4319,
+      "sha256": "e96734f1504e723d995446b721141d0476127ca6998b985b81023abf1defa2da",
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/Analytics.tsx",
+      "bytes": 32246,
+      "sha256": "5347c3a5794e9e374113aba0d7831e6f402426a78f9e31dfa2289c36dfa441e5",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/App.tsx",
+      "bytes": 22761,
+      "sha256": "0cfe418d638b69f39ab377426b166a99bb92c4eaec42522acb8ee34975f1c578",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/Application.tsx",
+      "bytes": 9187,
+      "sha256": "8ac3b5bd67651280277382ace78a7c3b406587cc5dfb0cf52f29e5080b71295f",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/AssetLifecycle.tsx",
+      "bytes": 23735,
+      "sha256": "8aaed35f618c8084bea18eddb5b0326ce1e7b686e5fcb46e15b36e79e266f15e",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/BusinessApplication.tsx",
+      "bytes": 13298,
+      "sha256": "787f2fbac9bbc849a90b27a9d2d1218cca0cf00aaa4df6ce5a9fc3c2531d1869",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/BusinessForm.tsx",
+      "bytes": 10403,
+      "sha256": "bb57df82c61281b4c010d8084f5599c2428cfc49b0390bbe06ebcdc0f4afd758",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/BusinessPortal.tsx",
+      "bytes": 24209,
+      "sha256": "127b14b728800dfc8a31ed1e92631e16b347c265ab35324151fbf6d85ba1e552",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/ChangeRequests.tsx",
+      "bytes": 28528,
+      "sha256": "044460fc8441f34004d251b5a832ba50c391393f06023b3f858d281157439caf",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/CollectionControls.tsx",
+      "bytes": 1366,
+      "sha256": "0791c3b9033cc4123c06c344cada01eea398687064fbc77f01cb0950db4ef35a",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/Connections.tsx",
+      "bytes": 7252,
+      "sha256": "2546ee1e9a438e022d79a06a2bd06c77ea2d29417136d083033000581a46c74f",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/DesignAssets.tsx",
+      "bytes": 17661,
+      "sha256": "4429c2a9f1986e1bbb793911dbfe376b59b5aec9155c9382d68fede0c5089835",
+      "operation": "add",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/DmnDecisionTables.tsx",
+      "bytes": 4487,
+      "sha256": "e04531c97b2b7421ebf0ee19978e753762bda0e0f5256b5f06546b4fc6f0e92f",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/DomainAssets.tsx",
+      "bytes": 15137,
+      "sha256": "a5dca98ee285591699dc85232769de89450af46333b8503ad5db9646db29ad4f",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/EditorParts.tsx",
+      "bytes": 4844,
+      "sha256": "a1b2076e32b308e7f1ccf3e4861fe879d454d2aa1c57b253ed30875f351ef9ba",
+      "operation": "modify",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/ExecutionEvidence.tsx",
+      "bytes": 3393,
+      "sha256": "f73df1e3797b4efbb4f45ebf9c1c84782c3003ca5d3766119213dfa78829088f",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/FieldHelp.tsx",
+      "bytes": 2120,
+      "sha256": "d4371b1c4f46d4582a780fad9aa9791d8a386bf6d4ff8f57550e3c662b7c76d1",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/FlowBuilder.tsx",
+      "bytes": 9063,
+      "sha256": "b2f9108d6538debcf03273de045e08ec77706b40356e51f44b7c085bb41a2ba8",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/Governance.tsx",
+      "bytes": 20112,
+      "sha256": "cdca711ae24f8f4a69dab7688933d72c957ff960bb384fe5ce69d7bcd9373353",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/HarnessSessions.tsx",
+      "bytes": 20206,
+      "sha256": "43f9dbf599154ebd2d0bffaaee3da2b068dea591f14a61f8654f7be40c2ff5f9",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/HistoryRetention.tsx",
+      "bytes": 4625,
+      "sha256": "1414a797f2a5784d04686ddea15aa06b8eb7c8eb8f2c02383703d002d0ffdcb5",
+      "operation": "add",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/InstallationFields.tsx",
+      "bytes": 5476,
+      "sha256": "e2a5cd310396230517ccf8137312d8d237b2f612960eec7842271f72d409acdb",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/JsonEditor.tsx",
+      "bytes": 16607,
+      "sha256": "4bb48364775e714b2247dde01ab09c29e09bff7c63447d99d4cf248e27337c5d",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/JsonLdContextsEditor.tsx",
+      "bytes": 3718,
+      "sha256": "bce1ce43180d865b26cfa62f72694b8b8b30e4f57e8a68c337b0672da324168a",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/JsonLdExchange.tsx",
+      "bytes": 6504,
+      "sha256": "5428132cd9998e97f21db8c35a949e93c1c2d0e6a3751166cc137fecf73376ba",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/Knowledge.tsx",
+      "bytes": 4003,
+      "sha256": "9757700f3b1d8867b896432c6c336eb5bf2ba50c21ef92b375d95f40d8ee2375",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/Objects.tsx",
+      "bytes": 14701,
+      "sha256": "3c125bdac14d0bebb5e13a742e0350c16c7f3112c0b0f117df163ce1b3ae8be4",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/OntologyBundles.tsx",
+      "bytes": 16591,
+      "sha256": "a043e2f247af33af6a914b82568f18a03803a55efc8d98084eca688a420c4157",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/Operations.tsx",
+      "bytes": 4546,
+      "sha256": "99b16de80470c1781e751de8c1da2c96fa7fb1e45f92158c0590c6b600dda10e",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/PackageAssemblies.tsx",
+      "bytes": 15266,
+      "sha256": "a026e79d79e26cbf2adf617fd513285ac77ef69b168fab98b7af81d64b2b7849",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/PackageBindings.tsx",
+      "bytes": 6937,
+      "sha256": "ff04e217bfd48a5d3aab1344b2099c3fb15554f7c4dd1f942d9e207609b53b33",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/PackageDraftForm.tsx",
+      "bytes": 2188,
+      "sha256": "1f6df0445ff114e8db19d93639d89ad795f8de6bce6e0925329bc5abd9313687",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/PackageSelect.tsx",
+      "bytes": 1316,
+      "sha256": "be404b2ca687a321c13bcd885be23494d84b9674188845e2a26dc07e1436ed51",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/PackageVersions.tsx",
+      "bytes": 4840,
+      "sha256": "7e0c8a2edc35e99fc6ae198b389b28c3f0ebe8a53f3b3237216c275d73bc19cf",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/PackageWorkbench.tsx",
+      "bytes": 23346,
+      "sha256": "9372278d401b301be05a22191652eec7541ec657909a6ff4ef76d49b860ae005",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/PageBuilder.tsx",
+      "bytes": 9896,
+      "sha256": "62294d3bde1b9e32d2f2d28d86e89baf7245ba61de634b4a0ec0499d2b3498a9",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/PageRefresh.tsx",
+      "bytes": 2235,
+      "sha256": "24387b7056fd5d7c416b14e0923ff41bf2ea9ca04117b9a1de6d39b5044e58b7",
+      "operation": "add",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/PageSections.tsx",
+      "bytes": 2990,
+      "sha256": "a2f94216008671601885320bbf9e06702bae446da02ae880002993eb0f19e34f",
+      "operation": "add",
+      "reason": "Long-page task sections, preserved drafts and reading positions, independent detail layers and bounded workspace scrolling; original contracts and execution retained"
+    },
+    {
+      "path": "studio/src/PageStatistic.tsx",
+      "bytes": 4356,
+      "sha256": "35986c68edad4954e428cb65f7ae87e9dda6c5017b6befc249dbc7fa45d07d3e",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/PagedTable.tsx",
+      "bytes": 1096,
+      "sha256": "dbc65d54825f66a572d5f88d555566dba9eaeafe0896f1a855196566d2f7f472",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/ProjectCollaboration.tsx",
+      "bytes": 12949,
+      "sha256": "3dd8e7eeaef07e81a2d082b902f4a434173043b150db6adc37ada44d2e85c238",
+      "operation": "add",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/RecordView.tsx",
+      "bytes": 2238,
+      "sha256": "33aa6f3a7cbb10eb92764ecc905ff3368eafc9ec74043db2234698a87d5bbd36",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/ResourceWorkbench.tsx",
+      "bytes": 9646,
+      "sha256": "10a1b50bee1b6e1a290349762be72274c9bea380e5439fdf357d8bef815a6c68",
+      "operation": "add",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/RuleDetails.tsx",
+      "bytes": 5646,
+      "sha256": "ff3d827614dd803f4c3a770bd1d6f825b4a4c66b3ff15f93b2114107d64139c9",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/Scheduling.tsx",
+      "bytes": 14186,
+      "sha256": "837ee34e73fb1b1455de6f39f6d780a43dd1590eef060b87e1f86473aae7e64d",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/SchemaFields.tsx",
+      "bytes": 5185,
+      "sha256": "4105894668d604a09f9469e0fadd64c194727e6e790298e3be98862d24ffee5a",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/Semantic.tsx",
+      "bytes": 8064,
+      "sha256": "076c6ae9739dae9139d531761026885af52fdc725c9aa0d1eadf3c917fd4a07a",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/SemanticIriInput.tsx",
+      "bytes": 1605,
+      "sha256": "3658cce6d2182d7802c52941748225cfe7496fcd329e565d07a37ad119b8d5db",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/SopBuilder.tsx",
+      "bytes": 21801,
+      "sha256": "aebf5f3b29e1ee268d63b0e4bf69b93376f22d3e70d0c0b4f4c115efca031b79",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/System.tsx",
+      "bytes": 6101,
+      "sha256": "6d9d899eb06685311023b06fd94731605de9873a60e1f71483832ab122bbaa85",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/TabularImport.tsx",
+      "bytes": 7584,
+      "sha256": "3ef0e0853a5a685f1fc4658e0fee9e58c132c68fe54b9887e9f3289ba12cb091",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/Tasks.tsx",
+      "bytes": 15874,
+      "sha256": "3bc7b19ed028122fd4f374fa0499d103880bd5465f81e1c075867dfaadbaad33",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/Users.tsx",
+      "bytes": 10808,
+      "sha256": "42e35203029483229e54bc641ad981078c01f5f5c7e1e9e151ff752a215f2a58",
+      "operation": "modify",
+      "reason": "Single page-title refresh delegates to the visible module/subsection; keep current drafts and select state; no model or business action replays"
+    },
+    {
+      "path": "studio/src/WorkspaceHeaderActions.tsx",
+      "bytes": 3902,
+      "sha256": "dbae1ca73c13cbea679bb407b166a54d25374c0000f41518e55cfaa98bc76539",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/WorkspaceMenu.tsx",
+      "bytes": 1344,
+      "sha256": "f3c9a971f69e1025e075b9d007dcf2a8e6c8f57e46be6debcc889c2818575b2d",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/WorkspaceNavigationView.tsx",
+      "bytes": 3037,
+      "sha256": "8ffcb7c1edd2aa4f35a0a32916b0c7db46afed3fe3af6a54ab33d22c7b4c5c1e",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/WorkspaceOverview.tsx",
+      "bytes": 3176,
+      "sha256": "22d42e5211bffe765f1bf2364445726ad7dfff6dde9b910a25fbc74fb71d0132",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/api.ts",
+      "bytes": 7668,
+      "sha256": "bf4adfc0feeb833555ada76e9e89aaa5b471ca4218908c8b0867d35846fda26b",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/auth.ts",
+      "bytes": 9648,
+      "sha256": "272491230d79df7e463920be037e6ad73ca2fe7ab28162d595daa76803e028d1",
+      "operation": "modify",
+      "reason": "Bounded identity-cookie and session recovery; fresh code+S256 PKCE, credentials and unrelated services preserved"
+    },
+    {
+      "path": "studio/src/collaboration.css",
+      "bytes": 2466,
+      "sha256": "cf4baa86a9a261572fc905790ea1a504ba9a05fc52b51553656f347553a764a6",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/deployment.ts",
+      "bytes": 309,
+      "sha256": "590eb52172a75f59c479062a9dd8610c418871bc72255d5c381400e6673868d6",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/display.ts",
+      "bytes": 51301,
+      "sha256": "a7625c05e91172473d40d9b20b0d8587a13cebf0770356f654a1605c4e75e9bd",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/domain.ts",
+      "bytes": 5314,
+      "sha256": "32e70ab9481bffc34c47c5057c8f9957740ed99eee1bdb560c5cb492520ac0cd",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/experience-system.css",
+      "bytes": 14813,
+      "sha256": "377599e66d49f640de5471b004a21992c2d1a5bd8d2f4dddfe0529cb6fcfb1d2",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/formGuidance.ts",
+      "bytes": 25338,
+      "sha256": "7763cf5668f968a8fc132fc85335b54288fa3a0f411d0accd485a6d533324e56",
+      "operation": "add",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/jsonEditorModel.ts",
+      "bytes": 2637,
+      "sha256": "e0907f7042e48c8abc5ec4e444fa64c450813c9ec238785de02a84a0dbfb5f78",
+      "operation": "add",
+      "reason": "Form and source editing share one definition; guarded draft saves and Windows navigation import compatibility"
+    },
+    {
+      "path": "studio/src/main.tsx",
+      "bytes": 3143,
+      "sha256": "0e1d8451ff3b3985ded0114f068ccb8f558534a23e23d25b8201b81dca5a14f3",
+      "operation": "modify",
+      "reason": "Long-page task sections, preserved drafts and reading positions, independent detail layers and bounded workspace scrolling; original contracts and execution retained"
+    },
+    {
+      "path": "studio/src/pageHelp.ts",
+      "bytes": 3092,
+      "sha256": "6960d2c716df6a6109425f477994366d4e5e3f5803c4d4d26a48e4ccbd856f9b",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/productLanguage.ts",
+      "bytes": 2448,
+      "sha256": "1534e7e7fe9b71777ff48e669577d2c99bb5f33c22a994dc850c19de3bf2b472",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/src/style.css",
+      "bytes": 37652,
+      "sha256": "01c4219d5eae556e034e97b675ed2640ddf1f9a1ac1eff1d692f5bb339380e1d",
+      "operation": "modify",
+      "reason": "Stable editor mode toolbar; focused forms with on-demand help; preserve unknown fields and invalid-draft save gates; bounded modal content and reachable footer"
+    },
+    {
+      "path": "studio/src/useCollection.ts",
+      "bytes": 2898,
+      "sha256": "1109a206a9b0a5c372310bdbf91bd6b2b67c91c09f76993fcc1ac676cbaa31e3",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/useDebouncedValue.ts",
+      "bytes": 280,
+      "sha256": "e53102624595d0d264df2a6e5eba1738f5fc72de7a842c8dd96a77c4db1ed180",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/usePageData.ts",
+      "bytes": 986,
+      "sha256": "4ace39740c1aea82c1ede3fe387660430700850d3ff73c54072587fd50ddce74",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "studio/src/workspace-chrome.css",
+      "bytes": 6641,
+      "sha256": "923dcd77586cf35b95388f5d89f85f344dd5d12fbe598611ef729004f9edfc7d",
+      "operation": "add",
+      "reason": "Unified workspace header, contextual help and fluid content layout; identity recovery and business contracts retained"
+    },
+    {
+      "path": "studio/src/workspace-focus.css",
+      "bytes": 6712,
+      "sha256": "4af606f9108deddc56a45823877866244ea32e8bb8b7d322171f86cfd475fb7f",
+      "operation": "add",
+      "reason": "Unified workspace header, contextual help and fluid content layout; identity recovery and business contracts retained"
+    },
+    {
+      "path": "studio/src/workspace-scroll.css",
+      "bytes": 4717,
+      "sha256": "64b64b5259047388b3bb387f130795376831ec4fa5029e4a686d5dea4898de1a",
+      "operation": "add",
+      "reason": "Long-page task sections, preserved drafts and reading positions, independent detail layers and bounded workspace scrolling; original contracts and execution retained"
+    },
+    {
+      "path": "studio/src/workspaceNavigation.ts",
+      "bytes": 3718,
+      "sha256": "18293bffaa4c7f9b17595172ae3a10513097a8f6cdf00eb61693b3207beb4ef7",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "studio/vite.config.ts",
+      "bytes": 401,
+      "sha256": "cb2f77b2c02c9ad7d06a7c7745c56bf1b5dcbd8ad734e63746783b92a100a40c",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/workbenchPlugin.mjs",
+      "bytes": 1403,
+      "sha256": "8b1a7c1da231893e864d760b0b6fea5965713d88ac61b60c8ce474c88bee0c5d",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "worker/integration_mvp/app.py",
+      "bytes": 29583,
+      "sha256": "ec0d771de28d36d21001d485d24907a6ef15be924f52919b35019d4eedae4258",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/configuration.py",
+      "bytes": 4230,
+      "sha256": "497dc22726c39113364fed70aba8ec4d7bc77d79118a146868549ef62a4e7a63",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/connection_checks.py",
+      "bytes": 8419,
+      "sha256": "49e482d31a567ca8a7dfb89e8da0d0df4a58e7a70d6d8cbae059e976c68db5c1",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/controlled_resources.py",
+      "bytes": 23530,
+      "sha256": "c7df70cf1ef60adb5bb62533f823aaf88824c5cb361cc2786364eff95c81c0f4",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/design_routes.py",
+      "bytes": 25168,
+      "sha256": "28d750b2503cd6179567666512c1afc96e319d0b407be9e8afaafb5a1651f5aa",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/design_seeds.py",
+      "bytes": 22164,
+      "sha256": "59037056b9ffa5e5bd8c88671c043f30aee6eb2cfdf74e9bc91db631689caebb",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/direct_capabilities.py",
+      "bytes": 14285,
+      "sha256": "206f4e91134e5a253346079283a7e3df88e42a6b340736541d6a6209e81a947c",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/gateway.py",
+      "bytes": 20320,
+      "sha256": "b9bd11dc9b84c29606231eb7aa2e5dc11942d3ced9ee67d63030bf9cbea036f0",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/generic_assets.py",
+      "bytes": 14053,
+      "sha256": "c36081523264b13a02789f07e3fa83e54d5a3839f01a18772e887bb4485aa77e",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/harness_runtime.py",
+      "bytes": 19180,
+      "sha256": "a321f203cfa239f80844a0fa2efec2c535c098fd269e581ff9c0fdb92891da49",
+      "operation": "add",
+      "reason": "Generic resource roles, fixed knowledge, task resources and template compatibility; existing Harness and caller permissions retained"
+    },
+    {
+      "path": "worker/integration_mvp/incremental_resource_contracts.py",
+      "bytes": 2707,
+      "sha256": "0031af9cf648e0404c9e7e3c44ff1ea6a4a54e0ec80d9290f7c873704f793afa",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/material_output.py",
+      "bytes": 7356,
+      "sha256": "342a4f4f71411115c6b22f59b67c9af051e9daa470060bd6c3d2df6e6bac946e",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/media_api.py",
+      "bytes": 10844,
+      "sha256": "70bb18c0679ecf4cf0ece8247d4b09d968932ae4a71340382bb5eef3adf202a1",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/network.py",
+      "bytes": 11050,
+      "sha256": "e1ed231c813fa3cb93e846f2d1810913cebd51f7d6e27d74da2c8f7c9f556bf9",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/plugin_workflows.py",
+      "bytes": 32577,
+      "sha256": "3344c63f827e07ab2467b8df7987c02737247e8782646149f2323a7ab2839b95",
+      "operation": "add",
+      "reason": "Generic resource roles, fixed knowledge, task resources and template compatibility; existing Harness and caller permissions retained"
+    },
+    {
+      "path": "worker/integration_mvp/product_harness.py",
+      "bytes": 4043,
+      "sha256": "a0bc5c0a25911982778f50045b83a637712ff3727d8577499f0791634e83530f",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/product_output.py",
+      "bytes": 11530,
+      "sha256": "66ea1f6c8445e769fc21f5a4b9a806896e1bc139c617846d8d6054d422d39f44",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/resource_limits.py",
+      "bytes": 20871,
+      "sha256": "c52315c600e666a072f96e74d27893ca31c5f20bab613f9045980c2343fb307e",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/reusable_assets.py",
+      "bytes": 20664,
+      "sha256": "fa0cd5e51d918e0038587d174a4d0f0f4b594a58ca52dfb37b45f368e7add239",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/runtime.py",
+      "bytes": 93544,
+      "sha256": "a9a253c74972e3ed161ab84d0a6eb6948a0ddb129750b32b4a9baece8d69e521",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/script_host.py",
+      "bytes": 23334,
+      "sha256": "07bd1f60307579722cb0a076696dc0c07f4bf2bdf0e7d1e56835321f109cd62f",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/siliconflow.py",
+      "bytes": 8661,
+      "sha256": "f2e99cf350bc0f09244e3f842f1ac4a606b65477cc0e4fed1aaad7cc40676efa",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/skill_runtime.py",
+      "bytes": 53787,
+      "sha256": "1f4266ac6320b5997d753b2879d239357319b60f2609e8bf06c1cc6c6ffa7912",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/store.py",
+      "bytes": 72834,
+      "sha256": "b70c5f58d2583ae7cf332111760d77d30cb9bc5d99a530a9c805ee2cc63a8341",
+      "operation": "modify",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_acceptance.py",
+      "bytes": 15689,
+      "sha256": "f0be1b0398017dbf68d8a2cde54a46ea91161cbda9a800f54f914d31b1be6a31",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_controlled_resources.py",
+      "bytes": 13060,
+      "sha256": "5588a82bbb6086b10a384b6327a190ea871bdfceb339ccae27540ca51e3c968d",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_design_plugin.py",
+      "bytes": 21738,
+      "sha256": "ead2dcafdebbffc79d35504c5e1bea0d3c16210f9edc4c8cad1401a31f1c872b",
+      "operation": "add",
+      "reason": "Bounded authorized collection reads, lazy rendering and recoverable policy-governed historical retention; original APIs and immutable evidence preserved"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_direct_capabilities.py",
+      "bytes": 1820,
+      "sha256": "b287c5af41ea5bfda92a6c8da315549228c9924eaa3d7ec4d3d4f37e87532fbf",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_generic_capability_model.py",
+      "bytes": 7611,
+      "sha256": "66b11f58a3a7e9199cb41aa65beb9f18c60721f5697c646ff44c34338d42f96b",
+      "operation": "add",
+      "reason": "Generic resource roles, fixed knowledge, task resources and template compatibility; existing Harness and caller permissions retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_harness_runtime.py",
+      "bytes": 6613,
+      "sha256": "06fb1d5e5e246adec38912f55279fdc13d5dca8dd67787da708c3a19648ed903",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_incremental_resources.py",
+      "bytes": 3658,
+      "sha256": "b2163d445eb0a2004845a86b0248c363be4c2201faf9162342ee7cd8942faa94",
+      "operation": "add",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_runtime.py",
+      "bytes": 16800,
+      "sha256": "747078db9c4d9e3c1a056ee578ccae86714c80b6b89ccd53019cce80156b01b9",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/app.js",
+      "bytes": 21176,
+      "sha256": "c5da3e5d9d5e1bc301acfa6a486919f6ebbb65677a47975dbe7fed108b61d56c",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "worker/integration_mvp/web/experience-system.css",
+      "bytes": 2873,
+      "sha256": "8f0ed69d33ec775e217c4e7e7c66d90c2e631d1ec4a52f60a694f696e325d644",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "worker/integration_mvp/web/experience.js",
+      "bytes": 18104,
+      "sha256": "8b602d2b295d73092a675a5abbd0e277fdf2b3418eb26a5cf512d1100a7f3b32",
+      "operation": "add",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "worker/integration_mvp/web/forms.js",
+      "bytes": 80975,
+      "sha256": "9825a5ccb53f50e6dbdf38d1979b2ad10e40f7d0a8bd239d4e4b81125dcc39b3",
+      "operation": "modify",
+      "reason": "Form and source edit one definition with guarded draft saves and progressive disclosure"
+    },
+    {
+      "path": "worker/integration_mvp/web/mount-entry.js",
+      "bytes": 2966,
+      "sha256": "f24bbb8e6eaf2889d0c8d1f53772a63dd18da68d5261d6388fb26676bd20a4e2",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/mount-prelude.js",
+      "bytes": 9614,
+      "sha256": "3bcbde06ac0bdbe70fe075a1d113adbd62941f699c45b6e1adff3d4a09339025",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/platform-model.js",
+      "bytes": 4604,
+      "sha256": "a9a9676f3af949b0b20ceeec6fed1ee5dbe49b703c65cf32314a62896ad3b008",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/runs.js",
+      "bytes": 38721,
+      "sha256": "0d11c3fbecb5342996195c880060d9253325a1a1ea4718a4225fec032e09b230",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web_demo_check.mjs",
+      "bytes": 12760,
+      "sha256": "a9e88d8cc3954d30a682ba085275fa083921efe19beee24fe840aa07f62662eb",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/workbench_auth.py",
+      "bytes": 5257,
+      "sha256": "0fad368565e386354e6efb10b80709f997ce431d376af1d274cb5d1a51ed3a57",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/tests/test_collaboration_gateway.py",
+      "bytes": 4516,
+      "sha256": "8b1864bbc64f4878db881ed966e25544e14904046a3a81d325753ef7d9b89212",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/app.py",
+      "bytes": 15259,
+      "sha256": "264b9e4afe98d5ad17d0d36ba742e733443d2e76263e5c5ed0f6edbd251944f3",
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/collaboration_gateway.py",
+      "bytes": 10246,
+      "sha256": "ba86abb12db2bb1f8c221efa7af2695712dd8d03c5896e87c3ea700861512709",
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/workbench.py",
+      "bytes": 17642,
+      "sha256": "e87cddef5ba02c221b36aa082f452a2ada3b88a73148e8cb143a677058a58988",
+      "operation": "modify",
+      "reason": "Governed curated Skill and template inputs with named controlled document/browser tools, separate model/tool/check evidence and optional connector execution"
+    }
+  ],
+  "runtimeBoundary": "Owned Worker plus complete Studio; original Core, identity/theme, legacy API and other business services unchanged."
+}

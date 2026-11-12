@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "uap-github-increment-assets/v1",
+  "items": [
+    {
+      "kind": "skill",
+      "id": "ghx-tabular-validation",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "检查数据表内容",
+        "description": "按字段类型、必填、范围、唯一性与主键检查结构化数据；错误原样记录。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "frictionlessdata/frictionless-py",
+          "url": "https://github.com/frictionlessdata/frictionless-py",
+          "commit": "c08fa29cb0708427ae65bb689ded8e2691078a82",
+          "files": [
+            {
+              "path": "upstream/frictionlessdata__frictionless-py/LICENSE.md",
+              "repository": "frictionlessdata/frictionless-py",
+              "commit": "c08fa29cb0708427ae65bb689ded8e2691078a82",
+              "upstreamPath": "LICENSE.md",
+              "bytes": 1097,
+              "sha256": "5f9048803ee2da9e8ab18f365e056a2b0c42ac4afab85381ccf0564e6a6025b1"
+            },
+            {
+              "path": "upstream/frictionlessdata__frictionless-py/README.md",
+              "repository": "frictionlessdata/frictionless-py",
+              "commit": "c08fa29cb0708427ae65bb689ded8e2691078a82",
+              "upstreamPath": "README.md",
+              "bytes": 3618,
+              "sha256": "cb199cc84a2c4c114c9c407e98e098a926c7e52cae4e17556f8cbee25eef61b1"
+            },
+            {
+              "path": "upstream/frictionlessdata__frictionless-py/docs/guides/validating-data.md",
+              "repository": "frictionlessdata/frictionless-py",
+              "commit": "c08fa29cb0708427ae65bb689ded8e2691078a82",
+              "upstreamPath": "docs/guides/validating-data.md",
+              "bytes": 15082,
+              "sha256": "8144e5d73f2e03fe157bd3962a96e7168e36006f6b718d1b7377a8ea72cfc5fe"
+            }
+          ],
+          "license": {
+            "spdx": "MIT",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "TEXT"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "adapter": "controlled-resource-v1",
+        "trusted": true,
+        "trustEvidence": {
+          "decision": "user-authorized-continue-nonduplicate-resource-adoption",
+          "scope": "pinned instructions and named fixed tools only"
+        },
+        "instructions": "本次输入title、schema.fields和rows，字段类型只取string/integer/number/date/boolean。先检查声明与列名；实际调用data.table.validate。唯一性、主键、缺值、范围和类型由真实Frictionless验证，不能凭文字判断通过。发现问题返回PARTIAL、行列与原因，不自行修改原数据。不验证业务事实，不接受本机路径、网址或脚本。",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-controlled-resources/v1",
+          "tools": [
+            "data.table.validate"
+          ]
+        },
+        "subworkflow": [
+          {
+            "id": "work",
+            "instructions": "本次输入title、schema.fields和rows，字段类型只取string/integer/number/date/boolean。先检查声明与列名；实际调用data.table.validate。唯一性、主键、缺值、范围和类型由真实Frictionless验证，不能凭文字判断通过。发现问题返回PARTIAL、行列与原因，不自行修改原数据。不验证业务事实，不接受本机路径、网址或脚本。",
+            "completionCriteria": "保留真实输入、固定版本、执行回执和未通过检查；不将方法输出视为实际验收"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-xlsx-report",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "制作Excel报表",
+        "description": "依据已授权结构化数据制作明细与汇总，独立回读并整份渲染。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "jmcnamara/XlsxWriter",
+          "url": "https://github.com/jmcnamara/XlsxWriter",
+          "commit": "af5927c110cf01571046a3138600f63b256ea89a",
+          "files": [
+            {
+              "path": "upstream/jmcnamara__XlsxWriter/LICENSE.txt",
+              "repository": "jmcnamara/XlsxWriter",
+              "commit": "af5927c110cf01571046a3138600f63b256ea89a",
+              "upstreamPath": "LICENSE.txt",
+              "bytes": 1349,
+              "sha256": "79cd3a88b65ecd9996f4bbfb7f3adf0a75df366aa1d3bbb7fe150b9e43d5b4c7"
+            }
+          ],
+          "license": {
+            "spdx": "BSD-2-Clause",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "XLSX"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "adapter": "controlled-resource-v1",
+        "trusted": true,
+        "trustEvidence": {
+          "decision": "user-authorized-continue-nonduplicate-resource-adoption",
+          "scope": "pinned instructions and named fixed tools only"
+        },
+        "instructions": "明确title、schema.fields、rows；编号应为string，数值为真正JSON数字。需要汇总时显式列出aggregateFields，禁止把编号与所有数值列自动相加。可绑定固定Excel模板。实际调用spreadsheet.report.create一次；先做数据检查，再制作原生XLSX，文字按字面写入，不能把用户内容写成公式。仅平台生成SUM公式；用openpyxl独立回读单元格与缓存结果，LibreOffice Calc整份渲染、PDFium逐页检查。无效原数据保持PARTIAL且不生成报表，不擅改原数据；不宣称任意工作簿编辑或银行验收。",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-controlled-resources/v1",
+          "tools": [
+            "spreadsheet.report.create"
+          ]
+        },
+        "subworkflow": [
+          {
+            "id": "work",
+            "instructions": "明确title、schema.fields、rows；编号应为string，数值为真正JSON数字。需要汇总时显式列出aggregateFields，禁止把编号与所有数值列自动相加。可绑定固定Excel模板。实际调用spreadsheet.report.create一次；先做数据检查，再制作原生XLSX，文字按字面写入，不能把用户内容写成公式。仅平台生成SUM公式；用openpyxl独立回读单元格与缓存结果，LibreOffice Calc整份渲染、PDFium逐页检查。无效原数据保持PARTIAL且不生成报表，不擅改原数据；不宣称任意工作簿编辑或银行验收。",
+            "completionCriteria": "保留真实输入、固定版本、执行回执和未通过检查；不将方法输出视为实际验收"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-static-accessibility",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "检查页面可访问性",
+        "description": "对提供的静态HTML/CSS运行axe-core及Chromium，保留问题节点与三方规则结果。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "dequelabs/axe-core",
+          "url": "https://github.com/dequelabs/axe-core",
+          "commit": "c50bf8e8933eba8cdb7a0d8e744a6c0ec691cdd6",
+          "files": [
+            {
+              "path": "upstream/dequelabs__axe-core/LICENSE",
+              "repository": "dequelabs/axe-core",
+              "commit": "c50bf8e8933eba8cdb7a0d8e744a6c0ec691cdd6",
+              "upstreamPath": "LICENSE",
+              "bytes": 15921,
+              "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+            },
+            {
+              "path": "upstream/dequelabs__axe-core/README.md",
+              "repository": "dequelabs/axe-core",
+              "commit": "c50bf8e8933eba8cdb7a0d8e744a6c0ec691cdd6",
+              "upstreamPath": "README.md",
+              "bytes": 10519,
+              "sha256": "b994303ff0df0a44d9bd2fb0faf2ff49670844379f3796047f48e8cb8b9edfaf"
+            },
+            {
+              "path": "upstream/dequelabs__axe-core/doc/API.md",
+              "repository": "dequelabs/axe-core",
+              "commit": "c50bf8e8933eba8cdb7a0d8e744a6c0ec691cdd6",
+              "upstreamPath": "doc/API.md",
+              "bytes": 49527,
+              "sha256": "18f0e672e15e0ebf07651baf2d48e8e6c1d08ea03382c91db1aae94191ee7e2a"
+            }
+          ],
+          "license": {
+            "spdx": "MPL-2.0",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "HTML"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "adapter": "controlled-resource-v1",
+        "trusted": true,
+        "trustEvidence": {
+          "decision": "user-authorized-continue-nonduplicate-resource-adoption",
+          "scope": "pinned instructions and named fixed tools only"
+        },
+        "instructions": "仅检查本次给定静态html、css与title，禁止输入网址和外部路径；实际调用web.accessibility.check，脚本与外网禁用。输出真实axe-core violations、incomplete及截图。发现可检测问题返回PARTIAL；通过也不能宣称完整WCAG合规、交互可用性或所有无障碍人工检查通过。不能擅自改写原输入或宣称浏览器检查来自模型自评。",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-controlled-resources/v1",
+          "tools": [
+            "web.accessibility.check"
+          ]
+        },
+        "subworkflow": [
+          {
+            "id": "work",
+            "instructions": "仅检查本次给定静态html、css与title，禁止输入网址和外部路径；实际调用web.accessibility.check，脚本与外网禁用。输出真实axe-core violations、incomplete及截图。发现可检测问题返回PARTIAL；通过也不能宣称完整WCAG合规、交互可用性或所有无障碍人工检查通过。不能擅自改写原输入或宣称浏览器检查来自模型自评。",
+            "completionCriteria": "保留真实输入、固定版本、执行回执和未通过检查；不将方法输出视为实际验收"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-llm-evaluation-cases",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "编写智能体评测用例",
+        "description": "把任务要求拆成输入变量、明确断言、反例和证据；不自动安装或调用评测供应商。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "promptfoo/promptfoo",
+          "url": "https://github.com/promptfoo/promptfoo",
+          "commit": "414645ff0f8b52ad78bc427f9d5ca2ec23bd3725",
+          "files": [
+            {
+              "path": "upstream/promptfoo__promptfoo/LICENSE",
+              "repository": "promptfoo/promptfoo",
+              "commit": "414645ff0f8b52ad78bc427f9d5ca2ec23bd3725",
+              "upstreamPath": "LICENSE",
+              "bytes": 1053,
+              "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44"
+            },
+            {
+              "path": "upstream/promptfoo__promptfoo/README.md",
+              "repository": "promptfoo/promptfoo",
+              "commit": "414645ff0f8b52ad78bc427f9d5ca2ec23bd3725",
+              "upstreamPath": "README.md",
+              "bytes": 4599,
+              "sha256": "7fd57809624e22da73bf6b6feb027c9e09aec74e0099bdea711fe2e276e87c4a"
+            },
+            {
+              "path": "upstream/promptfoo__promptfoo/site/docs/configuration/test-cases.md",
+              "repository": "promptfoo/promptfoo",
+              "commit": "414645ff0f8b52ad78bc427f9d5ca2ec23bd3725",
+              "upstreamPath": "site/docs/configuration/test-cases.md",
+              "bytes": 25367,
+              "sha256": "074139c0c829a20a318cec83e92b9b1962c22ce4bb8ac6c55d51665299ec6a60"
+            },
+            {
+              "path": "upstream/promptfoo__promptfoo/site/docs/configuration/expected-outputs/index.md",
+              "repository": "promptfoo/promptfoo",
+              "commit": "414645ff0f8b52ad78bc427f9d5ca2ec23bd3725",
+              "upstreamPath": "site/docs/configuration/expected-outputs/index.md",
+              "bytes": 44382,
+              "sha256": "d3458d41360ce3bbc9d18cc0ed8cf1aed232ee512ae6c40f9dcbd1d27a453485"
+            }
+          ],
+          "license": {
+            "spdx": "MIT",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "TEXT"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "adapter": "instructions-only-v1",
+        "trusted": true,
+        "trustEvidence": {
+          "decision": "user-authorized-continue-nonduplicate-resource-adoption",
+          "scope": "pinned instructions and named fixed tools only"
+        },
+        "instructions": "按任务确定评价对象与样本边界，逐个列出输入变量、期望输出和断言。结构化/包含/数值/Schema等确定性断言与模型评分分开，模型评分明确评委、阈值、成本与不确定性。覆盖正向、缺事实、拒绝、权限、注入、超时和原运行查询。每项附来源、预期、实际结果NOT_RUN与证据栏，禁止把测试方案写成已执行。此Skill是参考promptfoo测试与断言文档的中文方法适配，不运行promptfoo CLI、不调用模型评委、不新增调度器。",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": []
+        },
+        "subworkflow": [
+          {
+            "id": "work",
+            "instructions": "按任务确定评价对象与样本边界，逐个列出输入变量、期望输出和断言。结构化/包含/数值/Schema等确定性断言与模型评分分开，模型评分明确评委、阈值、成本与不确定性。覆盖正向、缺事实、拒绝、权限、注入、超时和原运行查询。每项附来源、预期、实际结果NOT_RUN与证据栏，禁止把测试方案写成已执行。此Skill是参考promptfoo测试与断言文档的中文方法适配，不运行promptfoo CLI、不调用模型评委、不新增调度器。",
+            "completionCriteria": "保留真实输入、固定版本、执行回执和未通过检查；不将方法输出视为实际验收"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "ghx-xlsx-ledger",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "明细与汇总报表底稿",
+        "description": "可填入授权数据的明细、指定数值汇总和可选图表底稿；不是完整业务应用模板。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "jmcnamara/XlsxWriter",
+          "url": "https://github.com/jmcnamara/XlsxWriter",
+          "commit": "af5927c110cf01571046a3138600f63b256ea89a",
+          "files": [
+            {
+              "path": "upstream/jmcnamara__XlsxWriter/LICENSE.txt",
+              "repository": "jmcnamara/XlsxWriter",
+              "commit": "af5927c110cf01571046a3138600f63b256ea89a",
+              "upstreamPath": "LICENSE.txt",
+              "bytes": 1349,
+              "sha256": "79cd3a88b65ecd9996f4bbfb7f3adf0a75df366aa1d3bbb7fe150b9e43d5b4c7"
+            }
+          ],
+          "license": {
+            "spdx": "BSD-2-Clause",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "XLSX"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "inputStructure": {
+          "schema": "declared tabular fields",
+          "rows": "up to 200 inline authorized rows",
+          "aggregateFields": "explicit numeric selection"
+        },
+        "placeholders": [
+          "title",
+          "schema.fields",
+          "rows",
+          "aggregateFields"
+        ],
+        "mutableRegions": [
+          "authorized-table-data",
+          "explicit-aggregate-fields"
+        ],
+        "examples": [
+          {
+            "dataMode": "TEST_ONLY",
+            "purpose": "generic ledger"
+          }
+        ],
+        "builtInDesign": {
+          "style": {
+            "header": "#16324F",
+            "accent": "#2962D9",
+            "currencyFormat": "#,##0.00",
+            "font": "Noto Sans CJK SC"
+          },
+          "sheets": [
+            "明细",
+            "汇总"
+          ]
+        },
+        "compatibility": {
+          "formats": [
+            "XLSX"
+          ]
+        },
+        "overridePolicy": {
+          "allowed": [
+            "title",
+            "schema",
+            "rows",
+            "aggregateFields"
+          ],
+          "conflicts": "reject"
+        },
+        "resourceBundle": {
+          "id": "ghx-xlsx-ledger",
+          "tool": "spreadsheet.report.create",
+          "version": "1.0.0",
+          "sha256": "7d4cb8a0aaf0d449ee6056daabad1343b7af23dad1858907062ea0135912c181"
+        },
+        "libraryFiles": [
+          {
+            "id": "ghx-xlsx-ledger-source",
+            "name": "ledger-report-v1.0.0.json",
+            "label": "下载报表底稿定义",
+            "bytes": 523,
+            "sha256": "7d4cb8a0aaf0d449ee6056daabad1343b7af23dad1858907062ea0135912c181"
+          }
+        ],
+        "sourceVersion": "1.0.0"
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "ghx-tabular-contract-reference",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "表格数据交付知识",
+        "description": "数据资源、字段约束、主键和版本摘要的参考术语，不替代业务口径。",
+        "owner": "platform-resource-library",
+        "status": "AVAILABLE",
+        "source": {
+          "type": "fixed-github-increment",
+          "repository": "frictionlessdata/datapackage",
+          "url": "https://github.com/frictionlessdata/datapackage",
+          "commit": "da3526c4ed19563620d6a5e33ea55db6234cc411",
+          "files": [
+            {
+              "path": "upstream/frictionlessdata__datapackage/LICENSE.md",
+              "repository": "frictionlessdata/datapackage",
+              "commit": "da3526c4ed19563620d6a5e33ea55db6234cc411",
+              "upstreamPath": "LICENSE.md",
+              "bytes": 1210,
+              "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+            },
+            {
+              "path": "upstream/frictionlessdata__datapackage/README.md",
+              "repository": "frictionlessdata/datapackage",
+              "commit": "da3526c4ed19563620d6a5e33ea55db6234cc411",
+              "upstreamPath": "README.md",
+              "bytes": 942,
+              "sha256": "01e07b17b7f74cd05afd48cf3246e02cfbc14d4cd3d3b347bd5d3929c1421865"
+            }
+          ],
+          "license": {
+            "spdx": "Unlicense",
+            "notice": "Original copyright and license files retained under upstream/; axe-core distribution remains unmodified MPL-2.0",
+            "scope": "tenant-resource-adoption; no rights granted beyond upstream license"
+          }
+        },
+        "formats": [
+          "TEXT",
+          "XLSX"
+        ],
+        "scope": [
+          "tenant-restricted",
+          "explicit-task-selection",
+          "incremental-nonduplicate-20261106"
+        ],
+        "dependencies": [],
+        "records": [
+          {
+            "row": 1,
+            "content": {
+              "topic": "资源与字段分开",
+              "guidance": "数据资源保存实际数据位置或内容，字段Schema说明列名、类型与约束；记录来源和固定版本。"
+            }
+          },
+          {
+            "row": 2,
+            "content": {
+              "topic": "主键与唯一性",
+              "guidance": "声明唯一标识，按实际约束检查缺值与重复；不能用行号默认代替业务主键。"
+            }
+          },
+          {
+            "row": 3,
+            "content": {
+              "topic": "校验不等于事实",
+              "guidance": "类型、必填、范围和唯一性通过，只证明满足所声明结构，不证明业务事实正确或获业务负责人验收。"
+            }
+          },
+          {
+            "row": 4,
+            "content": {
+              "topic": "原件可追溯",
+              "guidance": "交付时同时保存原输入、Schema、错误报告、Run和文件摘要；不静默覆盖错误数据。"
+            }
+          }
+        ],
+        "retrieval": "lexical-fixed-records/v1",
+        "authority": "DATA_CONTRACT_REFERENCE_NOT_BUSINESS_TRUTH"
+      }
+    }
+  ]
+}

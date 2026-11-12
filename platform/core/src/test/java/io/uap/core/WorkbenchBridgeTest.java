@@ -34,6 +34,7 @@ import org.springframework.test.web.servlet.MvcResult;
 @Import({SecurityConfiguration.class,WorkbenchService.class,Errors.class})
 class WorkbenchBridgeTest {
  @Autowired MockMvc http;
+ @Autowired org.springframework.security.web.SecurityFilterChain actualSecurity;
  @MockitoBean PlatformUserService users;
  @MockitoBean JwtDecoder decoder;
  static final AtomicReference<Map<String,String>> observed=new AtomicReference<>();
@@ -84,6 +85,22 @@ class WorkbenchBridgeTest {
   String tenantKey="a".repeat(64);
   complete(http.perform(get("/t/"+tenantKey+"/api/open/v1/me").header("Authorization","Bearer TEST_ONLY_DEVELOPER_TOKEN").header("X-UAP-Roles","ADMIN")).andExpect(request().asyncStarted()).andReturn());
   assertEquals("/internal/workbench/public/"+tenantKey+"/api/open/v1/me",observed.get().get("path"));assertEquals("",observed.get().get("X-UAP-Roles"));assertEquals("Bearer TEST_ONLY_DEVELOPER_TOKEN",observed.get().get("Authorization"));verifyNoInteractions(decoder);
+ }
+ @Test void fixedLibraryDownloadsUseCallerAuthenticationOnlyForTheExactFileRoute()throws Exception{
+  String path="/api/open/v1/design/assets/design-template/qingjian-list/1/files/qingjian-source";
+  complete(http.perform(get(path).header("Authorization","Bearer TEST_ONLY_OPAQUE_CALLER")).andExpect(request().asyncStarted()).andReturn());
+  assertEquals(path,observed.get().get("path").substring(observed.get().get("path").indexOf("/api/open/")));verifyNoInteractions(decoder);
+  assertNull(WorkbenchPaths.publicRoute(path+"/extra"));assertNull(WorkbenchPaths.publicRoute(path.replace("/1/","/latest/")));assertNull(WorkbenchPaths.publicRoute(path.replace("/files/qingjian-source","/files")));
+ }
+ @Test void safetyHeadersExistBeforeAnAsynchronousBodyCanStartWriting()throws Exception{
+  var filter=actualSecurity.getFilters().stream().filter(f->f instanceof org.springframework.security.web.header.HeaderWriterFilter).findFirst().orElseThrow();
+  var request=new org.springframework.mock.web.MockHttpServletRequest("GET","/api/workbench/overview");var response=new org.springframework.mock.web.MockHttpServletResponse();
+  filter.doFilter(request,response,(req,res)->{
+   var output=(jakarta.servlet.http.HttpServletResponse)res;
+   assertEquals("nosniff",output.getHeader("X-Content-Type-Options"));assertEquals("DENY",output.getHeader("X-Frame-Options"));
+   output.getOutputStream().write("TEST_ONLY".getBytes(StandardCharsets.UTF_8));output.flushBuffer();
+  });
+  assertEquals(1,response.getHeaders("X-Content-Type-Options").size());
  }
  @Test void databaseRolesOverrideJwtRoleClaimsAndTenantCannotBeSpoofed()throws Exception{
   var jwt=Jwt.withTokenValue("TEST_ONLY_VALID_JWT").header("alg","RS256").subject("external-user").issuer("https://identity.example.invalid/realm").audience(List.of("uap-core")).claim("tenant_id","tenant-a").claim("roles",List.of("ADMIN")).build();

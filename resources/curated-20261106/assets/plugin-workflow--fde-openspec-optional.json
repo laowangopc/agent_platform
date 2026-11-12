@@ -1,0 +1,47 @@
+{
+  "kind": "plugin-workflow",
+  "id": "fde-openspec-optional",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "OpenSpec 规格工作流（按需）",
+    "description": "OpenSpec 规格工作流（按需）；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [
+      {
+        "kind": "skill",
+        "id": "fde-openspec-validate",
+        "version": "1"
+      }
+    ],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "openspec-optional/v1",
+    "stages": [
+      "提出规格",
+      "补齐验收",
+      "显式执行验证",
+      "读取原回执"
+    ],
+    "permissions": [
+      "workflows:execute"
+    ],
+    "resourceBundle": {
+      "tool": "workflow.openspec.validate"
+    },
+    "executionScope": "Specification validation; source editing and archive remain explicit separate operations",
+    "defaultRequired": false
+  }
+}

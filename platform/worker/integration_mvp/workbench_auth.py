@@ -70,7 +70,7 @@ class CoreAuthorization:
         if method not in {'GET', 'HEAD'} and not roles.intersection({'ADMIN', 'BUILDER'}):
             raise MVPError('FORBIDDEN', '当前账户只有查看权限。', 403)
         suffix = path.removeprefix('/api/admin/')
-        sensitive = suffix.split('/', 1)[0] in {'credentials', 'callers', 'policies', 'archives', 'open-logs'}
+        sensitive = suffix.split('/', 1)[0] in {'credentials', 'callers', 'policies', 'archives', 'open-logs'} or suffix.startswith('design/') and method not in {'GET','HEAD'}
         if suffix == 'policies/model' and method in {'GET', 'HEAD'}:
             sensitive = False
         if re.fullmatch(r'runs/[^/]+/archives?', suffix):
@@ -79,6 +79,10 @@ class CoreAuthorization:
             raise MVPError('FORBIDDEN', '此操作需要平台管理员权限。', 403)
         if suffix.startswith('assets/skill') and method not in {'GET', 'HEAD'} and 'ADMIN' not in roles:
             raise MVPError('FORBIDDEN', '脚本技能的登记和修改需要平台管理员权限。', 403)
+        if suffix.startswith('design/runs/'):
+            self._run(suffix.split('/')[2],identity)
+        if suffix.startswith('design/artifacts/'):
+            self._run(self.store.artifact_record(suffix.split('/')[2])['runId'],identity)
         match = re.match(r'^runs/([^/]+)(?:/|$)', suffix)
         if match:
             self._run(match[1], identity)

@@ -54,7 +54,7 @@ public class DraftService {
   var snapshotRow=p.one("SELECT * FROM data_snapshots WHERE tenant_id=? AND id=?",who.tenantId(),snap.get("id"));var snapshotDigestInput=new LinkedHashMap<String,Object>();
   snapshotDigestInput.put("packageDigest",snap.get("packageDigest"));snapshotDigestInput.put("objects",snap.get("objects"));snapshotDigestInput.put("turtle",p.text(snapshotRow,"turtle"));
   if(snap.containsKey("sourceOwnership")){snapshotDigestInput.put("sourceSyncs",snap.get("sourceSyncs"));snapshotDigestInput.put("sourceOwnership",snap.get("sourceOwnership"));}
-  for(String key:List.of("numericEncoding","purpose","assemblyId","sourceMode","sources","datasetTrig","objectTurtle","resolvedOntologyManifest","validationProfile","queries","asOf","shapes"))if(snap.containsKey(key))snapshotDigestInput.put(key,snap.get(key));
+  for(String key:List.of("numericEncoding","purpose","assemblyId","sourceMode","sources","datasetTrig","objectTurtle","resolvedOntologyManifest","validationProfile","queries","asOf","shapes","sourceDocuments","validationPlan","aboxManifest"))if(snap.containsKey(key))snapshotDigestInput.put(key,snap.get(key));
   if(!json.hash(json.write(snapshotDigestInput)).equals(p.text(snapshotRow,"digest"))||!str(snap,"digest").equals(p.text(snapshotRow,"digest")))throw ApiException.conflict("Immutable draft snapshot integrity changed");
   var values=new LinkedHashMap<String,Object>();var missing=new ArrayList<String>();var citations=new ArrayList<Map<String,Object>>();
   for(var entry:map(template.get("bindings")).entrySet()){

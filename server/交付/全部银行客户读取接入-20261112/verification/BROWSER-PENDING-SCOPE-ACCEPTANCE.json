@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "classification": "ACTUAL_CLOUD_UI_PENDING_BANK_SOURCE_SCOPE_NO_MODEL_EXECUTION",
+  "sessionId": "chat-2c2a2c983548174e39d2408a0576bc18bbbc",
+  "checks": [
+    {
+      "name": "Bank-source authorization pending is explicit",
+      "pass": true
+    },
+    {
+      "name": "Did not substitute the old test customer",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "modelCalls": 0,
+  "bankFactReads": 0
+}

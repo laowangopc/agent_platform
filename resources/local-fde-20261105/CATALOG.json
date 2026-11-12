@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": "uap-local-resource-review/v1",
+  "date": "2026-11-05",
+  "sourceArchive": "D:/codex-home/backups/fde-skills/FDE-Skills-20261105-20261105T070247Z.zip",
+  "sourceArchiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+  "sourceArchiveBytes": 92372582,
+  "manifestRevision": 3,
+  "manifestRevisedUtc": "2026-11-05T11:45:12.098837+00:00",
+  "skills": [
+    {
+      "name": "interview-script",
+      "category": "需求调研与文档",
+      "platformClass": "Skill",
+      "purpose": "访谈提纲与提问方法",
+      "priority": "P1",
+      "adaptation": "脱离外部工具可作为方法指引；访谈原件由任务授权提供",
+      "entry": "skills/interview-script/SKILL.md",
+      "entrySha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+      "entryBytes": 4817,
+      "files": 1,
+      "bytes": 4817,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/phuryn/pm-skills",
+      "recordedCommit": "2a12295a7717569baa7be181b4cfebe3ca38a6bb",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/interview-script/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "synthesize-research",
+      "category": "需求调研与文档",
+      "platformClass": "Skill",
+      "purpose": "研究材料归纳与来源追溯",
+      "priority": "P1",
+      "adaptation": "复用固定知识引用；分析结论不冒充用户或银行确认",
+      "entry": "skills/synthesize-research/SKILL.md",
+      "entrySha256": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c",
+      "entryBytes": 16135,
+      "files": 1,
+      "bytes": 16135,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "recordedCommit": "2574e29377c7173d0cecffef29a6ecbd7f8ccb5d",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "licenses/anthropics-knowledge-work-plugins/LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+          "bytes": 11607,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/synthesize-research/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../../CONNECTORS.md"
+      ]
+    },
+    {
+      "name": "transcribe",
+      "category": "需求调研与文档",
+      "platformClass": "连接器/工具适配候选",
+      "purpose": "音频转写与可选说话人标注",
+      "priority": "P2",
+      "adaptation": "原版依赖OpenAI；本平台复用既有授权转写服务，不改供应商默认绑定",
+      "entry": "skills/transcribe/SKILL.md",
+      "entrySha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+      "entryBytes": 2834,
+      "files": 7,
+      "bytes": 25203,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/skills",
+      "recordedCommit": "49f948faa9258a0c61caceaf225e179651397431",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/transcribe/LICENSE.txt",
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+          "bytes": 10776,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [
+        "Image service/host",
+        "Network/CLI installer"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/transcribe/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "ai-docs",
+      "category": "需求调研与文档",
+      "platformClass": "Skill + 校验工具",
+      "purpose": "企业文档、规则与API契约规范",
+      "priority": "P1",
+      "adaptation": "方法指引可优先适配；现有Python校验脚本另做受控工具",
+      "entry": "skills/ai-docs/SKILL.md",
+      "entrySha256": "68ec80a17b5b6c7aa5d329b4197d2821605f2206562313e4eb859bcbc7c9630b",
+      "entryBytes": 8285,
+      "files": 24,
+      "bytes": 65962,
+      "versionFromManifest": "2.0.0",
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/ai-docs/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "68ec80a17b5b6c7aa5d329b4197d2821605f2206562313e4eb859bcbc7c9630b",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "category": "UI设计与Demo开发",
+      "platformClass": "设计知识 + Skill",
+      "purpose": "按任务选择视觉、组件与交互规则",
+      "priority": "P1",
+      "adaptation": "与已上线916行参考库比对、去重；本地快照不能覆盖原固定来源",
+      "entry": "skills/ui-ux-pro-max/SKILL.md",
+      "entrySha256": "d459d0509f44b1aefaad2e7f758dc9c1a3ea4538adc5b1b519e44150c7e9ee9e",
+      "entryBytes": 47257,
+      "files": 42,
+      "bytes": 1765845,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "C:/Users/Xiaoniba/.agents/skills/ui-ux-pro-max/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "d459d0509f44b1aefaad2e7f758dc9c1a3ea4538adc5b1b519e44150c7e9ee9e",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "frontend-design",
+      "category": "UI设计与Demo开发",
+      "platformClass": "Skill",
+      "purpose": "有辨识度的界面设计方法",
+      "priority": "P1",
+      "adaptation": "与现有gh-anthropic-frontend-design分别保留来源，不因同名替换",
+      "entry": "skills/frontend-design/SKILL.md",
+      "entrySha256": "35c43b9d10c2388dbb228047ad028c989a14033750812125f351c85aa42c7a4a",
+      "entryBytes": 8315,
+      "files": 2,
+      "bytes": 18666,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/frontend-design/LICENSE.txt",
+          "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549",
+          "bytes": 10351,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/frontend-design/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "35c43b9d10c2388dbb228047ad028c989a14033750812125f351c85aa42c7a4a",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "frontend-app-builder",
+      "category": "UI设计与Demo开发",
+      "platformClass": "工作流候选",
+      "purpose": "从设计概念到页面与浏览器验证",
+      "priority": "P1",
+      "adaptation": "拆为任务流程/Skill引用；宿主图像与浏览器步骤须映射平台工具",
+      "entry": "skills/frontend-app-builder/SKILL.md",
+      "entrySha256": "9273de02827b29534be28fb2b37154c1571ac38b4e20d3ef5482b7e22af67394",
+      "entryBytes": 31802,
+      "files": 3,
+      "bytes": 51679,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Image service/host",
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/frontend-app-builder/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "9273de02827b29534be28fb2b37154c1571ac38b4e20d3ef5482b7e22af67394",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "frontend-testing-debugging",
+      "category": "浏览器测试与工程质量",
+      "platformClass": "Skill + 检查方法",
+      "purpose": "页面交互、响应式和错误回归",
+      "priority": "P1",
+      "adaptation": "指引可适配；执行复用平台隔离浏览器，不能要求云端宿主插件存在",
+      "entry": "skills/frontend-testing-debugging/SKILL.md",
+      "entrySha256": "03724620cf7e7de425b607a5492f572d867b1cf5d9c92c74bf50d057d7415e0b",
+      "entryBytes": 9800,
+      "files": 2,
+      "bytes": 9954,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/frontend-testing-debugging/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "03724620cf7e7de425b607a5492f572d867b1cf5d9c92c74bf50d057d7415e0b",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "playwright",
+      "category": "浏览器测试与工程质量",
+      "platformClass": "连接器/工具适配候选",
+      "purpose": "浏览器实际执行与截图",
+      "priority": "P2",
+      "adaptation": "复用已安装平台浏览器；不向Agent开放任意命令和用户浏览器Cookie",
+      "entry": "skills/playwright/SKILL.md",
+      "entrySha256": "c52cc95125b720cdc3c9829b0294c2752d4ae9b85a5282aa153da8bba929af87",
+      "entryBytes": 3918,
+      "files": 9,
+      "bytes": 23256,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/playwright/LICENSE.txt",
+          "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+          "bytes": 11552,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [
+        "Browser tool",
+        "Network/CLI installer"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/playwright/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "c52cc95125b720cdc3c9829b0294c2752d4ae9b85a5282aa153da8bba929af87",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "浏览器测试与工程质量",
+      "platformClass": "Skill",
+      "purpose": "复现、根因分析与验证闭环",
+      "priority": "P1",
+      "adaptation": "方法指引可适配，不需要新调度器",
+      "entry": "skills/systematic-debugging/SKILL.md",
+      "entrySha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "entryBytes": 9530,
+      "files": 11,
+      "bytes": 40842,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/obra/superpowers",
+      "recordedCommit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "licenses/superpowers/LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+          "bytes": 1070,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/systematic-debugging/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "category": "浏览器测试与工程质量",
+      "platformClass": "知识/设计工程规范",
+      "purpose": "React性能与实现准则",
+      "priority": "P1",
+      "adaptation": "保留规则来源和适用栈；需要实际工具才标检查已执行",
+      "entry": "skills/vercel-react-best-practices/SKILL.md",
+      "entrySha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+      "entryBytes": 7251,
+      "files": 79,
+      "bytes": 238234,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/vercel-labs/agent-skills",
+      "recordedCommit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_DECLARATION_ONLY",
+      "licenseEvidence": [],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/vercel-react-best-practices/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "web-design-guidelines",
+      "category": "浏览器测试与工程质量",
+      "platformClass": "Skill + 规范引用",
+      "purpose": "Web界面规范审查",
+      "priority": "P1",
+      "adaptation": "将远程当前规则固定为明确版本后使用，外部引用另验",
+      "entry": "skills/web-design-guidelines/SKILL.md",
+      "entrySha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+      "entryBytes": 1231,
+      "files": 1,
+      "bytes": 1231,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/web-design-guidelines/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "ppt-master",
+      "category": "PPT与PDF",
+      "platformClass": "能力包/执行器候选",
+      "purpose": "可编辑PPTX制作与模板加工",
+      "priority": "P2",
+      "adaptation": "独立安装生产/渲染/检查工具链，保留归属校验、许可及署名；未执行",
+      "entry": "skills/ppt-master/SKILL.md",
+      "entrySha256": "f724dd83bb1b2bd22ecc63fb946e52aa9454bf79cc5fe11ce923231165595c4f",
+      "entryBytes": 10470,
+      "files": 13051,
+      "bytes": 39908432,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/hugohe3/ppt-master",
+      "recordedCommit": "2e8238a57a3efd9e15bbb5e41ce32b95fe935af8",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/ppt-master/LICENSE",
+          "sha256": "cd9cf27f52d3c336dd42e13f4a1df453da118e25e15520bbe02f91d75531e91b",
+          "bytes": 1090,
+          "textType": "MIT-text"
+        },
+        {
+          "archiveEntry": "skills/ppt-master/scripts/pptx_shapes/data/NOTICE.md",
+          "sha256": "0bbf6c0a65a24f3d0d554e23dbc1b9acf18a92ed52745b5b65f74487dfbe1b7d",
+          "bytes": 2419,
+          "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+        },
+        {
+          "archiveEntry": "skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md",
+          "sha256": "3ebee5443665936ec90c9dc32641e7b5def0465ac8d215df901a96b6e202f11d",
+          "bytes": 5782,
+          "textType": "MIT-text"
+        },
+        {
+          "archiveEntry": "skills/ppt-master/templates/sounds/THIRD_PARTY_NOTICES.md",
+          "sha256": "9a21083354651d65e25cb2069ebfd0947a71efc3b992db8167a6a2108c92ca42",
+          "bytes": 3275,
+          "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+        }
+      ],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/ppt-master/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "f724dd83bb1b2bd22ecc63fb946e52aa9454bf79cc5fe11ce923231165595c4f",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "workflows/routing.md",
+        "workflows/profiles/image-to-pptx.md",
+        "workflows/profiles/beautify-pptx.md",
+        "workflows/generate-pptx.md",
+        "workflows/profiles/quick-generate.md",
+        "workflows/create-template.md",
+        "workflows/edit-native-pptx.md",
+        "workflows/routing.md",
+        "SPONSORS.md",
+        "SPONSORS_CN.md"
+      ]
+    },
+    {
+      "name": "pdf",
+      "category": "PPT与PDF",
+      "platformClass": "Skill + 工具适配候选",
+      "purpose": "PDF提取、生成和实际渲染检查",
+      "priority": "P2",
+      "adaptation": "Poppler与Python工具分别受控；不是PPTX模板执行器",
+      "entry": "skills/pdf/SKILL.md",
+      "entrySha256": "724b72c932053fd87133144405b00fbeec30285ee770168328c8f591ec89c134",
+      "entryBytes": 2584,
+      "files": 4,
+      "bytes": 15097,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/pdf/LICENSE.txt",
+          "sha256": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
+          "bytes": 10977,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [
+        "Python renderer/libraries",
+        "Network/CLI installer"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/pdf/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "724b72c932053fd87133144405b00fbeec30285ee770168328c8f591ec89c134",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "guizang-ppt-skill",
+      "category": "PPT与PDF",
+      "platformClass": "HTML演示工作流 + 设计规范",
+      "purpose": "横向网页演示与视觉样式",
+      "priority": "P2",
+      "adaptation": "输出是HTML演示，不能据此宣称可编辑PPTX",
+      "entry": "skills/guizang-ppt-skill/SKILL.md",
+      "entrySha256": "be0d3b32cfcb95925362706805477eb8baab7a1ce3b9a3fd037e5c5ee139df5e",
+      "entryBytes": 43757,
+      "files": 40,
+      "bytes": 5850932,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/guizang-ppt-skill/LICENSE",
+          "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+          "bytes": 35184,
+          "textType": "AGPL-text"
+        }
+      ],
+      "dependencies": [
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/guizang-ppt-skill/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "be0d3b32cfcb95925362706805477eb8baab7a1ce3b9a3fd037e5c5ee139df5e",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "artifact-template-ms-solution",
+      "category": "PPT与PDF",
+      "platformClass": "通用模板输入 + 适配指引",
+      "purpose": "明数科技方案PPT底稿",
+      "priority": "P2",
+      "adaptation": "原PPTX不可变；占位/可改区/覆盖范围与模板权利另核；宿主Presentations依赖未接通",
+      "entry": "skills/artifact-template-ms-solution/SKILL.md",
+      "entrySha256": "d5de38443dcfdbaae97f6791643d33f60495ae639568390f58b5695a14008c9a",
+      "entryBytes": 1470,
+      "files": 5,
+      "bytes": 13629973,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Host Presentations plugin",
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/artifact-template-ms-solution/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "d5de38443dcfdbaae97f6791643d33f60495ae639568390f58b5695a14008c9a",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "artifact-template-work-report",
+      "category": "PPT与PDF",
+      "platformClass": "通用模板输入 + 适配指引",
+      "purpose": "工作汇报PPT底稿",
+      "priority": "P2",
+      "adaptation": "原PPTX不可变；业务授权与品牌使用范围另核；宿主Presentations依赖未接通",
+      "entry": "skills/artifact-template-work-report/SKILL.md",
+      "entrySha256": "d9ee061390d850afe95aaf3ada0ded61a7d42cd6854c360bf3d0ae261badb136",
+      "entryBytes": 1635,
+      "files": 5,
+      "bytes": 3680887,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Host Presentations plugin",
+        "Browser tool"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/artifact-template-work-report/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "d9ee061390d850afe95aaf3ada0ded61a7d42cd6854c360bf3d0ae261badb136",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "drawio-flowchart",
+      "category": "流程图与图片",
+      "platformClass": "能力包/确定性工具候选",
+      "purpose": "中文泳道流程图与可编辑drawio交付",
+      "priority": "P2",
+      "adaptation": "优先接平台隔离工具；运行路径/浏览器/依赖及渲染证据另验",
+      "entry": "skills/drawio-flowchart/SKILL.md",
+      "entrySha256": "7a2c5dd58010a0984a276cdbd741eaefb023541d755b2b7855c39d5eb8b8b933",
+      "entryBytes": 3641,
+      "files": 8,
+      "bytes": 40246,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/drawio-flowchart/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "7a2c5dd58010a0984a276cdbd741eaefb023541d755b2b7855c39d5eb8b8b933",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "references/spec.md",
+        "references/runtime.md"
+      ]
+    },
+    {
+      "name": "baoyu-image-gen",
+      "category": "流程图与图片",
+      "platformClass": "多供应商工具适配候选",
+      "purpose": "图像生成请求和结果保存",
+      "priority": "P2",
+      "adaptation": "凭据归平台，复用现有媒体接入；按实际供应商授权，不运行原密钥探测流程",
+      "entry": "skills/baoyu-image-gen/SKILL.md",
+      "entrySha256": "72a813bcc5e7e0e3314f1af4993f18968f5a0841372feb64619d4fa08c2d4ada",
+      "entryBytes": 20957,
+      "files": 49,
+      "bytes": 372858,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Image service/host",
+        "Network/CLI installer"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/baoyu-image-gen/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "72a813bcc5e7e0e3314f1af4993f18968f5a0841372feb64619d4fa08c2d4ada",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "baoyu-infographic",
+      "category": "流程图与图片",
+      "platformClass": "Skill + 设计规范/布局",
+      "purpose": "信息图的内容与视觉组织",
+      "priority": "P2",
+      "adaptation": "指引与实际图片生成拆开，版权与模板素材分别核验",
+      "entry": "skills/baoyu-infographic/SKILL.md",
+      "entrySha256": "f6121cbf49a3e2ef62aa69b79d09f98786d2f90b6bb450aa42ebaaa1fd76d4ab",
+      "entryBytes": 20291,
+      "files": 50,
+      "bytes": 97849,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Image service/host"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/baoyu-infographic/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "f6121cbf49a3e2ef62aa69b79d09f98786d2f90b6bb450aa42ebaaa1fd76d4ab",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "references/codex-imagegen.md",
+        "references/codex-imagegen.md"
+      ]
+    },
+    {
+      "name": "baoyu-article-illustrator",
+      "category": "流程图与图片",
+      "platformClass": "Skill + 工作流候选",
+      "purpose": "文章配图规划与执行组织",
+      "priority": "P2",
+      "adaptation": "原文和图片输入按任务绑定，生图工具另接并单独留证",
+      "entry": "skills/baoyu-article-illustrator/SKILL.md",
+      "entrySha256": "5f99fc77bdf524fe0cfff36f17844ce6425ae2c45cb139836fe77727dcb65370",
+      "entryBytes": 17450,
+      "files": 37,
+      "bytes": 140562,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Image service/host"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/baoyu-article-illustrator/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "5f99fc77bdf524fe0cfff36f17844ce6425ae2c45cb139836fe77727dcb65370",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "references/codex-imagegen.md",
+        "references/workflow.md",
+        "references/style-presets.md",
+        "references/styles.md",
+        "references/config/first-time-setup.md",
+        "references/workflow.md#step-1-pre-check",
+        "references/workflow.md#step-2-setup--analyze",
+        "references/workflow.md#step-3-confirm-settings-",
+        "references/workflow.md#step-4-generate-outline",
+        "references/prompt-construction.md",
+        "references/codex-imagegen.md",
+        "references/workflow.md#step-5-generate-images",
+        "{relative-path}/NN-{type}-{slug}.png",
+        "references/workflow.md",
+        "references/usage.md",
+        "references/styles.md",
+        "references/style-presets.md",
+        "references/prompt-construction.md",
+        "references/config/first-time-setup.md"
+      ]
+    },
+    {
+      "name": "baoyu-cover-image",
+      "category": "流程图与图片",
+      "platformClass": "Skill + 设计规范",
+      "purpose": "封面的构图和风格作业",
+      "priority": "P2",
+      "adaptation": "风格指引与实际图片输出、许可分别验收",
+      "entry": "skills/baoyu-cover-image/SKILL.md",
+      "entrySha256": "f4534d931bd394e5a4fb0d2c1318a6efd3d9d87dd80027517688dea84ce9e5fd",
+      "entryBytes": 18218,
+      "files": 35,
+      "bytes": 108819,
+      "versionFromManifest": null,
+      "recordedUpstream": null,
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Local immutable snapshot; upstream commit not inferred",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Image service/host"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/baoyu-cover-image/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "f4534d931bd394e5a4fb0d2c1318a6efd3d9d87dd80027517688dea84ce9e5fd",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "references/codex-imagegen.md",
+        "references/style-presets.md",
+        "references/auto-selection.md",
+        "references/types.md",
+        "references/palettes/",
+        "references/renderings/",
+        "references/dimensions/text.md",
+        "references/dimensions/mood.md",
+        "references/dimensions/font.md",
+        "references/config/first-time-setup.md",
+        "references/workflow/reference-images.md",
+        "references/workflow/reference-images.md",
+        "references/workflow/confirm-options.md",
+        "references/workflow/prompt-template.md",
+        "references/codex-imagegen.md",
+        "references/config/preferences-schema.md",
+        "references/dimensions/text.md",
+        "references/dimensions/mood.md",
+        "references/dimensions/font.md",
+        "references/palettes/",
+        "references/renderings/",
+        "references/types.md",
+        "references/auto-selection.md",
+        "references/style-presets.md",
+        "references/compatibility.md",
+        "references/visual-elements.md",
+        "references/workflow/confirm-options.md",
+        "references/workflow/prompt-template.md",
+        "references/workflow/reference-images.md",
+        "references/config/preferences-schema.md",
+        "references/config/first-time-setup.md",
+        "references/config/watermark-guide.md"
+      ]
+    },
+    {
+      "name": "figma-design-to-code",
+      "category": "Figma按需",
+      "platformClass": "连接器工作流候选",
+      "purpose": "Figma上下文到代码",
+      "priority": "P3",
+      "adaptation": "需获授权Figma连接器、文档和设计节点；备份不携带OAuth",
+      "entry": "skills/figma-design-to-code/SKILL.md",
+      "entrySha256": "936bbe68b4731d4a8748db15f85247efde232c8ae0902857c2c79a9ed40649ea",
+      "entryBytes": 4983,
+      "files": 1,
+      "bytes": 4983,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Figma MCP/Plugin API"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/figma-design-to-code/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "936bbe68b4731d4a8748db15f85247efde232c8ae0902857c2c79a9ed40649ea",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../figma-generate-design/SKILL.md"
+      ]
+    },
+    {
+      "name": "figma-generate-design",
+      "category": "Figma按需",
+      "platformClass": "连接器工作流候选",
+      "purpose": "将页面结构写入Figma",
+      "priority": "P3",
+      "adaptation": "Figma写操作需明确范围与实际API/插件，不因读取Skill获得写入权限",
+      "entry": "skills/figma-generate-design/SKILL.md",
+      "entrySha256": "4585464c09bed50215151e468ab8476848adcf56da017811ddcbfff199ee0b56",
+      "entryBytes": 33620,
+      "files": 3,
+      "bytes": 40083,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Figma MCP/Plugin API"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/figma-generate-design/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "4585464c09bed50215151e468ab8476848adcf56da017811ddcbfff199ee0b56",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../figma-use/SKILL.md",
+        "../figma-use/SKILL.md",
+        "../figma-code-connect/SKILL.md",
+        "references/discover-product-font.md",
+        "../figma-use/references/variable-patterns.md",
+        "../figma-use/references/text-style-patterns.md",
+        "../figma-use/references/effect-style-patterns.md",
+        "../figma-use/references/component-patterns.md#overriding-text-in-a-component-instance",
+        "references/componentization.md",
+        "../figma-generate-library/references/component-creation.md",
+        "../figma-use/references/component-patterns.md#instance_swap-avoiding-variant-explosion",
+        "references/discover-product-font.md#verify-the-font-after-building",
+        "../figma-use/SKILL.md",
+        "../figma-use/references/component-patterns.md",
+        "../figma-use/references/variable-patterns.md",
+        "../figma-use/references/text-style-patterns.md",
+        "../figma-use/references/effect-style-patterns.md",
+        "../figma-use/references/gotchas.md",
+        "../figma-use/SKILL.md#6-error-recovery--self-correction"
+      ]
+    },
+    {
+      "name": "figma-generate-library",
+      "category": "Figma按需",
+      "platformClass": "设计系统 + 连接器工作流候选",
+      "purpose": "在Figma构建变量和组件库",
+      "priority": "P3",
+      "adaptation": "设计规范与Figma工具分开；来源文件和目标项目需获授权",
+      "entry": "skills/figma-generate-library/SKILL.md",
+      "entrySha256": "30ec309c6615064b04f7fc50452da5e8d66714fceae795b249a1c9ada87f4032",
+      "entryBytes": 24089,
+      "files": 16,
+      "bytes": 227412,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Figma MCP/Plugin API"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/figma-generate-library/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "30ec309c6615064b04f7fc50452da5e8d66714fceae795b249a1c9ada87f4032",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../figma-use/references/gotchas.md#set-current-page-once-per-use_figma-call--split-multi-page-work-across-calls",
+        "references/naming-conventions.md",
+        "references/token-creation.md",
+        "references/discovery-phase.md",
+        "references/token-creation.md",
+        "references/documentation-creation.md",
+        "references/component-creation.md",
+        "references/code-connect-setup.md",
+        "references/naming-conventions.md",
+        "references/error-recovery.md",
+        "scripts/inspectFileStructure.js",
+        "scripts/createVariableCollection.js",
+        "scripts/createSemanticTokens.js",
+        "scripts/createComponentWithVariants.js",
+        "scripts/bindVariablesToComponent.js",
+        "scripts/createDocumentationPage.js",
+        "scripts/validateCreation.js",
+        "scripts/cleanupOrphans.js"
+      ]
+    },
+    {
+      "name": "figma-code-connect",
+      "category": "Figma按需",
+      "platformClass": "连接器/工程适配Skill",
+      "purpose": "Figma组件与代码连接",
+      "priority": "P3",
+      "adaptation": "项目映射文件和Figma工具单独验证",
+      "entry": "skills/figma-code-connect/SKILL.md",
+      "entrySha256": "8ab45f7f158f9695ff58627ae950e89859abc58e99cd080ccacf384aca286485",
+      "entryBytes": 27197,
+      "files": 3,
+      "bytes": 61962,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Figma MCP/Plugin API"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/figma-code-connect/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "8ab45f7f158f9695ff58627ae950e89859abc58e99cd080ccacf384aca286485",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "references/advanced-patterns.md",
+        "references/api.md",
+        "references/advanced-patterns.md",
+        "references/api.md",
+        "references/advanced-patterns.md"
+      ]
+    },
+    {
+      "name": "figma-use",
+      "category": "Figma按需",
+      "platformClass": "连接器工具使用指引",
+      "purpose": "Figma Plugin API操作契约",
+      "priority": "P3",
+      "adaptation": "工具说明不等于云端已有MCP或已授权账户",
+      "entry": "skills/figma-use/SKILL.md",
+      "entrySha256": "7de62bb574c7acf3241643e0aafcea13e48ff06a12ef5203447eda3584e6ff4f",
+      "entryBytes": 35188,
+      "files": 21,
+      "bytes": 701693,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/openai/plugins",
+      "recordedCommit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+      "licenseEvidence": [],
+      "dependencies": [
+        "Figma MCP/Plugin API"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/figma-use/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "7de62bb574c7acf3241643e0aafcea13e48ff06a12ef5203447eda3584e6ff4f",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../figma-generate-design/SKILL.md",
+        "../figma-generate-library/SKILL.md",
+        "references/plugin-api-standalone.index.md",
+        "references/working-with-design-systems/wwds.md",
+        "references/gotchas.md#canonical-text-edit-recipe-font-load--await--mutate--return-ids",
+        "references/gotchas.md#layoutsizinghorizontallayoutsizingvertical-value-rules-fixed-hug-fill",
+        "references/gotchas.md#layoutsizing-vs-axissizingmode-two-different-sizing-enums",
+        "references/gotchas.md",
+        "references/variable-patterns.md",
+        "references/component-patterns.md#component-property-owner-narrowing",
+        "references/gotchas.md",
+        "references/gotchas.md#set-current-page-once-per-use_figma-call--split-multi-page-work-into-parallel-calls",
+        "../figma-use-slides/SKILL.md",
+        "../figma-use-slides/SKILL.md",
+        "references/gotchas.md#layoutsizinghorizontallayoutsizingvertical-value-rules-fixed-hug-fill",
+        "references/component-patterns.md#component-property-owner-narrowing",
+        "references/validation-and-recovery.md",
+        "references/gotchas.md#canonical-text-edit-recipe-font-load--await--mutate--return-ids",
+        "references/gotchas.md",
+        "references/gotchas.md#canonical-text-edit-recipe-font-load--await--mutate--return-ids",
+        "references/common-patterns.md",
+        "references/plugin-api-patterns.md",
+        "references/api-reference.md",
+        "references/validation-and-recovery.md",
+        "references/component-patterns.md",
+        "references/variable-patterns.md",
+        "references/text-style-patterns.md",
+        "references/effect-style-patterns.md",
+        "references/plugin-api-standalone.index.md"
+      ]
+    },
+    {
+      "name": "write-spec",
+      "category": "需求调研与文档",
+      "platformClass": "Skill",
+      "purpose": "将需求写成范围和可验收规格",
+      "priority": "P1",
+      "adaptation": "将任务事实作为输入，不自动开立外部工单",
+      "entry": "skills/write-spec/SKILL.md",
+      "entrySha256": "ca6670913878b4ac4582727562bfced5271492a5a800d934f68c9e7bc1cd4dcc",
+      "entryBytes": 12326,
+      "files": 2,
+      "bytes": 23933,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "recordedCommit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+      "sourceEvidenceLevel": "Recorded previous installation; not independently fetched this turn",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/write-spec/LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+          "bytes": 11607,
+          "textType": "Apache-2.0-text"
+        },
+        {
+          "archiveEntry": "licenses/anthropics-knowledge-work-plugins/LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+          "bytes": 11607,
+          "textType": "Apache-2.0-text"
+        }
+      ],
+      "dependencies": [],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/write-spec/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "ca6670913878b4ac4582727562bfced5271492a5a800d934f68c9e7bc1cd4dcc",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": [
+        "../../CONNECTORS.md"
+      ]
+    },
+    {
+      "name": "openspec-explore",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-explore/SKILL.md",
+      "entrySha256": "0c97108351cff3bc0b84b53c173cfa6615b5fbcb67742140940bd7f2858e6231",
+      "entryBytes": 23819,
+      "files": 2,
+      "bytes": 24898,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-explore/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-explore/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "0c97108351cff3bc0b84b53c173cfa6615b5fbcb67742140940bd7f2858e6231",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-new-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-new-change/SKILL.md",
+      "entrySha256": "d850e0126c5406df099efba86b7d4d6cb77cd983c03cda0618090fc51c95dc2c",
+      "entryBytes": 5894,
+      "files": 2,
+      "bytes": 6973,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-new-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-new-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "d850e0126c5406df099efba86b7d4d6cb77cd983c03cda0618090fc51c95dc2c",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-continue-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-continue-change/SKILL.md",
+      "entrySha256": "68f15a5a04c64627c27721f9d123037c6c022c268a25a8f4a6219ec5d52aef9e",
+      "entryBytes": 10770,
+      "files": 2,
+      "bytes": 11849,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-continue-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-continue-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "68f15a5a04c64627c27721f9d123037c6c022c268a25a8f4a6219ec5d52aef9e",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-apply-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-apply-change/SKILL.md",
+      "entrySha256": "148b9d1929b5b10303633f564e71135fa2e094882d39c90cf04e9555c7b78b99",
+      "entryBytes": 11384,
+      "files": 2,
+      "bytes": 12463,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-apply-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-apply-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "148b9d1929b5b10303633f564e71135fa2e094882d39c90cf04e9555c7b78b99",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-update-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-update-change/SKILL.md",
+      "entrySha256": "abd47ed5f096d1da4755cd34ab4f9de4640d1dc9026c0aaed6d646ce447fb2f6",
+      "entryBytes": 11704,
+      "files": 2,
+      "bytes": 12783,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-update-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-update-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "abd47ed5f096d1da4755cd34ab4f9de4640d1dc9026c0aaed6d646ce447fb2f6",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-ff-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-ff-change/SKILL.md",
+      "entrySha256": "fa6d22b4a280f703e65ff502b05702649fb084a8b81ac371fca3e9b5ec56d0c3",
+      "entryBytes": 11684,
+      "files": 2,
+      "bytes": 12763,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-ff-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-ff-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "fa6d22b4a280f703e65ff502b05702649fb084a8b81ac371fca3e9b5ec56d0c3",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-sync-specs",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-sync-specs/SKILL.md",
+      "entrySha256": "6f951016a31d8400669573a1d154bb7275b71aee31e0891b1565c942b0df4a4f",
+      "entryBytes": 15826,
+      "files": 2,
+      "bytes": 16905,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-sync-specs/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-sync-specs/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "6f951016a31d8400669573a1d154bb7275b71aee31e0891b1565c942b0df4a4f",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-archive-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-archive-change/SKILL.md",
+      "entrySha256": "c3df5c96f8e829ed16952689de041d215b7d5749b0b261b1531c685d4ee68bed",
+      "entryBytes": 16645,
+      "files": 2,
+      "bytes": 17724,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-archive-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-archive-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "c3df5c96f8e829ed16952689de041d215b7d5749b0b261b1531c685d4ee68bed",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-bulk-archive-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-bulk-archive-change/SKILL.md",
+      "entrySha256": "5b7db8d06dcd212be2322c35cfcbd89bdd4e8a7f23af59f745ab4de66b6d16a4",
+      "entryBytes": 22320,
+      "files": 2,
+      "bytes": 23399,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-bulk-archive-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-bulk-archive-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "5b7db8d06dcd212be2322c35cfcbd89bdd4e8a7f23af59f745ab4de66b6d16a4",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-verify-change",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-verify-change/SKILL.md",
+      "entrySha256": "b7cffa7efb886ba77e41e6225df7e69bc58e9be1fa7a081398012f7207cb5ad9",
+      "entryBytes": 20530,
+      "files": 2,
+      "bytes": 21609,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-verify-change/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-verify-change/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "b7cffa7efb886ba77e41e6225df7e69bc58e9be1fa7a081398012f7207cb5ad9",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-onboard",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-onboard/SKILL.md",
+      "entrySha256": "49d2c3ab683be2d72da58a4b07fb01f944c9062f2e106d20c5c74fe458b07c15",
+      "entryBytes": 19473,
+      "files": 2,
+      "bytes": 20552,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-onboard/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-onboard/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "49d2c3ab683be2d72da58a4b07fb01f944c9062f2e106d20c5c74fe458b07c15",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    },
+    {
+      "name": "openspec-propose",
+      "category": "OpenSpec规格变更闭环",
+      "platformClass": "工作流 + CLI适配候选",
+      "purpose": "规格变更的显式选择流程",
+      "priority": "P3",
+      "adaptation": "12个入口共用同一OpenSpec CLI；仅在项目明确采用时挂载，不强加计划或审批",
+      "entry": "skills/openspec-propose/SKILL.md",
+      "entrySha256": "3649c686b6afa5743998ae468cae29d343726fb5f27b657fc8bdd66b5a4ea1de",
+      "entryBytes": 16749,
+      "files": 2,
+      "bytes": 17828,
+      "versionFromManifest": null,
+      "recordedUpstream": "https://github.com/Fission-AI/OpenSpec",
+      "recordedCommit": null,
+      "sourceEvidenceLevel": "Bundled generated CLI version",
+      "licenseEvidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+      "licenseEvidence": [
+        {
+          "archiveEntry": "skills/openspec-propose/LICENSE",
+          "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+          "bytes": 1079,
+          "textType": "MIT-text"
+        }
+      ],
+      "dependencies": [
+        "OpenSpec CLI"
+      ],
+      "existingLocalEntry": {
+        "path": "D:/codex-home/skills/openspec-propose/SKILL.md",
+        "entryExists": true,
+        "entrySha256": "3649c686b6afa5743998ae468cae29d343726fb5f27b657fc8bdd66b5a4ea1de",
+        "matchesArchiveEntry": true
+      },
+      "states": {
+        "archiveVerified": true,
+        "platformAssetImported": false,
+        "guidanceLoadedInPlatform": false,
+        "platformToolExecuted": false,
+        "outputChecked": false
+      },
+      "relativeReferences": []
+    }
+  ],
+  "templates": [
+    {
+      "id": "artifact-template-ms-solution",
+      "entry": "skills/artifact-template-ms-solution/assets/reference.pptx",
+      "sha256": "c0bd37a67cf325d27e047e8cdc7d842ffdfe2adac90d02c959ede8a5a13b3b34",
+      "bytes": 12707299,
+      "slides": 40,
+      "containerCRC": "PASS",
+      "rendering": "NOT_RUN",
+      "userTemplateOwnership": "PRESERVED_USER_INSTALLED_TEMPLATE; no redistribution right inferred",
+      "config": {
+        "schemaVersion": 1,
+        "kind": "presentation",
+        "reference": "assets/reference.pptx",
+        "preview": "assets/preview.png"
+      }
+    },
+    {
+      "id": "artifact-template-work-report",
+      "entry": "skills/artifact-template-work-report/assets/reference.pptx",
+      "sha256": "e817e8ddf44419c880540241feccd2cb470aedca4b14ae965bdc956349ed211b",
+      "bytes": 1905563,
+      "slides": 11,
+      "containerCRC": "PASS",
+      "rendering": "NOT_RUN",
+      "userTemplateOwnership": "PRESERVED_USER_INSTALLED_TEMPLATE; no redistribution right inferred",
+      "config": {
+        "schemaVersion": 1,
+        "kind": "presentation",
+        "reference": "assets/reference.pptx",
+        "preview": "assets/preview.png"
+      }
+    }
+  ],
+  "role": "READ_ONLY_RESOURCE_REVIEW; not an installation package or a live asset publication",
+  "runtimeReferences": {
+    "OpenSpec": {
+      "version": "1.16.0",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "archivePath": "runtime/openspec-cli"
+    },
+    "Drawio": {
+      "archivePath": "runtime/drawio-tools",
+      "browserBinaryBundled": false
+    }
+  },
+  "producerVerificationReference": {
+    "path": "D:/codex-home/backups/fde-skills/FDE-Skills-20261105-20261105T070247Z.verification.json",
+    "sha256": "167f49ee2cbae8962322755434db02b893ab54683899165f2b020d400951dcd0",
+    "reportedStatus": "PASS",
+    "reportedTests": [
+      {
+        "test": "extracted whole-package checksum verification",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "installation preflight",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "actual installation into independent Unicode paths",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "40 skills, no system skills, no global rules overwrite",
+        "passed": true,
+        "exit": null
+      },
+      {
+        "test": "existing installation refuses overwrite",
+        "passed": true,
+        "exit": 1
+      },
+      {
+        "test": "relocated flowchart doctor",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "real offline flowchart output",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "flowchart semantic and layout metrics",
+        "passed": true,
+        "exit": null
+      },
+      {
+        "test": "installed OpenSpec CLI version",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "isolated OpenSpec initialization",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "OpenSpec valid specification accepted",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "OpenSpec missing scenario rejected",
+        "passed": true,
+        "exit": 1
+      },
+      {
+        "test": "PPT Master original attribution preserved",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "packaged ai-docs v2 traceability validator",
+        "passed": true,
+        "exit": 0
+      },
+      {
+        "test": "skill entrypoints and Chinese global instructions UTF-8 readback",
+        "passed": true,
+        "exit": null
+      }
+    ],
+    "verificationLevel": "Existing producer receipt read; installation and smoke executions not rerun in this review"
+  }
+}

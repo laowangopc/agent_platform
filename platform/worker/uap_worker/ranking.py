@@ -1,0 +1,60 @@
+"""Versioned deterministic strategy execution. Weight changes are domain data."""
+from __future__ import annotations
+from decimal import Decimal,InvalidOperation
+from .common import WorkerError,digest
+
+METRICS={'document_available','risk_headroom','purpose_match','credit_path','yield_score','term_match','marketing_priority'}
+
+def validate_policy(policy):
+    if not isinstance(policy,dict) or set(policy)-{'id','version','baseScore','components','topK','dedupe','tieBreakers','classification'}:raise WorkerError('STRATEGY_INVALID','排序策略含未支持字段',422)
+    if not policy.get('id') or not policy.get('version') or policy.get('topK') not in {1,2,3} or policy.get('dedupe') not in {'registered_product','product'}:raise WorkerError('STRATEGY_INVALID','排序策略版本、数量或去重配置无效',422)
+    rows=policy.get('components');seen=set()
+    if not isinstance(rows,list) or not 1<=len(rows)<=16:raise WorkerError('STRATEGY_INVALID','排序维度数量无效',422)
+    for row in rows:
+        if set(row)!={'metric','weight','missing'} or row['metric'] not in METRICS or row['metric'] in seen or row['missing'] not in {'zero','exclude'}:raise WorkerError('STRATEGY_INVALID','排序维度或缺值处理无效',422)
+        seen.add(row['metric'])
+        try:w=Decimal(str(row['weight']))
+        except InvalidOperation:raise WorkerError('STRATEGY_INVALID','排序权重不是有效十进制数',422) from None
+        if not w.is_finite() or w<0 or w>1000:raise WorkerError('STRATEGY_INVALID','排序权重超出允许范围',422)
+    if policy.get('tieBreakers')!=['fee_description','cash_available_at','product_id']:raise WorkerError('STRATEGY_INVALID','需要明确且稳定的同分处理顺序',422)
+    try:base=Decimal(str(policy.get('baseScore','0')))
+    except InvalidOperation:raise WorkerError('STRATEGY_INVALID','基础分无效',422) from None
+    if not base.is_finite() or abs(base)>1000:raise WorkerError('STRATEGY_INVALID','基础分超出允许范围',422)
+
+def select_policy(config,mode,context):
+    profiles=config.get('profiles',{});rollout=config.get('rollout',{})
+    baseline=profiles.get(mode);candidate=profiles.get(mode+'-candidate')
+    if baseline is None:raise WorkerError('STRATEGY_MODE_MISSING','未配置当前业务方向的排序策略',422)
+    percent=rollout.get('percent',0)
+    if isinstance(percent,bool) or not isinstance(percent,int) or not 0<=percent<=100:raise WorkerError('STRATEGY_ROLLOUT_INVALID','灰度比例无效',422)
+    bucket=int(digest([context.get('tenantId'),context.get('subject'),config['id'],rollout.get('cohort','')])[:8],16)%100
+    active=candidate if candidate and bucket<percent else baseline;validate_policy(active)
+    return active,{'bucket':bucket,'percent':percent,'cohort':rollout.get('cohort',''),'selected':'candidate' if active is candidate else 'baseline','strategyId':active['id'],'strategyVersion':active['version'],'strategyDigest':digest(active),'configDigest':digest(config)}
+
+def rank(candidates,policy):
+    validate_policy(policy);rows=[];excluded=[]
+    for item in candidates:
+        if item.get('compliancePassed') is not True:raise WorkerError('STRATEGY_COMPLIANCE_REQUIRED','排序只接受实际校验通过的候选',403)
+        score=Decimal(str(policy.get('baseScore','0')));parts=[];missing=False
+        for component in policy['components']:
+            value=item.get('metrics',{}).get(component['metric'])
+            if value is None:
+                if component['missing']=='exclude':missing=True
+                number=Decimal(0)
+            else:
+                try:number=Decimal(str(value))
+                except InvalidOperation:raise WorkerError('STRATEGY_METRIC_INVALID','策略输入不是有效十进制数',422) from None
+                if not number.is_finite() or abs(number)>1000000:raise WorkerError('STRATEGY_METRIC_INVALID','策略输入超出范围',422)
+            contribution=number*Decimal(str(component['weight']));score+=contribution
+            parts.append({'metric':component['metric'],'value':None if value is None else str(number),'weight':str(component['weight']),'contribution':str(contribution),'missingPolicy':component['missing']})
+        if missing:excluded.append({'product_id':item['product_id'],'reason':'RANKING_METRIC_MISSING'});continue
+        rows.append((score,item,parts))
+    rows.sort(key=lambda row:(-row[0],not row[1].get('fee_description'),row[1].get('cash_available_at') or '9999',row[1]['product_id']))
+    seen=set();result=[]
+    for score,item,parts in rows:
+        key=item.get('registration_id') if policy['dedupe']=='registered_product' else item['product_id']
+        if not key:excluded.append({'product_id':item['product_id'],'reason':'DEDUPE_ID_MISSING'});continue
+        if key in seen:continue
+        seen.add(key);result.append({'product_id':item['product_id'],'product_share_id':item.get('product_share_id'),'kind':item['kind'],'rank':len(result)+1,'score':str(score),'scoreComponents':parts,'dedupeKey':key})
+        if len(result)>=policy['topK']:break
+    return {'product_indices':result,'excluded':excluded,'evaluatedCount':len(candidates),'strategyId':policy['id'],'strategyVersion':policy['version'],'strategyDigest':digest(policy)}

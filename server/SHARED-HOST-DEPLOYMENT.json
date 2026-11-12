@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "recordedAt": "2026-11-04T10:18:33.096409+08:00",
-  "status": "READ_ONLY_PREFLIGHT_COMPLETE_DEPLOYMENT_NOT_STARTED",
+  "recordedAt": "2026-11-04T12:06:36.468255+08:00",
+  "status": "DEPLOYED_PRODUCT_STUDIO_REAL_MODEL_VERIFIED_CALLER_NETWORK_PARTIAL",
   "userInstruction": "当前的中间件服务尽量复用，但不要改动业务服务",
   "target": {
     "host": "124.221.210.78",
@@ -11,9 +11,9 @@
     "privateKeyStorage": "Authorized key used in memory only; no key value or key archive in deliverables"
   },
   "scope": "Existing MVP Agent API and two new TEST_ONLY business instances; existing host business services are protected",
-  "deploymentStarted": false,
-  "serverMutationsPerformed": false,
-  "modelInvoked": false,
+  "deploymentStarted": true,
+  "serverMutationsPerformed": true,
+  "modelInvoked": true,
   "installedHostRuntime": {
     "python": "3.12.3",
     "systemd": "255",
@@ -26,19 +26,19 @@
     {
       "component": "Docker and Compose",
       "mode": "EXISTING_RUNTIME_SERVICE",
-      "currentIntegrationState": "NOT_DEPLOYED",
+      "currentIntegrationState": "DEPLOYED_AND_VERIFIED",
       "boundary": "No daemon restart, upgrade, network reconfiguration or cleanup; future UAP resources use independent names"
     },
     {
       "component": "systemd and Python",
       "mode": "EXISTING_HOST_RUNTIME_PRIVATE_DEPENDENCIES",
-      "currentIntegrationState": "NOT_DEPLOYED",
+      "currentIntegrationState": "DEPLOYED_AND_VERIFIED",
       "boundary": "Private dependency installation under UAP root; no system Python or global site-packages changes; offline pip bootstrap must be adapted"
     },
     {
       "component": "Caddy",
       "mode": "EXISTING_IMAGE_NEW_UAP_INSTANCE",
-      "currentIntegrationState": "NOT_DEPLOYED",
+      "currentIntegrationState": "DEPLOYED_AND_VERIFIED",
       "image": "caddy@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d",
       "imageId": "sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d",
       "observedVersion": "2.10.2",
@@ -59,7 +59,7 @@
     {
       "component": "SQLite",
       "mode": "PER_INSTANCE_PRIVATE_DATABASE",
-      "currentIntegrationState": "NOT_DEPLOYED_ON_THIS_HOST",
+      "currentIntegrationState": "NEW_PRIVATE_DATABASES_CREATED_AND_PERSISTENCE_VERIFIED",
       "boundary": "Platform and two new test instances remain separate; platform accesses business facts through authorized HTTP APIs"
     }
   ],
@@ -75,8 +75,8 @@
     "backendExposure": "loopback or dedicated UAP network only; no business database network joining",
     "portChecksValidAt": "2026-11-04T02:11:56.652105+00:00",
     "portsWereFreeAtAudit": true,
-    "dnsAndCertificate": "New host/IP certificate and separate business origins required; not configured",
-    "resourceLimits": "Set per UAP process/container before launch; no capacity/latency guarantee from this audit"
+    "dnsAndCertificate": "New private CA and host/IP certificate issued and verified via SSH tunnel; enterprise DNS and client browser trust configuration pending",
+    "resourceLimits": "Applied and inspected: API 1CPU/1536MiB, each new business .25CPU/512MiB, gateway .25CPU/256MiB"
   },
   "protectedExistingResources": {
     "existingContainerCount": 53,
@@ -148,7 +148,9 @@
       "state",
       "startedAt",
       "restartCount",
-      "ports"
+      "ports",
+      "networks",
+      "mounts"
     ],
     "gatewayConfigDigests": {
       "weizhihub-webmail-tls": [
@@ -191,7 +193,57 @@
     "changesObserved": [],
     "businessFunctionalRegression": "NOT_RUN",
     "appCodeChanged": false,
-    "oldRegressionRerun": false
+    "oldRegressionRerun": true,
+    "existingContainerCount": 53,
+    "existingRunningContainerCount": 34,
+    "onlineApiChecks": 32,
+    "newTestOnlyBusinessChecks": 10,
+    "localRegression": {
+      "passed": 237,
+      "subtestsPassed": 14,
+      "skipped": 1,
+      "skipReason": "Windows symlink creation unavailable"
+    },
+    "clientAndCredentialFocusedChecks": {
+      "passed": 7
+    },
+    "documentedClient": {
+      "httpStatus": 200,
+      "status": "SUCCEEDED",
+      "fixtureValue": 7,
+      "realModelInvoked": false
+    },
+    "bankCandidate": {
+      "status": "PARTIAL",
+      "businessReportDelivery": "COMPLETED",
+      "missingFactsRetained": true,
+      "bankAcceptance": "NOT_ASSERTED"
+    },
+    "metadataFields": [
+      "id",
+      "image",
+      "imageId",
+      "state",
+      "startedAt",
+      "restartCount",
+      "ports",
+      "networks",
+      "mounts",
+      "readable gateway config digests"
+    ],
+    "productStudio": {
+      "realModel": true,
+      "actualModel": "deepseek-flash",
+      "onlineProtocolChecks": 22,
+      "capacitySample": "160000 characters, 99524 provider input tokens, no truncation",
+      "questionOverLimit": "170001 characters rejected 413",
+      "frozenRegression": "258 passed, 14 subtests passed, 1 Windows environment skipped",
+      "extraFaultTests": "5 passed TEST_ONLY",
+      "browser": "1440x900 Edge/Playwright; initial/iteration/repaired business cases verified; one actual overflow repaired",
+      "callerDeploymentNetwork": "NEW_TARGET_ACCEPTANCE_NOT_RUN_OLD76_RETIRED",
+      "status": "PARTIAL",
+      "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/ACCEPTANCE.json"
+    }
   },
   "evidence": [
     {
@@ -208,18 +260,416 @@
       "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\service-preservation-20261104T021729Z.json",
       "bytes": 28165,
       "sha256": "171fb67634dc4eff91210a5e47334d7d7aba4c0465bd7266a19180f5a772207e"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\final-service-status.json",
+      "bytes": 755,
+      "sha256": "65f4765173b28456eb4f5f359be00fc04e9ded8f766920533b23dc61b6a92463"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\live-verification-20261104T024356610387Z\\RESULT.json",
+      "bytes": 3395,
+      "sha256": "82cc33fe413606856b2acfb70b4443645695f2f6d170e51a21bbbd15133c2e7d"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\business-chain-20261104T024741935623Z\\RESULT.json",
+      "bytes": 1460,
+      "sha256": "4437f7fc0d1f160bc354922f221ea608fb9d7284aa7b039eda11791237081904"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\documented-client-call.json",
+      "bytes": 2134,
+      "sha256": "2ea0d1f749e7a616e71e73c5b62e60176d3aee4e7f916064c7cb896600edcbf1"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\regression-junit.xml",
+      "bytes": 36095,
+      "sha256": "c3c1b41ce04415ba66f1febed24acf1919b6bfb32eae577cf371501f863fe500"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\token-tests-junit.xml",
+      "bytes": 1163,
+      "sha256": "00df6c67df03a99c18137e406d27dd46f564ec64c035dfe43fbd7e1ea92d09ee"
     }
   ],
   "pending": [
-    "New-host installer, gateway adapter and private offline pip bootstrap",
-    "New-host TLS certificate, business hostnames and client/cloud network access",
-    "DeepSeek explicit egress proxy configuration and real model check",
-    "MVP acceptance after actual installation; existing service metadata comparison before/after deployment"
+    "产研最终部署目标与接入路径待落实：76已退役，74为用户所称纯内网；124云同机仅评估未部署，未核验或迁移74数据。",
+    "Product-side202/terminal status/descriptor compatibility and UI-to-preview-to-download integration; no product code changed here",
+    "Unrelated generic/bank real-provider egress and formal business acceptance remain separate",
+    "Optional PPTX/Word/images/audio execution not available",
+    "Maximum model context and100000-character demo output limit not verified",
+    "Z formal archive unavailable"
   ],
-  "note": "This profile records a verified reuse boundary. It is not proof of installation, live model access or business acceptance.",
+  "note": "Platform real-model/artifact/browser acceptance retained. User reports old76 retired and cleared, current74 internal-only. Product cloud colocation only assessed; no product migration or server mutations in this correction.",
   "formalArchive": {
     "target": "Z:/屹通/项目/通用智能体平台/20261104-新服务器中间件复用核验",
     "status": "PENDING_Z_NOT_MOUNTED",
     "credentialValuesIncluded": false
+  },
+  "readOnlyPreflightCompletedAt": "2026-11-04T10:18:33.096409+08:00",
+  "deployedRelease": "20261104T034335115976Z-product-r1",
+  "runtime": {
+    "root": "/opt/yitong-uap",
+    "pythonEnvironment": "/opt/yitong-uap/runtime/venv",
+    "gatewayContainer": "yitong-uap-gateway",
+    "systemdUnits": [
+      "yitong-uap-api.service",
+      "yitong-uap-bank@bank-acceptance.service",
+      "yitong-uap-bank@small-loan.service"
+    ],
+    "users": [
+      "yitong-uap",
+      "yitong-bank-acceptance",
+      "yitong-small-loan",
+      "yitong-gateway"
+    ],
+    "apiCpuCores": 1,
+    "apiMemoryMiB": 1536,
+    "eachBusinessCpuCores": 0.25,
+    "eachBusinessMemoryMiB": 512,
+    "gatewayCpuCores": 0.25,
+    "gatewayMemoryMiB": 256,
+    "installedBytes": 496336896,
+    "serviceAutoStart": "systemd enabled for new UAP processes; dedicated gateway restart policy unless-stopped",
+    "businessDatabases": "Separate new TEST_ONLY SQLite files; no existing business database access",
+    "gatewayPostInstallPatch": "NET_BIND_SERVICE retained for cached image file capability; original bootstrap and failed startup evidence preserved",
+    "apiSource": "/opt/yitong-uap/releases/20261104T034335115976Z-product-r1/source",
+    "existingBusinessSource": "/opt/yitong-uap/current",
+    "existingBusinessSourceUnchanged": true
+  },
+  "endpoints": {
+    "apiBaseUrl": "https://124.221.210.78:9443",
+    "publicDirectAccess": {
+      "status": "PASS_FROM_LOCAL_CLIENT",
+      "httpStatus": 200,
+      "strictPython314Tls": "PASS",
+      "productServer192168076": "BLOCKED",
+      "hostOrCloudFirewallChangedByThisTask": false
+    },
+    "verifiedClientTransport": "PUBLIC_HTTPS_AND_SSH_TUNNEL_STRICT_TLS",
+    "localForward": "127.0.0.1:19443 -> server 127.0.0.1:9443",
+    "apiBackend": "http://127.0.0.1:18095",
+    "fixtureBackend": "http://127.0.0.1:18094",
+    "newBusinessBackends": [
+      "http://127.0.0.1:18096",
+      "http://127.0.0.1:18097"
+    ],
+    "clientCa": "E:/屹通/项目/通用智能体平台/server/certs/124.221.210.78-product-ca.pem",
+    "systemTrustStoreModified": false,
+    "enterpriseDnsConfigured": false,
+    "localTunnelReceipt": "D:\\CodexRuntime\\yitong-universal-agent-platform\\shared-host-12422121078\\local-tunnel.json",
+    "localTunnelSurvivesReboot": false
+  },
+  "callerAccess": {
+    "documentedCaller": "demo-integration",
+    "tokenFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/shared-host-12422121078/integration-token.txt",
+    "adminTokenFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/shared-host-12422121078/admin-token.txt",
+    "agents": [
+      "generic-self-test",
+      "bank-acceptance-self-test"
+    ],
+    "capabilities": [
+      "agent:chat",
+      "agent:chat/report"
+    ],
+    "expiresAt": "2026-12-04T02:48:47.571210+00:00",
+    "credentialValuesIncluded": false,
+    "guide": "E:/屹通/项目/通用智能体平台/server/124.221.210.78-接入说明.md"
+  },
+  "knownFailuresPreserved": [
+    {
+      "failure": "Local source-chat user-message format mismatch",
+      "resolution": "Read only designated user input_text records; authority-boundary regression passes",
+      "serverMutationsAtFailure": false
+    },
+    {
+      "failure": "New UAP Caddy executable EPERM with cap_drop ALL",
+      "resolution": "Observed cap_net_bind_service=ep; only new gateway retains NET_BIND_SERVICE; recreated new UAP container only"
+    },
+    {
+      "failure": "Candidate verification request omitted required business request ID",
+      "resolution": "Kept failed run; used a new complete request without weakening validation"
+    },
+    {
+      "failure": "Business verifier expected wrong PARTIAL observation key",
+      "resolution": "Read actual _platformExecution.status contract; kept failure evidence"
+    },
+    {
+      "failure": "Windows curl Schannel revocation status unknown with private CA",
+      "resolution": "Documented HTTPX client passed CA and IP/hostname validation; curl failure retained; no TLS verification disabled"
+    }
+  ],
+  "previousApiRelease": "20261104T023415916618Z-shared-r1",
+  "modelInvocationScope": "Product-studio agents only; generic/bank real-provider acceptance remains separate",
+  "productStudio": {
+    "status": "PARTIAL",
+    "verifiedAt": "2026-11-04T12:05:10.714364+08:00",
+    "server": "124.221.210.78",
+    "httpsOrigin": "https://124.221.210.78:9443",
+    "apiBaseUrl": "https://124.221.210.78:9443/api/open/v1",
+    "caFile": "E:/屹通/项目/通用智能体平台/server/certs/124.221.210.78-product-ca.pem",
+    "caSha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+    "tlsClientVerification": {
+      "localPython": "3.14.5",
+      "publicChainAndHostname": "PASS",
+      "localSshTunnelTls": "PASS",
+      "productServerPython": "3.12.16",
+      "productServerTlsReachability": "HISTORICAL_RETIRED_TARGET_PROBE",
+      "evidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-studio-integration\\product-runtime-tls-final.json",
+      "currentProductTarget": "USER_REPORTED74_INTERNAL_ONLY_NOT_VERIFIED"
+    },
+    "callerId": "product-studio",
+    "businessTokenFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/product-studio/business-token.txt",
+    "tokenExpiresAt": "2026-12-04T03:31:17.705068+00:00",
+    "capabilities": [
+      "agent:chat",
+      "agent:chat/report"
+    ],
+    "agents": {
+      "chat": "product-research-agent",
+      "requirements": "product-requirements-agent",
+      "demo": "product-demo-agent",
+      "materials": "NOT_AVAILABLE"
+    },
+    "modelBinding": {
+      "chat": "product-deepseek-chat@1",
+      "requirements": "product-deepseek-requirements@2",
+      "demo": "product-deepseek-demo@2",
+      "actualModel": "deepseek-flash"
+    },
+    "realModelVerified": true,
+    "skillsAndToolsEvidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/registered-product-assets.json",
+    "networkRequirements": {
+      "callerToPlatform": "192.168.0.76 retired and cleared per user; no further retries. User-reported74 internal-only; cloud product colocation assessed, not deployed. API reachability must be accepted from final selected product target.",
+      "platformToModel": "User-authorized explicit direct HTTPS api.deepseek.com:443, product-studio-network@1 only; no proxy failure fallback. VPN test resources stopped; other services unchanged."
+    },
+    "limitsAndRetention": {
+      "httpBodyBytes": 8000000,
+      "productQuestionCharacters": 170000,
+      "actualInputCharactersVerified": 160000,
+      "answerCharacters": 100000,
+      "requirementCharacters": 30000,
+      "modelOutputTokens": {
+        "chat": 4096,
+        "requirements": 8192,
+        "demo": 32768
+      },
+      "serializedModelContextBytes": 1048576,
+      "runTotalSeconds": 300,
+      "providerTimeoutSeconds": 180,
+      "callerWaitSeconds": 1,
+      "productRuntimeConcurrency": 2,
+      "engineSemaphore": 4,
+      "durableQueue": "NOT_AVAILABLE",
+      "overloadBehavior": "Engine limit rejects; created run interrupted before execution can become UNKNOWN. Do not assume durable queuing.",
+      "artifactBytesPerRun": 8388608,
+      "artifactCountPerRun": 4,
+      "staticFilesPerDemo": 40,
+      "retention": "RETAIN_ALL; no automatic expiry/delete or SLA claim"
+    },
+    "transcription": "NOT_AVAILABLE",
+    "acceptanceEvidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/ACCEPTANCE.json",
+    "remaining": [
+      "产研最终部署目标与接入路径待落实：76已退役，74为用户所称纯内网；124云同机仅评估未部署，未核验或迁移74数据。",
+      "由产研负责人完成新版202查询、终态/工件描述符判断、CA和独立Token注入，以及UI→Agent→验证→预览→下载的跨系统验收；本轮未修改产研代码或服务。",
+      "100000字符Demo输出极限及提供商绝对上下文窗口未验证；已实测160000字符输入且未裁剪，不能扩成所有长度保证。",
+      "PPTX、Word、图片、音频转写均未向产研开放；没有对应成品执行器及验收，materials不填占位Agent。",
+      "Z盘未挂载，正式成果与证据归档待完成；本机源包、失败及通过证据完整保留。"
+    ],
+    "apiGuide": "E:/屹通/项目/通用智能体平台/server/产研平台-接入交接.md",
+    "release": "20261104T034335115976Z-product-r1",
+    "sourcePromptSha256": "a085392949a16f936ea8697c5169348df4ca4fd6d86ebc63f2ad0c19b33924ba",
+    "deploymentTargetCorrection": {
+      "recordedAt": "2026-11-04T12:15:21.731573+08:00",
+      "status": "USER_CORRECTION_RECORDED_CLOUD_PRODUCT_DEPLOYMENT_NOT_STARTED",
+      "source": "User message on2026-11-04 in this chat",
+      "retiredTarget": {
+        "host": "192.168.0.76",
+        "status": "RETIRED_USER_REPORTED",
+        "data": "CLEARED_USER_REPORTED",
+        "furtherProbeOrRedeployAllowedByCurrentTask": false
+      },
+      "currentProductTarget": {
+        "userLabel": "74服务器",
+        "network": "INTERNAL_ONLY_USER_REPORTED",
+        "fullAddressVerified": false,
+        "readOrModified": false,
+        "dataMigrationPerformed": false
+      },
+      "uapTarget": {
+        "host": "124.221.210.78",
+        "role": "Existing Agent platform",
+        "unchangedByThisAssessment": true
+      },
+      "cloudProductColocation": {
+        "host": "124.221.210.78",
+        "state": "ASSESSED_NOT_DEPLOYED",
+        "recommendation": "Reuse existing host for an isolated product-studio integration environment",
+        "capacityObserved": {
+          "cpuCount": 8,
+          "memoryBytes": {
+            "MemTotal": 16235974656,
+            "MemAvailable": 9518383104,
+            "SwapTotal": 2084564992,
+            "SwapFree": 34455552
+          },
+          "rootDisk": {
+            "total": 285230424064,
+            "used": 154920439808,
+            "free": 118589943808
+          },
+          "load": [
+            1.314453125,
+            0.6279296875,
+            0.39111328125
+          ],
+          "ports": {
+            "9443": "IN_USE",
+            "9444": "AVAILABLE",
+            "9445": "AVAILABLE",
+            "18088": "AVAILABLE",
+            "18089": "AVAILABLE"
+          },
+          "services": {
+            "yitong-uap-api.service": "active",
+            "yitong-uap-bank@bank-acceptance.service": "active",
+            "yitong-uap-bank@small-loan.service": "active"
+          },
+          "productRootExists": false,
+          "oldStyleProductRootExists": false,
+          "privatePythonReusedForFuture": "/opt/yitong-uap/runtime/venv/bin/python",
+          "nodeOnHost": null
+        },
+        "noProductionLoadGuarantee": true,
+        "boundary": "Independent product account/directories/database/processes, resource limits, workspace and preview origins; existing business services unchanged",
+        "reservedPorts": "NONE; observed9444/9445 and18088/18089 free at capture, recheck before installation",
+        "tlsAndIdentity": "Separate product workspace/preview origins and corresponding certificates required; do not reuse Agent Token as workspace administrator login",
+        "apiAccess": "Colocation can use explicit local-service API routing. Current product-studio Token is scoped tohttps://124.221.210.78:9443; HTTP loopback requires separately issued target-scoped credentials, not an implicit target change",
+        "browserValidation": "Product side retains own browser validation; cloud host has no host Node in this capture; reuse approved cached images/private runtime if deployed",
+        "dataBoundary": "Do not overwrite or assume emptiness of74. Treat any migration of its current source/data separately from cloud environment creation."
+      },
+      "acceptanceImpact": {
+        "previous192168076NetworkFailure": "HISTORICAL_PROBE_OF_RETIRED_TARGET_NOT_CURRENT_BLOCKER",
+        "currentCrossSystemAcceptance": "NOT_RUN_ON_NEW_PRODUCT_TARGET",
+        "agentRealModelAndArtifactAcceptance": "Existing verified results retained, no rerun implied"
+      },
+      "mutations": {
+        "server": false,
+        "productCode": false,
+        "productData": false,
+        "ownedUapDocuments": true
+      },
+      "formalArchive": {
+        "status": "PENDING_Z_NOT_MOUNTED",
+        "target": "Z:/屹通/项目/通用智能体平台/20261104-产研接入支持-r1"
+      },
+      "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/deployment-target-review-20261104/RESULT.json"
+    },
+    "currentStatusRecordedAt": "2026-11-04T12:15:21.731573+08:00"
+  },
+  "productDeploymentTargetCorrection": {
+    "recordedAt": "2026-11-04T12:15:21.731573+08:00",
+    "status": "USER_CORRECTION_RECORDED_CLOUD_PRODUCT_DEPLOYMENT_NOT_STARTED",
+    "source": "User message on2026-11-04 in this chat",
+    "retiredTarget": {
+      "host": "192.168.0.76",
+      "status": "RETIRED_USER_REPORTED",
+      "data": "CLEARED_USER_REPORTED",
+      "furtherProbeOrRedeployAllowedByCurrentTask": false
+    },
+    "currentProductTarget": {
+      "userLabel": "74服务器",
+      "network": "INTERNAL_ONLY_USER_REPORTED",
+      "fullAddressVerified": false,
+      "readOrModified": false,
+      "dataMigrationPerformed": false
+    },
+    "uapTarget": {
+      "host": "124.221.210.78",
+      "role": "Existing Agent platform",
+      "unchangedByThisAssessment": true
+    },
+    "cloudProductColocation": {
+      "host": "124.221.210.78",
+      "state": "ASSESSED_NOT_DEPLOYED",
+      "recommendation": "Reuse existing host for an isolated product-studio integration environment",
+      "capacityObserved": {
+        "cpuCount": 8,
+        "memoryBytes": {
+          "MemTotal": 16235974656,
+          "MemAvailable": 9518383104,
+          "SwapTotal": 2084564992,
+          "SwapFree": 34455552
+        },
+        "rootDisk": {
+          "total": 285230424064,
+          "used": 154920439808,
+          "free": 118589943808
+        },
+        "load": [
+          1.314453125,
+          0.6279296875,
+          0.39111328125
+        ],
+        "ports": {
+          "9443": "IN_USE",
+          "9444": "AVAILABLE",
+          "9445": "AVAILABLE",
+          "18088": "AVAILABLE",
+          "18089": "AVAILABLE"
+        },
+        "services": {
+          "yitong-uap-api.service": "active",
+          "yitong-uap-bank@bank-acceptance.service": "active",
+          "yitong-uap-bank@small-loan.service": "active"
+        },
+        "productRootExists": false,
+        "oldStyleProductRootExists": false,
+        "privatePythonReusedForFuture": "/opt/yitong-uap/runtime/venv/bin/python",
+        "nodeOnHost": null
+      },
+      "noProductionLoadGuarantee": true,
+      "boundary": "Independent product account/directories/database/processes, resource limits, workspace and preview origins; existing business services unchanged",
+      "reservedPorts": "NONE; observed9444/9445 and18088/18089 free at capture, recheck before installation",
+      "tlsAndIdentity": "Separate product workspace/preview origins and corresponding certificates required; do not reuse Agent Token as workspace administrator login",
+      "apiAccess": "Colocation can use explicit local-service API routing. Current product-studio Token is scoped tohttps://124.221.210.78:9443; HTTP loopback requires separately issued target-scoped credentials, not an implicit target change",
+      "browserValidation": "Product side retains own browser validation; cloud host has no host Node in this capture; reuse approved cached images/private runtime if deployed",
+      "dataBoundary": "Do not overwrite or assume emptiness of74. Treat any migration of its current source/data separately from cloud environment creation."
+    },
+    "acceptanceImpact": {
+      "previous192168076NetworkFailure": "HISTORICAL_PROBE_OF_RETIRED_TARGET_NOT_CURRENT_BLOCKER",
+      "currentCrossSystemAcceptance": "NOT_RUN_ON_NEW_PRODUCT_TARGET",
+      "agentRealModelAndArtifactAcceptance": "Existing verified results retained, no rerun implied"
+    },
+    "mutations": {
+      "server": false,
+      "productCode": false,
+      "productData": false,
+      "ownedUapDocuments": true
+    },
+    "formalArchive": {
+      "status": "PENDING_Z_NOT_MOUNTED",
+      "target": "Z:/屹通/项目/通用智能体平台/20261104-产研接入支持-r1"
+    },
+    "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/deployment-target-review-20261104/RESULT.json"
+  },
+  "currentApiExtensions": {
+    "recordedAt": "2026-11-04T15:30:15.469613+08:00",
+    "release": "20261104T071949146496Z-product-r1",
+    "status": "PLATFORM_MEDIA_AND_MATERIALS_VERIFIED_PRODUCT_MEDIA_UI_PARTIAL",
+    "handoff": "D:/CodexRuntime/yitong-universal-agent-platform/siliconflow/FINAL-HANDOFF.json",
+    "apiGuide": "E:/屹通/项目/通用智能体平台/server/产研接入与硅基流动扩展-20261104.md",
+    "protectedContainerCount": 55,
+    "businessServicesModified": false
+  },
+  "currentConsoleRefinement": {
+    "recordedAt": "2026-11-04T18:55:03.835979+08:00",
+    "release": "20261104T105109563778Z-product-r1",
+    "status": "DEPLOYED_VISUAL_AND_INTERACTION_VERIFIED_FORMAL_ARCHIVE_PENDING",
+    "origin": "https://124.221.210.78:9443",
+    "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/ui-refinement-20261104/ACCEPTANCE.json",
+    "designSpec": "E:/屹通/项目/通用智能体平台/server/web/DESIGN.md",
+    "otherBusinessServicesModified": false,
+    "protectedContainerCount": 55
   }
 }

@@ -39,6 +39,11 @@ public class SecurityConfiguration {
   // Keep authentication for this request's ASYNC continuation without creating a session.
   var requestContexts=new org.springframework.security.web.context.RequestAttributeSecurityContextRepository();
   http.securityContext(c->c.securityContextRepository(requestContexts));
+  // Streaming bodies can finish before the original filter thread unwinds.
+  // Write once before dispatch to avoid concurrent mutation of Tomcat response headers.
+  http.headers(h->h.withObjectPostProcessor(new org.springframework.security.config.annotation.ObjectPostProcessor<org.springframework.security.web.header.HeaderWriterFilter>(){
+   @Override public <O extends org.springframework.security.web.header.HeaderWriterFilter> O postProcess(O filter){filter.setShouldWriteHeadersEagerly(true);return filter;}
+  }));
   http.csrf(c->c.disable()).cors(c->c.configurationSource(source)).sessionManagement(c->c.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
    .authorizeHttpRequests(a->a.requestMatchers("/health","/api/health").permitAll().requestMatchers(WorkbenchPaths::isPublicRequest).permitAll().requestMatchers("/api/internal/**").hasRole("SERVICE").anyRequest().authenticated())
    .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->error(res,401,"UNAUTHENTICATED","A valid bearer token is required"))

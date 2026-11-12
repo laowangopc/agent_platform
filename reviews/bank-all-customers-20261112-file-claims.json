@@ -1,0 +1,107 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/bank-all-customers-20261112",
+  "state": "COMPLETE",
+  "createdAt": "2026-11-12T08:50:03.037178+00:00",
+  "scope": "Latest explicit user authorization: query every customer in bank data service; retain source field scopes and expiry, use per-question target and isolated customer context. Only own Core bank facade files; external-user-context implementation remains read-only input.",
+  "exclusiveFiles": [
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankCustomerScope.java",
+      "sha256": null,
+      "verifiedCurrentSha256": "9fe99dddd1dc8ecd995f6b89d3a1021354caa66a40ba2286c3d6e8c9a342ca46",
+      "bytes": 2596
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingService.java",
+      "sha256": "ac47c2e50ec8434fef5c796e7863e4975bd25d4b8cb95eee58660115cdc72854",
+      "verifiedCurrentSha256": "b64c83c58fb099d879d7d211c0c23572df074f7a8a91fd36a164e89b817d31e8",
+      "bytes": 11568
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankQuestionIdentity.java",
+      "sha256": "f89164383d75533f05e2ad4e26e0218372a58955472893fda9701d6e7afe7fa8",
+      "verifiedCurrentSha256": "6391627e29dc013d5d2becdfd7c80116dda367f7d68347f9cc93b12c9d59c37f",
+      "bytes": 2917
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankCustomerScopeTest.java",
+      "sha256": null,
+      "verifiedCurrentSha256": "555abe9f22f4bce592f2bacbc256fee80068a792a3c07e6926ddf2f92e9b7315",
+      "bytes": 3610
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+      "sha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d",
+      "verifiedCurrentSha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d",
+      "bytes": 4547
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+      "sha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f",
+      "verifiedCurrentSha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f",
+      "bytes": 2478
+    },
+    {
+      "path": "resources/bank-all-customers-20261112",
+      "sha256": null
+    },
+    {
+      "path": "tools/bank_all_customers_delivery.py",
+      "sha256": null,
+      "verifiedCurrentSha256": "f94e1adc9c0eafe57406a2fd19c571ce61dda1de5fa43e61e13f460029ae42fc",
+      "bytes": 21328
+    },
+    {
+      "path": "server/全部银行客户读取接入-20261112.md",
+      "sha256": null,
+      "verifiedCurrentSha256": "bfc6191e5d04c56c9a0758f7fa26da83b853b2c6a0013ca22cfc7236eeb491bc",
+      "bytes": 11617
+    },
+    {
+      "path": "server/交付/全部银行客户读取接入-20261112",
+      "sha256": null
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+      "sha256": "52699f02e4bd65f5384bad5bacc62440a9543be56104b5f31bca68e5ef287cfd",
+      "verifiedCurrentSha256": "047e265b69f3f0af3965049ef868d2bbb70577c25f2ebbdb9c453c08f3d6d1f6",
+      "bytes": 21980
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "d67b06b558391a695c06575e4845769573de39872be49ddb78b1852a24c87aae",
+      "verifiedCurrentSha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c",
+      "bytes": 58676
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "f2276d01ee4a9a45cd230995daeb7130b5917b2831908f4a5705e59274cbf550",
+      "verifiedCurrentSha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493",
+      "bytes": 2159027
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "f70a333de09e5d2bf69ce5bd6895ad30687c5f11eed5eb9573b2f8b47d89e42f",
+      "verifiedCurrentSha256": "b5d7bde0fa3e1afb7b2bcc20e082c9b240f4c9710ee46578797fb551e8d87138",
+      "bytes": 611
+    }
+  ],
+  "alreadyGeneratedOwnedArtifact": "resources/bank-all-customers-20261112 contains this tasks authorization-only package; frozen original ZIP and business tables unchanged",
+  "readOnlySharedInputs": [
+    "external-bank-user-context-20261112 staged source and completed build receipts",
+    "platform/core/src/main/java/io/uap/core/RunService.java",
+    "platform/core/src/main/java/io/uap/core/BankBusinessSubject.java",
+    "platform/worker/uap_worker/bank_data.py"
+  ],
+  "phase": "COMPLETED_ALL_22_CUSTOMER_READ_SCOPE",
+  "lastCheckpoint": "2026-11-12T09:53:37.415667+00:00",
+  "sourceBankPublicationPending": false,
+  "verifiedPlatformReceipt": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\已启用-20261112\\FINAL-HANDOFF.json",
+  "completedAt": "2026-11-12T09:53:37.415667+00:00",
+  "cloudReceipt": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\已启用-20261112\\CLOUD-READBACK.json",
+  "remaining": [
+    "Data-quality/source completeness and no-recommendation outcomes remain explicit",
+    "No all-22 model recommendation or concurrent workload acceptance",
+    "Original grant expires 2026-12-11T00:49:22.641Z",
+    "Formal Z archive pending unavailable volume"
+  ]
+}

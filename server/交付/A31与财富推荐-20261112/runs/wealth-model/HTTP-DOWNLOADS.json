@@ -1,0 +1,27 @@
+{
+  "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+  "files": [
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\a31-closure-20261112\\live\\wealth-model\\original-evidence.http.json",
+      "endpoint": "/artifacts/4f3fa659-d57e-4eef-ae7c-98c333153699/evidence",
+      "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+      "artifactId": "4f3fa659-d57e-4eef-ae7c-98c333153699",
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1",
+      "bytes": 6158059,
+      "source": "EXACT_HTTP_RESPONSE_BYTES"
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\a31-closure-20261112\\live\\wealth-model\\original-report.http.html",
+      "endpoint": "/artifacts/4f3fa659-d57e-4eef-ae7c-98c333153699",
+      "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+      "artifactId": "4f3fa659-d57e-4eef-ae7c-98c333153699",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "sha256": "20eaefe0fa0f63610a381b7a5f84fe21534fe48e65be4ee36bc67443ce8bfba9",
+      "bytes": 2622,
+      "source": "EXACT_HTTP_RESPONSE_BYTES"
+    }
+  ]
+}

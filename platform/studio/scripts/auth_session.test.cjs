@@ -14,7 +14,7 @@ function deferred(){let resolve,reject;const promise=new Promise((ok,no)=>{resol
 
 function runtime(fetch){
  const values=new Map(),expired=[];
- const globals={fetch,Response,Headers,URL,URLSearchParams,DOMException,AbortController,TextEncoder,TextDecoder,atob,btoa,Date,setTimeout,clearTimeout,
+ const globals={fetch,Response,Headers,URL,URLSearchParams,DOMException,AbortController,TextEncoder,TextDecoder,atob,btoa,Date,setTimeout,clearTimeout,structuredClone,
   location:{href:'http://127.0.0.1:5173/',origin:'http://127.0.0.1:5173',pathname:'/'},
   sessionStorage:{getItem:key=>values.get(key)??null,setItem:(k,v)=>values.set(k,v),removeItem:key=>values.delete(key)},
   window:{dispatchEvent:event=>expired.push(event.type)},Event,history:{replaceState(){}}};
@@ -35,6 +35,20 @@ function runtime(fetch){
 test('tokens stay in memory and unexpired requests need no renewal',async()=>{
  const r=runtime(async()=>{throw Error('Unexpected HTTP');});r.connect();
  assert.equal(await r.auth.accessToken(config),'old-access');assert.equal(r.values.size,0);
+});
+
+test('simultaneous identical reads share HTTP but receive independent editable values',async()=>{
+ const gate=deferred();let reads=0;const r=runtime(async()=>{reads++;await gate.promise;return json({items:[{name:'original'}]});});r.connect();
+ const one=r.api.api('/same'),two=r.api.api('/same');await new Promise(resolve=>setImmediate(resolve));assert.equal(reads,1);gate.resolve();const [a,b]=await Promise.all([one,two]);a.items[0].name='changed';assert.equal(b.items[0].name,'original');
+});
+test('finished reads and failed reads are not a persistent authorization cache',async()=>{
+ let reads=0;const r=runtime(async()=>++reads===1?json({message:'outage'},503):json({number:reads}));r.connect();await assert.rejects(r.api.api('/retry'));assert.equal((await r.api.api('/retry')).number,2);assert.equal((await r.api.api('/retry')).number,3);
+});
+test('a mutation invalidates the in-flight read slot without replaying either write',async()=>{
+ const gate=deferred();let reads=0,writes=0;const r=runtime(async(url,init)=>{if(init.method==='POST'){writes++;return json({saved:true});}reads++;const ordinal=reads;if(reads===1)await gate.promise;return json({ordinal});});r.connect();const old=r.api.api('/items');await r.api.api('/items',{name:'new'});const fresh=await r.api.api('/items');gate.resolve();await old;assert.equal(fresh.ordinal,2);assert.equal(reads,2);assert.equal(writes,1);
+});
+test('a pending response body cannot return data after an identity switch',async()=>{
+ const gate=deferred();const r=runtime(async()=>({ok:true,status:200,headers:new Headers({'content-type':'application/json'}),json:()=>gate.promise}));r.connect();const pending=r.api.api('/private');await new Promise(resolve=>setImmediate(resolve));r.api.setToken('another-identity');gate.resolve({secret:'old-identity'});await assert.rejects(pending,e=>e.name==='AbortError');
 });
 
 test('near expiry rotates refresh tokens before business writes',async()=>{

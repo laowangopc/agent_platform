@@ -1,0 +1,129 @@
+{
+  "repository": "nexu-io/open-design",
+  "commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
+  "committedAt": "2026-11-04T09:38:24Z",
+  "retrievedAt": "2026-11-05",
+  "rootLicense": "Apache-2.0",
+  "licenseSha256": "9d95806a26532623360eb84bb17d298f394b55ef73fb4c0796d99b4319b2b0da",
+  "selectedSourceFiles": [
+    {
+      "path": "LICENSE",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/eb79c35bd865477e525b18e56f35d56fbe0f7110",
+      "sha256": "9d95806a26532623360eb84bb17d298f394b55ef73fb4c0796d99b4319b2b0da",
+      "bytes": 11296,
+      "status": "FETCHED"
+    },
+    {
+      "path": "README.md",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/bf8b42df35f25e6aa865928233d9bfe152b9ea04",
+      "sha256": "dbd9cd62043f52a7c38af33b10dc6dd66f7c01a88211d2a3ce8dbfd5a00ed74a",
+      "bytes": 55425,
+      "status": "FETCHED"
+    },
+    {
+      "path": "design-systems/README.md",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/7e62b41ab340348e4c052416c9ec5ea3714be21f",
+      "sha256": "935326ee7d7924f2fd0e02ed80d28cac05b8af8467f483bff185af6adbce52b3",
+      "bytes": 5812,
+      "status": "FETCHED"
+    },
+    {
+      "path": "design-systems/agentic/manifest.json",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/c14e736abf97b63837611bb8e46233c6effb7e05",
+      "sha256": "74f6f434a43f6085910dac984d2a7f0a8649d3b6d8d28042ba5422965cd9a6de",
+      "bytes": 1330,
+      "status": "FETCHED"
+    },
+    {
+      "path": "design-systems/agentic/source/evidence.md",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/12e12010177c03d751f631e01b221c16f819c264",
+      "sha256": "cd7426ab1d97319f636ecf93e53fa880d9e4c57938cec6cbd2b1c006d22db02b",
+      "bytes": 653,
+      "status": "FETCHED"
+    },
+    {
+      "path": "packages/contracts/src/design-systems/token-schema.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/90e4b36679d4be83e5e534ce34a3ad9a9e5e766b",
+      "sha256": "1b4177e939b4c611b0909b09f43558df876c859c914d3efcc82000190b9a009c",
+      "bytes": 17928,
+      "status": "FETCHED"
+    },
+    {
+      "path": "packages/contracts/src/plugins/manifest.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/0397bae47e30801780d4a5bbb9b5f4a3b2de316f",
+      "sha256": "3f425bf6131013293ae048e1db21f9c8baa02c6450666fc9f977ac4e740d79e6",
+      "bytes": 8619,
+      "status": "FETCHED"
+    },
+    {
+      "path": "packages/plugin-runtime/src/pipeline-fallback.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/cc83ceee16d85b64cf2d01ec00e17bc6a3b2678f",
+      "sha256": "c3f4df0b46c00fb649e999846ec362ef06b5474edcfa2b3b7b661275f43a5a3f",
+      "bytes": 2423,
+      "status": "FETCHED"
+    },
+    {
+      "path": "apps/daemon/src/plugins/pipeline-runner.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/607d6fe45d17019a4dff30e14f5c3c30893ce55f",
+      "sha256": "e3fd4c51f5d5439d5f9131c18a341f11f164440916c96f461d102d6bbc785ce5",
+      "bytes": 4469,
+      "status": "FETCHED"
+    },
+    {
+      "path": "apps/daemon/src/design-systems/preview.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/ac7bb9f3086822e9f85d3a0f3a84e0036484993b",
+      "sha256": "186820c9ebe97c67120a9aed28927d68478feaa1e707495bb7e288a23a5d1829",
+      "bytes": 20926,
+      "status": "FETCHED"
+    },
+    {
+      "path": "apps/daemon/src/artifacts/manifest.ts",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/b7550ff29689c3a8c64e9ce922f5a9df4b67c828",
+      "sha256": "0075befaf0f076eec83f11e13c19ffc47c63a3c50f43c5559588242955c13f13",
+      "bytes": 10187,
+      "status": "FETCHED"
+    },
+    {
+      "path": "docs/schemas/open-design.plugin.v1.json",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/95171a29b405fc49f1207a478ec679467ef866de",
+      "sha256": "d9accba19d5970a27892aea3c288a139c0b3a1ec4bbd7222b4890154e3354eb5",
+      "bytes": 9927,
+      "status": "FETCHED"
+    },
+    {
+      "path": "skills/README.md",
+      "source": "https://api.github.com/repos/nexu-io/open-design/git/blobs/f8fc8e222dd8c92d7bc9f004aed95fccc3c52385",
+      "sha256": "7532cf9d5f52f2dbd0534853fb352162c8b416b5ac5625b0f5eb1939e9a666d5",
+      "bytes": 1358,
+      "status": "FETCHED"
+    }
+  ],
+  "used": "Architectural ideas only; no copied code/assets/fonts/media",
+  "assetRights": {
+    "projectSeedAssets": "Project-authored source and synthetic data",
+    "thirdPartyBrandImagesFonts": "NOT_IMPORTED; no per-asset authorization inferred from repository license",
+    "agenticEvidence": "Curated bundled fixture; no fresh upstream crawl claimed"
+  },
+  "referenceMapping": [
+    {
+      "source": "design-systems/README.md",
+      "target": "integration_mvp/reusable_assets.py",
+      "idea": "Manifest, tokens, real preview separated"
+    },
+    {
+      "source": "packages/contracts/src/design-systems/token-schema.ts",
+      "target": "integration_mvp/design_seeds.py + web_demo_check.mjs",
+      "idea": "Machine-validated semantic tokens and measured application"
+    },
+    {
+      "source": "packages/contracts/src/plugins/manifest.ts",
+      "target": "integration_mvp/plugin_workflows.py",
+      "idea": "Versioned workflow dependency snapshot"
+    },
+    {
+      "source": "apps/daemon/src/artifacts/manifest.ts",
+      "target": "existing Store.register_artifact",
+      "idea": "Artifact provenance and integrity"
+    }
+  ]
+}

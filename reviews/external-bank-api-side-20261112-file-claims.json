@@ -1,0 +1,138 @@
+{
+  "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/external-bank-api",
+  "state": "COMPLETE_EXTERNAL_API_LIVE_VERIFIED",
+  "scope": "Minimal standalone external agent facade using existing Core bank sessions/runs; dedicated non-admin BFF identity and fixed P3401000002 scope; no main-thread UI or Core/Worker changes",
+  "createdAt": "2026-11-12T07:19:57.423619+00:00",
+  "exclusiveFiles": [
+    {
+      "path": "server/bank_external.py",
+      "sha256": null
+    },
+    {
+      "path": "server/app.py",
+      "sha256": "00ecc9e19be78dfec8c27544c819d4402dcecfb6caa8dcf3fb0493a6c51be3b0",
+      "bytes": 11104
+    },
+    {
+      "path": "tests/test_bank_external_api.py",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-external-api-20261112/openapi.json",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-external-api-20261112/examples.json",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-external-api-20261112/client.py",
+      "sha256": null
+    },
+    {
+      "path": "tools/external_bank_api_delivery.py",
+      "sha256": null
+    },
+    {
+      "path": "server/手机银行智能体对外接口-20261112.md",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/FINAL-HANDOFF.json",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-external-api-20261112/runtime-scope-package.json",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/手机银行智能体对外接口-v1.0.zip",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/DELIVERY-MANIFEST.json",
+      "sha256": null
+    }
+  ],
+  "cloudChanges": [
+    "New dedicated OIDC client/OPERATOR subject and external caller credential",
+    "Additive bank profile subject/customer binding only with newly validated runtime scope version1.2.1; old package unchanged",
+    "Only standalone yitong-uap-api release switch; existing Core/Worker and main UI remain"
+  ],
+  "completedAt": "2026-11-12T08:09:54.507026+00:00",
+  "release": "20261112T075133866877Z-external-bank-api-v2",
+  "finalEvidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\external-bank-api-side-20261112\\FINAL-HANDOFF.json",
+  "finalFiles": [
+    {
+      "path": "server/bank_external.py",
+      "sha256": "6d43011da5bb6f51a153638a68b58d616014aca805e68b3c1cd06d53d4f1fda3",
+      "bytes": 32960
+    },
+    {
+      "path": "server/app.py",
+      "sha256": "cbf88ee11102b8cf2ab45f5e1fd026df42f3b88da71e586cfd2efa782d06322a",
+      "bytes": 11200
+    },
+    {
+      "path": "tests/test_bank_external_api.py",
+      "sha256": "466516c9a2978280fdf6d132d3ef250a72f471b04b3f2c51f3468b0bb33d3a9e",
+      "bytes": 14571
+    },
+    {
+      "path": "resources/bank-external-api-20261112/openapi.json",
+      "sha256": "6e727425a6461173e25addde11f8435ebcc479d4fa9beacb99563a2f0ac0a01f",
+      "bytes": 31386
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "sha256": "bced1b02e6fc61ba9036e33f08d495175bb0637f805a99b7d1e0b00bc8c3600d",
+      "bytes": 8868
+    },
+    {
+      "path": "resources/bank-external-api-20261112/examples.json",
+      "sha256": "bc98d16e65825088a2e6d56eff4de7c1b3290913e398b649ea99583a8213238d",
+      "bytes": 1146
+    },
+    {
+      "path": "resources/bank-external-api-20261112/client.py",
+      "sha256": "922eb2a9e3ae4295c80b41cfef2d63fa8286fba7f2037cd7da1304c87bbde149",
+      "bytes": 2851
+    },
+    {
+      "path": "tools/external_bank_api_delivery.py",
+      "sha256": "b00d41735be7cf7518ef2dc10b17da570c25c36b97be7d0501918ae95caf209a",
+      "bytes": 22076
+    },
+    {
+      "path": "server/手机银行智能体对外接口-20261112.md",
+      "sha256": "f60f1cab24b2862ee275f3b191ee23dfb75ce20cdce564618de23140f44721cd",
+      "bytes": 8853
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/FINAL-HANDOFF.json",
+      "sha256": "e32798900f9fd3cba15d651697d99bbe47d7e01632836906e17539177891cbed",
+      "bytes": 17240
+    },
+    {
+      "path": "resources/bank-external-api-20261112/runtime-scope-package.json",
+      "sha256": "228394063067b3a089eda586c0ffb478ed6ec34ad9d4e70c6e5f701faf8952e1",
+      "bytes": 18034
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/手机银行智能体对外接口-v1.0.zip",
+      "sha256": "5f2398b8707e774ba6604a11004ad26a3c43c599ae59af633c96e4583153c7d5",
+      "bytes": 985067
+    },
+    {
+      "path": "server/交付/手机银行智能体对外接口-20261112/DELIVERY-MANIFEST.json",
+      "sha256": "bd596ab0f7fa059c9c9655a45218b3ca4ea66a514c4f5a72e73459afed16d132",
+      "bytes": 5719
+    }
+  ],
+  "mainThreadClaimedCoreStudioManualFilesModified": false,
+  "outboundThreadMessagesSent": 0
+}

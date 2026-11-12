@@ -1,0 +1,23 @@
+{
+  "status": "SUCCEEDED",
+  "requested_at": "2026-11-06T11:12:53.303867+08:00",
+  "requested_model": "gpt-image-2.5",
+  "quality": "high",
+  "requested_size": "1536x1024",
+  "prompt": "Use case: ui-mockup. Product: existing Chinese enterprise AI work platform 本元. This is a work application for enterprise customers, not a marketing website. Create a precise screenshot specification at 1536x1024, entire viewport, no browser chrome. All product text Chinese, no English, no subtitle slogans, no invented metrics. Keep all controls implementable with React and Ant Design icons. Palette locked: cool pale outer frame #F4F6FA, true white main work surface #FFFFFF, deep ink #172B3A, secondary #6A7786, blue #2858D9, thin border #E7EBF0, soft shadow only on floating dialogs. Chinese sans serif Microsoft YaHei-like, body14px, labels14px, page title28px semibold, secondary12px. 224px left rail,64px upper bar,content gutter32px. Restrained premium enterprise design with generous intentional whitespace, little chrome, no gradients or glows. Existing brand mark is simple rounded blue square with white Chinese 本; keep it code-native. Top right unified 工作台 selection 业务工作台/建设工作台 plus help and account. Fine outline icons16px. Navigation groups, not a giant menu dump. No English source identifiers in primary screen, no JSON, no debugging IDs. Error/source and synthetic-data distinctions must remain accessible on demand. Fields show only labels and small question-mark help buttons; no examples, instruction paragraphs, hints or placeholders permanently shown.\nScreen 1: 建设工作台 工作空间. Sidebar brand 本元/建设工作台, search 查找功能, current 工作空间, then collapsed groups 准备能力,连接数据,制作应用,运行交付,平台管理. Main header breadcrumb 工作空间. Under page heading 工作空间, concise optional one-line secondary purpose absent. Main tab 继续制作, 最近任务; primary upper-right button 新建应用. Show a single refined full-width recent work list rather than statistics or cards: three sample application rows 客户资料核对 / 需求整理助手 / 资料审阅 with descriptive small Chinese last-edited dates and status 草稿 / 已发布 / 草稿 plus right arrow. Heading 最近编辑, a subdued 查看全部 link. Rows72px tall, comfortable line spacing. Below list purposeful blank white space; do not fill with decorative widgets or grids. This is only concept sample data, never an actual result claim. On sidebar active route a slim blue line and low-tint blue background. Tight consistent corner radii8px for controls,12px for surface. Main content framed but not nested in many cards. Make clear hierarchy, premium enterprise alignment and calm rhythm.",
+  "output_path": "E:\\屹通\\项目\\通用智能体平台\\docs\\visual\\20261106\\experience-workspace-concept.png",
+  "automatic_retries": 0,
+  "provider_endpoint": "https://www.blackaicoding.com/v1/images/generations",
+  "method": "project supplier Image API; independent of Codex login",
+  "reported_model": "gpt-image-2.5-sunburst",
+  "generation_id": "9dd61412-2ea5-4fcb-b6d1-358a25a31bc4",
+  "http_status": 200,
+  "actual_size": [
+    1536,
+    1024
+  ],
+  "output_bytes": 864617,
+  "sha256": "0f2072c79a987133312b7b26498ff759974bd3228ef0dc49de50d7a0bc98a50d",
+  "png_readback": "PASS",
+  "elapsed_seconds": 41.89
+}

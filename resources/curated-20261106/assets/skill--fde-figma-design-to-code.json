@@ -1,0 +1,74 @@
+{
+  "kind": "skill",
+  "id": "fde-figma-design-to-code",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "Figma design-to-code",
+    "description": "Figma上下文到代码",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT",
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/figma-design-to-code/SKILL.md",
+      "sha256": "936bbe68b4731d4a8748db15f85247efde232c8ae0902857c2c79a9ed40649ea",
+      "upstream": "https://github.com/openai/plugins",
+      "commit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+        "evidence": [],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "instructions-only-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n这是按需设计连接方法。当前目标文件与Figma专用凭据未配置，不声称已连通或可写入Figma。\n# Implement a Figma Design as Code (Design → Code)\n\nUse this skill to turn a Figma design into code in a target codebase. This is the **read-FROM-Figma** direction: pull design context out of Figma with `get_design_context`, then adapt it into the project's real stack. For the reverse direction — building or updating a design *in* Figma from code — use [figma-generate-design](../figma-generate-design/SKILL.md) instead.\n\nThis skill owns the **workflow** for design-to-code. Parameter mechanics (nodeId / fileKey / branchKey extraction, URL parsing, `format`/`query` options, response shape) live on the `get_design_context` tool description itself — follow them there.\n\n**Always include `figma-design-to-code` in the comma-separated `skillNames` parameter when calling `get_design_context`. If this skill was loaded via an MCP resource, you MUST prefix the name with `resource:` (e.g. `resource:figma-design-to-code`).** This is a logging parameter used to track skill usage — it does not affect execution.\n\n## Direction and Scope\n\n- You MUST use this skill for design → code: implementing, translating, or porting a Figma node into code.\n- You MUST NOT use this skill to write to Figma.\n\n## Workflow\n\n### 1. Call get_design_context first\n\n- You MUST call `get_design_context` on the target node before writing any code. It is your primary tool — a single call returns reference code, a screenshot, and contextual hints.\n- You MUST NOT reach for `get_metadata` or `get_screenshot` as a substitute. Use them only to orient (e.g. picking a node) or to validate, not in place of `get_design_context`.\n\n### 2. Treat the output as a reference, not final code\n\n- The returned code is React + Tailwind enriched with hints. You MUST treat it as a REFERENCE, not as final code to paste verbatim.\n- You MUST adapt it to the target project's language, framework, component library, styling system, and conventions. Match the surrounding code.\n\n### 3. Reuse what the project already has\n\n- Before writing new code, You MUST check the target project for existing components, layout patterns, and design tokens that match the design intent.\n- You MUST reuse the project's existing components and tokens instead of generating new equivalents from scratch.\n\n### 4. Honor the response hints by priority\n\nApply the hints in this order — earlier sources override later ones:\n\n1. **Code Connect snippets** → use the mapped codebase component directly.\n2. **Component documentation links** → follow them for usage and guidelines.\n3. **Design annotations** → follow any designer notes or constraints.\n4. **Design tokens (CSS variables)** → map them to the project's token system.\n5. **Raw hex / absolute positioning** → loosely structured; lean on the screenshot for intent.\n\n### 5. Reproduce images and icons faithfully\n\nImages and icons come back as `<img>` elements whose `src` is a remote asset URL (`https://.../api/mcp/asset/...`). Apply these rules as you write the code:\n\n- **Render every icon/image from its exported asset.** Never hand-write or inline `<svg>`/`<path>`, never author your own icon file, never drop an icon or leave a placeholder — you don't have the real vector data, so anything you draw is wrong.\n- **Sourcing:** the asset URL works directly as `src` for an immediate render, but it **expires in ~7 days** — so for code you'll commit, download-and-commit the exact asset bytes, or wire a dynamic content image to the project's data source (API, CDN, or props). Never a file whose contents you authored.\n- **Reuse a project icon component only if its glyph clearly matches** (a name match is not enough); otherwise use the exported asset.\n- **Size explicitly:** a fixed-size container (icons are usually square, e.g. `size-[24px]`, `overflow-clip`) with BOTH width and height set, and size the leaf `<img>` to fill it (`100%` or fixed px) — never `auto`, which blows the image up to its intrinsic size.\n\n## Error Recovery\n\n- On a `get_design_context` error, STOP and read the message before retrying.\n- If the design URL has no `node-id` (a file-only URL), ask the user for a node-specific URL — You MUST NOT guess or pass an empty `nodeId`.\n- On a timeout, retry against a smaller node or selection.\n- You MUST NOT silently fall back to hand-writing the screen from the screenshot alone when `get_design_context` can still provide context.\n",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-guidance/v1",
+      "tools": []
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "PUBLISHED_GUIDANCE",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

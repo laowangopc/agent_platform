@@ -1,0 +1,28 @@
+{
+  "clientRequestId": "request-1",
+  "expectedRevision": 1,
+  "message": "联调案例：为当前已授权客户查询装修贷款，按固定本体和银行原始状态核验。未知或过期保留NEED_DATA，不补造推荐。",
+  "intent": {
+    "amount": {
+      "amount_minor": 10000000,
+      "currency": "CNY",
+      "scale": 2
+    },
+    "channel": "mobile",
+    "stage": "consultation",
+    "purchase_stage": "initial",
+    "principal_requirement": "accept_fluctuation",
+    "purpose": "decoration",
+    "guarantee": "credit",
+    "term_months": 36,
+    "external_share": false,
+    "entry": "user_initiated",
+    "uses_existing_lots": false,
+    "uses_professional_treatment": false,
+    "requires_redemption": false,
+    "new_assessment_requested": false,
+    "compares_actual_cost": false,
+    "decoration_house_relation": "self_owned"
+  },
+  "executionMode": "model"
+}

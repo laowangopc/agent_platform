@@ -1,0 +1,32 @@
+tool_name: ""
+business_purpose: ""
+caller_roles: []
+required_permission: ""
+harness_decision: ""
+input_schema:
+  type: object
+  required: []
+  properties: {}
+output_schema:
+  type: object
+  required: []
+  properties: {}
+errors:
+  - code: PERMISSION_DENIED
+    meaning: caller lacks permission or Harness rejected the action
+  - code: INVALID_QUERY
+    meaning: input parameters are missing or invalid
+  - code: NO_DATA
+    meaning: query is valid but no records match
+audit_fields:
+  - user_id
+  - role
+  - project_id
+  - query
+  - decision
+  - reason_code
+download_governance:
+  file_types: []
+  expires_in: ""
+  watermark: true
+  redaction_policy: ""

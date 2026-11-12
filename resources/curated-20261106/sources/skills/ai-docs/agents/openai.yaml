@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "AI Docs 企业文档工程"
+  short_description: "创建和改造可追溯、可检索的企业文档，检查场景、验收及契约。"
+  default_prompt: "请使用 $ai-docs 从需求简报创建新文档，或审查并改造现有材料，输出假设、待确认项和验证结果。"

@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-11-03T21:52:40.854176+08:00",
+  "status": "PASS",
+  "archiveRoot": "Z:\\屹通\\项目\\通用智能体平台\\20261103-服务器API部署-r2",
+  "sourceMembersVerified": 798,
+  "evidenceMembersVerified": 1497,
+  "sourceSha256": "2ca7511c9584ad005d26830d771ed7c153e6bbbdc0dff66b5112a74cf3fbe166",
+  "containers": [
+    {
+      "file": "source.zip",
+      "bytes": 10576823,
+      "sha256": "71b1962bb32a0408177f6feb4c41ee9fbf1c87d82064fe7c1da6a9e475a06ee6",
+      "verifiedMembers": 798
+    },
+    {
+      "file": "evidence.zip",
+      "bytes": 4589453,
+      "sha256": "1ffbfcf1f14e48cbb588d6fd93001ec83032ead5c25ca4ccd5f058615fff2909",
+      "verifiedMembers": 1497
+    }
+  ],
+  "serverRelease": {
+    "file": "server-release.tar.gz",
+    "bytes": 17083297,
+    "sha256": "d09b9d9c1ac1accc68db89075a9778b59424e3eebad2a9333df6c060ad9a2757"
+  },
+  "documents": [
+    {
+      "file": "README.md",
+      "bytes": 5078,
+      "sha256": "58a680b460ef416e51f48e5922661257b287eccbf9bf18126a74ca947e4a8768"
+    },
+    {
+      "file": "SERVER-DEPLOYMENT.json",
+      "bytes": 5294,
+      "sha256": "bdcf0522ade2ba828fe5a73594fc0b307c32e9f333515d3748a1a00136bc418d"
+    },
+    {
+      "file": "SESSION-MANIFEST.json",
+      "bytes": 168678,
+      "sha256": "57ba81214f962d63ec6df01c5179d7bee3d0736fb360124259d4e95bc5cab603"
+    },
+    {
+      "file": "SOURCE-REVISION.json",
+      "bytes": 1416,
+      "sha256": "78375590d54f3a63ad24cd3abff098558b814bf57b4ae8aba316819b2ae60c69"
+    },
+    {
+      "file": "API-接入说明.md",
+      "bytes": 7283,
+      "sha256": "f2fcea3152077b5cff5e191aa91cc35ff67f8379705cb4bbc166cf89d01c99ba"
+    },
+    {
+      "file": "192.168.0.76-ca.pem",
+      "bytes": 1464,
+      "sha256": "b0f50937f364c487405b40b34d8b96c785dad375ac7f808a19670bd5e54fdf3c"
+    }
+  ],
+  "contentsSha256": "9e523af9c15905ffa0a3e408cbfbb0c4ec3940d465a858e872e6c39691f2ff22",
+  "utf8DocumentReadback": "PASS",
+  "actualCredentialsIncluded": false,
+  "activeDatabasesCopied": false,
+  "serverDeploymentVerified": true,
+  "cloudModelVerificationOnServer": false
+}

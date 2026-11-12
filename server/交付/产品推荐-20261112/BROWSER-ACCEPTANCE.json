@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "browser": "Browser plugin not available; existing Playwright and Edge",
+  "classification": "REAL_CLOUD_PLATFORM_REAL_MODEL_RUN_SOURCE_LABELS_PRESERVED",
+  "checks": [
+    {
+      "name": "Original real-model run visible",
+      "pass": true
+    },
+    {
+      "name": "Report is readable",
+      "pass": true
+    },
+    {
+      "name": "Computed recommendation and scenario labels preserved",
+      "pass": true
+    },
+    {
+      "name": "Browser downloaded the original full evidence",
+      "pass": true,
+      "detail": {
+        "runId": "c35271a7-2b0e-46a0-bf1d-a295bb6261be",
+        "artifactId": "7a243e84-d3e9-465b-b057-2d4d7d8c6498"
+      }
+    },
+    {
+      "name": "Downloaded evidence contains real provider responses",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/product-recommendation-20261112/cloud-product-recommendation-report.png",
+      "sha256": "afa6d1574647865b6f4e24f04c7b6d765c9b7a1353e349c6cae01100bfffdc14",
+      "bytes": 129288,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T05:19:48.932Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/product-recommendation-20261112/cloud-product-recommendation-evidence.png",
+      "sha256": "b7177f7d4d43373248b1aee47976b5f152012d7f438dc66472d9ce75d255161b",
+      "bytes": 97007,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T05:19:49.535Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/product-recommendation-20261112/browser-product-original-evidence.json",
+      "sha256": "355a95827224134d309e829178bd6ea92b1c95d69dbcd4386a6ee118708e44fe",
+      "bytes": 997379,
+      "kind": "ORIGINAL_EVIDENCE_DOWNLOAD"
+    }
+  ],
+  "errors": [],
+  "bankBusinessAcceptance": false
+}

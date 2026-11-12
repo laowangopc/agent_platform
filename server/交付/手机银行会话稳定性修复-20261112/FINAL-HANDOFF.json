@@ -1,0 +1,658 @@
+{
+  "status": "COMPLETED_SAME_CUSTOMER_REPEATED_RUN_AND_ACTUAL_MOBILE_VERIFICATION",
+  "at": "2026-11-12T11:42:30.089205+00:00",
+  "userReport": "Recent same-customer sessions appeared to fail repeatedly",
+  "audit": {
+    "screenshotRun": {
+      "runId": "a83e6286-802f-4d8a-8902-c5f52419e2f1",
+      "status": "COMPLETED",
+      "businessState": "RECOMMENDED",
+      "returnedCards": 3,
+      "artifactWasOriginalEvidence": "bank-evidence UUID filename was an evidence link, not an error"
+    },
+    "actualLocalLastRuns": {
+      "source": "Original 5215 bank SQLite readonly query",
+      "counts": {
+        "COMPLETED/completed": 2,
+        "COMPLETED/needs_input": 5
+      },
+      "rows": 7,
+      "noFailedRowsFoundInCurrentLocalSlice": true
+    },
+    "historicalFailedPhase": {
+      "runId": "5ed0d15f-94d4-4e3a-8eb2-3b3a772c6dee",
+      "error": "NARRATIVE_NUMBER_UNSUPPORTED",
+      "completedTools": [
+        "bank.recommend.prepare",
+        "semantic.shacl.validate",
+        "strategy.rank",
+        "recommendation.deliver"
+      ],
+      "checkpointNextNodes": [
+        "respond"
+      ],
+      "actualDecisionState": "NEED_DATA",
+      "explanationModelInputTruncated": true,
+      "unnecessaryOntologyFilesInInput": true,
+      "oldRejectedNarrativeNotAvailable": "Failed respond node did not checkpoint its invalid narrative; no invented old response/provider ID supplied"
+    },
+    "corrections": [
+      "Project exact counts, indices and missing questions without source ontology bulk into explanation model",
+      "Keep validator rejection and a deterministic explanation origin marker when optional model text fails",
+      "Retain full original tool result and state; fail on missing/inconsistent tool chain; no tool retry",
+      "Use a readable bank evidence label instead of raw UUID filename"
+    ],
+    "historyPreserved": true
+  },
+  "implementation": [
+    "Compact explanation input, complete original tool evidence retained",
+    "Only optional model explanation failure may use an explicit verified-tool summary; failure code and available rejected narrative retained",
+    "Tool/identity/data errors remain failed; no repeated bank tools or automatic generation retries",
+    "Friendly evidence download label and visible optional explanation warning"
+  ],
+  "api": {
+    "base": "https://124.221.210.78:9443/api/open/v1",
+    "openApiVersion": "2.2.0",
+    "identityProtocol": "uap.external-bank-agent/2",
+    "customerCount": 22,
+    "credentialFile": "D:/CodexRuntime/yitong-universal-agent-platform/private/external-bank-api-side-20261112/business-token.txt",
+    "credentialChanged": false,
+    "expiresAt": "2026-12-11T00:49:22.641Z"
+  },
+  "localEntry": {
+    "url": "http://127.0.0.1:5215/",
+    "pid": 34780,
+    "databaseRetained": true,
+    "originalRunsRetained": true,
+    "onlyBffPresentationChanged": true
+  },
+  "validation": {
+    "platformRelated": {
+      "passed": 115,
+      "failed": 0
+    },
+    "bankBffRelated": {
+      "passed": 21,
+      "failed": 0
+    },
+    "workerFull": {
+      "passed": 745,
+      "skipped": 1,
+      "subtestsPassed": 14,
+      "skipReason": "Original physical attachment root unavailable"
+    },
+    "threeSequentialActualRequests": {
+      "status": "PASS_THREE_SEQUENTIAL_REAL_SAME_CUSTOMER_SESSIONS",
+      "customerId": "P3401000001",
+      "realRequests": 3,
+      "requestFailures": 0,
+      "results": [
+        {
+          "case": "wealth-1-current.json",
+          "runId": "0e2443b5-cb11-4e56-a077-211c760b27aa",
+          "status": "PARTIAL",
+          "businessState": "NEED_DATA",
+          "cardCount": 0,
+          "answer": "本次已核验相关工具结果，当前状态为仍需补充资料：尚未完成适用产品等级不高于客户能力的核验，因此未形成可交付的产品推荐。结论不是购买或审批通过。",
+          "explanation": {
+            "origin": "VALIDATED_MODEL_EXPLANATION",
+            "degraded": false,
+            "businessState": "NEED_DATA",
+            "toolResultDigest": "61d752bfd7644bccb0bd73a5e9efe2fbd2e5770436d80a2d279b4faa1f67d6ef"
+          },
+          "intent": {
+            "amount": {
+              "amount_minor": 5000000,
+              "currency": "CNY",
+              "scale": 2
+            },
+            "channel": "mobile",
+            "compares_actual_cost": false,
+            "entry": "user_initiated",
+            "external_share": false,
+            "max_term_days": 90,
+            "new_assessment_requested": false,
+            "preference": "yield",
+            "principal_requirement": "accept_fluctuation",
+            "purchase_stage": "initial",
+            "requires_redemption": false,
+            "stage": "consultation",
+            "uses_existing_lots": false,
+            "uses_fast_redemption": false,
+            "uses_professional_treatment": false
+          },
+          "bankCalls": 130,
+          "modelRoutes": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "product_recommendation_intent",
+              "providerResponseId": "11706449-3674-426a-8976-df2c24180a0e"
+            },
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "harness_report_narrative",
+              "providerResponseId": "49a7b47f-d9ce-4a36-a542-6e3f1c723151"
+            }
+          ],
+          "skills": [
+            {
+              "skillId": "recommend-products",
+              "guidanceLoaded": true,
+              "toolExecuted": true,
+              "outputChecked": true,
+              "status": "COMPLETED"
+            }
+          ],
+          "tools": [
+            {
+              "capabilityId": "bank.recommend.prepare",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "semantic.shacl.validate",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "strategy.rank",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "recommendation.deliver",
+              "status": "COMPLETED"
+            }
+          ],
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112\\runs\\0e2443b5-cb11-4e56-a077-211c760b27aa\\evidence.json",
+            "bytes": 6236387,
+            "sha256": "943fed016cd9726eb55e7a92615a82517bede367f42f1470cdd9f76de4ca7839",
+            "runId": "0e2443b5-cb11-4e56-a077-211c760b27aa"
+          }
+        },
+        {
+          "case": "wealth-2-current.json",
+          "runId": "c0ef0e3a-0855-4a4c-b81e-1834940dea6b",
+          "status": "PARTIAL",
+          "businessState": "NEED_DATA",
+          "cardCount": 0,
+          "answer": "本次已核验相关工具结果，但不构成购买建议，也不代表审批通过。当前状态为资料仍待核验：尚未形成可确认的推荐，仍有12项内容未知、0项已确认，候选范围尚未完整覆盖。还需要客户补充“适用产品等级不高于客户能力”这一项实际输入；该项确认前，无法完成最终匹配。",
+          "explanation": {
+            "origin": "VALIDATED_MODEL_EXPLANATION",
+            "degraded": false,
+            "businessState": "NEED_DATA",
+            "toolResultDigest": "23f657d2e031ab660c785b4ee9ba94cda20d82c2970894293e9e725496eab2c4"
+          },
+          "intent": {
+            "amount": {
+              "amount_minor": 5000000,
+              "currency": "CNY",
+              "scale": 2
+            },
+            "channel": "mobile",
+            "compares_actual_cost": false,
+            "entry": "user_initiated",
+            "external_share": false,
+            "max_term_days": 90,
+            "new_assessment_requested": false,
+            "preference": "yield",
+            "principal_requirement": "accept_fluctuation",
+            "purchase_stage": "initial",
+            "requires_redemption": false,
+            "stage": "consultation",
+            "uses_existing_lots": false,
+            "uses_fast_redemption": false,
+            "uses_professional_treatment": false
+          },
+          "bankCalls": 130,
+          "modelRoutes": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "product_recommendation_intent",
+              "providerResponseId": "8a6e259c-1053-4a99-ba43-1748d30b5a7d"
+            },
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "harness_report_narrative",
+              "providerResponseId": "2146e659-2511-46af-b614-d89de8358da1"
+            }
+          ],
+          "skills": [
+            {
+              "skillId": "recommend-products",
+              "guidanceLoaded": true,
+              "toolExecuted": true,
+              "outputChecked": true,
+              "status": "COMPLETED"
+            }
+          ],
+          "tools": [
+            {
+              "capabilityId": "bank.recommend.prepare",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "semantic.shacl.validate",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "strategy.rank",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "recommendation.deliver",
+              "status": "COMPLETED"
+            }
+          ],
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112\\runs\\c0ef0e3a-0855-4a4c-b81e-1834940dea6b\\evidence.json",
+            "bytes": 6236391,
+            "sha256": "eaa1219558f596bf10f005d2fb881a8dd38721900a979988393e6f706ba63bfd",
+            "runId": "c0ef0e3a-0855-4a4c-b81e-1834940dea6b"
+          }
+        },
+        {
+          "case": "wealth-3-current.json",
+          "runId": "c4bcd900-57d0-437c-ac2f-e2d7e298712a",
+          "status": "SUCCEEDED",
+          "businessState": "RECOMMENDED",
+          "cardCount": 3,
+          "answer": "本次已完成场景规则核验和确定性排序，共纳入3项候选工具结果，当前状态为推荐。业务结果不是购买或审批通过。另有5项资料待核验，且候选范围尚不完整；还需确认“适用产品等级不高于客户能力”后再作判断。",
+          "explanation": {
+            "origin": "VALIDATED_MODEL_EXPLANATION",
+            "degraded": false,
+            "businessState": "RECOMMENDED",
+            "toolResultDigest": "c222cf226b9a9edf78d69ec99b91aa71a32022e45543c1eb0f6bb0f497e8a41d"
+          },
+          "intent": {
+            "amount": {
+              "amount_minor": 1000000,
+              "currency": "CNY",
+              "scale": 2
+            },
+            "channel": "mobile",
+            "compares_actual_cost": false,
+            "entry": "user_initiated",
+            "external_share": false,
+            "new_assessment_requested": false,
+            "principal_requirement": "accept_fluctuation",
+            "purchase_stage": "initial",
+            "requires_redemption": false,
+            "stage": "consultation",
+            "uses_existing_lots": false,
+            "uses_fast_redemption": false,
+            "uses_professional_treatment": false
+          },
+          "bankCalls": 134,
+          "modelRoutes": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "product_recommendation_intent",
+              "providerResponseId": "09d8387c-ebd1-45bf-bf94-f9307b225bbe"
+            },
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "harness_report_narrative",
+              "providerResponseId": "cc0e37fc-e71a-4106-9ac3-eca5a52e7b58"
+            }
+          ],
+          "skills": [
+            {
+              "skillId": "recommend-products",
+              "guidanceLoaded": true,
+              "toolExecuted": true,
+              "outputChecked": true,
+              "status": "COMPLETED"
+            }
+          ],
+          "tools": [
+            {
+              "capabilityId": "bank.recommend.prepare",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "semantic.shacl.validate",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "strategy.rank",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "recommendation.deliver",
+              "status": "COMPLETED"
+            }
+          ],
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112\\runs\\c4bcd900-57d0-437c-ac2f-e2d7e298712a\\evidence.json",
+            "bytes": 6257178,
+            "sha256": "f26a153becfe657af7d23221d7fcf948c1c7df93b0a73eb03d4b99976ef59b30",
+            "runId": "c4bcd900-57d0-437c-ac2f-e2d7e298712a"
+          }
+        }
+      ],
+      "separateConversations": true,
+      "automaticGenerationRetries": 0,
+      "liveNarrativeFallbackObserved": false,
+      "businessOutcomes": {
+        "RECOMMENDED": 1,
+        "NEED_DATA": 2
+      },
+      "fallbackBranchAcceptance": "TEST_ONLY actual graph.respond rendering tests with invalid model prose, numeric and citation rejection; no production response was forged to force the fallback branch"
+    },
+    "actual5215": {
+      "checks": 11,
+      "viewport": "390x844",
+      "unhandledPageErrors": [],
+      "cards": 3,
+      "runs": [
+        {
+          "runId": "1430facd-0fc7-4202-974f-6c7c68c88bdc",
+          "conversationId": "bankconv_1bbfb8b9362649d4a500877b88428b6d",
+          "status": "PARTIAL",
+          "businessState": "NEED_INPUT",
+          "cardCount": 0,
+          "bankCalls": 0,
+          "intent": {
+            "channel": "mobile",
+            "compares_actual_cost": false,
+            "entry": "user_initiated",
+            "external_share": false,
+            "new_assessment_requested": false,
+            "requires_redemption": false,
+            "stage": "consultation",
+            "uses_existing_lots": false,
+            "uses_fast_redemption": false,
+            "uses_professional_treatment": false
+          },
+          "explanation": {
+            "origin": "VALIDATED_MODEL_EXPLANATION",
+            "degraded": false,
+            "businessState": "NEED_INPUT",
+            "toolResultDigest": "c69b508749f1b8272a024c49f44c040eefda3c76f3dec165969358c1a9a71dfa"
+          },
+          "models": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "product_recommendation_intent",
+              "providerResponseId": "6313c511-6561-4dae-b2ba-2b8a4927e15e"
+            },
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "harness_report_narrative",
+              "providerResponseId": "8a31fdf7-52e0-4bd4-ba67-bd89345b29c1"
+            }
+          ],
+          "skills": [
+            {
+              "skillId": "recommend-products",
+              "guidanceLoaded": true,
+              "toolExecuted": true,
+              "outputChecked": true,
+              "status": "COMPLETED"
+            }
+          ],
+          "tools": [
+            {
+              "capabilityId": "bank.recommend.prepare",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "semantic.shacl.validate",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "strategy.rank",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "recommendation.deliver",
+              "status": "COMPLETED"
+            }
+          ],
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112\\browser-runs\\1430facd-0fc7-4202-974f-6c7c68c88bdc\\evidence.json",
+            "bytes": 45965,
+            "sha256": "356b2e2e65b57df3822fb5653659c820599d81fc7b2f86a897f483a7c0e23564",
+            "runId": "1430facd-0fc7-4202-974f-6c7c68c88bdc"
+          }
+        },
+        {
+          "runId": "fb9e8be5-10ac-45d8-a2a3-453cccc76f9c",
+          "conversationId": "bankconv_1bbfb8b9362649d4a500877b88428b6d",
+          "status": "SUCCEEDED",
+          "businessState": "RECOMMENDED",
+          "cardCount": 3,
+          "bankCalls": 134,
+          "intent": {
+            "amount": {
+              "amount_minor": 1000000,
+              "currency": "CNY",
+              "scale": 2
+            },
+            "channel": "mobile",
+            "compares_actual_cost": false,
+            "entry": "user_initiated",
+            "external_share": false,
+            "new_assessment_requested": false,
+            "principal_requirement": "accept_fluctuation",
+            "purchase_stage": "initial",
+            "requires_redemption": false,
+            "stage": "consultation",
+            "uses_existing_lots": false,
+            "uses_fast_redemption": false,
+            "uses_professional_treatment": false
+          },
+          "explanation": {
+            "origin": "VALIDATED_MODEL_EXPLANATION",
+            "degraded": false,
+            "businessState": "RECOMMENDED",
+            "toolResultDigest": "c258e8dbf99755a740e6c5e38c820882087b6302ac08a00d4a188f583054cfd7"
+          },
+          "models": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "product_recommendation_intent",
+              "providerResponseId": "549e71e0-dd85-4d43-a190-fce79153915d"
+            },
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "schema": "harness_report_narrative",
+              "providerResponseId": "e47972cd-2b77-4fa9-9417-03e21c50f3a0"
+            }
+          ],
+          "skills": [
+            {
+              "skillId": "recommend-products",
+              "guidanceLoaded": true,
+              "toolExecuted": true,
+              "outputChecked": true,
+              "status": "COMPLETED"
+            }
+          ],
+          "tools": [
+            {
+              "capabilityId": "bank.recommend.prepare",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "semantic.shacl.validate",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "strategy.rank",
+              "status": "COMPLETED"
+            },
+            {
+              "capabilityId": "recommendation.deliver",
+              "status": "COMPLETED"
+            }
+          ],
+          "receipt": {
+            "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112\\browser-runs\\fb9e8be5-10ac-45d8-a2a3-453cccc76f9c\\evidence.json",
+            "bytes": 6258053,
+            "sha256": "0f22588195c76f6330ebdae76c088c2a7e6e7482544bfa91e66f53073f98abcd",
+            "runId": "fb9e8be5-10ac-45d8-a2a3-453cccc76f9c"
+          }
+        }
+      ]
+    },
+    "fallbackBranch": "TEST_ONLY actual graph.respond rendering verified for rejected Chinese numeric prose, invalid citations, model timeout, all4 business states, and incomplete tool chain rejection; no real provider response was fabricated to force this branch"
+  },
+  "protection": {
+    "otherBusinessContainers": 55,
+    "unchanged": true,
+    "gatewayChanged": false,
+    "coreUnchanged": true,
+    "protectedUnits": {
+      "yitong-uap-full-core": {
+        "MainPID": "1015993",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1/platform/core"
+      },
+      "yitong-uap-full-temporal-worker": {
+        "MainPID": "27196",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker"
+      },
+      "yitong-product-studio": {
+        "MainPID": "308668",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/product-studio/current"
+      },
+      "yitong-uap-full-dsh": {
+        "MainPID": "3352369",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261105T043142381374Z-harness-v1/platform/collaboration"
+      }
+    },
+    "finalUnchanged": true
+  },
+  "historicalFailedOriginal": {
+    "runId": "5ed0d15f-94d4-4e3a-8eb2-3b3a772c6dee",
+    "status": "FAILED",
+    "code": "NARRATIVE_NUMBER_UNSUPPORTED",
+    "unchanged": true
+  },
+  "sourceBoundaries": [
+    "Bank scenario/TEST_ONLY/public research source labels remain",
+    "Business approval and trade execution not performed",
+    "NEED_DATA and NEED_INPUT are retained as separate business states"
+  ],
+  "openItems": [
+    "No all22-customer model or concurrent capacity acceptance",
+    "Bank source fact completeness and source revision changes still constrain results",
+    "Original historical rejected narrative body unavailable for the failed pre-fix node; no fabricated response evidence",
+    "Only observed live explanation paths passed validation; new explicit degradation branch covered by real-renderer fault fixtures",
+    "One physical-original regression skipped; formal Z archive pending unavailable drive"
+  ],
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/bank-session-stability-20261112/mobile-bank-session-stability-20261112.zip",
+  "publicationReceipt": "PUBLICATION-RECEIPT.json produced after actual cloud full ZIP readback",
+  "handoffDocument": "E:\\屹通\\项目\\通用智能体平台\\server\\手机银行会话稳定性修复-20261112.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-session-stability-20261112",
+  "activation": {
+    "status": "ACTIVATED_PENDING_REPEATED_REAL_SESSION_VERIFICATION",
+    "stage": {
+      "worker": "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-worker-v1",
+      "api": "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-api-v5",
+      "previousWorker": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1/platform/worker",
+      "previousApi": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-api-v4"
+    },
+    "beforeUnits": {
+      "yitong-uap-full-worker.service": {
+        "MainPID": "1015917",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1/platform/worker"
+      },
+      "yitong-uap-api.service": {
+        "MainPID": "1016739",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-api-v4"
+      }
+    },
+    "afterUnits": {
+      "yitong-uap-full-worker.service": {
+        "MainPID": "1128574",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-worker-v1/platform/worker"
+      },
+      "yitong-uap-api.service": {
+        "MainPID": "1128772",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-api-v5"
+      }
+    },
+    "protectedUnits": {
+      "yitong-uap-full-core": {
+        "MainPID": "1015993",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1/platform/core"
+      },
+      "yitong-uap-full-temporal-worker": {
+        "MainPID": "27196",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker"
+      },
+      "yitong-product-studio": {
+        "MainPID": "308668",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/product-studio/current"
+      },
+      "yitong-uap-full-dsh": {
+        "MainPID": "3352369",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261105T043142381374Z-harness-v1/platform/collaboration"
+      }
+    },
+    "overrides": [
+      "/etc/systemd/system/yitong-uap-full-worker.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-stability.conf",
+      "/etc/systemd/system/yitong-uap-api.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-stability.conf"
+    ],
+    "profileSha256Unchanged": "45e5307649f1732e4203ceb5ec09f5f8217ccf2b4c918f003735c28b86a31377",
+    "workerTests": "745 passed, 1 skipped, 14 subtests passed in 50.79s",
+    "capabilityManifestUnchanged": true,
+    "coreUnchanged": true,
+    "bankScopeCount": 22,
+    "rollback": "Remove only these two systemd overrides and restart only Worker and API; no customer configuration or DB restore."
+  },
+  "sourceVerification": {
+    "runtimeFilesChecked": 4,
+    "profileBytesUnchanged": true,
+    "coreAndOtherUnitsUnchanged": true,
+    "protectedUnits": {
+      "yitong-uap-full-core": {
+        "MainPID": "1015993",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1/platform/core"
+      },
+      "yitong-uap-full-temporal-worker": {
+        "MainPID": "27196",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker"
+      },
+      "yitong-product-studio": {
+        "MainPID": "308668",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/product-studio/current"
+      },
+      "yitong-uap-full-dsh": {
+        "MainPID": "3352369",
+        "ActiveState": "active",
+        "WorkingDirectory": "/opt/yitong-uap/full/releases/20261105T043142381374Z-harness-v1/platform/collaboration"
+      }
+    },
+    "sourceBytes": {
+      "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-worker-v1": 154571308,
+      "/opt/yitong-uap/full/releases/20261112T112921092008Z-bank-session-stability-api-v5": 85316919
+    }
+  }
+}

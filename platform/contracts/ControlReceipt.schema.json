@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/ControlReceipt.schema.json",
+  "title": "ControlReceipt",
+  "type": "object",
+  "properties": {
+    "controlId": {
+      "type": "string"
+    },
+    "executionStatus": {
+      "enum": [
+        "completed",
+        "not_run",
+        "timeout",
+        "incomplete",
+        "not_supported",
+        "error"
+      ]
+    },
+    "checkOutcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "not_applicable",
+        null
+      ]
+    },
+    "applicability": {
+      "enum": [
+        "required",
+        "conditional",
+        "not_applicable"
+      ]
+    },
+    "controlResult": {
+      "enum": [
+        "pass",
+        "fail",
+        "not_run",
+        "not_applicable"
+      ]
+    },
+    "reasonCode": {
+      "type": "string"
+    },
+    "gateDecision": {
+      "enum": [
+        "eligible",
+        "blocked"
+      ]
+    },
+    "executionEvidenceRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applicabilityEvidenceRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bindingDigest": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "controlId",
+    "executionStatus",
+    "checkOutcome",
+    "applicability",
+    "controlResult",
+    "reasonCode",
+    "gateDecision"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,19 @@
+{
+  "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+  "status": "COMPLETED",
+  "packageId": "wealth-loan-recommendation-runtime",
+  "version": "1.2.0",
+  "artifactId": "4f3fa659-d57e-4eef-ae7c-98c333153699",
+  "modelUsed": true,
+  "actualSummary": "已执行 recommend-products Skill，工具结果状态为 RECOMMENDED。确定性排序返回三条银行理财类候选：rank 1 为 PN19000100_A（score 69），rank 2 为 PNHY240370_C（score 69），rank 3 为 PNHY250098_B（score 69）。每条候选的评分组成中，document_available 贡献为 15、值 1、权重 15、缺失策略 zero；risk_headroom 贡献为 4、值 2、权重 2、缺失策略 zero。工具结果同时记录 candidateCount 为 50、confirmedCount 为 3、unknownCount 为 5、candidateScopeComplete 为 false、sourceRevision 为 7578、businessApproval 为 false，摘要为“已完成本次场景规则核验与确定性排序”。提交的 ruleDecisions 为空，因此没有可引用的规则决策结论。该结果仅为咨询阶段的产品推荐，不构成购买办理或贷款审批；未补造任何通过结论或产品卡片。输出摘录为截断文本，本体绑定等其余细节未在可见证据中完整给出，需查看原始工具证据后再依赖。",
+  "limitations": [
+    "个人笔记和历史对话属于待核实的上下文；业务依据以固定快照事实和规则结果为准。",
+    "运行器仅调用只读工具；中断时尚未完成的读取可能重发，外部写入须通过受控动作或工作流。",
+    "上下文摘取可能省略细节；原始证据及其摘要仍保留归档。",
+    "ruleDecisions 为空数组，未提供任何规则决策结论可供引用。",
+    "recommend-products 输出仅以截断摘录形式提供，ontologyBinding 等后续内容不完整，未据此补充推断。",
+    "candidateScopeComplete 为 false，说明候选范围未完整覆盖；unknownCount 为 5 表示存在未确认项，但摘录未给出这些条目的具体内容。",
+    "工具结果未包含产品期限、风险等级、起购金额、费率等细节，无法据此判断是否匹配 2027-12-31 的最晚用款日或首次购买条件。",
+    "businessApproval 为 false，该结果不构成任何审批或购买许可。"
+  ]
+}

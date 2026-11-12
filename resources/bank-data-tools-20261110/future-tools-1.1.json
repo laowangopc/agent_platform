@@ -1,0 +1,111 @@
+{
+  "status": "WAIT_ACTIVE_1.1_OPENAPI_NOT_REGISTERED",
+  "resources": [
+    {
+      "path": "/registered-products",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/product-shares",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/product-terms",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/product-documents",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/sales-channels",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/loan-policies",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/product-identity-mappings",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/risk-scheme-mappings",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/label-definitions",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/organizations",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/holding-lots",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/properties",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/collaterals",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/guarantees",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/loan-application-evidence",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/housing-exceptions",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/limit-checks",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/liquidity-quotes",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/check-definitions",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/access-context",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    },
+    {
+      "path": "/coverage",
+      "reason": "Documented 1.1 extension; absent from captured active 1.0.0 OpenAPI",
+      "enabled": false
+    }
+  ],
+  "checksExtension": "channel/stage/purchase_stage/product_share_id and other 1.1 fields are not inserted into 1.0.0 input schemas"
+}

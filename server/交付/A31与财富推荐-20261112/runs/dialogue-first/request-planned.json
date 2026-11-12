@@ -1,0 +1,7 @@
+{
+  "clientRequestId": "request-1",
+  "expectedRevision": 1,
+  "message": "我有5万元，想买90天以内的高收益理财产品。",
+  "intent": {},
+  "executionMode": "model"
+}

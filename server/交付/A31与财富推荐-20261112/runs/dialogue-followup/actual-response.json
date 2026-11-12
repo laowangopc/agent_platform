@@ -1,0 +1,15 @@
+{
+  "runId": "c11fe118-db8d-42f7-bf79-15013cea0f45",
+  "status": "PARTIAL",
+  "packageId": "wealth-loan-recommendation-runtime",
+  "version": "1.2.0",
+  "artifactId": "cafa50b1-788d-4b6d-97af-783d3901f16f",
+  "modelUsed": true,
+  "actualSummary": "已按固定工具链执行 recommend-products Skill，结果状态为 NEED_DATA。该结果保留了明确不满足、未知和缺项，未补造推荐或产品卡片。",
+  "limitations": [
+    "个人笔记和历史对话属于待核实的上下文；业务依据以固定快照事实和规则结果为准。",
+    "运行器仅调用只读工具；中断时尚未完成的读取可能重发，外部写入须通过受控动作或工作流。",
+    "上下文摘取可能省略细节；原始证据及其摘要仍保留归档。",
+    "工具输出为截断摘录，部分细节未展示，无法依据被省略内容作出判断。"
+  ]
+}

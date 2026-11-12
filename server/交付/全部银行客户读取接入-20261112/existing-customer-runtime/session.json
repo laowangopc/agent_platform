@@ -1,0 +1,19 @@
+{
+  "customerConfirmed": false,
+  "customerId": "",
+  "id": "bank-c6229af78e1bce1462500d0026d8e69b921c",
+  "intent": {},
+  "mode": "wealth",
+  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+  "requiredFields": [
+    "customer_id",
+    "amount",
+    "purchase_stage",
+    "channel",
+    "stage",
+    "principal_requirement"
+  ],
+  "state": "NEED_INPUT",
+  "revision": 1,
+  "createdAt": "2026-11-12T09:16:53.423550257Z"
+}

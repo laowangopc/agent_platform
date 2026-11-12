@@ -1,0 +1,61 @@
+{
+  "state": "COMPLETE_RESULTS_SAVED",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\external-bank-user-context-20261112",
+  "localRuntimeBytes": 15265711,
+  "projectDeliveryBytes": 1245129,
+  "majorDirectories": [
+    [
+      "runs",
+      8200065
+    ],
+    [
+      "pytest-final",
+      3322013
+    ],
+    [
+      "pytest-r4",
+      1114261
+    ],
+    [
+      "pytest-r3",
+      1034745
+    ],
+    [
+      "pytest-r2",
+      1000285
+    ],
+    [
+      "baseline",
+      177835
+    ],
+    [
+      "source-delta.tar.gz",
+      58953
+    ],
+    [
+      "PROTECTED-AFTER.json",
+      55788
+    ],
+    [
+      "PROTECTED-BEFORE.json",
+      55788
+    ],
+    [
+      "PROTECTED-FINAL.json",
+      55788
+    ]
+  ],
+  "cloudSourceBytes": {
+    "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-core-v1": 211155492,
+    "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-api-v3": 85263593
+  },
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "temporaryTests": "Completed local fixture directories retained; no destructive cleanup or deletion workaround performed",
+  "activeReferences": [
+    "Current API/Core/Worker releases",
+    "Private bank user grant configuration",
+    "Original Core sessions/runs and original artifact evidence"
+  ],
+  "oldBuildEvidence": "Retained inactive staged build failures and pre-correction compiled outputs for diagnosis; total new cloud scope below 1GB",
+  "credentialsIncludedInDelivery": false
+}

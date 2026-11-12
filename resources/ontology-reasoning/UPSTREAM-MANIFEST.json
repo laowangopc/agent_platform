@@ -1,0 +1,47 @@
+{
+  "retrievedAt": "2026-11-09T11:44:01.068224+00:00",
+  "owlexplanation": {
+    "version": "5.0.1",
+    "commit": "714372b6d60c8bb2af724beff6bad1c09c39c9be",
+    "declaredLicense": "LGPL-3.0",
+    "upstream": "https://github.com/matthewhorridge/owlexplanation",
+    "integration": "unmodified separate replaceable jars; pinned OWLAPI 5.1.20"
+  },
+  "files": [
+    {
+      "file": "owlexplanation-5.0.1-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/sourceforge/owlapi/owlexplanation/5.0.1/owlexplanation-5.0.1-sources.jar",
+      "sha256": "ed49dc48598384bed4fd7792c9290df91e771b57acb37dd66ff05f1114069931",
+      "bytes": 144916,
+      "status": "SAVED"
+    },
+    {
+      "file": "telemetry-5.0.0-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/sourceforge/owlapi/telemetry/5.0.0/telemetry-5.0.0-sources.jar",
+      "sha256": "eb7e316a9a89bb404c42a11030e139a6743c3e7b683f6f7b6a396143a15ca290",
+      "bytes": 23848,
+      "status": "SAVED"
+    },
+    {
+      "file": "LICENSE-owlexplanation.txt",
+      "url": "https://api.github.com/repos/matthewhorridge/owlexplanation/contents/LICENSE?ref=714372b6d60c8bb2af724beff6bad1c09c39c9be",
+      "status": "SAVED",
+      "sha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61",
+      "bytes": 7632
+    },
+    {
+      "file": "LICENSE-telemetry.txt",
+      "url": "https://api.github.com/repos/matthewhorridge/telemetry/contents/LICENSE?ref=da27ed2527b764d591e5699e856a4d885350890f",
+      "status": "SAVED",
+      "sha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61",
+      "bytes": 7632,
+      "commit": "da27ed2527b764d591e5699e856a4d885350890f"
+    }
+  ],
+  "telemetry": {
+    "version": "5.0.0",
+    "license": "LGPL-3.0",
+    "licenseSourceCommit": "da27ed2527b764d591e5699e856a4d885350890f",
+    "artifactSource": "Maven Central versioned source jar"
+  }
+}

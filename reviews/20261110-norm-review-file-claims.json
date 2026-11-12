@@ -1,0 +1,24 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/norm-review-20261110",
+  "state": "COMPLETE",
+  "scope": "Read-only source review and synthetic probes; only create assessment outputs, no product/manual/provider/server changes",
+  "exclusiveFiles": [
+    "reviews/20261110-v1.14.1-规范与平台实现对照评估.md",
+    "reviews/20261110-v1.14.1-平台适用性矩阵.json"
+  ],
+  "createdAt": "2026-11-10T04:05:14.444164+00:00",
+  "closedAt": "2026-11-10T04:17:08.262451+00:00",
+  "evidence": "D:/CodexRuntime/yitong-universal-agent-platform/norm-review-20261110/FINAL-HANDOFF.json",
+  "outputs": [
+    {
+      "path": "E:/屹通/项目/通用智能体平台/reviews/20261110-v1.14.1-规范与平台实现对照评估.md",
+      "sha256": "16e20ea7d808b529aea86b8f298e3c8d0a351d921e7ea53bdb2e0de871d58cd1",
+      "bytes": 21784
+    },
+    {
+      "path": "E:/屹通/项目/通用智能体平台/reviews/20261110-v1.14.1-平台适用性矩阵.json",
+      "sha256": "79811c86d7580727024f77aae02d7d2e4bf2e839e7f5e76d6ac73369f172c004",
+      "bytes": 11287
+    }
+  ]
+}

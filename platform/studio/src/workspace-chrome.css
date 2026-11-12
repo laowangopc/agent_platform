@@ -1,0 +1,87 @@
+/* Shared top-right controls and fluid content width for both workspaces. */
+.main > header, .business-header { height: 56px; min-height: 56px; }
+.main > main { min-height: calc(100vh - 64px); }
+.sidebar .brand { padding-bottom: 26px; }
+.main > header .unified-header-actions, .business-header .unified-header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.workspace-switch-desktop { display: flex; padding: 3px; background: #e9edf1; border: 1px solid #e1e6ea; border-radius: 8px; }
+.workspace-switch-desktop button { border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; line-height: 1.5; min-height: 28px; padding: 4px 12px; white-space: nowrap; }
+.workspace-switch-desktop button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px #202a3210; font-weight: 600; }
+.workspace-switch-desktop button:hover { color: var(--text); }
+.unified-header-actions .workspace-switch-mobile { display: none; }
+.workspace-help-button.ant-btn { display: inline-flex; justify-content: center; width: 34px; height: 34px; color: var(--muted); }
+.workspace-account-button.ant-btn { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 4px 0 0; color: var(--text); }
+.workspace-avatar { width: 28px; height: 28px; background: #e7ecf2; border-radius: 50%; display: inline-grid; place-items: center; color: #536474; flex: none; }
+.workspace-account-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.account-chevron { color: var(--muted); font-size: 10px; }
+.account-menu-identity { display: grid; gap: 3px; padding: 4px 0; min-width: 150px; }
+.account-menu-identity strong { color: var(--text); font-weight: 500; }
+.account-menu-identity small { color: var(--muted); }
+.workspace-current { font-size: 12px; color: var(--muted); }
+.page-heading, .business-page-heading { justify-content: flex-start; margin-bottom: 24px; }
+.page-heading > div:first-child, .business-page-heading > div:first-child { flex: 1; }
+.page-heading h1, .business-page-heading h1 { margin-bottom: 0; }
+.page-heading .page-refresh, .business-page-heading .page-refresh { margin-left: auto; flex-shrink: 0; }
+.page-heading .package-select { margin-left: auto; }
+.overview-tabs .ant-tabs-nav { margin-bottom: 0; }
+.overview-tabs .ant-tabs-extra-content { padding: 0 0 8px 16px; }
+.overview-section-bar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; color: var(--muted); font-size: 12px; }
+.overview-list { border: 1px solid var(--border); border-radius: 9px; padding: 0 22px; width: 100%; }
+.overview-list button:last-child { border-bottom: 0; }
+.workspace-overview .recent-runs button { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px,auto) 175px 90px 16px; gap: 24px; padding: 20px 0; align-items: center; min-width: 0; }
+.overview-list .overview-run-name { min-width: 0; }
+.overview-list .overview-run-name strong { display: block; font-size: 14px; line-height: 1.6; color: var(--text); }
+.overview-list .overview-run-name small { display: block; margin-top: 5px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: 100%; }
+.overview-list .overview-run-source { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.overview-list .overview-run-source .ant-tag { margin:0; }
+.overview-run-date { color: var(--muted); font-size: 12px; text-align: right; }
+.overview-run-date small { display:block; margin-top:4px; color:var(--muted); }
+.overview-run-source { min-width: 0; }
+.workspace-overview .recent-runs button > .ant-tag { justify-self: end; margin: 0; }
+.workspace-overview .recent-runs button > .anticon { color: var(--muted); }
+.overview-empty { padding: 56px 20px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 8px 8px; }
+.overview-empty .ant-empty { margin: 0; }
+.business-nav { padding-top: 18px; }
+.business-catalog-search { margin: 0; }
+.business-page-heading p { margin-top: 8px; }
+.workspace-help-drawer p { color: var(--muted); line-height: 1.8; }
+.workspace-help-drawer h2 { margin-bottom: 10px; font-size: 18px; }
+.workspace-help-steps { padding-left: 20px; margin-top: 28px; }
+.workspace-help-steps li + li { margin-top: 22px; }
+.workspace-help-steps li p { margin: 6px 0 0; }
+.workspace-help-note { font-size: 12px; border-top: 1px solid var(--border); margin-top: 28px; padding-top: 20px; }
+@media (max-width:1100px) { .workspace-switch-desktop button { min-height: 34px; } }
+@media (max-width:760px) {
+ .main > header { height: 56px; }
+ .main > main { min-height: calc(100vh - 56px); }
+ .page-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+ .page-heading > div:first-child { min-width: 160px; }
+ .page-heading .package-select { order: 3; margin-top: 0; width: 100%; max-width: 100%; }
+ .workspace-overview .recent-runs button { grid-template-columns: minmax(0,1fr) auto; gap: 8px 16px; padding: 18px 0; }
+ .overview-list { padding: 0 16px; }
+ .overview-run-date { grid-column: 1; grid-row: 2; text-align: left; font-size: 11px; }
+ .overview-run-source { grid-column: 2; grid-row: 2; }
+ .workspace-overview .recent-runs button > .ant-tag { grid-column: 2; grid-row: 1; }
+ .workspace-overview .recent-runs button > .anticon { display: none; }
+ .workspace-account-name { max-width: 92px; }
+ .main > header .unified-header-actions, .business-header .unified-header-actions { gap: 8px; }
+ .overview-tabs .ant-tabs-extra-content { padding-left: 12px; }
+ .overview-tabs .ant-tabs-extra-content .ant-btn { font-size: 12px; }
+ .overview-tabs .ant-tabs-tab { font-size: 13px; }
+ .overview-tabs .ant-tabs-tab + .ant-tabs-tab { margin-left: 18px; }
+}
+@media (max-width:620px) {
+ .main > header, .business-header { padding: 0 12px; }
+ .workspace-header-title { gap: 10px; }
+ .mobile-menu-toggle .nav-toggle-label { display: none; }
+ .mobile-menu-toggle.ant-btn { width: 44px; padding: 0; justify-content: center; }
+ .workspace-switch-desktop { display: none; }
+ .unified-header-actions .workspace-switch-mobile { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px; padding: 0 10px; min-width: 68px; font-size: 12px; background: transparent; border-color: var(--border); }
+ .workspace-switch-mobile .anticon { font-size: 10px; }
+ .workspace-account-button.ant-btn, .workspace-help-button.ant-btn { min-width: 44px; width: 44px; height: 44px; padding: 0; justify-content: center; }
+ .workspace-account-name, .account-chevron { display: none; }
+ .workspace-help-button.ant-btn { font-size: 17px; }
+ .workspace-overview .overview-run-name small { max-width: calc(100vw - 180px); }
+ .business-brand strong { display: none; }
+ .overview-tabs .ant-tabs-extra-content .ant-btn { padding: 4px 8px; }
+ .overview-tabs .ant-tabs-tab + .ant-tabs-tab { margin-left: 14px; }
+}

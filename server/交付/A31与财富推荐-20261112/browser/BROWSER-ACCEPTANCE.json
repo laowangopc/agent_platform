@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "browser": "Browser plugin not available; existing Playwright and Edge",
+  "classification": "REAL_CLOUD_PLATFORM_REAL_MODEL_RUN_SOURCE_LABELS_PRESERVED",
+  "checks": [
+    {
+      "name": "Original real-model run visible",
+      "pass": true
+    },
+    {
+      "name": "Report is readable",
+      "pass": true
+    },
+    {
+      "name": "Computed recommendation and scenario labels preserved",
+      "pass": true
+    },
+    {
+      "name": "Browser downloaded the original full evidence",
+      "pass": true,
+      "detail": {
+        "runId": "e2e8d9a8-3e23-4ffb-b4a2-1c71508adb8e",
+        "artifactId": "4f3fa659-d57e-4eef-ae7c-98c333153699"
+      }
+    },
+    {
+      "name": "Downloaded evidence contains real provider responses",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/a31-closure-20261112/cloud-a31-wealth-report.png",
+      "sha256": "396b9a4e8bf90c265aab27da7f7417c60fb0ab48dcf07028c406b67bebe1fd0a",
+      "bytes": 136128,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T06:26:08.410Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/a31-closure-20261112/cloud-a31-wealth-evidence.png",
+      "sha256": "0b7de495fb3f6a51368459abeda286a01705554ab97654e82f88b94f8f6a3ca2",
+      "bytes": 103151,
+      "url": "https://124.221.210.78:9443/platform/#/studio",
+      "capturedAt": "2026-11-12T06:26:10.891Z"
+    },
+    {
+      "path": "D:/CodexRuntime/yitong-universal-agent-platform/a31-closure-20261112/browser-a31-original-evidence.json",
+      "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1",
+      "bytes": 6158059,
+      "kind": "ORIGINAL_EVIDENCE_DOWNLOAD"
+    }
+  ],
+  "errors": [],
+  "bankBusinessAcceptance": false
+}

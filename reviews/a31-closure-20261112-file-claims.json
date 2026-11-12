@@ -1,0 +1,846 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/a31-closure-20261112",
+  "state": "COMPLETE_A31_D12_D17_LIVE_VERIFIED",
+  "createdAt": "2026-11-12T06:01:32.595104+00:00",
+  "scope": "User explicitly authorized latest ontology1.0.3 publication, bank tool definitions from original updated OpenAPI, platform-server A31 evidence/boundary verification and D12/D17 actual execution; preserve other business services and historical evidence.",
+  "readOnlyInputs": [
+    "resources/wealth-loan-a31-20261112",
+    "E:/屹通/demo/澄川银行/交付/银行数据服务接入交接-20261112"
+  ],
+  "exclusiveFiles": [
+    {
+      "path": "resources/wealth-loan-a31-cloud-20261112",
+      "sha256": null,
+      "finalFiles": [
+        {
+          "path": "bank-data-read-tools-v1.2.1.zip",
+          "sha256": "f9a035abc14f1d1563e69a98ecdbf4f3bb0d387de37c6c1c5bdd8d78153e8801",
+          "bytes": 120100
+        },
+        {
+          "path": "bank-data-tools-1.2.1/manifest.json",
+          "sha256": "67fae18f1098c63020659eafa969e7543b633b8215790dd640a8d851af3f1bce",
+          "bytes": 942
+        },
+        {
+          "path": "bank-data-tools-1.2.1/operations.json",
+          "sha256": "64d59a2f27f19c9065ec95b8aec33668b787b5977cc7862b847ec3f83d056a5f",
+          "bytes": 1057536
+        },
+        {
+          "path": "bank-data-tools-1.2.1/sources/bank-data.openapi.json",
+          "sha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f",
+          "bytes": 1514370
+        },
+        {
+          "path": "bank-data-tools-1.2.1/tool-definitions.json",
+          "sha256": "f9fcf66fbc62ba5b84e50d23e2101dbbcae1adb3a5294dc988590a9231b128a8",
+          "bytes": 1914545
+        },
+        {
+          "path": "ontology-source.json",
+          "sha256": "54b694e66f66c5638f63504274122b90ec5790176b5904fe194ea8b29cdfee20",
+          "bytes": 8426750
+        },
+        {
+          "path": "runtime/manifest.json",
+          "sha256": "195531a5e7ccc6b47c48ac3d588bc7b612a48c943b32af6c474d9a0992952a5b",
+          "bytes": 965
+        },
+        {
+          "path": "runtime/model.json",
+          "sha256": "09e0eb7b5919930acf19b4aaff42c74e7763e9bbf1daf2aed83db153d6a7db5c",
+          "bytes": 360500
+        },
+        {
+          "path": "runtime/package.json",
+          "sha256": "32844f9aa3677a695fd9cdc547dd412a110b0a7f6f8ac23f1c3393c7892031ea",
+          "bytes": 17746
+        },
+        {
+          "path": "runtime/skills/product-recommendation/references/execution-contract.json",
+          "sha256": "c41e797022d3037972e56eefc0f4587112deaeb1e14d3472ff4fd6300098b3c8",
+          "bytes": 1129
+        },
+        {
+          "path": "runtime/skills/product-recommendation/SKILL.md",
+          "sha256": "98b86e80bddf668a243ec0fdd6de4c762f07f7a8164e21402dc58b1b2ea8ea37",
+          "bytes": 2941
+        },
+        {
+          "path": "source-audit.json",
+          "sha256": "9da4e36cbc47b23907077033f2b2d15d8343666617bd3675c1a6d1e153f616a0",
+          "bytes": 31063
+        },
+        {
+          "path": "verification/a31_cloud.py",
+          "sha256": "82fe7ca1a4fafa225f74b1702103a2a4aebdade637d0e352fa2d224ab68d3ba7",
+          "bytes": 6265
+        },
+        {
+          "path": "verification/a31_cloud_v2.py",
+          "sha256": "7172984bb3db6bf6e2c79921af6cfaed0f9ecd4e3f860afdd6abc4693e674382",
+          "bytes": 6498
+        }
+      ],
+      "finalBytes": 13461350
+    },
+    {
+      "path": "server/A31与财富推荐-闭环交付-20261112.md",
+      "sha256": null,
+      "finalSha256": "7f2d7ae2a68d5594d441861fec4dfcb3b17e7fbd151ac753630127a43d8056fb",
+      "finalBytes": 13462
+    },
+    {
+      "path": "server/交付/A31与财富推荐-20261112",
+      "sha256": null,
+      "finalFiles": [
+        {
+          "path": "A31与财富推荐-20261112.zip",
+          "sha256": "c02f51bf1d522be45143976b48ebad389e0d7bf2d692c42689dcb072660b54f1",
+          "bytes": 6191449
+        },
+        {
+          "path": "assets/bank-data-tools-1.2.1/manifest.json",
+          "sha256": "67fae18f1098c63020659eafa969e7543b633b8215790dd640a8d851af3f1bce",
+          "bytes": 942
+        },
+        {
+          "path": "assets/bank-data-tools-1.2.1/operations.json",
+          "sha256": "64d59a2f27f19c9065ec95b8aec33668b787b5977cc7862b847ec3f83d056a5f",
+          "bytes": 1057536
+        },
+        {
+          "path": "assets/bank-data-tools-1.2.1/sources/bank-data.openapi.json",
+          "sha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f",
+          "bytes": 1514370
+        },
+        {
+          "path": "assets/bank-data-tools-1.2.1/tool-definitions.json",
+          "sha256": "f9fcf66fbc62ba5b84e50d23e2101dbbcae1adb3a5294dc988590a9231b128a8",
+          "bytes": 1914545
+        },
+        {
+          "path": "assets/runtime/manifest.json",
+          "sha256": "195531a5e7ccc6b47c48ac3d588bc7b612a48c943b32af6c474d9a0992952a5b",
+          "bytes": 965
+        },
+        {
+          "path": "assets/runtime/model.json",
+          "sha256": "09e0eb7b5919930acf19b4aaff42c74e7763e9bbf1daf2aed83db153d6a7db5c",
+          "bytes": 360500
+        },
+        {
+          "path": "assets/runtime/package.json",
+          "sha256": "32844f9aa3677a695fd9cdc547dd412a110b0a7f6f8ac23f1c3393c7892031ea",
+          "bytes": 17746
+        },
+        {
+          "path": "assets/runtime/skills/product-recommendation/references/execution-contract.json",
+          "sha256": "c41e797022d3037972e56eefc0f4587112deaeb1e14d3472ff4fd6300098b3c8",
+          "bytes": 1129
+        },
+        {
+          "path": "assets/runtime/skills/product-recommendation/SKILL.md",
+          "sha256": "98b86e80bddf668a243ec0fdd6de4c762f07f7a8164e21402dc58b1b2ea8ea37",
+          "bytes": 2941
+        },
+        {
+          "path": "assets/source-audit.json",
+          "sha256": "9da4e36cbc47b23907077033f2b2d15d8343666617bd3675c1a6d1e153f616a0",
+          "bytes": 31063
+        },
+        {
+          "path": "assets/verification/a31_cloud.py",
+          "sha256": "82fe7ca1a4fafa225f74b1702103a2a4aebdade637d0e352fa2d224ab68d3ba7",
+          "bytes": 6265
+        },
+        {
+          "path": "assets/verification/a31_cloud_v2.py",
+          "sha256": "7172984bb3db6bf6e2c79921af6cfaed0f9ecd4e3f860afdd6abc4693e674382",
+          "bytes": 6498
+        },
+        {
+          "path": "bank-a31/a31-completed-v2.json",
+          "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe",
+          "bytes": 15
+        },
+        {
+          "path": "bank-a31/a31-completed.json",
+          "sha256": "f468f8bf84d59a390a40e5d5ac0291111e0e6eeb79821864810ae628cbd3507e",
+          "bytes": 15
+        },
+        {
+          "path": "bank-a31/a31-process-v2.json",
+          "sha256": "71a7ae68641e90b50f432e2b2f2fdd16c4f072aaba0d407d61c317d0fec581a3",
+          "bytes": 203
+        },
+        {
+          "path": "bank-a31/a31-process.json",
+          "sha256": "4caf7fd83fd9bd77d957f0ae286c0c9039eba54f8227614b41f94d11ce27da08",
+          "bytes": 197
+        },
+        {
+          "path": "bank-a31/a31-verification-v2.log",
+          "sha256": "8ab532093dd9feba472e70f14aa8afeb55704e8a38a90085bf4a605a0a0a22d4",
+          "bytes": 1472
+        },
+        {
+          "path": "bank-a31/a31-verification.log",
+          "sha256": "7dc1d7e1cd8b2b8280f1d4f51bba47d4f3b4b9ef4c1005c9f027dd6e300ecd6f",
+          "bytes": 2128
+        },
+        {
+          "path": "bank-a31/evidence/check-definition.json",
+          "sha256": "5b0bd30d62be2285b98afa558dfba147d2c98078242f524cde5a3e1eb7144019",
+          "bytes": 2267
+        },
+        {
+          "path": "bank-a31/evidence/method-content.json",
+          "sha256": "13b19b938ff6585a0208aa1f4328d2093a2901b6f4d9a87b61171905a73f9fd0",
+          "bytes": 5814
+        },
+        {
+          "path": "bank-a31/evidence/method-document.json",
+          "sha256": "3f32b90e06000dd0372aab01b52f763c3e72271fe21727b97ea2f19fc5b5297e",
+          "bytes": 6582
+        },
+        {
+          "path": "bank-a31/evidence/positive-assessment-probe.json",
+          "sha256": "f57bc99c369826e202c049e3b95d8b6ad1a5e211f382465bff5d9f65a3529742",
+          "bytes": 6901
+        },
+        {
+          "path": "bank-a31/evidence/positive-check.json",
+          "sha256": "f9f0ce8c24b3cd265622898231cbb85d1ba55644eed83d5db067248321953142",
+          "bytes": 8476
+        },
+        {
+          "path": "bank-a31/evidence/positive-query.json",
+          "sha256": "ab4afdcf71ac27ac38b155d2820f44083dab907cf8c616cc38b9f6979f3abcba",
+          "bytes": 81590
+        },
+        {
+          "path": "bank-a31/evidence/positive-request.json",
+          "sha256": "4a9f04aab3652a376c685b8cf341be027f55502afa223a5a5272b78add46fae0",
+          "bytes": 329
+        },
+        {
+          "path": "bank-a31/evidence-v2/A31-ACCEPTANCE.json",
+          "sha256": "0df6b565db2b16244e9cf3ad93ffb5842e9c0f43350a60c8a53c1eba6d4febd4",
+          "bytes": 16290
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-assessment.json",
+          "sha256": "f11f4a30402b44efbe95935da27e2f3367080219974bcc1e0bdf8a3324fc4d13",
+          "bytes": 6905
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-check.json",
+          "sha256": "5d8688db690e66137dd9340e9183ed23f11842adc7d0e47a5230ab5d0f6c1fec",
+          "bytes": 8477
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-query.json",
+          "sha256": "7dd111e6dafb78ea510c0c041ec02156f7a8f37baeeda939061a0cc36133177d",
+          "bytes": 81610
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-reference-5.json",
+          "sha256": "edd00c2a200db8af944842cdfc908ab76883415a2d0ad10dbfe719557ede206a",
+          "bytes": 2553
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-reference-6.json",
+          "sha256": "b7f76f4abf4748652b26571b234f965925f05fdcfd5852332d45105e04f6a49a",
+          "bytes": 6582
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-reference-7.json",
+          "sha256": "ae2ad1f200fa056f8025db97877f18bdebb1ddab7df99fa8f141b254d201b623",
+          "bytes": 4264
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-reference-8.json",
+          "sha256": "fefe252bb04fa4c74aa379cbcd48d0cf1ec5cc1a6ccf97cf3dbe346be8c1e0a7",
+          "bytes": 6905
+        },
+        {
+          "path": "bank-a31/evidence-v2/boundary-request.json",
+          "sha256": "32be7095d40581b72025566de93ef0091d8ad58a3c2ef81c385fd30ba7bc581b",
+          "bytes": 330
+        },
+        {
+          "path": "bank-a31/evidence-v2/check-definition.json",
+          "sha256": "cc5b9e13cf450f23c1404634e239d627e053c6d298f382932edde8365055ebb2",
+          "bytes": 2267
+        },
+        {
+          "path": "bank-a31/evidence-v2/method-content.json",
+          "sha256": "13b19b938ff6585a0208aa1f4328d2093a2901b6f4d9a87b61171905a73f9fd0",
+          "bytes": 5814
+        },
+        {
+          "path": "bank-a31/evidence-v2/method-document.json",
+          "sha256": "e850b822068416a1d0ec26e1814fe4933cb34bfb1715f16c05121da96e08755f",
+          "bytes": 6582
+        },
+        {
+          "path": "bank-a31/evidence-v2/missing-amount-check.json",
+          "sha256": "605a81939921b899c98e39eccd4457c4b0414c9cd7d2306fd27ad5a7d3354df3",
+          "bytes": 8331
+        },
+        {
+          "path": "bank-a31/evidence-v2/missing-amount-query.json",
+          "sha256": "6e186451fcecbd6d417766790db1c2e80b1811dc91a002d5d14df2b43f35b0a3",
+          "bytes": 70744
+        },
+        {
+          "path": "bank-a31/evidence-v2/missing-amount-request.json",
+          "sha256": "6087403f50949929756b6f26bcffa142582217832d44de6703029119e61abbdb",
+          "bytes": 243
+        },
+        {
+          "path": "bank-a31/evidence-v2/original-responses.json",
+          "sha256": "ddb58d95b5d4ce62d8cf92b7901f1fffade2aee8003007d6b13e6c1c12fd398f",
+          "bytes": 936885
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-assessment.json",
+          "sha256": "abb172a1f8591cdf966426463a858c4b47dad4b47d3065b50239ffb834b703aa",
+          "bytes": 6907
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-check.json",
+          "sha256": "429d58cb8096b1bf7e5b3cbee90f101edce4f58de4002cbe43b7e086bfd2dd56",
+          "bytes": 8476
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-query.json",
+          "sha256": "20ec22984d1eb4ad9c7d8fff7ccebfbeba7bab00f3624bbfc1c6abeb8259c5c3",
+          "bytes": 81614
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-reference-10.json",
+          "sha256": "980a10d2189322df8c8332f706634357e03e453e4c98c3b13ad2b40a7693390e",
+          "bytes": 6582
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-reference-11.json",
+          "sha256": "c99358294ceeb2cbbd56c11b51011c17cf238fd4d16961f091ffbbee130eabbd",
+          "bytes": 4264
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-reference-12.json",
+          "sha256": "0731cc1bca6bcfa826ff3cd5491de4bafa376673b39d9172387b722264bcd51d",
+          "bytes": 6907
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-reference-9.json",
+          "sha256": "afb9052936fc585c4b79744b697004056b35a4eb8359287958b8f87935eda766",
+          "bytes": 2555
+        },
+        {
+          "path": "bank-a31/evidence-v2/over-boundary-request.json",
+          "sha256": "11c20dd0b7669430f8cf9df9a20b3acde57a68be5be022df22438d67fdba199c",
+          "bytes": 330
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-assessment.json",
+          "sha256": "3379489349b7d4e1508879985e98ba5f34171026e4692152b18c1da443b035cf",
+          "bytes": 6902
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-check.json",
+          "sha256": "e4fbc863b3b21e15a68ea478087815dc59d96e0ed9cdc275bd2e85ff8cbe4514",
+          "bytes": 8476
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-query.json",
+          "sha256": "8d1530a82753433e7024363e182e1fa827dce86bb89abf6144f538a6579e985d",
+          "bytes": 81590
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-reference-1.json",
+          "sha256": "42d76091b0767b021e8f0483ce7ec5cfe919376342f83e548018dd4faffef334",
+          "bytes": 2552
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-reference-2.json",
+          "sha256": "2a1894fe826532f08ac8c38f75158d084239b8dc652242577e7be68fc9690312",
+          "bytes": 6582
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-reference-3.json",
+          "sha256": "5e86b6053a29c9b9bf97a221cb9353ece502de049a3ec37d71f8090d2414a595",
+          "bytes": 4264
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-reference-4.json",
+          "sha256": "6b4526788a92da9f2e7da9dcd2e393cbdb5aa1d3b457a3d9092d6ea55bea874c",
+          "bytes": 6902
+        },
+        {
+          "path": "bank-a31/evidence-v2/positive-request.json",
+          "sha256": "4a9f04aab3652a376c685b8cf341be027f55502afa223a5a5272b78add46fae0",
+          "bytes": 329
+        },
+        {
+          "path": "bank-a31/evidence-v2/tool-records.json",
+          "sha256": "314d624ac3fdc3895ced5ea8602085d9ed50d5537d911555d8875411a828cebf",
+          "bytes": 39919
+        },
+        {
+          "path": "browser/browser-a31-original-evidence.json",
+          "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1",
+          "bytes": 6158059
+        },
+        {
+          "path": "browser/BROWSER-ACCEPTANCE.json",
+          "sha256": "d8335b6c6b22b31a78935b8fe7f3b613b6c2185539f1daa5412d8ee175fab205",
+          "bytes": 1930
+        },
+        {
+          "path": "browser/cloud-a31-wealth-evidence.png",
+          "sha256": "0b7de495fb3f6a51368459abeda286a01705554ab97654e82f88b94f8f6a3ca2",
+          "bytes": 103151
+        },
+        {
+          "path": "browser/cloud-a31-wealth-report.png",
+          "sha256": "396b9a4e8bf90c265aab27da7f7417c60fb0ab48dcf07028c406b67bebe1fd0a",
+          "bytes": 136128
+        },
+        {
+          "path": "browser/report-text.txt",
+          "sha256": "165465bc6c6c330975df1efdbd1c1cd41f48b295998e7d25ff10d9711ae1f1b4",
+          "bytes": 1643
+        },
+        {
+          "path": "failures/attempts/A31-CURRENT-20261112T061837010484Z.json",
+          "sha256": "64f6a4ef2e2d40bf27eec3deed5cbdd629d78e7eeffbf8f152d57d2d88ad136b",
+          "bytes": 2283
+        },
+        {
+          "path": "failures/attempts/A31-LAUNCHED-20261112T061816800451Z.json",
+          "sha256": "600f1e178cf695adbd0a7771810d17aa7226463adf01e68af3d9807f546939d2",
+          "bytes": 201
+        },
+        {
+          "path": "failures/attempts/A31-RECORD-DIAGNOSIS-20261112T061739860130Z.json",
+          "sha256": "78fee6790776976bb0ebf845dc8443e135db224cbd3ef44b43ea7f4ddb373c89",
+          "bytes": 351
+        },
+        {
+          "path": "failures/attempts/ACTIVATION-20261112T061554168971Z.json",
+          "sha256": "7a6d254a6bf40a31200e87b9da5ce9a34ced7fa901e5dcb939fdafc358b8d094",
+          "bytes": 171
+        },
+        {
+          "path": "failures/first-run-permission/final.json",
+          "sha256": "4ed729c4478e10b5642a6c78db1d9395653650747ca0daa5643e01052efa8262",
+          "bytes": 279
+        },
+        {
+          "path": "failures/first-run-permission/original-run.json",
+          "sha256": "09b29544044b1bf1c663ac744f8483ed5c9196889b4833bd2e26028eeda13c83",
+          "bytes": 1656
+        },
+        {
+          "path": "failures/first-run-permission/request-planned.json",
+          "sha256": "2563ffad8680d95bc5215bfa83e1790d06083180ebbdecdba6a5c4bc3970a2ff",
+          "bytes": 600
+        },
+        {
+          "path": "FINAL-HANDOFF.json",
+          "sha256": "23d0b8e03fbd22f4628ee4ffb4d2a5390da9f44c9524661fe8bfa6f36ca423e8",
+          "bytes": 20382
+        },
+        {
+          "path": "implementation/a31_closure.py",
+          "sha256": "88ba965a930fce118d9f88d4ef6df1d668e5f2b8bd752513d3997fd251e43175",
+          "bytes": 49414
+        },
+        {
+          "path": "inputs/A31本体更新说明.md",
+          "sha256": "6241d816fdb886ee3533c91b848efbac8d5741115d86419ae3195055ac21e92d",
+          "bytes": 5151
+        },
+        {
+          "path": "inputs/manifest.json",
+          "sha256": "10daa36e2493433fa4961fbaab352268dd5734fb6ae179b908df9c1a552440f8",
+          "bytes": 1305
+        },
+        {
+          "path": "inputs/wealth_loan-ontology-package-v1.0.3-20261112.zip",
+          "sha256": "75cecff867cdd640dcb6e23c7cfca24c683bdfd01ff89985b5d4a4784cdc508d",
+          "bytes": 656839
+        },
+        {
+          "path": "MANIFEST.json",
+          "sha256": "696947832807df7a6a1d4d9617e40a907941e7346a5720711e781dd05f583c47",
+          "bytes": 26061
+        },
+        {
+          "path": "ORIGINAL-HTTP-DOWNLOADS.json",
+          "sha256": "f33c179dc84be6ccff6ff2a628a3d7880045abad50dabf28e61317f1d6dd8fad",
+          "bytes": 5943
+        },
+        {
+          "path": "PUBLICATION-RECEIPT.json",
+          "sha256": "554de23c3fe8790c5d5ed6c107e0cbdccc6253bfebdaa6e02b496d71d389fc0f",
+          "bytes": 912
+        },
+        {
+          "path": "README.md",
+          "sha256": "7f2d7ae2a68d5594d441861fec4dfcb3b17e7fbd151ac753630127a43d8056fb",
+          "bytes": 13462
+        },
+        {
+          "path": "runs/dialogue-first/ACCEPTANCE.json",
+          "sha256": "5a38dcd38f18aacaceb51a699b2c2eb0df51cc813c4d62d22438fbc872ff94da",
+          "bytes": 1247
+        },
+        {
+          "path": "runs/dialogue-first/actual-response.json",
+          "sha256": "cb7b58e8503f8f510ed72fa29cab908ac0422ee3515c0330d1a7cb7c21d23b85",
+          "bytes": 1794
+        },
+        {
+          "path": "runs/dialogue-first/D12-D17-traces.json",
+          "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+          "bytes": 4
+        },
+        {
+          "path": "runs/dialogue-first/HTTP-DOWNLOADS.json",
+          "sha256": "04efe778eb8ec09205c3ea73482e86cb7624cbefb8dccb8ef64a204dae92299c",
+          "bytes": 1203
+        },
+        {
+          "path": "runs/dialogue-first/original-evidence.http.json",
+          "sha256": "a49f952a50e2449ea95518c7337da906a57e37dd1b8067633896ce5bac7b87a9",
+          "bytes": 45901
+        },
+        {
+          "path": "runs/dialogue-first/original-report.http.html",
+          "sha256": "a94e03af1f47ccce4534ee614aa3d89a92ec9b69c1cd6aa73b49ecd108005fb5",
+          "bytes": 2115
+        },
+        {
+          "path": "runs/dialogue-first/request-planned.json",
+          "sha256": "69199944a83b70e8d021ff2613eec342e63b965b795da74af78fbaa4afd39e7a",
+          "bytes": 190
+        },
+        {
+          "path": "runs/dialogue-first/session.json",
+          "sha256": "8db403483d0ce5308809b36af785d153c8854af0f2e7b7c20fcea26eabf195eb",
+          "bytes": 403
+        },
+        {
+          "path": "runs/dialogue-followup/ACCEPTANCE.json",
+          "sha256": "c17da439c13fed947edcac3de204835800f90d50d720c0f2c9520c678cb28dfb",
+          "bytes": 1370
+        },
+        {
+          "path": "runs/dialogue-followup/actual-response.json",
+          "sha256": "30ac5d847297b6b1cbceee78e96ed96fec36c0e91377e1f522067666198cbee7",
+          "bytes": 906
+        },
+        {
+          "path": "runs/dialogue-followup/D12-D17-traces.json",
+          "sha256": "6da11d6e5190fd47ca3db22d41708629d77d5fadd979c25ae4c1db3dd1a5ee69",
+          "bytes": 540503
+        },
+        {
+          "path": "runs/dialogue-followup/HTTP-DOWNLOADS.json",
+          "sha256": "6f67ff53af2a73fc3e1fe8acbf3a84b427ae740cbfe6c679c9dd6d9c93075465",
+          "bytes": 1211
+        },
+        {
+          "path": "runs/dialogue-followup/original-evidence.http.json",
+          "sha256": "c9fbf5c31b59ea2d9a775effb11554a4092c9440b881c8279a816218e265c5e4",
+          "bytes": 6144615
+        },
+        {
+          "path": "runs/dialogue-followup/original-report.http.html",
+          "sha256": "9e864d2419a8f821af0320f68f69202c20a6262d2a7680e3a95a9035947c3e71",
+          "bytes": 1563
+        },
+        {
+          "path": "runs/dialogue-followup/remaining-source-gaps.json",
+          "sha256": "f3c8d7129898475bb7434131fdf8af2b97e9c4d44e21f48544282a363263f812",
+          "bytes": 15446
+        },
+        {
+          "path": "runs/dialogue-followup/request-planned.json",
+          "sha256": "5b19fc4eb4ead8df1a22fa4d837de6ce35f511c91adc925a0abc9a6a5272ac5b",
+          "bytes": 229
+        },
+        {
+          "path": "runs/dialogue-followup/session.json",
+          "sha256": "f7f11403f95eb5ce824a9d20beddb687d4d5df107a9383f8ad591b6f6d0d06b0",
+          "bytes": 1099
+        },
+        {
+          "path": "runs/loan/ACCEPTANCE.json",
+          "sha256": "cf4f0316e1c2cc8fe64a374949314b643ce4230a01a18a78bed186a45103757e",
+          "bytes": 1903
+        },
+        {
+          "path": "runs/loan/actual-response.json",
+          "sha256": "e612a8c579b7f50e5d38883a9d7e42bcaca4795f3920842ee38c1bc66875b0ec",
+          "bytes": 731
+        },
+        {
+          "path": "runs/loan/D12-D17-traces.json",
+          "sha256": "085515759ac0bc251160f0cf7ec6b2405f6f69d71e94b3c2d44094833346f780",
+          "bytes": 77982
+        },
+        {
+          "path": "runs/loan/HTTP-DOWNLOADS.json",
+          "sha256": "6448e4bbc54006f7d0b7154c3296cabdaf8fb05778ee4410322dfa8435d100f2",
+          "bytes": 1185
+        },
+        {
+          "path": "runs/loan/original-evidence.http.json",
+          "sha256": "4af3bf8dfe54ed49f842fbc44dd05f89dfabb8aad58d3a97395f7d6337d33584",
+          "bytes": 1026740
+        },
+        {
+          "path": "runs/loan/original-report.http.html",
+          "sha256": "5291dd32d1e4dcf82d712882d1f29f67c9d3b198c0bdfaecfb63f2fe971463e0",
+          "bytes": 1510
+        },
+        {
+          "path": "runs/loan/request-planned.json",
+          "sha256": "be2691395557269fcb105463fda6faea25e4b417bcd68d210ba208f93206f5c3",
+          "bytes": 517
+        },
+        {
+          "path": "runs/loan/session.json",
+          "sha256": "4823c386801a132d1a8b75d7ddeb78e68393a53adbdc52bae85a581ab47cd27a",
+          "bytes": 404
+        },
+        {
+          "path": "runs/wealth-model/ACCEPTANCE.json",
+          "sha256": "7dae8ef3a4e63b84b1b878569496177c41b77798d750b791576be837e07c81e2",
+          "bytes": 3153
+        },
+        {
+          "path": "runs/wealth-model/actual-response.json",
+          "sha256": "2e062bad12a38945a87be219a2bbcc18f831cc18fd921b58d6056b2fb18fb9dc",
+          "bytes": 2302
+        },
+        {
+          "path": "runs/wealth-model/D12-D17-traces.json",
+          "sha256": "afd87c81643388c96f48c6b5c09bf34aa668fbc25bf6f3eea73c7d704ae4f222",
+          "bytes": 552623
+        },
+        {
+          "path": "runs/wealth-model/HTTP-DOWNLOADS.json",
+          "sha256": "b144272a5a8e0b29afd6316a6098717a7a206b5b4506bda80ef682f5c7b265ff",
+          "bytes": 1201
+        },
+        {
+          "path": "runs/wealth-model/original-evidence.http.json",
+          "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1",
+          "bytes": 6158059
+        },
+        {
+          "path": "runs/wealth-model/original-report.http.html",
+          "sha256": "20eaefe0fa0f63610a381b7a5f84fe21534fe48e65be4ee36bc67443ce8bfba9",
+          "bytes": 2622
+        },
+        {
+          "path": "runs/wealth-model/remaining-source-gaps.json",
+          "sha256": "7064f0ac17e5fd8912e2c1fc5bf38b0267484a898a782a03765275b343a7b8d4",
+          "bytes": 4518
+        },
+        {
+          "path": "runs/wealth-model/request-planned.json",
+          "sha256": "c1c8595c617a441b1d38847b6d7acdd836e826910380728303f231e8ce44d887",
+          "bytes": 592
+        },
+        {
+          "path": "runs/wealth-model/session.json",
+          "sha256": "1676c9133c734276bc435cc5f60cc00b8be8adb5ea80b336b25812415e0e786e",
+          "bytes": 405
+        },
+        {
+          "path": "runs/wealth-over/ACCEPTANCE.json",
+          "sha256": "dbbd922537474504320eef9c2854348a21632f92b10834e0d2ed3312c21b8680",
+          "bytes": 1329
+        },
+        {
+          "path": "runs/wealth-over/actual-response.json",
+          "sha256": "f06962b49a1317a01ad3e2dd6e383165c48f4c62acd1e71a94c4ffd25f372b24",
+          "bytes": 729
+        },
+        {
+          "path": "runs/wealth-over/D12-D17-traces.json",
+          "sha256": "8bd92981a11bee0ee034e84738cd166ed1ab37297591fc2f45c5e4680a7f2cb1",
+          "bytes": 677881
+        },
+        {
+          "path": "runs/wealth-over/HTTP-DOWNLOADS.json",
+          "sha256": "11169d8ea1f872e0d26b84cf7d059212e84070defe29a9e6d69e52116af5c666",
+          "bytes": 1199
+        },
+        {
+          "path": "runs/wealth-over/original-evidence.http.json",
+          "sha256": "5e47887bb0cfa62e5a169293a139b566faf938ae85b31a556ddd1c8eafbe1b37",
+          "bytes": 6329190
+        },
+        {
+          "path": "runs/wealth-over/original-report.http.html",
+          "sha256": "1bd25af7832667f2269ab8991aab2462f8b05532a3a1c38c3bf5f1ca80e315e4",
+          "bytes": 1441
+        },
+        {
+          "path": "runs/wealth-over/request-planned.json",
+          "sha256": "6d53fa5be882cfaa8d75612aff62fa3b70f1981a550d4ff42d339832ebec13e5",
+          "bytes": 606
+        },
+        {
+          "path": "runs/wealth-over/session.json",
+          "sha256": "629085761940e3fa76d93165a087a8b06a9372cea18b295ec151a097605c03dc",
+          "bytes": 405
+        },
+        {
+          "path": "runs/wealth-r2/ACCEPTANCE.json",
+          "sha256": "83696a3c8d45c00eb1e485dca3b2e05fd957f5dae2970dd0fbd55ae6affa2c33",
+          "bytes": 3147
+        },
+        {
+          "path": "runs/wealth-r2/actual-response.json",
+          "sha256": "c2ad64efdcd9aa8b84a9eb57b467d91d67b3ecf8da215dcb18d824c8526e69c4",
+          "bytes": 731
+        },
+        {
+          "path": "runs/wealth-r2/D12-D17-traces.json",
+          "sha256": "30c7df32bd7ea734384ff2607d56b44dbe0edf5d129db55a2a3a3651463b4fa0",
+          "bytes": 552623
+        },
+        {
+          "path": "runs/wealth-r2/HTTP-DOWNLOADS.json",
+          "sha256": "7f0dbc848b5f9d74fc662919f63d5ffee57dd5d9b4cf073509e20dac7392da89",
+          "bytes": 1195
+        },
+        {
+          "path": "runs/wealth-r2/original-evidence.http.json",
+          "sha256": "0cb98c5877f91b11735357145077f7d1cff3e4e08aaa95dd7f3b6ab01fde2dfa",
+          "bytes": 6155659
+        },
+        {
+          "path": "runs/wealth-r2/original-report.http.html",
+          "sha256": "d4d6fb2b5f0376ff47fe5aa2122e4d37f61f631b10365cd26a2e7b7dfc183703",
+          "bytes": 1707
+        },
+        {
+          "path": "runs/wealth-r2/request-planned.json",
+          "sha256": "2563ffad8680d95bc5215bfa83e1790d06083180ebbdecdba6a5c4bc3970a2ff",
+          "bytes": 600
+        },
+        {
+          "path": "runs/wealth-r2/session.json",
+          "sha256": "f2c439e231532a91befacd6838aa473b1854220eaabd5074f87963c44305ec2a",
+          "bytes": 405
+        },
+        {
+          "path": "verification/A31-EVIDENCE-READBACK.json",
+          "sha256": "f10e5c9528a75123e85d53488a7238f66035c46e2806470f97241c4cc313634f",
+          "bytes": 167
+        },
+        {
+          "path": "verification/ACTIVATION.json",
+          "sha256": "78d3247b0f041397dacd8acccd0a19a0e1cd2085e15303f029132ab845c1b20d",
+          "bytes": 1291
+        },
+        {
+          "path": "verification/ACTIVE-RUN-CHECK.json",
+          "sha256": "2c896f05009e0ef57c52bdb49f4d46d285e2c20f6a3f49b6be62c73c4cfe643b",
+          "bytes": 79
+        },
+        {
+          "path": "verification/ASSET-PERMISSIONS-REPAIR.json",
+          "sha256": "395c20a869dd2249255983f15d4b91e29a822eac35c49ee2ad276cda3ca753c9",
+          "bytes": 320
+        },
+        {
+          "path": "verification/ASSETS-UPLOADED.json",
+          "sha256": "841eebf5049b3cfa1c923aebf077edb8513d12448bcfa5bd3d9223e9f828739d",
+          "bytes": 195
+        },
+        {
+          "path": "verification/CLOUD-BASELINE.json",
+          "sha256": "93dfbab5c04a0e036e4a6d98a7b92f91fcd0bc0aa657df3c90f4fa00b56aad4c",
+          "bytes": 1138
+        },
+        {
+          "path": "verification/FINAL-SERVICE-IDENTITY.json",
+          "sha256": "66e4c89c73914673d14b12e45849f2325a2260502fe43e0427d336301fff1783",
+          "bytes": 2420
+        },
+        {
+          "path": "verification/FIRST-RUN-FAILURE-DIAGNOSIS.json",
+          "sha256": "da12cae62f19c8d4434f7e851f677f4b7bca69afbbfc5cb0b241b05fec191bfd",
+          "bytes": 11896
+        },
+        {
+          "path": "verification/LATEST-POINTER.json",
+          "sha256": "b9436f95284b95ebc09b9e976487cf7e05e033bbe40cbfe76fb6f0d68cb5cafe",
+          "bytes": 209
+        },
+        {
+          "path": "verification/OLD-RUNS-READBACK.json",
+          "sha256": "8293cdc1233b079e6c5a8e88d95a1f0e1506af728e5d7b73c7e77c6d97399fe8",
+          "bytes": 1205
+        },
+        {
+          "path": "verification/ONTOLOGY-IMPORTED.json",
+          "sha256": "127b34d992818c3c4363f9c12882d3e0672453ee7d776274f2ec1bb0548a2f23",
+          "bytes": 8427031
+        },
+        {
+          "path": "verification/PACKAGE-DEPLOYED.json",
+          "sha256": "ba0d65a4421fccdf84b84baf54b943e7a8e0ddb7f92c9479c30c52ddc0144a47",
+          "bytes": 265
+        },
+        {
+          "path": "verification/PACKAGE-PUBLISHED.json",
+          "sha256": "4b28b2b517a15dcc06e789aad33b2158569bda0aaa7731a6c0c33c9132cbf924",
+          "bytes": 28871
+        },
+        {
+          "path": "verification/RUNTIME-UPLOADED.json",
+          "sha256": "3731aa7c55bc6a16e5862ed13c591f3e26f819af1945ce2f840c73db002b9eaf",
+          "bytes": 195
+        },
+        {
+          "path": "verification/SERVICE-PROTECTION.json",
+          "sha256": "5102c9e1418a69fc44f46346f774280430f722dce1628cf2fa1e3098f91ff030",
+          "bytes": 211
+        },
+        {
+          "path": "verification/targeted-regression.log",
+          "sha256": "307339a18e5e7756a5d44106fda447af2d347e229f575cc6f918e3e314d2d3af",
+          "bytes": 101
+        },
+        {
+          "path": "verification/TOOL-REGISTRY-PUBLICATION.json",
+          "sha256": "90de917614fbcb4cccabf11af3240e430bbc1b64d0d4863315bf4a637da83add",
+          "bytes": 653
+        }
+      ],
+      "finalBytes": 56649132
+    },
+    {
+      "path": "tools/a31_closure.py",
+      "sha256": null,
+      "finalSha256": "88ba965a930fce118d9f88d4ef6df1d668e5f2b8bd752513d3997fd251e43175",
+      "finalBytes": 49414
+    }
+  ],
+  "completedAt": "2026-11-12T06:37:20.339952+00:00",
+  "deliveryReceipt": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\A31与财富推荐-20261112\\PUBLICATION-RECEIPT.json",
+  "temporaryCleanup": "POLICY_BLOCK_RETAINED"
+}

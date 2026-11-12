@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "actions": [
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-associated-v2",
+      "bytes": 1511424,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-associated-v3",
+      "bytes": 1523712,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-associated-v4",
+      "bytes": 1523712,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-final-targeted",
+      "bytes": 1523712,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-source-final",
+      "bytes": 36864,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-targeted",
+      "bytes": 25598,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    },
+    {
+      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\product-recommendation-20261112\\pytest-v2",
+      "bytes": 24576,
+      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
+      "savedResult": "product-recommendation-worker.log",
+      "activeReferences": []
+    }
+  ],
+  "sourceAndEvidenceRetained": true
+}

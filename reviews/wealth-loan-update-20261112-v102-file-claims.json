@@ -1,0 +1,21 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/wealth-loan-update-20261112-v102",
+  "state": "COMPLETE",
+  "createdAt": "2026-11-12T03:45:49.195029+00:00",
+  "scope": "User requested replacement cloud upload of ontology 1.0.2; publish latest source version, preserve historical version and actual execution bindings. No executor, other service, credential or bank data changes.",
+  "readOnlyInputs": [
+    "resources/wealth-loan-bank12-20261112"
+  ],
+  "exclusiveFiles": [
+    {
+      "path": "resources/wealth-loan-cloud-20261112-v102",
+      "sha256": null
+    },
+    {
+      "path": "server/理财贷款本体-云端更新-20261112-v1.0.2.md",
+      "sha256": null
+    }
+  ],
+  "completedAt": "2026-11-12T03:47:59.472277+00:00",
+  "receipt": "E:\\屹通\\项目\\通用智能体平台\\resources\\wealth-loan-cloud-20261112-v102\\cloud-receipt.json"
+}

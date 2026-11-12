@@ -1,0 +1,166 @@
+{
+  "kind": "design-system",
+  "id": "qingjian-workbench",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "清鉴业务工作台设计规范",
+    "description": "清鉴业务工作台设计规范；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "instructions": "# 清鉴风格与组件规范\n\n版本：1.0.0，2026-11-06。视觉来源为用户指定的 `清鉴-离线演示-v1.2.html`；来源哈希及资产记录见 `source-provenance.json`。下述“来源特征”和“本次改进”分别描述原页观察与当前模板实现。\n\n## 风格定位\n\n面向经办、复核与管理人员的专业业务工作台。业务事实占据主区，AI 围绕当前任务展示整理结果、出处和仍待人判断的事项。界面保持浅灰底、白色卡片、墨灰导航、酒红操作、蓝色辅助区和纸张式文档。\n\n## Token\n\n| 语义 | 默认值或规则 | 来源／适用方式 |\n| --- | --- | --- |\n| 页面背景 | `#F5F6F8` | 原页基础底色 |\n| 卡片表面 | `#FFFFFF` | 原页白色内容区 |\n| 正文 | `#1A1D23` | 主要事实与标题 |\n| 次要文字 | `#4A5160`，说明 `#6B7280` | 辅助信息依层次减弱 |\n| 品牌与主操作 | `#B5232B` | 主按钮、导航选中、品牌标识 |\n| 业务操作 | `#1C2028` | 进入审阅、继续办理等实体操作 |\n| AI 与出处 | `#3E5BD8`，背景 `#F1F4FE` | 辅助区及来源；蓝色不代表已核实 |\n| 成功／待补充／失败 | 绿／琥珀／错误红 | 状态同时有文字，品牌红与错误红使用不同 Token |\n| 字体 | QJ Sans／QJ Serif／QJ Numbers | 分别用于界面、文档、数字，来自原页字体子集 |\n| 字号 | 12／13／14／16／18／22／28／34px | 正文 14px，不随整页缩放；12px 用于说明 |\n| 间距 | 4／8／12／16／20／24／32px | 本次统一为显式间距刻度 |\n| 圆角 | 卡片 16px、按钮 12px、分段项 8px | 来自原页，统一组件引用 |\n| 边框与阴影 | 细边框、轻阴影 | 仅浮层和主操作需要更强层次 |\n\n设计变量分为 primitive → semantic → component。页面只引用语义与组件变量；主题调整优先修改语义层，局部密度调整修改组件层。字段、金额、状态文字和办理阶段放在业务配置与数据中。\n\n## 组件约定\n\n| 组件 | 默认／选中／禁用／失败 |\n| --- | --- |\n| 按钮 | 品牌主操作、墨灰业务操作、白底次要操作；禁用保留文字；运行中禁用重复提交 |\n| 指标卡 | 指标名、数字、单位、期间口径；不能仅靠颜色表达变化 |\n| 任务行 | 事项、对象、时限／经办、文字状态、明确动作 |\n| 分段筛选 | 原生按钮和 `aria-pressed`；保留键盘焦点；筛选为空提供清除入口 |\n| 来源按钮 | 打开对应来源摘录；没有来源时明确显示“来源待提供” |\n| 材料核对 | 同时保留材料值、台账值、差异和人的采用／不采用决定 |\n| 文档区 | 衬线阅读，旧值删除线、新值下划线；“仅看本版”移除对比内容 |\n| 步骤条 | 有真实顺序的工作阶段；当前、完成、未到达分别呈现 |\n| 对话框／抽屉 | 原生 dialog；Tab 留在浮层，Esc 关闭当前浮层，关闭后返回触发点 |\n| 提示与回执 | 保存或提交只有适配器返回 `ok:true` 后才显示成功；失败保留输入 |\n\n`.qj` 是样式边界，所有组件 class 与 CSS 变量使用 `qj` 前缀。业务操作按钮的可见性不构成后端授权。\n\n## 三端布局\n\n电脑采用顶栏导航、四列指标和业务／辅助双栏；平板采用侧栏导航并随可用宽度重排；手机采用双列指标、单列内容、底部导航和“更多”抽屉。容器查询负责组件重排，手机底栏预留安全区域与正文底部空间。\n\n本次移除了原页固定 1366×1024／390×844 画布的整体缩放方式。强制“手机预览”只限制预览容器宽度，不缩放文字或点击区域。窄屏操作控件以至少 44px 高度呈现；密度变化不压缩手机操作尺寸。\n\n## AI 状态与人的权限\n\n状态包含 idle、working、review、needs_input、stale、done、failed、unconfigured。working 可取消；未配置不能开始整理；失败和待更新不伪装为新结果。工作对象或页面改变后，上一上下文的“已核对”不会自动沿用。\n\n输出采用“本次整理了什么 → 事实及出处 → 差异或缺口 → 人可执行的下一步”的表达。AI 辅助不自动转换为审批、授权、银行接入或正式完成。示例数据和预置服务始终显示 TEST_ONLY／预置结果。\n\n## 已有系统采用方式\n\n按区域使用 `.qj` 和设计 Token，可逐页替换卡片、按钮、输入、标签及文档区；原有路由、后端、数据库和业务流程继续由原系统负责。页面骨架需要的字段通过配置和适配器提供。完整重构某个系统需另以该系统源码及业务要求为依据。\n\n所有动效支持 `prefers-reduced-motion`；默认不添加无业务作用的持续装饰动画。验证范围以 `VERIFICATION.md` 为准。\n",
+    "rules": [
+      {
+        "id": "QJ-VISUAL-001",
+        "guidance": "保持浅灰底、墨灰导航、酒红操作与蓝色辅助区；采用qj作用域三层Token。",
+        "evaluation": "CHECKER_REQUIRED"
+      },
+      {
+        "id": "QJ-DATA-001",
+        "guidance": "示例始终TEST_ONLY，来源、差异与人工决定分开。",
+        "evaluation": "MANUAL"
+      }
+    ],
+    "tokens": {
+      "name": "清鉴业务工作台",
+      "version": "1.0.0",
+      "source": "清鉴-离线演示-v1.2.html",
+      "primitive": {
+        "--qj-white": "#FFFFFF",
+        "--qj-gray-50": "#F5F6F8",
+        "--qj-gray-100": "#EEF0F3",
+        "--qj-gray-200": "#E1E4E9",
+        "--qj-gray-400": "#6B7280",
+        "--qj-gray-600": "#4A5160",
+        "--qj-gray-900": "#1A1D23",
+        "--qj-ink": "#1C2028",
+        "--qj-red-600": "#B5232B",
+        "--qj-red-700": "#961D25",
+        "--qj-red-50": "#FBF0F0",
+        "--qj-blue-600": "#3E5BD8",
+        "--qj-blue-700": "#2C44B0",
+        "--qj-blue-50": "#F1F4FE",
+        "--qj-green-700": "#1F6B45",
+        "--qj-green-50": "#EAF6EF",
+        "--qj-amber-800": "#7A4800",
+        "--qj-amber-50": "#FFF5E0",
+        "--qj-error-700": "#B0302A",
+        "--qj-error-50": "#FDEEEC",
+        "--qj-space-1": "4px",
+        "--qj-space-2": "8px",
+        "--qj-space-3": "12px",
+        "--qj-space-4": "16px",
+        "--qj-space-5": "20px",
+        "--qj-space-6": "24px",
+        "--qj-space-8": "32px",
+        "--qj-radius-sm": "8px",
+        "--qj-radius-md": "12px",
+        "--qj-radius-lg": "16px",
+        "--qj-radius-xl": "20px",
+        "--qj-radius-full": "999px",
+        "--qj-shadow-sm": "0 1px 2px rgba(16,24,40,.04)",
+        "--qj-shadow-raised": "0 10px 28px rgba(16,24,40,.08)",
+        "--qj-shadow-overlay": "0 24px 70px rgba(16,24,40,.24)",
+        "--qj-shadow-brand": "0 6px 16px rgba(181,35,43,.18)",
+        "--qj-shadow-assistant": "0 8px 24px rgba(62,91,216,.06)",
+        "--qj-overlay": "rgba(16,24,40,.38)",
+        "--qj-font-ui": "'QJ Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif",
+        "--qj-font-document": "'QJ Serif','Songti SC',SimSun,serif",
+        "--qj-font-number": "'QJ Numbers','QJ Sans',sans-serif",
+        "--qj-text-xs": "12px",
+        "--qj-text-sm": "13px",
+        "--qj-text-base": "14px",
+        "--qj-text-md": "16px",
+        "--qj-text-lg": "18px",
+        "--qj-text-xl": "22px",
+        "--qj-text-title": "28px",
+        "--qj-text-number": "34px",
+        "--qj-duration-fast": "150ms",
+        "--qj-duration-normal": "220ms"
+      },
+      "semantic": {
+        "--qj-bg": "var(--qj-gray-50)",
+        "--qj-surface": "var(--qj-white)",
+        "--qj-text": "var(--qj-gray-900)",
+        "--qj-text-secondary": "var(--qj-gray-600)",
+        "--qj-text-muted": "var(--qj-gray-400)",
+        "--qj-border": "var(--qj-gray-200)",
+        "--qj-border-subtle": "var(--qj-gray-100)",
+        "--qj-brand": "var(--qj-red-600)",
+        "--qj-brand-hover": "var(--qj-red-700)",
+        "--qj-brand-soft": "var(--qj-red-50)",
+        "--qj-action": "var(--qj-ink)",
+        "--qj-link": "var(--qj-blue-700)",
+        "--qj-ai": "var(--qj-blue-600)",
+        "--qj-ai-text": "var(--qj-blue-700)",
+        "--qj-ai-bg": "var(--qj-blue-50)",
+        "--qj-success": "var(--qj-green-700)",
+        "--qj-success-bg": "var(--qj-green-50)",
+        "--qj-warning": "var(--qj-amber-800)",
+        "--qj-warning-bg": "var(--qj-amber-50)",
+        "--qj-danger": "var(--qj-error-700)",
+        "--qj-danger-bg": "var(--qj-error-50)",
+        "--qj-focus": "var(--qj-blue-600)",
+        "--qj-page-gap": "var(--qj-space-5)",
+        "--qj-content-max": "1360px",
+        "--qj-content-padding": "var(--qj-space-8)",
+        "--qj-control-height": "44px"
+      },
+      "component": {
+        "--qj-card-bg": "var(--qj-surface)",
+        "--qj-card-border": "var(--qj-border-subtle)",
+        "--qj-card-radius": "var(--qj-radius-lg)",
+        "--qj-card-padding": "var(--qj-space-6)",
+        "--qj-card-shadow": "var(--qj-shadow-sm)",
+        "--qj-button-bg": "var(--qj-brand)",
+        "--qj-button-fg": "var(--qj-white)",
+        "--qj-button-radius": "var(--qj-radius-md)",
+        "--qj-input-border": "var(--qj-border)",
+        "--qj-input-radius": "var(--qj-radius-md)",
+        "--qj-assistant-bg": "var(--qj-ai-bg)",
+        "--qj-rail-width": "88px",
+        "--qj-header-height": "72px",
+        "--qj-bottomnav-height": "72px"
+      }
+    },
+    "tokenContract": "qingjian-workbench/v1",
+    "sourceVersion": "1.0.0",
+    "libraryFiles": [
+      {
+        "id": "qingjian-source",
+        "name": "qingjian-template-source-v1.0.0.zip",
+        "label": "下载原始模板源码",
+        "sha256": "6a7326e38b29e240c0c1915cd9d7d5aff8ffd918d8799fc7b28b713453331974",
+        "bytes": 1384526
+      },
+      {
+        "id": "qingjian-preview",
+        "name": "qingjian-offline-v1.0.0.html",
+        "label": "下载离线预览",
+        "sha256": "73c4a4fb4431b28dd45e5ba8b33ef7d95e6f361d1cc71d9a173c8cd758425ff4",
+        "bytes": 1886743
+      },
+      {
+        "id": "qingjian-design",
+        "name": "qingjian-design-v1.0.0.md",
+        "label": "查看设计规范",
+        "sha256": "5253cc484e04c4ec08095cd5e6667d29694f271d669b88814c7722d52c22e953",
+        "bytes": 4812
+      }
+    ]
+  }
+}

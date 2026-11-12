@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "axeDistribution": {
+    "version": "4.11.0",
+    "license": "MPL-2.0",
+    "gitHead": "7dc4242c8cc6a321a97af22e5bb819f64fd86e16",
+    "sourceUnmodified": true,
+    "originalSourceCommit": "c50bf8e8933eba8cdb7a0d8e744a6c0ec691cdd6",
+    "sourceLicenseFile": "upstream/dequelabs__axe-core/LICENSE",
+    "distributionLicenseFile": "distributions/axe-core-4.11.0/LICENSE",
+    "sourceAndDistributionVersionsAreNotAssumedIdentical": true
+  },
+  "otherLicenses": {
+    "jmcnamara/XlsxWriter": "BSD-2-Clause",
+    "frictionlessdata/frictionless-py": "MIT",
+    "frictionlessdata/datapackage": "Unlicense",
+    "promptfoo/promptfoo": "MIT"
+  },
+  "scope": "File notices reviewed for these selected files; no complete legal opinion or all-assets rights assertion",
+  "upstreamChanges": "Chinese platform adapters authored for task scope; fixed source originals retained"
+}

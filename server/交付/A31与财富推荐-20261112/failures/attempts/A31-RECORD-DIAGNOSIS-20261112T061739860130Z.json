@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker/uap_worker/bank_data.py\", line 7, in <module>\n    import httpx\nModuleNotFoundError: No module named 'httpx'\n"
+}

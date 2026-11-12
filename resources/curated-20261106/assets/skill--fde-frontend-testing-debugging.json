@@ -1,0 +1,74 @@
+{
+  "kind": "skill",
+  "id": "fde-frontend-testing-debugging",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "界面测试",
+    "description": "页面交互、响应式和错误回归",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT",
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/frontend-testing-debugging/SKILL.md",
+      "sha256": "03724620cf7e7de425b607a5492f572d867b1cf5d9c92c74bf50d057d7415e0b",
+      "upstream": "https://github.com/openai/plugins",
+      "commit": "0722921d5542fc593105c27bd52630babd8b8c2a",
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+        "evidence": [],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "instructions-only-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n# Frontend Testing Debugging\n\n## Invocation Contract\n\nThis skill should work from normal user prompts. Do not require the user to spell out Browser routing, screenshots, report shape, or fallback policy.\n\nUse this skill when the user asks to use the Build Web Apps plugin, web dev plugin, frontend dev plugin, or frontend testing/debugging skill for a rendered frontend change, test, or bug investigation.\n\nExamples that should trigger this full workflow:\n\n- `please make an improvement to the web dashboard transaction search area and use the web dev plugin`\n- `use the frontend dev plugin to polish this dashboard`\n- `debug this UI with the Build Web Apps plugin`\n- `test this localhost app and fix the broken interaction`\n\nFrom a brief prompt, infer the target surface from the repo, currently open app/browser URL, nearby files, or running dev server. If the target URL is unclear, inspect the repo scripts and running local ports before asking the user.\n\nFor any code change to a rendered frontend surface, do the validation loop by default:\n\n1. Identify the target flow.\n2. Choose the Browser path below.\n3. Make the smallest useful edit.\n4. Validate the rendered behavior.\n5. Reply with the QA final response report.\n\n## Choose The Browser Path\n\nFirst classify Browser availability:\n\n- **Available**: the Browser plugin and its `browser` skill are listed in the session. Read and follow that skill before any browser action.\n- **Absent**: the Browser plugin or `browser` skill is not listed. Use regular Playwright and record `Browser plugin not available`.\n- **Invocation failed**: Browser appears available, but the skill/runtime, Node REPL JavaScript setup, tab acquisition, or navigation fails. Treat this as a Browser-path blocker.\n\nDo not use regular Playwright, external Chrome, or shell `open` first when Browser is available.\n\nOnly switch from a failed Browser invocation to regular Playwright if the user already allowed fallback or the task explicitly permits non-Browser validation. In that case, report the exact Browser failure and the fallback decision.\n\n## Target Flow\n\nBefore browser validation, define the target flow in one sentence:\n\n`The flow under test is: [entry route] -> [user action or state] -> [expected rendered result].`\n\nIf the user asked for general smoke testing, use:\n\n`The flow under test is: app loads -> first meaningful screen renders -> primary visible controls respond without runtime errors.`\n\n## Browser Plugin Loop\n\nRun Browser commands through the Node REPL JavaScript tool described by the Browser skill. Do not invent a separate browser setup path. Keep using the same tab binding unless the Browser skill says otherwise.\n\nRequired sequence:\n\n1. Load the Browser runtime exactly as the Browser skill instructs.\n2. Name the session with `agent.browser.nameSession(\"...\")`.\n3. Acquire a tab with `agent.browser.tabs.selected()` or `agent.browser.tabs.new()`.\n4. Navigate with `tab.goto(url)`.\n5. Run the required checks below.\n6. Interact with scoped `tab.playwright` locators or Browser skill interaction APIs.\n7. After edits, call `await tab.reload()`, then repeat the checks and the failing interaction.\n\nFor each UI-changing action, collect the cheapest proof that the next state is correct: fresh DOM snapshot, visible text/state, URL change, focused control, toast, modal, screenshot, or console log.\n\n### Required Browser Checks\n\nRun these checks before claiming the rendered app works:\n\n1. **Page identity**: `await tab.url()` and `await tab.title()` match the intended page.\n2. **Not blank**: `await tab.playwright.domSnapshot()` contains meaningful app content, not an empty shell.\n3. **No framework overlay**: the snapshot or screenshot does not show a Next.js, Vite, Webpack, or framework error overlay.\n4. **Console health**: `await tab.dev.logs({ levels: [\"error\", \"warn\"], limit: 50 })` has no relevant app errors, or each relevant error is explained.\n5. **Screenshot evidence**: `await display(await tab.playwright.screenshot({ fullPage: false }))` supports visual claims.\n6. **Interaction proof**: at least one target-flow interaction is exercised and followed by a state check.\n\nFor visual work, add desktop plus one mobile-sized viewport when practical. For reference-driven work, keep a short mismatch ledger: reference evidence, rendered evidence, fix or intentional deviation.\n\n## Playwright Loop\n\nUse this branch when Browser is not available, or when the user has allowed fallback after a Browser invocation failure.\n\nUse this order:\n\n1. Find scripts in `package.json`.\n2. Start the app with the repo's package manager and keep the requested host exact.\n3. Prefer the repo's e2e script if present.\n4. Otherwise run `pnpm exec playwright test` or the package-manager equivalent when Playwright is configured.\n5. If there is no project Playwright workflow, verify Playwright with `pnpm exec playwright --version`, then capture a screenshot with `pnpm exec playwright screenshot <url> /tmp/frontend-check.png`.\n6. For deeper debugging, create a small temporary Playwright script outside committed source that opens the URL, captures console errors, screenshots, and runs the target interaction.\n7. After edits, rerun the same command or script.\n\nDo not install new browser dependencies unless the task requires it and the user has allowed dependency changes.\n\n## Validation Checklist\n\n- Keep the requested host exact.\n- Verify controls update real UI state.\n- Check the first viewport before scrolling, plus desktop and one mobile-sized viewport when practical.\n- Look for clipping, overlap, unreadable text, wrapping, layout shift, missing assets, z-index issues, scroll traps, stale loading, and broken states.\n- For reference-driven work, compare the rendered screenshot against the reference and keep a short mismatch ledger.\n- A passing build is not enough when rendered validation was requested.\n\n## QA Final Response Report\n\nFor any non-trivial rendered UI validation run, write the final response like a QA engineer verifying a code change. The response should make it easy for the user or PR reviewer to understand what changed, what was tested, what evidence proves it, and what remains untested.\n\nUse this shape:\n\n- **Summary**: one or two bullets explaining the user-visible change and whether QA passed.\n- **Environment**: URL, viewport(s), Browser availability classification, and fallback reason if Playwright was used.\n- **Changes Verified**: files or surfaces changed, plus the specific user-facing behavior expected.\n- **Checks**: a pass/fail table for page identity, blank-page check, framework overlay check, console health, screenshot evidence, and interaction proof.\n- **Interaction Loop**: exact interaction path tested, including the control or workflow exercised and the observed state change.\n- **Evidence**: describe the screenshot evidence in the QA sections, then place the actual screenshots together at the end of the response as consecutive images. Include as many screenshots as are useful to prove the relevant before, after, interaction, responsive, error, or fixed states.\n- **Commands / Browser APIs**: list the key command and Browser API sequence used, without dumping noisy logs.\n- **Remaining Risk**: untested viewports, flows, browsers, data states, or known limitations.\n\nIf issues were found, lead with **Findings** before the summary. Each finding should include what the user sees, reproduction steps, screenshot/DOM/console evidence, likely owner or file when known, and the fix made or remaining blocker.\n\nWhen using Browser screenshots that should be shown to the user, emit or display the screenshot through the Browser runtime so it can be referenced in chat. When using Playwright screenshots, save them outside the repo and reference them in chat. Include multiple screenshots when they help verify distinct states or flows.\n\nDo not interleave screenshots throughout the written report. Put a short **Screenshots** section at the very end, and make it a consecutive image gallery with one image per line. Add short labels only when they clarify the state, for example `Before`, `After`, `Filtered results`, `Empty state`, or `Mobile`.\n\nDo not create separate HTML reports by default. Only create a standalone report file when the user explicitly asks for one, and write it outside the repo unless the user explicitly asks for committed artifacts.\n\nDo not write reports, screenshots, traces, or temporary scripts into the repo unless the user explicitly asks for committed artifacts.\n\n## Related Skills\n\n- Use `frontend-app-builder` when the task is design creation, redesign, or fidelity to an accepted concept.\n- Use `react-best-practices` after meaningful React/Next.js component edits.\n- Do not invoke Image Gen for ordinary debugging. Use it only when the task requires creating or revising visual assets, or when `frontend-app-builder` is already driving a concept-to-implementation fidelity loop.\n\n## Final Response\n\nUse the QA final response report format above. Keep it concise, but include enough concrete evidence that a PR reviewer can trust the validation without rerunning it immediately.\n\nIf Browser was absent and Playwright was used, end by suggesting that the user install the Browser plugin for a better frontend development experience with in-app navigation, screenshots, DOM snapshots, console logs, and interaction validation.\n",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-guidance/v1",
+      "tools": []
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "PUBLISHED_GUIDANCE",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

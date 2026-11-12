@@ -1,0 +1,2 @@
+/* The inherited Keycloak button owns password visibility, including its label and keyboard action. */
+.uap-auth-panel input[type="password"]::-ms-reveal{display:none}

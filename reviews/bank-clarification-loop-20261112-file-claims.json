@@ -1,0 +1,119 @@
+{
+  "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/bank-clarification-loop",
+  "state": "COMPLETE_ACTUAL_5215_AND_CLOUD_TWO_TURN_FIX_VERIFIED",
+  "createdAt": "2026-11-12",
+  "scope": "Fix reported actual mobile-bank P3401000001 clarification loop: server-bound previous question context, typed follow-up fields, concise NEED_INPUT copy, minimal BFF field consumption and validation. Preserve all original runs, identity scope and bank recommendation rules.",
+  "exclusiveFiles": [
+    {
+      "path": "server/bank_external.py",
+      "finalSha256": "9a924a4f06e6740ad1e66f8ba1fd49a7dc4cf18222baff9b1aecf8695a84829b",
+      "finalBytes": 37619
+    },
+    {
+      "path": "server/bank_followup.py",
+      "finalSha256": "34b299303780f7db6c1e63a5ecb1f63748ca52a6f400c66ab6a16f64178ef3c3",
+      "finalBytes": 2610
+    },
+    {
+      "path": "resources/bank-external-api-20261112/openapi.json",
+      "finalSha256": "6268fbad6cfd5d6538e7c17eb25d5d447b20e9bafef7487c481862ca62a2bd1d",
+      "finalBytes": 34960
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingService.java",
+      "finalSha256": "9424bf69766edc6725ac68baae0c789fdc92a57c28914243899d7967c801de14",
+      "finalBytes": 9410
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "finalSha256": "f061886e1c7f59b6313c77d7a6268a072949179814443e7707066410de495e06",
+      "finalBytes": 55779
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "finalSha256": "ce0b7d58416c708456931d9c772435126edce622840f6d57c51ee86d32c9e7ef",
+      "finalBytes": 8693
+    },
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "finalSha256": "03245296d51c471f580e9dd2c0702867bf788553adb8d435bc7fd1346772b0d5",
+      "finalBytes": 31333
+    },
+    {
+      "path": "platform/worker/uap_worker/dialogue_intent.py",
+      "finalSha256": "a048598d9a831714c34536d5f6487ab45d3e6ebe9cf7e85f2968fed2f645c48e",
+      "finalBytes": 1342
+    },
+    {
+      "path": "platform/worker/tests/test_dialogue_intent.py",
+      "finalSha256": "81ebbe2627796e855facc29ff11ee093cbc4abeb7ce711a11f61afb4b7ffac2f",
+      "finalBytes": 2193
+    },
+    {
+      "path": "tests/test_bank_followup.py",
+      "finalSha256": "2127b633ae285a212bb379d8bc19c7ba161e636700bd5c45bb68c7230ee9bcb0",
+      "finalBytes": 1212
+    },
+    {
+      "path": "tools/bank_clarification_delivery.py",
+      "finalSha256": "0acd2c2b0f9af5461ecd36d514ea56291c6ac5f2a919f6326d1930287807668f",
+      "finalBytes": 12705
+    },
+    {
+      "path": "server/手机银行补问循环修复-20261112.md",
+      "finalSha256": "01b7156e2aa22a7863d4fc0be8d99b123238b84f41927ca44340456675e4bf58",
+      "finalBytes": 7756
+    },
+    {
+      "path": "server/交付/手机银行补问循环修复-20261112"
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "finalSha256": "d7bfa89f1e6fd3307a9660a882132c26b67e688aab65feb3db3c5b42c5dc0cbe",
+      "finalBytes": 8490
+    }
+  ],
+  "mobileBankCompanionFiles": [
+    "E:/屹通/demo/澄川银行/Chengchuan-Banking-Agent/server/platform-recommendations.mjs",
+    "E:/屹通/demo/澄川银行/Chengchuan-Banking-Agent/server/platform-question-fields.mjs",
+    "E:/屹通/demo/澄川银行/Chengchuan-Banking-Agent/tests/platform-question-fields.test.mjs",
+    "E:/屹通/demo/澄川银行/交付/补问类型与上下文修复-20261112/file-claims.json"
+  ],
+  "baselineUserRuns": [
+    "c4cc9413-5d78-4f24-9124-625cd924e291",
+    "ebac8f41-9ad5-41ce-bf12-8f3b3c6246db"
+  ],
+  "verificationBaseline": [
+    "Choice questions use existing select widget and validated options",
+    "Short replies use preceding questions without assuming category from yes",
+    "NEED_INPUT answer contains direct customer questions and no internal Skill or model schema prose",
+    "Amount and confirmed preferences persist across rounds",
+    "Actual browser -> bank BFF -> live platform run advances past NEED_INPUT with actual complete answers",
+    "Original failure evidence, all22 identity authorization and business partial results preserved"
+  ],
+  "completedAt": "2026-11-12T11:12:20.275055+00:00",
+  "finalHandoff": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行补问循环修复-20261112\\FINAL-HANDOFF.json",
+  "publication": {
+    "status": "PASS_CLOUD_ZIP_FULL_READBACK",
+    "cloudZip": "/opt/yitong-uap/full/deliveries/bank-clarification-loop-20261112/mobile-bank-clarification-fix-20261112.zip",
+    "sha256": "896783ecb4a71f764176f401af7e242a43fe38beda67749bb1977c2e096e5504",
+    "bytes": 2066495,
+    "zipEntries": 56,
+    "manifestFilesVerified": 55,
+    "credentialsIncluded": false,
+    "databasesIncluded": false,
+    "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行补问循环修复-20261112\\手机银行补问循环修复-20261112.zip"
+  },
+  "actualUserResultRunId": "283993ae-1656-4269-a341-604ef205c4d0",
+  "platformRuntime": {
+    "core": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-core-v1",
+    "api": "/opt/yitong-uap/full/releases/20261112T105815365172Z-bank-clarification-api-v4",
+    "previousCore": "/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1",
+    "previousApi": "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-api-v3",
+    "previousWorker": "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-core-v1/platform/worker"
+  },
+  "bankLocalPid": 36044,
+  "otherBusinessContainersUnchanged": 55,
+  "bankSourceAndCredentialChanges": false,
+  "outboundThreadMessagesSent": false
+}

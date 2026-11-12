@@ -1,0 +1,16 @@
+{
+  "customer_id": "P3401000002",
+  "product_id": "PNHY220218_A",
+  "product_share_id": "PNHY220218_A",
+  "channel": "mobile",
+  "stage": "candidate_admission",
+  "purchase_stage": "initial",
+  "checks": [
+    "financial_suitability_ok"
+  ],
+  "amount": {
+    "amount_minor": 24000000,
+    "currency": "CNY",
+    "scale": 2
+  }
+}

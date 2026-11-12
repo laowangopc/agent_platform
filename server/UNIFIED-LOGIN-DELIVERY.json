@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "uap-unified-entry-delivery/v1",
+  "recordedAt": "2026-11-05T13:24:47.266639+08:00",
+  "status": "UI_DEPLOYED_AND_VERIFIED_PENDING_SEAL",
+  "uiRelease": {
+    "release": "20261105T050732673008Z-unified-login-v1",
+    "source": "/opt/yitong-uap/full/releases/20261105T050732673008Z-unified-login-v1"
+  },
+  "entry": "https://124.221.210.78:9443/platform/",
+  "userExperience": [
+    "Direct branded account form without intermediate login click",
+    "Successful login enters requested workbench",
+    "Existing SSO restores on refresh",
+    "Logout returns unified account home",
+    "Desktop/mobile and inline credential error feedback"
+  ],
+  "identityEndpointUnchanged": "https://124.221.210.78:9443/identity/realms/uap",
+  "identityTheme": "uap-unified-v1",
+  "identityImage": "Keycloak26.3.5 same immutable image",
+  "username": "admin",
+  "credentialFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\full-platform-12422121078\\platform-login.json",
+  "passwordValueInDelivery": false,
+  "backendSourceRelease": "20261105T043142381374Z-harness-v1",
+  "backendComponentsUnchanged": [
+    "Core",
+    "Worker",
+    "DSH",
+    "Semantic",
+    "legacy API",
+    "browser broker"
+  ],
+  "validation": {
+    "frontendTests": 79,
+    "actualBrowserChecks": 19,
+    "localeKeyboardChecks": 4,
+    "strictCAHostname": "PASS",
+    "identitySnapshotPreserved": true,
+    "protectedBusinessContainers": 55
+  },
+  "runtimeSourceVerification": "225a95e5d625d6a6a47061a98047f9f357fce3847c018c0d9cb89580666cff27",
+  "themeSourceReference": {
+    "source": "Keycloak26.3.5 installed official image",
+    "image": "sha256:357829ec7c4693397533035092ad13b0644bcc95ded311f33a3738c4d9e9bdba",
+    "artifact": "org.keycloak.keycloak-themes-26.3.5.jar",
+    "artifactSha256": "7d56c89d4faef0826495eec80bb8b3c77428a56d623afbcb7a64699b22c5f302",
+    "license": "Apache-2.0",
+    "usedFiles": [
+      {
+        "path": "theme/base/login/template.ftl",
+        "sha256": "6544ea380ced6bd1ecfcae4a82aba026715317e55718d99d9094d8b1c79b14cc",
+        "usage": "Original template preserved with product layout wrapper"
+      },
+      {
+        "path": "theme/base/login/login.ftl",
+        "sha256": "8b179d40968e07776b9c9c4b46103f8e3489eaaa249d18be202ddcd3da565e34",
+        "usage": "Contract reference; inherited at runtime"
+      },
+      {
+        "path": "theme/keycloak/login/theme.properties",
+        "sha256": "f9fd15bab696b7c50c52e58db94a32d531bb09c3ea36aa7aff41bbff30b59830",
+        "usage": "Contract reference; inherited at runtime"
+      },
+      {
+        "path": "theme/base/login/login-reset-password.ftl",
+        "sha256": "332f434da0f65d034fb6c66c5d5a8920faa87b986829267a6293cacb2b24b1af",
+        "usage": "Contract reference; inherited at runtime"
+      },
+      {
+        "path": "theme/base/login/error.ftl",
+        "sha256": "dd893537854ff37a99596515e4245512bd61efec44f47254e9e09b5abe154e45",
+        "usage": "Contract reference; inherited at runtime"
+      }
+    ],
+    "projectAuthored": [
+      "Hero and brand markup",
+      "Responsive CSS",
+      "Product copy"
+    ],
+    "upstreamSource": "https://github.com/keycloak/keycloak/tree/26.3.5/themes/src/main/resources/theme",
+    "licenseFile": "LICENSE.txt",
+    "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "licenseSource": "https://api.github.com/repos/keycloak/keycloak/contents/LICENSE.txt?ref=26.3.5",
+    "licenseGitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  "screenshots": {
+    "login-home-desktop.png": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\login-home-desktop.png",
+    "login-home-mobile.png": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\login-home-mobile.png",
+    "login-inline-error.png": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\login-inline-error.png",
+    "workspace-after-login.png": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\workspace-after-login.png",
+    "construction-after-login.png": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\construction-after-login.png"
+  },
+  "guide": "E:\\屹通\\项目\\通用智能体平台\\server\\统一登录首页-20261105.md",
+  "acceptanceFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\ACCEPTANCE.json",
+  "finalHandoff": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\FINAL-HANDOFF.json",
+  "sealFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\unified-login-20261105\\RELEASE-SEAL.json",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/unified-login-before-20261105T051243Z",
+  "deploymentScope": [
+    "yitong-uap-full-live-keycloak-1",
+    "yitong-uap-gateway"
+  ],
+  "otherBusinessOrProductStudioChanged": false,
+  "remaining": [
+    "Z formal archive unavailable"
+  ],
+  "archive": {
+    "status": "PENDING_Z_UNAVAILABLE",
+    "target": "Z:/屹通/项目/通用智能体平台/20261105-统一登录首页"
+  }
+}

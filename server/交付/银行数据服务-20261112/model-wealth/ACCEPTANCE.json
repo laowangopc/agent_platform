@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "mode": "wealth",
+  "realModel": true,
+  "runId": "fa862749-6412-4aba-ab27-3d7f2a543fa1",
+  "runStatus": "PARTIAL",
+  "businessState": "NEED_DATA",
+  "candidateCount": 50,
+  "confirmedCount": 0,
+  "unknownCount": 33,
+  "sourceRevision": 7416,
+  "authorizationRevision": "23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697",
+  "toolRecords": 128,
+  "artifactId": "8c92288c-8539-408b-96d7-819b00f3b4c1",
+  "evidencePath": "/artifacts/8c92288c-8539-408b-96d7-819b00f3b4c1/evidence",
+  "savedEvidenceFileSha256": "3d5b32dfe32250c5270aa036b49c64e91bd658fd911e80403ae154b5ba294310",
+  "bytes": 10064295,
+  "sourceModes": [
+    "DISPLAY_ONLY_CATALOG",
+    "PUBLIC_RESEARCH_SNAPSHOT",
+    "TEST_ONLY_BANK_RECORDS",
+    "TEST_ONLY_LOCAL",
+    "TEST_ONLY_SNAPSHOT"
+  ],
+  "businessApproval": false,
+  "idempotentOriginalRunReused": true
+}

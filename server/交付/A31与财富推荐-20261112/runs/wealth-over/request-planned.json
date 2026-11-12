@@ -1,0 +1,18 @@
+{
+  "clientRequestId": "request-1",
+  "expectedRevision": 1,
+  "message": "联调场景：理财咨询，金额240000.01元、首次购买、接受本金波动，最晚用款日2027年12月31日；按本次银行事实、本体、SHACL和固定策略核验。",
+  "intent": {
+    "amount": {
+      "amount_minor": 24000001,
+      "currency": "CNY",
+      "scale": 2
+    },
+    "principal_requirement": "accept_fluctuation",
+    "purchase_stage": "initial",
+    "cash_need_date": "2027-12-31",
+    "channel": "mobile",
+    "stage": "consultation"
+  },
+  "executionMode": "deterministic"
+}

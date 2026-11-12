@@ -1,0 +1,4 @@
+decision_name,hit_policy,priority,input_condition,output_action,reason_code,audit_evidence,test_case_type
+示例：导出文件是否放行,First,10,role=管理员 AND data_scope=项目内 AND file_type in [XLSX,DOCX],allow,EXPORT_ALLOWED,user_id;project_id;query;file_type,positive
+示例：导出文件是否放行,First,20,data_scope=跨项目 OR sensitive_level=高,require_review,EXPORT_REVIEW_REQUIRED,user_id;approval_id;query;file_type,boundary
+示例：导出文件是否放行,First,30,role not in [管理员,授权业务人员],deny,EXPORT_PERMISSION_DENIED,user_id;role;query,negative

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "nonUapContainersUnchanged": 55,
+  "businessGatewayConfigsUnchanged": 5,
+  "otherBusinessServicesModified": false,
+  "businessUnitStartEvidence": "PROTECTED-BUSINESS-UNITS-AFTER.json",
+  "dockerRestarted": false
+}

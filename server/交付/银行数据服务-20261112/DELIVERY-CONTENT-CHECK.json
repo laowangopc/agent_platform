@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "utf8Readback": true,
+  "pythonExamplesParsed": true,
+  "authorizedBankSecretAbsent": true,
+  "filesChecked": 58,
+  "noNewBffCredentialIssued": true,
+  "formalArchive": "PENDING_Z_UNAVAILABLE"
+}

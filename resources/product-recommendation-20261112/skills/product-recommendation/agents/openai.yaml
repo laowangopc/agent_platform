@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品推荐"
+  short_description: "从本次需求获取银行事实，执行固定规则校验和版本化排序，交付可复核产品结果"
+  default_prompt: "使用 $product-recommendation 核对本次理财或贷款需求，保留规则、排序与证据。"

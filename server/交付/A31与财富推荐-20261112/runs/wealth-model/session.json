@@ -1,0 +1,17 @@
+{
+  "customerId": "P3401000002",
+  "id": "bank-484f467a6bdc4bafbec9f4fe6dacba1e8877",
+  "intent": {},
+  "mode": "wealth",
+  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+  "requiredFields": [
+    "amount",
+    "purchase_stage",
+    "channel",
+    "stage",
+    "principal_requirement"
+  ],
+  "state": "NEED_INPUT",
+  "revision": 1,
+  "createdAt": "2026-11-12T06:22:04.498840678Z"
+}

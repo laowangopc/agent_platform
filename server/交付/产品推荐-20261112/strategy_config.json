@@ -1,0 +1,44 @@
+{
+  "id": "wealth-loan-ranking",
+  "version": "1.0.0",
+  "profiles": {
+    "wealth": {
+      "id": "wealth-source-ranking", "version": "1.0.0", "classification": "BANK_SCENARIO",
+      "baseScore": "50", "topK": 3, "dedupe": "registered_product",
+      "components": [
+        {"metric": "document_available", "weight": "15", "missing": "zero"},
+        {"metric": "risk_headroom", "weight": "2", "missing": "zero"}
+      ],
+      "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
+    },
+    "loan": {
+      "id": "loan-source-ranking", "version": "1.0.0", "classification": "BANK_SCENARIO",
+      "baseScore": "50", "topK": 3, "dedupe": "product",
+      "components": [
+        {"metric": "purpose_match", "weight": "20", "missing": "zero"},
+        {"metric": "credit_path", "weight": "5", "missing": "zero"}
+      ],
+      "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
+    },
+    "loan-candidate": {
+      "id": "loan-configurable-candidate", "version": "1.0.0", "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
+      "baseScore": "0", "topK": 3, "dedupe": "product",
+      "components": [
+        {"metric": "purpose_match", "weight": "1", "missing": "zero"},
+        {"metric": "credit_path", "weight": "10", "missing": "zero"}
+      ],
+      "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
+    },
+    "wealth-candidate": {
+      "id": "wealth-weighted-example", "version": "1.0.0", "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
+      "baseScore": "0", "topK": 3, "dedupe": "registered_product",
+      "components": [
+        {"metric": "yield_score", "weight": "0.5", "missing": "exclude"},
+        {"metric": "term_match", "weight": "0.3", "missing": "exclude"},
+        {"metric": "marketing_priority", "weight": "0.2", "missing": "exclude"}
+      ],
+      "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
+    }
+  },
+  "rollout": {"percent": 0, "cohort": "bank-scenario-stable-subject-v1"}
+}

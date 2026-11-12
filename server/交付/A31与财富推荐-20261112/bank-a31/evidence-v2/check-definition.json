@@ -1,0 +1,74 @@
+{
+  "data": {
+    "data": {
+      "id": "financial_suitability_ok",
+      "code": "financial_suitability_ok",
+      "name": "financial_suitability_ok",
+      "value_type": "boolean",
+      "context_fields": [
+        "product_id",
+        "product_share_id",
+        "channel",
+        "stage",
+        "purchase_stage",
+        "amount",
+        "term_months",
+        "purpose",
+        "guarantee",
+        "account_id",
+        "lot_id",
+        "property_id",
+        "repayment_method",
+        "cash_need_date",
+        "decoration_house_relation",
+        "redemption_units"
+      ],
+      "applicable_stages": [
+        "consultation",
+        "candidate_admission",
+        "comparison",
+        "liquidity_planning",
+        "application",
+        "signing",
+        "redemption"
+      ],
+      "unknown_policy": "Missing, mismatched, non-authoritative or unresolved evidence => UNKNOWN; expired => STALE",
+      "conflict_policy": "EXACT_CONTEXT_ONLY; ANY_CONFLICT_UNKNOWN; NEVER_REUSE_ANOTHER_REQUEST_PASS",
+      "required_context_fields": [
+        "product_id",
+        "product_share_id",
+        "channel",
+        "stage",
+        "purchase_stage",
+        "amount"
+      ],
+      "evaluation_mode": "BANK_DIRECT_RESULT",
+      "method_document_id": "bank-document:policies:financial-payment-capacity-a31-v1",
+      "input_record_type": "financial_capacity"
+    },
+    "meta": {
+      "entity_type": "check_definition",
+      "entity_id": "financial_suitability_ok",
+      "customer_id": null,
+      "source_system": "local-bank-core",
+      "source_record_id": "financial_suitability_ok",
+      "source_version": "local-state:4462eda4cb60905b49b9f21f",
+      "source_as_of": "2026-11-10T00:00:00+08:00",
+      "observed_at": "2026-11-12T05:23:42.988Z",
+      "effective_from": null,
+      "effective_to": null,
+      "expires_at": null,
+      "data_mode": "TEST_ONLY_LOCAL",
+      "quality": "CURRENT",
+      "version": 3,
+      "etag": "4044d324606002f7ac9b0d049784f578a65bb94b671f493bfd76a3f166f21547",
+      "deleted": false
+    }
+  },
+  "meta": {
+    "schema_version": "bank-data/v1",
+    "request_id": "8f2617c3-b83c-4762-9c4f-8449351f793b",
+    "queried_at": "2026-11-12T06:18:16.680Z",
+    "data_owner": "BANK_BUSINESS_DATA_SERVICES"
+  }
+}

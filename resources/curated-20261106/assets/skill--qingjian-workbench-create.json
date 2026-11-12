@@ -1,0 +1,76 @@
+{
+  "kind": "skill",
+  "id": "qingjian-workbench-create",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "清鉴业务界面制作",
+    "description": "清鉴业务界面制作；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "绑定清鉴固定规范与一个六类场景模板，提供config、shell、density；scene须与所选模板相同。完整源码生成后实际浏览器检查电脑、平板、手机并保存截图。示例是TEST_ONLY，不等于OCR、AI或业务服务已接入。",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "template.qingjian.instantiate"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "execute",
+        "instructions": "绑定清鉴固定规范与一个六类场景模板，提供config、shell、density；scene须与所选模板相同。完整源码生成后实际浏览器检查电脑、平板、手机并保存截图。示例是TEST_ONLY，不等于OCR、AI或业务服务已接入。",
+        "completionCriteria": "实际制作与检查证据、原运行和工件摘要可读"
+      }
+    ],
+    "libraryFiles": [
+      {
+        "id": "qingjian-source",
+        "name": "qingjian-template-source-v1.0.0.zip",
+        "label": "下载原始模板源码",
+        "sha256": "6a7326e38b29e240c0c1915cd9d7d5aff8ffd918d8799fc7b28b713453331974",
+        "bytes": 1384526
+      },
+      {
+        "id": "qingjian-preview",
+        "name": "qingjian-offline-v1.0.0.html",
+        "label": "下载离线预览",
+        "sha256": "73c4a4fb4431b28dd45e5ba8b33ef7d95e6f361d1cc71d9a173c8cd758425ff4",
+        "bytes": 1886743
+      },
+      {
+        "id": "qingjian-design",
+        "name": "qingjian-design-v1.0.0.md",
+        "label": "查看设计规范",
+        "sha256": "5253cc484e04c4ec08095cd5e6667d29694f271d669b88814c7722d52c22e953",
+        "bytes": 4812
+      }
+    ],
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

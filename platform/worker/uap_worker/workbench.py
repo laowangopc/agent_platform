@@ -25,7 +25,7 @@ _tenant = ContextVar('core_workbench_tenant', default=None)
 _manager = None
 _manager_lock = threading.RLock()
 KEY = re.compile(r'[0-9a-f]{64}')
-OPEN = re.compile(r'(?:/(?:api/)?open/v1/(?:me|agent/chat(?:/stream)?|agent/runs/[A-Za-z0-9_.-]+|report/download|mcp/agent)|/api/reports/download|/a2a/(?:[A-Za-z0-9_.:@-]|%3[Aa]|%40)+(?:/\.well-known/agent\.json)?)')
+OPEN = re.compile(r'(?:/(?:api/)?open/v1/(?:design/(?:capabilities(?:/execute)?|openapi[.]json|assets(?:/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[1-9][0-9]*(?:/previews|/files/[A-Za-z0-9_.-]+)?)?|bindings/validate|workflows/execute|runs/[A-Za-z0-9_.-]+(?:/cancel)?|artifacts/[A-Za-z0-9_.-]+)|me|agent/chat(?:/stream)?|agent/runs/[A-Za-z0-9_.-]+|report/download|mcp/agent)|/api/reports/download|/a2a/(?:[A-Za-z0-9_.:@-]|%3[Aa]|%40)+(?:/\.well-known/agent\.json)?)')
 
 
 @contextmanager

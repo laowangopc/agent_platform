@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"tests\": 329, \"failures\": 0, \"errors\": 0, \"newSuite\": [{\"{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation\": \"https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd\", \"version\": \"3.0.2\", \"name\": \"io.uap.core.BusinessAgentChatTest\", \"time\": \"0.874\", \"tests\": \"10\", \"errors\": \"0\", \"skipped\": \"0\", \"failures\": \"0\"}]}\n",
+  "stderr": ""
+}

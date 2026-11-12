@@ -1,0 +1,46 @@
+{
+  "source": "Keycloak26.3.5 installed official image",
+  "image": "sha256:357829ec7c4693397533035092ad13b0644bcc95ded311f33a3738c4d9e9bdba",
+  "artifact": "org.keycloak.keycloak-themes-26.3.5.jar",
+  "artifactSha256": "7d56c89d4faef0826495eec80bb8b3c77428a56d623afbcb7a64699b22c5f302",
+  "license": "Apache-2.0",
+  "usedFiles": [
+    {
+      "path": "theme/base/login/template.ftl",
+      "sha256": "6544ea380ced6bd1ecfcae4a82aba026715317e55718d99d9094d8b1c79b14cc",
+      "usage": "Original template preserved with product layout wrapper"
+    },
+    {
+      "path": "theme/base/login/login.ftl",
+      "sha256": "8b179d40968e07776b9c9c4b46103f8e3489eaaa249d18be202ddcd3da565e34",
+      "usage": "Contract reference; inherited at runtime"
+    },
+    {
+      "path": "theme/keycloak/login/theme.properties",
+      "sha256": "f9fd15bab696b7c50c52e58db94a32d531bb09c3ea36aa7aff41bbff30b59830",
+      "usage": "Contract reference; inherited at runtime"
+    },
+    {
+      "path": "theme/base/login/login-reset-password.ftl",
+      "sha256": "332f434da0f65d034fb6c66c5d5a8920faa87b986829267a6293cacb2b24b1af",
+      "usage": "Contract reference; inherited at runtime"
+    },
+    {
+      "path": "theme/base/login/error.ftl",
+      "sha256": "dd893537854ff37a99596515e4245512bd61efec44f47254e9e09b5abe154e45",
+      "usage": "Derived session-error recovery override; normal error message sanitized; official account templates still inherited"
+    }
+  ],
+  "projectAuthored": [
+    "Hero and brand markup",
+    "Responsive CSS",
+    "Product copy",
+    "Bounded same-origin session error recovery and accessible manual return",
+    "Fresh PKCE reauthentication for expired platform sessions"
+  ],
+  "upstreamSource": "https://github.com/keycloak/keycloak/tree/26.3.5/themes/src/main/resources/theme",
+  "licenseFile": "LICENSE.txt",
+  "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "licenseSource": "https://api.github.com/repos/keycloak/keycloak/contents/LICENSE.txt?ref=26.3.5",
+  "licenseGitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+}

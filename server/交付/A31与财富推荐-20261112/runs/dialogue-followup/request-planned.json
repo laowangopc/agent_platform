@@ -1,0 +1,7 @@
+{
+  "clientRequestId": "request-2",
+  "expectedRevision": 2,
+  "message": "我接受本金随市场波动，本次首次购买，金额5万元、90天以内的条件保留。",
+  "intent": {},
+  "executionMode": "model"
+}

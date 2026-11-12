@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "mode": "loan",
+  "realModel": true,
+  "runId": "d5de0fcf-0fed-408d-8d84-de7d7e5c2b7f",
+  "runStatus": "PARTIAL",
+  "businessState": "NEED_DATA",
+  "candidateCount": 5,
+  "confirmedCount": 0,
+  "unknownCount": 2,
+  "sourceRevision": 7416,
+  "authorizationRevision": "23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697",
+  "toolRecords": 38,
+  "artifactId": "ae720d71-d725-4f1d-8899-bf60a55f0460",
+  "evidencePath": "/artifacts/ae720d71-d725-4f1d-8899-bf60a55f0460/evidence",
+  "savedEvidenceFileSha256": "f0d12201aac68f2ded888be93f0b07b67e043816d67cec09b90c697724757aab",
+  "bytes": 1806212,
+  "sourceModes": [
+    "DISPLAY_ONLY_CATALOG",
+    "PUBLIC_RESEARCH_SNAPSHOT",
+    "TEST_ONLY_BANK_RECORDS",
+    "TEST_ONLY_LOCAL",
+    "TEST_ONLY_SNAPSHOT"
+  ],
+  "businessApproval": false,
+  "idempotentOriginalRunReused": true
+}

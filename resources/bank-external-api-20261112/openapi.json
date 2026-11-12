@@ -1,0 +1,1285 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "手机银行调用平台智能体接口",
+    "version": "2.2.0",
+    "description": "手机银行应用Token认证调用方，银行userId与问题分别传入。支持授权包中的22客户。NEED_INPUT返回可直接填写或选择的inputFields，原missingQuestions保持兼容；原运行和工件仍按应用及银行用户隔离。"
+  },
+  "servers": [
+    {
+      "url": "https://124.221.210.78:9443/api/open/v1"
+    }
+  ],
+  "security": [
+    {
+      "businessBearer": []
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "operationId": "externalBankMe",
+        "responses": {
+          "200": {
+            "description": "Actual protocol state; execution completion and business result are separate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, disabled or expired credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller/agent/customer scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or outside caller scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency/session/artifact conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Explicit byte limit; not truncated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or forbidden fact override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outcome unknown or dependency unavailable; query original request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/chat": {
+      "post": {
+        "operationId": "externalBankAgentChat",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actual protocol state; execution completion and business result are separate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Actual protocol state; execution completion and business result are separate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, disabled or expired credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller/agent/customer scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or outside caller scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency/session/artifact conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ChatResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Explicit byte limit; not truncated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or forbidden fact override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outcome unknown or dependency unavailable; query original request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ChatResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/chat/stream": {
+      "post": {
+        "operationId": "externalBankAgentChatStream",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SSE events status/done/error/pending; disconnect does not cancel the original run",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, disabled or expired credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller/agent/customer scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or outside caller scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency/session/artifact conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Explicit byte limit; not truncated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or forbidden fact override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outcome unknown or dependency unavailable; query original request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/runs/{id}": {
+      "get": {
+        "operationId": "externalBankOriginalRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Real runId or the original requestId when submission outcome is unknown",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$",
+              "description": "由手机银行可信后端从当前登录会话取得的银行用户身份编号，不是平台账号；前端不得自行指定。当前联调映射仅P3401000002。"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual protocol state; execution completion and business result are separate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Actual protocol state; execution completion and business result are separate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, disabled or expired credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller/agent/customer scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or outside caller scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency/session/artifact conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ChatResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Explicit byte limit; not truncated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or forbidden fact override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outcome unknown or dependency unavailable; query original request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ChatResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/download": {
+      "get": {
+        "operationId": "externalBankOriginalEvidence",
+        "parameters": [
+          {
+            "name": "file",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$",
+              "description": "由手机银行可信后端从当前登录会话取得的银行用户身份编号，不是平台账号；前端不得自行指定。当前联调映射仅P3401000002。"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original Core evidence bytes; verify reportFiles SHA256 and bytes",
+            "headers": {
+              "X-Content-SHA256": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, disabled or expired credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller/agent/customer scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or outside caller scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency/session/artifact conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Explicit byte limit; not truncated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or forbidden fact override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outcome unknown or dependency unavailable; query original request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "businessBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Dedicated opaque BFF token; fixed agent and P3401000002 scope; distinct from bank-data application credentials and Core administrative identity"
+      }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "required": [
+          "amount_minor",
+          "currency",
+          "scale"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "scale": {
+            "const": 2
+          }
+        },
+        "additionalProperties": false
+      },
+      "Intent": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "max_term_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36500
+          },
+          "term_months": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200
+          },
+          "principal_requirement": {
+            "enum": [
+              "accept_fluctuation",
+              "no_loss"
+            ]
+          },
+          "purchase_stage": {
+            "enum": [
+              "initial",
+              "additional",
+              "subscription",
+              "redemption"
+            ]
+          },
+          "preference": {
+            "enum": [
+              "yield",
+              "liquidity",
+              "balanced"
+            ]
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "guarantee": {
+            "type": "string"
+          },
+          "channel": {
+            "const": "mobile"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "decoration_house_relation": {
+            "type": "string"
+          },
+          "house_age_years": {
+            "type": "number"
+          },
+          "repayment_method": {
+            "type": "string"
+          },
+          "cash_need_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "is_auction_house": {
+            "type": "boolean"
+          },
+          "external_share": {
+            "type": "boolean"
+          },
+          "property_id": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "lot_id": {
+            "type": "string"
+          },
+          "redemption_units": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "uses_existing_lots": {
+            "type": "boolean"
+          },
+          "uses_professional_treatment": {
+            "type": "boolean"
+          },
+          "requires_redemption": {
+            "type": "boolean"
+          },
+          "new_assessment_requested": {
+            "type": "boolean"
+          },
+          "compares_actual_cost": {
+            "type": "boolean"
+          },
+          "partial_redemption": {
+            "type": "boolean"
+          },
+          "uses_fast_redemption": {
+            "type": "boolean"
+          },
+          "fast_redemption_amount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "special_protection_required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChatRequest": {
+        "type": "object",
+        "required": [
+          "agent",
+          "question",
+          "requestId",
+          "userId"
+        ],
+        "properties": {
+          "agent": {
+            "enum": [
+              "bank-wealth-agent",
+              "bank-loan-agent",
+              "bank-recommendation-agent"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$"
+          },
+          "conversationId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/Intent"
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$",
+            "description": "由手机银行可信后端从当前登录会话取得的银行用户身份编号，与平台登录用户无关。当前支持授权包22客户，以实际服务端映射和银行授权有效期为准。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReportFile": {
+        "type": "object",
+        "required": [
+          "file",
+          "runId",
+          "sha256",
+          "bytes",
+          "fileName",
+          "mediaType",
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mediaType": {
+            "const": "application/json"
+          },
+          "kind": {
+            "const": "evidence"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProductIndex": {
+        "type": "object",
+        "required": [
+          "product_id"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_share_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "Card": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "rank",
+          "action"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_share_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "mode": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "action": {
+            "type": "object",
+            "required": [
+              "type",
+              "product_id"
+            ],
+            "properties": {
+              "type": {
+                "const": "OPEN_BANK_PRODUCT"
+              },
+              "product_id": {
+                "type": "string"
+              },
+              "product_share_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BusinessResult": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "candidateCount": {
+            "type": "integer"
+          },
+          "confirmedCount": {
+            "type": "integer"
+          },
+          "unknownCount": {
+            "type": "integer"
+          },
+          "candidateScopeComplete": {
+            "type": "boolean"
+          },
+          "missingQuestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "product_indices": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/components/schemas/ProductIndex"
+            }
+          },
+          "inputFields": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/components/schemas/FollowupField"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChatResponse": {
+        "type": "object",
+        "required": [
+          "protocolVersion",
+          "agent",
+          "requestId",
+          "conversationId",
+          "runId",
+          "status",
+          "nativeStatus",
+          "businessState",
+          "answer",
+          "businessResult",
+          "cards",
+          "queryURL",
+          "reportFiles",
+          "businessApproval",
+          "resubmitAllowed",
+          "source",
+          "userId",
+          "applicationId"
+        ],
+        "properties": {
+          "protocolVersion": {
+            "const": "uap.external-bank-agent/2"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "runId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "CREATED",
+              "RUNNING",
+              "APPROVED",
+              "WAITING_APPROVAL",
+              "CANCEL_REQUESTED",
+              "SUCCEEDED",
+              "PARTIAL",
+              "FAILED",
+              "UNKNOWN",
+              "CANCELLED",
+              "CANCELED",
+              "PAUSED",
+              "NEED_INPUT"
+            ]
+          },
+          "nativeStatus": {
+            "type": "string"
+          },
+          "businessState": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "businessResult": {
+            "$ref": "#/components/schemas/BusinessResult"
+          },
+          "cards": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            }
+          },
+          "queryURL": {
+            "type": "string"
+          },
+          "reportFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportFile"
+            }
+          },
+          "businessApproval": {
+            "const": false
+          },
+          "resubmitAllowed": {
+            "const": false
+          },
+          "error": {
+            "type": "object"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "classification",
+              "dataModes",
+              "sourceRevision",
+              "authorizationRevision",
+              "ontologyBinding",
+              "currentBankApproval"
+            ],
+            "properties": {
+              "classification": {
+                "type": "string"
+              },
+              "dataModes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sourceRevision": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "authorizationRevision": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "ontologyBinding": {
+                "type": "object"
+              },
+              "currentBankApproval": {
+                "const": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$",
+            "description": "由手机银行可信后端从当前登录会话取得的银行用户身份编号，不是平台账号；前端不得自行指定。当前联调映射仅P3401000002。"
+          },
+          "applicationId": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "enum": [
+                  "VALIDATED_MODEL_EXPLANATION",
+                  "DETERMINISTIC_VERIFIED_TOOL_RESULT"
+                ]
+              },
+              "degraded": {
+                "type": "boolean"
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "modelExplanationAccepted": {
+                "type": "boolean"
+              },
+              "businessState": {
+                "type": "string"
+              },
+              "toolsReexecuted": {
+                "const": false
+              },
+              "automaticModelRetry": {
+                "const": false
+              },
+              "toolResultDigest": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Me": {
+        "type": "object",
+        "required": [
+          "id",
+          "agents",
+          "capabilities",
+          "expiresAt",
+          "businessApproval",
+          "protocolVersion",
+          "applicationId",
+          "identityBinding",
+          "bankUserRequired",
+          "platformCustomerAccountRequired"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "businessApproval": {
+            "const": false
+          },
+          "protocolVersion": {
+            "const": "uap.external-bank-agent/2"
+          },
+          "applicationId": {
+            "type": "string"
+          },
+          "identityBinding": {
+            "const": "APPLICATION_AND_BANK_USER"
+          },
+          "bankUserRequired": {
+            "const": true
+          },
+          "platformCustomerAccountRequired": {
+            "const": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "runId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "queryURL": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FollowupField": {
+        "type": "object",
+        "required": [
+          "field",
+          "label",
+          "type",
+          "required",
+          "options"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,80}$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "type": {
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "select"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "options": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

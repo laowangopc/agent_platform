@@ -1,0 +1,802 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-10T10:02:27.670861+00:00",
+  "tools": 17,
+  "passed": 191,
+  "checks": [
+    {
+      "case": "bank.customer.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list next page requires revision",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check explicit customer context required",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list schema and CapabilitySpec admission",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list cannot select upstream URL",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list cannot provide credentials",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list cannot override platform subject",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list missing provenance envelope refused",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list rejects limit 0",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list rejects limit 201",
+      "passed": true
+    },
+    {
+      "case": "batch more than 100 IDs refused",
+      "passed": true
+    },
+    {
+      "case": "empty batch refused",
+      "passed": true
+    },
+    {
+      "case": "source id-only batch oneOf ambiguity reproduced and recorded",
+      "passed": true
+    },
+    {
+      "case": "source oneOf id-only ambiguity resolved by entity discriminator",
+      "passed": true
+    },
+    {
+      "case": "boolean is not a Money integer",
+      "passed": true
+    },
+    {
+      "case": "wrong resource entity metadata refused",
+      "passed": true
+    },
+    {
+      "case": "inactive 1.1 check field not silently added",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.customer.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.account.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.product.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.holding.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.loan.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.risk_assessment.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.label.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.event.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.relationship.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.transaction.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.qualification.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.quote.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.calendar.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.entities.batch only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.snapshot.read only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.facts.check only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list actual Worker HTTP adapter round trip",
+      "passed": true
+    },
+    {
+      "case": "bank.changes.list only allowed transport keys",
+      "passed": true
+    },
+    {
+      "case": "connection subject scope is enforced by actual Worker",
+      "passed": true
+    },
+    {
+      "case": "connection host allowlist is enforced by actual Worker",
+      "passed": true
+    },
+    {
+      "case": "unverified read POST blocked",
+      "passed": true
+    },
+    {
+      "case": "upstream 401 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "upstream 403 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "upstream 409 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "upstream 422 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "upstream 429 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "upstream 503 is failure without automatic replay",
+      "passed": true
+    },
+    {
+      "case": "captured source version still active",
+      "passed": true
+    },
+    {
+      "case": "actual bank refuses anonymous product access",
+      "passed": true
+    }
+  ],
+  "schemaValidation": "Actual platform validator and CapabilitySpec",
+  "transportValidation": "Actual unchanged Worker against isolated HTTP TEST_ONLY server",
+  "publicBankProbe": {
+    "status": "READ_ONLY_VERIFIED",
+    "activeVersion": "1.0.0",
+    "authenticatedBankDataCalls": 0
+  },
+  "authenticatedBankDataCalls": 0,
+  "realModelCalls": 0,
+  "platformRegistered": false,
+  "cloudDeployed": false,
+  "ontologyBound": false,
+  "formalBusinessAcceptance": false,
+  "sourceContractFindings": [
+    {
+      "path": "/query response data.items.oneOf",
+      "finding": "An id-only projected entity matches multiple generic entity branches in the captured source OpenAPI",
+      "resolution": "Tool schemas constrain meta.entity_type to each declared resource; raw payload and bank source are unchanged",
+      "verified": true
+    }
+  ],
+  "notPerformed": [
+    "Actual supplied bearer authorization and bank instance reads",
+    "Short-lived token refresh",
+    "Customer-to-platform identity binding",
+    "All-pages revision consistency orchestration",
+    "New bank-specific detailed error adapter",
+    "Ontology mapping/reasoning/recommendation",
+    "Cloud reachability and platform registration"
+  ]
+}

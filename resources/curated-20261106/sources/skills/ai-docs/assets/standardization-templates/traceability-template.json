@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "SRC-DEMO-001",
+      "path": "sources/replace-with-actual-source.md",
+      "locator": "Replace with actual section or line range",
+      "authority": "Replace with actual draft/confirmed status, version and applicability"
+    }
+  ],
+  "external_ids": [],
+  "items": [
+    {
+      "id": "F-DEMO-001",
+      "status": "tbd",
+      "sources": ["SRC-DEMO-001"],
+      "scenarios": ["S-DEMO-001"],
+      "acceptance": ["AC-DEMO-001"]
+    },
+    {
+      "id": "R-DEMO-001",
+      "status": "tbd",
+      "sources": ["SRC-DEMO-001"],
+      "scenarios": ["S-DEMO-001"],
+      "acceptance": ["AC-DEMO-001"]
+    }
+  ]
+}

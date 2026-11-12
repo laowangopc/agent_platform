@@ -1,0 +1,60 @@
+/* Shared Studio tokens are injected into :host by workbenchPlugin. */
+.workbench-body { font:400 14px/1.5 var(--font); color:var(--text); }
+.workbench-body button { min-height:var(--control-height); border-radius:var(--radius-control); font-size:14px; transition:background var(--motion-fast),border-color var(--motion-fast),color var(--motion-fast); }
+.workbench-body button.primary { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+.workbench-body button.primary:not(:disabled):hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+.workbench-body button.primary:not(:disabled):active { background:var(--accent-pressed); border-color:var(--accent-pressed); }
+.workbench-body button:disabled,.workbench-body button.primary:disabled { color:var(--disabled-text); background:var(--disabled-bg); border-color:var(--border); }
+.workbench-body button.danger { color:var(--negative); }
+.workbench-body input:not([type=checkbox]):not([type=radio]),.workbench-body select,.workbench-body textarea { border-color:var(--control); border-radius:var(--radius-control); min-height:var(--control-height); font-size:14px; }
+.workbench-body select:not([multiple]) { height:var(--control-height); padding-block:0; }
+.workbench-body input[type=checkbox],.workbench-body input[type=radio] { accent-color:var(--accent); }
+.workbench-body input:focus,.workbench-body select:focus,.workbench-body textarea:focus { outline:0; box-shadow:0 0 0 3px var(--focus-ring); border-color:var(--accent); }
+.workbench-body input[aria-invalid=true],.workbench-body textarea[aria-invalid=true],.workbench-body select[aria-invalid=true] { border-color:var(--negative); }
+.embedded-workbench .page-header { margin-bottom:24px; }
+.embedded-workbench .page-header h2 { font-size:20px; line-height:1.5; }
+.workbench-tabs { gap:6px; margin-bottom:24px; padding-bottom:14px; border-color:var(--border); }
+.workbench-tabs button { border:0; border-radius:var(--radius-control); height:var(--control-height); padding:0 14px; color:var(--muted); background:transparent; }
+.workbench-tabs button:not(:disabled):hover { color:var(--accent); background:var(--raised); border-color:transparent; }
+.workbench-tabs button.active,.workbench-tabs button.active:not(:disabled):hover { background:var(--active); color:var(--accent); font-weight:500; border-color:transparent; }
+.workbench-body .panel,.workbench-body .card { border-color:var(--border); border-radius:var(--radius-card); padding:var(--space-component); box-shadow:none; }
+.workbench-body .panel.flat { padding:0; border:0; }
+.workbench-body .form-grid { gap:22px 24px; }
+.form-grid > :has(textarea) { grid-column:1/-1; min-width:0; }
+.workbench-body .form-section { margin-top:24px; }
+.workbench-body .form-section h3 { font-size:16px; font-weight:600; }
+.workbench-body .field > span { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.workbench-body .context-help-trigger { color:var(--muted); border:0; background:transparent; width:26px; min-width:26px; height:26px; min-height:26px; border-radius:50%; padding:0; font-size:14px; }
+.workbench-body .context-help-trigger:hover,.workbench-body .context-help-trigger[aria-expanded=true] { background:var(--active); color:var(--accent); }
+.workbench-body .context-help-heading button { min-height:26px; height:26px; width:26px; padding:0; }
+.workbench-body .context-help-popover { border:1px solid var(--border); border-radius:var(--radius-card); padding:18px; box-shadow:var(--shadow-popover); font-size:13px; line-height:1.75; max-width:min(330px,calc(100vw - 32px)); }
+.workbench-body .advanced-config { border-color:var(--border); padding-top:18px; margin-top:20px; }
+.workbench-body dialog { border-radius:var(--radius-sheet); border:1px solid var(--border); box-shadow:var(--shadow-overlay); max-width:min(780px,calc(100vw - 24px)); }
+.workbench-body .dialog-head h2 { font-size:20px; font-weight:600; }
+.workbench-body #dialog .dialog-head { position:sticky; top:-24px; z-index:2; padding:0 0 16px; background:var(--surface); }
+.workbench-body #dialog :is(.dialog-foot,.dialog-actions) { position:sticky; bottom:-24px; z-index:2; background:var(--surface); border-top:1px solid var(--border); padding:16px 0 0; }
+.workbench-body .data-table th { background:var(--raised); color:var(--muted); font-size:12px; font-weight:500; }
+.workbench-body .data-table td { padding-block:16px; }
+.workbench-body .data-table td button { min-height:var(--control-compact); font-size:13px; border-radius:var(--radius-compact); padding-block:4px; }
+.workbench-body .badge { font-size:12px; line-height:20px; padding:0 7px; border:1px solid transparent; border-radius:4px; }
+.workbench-body .badge.good { color:var(--positive); background:var(--positive-bg); border-color:var(--positive-border); }
+.workbench-body .badge.bad { color:var(--negative); background:var(--negative-bg); border-color:var(--negative-border); }
+.workbench-body .badge.wait { color:var(--warning); background:var(--warning-bg); border-color:var(--warning-border); }
+.workbench-body .badge.running { color:var(--accent); background:var(--info-bg); border-color:var(--info-border); }
+.workbench-body .form-error { color:var(--negative); border-color:var(--negative-border); background:var(--negative-bg); }
+.workbench-body .dialog-actions { padding-top:20px; }
+.workbench-body .toast { border-radius:var(--radius-card); box-shadow:var(--shadow-popover); }
+.workbench-body .icon-button { min-height:var(--control-compact); width:var(--control-compact); padding:0; }
+.workbench-body .empty { padding:32px 16px; font-size:14px; }
+@media(max-width:620px) {
+ .workbench-body .panel,.workbench-body .card { padding:20px; }
+ .workbench-body .panel.flat { padding:0; }
+ .workbench-body button,.workbench-tabs button,.workbench-body .data-table td button { min-height:var(--control-touch); }
+ .workbench-body input:not([type=checkbox]):not([type=radio]),.workbench-body select { min-height:var(--control-touch); }
+ .workbench-body select:not([multiple]) { height:var(--control-touch); }
+ .workbench-body #dialog .dialog-head { top:-20px; }
+ .workbench-body #dialog :is(.dialog-foot,.dialog-actions) { bottom:-20px; }
+ .workbench-body .context-help-trigger,.workbench-body .context-help-heading button { width:32px; height:32px; min-width:32px; min-height:32px; }
+ .workbench-body .form-grid { gap:20px; }
+}
+@media(prefers-reduced-motion:reduce){.workbench-body button{transition:none}}

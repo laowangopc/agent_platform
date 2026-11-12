@@ -1,0 +1,108 @@
+{
+  "status": "PUBLISHED",
+  "assets": [
+    {
+      "kind": "skill",
+      "id": "ghx-tabular-validation",
+      "version": "1",
+      "sha256": "732f3a328ed8df5404e58e46baf9702616aca3cd108ee92f22956710b21bf2b6",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "TEXT"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-xlsx-report",
+      "version": "1",
+      "sha256": "fd7b9462ebf8f714df11858b2a1f65930e7ac5b055a095bce7c38b0c1071fc70",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-static-accessibility",
+      "version": "1",
+      "sha256": "dda7b7ada376b922cb5e71fb4b86c2df0c2b207bf359b0006de9d2fb83459194",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-llm-evaluation-cases",
+      "version": "1",
+      "sha256": "1a33a8a3e783a066581b0eefa6b870124e96af54780be7758ba0d47f4c0b14bb",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "TEXT"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "ghx-xlsx-ledger",
+      "version": "1",
+      "sha256": "da03f7a3028c8d5ab1ab16877f9e6f6bc03f83c212aa9f455a0ce18ba6fd5493",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "ghx-tabular-contract-reference",
+      "version": "1",
+      "sha256": "3b4eb066121b9a07a04971f2d2410cd0b0f3f3020192a8294905ce8af470fe3c",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "TEXT",
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    }
+  ]
+}

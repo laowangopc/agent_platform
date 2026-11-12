@@ -1,0 +1,34 @@
+{
+  "status": "PASS_TECHNICAL",
+  "kind": "wealth",
+  "runId": "e0f29447-1531-498d-bd82-adf8a3d675ae",
+  "runStatus": "PARTIAL",
+  "state": "NEED_DATA",
+  "candidateCount": 50,
+  "confirmedCount": 0,
+  "unknownCount": 27,
+  "artifactId": "59bd51fb-3818-4bf6-8b26-5b9a7e7df42b",
+  "evidenceSha256": "209ec1de441e423f6bb00db16e859a354340f2528d4325cafe84762258b78b88",
+  "bytes": 9491906,
+  "modelResponses": 0,
+  "tools": [
+    "bank.recommend.prepare",
+    "semantic.shacl.validate",
+    "strategy.rank",
+    "recommendation.deliver"
+  ],
+  "shaclStatus": "NOT_APPLICABLE_NO_ELIGIBLE_CANDIDATES",
+  "shaclFocusCount": 0,
+  "strategy": {
+    "bucket": 89,
+    "cohort": "bank-scenario-stable-subject-v1",
+    "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+    "percent": 0,
+    "selected": "baseline",
+    "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+    "strategyId": "wealth-source-ranking",
+    "strategyVersion": "1.0.0"
+  },
+  "idempotentOriginalReused": true,
+  "businessApproval": false
+}

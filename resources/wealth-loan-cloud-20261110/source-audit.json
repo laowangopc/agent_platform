@@ -1,0 +1,926 @@
+{
+  "status": "SOURCE_BYTES_VERIFIED_WITH_DECLARED_GAPS",
+  "recordedAt": "2026-11-10T10:36:47.238718+00:00",
+  "originalZip": {
+    "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\wealth_loan-ontology-package-v1.0.0-20261110.zip",
+    "sha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+    "bytes": 987655
+  },
+  "exportEntries": [
+    {
+      "path": "ontology/registry.json",
+      "bytes": 621,
+      "sha256": "0cbe4302eaf37e27471f82c763761aff3c493c5ec08fbc8ad9f0e248b3fc46da"
+    },
+    {
+      "path": "ontology/wealth_loan/adapters/mapping_spec.json",
+      "bytes": 62600,
+      "sha256": "e8f50af995b45b078c49a5932775b19c0ccb18f612a769bf837544dcc1e3a96b"
+    },
+    {
+      "path": "ontology/wealth_loan/metadata/ontology_info.json",
+      "bytes": 4285,
+      "sha256": "71173b5b25df97fcb93b8c455b6996df784b8fbe464366d93f2458121815c9f0"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/atomicCondition.json",
+      "bytes": 54398,
+      "sha256": "4409564a9fcc30e65ccd8ed0300bdc924e39b79ff4d0009a43ae18da0b770ff0"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankAccount.json",
+      "bytes": 6881,
+      "sha256": "044bbbb2b1cd6f15de524a598916e59eb9e947ce5449a9622bec978e7f78b5d4"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankCustomer.json",
+      "bytes": 7591,
+      "sha256": "5d22bf9216ccb37ff43f7adb059aa74ed0b4ece8589ecdaea8834714f9b6dd04"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankFactRelationship.json",
+      "bytes": 2679,
+      "sha256": "c1a6794a397d4891be018530abc5ef7892b9fcf0020627cc96e4fddd3833f4a9"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/businessEvent.json",
+      "bytes": 1173,
+      "sha256": "ef8675f64920e8363f7da76ca956305a953748126682bfff821ce9aa246669c0"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/checkDefinition.json",
+      "bytes": 38248,
+      "sha256": "449546af1f1c8bb11acfd09fd3d2f863f873d5998dbc36134e2bb512dde90fbe"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/financialProduct.json",
+      "bytes": 26290,
+      "sha256": "4a4155cf0c98f30445672916351ce0142f28eab968393132a1cbad0edfb80c71"
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productHolding.json",
+      "bytes": 1535,
+      "sha256": "93ddabd9f47b32c3d1e0d3954fc60eabed08c886c1750230d1fdcf89e35e9ba9"
+    },
+    {
+      "path": "ontology/wealth_loan/queries/cq_clauses.json",
+      "bytes": 3154,
+      "sha256": "64d189bac4c76a8e07038e043a3e4021b58fde40428755189f1563052ea9a373"
+    },
+    {
+      "path": "ontology/wealth_loan/rules/action_def.json",
+      "bytes": 8689,
+      "sha256": "5242f0171239c56762b9796d6ba1b8a794f544c9e1102c0415db596e6d2a17a7"
+    },
+    {
+      "path": "ontology/wealth_loan/rules/functions.json",
+      "bytes": 9966,
+      "sha256": "252a0398d243703a3215790f76c01cb4aabe0896679ec52838b65960cada7bdf"
+    },
+    {
+      "path": "ontology/wealth_loan/rules/rule_clauses.json",
+      "bytes": 561893,
+      "sha256": "c55cd2992a995ffe20275826f79ebf8b768386fa45aa6aaf9063d0aedbee4cd6"
+    },
+    {
+      "path": "ontology/wealth_loan/schema/ontology_schema.json",
+      "bytes": 260264,
+      "sha256": "c39d9e7cd38f96c85ce7fe097377ec4d80ded1d513b2527ad7d25143a84a5de7"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 82881,
+      "sha256": "6224726b4281bc53c5a30da6c4b86726a0098f6b3d7b5a3cc2d590befccf1f43"
+    },
+    {
+      "path": "build-brief.json",
+      "bytes": 4258,
+      "sha256": "114873c750d7202ead822427648fd9538900e6dc655ff662a55bfe49018854c5"
+    },
+    {
+      "path": "audit/abox-decision.json",
+      "bytes": 303,
+      "sha256": "6db3686bfe5751d7813702a6d35d0bae12471bc052cdc8621d7294348cb23bb9"
+    },
+    {
+      "path": "audit/abox-freeze.json",
+      "bytes": 2701,
+      "sha256": "f7a33fb1f91cd4ff0388dd646f717c91cde68c5bfed480d76caefac2f1fea93c"
+    },
+    {
+      "path": "audit/abox-validation.json",
+      "bytes": 4200,
+      "sha256": "939d762b0921adffc769e47c7103b7c48636c9c9096a364a729b3037a8f85e74"
+    },
+    {
+      "path": "audit/abox-rule-input-coverage.json",
+      "bytes": 75330,
+      "sha256": "26aaf162b70ec4dc811e15ea697f3ca17d5653a3e40ffa3c8b775df493311ec0"
+    },
+    {
+      "path": "audit/tbox-rbox-freeze.json",
+      "bytes": 1392,
+      "sha256": "54521d6e87574188349d42609cd40247b16de0a90b53576fab0fa4bbcd117912"
+    },
+    {
+      "path": "audit/tbox-rbox-validation.json",
+      "bytes": 3877,
+      "sha256": "30aedf783e2eae2b02adfea6cef7ba49be38516462973a05321268e8d355c747"
+    },
+    {
+      "path": "audit/validation-report.json",
+      "bytes": 4201,
+      "sha256": "b90389f4c4040611a8860e4b03e36d77dd0464004588bd4e677ac605de23944f"
+    },
+    {
+      "path": "audit/tbox-decisions.json",
+      "bytes": 629353,
+      "sha256": "981c1ae6fb948af9f677c32aaf36400641610a08be7ef8c7a08c40ccd36b2d87"
+    },
+    {
+      "path": "audit/rule-group-decisions.json",
+      "bytes": 5755,
+      "sha256": "6d0c5480ba203ae2ba517501afaeea316e989b7ed9a2442bb0899d23ba022832"
+    },
+    {
+      "path": "audit/rule-logic-gaps.json",
+      "bytes": 34701,
+      "sha256": "7e55b76266a334a37c0d01b74f0d1aa01f02c8ea8695e9d04e0c9d4afd23d99a"
+    },
+    {
+      "path": "audit/type-mapping-contract.json",
+      "bytes": 470515,
+      "sha256": "a36792aee25f18149b8de4814a23ffb46a3f4982c0271f472ab563e60fddf72f"
+    },
+    {
+      "path": "audit/function-contracts.json",
+      "bytes": 6589,
+      "sha256": "fa4781524c02ddcff69cb898b4a0961e59045fd03799f5c51a03ac939f43ccb4"
+    },
+    {
+      "path": "audit/decision-evaluation-spec.json",
+      "bytes": 328562,
+      "sha256": "8e3f638389340f9226a5ac2854c343d5481872f0d4a66624de0e96347fba29b7"
+    },
+    {
+      "path": "audit/constraint-routing.json",
+      "bytes": 93737,
+      "sha256": "b197d8d93c914915433f072ad9631bdc0e3d8b8f34660b28fe1f0aa1abbfe55b"
+    },
+    {
+      "path": "audit/exceptions.json",
+      "bytes": 1974,
+      "sha256": "b3d3e5ff4573952580c11e53608cd63802f69d456c20b1be51a1142813c1970d"
+    },
+    {
+      "path": "audit/merge-suggestions.json",
+      "bytes": 16231,
+      "sha256": "c14ba2619b27bf38c1dc468e7be4c879ae30f7c440085612a18f0772cf4674ab"
+    },
+    {
+      "path": "audit/adjustment-suggestions.json",
+      "bytes": 1549,
+      "sha256": "06e2fcde40e15af2ec710a6e7999210fcfe5277f8aeff4e16d8263612f662deb"
+    },
+    {
+      "path": "audit/review-decisions.json",
+      "bytes": 9159,
+      "sha256": "c75b3a67a8bb9466988a870ad71aa0bd0cf1f13ffec91cf1ade7a55bd83e0725"
+    },
+    {
+      "path": "audit/change-log.json",
+      "bytes": 8610,
+      "sha256": "1a3aaad71a49266a5c02b8a826bb26fa1c4f11eba3e454c3e1d459614d3a4189"
+    },
+    {
+      "path": "audit/runtime-capability-review.md",
+      "bytes": 1205,
+      "sha256": "af68e968c12fd2915e7ee82ad2b040a368bc83ff2382391dec683963f02c53e7"
+    },
+    {
+      "path": "audit/tbox-rbox-review.html",
+      "bytes": 7635133,
+      "sha256": "712bf7899245fa80ed1ed92e142a86bb9e9b747c6c851058c29fbb945b8d70b1"
+    },
+    {
+      "path": "audit/build-brief-validation.json",
+      "bytes": 168,
+      "sha256": "9c8e82f51aadd6da73acc3e8e1255defa37664590543edc99bc688c3eb402308"
+    },
+    {
+      "path": "README-交付说明.md",
+      "bytes": 951,
+      "sha256": "7d2cc720e90bd4dd17027563b91d5436bfba1829a39f8db06006a077007e6d3c"
+    }
+  ],
+  "sourceManifest": {
+    "declaredFiles": 434,
+    "verifiedPresentFiles": 39,
+    "omittedFiles": [
+      "audit/.validation-cache.json",
+      "audit/abox-extraction-context.json",
+      "audit/abox-extraction-tasks.json",
+      "audit/abox-extraction-tasks/doc-07095570038b-abox-0001.json",
+      "audit/abox-extraction-tasks/doc-07095570038b-abox-0002.json",
+      "audit/abox-extraction-tasks/doc-07095570038b-abox-0003.json",
+      "audit/abox-extraction-tasks/doc-07095570038b-abox-0004.json",
+      "audit/abox-extraction-tasks/doc-07095570038b-abox-0005.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0001.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0002.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0003.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0004.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0005.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0006.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0007.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0008.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0009.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0010.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0011.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0012.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0013.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0014.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0015.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0016.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0017.json",
+      "audit/abox-extraction-tasks/doc-526ed01b817c-abox-0018.json",
+      "audit/abox-extraction-unmapped.json",
+      "audit/abox-extractions/doc-07095570038b-abox-0001.json",
+      "audit/abox-extractions/doc-07095570038b-abox-0002.json",
+      "audit/abox-extractions/doc-07095570038b-abox-0003.json",
+      "audit/abox-extractions/doc-07095570038b-abox-0004.json",
+      "audit/abox-extractions/doc-07095570038b-abox-0005.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0001.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0002.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0003.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0004.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0005.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0006.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0007.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0008.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0009.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0010.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0011.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0012.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0013.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0014.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0015.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0016.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0017.json",
+      "audit/abox-extractions/doc-526ed01b817c-abox-0018.json",
+      "audit/abox-source-map.json",
+      "audit/candidate-index.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0001.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0002.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0003.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0004.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0005.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0006.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0007.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0008.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0009.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0010.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0011.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0012.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0013.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0014.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0015.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0016.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0017.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0018.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0019.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0020.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0021.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0022.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0023.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0024.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0025.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0026.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0027.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0028.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0029.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0030.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0031.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0032.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0033.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0034.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0035.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0036.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0037.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0038.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0039.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0040.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0041.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0042.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0043.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0044.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0045.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0046.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0047.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0048.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0049.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0050.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0051.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0052.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0053.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0054.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0055.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0056.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0057.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0058.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0059.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0060.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0061.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0063.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0064.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0065.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0066.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0067.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0068.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0069.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0070.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0071.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0072.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0073.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0074.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0075.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0076.json",
+      "audit/chunk-extractions/doc-07095570038b-chunk-0077.json",
+      "audit/chunk-extractions/doc-0a3fd5d59581-chunk-0001.json",
+      "audit/chunk-extractions/doc-0a3fd5d59581-chunk-0002.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0001.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0002.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0003.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0004.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0005.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0006.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0007.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0008.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0009.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0010.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0011.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0012.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0013.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0014.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0015.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0016.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0017.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0018.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0019.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0020.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0021.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0022.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0023.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0024.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0025.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0026.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0027.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0028.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0029.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0030.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0031.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0032.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0033.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0034.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0035.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0036.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0037.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0038.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0039.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0040.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0041.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0042.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0043.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0044.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0045.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0046.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0047.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0048.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0049.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0050.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0051.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0052.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0053.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0054.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0055.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0056.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0057.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0058.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0059.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0060.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0061.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0062.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0063.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0064.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0065.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0066.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0067.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0068.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0069.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0070.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0071.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0072.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0073.json",
+      "audit/chunk-extractions/doc-526ed01b817c-chunk-0074.json",
+      "audit/chunk-extractions/doc-becd16d70a2f-chunk-0001.json",
+      "audit/extraction-candidates.json",
+      "audit/extraction-coverage.json",
+      "audit/extraction-manifest.json",
+      "audit/extraction-tasks.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0001.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0002.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0003.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0004.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0005.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0006.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0007.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0008.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0009.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0010.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0011.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0012.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0013.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0014.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0015.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0016.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0017.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0018.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0019.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0020.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0021.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0022.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0023.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0024.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0025.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0026.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0027.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0028.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0029.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0030.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0031.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0032.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0033.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0034.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0035.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0036.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0037.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0038.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0039.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0040.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0041.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0042.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0043.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0044.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0045.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0046.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0047.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0048.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0049.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0050.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0051.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0052.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0053.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0054.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0055.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0056.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0057.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0058.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0059.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0060.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0061.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0063.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0064.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0065.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0066.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0067.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0068.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0069.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0070.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0071.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0072.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0073.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0074.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0075.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0076.json",
+      "audit/extraction-tasks/doc-07095570038b-chunk-0077.json",
+      "audit/extraction-tasks/doc-0a3fd5d59581-chunk-0001.json",
+      "audit/extraction-tasks/doc-0a3fd5d59581-chunk-0002.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0001.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0002.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0003.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0004.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0005.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0006.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0007.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0008.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0009.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0010.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0011.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0012.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0013.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0014.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0015.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0016.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0017.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0018.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0019.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0020.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0021.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0022.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0023.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0024.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0025.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0026.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0027.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0028.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0029.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0030.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0031.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0032.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0033.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0034.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0035.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0036.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0037.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0038.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0039.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0040.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0041.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0042.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0043.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0044.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0045.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0046.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0047.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0048.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0049.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0050.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0051.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0052.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0053.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0054.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0055.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0056.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0057.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0058.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0059.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0060.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0061.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0062.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0063.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0064.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0065.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0066.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0067.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0068.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0069.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0070.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0071.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0072.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0073.json",
+      "audit/extraction-tasks/doc-526ed01b817c-chunk-0074.json",
+      "audit/extraction-tasks/doc-becd16d70a2f-chunk-0001.json",
+      "audit/source-map.json",
+      "audit/timing.jsonl",
+      "audit/xlsx-profiles/doc-07095570038b.json",
+      "audit/xlsx-profiles/doc-526ed01b817c.json",
+      "chunks/doc-07095570038b.json",
+      "chunks/doc-0a3fd5d59581.json",
+      "chunks/doc-526ed01b817c.json",
+      "chunks/doc-becd16d70a2f.json",
+      "parsed/doc-07095570038b.md",
+      "parsed/doc-0a3fd5d59581.md",
+      "parsed/doc-526ed01b817c.md",
+      "parsed/doc-becd16d70a2f.md",
+      "parsed/source-index.json",
+      "tools/__pycache__/contracts.cpython-312.pyc",
+      "tools/__pycache__/model_base.cpython-312.pyc",
+      "tools/__pycache__/model_build.cpython-312.pyc",
+      "tools/__pycache__/rules_build.cpython-312.pyc",
+      "tools/__pycache__/rules_build2.cpython-312.pyc",
+      "tools/build_abox.py",
+      "tools/build_downstream.py",
+      "tools/build_mapping.py",
+      "tools/build_tbox.py",
+      "tools/contracts.py",
+      "tools/debug_unknown.py",
+      "tools/emit.py",
+      "tools/inject_fk.py",
+      "tools/model_base.py",
+      "tools/model_build.py",
+      "tools/peek.py",
+      "tools/peek2.py",
+      "tools/peek3.py",
+      "tools/rules_build.py",
+      "tools/rules_build2.py"
+    ],
+    "omittedCount": 395,
+    "unlistedExportFiles": [
+      "README-交付说明.md",
+      "manifest.json"
+    ],
+    "hashMismatches": []
+  },
+  "freezeReferences": [
+    {
+      "freezeRecord": "audit/tbox-rbox-freeze.json",
+      "path": "ontology/wealth_loan/schema/ontology_schema.json",
+      "recordedSha256": "c39d9e7cd38f96c85ce7fe097377ec4d80ded1d513b2527ad7d25143a84a5de7",
+      "actualSha256": "c39d9e7cd38f96c85ce7fe097377ec4d80ded1d513b2527ad7d25143a84a5de7",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/tbox-rbox-freeze.json",
+      "path": "ontology/wealth_loan/rules/rule_clauses.json",
+      "recordedSha256": "c55cd2992a995ffe20275826f79ebf8b768386fa45aa6aaf9063d0aedbee4cd6",
+      "actualSha256": "c55cd2992a995ffe20275826f79ebf8b768386fa45aa6aaf9063d0aedbee4cd6",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/tbox-rbox-freeze.json",
+      "path": "audit/extraction-coverage.json",
+      "recordedSha256": "4eda6e04e434f99e79b79cc3b61898d304d4b328853d1a4028874be8d93fca04",
+      "actualSha256": null,
+      "status": "NOT_IN_EXPORT"
+    },
+    {
+      "freezeRecord": "audit/tbox-rbox-freeze.json",
+      "path": "audit/rule-group-decisions.json",
+      "recordedSha256": "6d0c5480ba203ae2ba517501afaeea316e989b7ed9a2442bb0899d23ba022832",
+      "actualSha256": "6d0c5480ba203ae2ba517501afaeea316e989b7ed9a2442bb0899d23ba022832",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/tbox-rbox-freeze.json",
+      "path": "audit/tbox-rbox-review.html",
+      "recordedSha256": "e95ccdb9e046af8f2802f4444b0947b769d05a0ff8df1b647119872ea62e0c91",
+      "actualSha256": "712bf7899245fa80ed1ed92e142a86bb9e9b747c6c851058c29fbb945b8d70b1",
+      "status": "DIFFERENT_STAGE_ARTIFACT"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/atomicCondition.json",
+      "recordedSha256": "4409564a9fcc30e65ccd8ed0300bdc924e39b79ff4d0009a43ae18da0b770ff0",
+      "actualSha256": "4409564a9fcc30e65ccd8ed0300bdc924e39b79ff4d0009a43ae18da0b770ff0",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/bankAccount.json",
+      "recordedSha256": "044bbbb2b1cd6f15de524a598916e59eb9e947ce5449a9622bec978e7f78b5d4",
+      "actualSha256": "044bbbb2b1cd6f15de524a598916e59eb9e947ce5449a9622bec978e7f78b5d4",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/bankCustomer.json",
+      "recordedSha256": "5d22bf9216ccb37ff43f7adb059aa74ed0b4ece8589ecdaea8834714f9b6dd04",
+      "actualSha256": "5d22bf9216ccb37ff43f7adb059aa74ed0b4ece8589ecdaea8834714f9b6dd04",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/bankFactRelationship.json",
+      "recordedSha256": "c1a6794a397d4891be018530abc5ef7892b9fcf0020627cc96e4fddd3833f4a9",
+      "actualSha256": "c1a6794a397d4891be018530abc5ef7892b9fcf0020627cc96e4fddd3833f4a9",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/businessEvent.json",
+      "recordedSha256": "ef8675f64920e8363f7da76ca956305a953748126682bfff821ce9aa246669c0",
+      "actualSha256": "ef8675f64920e8363f7da76ca956305a953748126682bfff821ce9aa246669c0",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/checkDefinition.json",
+      "recordedSha256": "449546af1f1c8bb11acfd09fd3d2f863f873d5998dbc36134e2bb512dde90fbe",
+      "actualSha256": "449546af1f1c8bb11acfd09fd3d2f863f873d5998dbc36134e2bb512dde90fbe",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/financialProduct.json",
+      "recordedSha256": "4a4155cf0c98f30445672916351ce0142f28eab968393132a1cbad0edfb80c71",
+      "actualSha256": "4a4155cf0c98f30445672916351ce0142f28eab968393132a1cbad0edfb80c71",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "ontology/wealth_loan/objects/productHolding.json",
+      "recordedSha256": "93ddabd9f47b32c3d1e0d3954fc60eabed08c886c1750230d1fdcf89e35e9ba9",
+      "actualSha256": "93ddabd9f47b32c3d1e0d3954fc60eabed08c886c1750230d1fdcf89e35e9ba9",
+      "status": "MATCH"
+    },
+    {
+      "freezeRecord": "audit/abox-freeze.json",
+      "path": "audit/tbox-rbox-review.html",
+      "recordedSha256": "712bf7899245fa80ed1ed92e142a86bb9e9b747c6c851058c29fbb945b8d70b1",
+      "actualSha256": "712bf7899245fa80ed1ed92e142a86bb9e9b747c6c851058c29fbb945b8d70b1",
+      "status": "MATCH"
+    }
+  ],
+  "versions": {
+    "packageLabel": "1.0.0",
+    "metadataVersion": "v1.0.0",
+    "schemaModelVersion": "0.2",
+    "manifestOntologyVersion": "0.2"
+  },
+  "sourceCounts": {
+    "types": 54,
+    "properties": 870,
+    "links": 103
+  },
+  "sourceArtifactValidation": {
+    "schemaVersion": "1.0.0",
+    "stage": "artifacts",
+    "valid": true,
+    "counts": {
+      "types": 54,
+      "rules": 104,
+      "actions": 12,
+      "functions": 6,
+      "mappings": 32,
+      "cqs": 3,
+      "abox": 308,
+      "error": 0,
+      "warning": 10,
+      "info": 0
+    },
+    "issues": [
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（61），需评估是否应拆分：types.bankCustomer",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.bankCustomer"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（39），需评估是否应拆分：types.holdingLot",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.holdingLot"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（49），需评估是否应拆分：types.financialProduct",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.financialProduct"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（44），需评估是否应拆分：types.productTerms",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.productTerms"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（38），需评估是否应拆分：types.qualificationEvidence",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.qualificationEvidence"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（34），需评估是否应拆分：types.limitEvidence",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.limitEvidence"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（50），需评估是否应拆分：types.financingQuote",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.financingQuote"
+      },
+      {
+        "code": "PROPERTY_COUNT_HIGH",
+        "severity": "warning",
+        "message": "类型属性数量偏高（31），需评估是否应拆分：types.liquidityPlan",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.liquidityPlan"
+      },
+      {
+        "code": "EMPTY_SHELL_TYPE",
+        "severity": "warning",
+        "message": "类型只有单个属性，需确认是否为有效独立对象：types.bankBusinessEntity",
+        "path": "E:\\WeChat_Data\\xwechat_files\\wxid_rgyksxv1g1yn12_703a\\msg\\file\\2026-10\\workspace\\ontologys\\run-20261110-160222\\audit\\tbox-decisions.json",
+        "elementRef": "types.bankBusinessEntity"
+      },
+      {
+        "code": "ABOX_OWN_TYPE_NOT_MAPPED",
+        "severity": "warning",
+        "message": "自产类型 atomicCondition（provenance=own）不走外部映射，实例由规则或人工产出；无需 mapping 条目",
+        "path": "objects/atomicCondition.json",
+        "elementRef": "atomicCondition"
+      }
+    ]
+  },
+  "runtime": {
+    "functions": [
+      {
+        "id": "FN-01",
+        "status": "designed",
+        "implementedAs": null
+      },
+      {
+        "id": "FN-02",
+        "status": "designed",
+        "implementedAs": null
+      },
+      {
+        "id": "FN-03",
+        "status": "designed",
+        "implementedAs": null
+      },
+      {
+        "id": "FN-04",
+        "status": "designed",
+        "implementedAs": null
+      },
+      {
+        "id": "FN-05",
+        "status": "designed",
+        "implementedAs": null
+      },
+      {
+        "id": "FN-06",
+        "status": "designed",
+        "implementedAs": null
+      }
+    ],
+    "actions": [
+      {
+        "id": "ACT-1",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-2",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-3",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-4",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-5",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-6",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-7",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-8",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-9",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-10",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-11",
+        "status": "designed"
+      },
+      {
+        "id": "ACT-12",
+        "status": "designed"
+      }
+    ],
+    "queries": [
+      {
+        "id": "CQ-1",
+        "status": "designed"
+      },
+      {
+        "id": "CQ-2",
+        "status": "designed"
+      },
+      {
+        "id": "CQ-3",
+        "status": "designed"
+      }
+    ],
+    "assessment": "Design source only; no executor or serving Skill is implied"
+  },
+  "instancePolicy": "All provided object files are archived source evidence only; none seeded into bank objects or used as current source facts",
+  "toolPackageOriginalManifestSha256": "09743947f02aa17c08200fd6b1ed656c72a131820ed0378335cd45c29736874c",
+  "bankSourceDecision": "User: publish assets first, bank data service later",
+  "instructionsFromPackageExecuted": false
+}

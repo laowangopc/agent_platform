@@ -1,0 +1,389 @@
+{
+  "status": "PUBLISHED",
+  "assets": [
+    {
+      "kind": "skill",
+      "id": "fde-interview-script",
+      "version": "3",
+      "sha256": "141a6482009481106bf27d7ed0aa6a4a968985106b773f3579f0f324d33aaa47",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-synthesize-research",
+      "version": "3",
+      "sha256": "b0b55df0d5582cf7f833b3a90dfb6cb039a0d53e43981d13ab15c4691088cbb3",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-write-spec",
+      "version": "3",
+      "sha256": "de1f9866789cb4cff031d563a5798db496f1a9dbacbb97f757d1fdfddc341077",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ai-docs",
+      "version": "3",
+      "sha256": "fe3b60b6b16e4b699bd909e36b2d07ddc753008b088009bf2e18c303c9114be0",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ui-ux-pro-max",
+      "version": "3",
+      "sha256": "2d57451f1440dc577e165d1ac642834335a872eadcafcec93f129a3aed89a777",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-design",
+      "version": "3",
+      "sha256": "ad412bd8b86deaa77c5d0c79240bdf14f5eafc72f9cb39f8e6e20ec9cc8ae64e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-app-builder",
+      "version": "3",
+      "sha256": "82d1f8c4950759834c0d293db7da030bd6a1b125994ea05f8d21634757f58f63",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-frontend-testing-debugging",
+      "version": "3",
+      "sha256": "009602b9f340168a6ae7da0478b004fdc9a8dd38bc9990256015ca6f4d68dcf7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-playwright",
+      "version": "3",
+      "sha256": "931e7e2e9bd88aa5fa41cbcd479035b2d07ba8019afb94af845771388458ef61",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-systematic-debugging",
+      "version": "3",
+      "sha256": "fadffd535e56e642d92e206998d22d2c0cf48550cc796abde7766362cd0c0ce5",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-vercel-react-best-practices",
+      "version": "3",
+      "sha256": "2c47d9a74c568e7aa52b210a67ee5b201d0084c75c12cab8710b4c4b156979ba",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-web-design-guidelines",
+      "version": "3",
+      "sha256": "0a575f16d81f0abd7320e523abbb74793dd68499aad622a69d6e92ebd6405f95",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ppt-master",
+      "version": "3",
+      "sha256": "ed3abfb2457f623edd258d7be67af8892645e3d2e49578e4292cd4599f8f3268",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-pdf",
+      "version": "3",
+      "sha256": "34ddba347432c951cce0022757e18e09f08c33397e380cff087f6ff7fb01ca95",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-drawio-flowchart",
+      "version": "3",
+      "sha256": "49bfddbf93bfb6a7997c1174c00f83ad502d15e9eb72b0ace01f6c8d5f5d864e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-design-to-code",
+      "version": "3",
+      "sha256": "04515e75bc9ea390f5578e1b403ffbfe4096cf7896d3e8b7d3e3a2b97e297ce7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-generate-design",
+      "version": "3",
+      "sha256": "4ca98526928f0b46d8a3a3f32a8828933f747c7898ce0c2898fc15a58cd09d4a",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-generate-library",
+      "version": "3",
+      "sha256": "b9007386057797237d2b1cf641fd8cba7d162a52f537054796c4ccca4a99d308",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-code-connect",
+      "version": "3",
+      "sha256": "a1d98eaab4e69fcf6af37899ca7589d021c9206ffd11e64805d9fb873412d739",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-use",
+      "version": "3",
+      "sha256": "ab529e11a7754cf1bd5f95c7ced65d8a275e44d1ab731164f01f784f82549679",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-explore",
+      "version": "3",
+      "sha256": "d1237986bac9b01e9cf00d1a1803d21cd294da8f81b4cf444b6647255c66bcab",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-new-change",
+      "version": "3",
+      "sha256": "6e1893e7ab6412c9b322c04c8b34b209878b70a62cf948e591468c3d16c6437c",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-continue-change",
+      "version": "3",
+      "sha256": "0d81ad826418ddc3ffd41a0cbcb3fe2dad4a6e6b48c6d5a255045d41a7648545",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-apply-change",
+      "version": "3",
+      "sha256": "448ff2f4654ab9414d1d6fb6e7dce162cab0a8f262cc17f46f281df80d5ce421",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-update-change",
+      "version": "3",
+      "sha256": "1325ff94e7f26948a116b1e14d959acfb480049c862bc3fbc669719c8b4356a2",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-ff-change",
+      "version": "3",
+      "sha256": "9d59458c65e8c6417286a9eed904a6223212e7db26d33583fd8584c08335794a",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-sync-specs",
+      "version": "3",
+      "sha256": "ef6f140a25ed204b454d15147c1efbdcdd4b0b16e48f479553da09de5a3388bb",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-archive-change",
+      "version": "3",
+      "sha256": "f9f74f1a9e44cbe1d237bf791caf31c7ffe7ff94c3fb732a514486d1ceb0f2c1",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-bulk-archive-change",
+      "version": "3",
+      "sha256": "cedb392788d8f18acbc7c01f483e9d0b88add9fe184efb2678bd357d18b71e4e",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-verify-change",
+      "version": "3",
+      "sha256": "bd54303b7fad3d1f5b98407503e4bc122b16a810300d71e5cbead3ec070f9f09",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-onboard",
+      "version": "3",
+      "sha256": "44c66d08341ac26e3f84cb543dfa8d65584c8cc7d4efa8a567955985a51226fb",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-propose",
+      "version": "3",
+      "sha256": "4ff897400ebe2c0225b05061ca4fec74f69736fefeb602dc041ff1b6d3a53574",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "fde-ms-solution",
+      "version": "1",
+      "sha256": "1de4c0d377165e50f5b0cbfb2bd54e983e79146c661ebbc9b4fd19641749f71f",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "fde-work-report",
+      "version": "1",
+      "sha256": "55b94ba349482cd16ab28a725e498a9bc9685211dea7fee02eebfd36671a3234",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-ppt-template-fill",
+      "version": "2",
+      "sha256": "f9476e943c5da80fcca3a17442e9cc86ced27757aaba219f3bbbf63a4e7a8c23",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-system",
+      "id": "qingjian-workbench",
+      "version": "1",
+      "sha256": "2f9b3a4acbc578057c5cc2260fdffdb72821002c182732489d22bfeba3262303",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-workbench",
+      "version": "1",
+      "sha256": "51c1aa6a5c18585a46ba2dac53d69f9efb1a820d332872d6f230ba31c718d4a6",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-list",
+      "version": "1",
+      "sha256": "d9a43b025d2c4da677c8f4a2f31d59a931be36939c8b556d1a76303bd2710fec",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-detail",
+      "version": "1",
+      "sha256": "fe78939a90c85b4d149066b718369e46270ecf85d906b5d661a0f50a0902a303",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-verify",
+      "version": "1",
+      "sha256": "7a756920792ddee7f8768f2bf1be71d38024480c7c4782f6e17e0c8603cad7e2",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-report",
+      "version": "1",
+      "sha256": "553bcd182c93a81895a9cbb6a16b90879c1bcf739c9e51989eec8edc055dbc4d",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "design-template",
+      "id": "qingjian-capture",
+      "version": "1",
+      "sha256": "ef6d82a694a9e095f5c171fabcf63b21c995582ee32747c4d70578bfbf1fcbdd",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "qingjian-workbench-create",
+      "version": "2",
+      "sha256": "530c4340a0ff79caf3fbbf314310cbc695fe4ce9e84bee8aa5a0d8dad7e59413",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-openspec-validate",
+      "version": "2",
+      "sha256": "2cf663f280ccc46069edef737d34d1f51baeb7390c93bb627437faa9e0e2b301",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-image-create",
+      "version": "2",
+      "sha256": "37fbe244e4ea7ac95df84a35b0a99f16f5233113ae4c93e034bc3820fcca8be7",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "fde-openspec-optional",
+      "version": "1",
+      "sha256": "0f7b79363660527c1c33884b643009e96b158020577bb3f4f071858578f432c4",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "fde-figma-optional",
+      "version": "1",
+      "sha256": "514899f0606f29313aaf72bd04948fe1d6744e9badd6d0832cd6fcb3967b2143",
+      "status": "AVAILABLE",
+      "reused": true
+    },
+    {
+      "kind": "skill",
+      "id": "fde-figma-read",
+      "version": "2",
+      "sha256": "184b1df14239bff961c7274a36fe84dbc8cc95be402a072be172cea43656a736",
+      "status": "AVAILABLE",
+      "reused": true
+    }
+  ]
+}

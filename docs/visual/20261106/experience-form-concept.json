@@ -1,0 +1,23 @@
+{
+  "status": "SUCCEEDED",
+  "requested_at": "2026-11-06T11:13:35.238519+08:00",
+  "requested_model": "gpt-image-2.5",
+  "quality": "high",
+  "requested_size": "1536x1024",
+  "prompt": "Use case: ui-mockup. Product: existing Chinese enterprise AI work platform 本元. This is a work application for enterprise customers, not a marketing website. Create a precise screenshot specification at 1536x1024, entire viewport, no browser chrome. All product text Chinese, no English, no subtitle slogans, no invented metrics. Keep all controls implementable with React and Ant Design icons. Palette locked: cool pale outer frame #F4F6FA, true white main work surface #FFFFFF, deep ink #172B3A, secondary #6A7786, blue #2858D9, thin border #E7EBF0, soft shadow only on floating dialogs. Chinese sans serif Microsoft YaHei-like, body14px, labels14px, page title28px semibold, secondary12px. 224px left rail,64px upper bar,content gutter32px. Restrained premium enterprise design with generous intentional whitespace, little chrome, no gradients or glows. Existing brand mark is simple rounded blue square with white Chinese 本; keep it code-native. Top right unified 工作台 selection 业务工作台/建设工作台 plus help and account. Fine outline icons16px. Navigation groups, not a giant menu dump. No English source identifiers in primary screen, no JSON, no debugging IDs. Error/source and synthetic-data distinctions must remain accessible on demand. Fields show only labels and small question-mark help buttons; no examples, instruction paragraphs, hints or placeholders permanently shown.\nScreen 2: same application background 工作空间 with an open centered640px wide white dialog 新建应用, at top120px, clean form composition. Dark translucent backdrop around existing UI. Dialog 32px padding,12px radius, fine shadow. Title 新建应用 21px semibold and close icon. Top toolbar right compact choice 填写内容 / 编辑代码 with 填写内容 selected. Three fields only: 应用名称 with red required indicator and tiny clickable question circle,full-width empty input; 应用编号 required +question,empty input; 用途说明 optional +question,empty multiline textarea3lines. Absolutely NO permanently visible help text, examples, English placeholders, English identifiers, or source code. After fields,a single closed disclosure 更多设置, secondary text 版本、使用入口. Another closed disclosure 已有内容 with count0项 optional only if needed. Footer right secondary取消 and blue primary创建并继续. A subtle on-demand help popover is NOT open in this default screen. Only small help icons. Vertical gaps24px, input height40px, textarea92px. Required fields easy to find, footer remains reachable, restrained and luxurious. Main content behind dialog matches screen 1 without unrelated graphics.",
+  "output_path": "E:\\屹通\\项目\\通用智能体平台\\docs\\visual\\20261106\\experience-form-concept.png",
+  "automatic_retries": 0,
+  "provider_endpoint": "https://www.blackaicoding.com/v1/images/generations",
+  "method": "project supplier Image API; independent of Codex login",
+  "reported_model": "gpt-image-2.5-sunburst",
+  "generation_id": "311d2b9f-62f5-4912-8495-bad888727d7e",
+  "http_status": 200,
+  "actual_size": [
+    1536,
+    1024
+  ],
+  "output_bytes": 1012075,
+  "sha256": "ec8d8147024ca313453c270aa32936b7d3b58b638e6f9eb0ef4e9b63ebbd8126",
+  "png_readback": "PASS",
+  "elapsed_seconds": 42.44
+}

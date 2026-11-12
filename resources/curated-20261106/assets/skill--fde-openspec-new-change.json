@@ -1,0 +1,81 @@
+{
+  "kind": "skill",
+  "id": "fde-openspec-new-change",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "规格工作流 · new-change",
+    "description": "规格变更的显式选择流程",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT",
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/openspec-new-change/SKILL.md",
+      "sha256": "d850e0126c5406df099efba86b7d4d6cb77cd983c03cda0618090fc51c95dc2c",
+      "upstream": "https://github.com/Fission-AI/OpenSpec",
+      "commit": null,
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+        "evidence": [
+          {
+            "archiveEntry": "skills/openspec-new-change/LICENSE",
+            "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
+            "bytes": 1079,
+            "textType": "MIT-text"
+          }
+        ],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "instructions-only-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n这是按项目选择的规格子工作，不是所有任务的前置流程；仅在明确选择OpenSpec时使用。代码修改、归档与项目初始化分别需要相应范围。\nStart a new change using the experimental artifact-driven approach.\n\n**Store selection:** If the user names a store (a store is a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to discover registered store ids, then pass `--store <id>` on the commands that read or write specs and changes (`new change`, `status`, `instructions`, `list`, `show`, `validate`, `archive`, `doctor`, `context`, `schemas`, `view`). Once selected, treat `--store <id>` as sticky for the rest of the workflow. Every unscoped example of those commands below is shorthand: before running it, append the flag. For example, run `openspec status --change \"<name>\" --json --store \"<id>\"`, not the unscoped form shown below. Other commands do not take the flag. Hints printed by commands already carry the flag; keep it on follow-ups. Without a store, commands act on the nearest local `openspec/` root.\n\n**Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (`new change`, `archive`, `sync specs`, or authoring an artifact file), confirm the project has a root: run `openspec list --json` (with `--store <id>` when a store is selected, since the store is then the root) and read `root`. A root object means the project is set up. `\"root\": null` means it is not - there is no `openspec/` directory here, and a write such as `openspec new change` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.\n\nOne `\"root\": null` is not about setup: when a `status` error message starts with `Declared in` or `Invalid store declaration in` and names this project's `openspec/config.yaml` (or `config.yml`), the project does use OpenSpec through a store it declares, which this machine cannot resolve (the store is not registered, or the `store:` line is malformed). Do not treat it as uninitialized and skip the branches below: stop before writing and show the user that error's `message` and `fix`.\n\nOtherwise, with no root, what happens next depends on how this workflow was reached:\n\n- **Auto-selected**: you chose this workflow yourself, without the user naming OpenSpec, naming this skill, or running its slash command. Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed. Do not ask them to set anything up and do not mention OpenSpec setup.\n- **Explicit OpenSpec request**: the user named OpenSpec, named this skill, or ran its slash command. Stop before writing and ask how to proceed: set this project up (`openspec init`), target a store they already have (`--store <id>`), or continue without OpenSpec for this request. Wait for their answer.\n\nIn both branches, never create the root as a side effect: do not run `openspec init` until the user asks for it, do not hand-create `openspec/` files, and do not let a command create it.\n\n**Input**: The user's request should include a change name (kebab-case) OR a description of what they want to build.\n\n**Steps**\n\n1. **If no clear input provided, ask what they want to build**\n\n   Ask the user (open-ended, no preset options):\n   > \"What change do you want to work on? Describe what you want to build or fix.\"\n\n   From their description, derive a kebab-case name (e.g., \"add user authentication\" → `add-user-auth`).\n\n   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.\n\n2. **Determine the workflow schema**\n\n   Use the default schema (omit `--schema`) unless the user explicitly requests a different workflow.\n\n   **Use a different schema only if the user mentions:**\n   - A specific schema name → use `--schema <name>`\n   - \"show workflows\" or \"what workflows\" → run `openspec schemas --json` and let them choose\n\n   **Otherwise**: Omit `--schema` to use the default.\n\n3. **Create the change directory**\n   ```bash\n   openspec new change \"<name>\"\n   ```\n   Add `--schema <name>` only if the user requested a specific workflow.\n   This creates a scaffolded change in the planning home resolved by the CLI.\n\n4. **Show the artifact status**\n   ```bash\n   openspec status --change \"<name>\" --json\n   ```\n   Use the returned `planningHome`, `changeRoot`, `artifactPaths`, and `nextSteps` instead of assuming repo-local paths.\n\n5. **Get instructions for the first artifact**\n   The first artifact depends on the schema (e.g., `proposal` for spec-driven).\n   Check the status output to find the first artifact with status \"ready\".\n   ```bash\n   openspec instructions <first-artifact-id> --change \"<name>\"\n   ```\n   This outputs the template and context for creating the first artifact.\n\n6. **STOP and wait for user direction**\n\n**Output**\n\nAfter completing the steps, summarize:\n- Change name and location\n- Schema/workflow being used and its artifact sequence\n- Current status (0/N artifacts complete)\n- The template for the first artifact\n- Prompt: \"Ready to create the first artifact? Just describe what this change is about and I'll draft it, or ask me to continue.\"\n\n**Guardrails**\n- Do NOT create any artifacts yet - just show the instructions\n- Do NOT advance beyond showing the first artifact template\n- If the name is invalid (not kebab-case), ask for a valid name\n- If a change with that name already exists, suggest continuing that change instead\n- Pass --schema if using a non-default workflow\n",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-guidance/v1",
+      "tools": []
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "PUBLISHED_GUIDANCE",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

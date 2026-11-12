@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"tests\": 327, \"failures\": 0, \"errors\": 0, \"suites\": 31, \"newSuite\": [{\"name\": \"io.uap.core.BusinessAgentChatTest\", \"tests\": \"8\", \"failures\": \"0\", \"errors\": \"0\", \"skipped\": \"0\"}]}\n",
+  "stderr": ""
+}

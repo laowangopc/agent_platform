@@ -1,0 +1,269 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVE_PENDING",
+  "recordedAt": "2026-11-08T04:22:38.842895+00:00",
+  "localDate": "2026-11-08",
+  "revision": "20261108-manual-sync-v2",
+  "source": "/opt/yitong-uap/full/releases/20261108T041618648153Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261108T032623500601Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261108T041857Z",
+  "manual": {
+    "version": "1.2",
+    "updated": "2026-11-08",
+    "url": "https://124.221.210.78:9443/platform/manual/index.html",
+    "download": "https://124.221.210.78:9443/platform/manual/manual.md",
+    "manifest": "https://124.221.210.78:9443/platform/manual/manifest.json",
+    "source": "E:\\屹通\\项目\\通用智能体平台\\platform\\docs\\操作手册-业务人员与平台管理员.md",
+    "sourceSha256": "f0e21a2ec465f573356c4636274fce269c5011978501ea111d20c730e7ed31fd",
+    "sourceBytes": 41900,
+    "chapters": 51,
+    "workspaceBindings": 34,
+    "originalRecovery": {
+      "status": "PASS",
+      "originalBytes": 53422,
+      "originalSha256": "32e2eb529e18ddce73d0d4d506e52718ccc17604440b1d9989fcf41c53d25ba4",
+      "history": "E:\\屹通\\项目\\通用智能体平台\\platform\\docs\\history\\操作手册-业务人员与平台管理员-v1.1-20261027.md",
+      "readbackVerified": true
+    }
+  },
+  "changes": [
+    "Updated the original manual from the 2026-10-27 local Mock scope to the 2026-11-08 cloud UI",
+    "Preserved the original bytes and superseded applicability",
+    "Both workspaces offer page-specific manual chapters and same-source downloads",
+    "HTML, CSS, JavaScript, Markdown and integrity manifest generated together from one document",
+    "Build validates actual workspace menus and all chapter bindings",
+    "Explicit index.html entry preserves the existing SPA routing"
+  ],
+  "frontendTests": 160,
+  "documentChecks": 30,
+  "readerSelfReviewQuestions": 14,
+  "independentReaderEvaluation": false,
+  "candidateBrowserChecks": 95,
+  "liveBrowserChecks": 95,
+  "coveredRoutes": {
+    "studio": 24,
+    "business": 10
+  },
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "manualOnlineVerification": {
+    "status": "PASS",
+    "version": "1.2",
+    "updated": "2026-11-08",
+    "sourceSha256": "f0e21a2ec465f573356c4636274fce269c5011978501ea111d20c730e7ed31fd",
+    "sourceBytes": 41900,
+    "checks": [
+      {
+        "path": "/platform/manual/index.html",
+        "status": 200,
+        "bytes": 65888,
+        "sha256": "64166925206f16d0f4b9290dfe91127287ea5b39a84bcaa3491f5e403821befe",
+        "contentType": "text/html",
+        "chainAndHostnameVerified": true,
+        "matchesReleaseAndSource": true
+      },
+      {
+        "path": "/platform/manual/manual.md",
+        "status": 200,
+        "bytes": 41900,
+        "sha256": "f0e21a2ec465f573356c4636274fce269c5011978501ea111d20c730e7ed31fd",
+        "contentType": "text/markdown",
+        "chainAndHostnameVerified": true,
+        "matchesReleaseAndSource": true
+      },
+      {
+        "path": "/platform/manual/manifest.json",
+        "status": 200,
+        "bytes": 8475,
+        "sha256": "73f6450e312104cf1c10d8f2099677f2577b86870dae51a6c6a6f4c775859bab",
+        "contentType": "application/json",
+        "chainAndHostnameVerified": true,
+        "matchesReleaseAndSource": true
+      },
+      {
+        "path": "/platform/manual/styles.css",
+        "status": 200,
+        "bytes": 6289,
+        "sha256": "cdd2312048817e87f199ec6ce977d0ae7338e679181a03b47997883c2ff64bf1",
+        "contentType": "text/css",
+        "chainAndHostnameVerified": true,
+        "matchesReleaseAndSource": true
+      },
+      {
+        "path": "/platform/manual/reader.js",
+        "status": 200,
+        "bytes": 2747,
+        "sha256": "7c654349260ea46ebcebb9e0cb54a484cefe34fa50f5dcc5070c761fd5b742a3",
+        "contentType": "text/javascript",
+        "chainAndHostnameVerified": true,
+        "matchesReleaseAndSource": true
+      }
+    ],
+    "chapters": 51,
+    "workspaceBindings": 34
+  },
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261108T041618648153Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "b319878c04571e89497d1f656de5ad416c36f56732fc80f0422d91ca5e8a8293",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "ba2457043f8778183026030c7f3bd0aa6ad8a0e5d2e2dfbe07bddebb6667c73a",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "f4acf5b1c74b2cf896e16092816c74cd60250fdfeb43551e8621eb537bd8b868",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineSource": "/opt/yitong-uap/full/releases/20261108T032623500601Z-workspace-focus-v1",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261108T041618648153Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/docs/操作手册-业务人员与平台管理员.md",
+      "platform/studio/DESIGN.md",
+      "platform/studio/vite.config.ts",
+      "platform/studio/src/WorkspaceHeaderActions.tsx",
+      "platform/studio/src/component-system.css",
+      "platform/studio/src/pageHelp.ts",
+      "README.md",
+      "AGENTS.md",
+      "SOURCE-REVISION.json"
+    ],
+    "newFiles": [
+      "platform/docs/history/README.md",
+      "platform/docs/history/操作手册-业务人员与平台管理员-v1.1-20261027.md",
+      "platform/studio/manualPlugin.d.mts",
+      "platform/studio/manualPlugin.mjs",
+      "platform/studio/manualSections.d.mts",
+      "platform/studio/manualSections.mjs",
+      "platform/studio/scripts/manualAssets.mjs",
+      "server/COMPONENT-CONSISTENCY-DELIVERY.json",
+      "server/操作手册同步与在线帮助-20261108.md",
+      "docs/source-revisions/20261108-component-consistency-v2.json",
+      "docs/source-revisions/20261108-manual-sync-v1.json"
+    ],
+    "removedFiles": [],
+    "protectedBackendIdentityAndLockFiles": 302,
+    "backendIdentityAndLocksUnchanged": true,
+    "runtimeChanges": "Whole Studio static mount only; no backend/identity/permission/data mutation"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/manual-refresh-20261108",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/manual-refresh-20261108/a23b93f45ff82a8c",
+    "package": "/opt/yitong-uap/full/shared/deliveries/manual-refresh-20261108/evidence-a23b93f45ff82a8cc57e72342d1b0910ede9eb4af21e00f3b73a14c3f09e4cd5.zip",
+    "sha256": "a23b93f45ff82a8cc57e72342d1b0910ede9eb4af21e00f3b73a14c3f09e4cd5",
+    "bytes": 48913407,
+    "filesVerified": 138
+  },
+  "archive": {
+    "status": "PENDING_TARGET_UNAVAILABLE",
+    "expectedDirectory": "Z:/屹通/项目/通用智能体平台/交付/20261108-操作手册同步",
+    "reason": "[WinError 3] 系统找不到指定的路径。: 'Z:\\\\屹通\\\\项目\\\\通用智能体平台\\\\交付'",
+    "preflight": {
+      "status": "PENDING_TARGET_UNAVAILABLE",
+      "expectedDirectory": "Z:\\屹通\\项目\\通用智能体平台\\交付\\20261108-操作手册同步",
+      "reason": "[WinError 3] 系统找不到指定的路径。: 'Z:\\\\屹通\\\\项目\\\\通用智能体平台\\\\交付'",
+      "driveRootAccessible": true,
+      "localAndCloudEvidenceWillBeKept": true
+    },
+    "localPackage": "D:\\CodexRuntime\\yitong-universal-agent-platform\\manual-refresh-20261108\\manual-refresh-evidence.zip",
+    "localSha256": "a23b93f45ff82a8cc57e72342d1b0910ede9eb4af21e00f3b73a14c3f09e4cd5",
+    "cloudPackage": "/opt/yitong-uap/full/shared/deliveries/manual-refresh-20261108/evidence-a23b93f45ff82a8cc57e72342d1b0910ede9eb4af21e00f3b73a14c3f09e4cd5.zip",
+    "cloudSha256": "a23b93f45ff82a8cc57e72342d1b0910ede9eb4af21e00f3b73a14c3f09e4cd5",
+    "archiveClaimed": false
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\操作手册同步与在线帮助-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\manual-refresh-20261108",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 128610783,
+    "localDFreeBytes": 127430377472,
+    "sourceReleaseBytes": 302162689,
+    "cleanup": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261108T032128Z",
+        "sha256": "39e607482d3bddb6c0c226c3c00d2a5612e786fd032edd940b612bc3770d3c35",
+        "bytes": 1369,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-08T03:21:28",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      },
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261108T032739Z",
+        "sha256": "0a571622f05a5d59ac6e73e5452d8d16d04ef5a6bdb86c73287913dca1d9fe3b",
+        "bytes": 1369,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261108T032005197318Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-08T03:27:39",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "previousRelease": "20261108T032623500601Z-workspace-focus-v1",
+    "failedRelease": "/opt/yitong-uap/full/releases/20261108T040541856362Z-workspace-focus-v1",
+    "failedReleaseDisposition": "Retained with source/hash/failure/rollback evidence; not active"
+  },
+  "notExecuted": [
+    "Real model tasks, business writes or fresh bank/interface capability acceptance",
+    "Independent business reader approval",
+    "Firefox/Safari or real mobile device acceptance",
+    "New DOCX/PDF manual conversion"
+  ],
+  "knownLimitations": [
+    "Existing large bundle/build dependency notices retained; dependency lock unchanged",
+    "Z archive depends on the expected target becoming accessible"
+  ]
+}

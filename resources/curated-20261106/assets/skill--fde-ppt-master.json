@@ -1,0 +1,104 @@
+{
+  "kind": "skill",
+  "id": "fde-ppt-master",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "可编辑演示制作",
+    "description": "可编辑PPTX制作与模板加工",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "PPTX"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/ppt-master/SKILL.md",
+      "sha256": "f724dd83bb1b2bd22ecc63fb946e52aa9454bf79cc5fe11ce923231165595c4f",
+      "upstream": "https://github.com/hugohe3/ppt-master",
+      "commit": "2e8238a57a3efd9e15bbb5e41ce32b95fe935af8",
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+        "evidence": [
+          {
+            "archiveEntry": "skills/ppt-master/LICENSE",
+            "sha256": "cd9cf27f52d3c336dd42e13f4a1df453da118e25e15520bbe02f91d75531e91b",
+            "bytes": 1090,
+            "textType": "MIT-text"
+          },
+          {
+            "archiveEntry": "skills/ppt-master/scripts/pptx_shapes/data/NOTICE.md",
+            "sha256": "0bbf6c0a65a24f3d0d554e23dbc1b9acf18a92ed52745b5b65f74487dfbe1b7d",
+            "bytes": 2419,
+            "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+          },
+          {
+            "archiveEntry": "skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md",
+            "sha256": "3ebee5443665936ec90c9dc32641e7b5def0465ac8d215df901a96b6e202f11d",
+            "bytes": 5782,
+            "textType": "MIT-text"
+          },
+          {
+            "archiveEntry": "skills/ppt-master/templates/sounds/THIRD_PARTY_NOTICES.md",
+            "sha256": "9a21083354651d65e25cb2069ebfd0947a71efc3b992db8167a6a2108c92ca42",
+            "bytes": 3275,
+            "textType": "OTHER_TEXT_REQUIRES_REVIEW"
+          }
+        ],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT",
+        "name": "MIT",
+        "copyright": "Copyright (c) 2025-2026 Hugo He",
+        "attributionGuard": "REQUIRED",
+        "officialRepository": "https://github.com/hugohe3/ppt-master"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n本平台已安装PPT Master 6.8.0的原生SVG到DrawingML导出与署名检查。输入标题与1至12页title/bullets结构；工具完成可编辑PPTX导出、整份LibreOffice渲染、逐页PDFium检查。此受控子集不等于PPT Master全部路由或任意Office编辑，原版资料保留。",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "presentation.ppt-master.create"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "CONTROLLED_SUBSET",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

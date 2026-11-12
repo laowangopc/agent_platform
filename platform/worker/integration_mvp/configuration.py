@@ -51,7 +51,7 @@ def preflight_asset(store, engine, kind, asset_id, config, *, activating=False):
         connection = store.get_asset('connection', ref['id'], ref['version'])
         if connection['status'] != 'AVAILABLE':
             raise MVPError('DEPENDENCY_NOT_AVAILABLE', '所选业务连接尚不可用，请先完成配置', 422)
-    if available and kind == 'skill' and (not config.get('package') or not config['package'].get('entry')):
+    if available and kind == 'skill' and config.get('adapter') not in {'instructions-only-v1','product-studio-output-v1','controlled-resource-v1'} and (not config.get('package') or not config['package'].get('entry')):
         raise MVPError('SKILL_PACKAGE_REQUIRED', '请先导入脚本包并确认入口', 422)
     if kind == 'skill' and config.get('package'):
         from .assets import validate_binding

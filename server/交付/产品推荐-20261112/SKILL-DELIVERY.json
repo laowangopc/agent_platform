@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "skillArchive": "product-recommendation-skill-v1.0.0.zip",
+  "sha256": "7cae42e61834858785e556f56e1e5c4bd8e7103d1152e49d48e66aac7e6eb5cf",
+  "bytes": 3157,
+  "creationTool": "E:/屹通/tools/skill-creator@v1.1.0",
+  "quickValidator": "PASS_ACTUALLY_RUN",
+  "guidanceLoadedAndToolExecutedEvidence": "loan-model/evidence.json",
+  "specialOntologyAssistanceTemplateUsed": false
+}

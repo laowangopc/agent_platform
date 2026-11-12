@@ -17,7 +17,7 @@ async def reauthorize(context: dict) -> dict:
         raise WorkerError('SERVICE_TOKEN_NOT_CONFIGURED', 'Execution authorization service token is missing', 503)
     try:
         async with httpx.AsyncClient(timeout=8, follow_redirects=False, trust_env=False) as client:
-            response = await client.post(f"{base}/api/internal/executions/{context['runId']}/authorize", headers={'X-UAP-Service-Token': token}, json={k: context.get(k) for k in ('tenantId', 'subject', 'roles', 'packageId', 'version', 'snapshotId', 'operation', 'capabilityId', 'effect', 'resource', 'environmentId', 'appId', 'deploymentRevision', 'argumentsDigest', 'arguments', 'idempotencyKey')})
+            response = await client.post(f"{base}/api/internal/executions/{context['runId']}/authorize", headers={'X-UAP-Service-Token': token}, json={k: context.get(k) for k in ('tenantId', 'subject', 'roles', 'packageId', 'version', 'snapshotId', 'operation', 'capabilityId', 'effect', 'resource', 'environmentId', 'appId', 'deploymentRevision', 'argumentsDigest', 'arguments', 'idempotencyKey', 'businessSubject')})
             response.raise_for_status()
             decision = response.json()
     except (httpx.HTTPError, ValueError) as exc:

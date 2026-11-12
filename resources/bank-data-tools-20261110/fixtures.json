@@ -1,0 +1,616 @@
+{
+  "classification": "TEST_ONLY",
+  "cases": [
+    {
+      "toolId": "bank.customer.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "customer",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.account.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "account",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.product.list",
+      "input": {
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "product",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.holding.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "holding",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.loan.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "loan",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.risk_assessment.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "risk_assessment",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.label.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "label",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.event.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "event",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.relationship.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "relationship",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.transaction.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "transaction",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.qualification.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "qualification",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.quote.list",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "quote",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.calendar.list",
+      "input": {
+        "limit": 2
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-ID"
+            },
+            "meta": {
+              "entity_type": "calendar",
+              "entity_id": "TEST_ONLY-ID",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z",
+          "page": {
+            "revision": 7,
+            "next_cursor": null
+          }
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.entities.batch",
+      "input": {
+        "entity_type": "product",
+        "ids": [
+          "TEST_ONLY-PRODUCT"
+        ]
+      },
+      "output": {
+        "data": [
+          {
+            "data": {
+              "id": "TEST_ONLY-PRODUCT"
+            },
+            "meta": {
+              "entity_type": "product",
+              "entity_id": "TEST_ONLY-PRODUCT",
+              "source_system": "TEST_ONLY_FIXTURE",
+              "version": 1,
+              "quality": "UNKNOWN",
+              "data_mode": "TEST_ONLY",
+              "source_as_of": null,
+              "expires_at": null
+            }
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z"
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.snapshot.read",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "entity_types": [
+          "customer",
+          "product"
+        ]
+      },
+      "output": {
+        "data": {
+          "customer_id": "TEST_ONLY-CUSTOMER",
+          "revision": 7,
+          "entities": {
+            "customer": [
+              {
+                "data": {
+                  "id": "TEST_ONLY-ID"
+                },
+                "meta": {
+                  "entity_type": "customer",
+                  "entity_id": "TEST_ONLY-ID",
+                  "source_system": "TEST_ONLY_FIXTURE",
+                  "version": 1,
+                  "quality": "UNKNOWN",
+                  "data_mode": "TEST_ONLY",
+                  "source_as_of": null,
+                  "expires_at": null
+                }
+              }
+            ],
+            "product": [
+              {
+                "data": {
+                  "id": "TEST_ONLY-ID"
+                },
+                "meta": {
+                  "entity_type": "product",
+                  "entity_id": "TEST_ONLY-ID",
+                  "source_system": "TEST_ONLY_FIXTURE",
+                  "version": 1,
+                  "quality": "UNKNOWN",
+                  "data_mode": "TEST_ONLY",
+                  "source_as_of": null,
+                  "expires_at": null
+                }
+              }
+            ]
+          }
+        },
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z"
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.facts.check",
+      "input": {
+        "customer_id": "TEST_ONLY-CUSTOMER",
+        "product_id": "TEST_ONLY-PRODUCT",
+        "amount": {
+          "amount_minor": 0,
+          "currency": "CNY",
+          "scale": 2
+        }
+      },
+      "output": {
+        "data": {
+          "customer_id": "TEST_ONLY-CUSTOMER",
+          "product_id": "TEST_ONLY-PRODUCT",
+          "status": "UNKNOWN",
+          "checks": [],
+          "bank_verified": false,
+          "decision_kind": "BUSINESS_FACT_CHECK_NOT_ONTOLOGY_REASONING",
+          "data_revision": "7"
+        },
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z"
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    },
+    {
+      "toolId": "bank.changes.list",
+      "input": {
+        "limit": 2,
+        "after": 0
+      },
+      "output": {
+        "data": [
+          {
+            "sequence": 8,
+            "entity_type": "product",
+            "entity_id": "TEST_ONLY-PRODUCT",
+            "operation": "UPDATE",
+            "version": 2
+          }
+        ],
+        "meta": {
+          "schema_version": "bank-data/v1",
+          "request_id": "TEST_ONLY-REQUEST",
+          "queried_at": "2026-11-10T00:00:00Z"
+        }
+      },
+      "classification": "TEST_ONLY_SCHEMA_AND_HTTP_FIXTURE"
+    }
+  ]
+}

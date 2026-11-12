@@ -1,0 +1,923 @@
+{
+  "status": "PASS_SOURCE_BYTES_AND_IMPORT_BUDGET",
+  "recordedAt": "2026-11-12T03:45:50.104374+00:00",
+  "sourceZip": {
+    "path": "E:\\屹通\\项目\\通用智能体平台\\resources\\wealth-loan-bank12-20261112\\wealth_loan-ontology-package-v1.0.2-20261112.zip",
+    "sha256": "8017a7584e0410385d4f4b7a4235cb1edcc72a20f9f14a715229bbe6d317879f",
+    "bytes": 645773
+  },
+  "files": [
+    {
+      "path": "README-交付说明.md",
+      "sha256": "46125e71de9047952b8b931de34a01f2c0f218612fdc951e8d6afb69330d051d",
+      "bytes": 1129
+    },
+    {
+      "path": "audit/bank12-extension.json",
+      "sha256": "0af78f1524d7252b08483eeb454d8ee59d63e1834e0bdb4aa969f9068d7e557b",
+      "bytes": 31545
+    },
+    {
+      "path": "audit/constraint-routing.json",
+      "sha256": "4af14d071b229fdf2a2ee83f4a385fcdc398831c4c0b9e815822c4c3ca295c7a",
+      "bytes": 116554
+    },
+    {
+      "path": "audit/decision-evaluation-spec.json",
+      "sha256": "4e74c9ad080dcf8654e86d9b113de212ed5ffad429c710f3f2456609912097f2",
+      "bytes": 427402
+    },
+    {
+      "path": "audit/exceptions.json",
+      "sha256": "8c274dfebfa77338cf52e1f2c9067a8e6f153737fce09f89efe994dd8241fd8a",
+      "bytes": 2146
+    },
+    {
+      "path": "audit/function-contracts.json",
+      "sha256": "c0ccb39b132c8334bcfc361f6928f3fa8ad54999aa1ef055dedb4819afe1007c",
+      "bytes": 10615
+    },
+    {
+      "path": "audit/legacy-source-granularity.json",
+      "sha256": "57d78c9712c5a3596f4750b5b553523c52a49815cca2cfd09bdf3ce231614b3a",
+      "bytes": 1094
+    },
+    {
+      "path": "audit/repair-lineage.json",
+      "sha256": "adffde580f765ad0362f2a25956224c8a70f512916d98d294584e062aac2324b",
+      "bytes": 4832
+    },
+    {
+      "path": "audit/runtime-capability-review.md",
+      "sha256": "fd94f57ea8402640891c601a37a27d1d7b3ea384cb8159b37658c0e0249bf8b6",
+      "bytes": 176
+    },
+    {
+      "path": "audit/source-lineage.json",
+      "sha256": "9633919db31136bf4ee69f73730fe137472d896987e965a471f302b84190fa92",
+      "bytes": 383901
+    },
+    {
+      "path": "audit/source-snapshot-summary.json",
+      "sha256": "fffab63bb1bfe467d1e954536972f55f08e330c0ed0bcff441f6acb4bd4dff1b",
+      "bytes": 3858
+    },
+    {
+      "path": "audit/type-mapping-contract.json",
+      "sha256": "8310981620f423975f10268c43b8537ec19113b61852e88784a3b33fde66dd82",
+      "bytes": 516156
+    },
+    {
+      "path": "audit/unresolved-source-references.json",
+      "sha256": "3a3c76b819daaa2e1bca1156170d0b2f9f8552a9ac7d3d8c56fd1038178488d6",
+      "bytes": 81
+    },
+    {
+      "path": "audit/validation-report.json",
+      "sha256": "1128fff706ccd778af8091fe1e9d8048ca28b7c662a4383b52dca4ab6a3790bd",
+      "bytes": 10446
+    },
+    {
+      "path": "build-brief.json",
+      "sha256": "5b0f5a99d4abbe76751872e60e4202a500c25db579060e67c5ac8fe76e754712",
+      "bytes": 4408
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "50473db1931b0e488e895f0fb996146785c61a7983abaf293d450c2ecb3ddc96",
+      "bytes": 15646
+    },
+    {
+      "path": "ontology/registry.json",
+      "sha256": "669bf007d5acbf7d3ff2b4ec0e41bae7da89bca5a04b49fb6ff749d991dcc589",
+      "bytes": 639
+    },
+    {
+      "path": "ontology/wealth_loan/adapters/bank-data.openapi.json",
+      "sha256": "565e2248f73814ff5223aa992bb4638568e7684bc7c971de1c89c668b3e71a99",
+      "bytes": 1510141
+    },
+    {
+      "path": "ontology/wealth_loan/adapters/cloud_connection.json",
+      "sha256": "c308ad29b5170dbb43fd93fff409320548879e9132f0c7c64ffcea7799057466",
+      "bytes": 5574
+    },
+    {
+      "path": "ontology/wealth_loan/adapters/mapping_spec.json",
+      "sha256": "9e79abefaf3735daa8d677b48bc8f923629af8905380190608188faf36701fd4",
+      "bytes": 107803
+    },
+    {
+      "path": "ontology/wealth_loan/metadata/ontology_info.json",
+      "sha256": "36dd184d1344399cd1dab1e26fdadf5819ef9ca130b78d91ed00ca25e978b34c",
+      "bytes": 4545
+    },
+    {
+      "path": "ontology/wealth_loan/objects/agentAction.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/agentActionExecution.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/atomDetermination.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/atomInputBinding.json",
+      "sha256": "e2b5cced0661186313121eb576dc936f091aca3379e517c60d4c48ded0b5543c",
+      "bytes": 608238
+    },
+    {
+      "path": "ontology/wealth_loan/objects/atomicCondition.json",
+      "sha256": "476228f9d0df89cc770e08502b859b827db252108f97d565830e06827851919a",
+      "bytes": 130521
+    },
+    {
+      "path": "ontology/wealth_loan/objects/authorizationContext.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankAccount.json",
+      "sha256": "fad71458f582bf69046b42c0395e8a63484c1259ec09531044344bc1db4af60f",
+      "bytes": 2330
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankBusinessEntity.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankCustomer.json",
+      "sha256": "224600740b50eeae1860123f796f13e30c21ca6366984c5ec523d015839c08ed",
+      "bytes": 8229
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankFactRelationship.json",
+      "sha256": "3c0b997a1d2312c90f27e4bcdee64a855c0a6777b8db2e9a6608547d1b794113",
+      "bytes": 3835
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankSystemRecord.json",
+      "sha256": "76f71aff2606047b0e956a2ff559ce056c92452078d696c86b99a535cbb81bac",
+      "bytes": 27212
+    },
+    {
+      "path": "ontology/wealth_loan/objects/bankTransaction.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/businessCalendarDay.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/businessEvent.json",
+      "sha256": "3076a66bd8c0f1891d499a1f1cc6d04eb96bc2eabc143c23f50879be25afa2cf",
+      "bytes": 9734
+    },
+    {
+      "path": "ontology/wealth_loan/objects/checkDefinition.json",
+      "sha256": "91401ce319a8dcccc244025d7364fd26d7f01899369a4a9a56db4cb3cc0404de",
+      "bytes": 183604
+    },
+    {
+      "path": "ontology/wealth_loan/objects/collateral.json",
+      "sha256": "70264fb2413c41b936c903d24ada823c5158d31c025dabd6ab9f3802d3c3c696",
+      "bytes": 2447
+    },
+    {
+      "path": "ontology/wealth_loan/objects/conditionNode.json",
+      "sha256": "4a5cbdc35e0a6656a65a763beedfe4d0462a6ef7cef58cedd9815dad4591cb6f",
+      "bytes": 112238
+    },
+    {
+      "path": "ontology/wealth_loan/objects/customerLabelValue.json",
+      "sha256": "fb63bfe3bf98b89d1848910ceb7a9a0fcb4ff658bb894de70e59e27767bd0eaf",
+      "bytes": 111385
+    },
+    {
+      "path": "ontology/wealth_loan/objects/customerSessionNeed.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/decisionDefinition.json",
+      "sha256": "f4c2fbf14110a83bc41d7cb7de79beb75ded72c8eb3a419793d8c651d7c248b2",
+      "bytes": 36149
+    },
+    {
+      "path": "ontology/wealth_loan/objects/decisionOutcome.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/decisionReason.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/domainCoverage.json",
+      "sha256": "bc91e8c1a06135435415e4f1bcd06f64f761bdfa797a47df1267e180a123db6b",
+      "bytes": 17422
+    },
+    {
+      "path": "ontology/wealth_loan/objects/evidenceReference.json",
+      "sha256": "fca8e8a27c3539f9ca70cc0b52e1fbbe4a8e92e3bfc9f4e402d975d8c15728d6",
+      "bytes": 130501
+    },
+    {
+      "path": "ontology/wealth_loan/objects/financialProduct.json",
+      "sha256": "5a16a516cfecaafda61e0b9b3bcc471c3f970dea9bdb066c0a6ef4bc86715dc0",
+      "bytes": 312811
+    },
+    {
+      "path": "ontology/wealth_loan/objects/financingQuote.json",
+      "sha256": "f170366e2643a4984356d9ec5859d00bf11a22fbeed1dbd2b2c015293242360f",
+      "bytes": 17034
+    },
+    {
+      "path": "ontology/wealth_loan/objects/formalRiskAssessment.json",
+      "sha256": "b75e925fda7cb75d5dc31e1c4303b40ad087bd474b0ebd5558cc316333462ed1",
+      "bytes": 2576
+    },
+    {
+      "path": "ontology/wealth_loan/objects/guarantee.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/holdingLot.json",
+      "sha256": "870024fbad6d846bdae24d61e56d4c07fba8a119b2223fbb5e01958c4b6c257c",
+      "bytes": 3872
+    },
+    {
+      "path": "ontology/wealth_loan/objects/housingException.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/labelDefinition.json",
+      "sha256": "20d9ec05f5e5102a5f5b50ee87e7198197aba38ac497d2efbce24d5877065334",
+      "bytes": 165087
+    },
+    {
+      "path": "ontology/wealth_loan/objects/limitEvidence.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/liquidityPlan.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/loanApplicationEvidence.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/loanContract.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/loanPolicy.json",
+      "sha256": "950409f980dc9588b1709886a4a46de7d61f1fe0804191737d74625dca7cc17a",
+      "bytes": 44705
+    },
+    {
+      "path": "ontology/wealth_loan/objects/organizationReference.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/parameterDefinition.json",
+      "sha256": "50a0e0c842d91d77c238cc277480ec08d0a545f0cf08cb77342b172e1719b757",
+      "bytes": 123731
+    },
+    {
+      "path": "ontology/wealth_loan/objects/policyClause.json",
+      "sha256": "e140564243995c1d5f72c81df3a830eaffe09cc9e4b0df37b6ba4ecd403aee2a",
+      "bytes": 54509
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productDocument.json",
+      "sha256": "77acf8cf578ccf06ffb31a31bdbd4e5a8a6a4e428e1493f27d665ad5ec5eedce",
+      "bytes": 1855009
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productHolding.json",
+      "sha256": "85c69f46d31349e5b5973dc7e54889dad9185da3eb69cbdd9ebb2d70c3bcba61",
+      "bytes": 17171
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productIdentityMapping.json",
+      "sha256": "903dc8de987c0039e6c8b387895b8d1591099d91d928bc50e7051a98086d1418",
+      "bytes": 21507
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productMatch.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productRuleProfile.json",
+      "sha256": "184049e29ff7613964113a1282c28df592697d2d7132cf5423ecc2aea1841a0b",
+      "bytes": 2069
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productSaleState.json",
+      "sha256": "e7d5d778de94d8a68241ff919d7f624789d011107c60d9f87e16110ac73eb510",
+      "bytes": 161734
+    },
+    {
+      "path": "ontology/wealth_loan/objects/productTerms.json",
+      "sha256": "f6d4783097de1bc09003d8274596047e3da21d9a8ad787d87b6dc5648b2f4c81",
+      "bytes": 756845
+    },
+    {
+      "path": "ontology/wealth_loan/objects/propertyFact.json",
+      "sha256": "7979017b325f3dc451a64515d14f8bde917907f9fc6eaa25efa58a47d60ce028",
+      "bytes": 2229
+    },
+    {
+      "path": "ontology/wealth_loan/objects/qualificationEvidence.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/rankingPolicy.json",
+      "sha256": "58d6ec8af97362840e17d822fa45a53d8cacf04aca808dbbeefaa12be6859a04",
+      "bytes": 580
+    },
+    {
+      "path": "ontology/wealth_loan/objects/recommendationCard.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/recommendationDependency.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/recommendationResult.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/recommendationSession.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "ontology/wealth_loan/objects/registeredWealthProduct.json",
+      "sha256": "22a6dc20c1a2ae0c063063b535adb84dca3ea01c445d55eb1a5d5ab355d59a72",
+      "bytes": 94784
+    },
+    {
+      "path": "ontology/wealth_loan/objects/riskSchemeMapping.json",
+      "sha256": "7f5ff377afa8cdd49d6dd54a305a9a6dbe32e4b0c8652518af229f38b1f959a7",
+      "bytes": 37762
+    },
+    {
+      "path": "ontology/wealth_loan/objects/ruleAtomBinding.json",
+      "sha256": "f44182cf2ba8b2a5e64a316d08f38ce84727c7730e75d96d85a22fe2e3550faf",
+      "bytes": 107724
+    },
+    {
+      "path": "ontology/wealth_loan/objects/ruleBasisLink.json",
+      "sha256": "585f1a8bfa40aab64195cde1413766c107c507cadf5ce98a53320b67eb54beac",
+      "bytes": 88878
+    },
+    {
+      "path": "ontology/wealth_loan/objects/ruleDefinition.json",
+      "sha256": "898ef7a1c4ac1e7a5d6899adb5ea3c41f54e13a63b29b9d6a5641f27c779bd95",
+      "bytes": 44567
+    },
+    {
+      "path": "ontology/wealth_loan/objects/salesChannel.json",
+      "sha256": "c8f713b7acffdb00a9e5a9ebb962d8d98b188a77f0e37f0dc7596d47bb8a20d0",
+      "bytes": 1438
+    },
+    {
+      "path": "ontology/wealth_loan/objects/sourceMetadata.json",
+      "sha256": "1650df349617fc3ee49aa27254959d5d0565c0be17b08da7124e1e09b9c18122",
+      "bytes": 854765
+    },
+    {
+      "path": "ontology/wealth_loan/objects/wealthSalesShare.json",
+      "sha256": "4555d36e595db2e1cb3f980293202de590baa97258ce5c6d4177d4bbc49d5c72",
+      "bytes": 184941
+    },
+    {
+      "path": "ontology/wealth_loan/queries/cq_clauses.json",
+      "sha256": "d8d074b93cf81ac0874327eb0c4d0eea4dad39718fc6f5f716740d6900da5042",
+      "bytes": 3392
+    },
+    {
+      "path": "ontology/wealth_loan/rules/action_def.json",
+      "sha256": "c7d2eb834ce9c7b18e9aaa486cea11371a223828a66ab7dc217c1c14190cdddb",
+      "bytes": 9576
+    },
+    {
+      "path": "ontology/wealth_loan/rules/functions.json",
+      "sha256": "875258e57a29228d8569cc3b7cf991ed67b788a0e44f5725ccbd62ad69760262",
+      "bytes": 10713
+    },
+    {
+      "path": "ontology/wealth_loan/rules/rule_clauses.json",
+      "sha256": "63fd0bb3a85a80ac923997d6dba91a939b6da874a8fd7034d8dff687c45b8cdc",
+      "bytes": 873826
+    },
+    {
+      "path": "ontology/wealth_loan/schema/ontology_schema.json",
+      "sha256": "935e0303fd2c93befe38f954522c4284ba82b42d64062d82f2fc51aadc850b49",
+      "bytes": 285005
+    }
+  ],
+  "declaredFilesVerified": 86,
+  "archiveEntries": 87,
+  "platformAttachments": 70,
+  "platformAttachmentBytes": 7641315,
+  "supportingFiles": [
+    {
+      "path": "ontology/wealth_loan/adapters/bank-data.openapi.json",
+      "sha256": "565e2248f73814ff5223aa992bb4638568e7684bc7c971de1c89c668b3e71a99",
+      "bytes": 1510141,
+      "cloudPath": "/opt/yitong-uap/full/resources/wealth-loan-1.0.2-20261112/unpacked/ontology/wealth_loan/adapters/bank-data.openapi.json"
+    }
+  ],
+  "providedValidationReport": {
+    "valid": true,
+    "checks": 88,
+    "passed": 88,
+    "failed": [],
+    "results": [
+      {
+        "name": "全部对象按类型及来源记录身份唯一",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "四十九条业务规则定义完整",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "四十个组合及二百七十四节点完整",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "一百三十二原子及取源完整",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "规则原子节点关联二百一十三条",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "制度条款五十条及依据关联一百二十二条",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "全部已实例化关系可解析，无悬空外键",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "实例字段已声明或为关系字段",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "实例值类型符合声明",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "实例枚举合法",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "三十四类接口绑定云端并使用源id",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "资源路径均存在于云端契约",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "全部外部字段在银行契约内可定位",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "规则配置已从银行映射移除",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "银行实例身份及来源时间原样保留",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "所有金额成组、整数分及安全范围合法",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "只包含本场景五十理财和五项贷款",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "客户实例仅来自当前授权范围",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "客户持有及事件保留客户关系",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "客户需求和推荐结果不预造",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "四十九条业务规则均关联实际组合",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "全部原子表达式参数引用可解析",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "原子银行取源区分业务数据与来源元数据且字段可定位",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "仍缺签约确认定义时保持明确未知",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "主体比较右值为自然人常量",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "金额比较右值为所选条款参数",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "金额比较声明为整数分同币种同精度",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "递增步长完整保留基点及步长",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "主体不将来源证据当操作数",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "法人主体不通过自然人条件",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "客户主体缺失保持未知",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "起点相等通过",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "低于起点不通过",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "起点缺失不补零",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "分单位步长精确计算",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "非整步长不通过",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "零步长不能通过",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "存在性守卫不把否当缺失",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "存在性守卫区分缺失",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "组合依赖无环",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "全部条件树父节点有效且只有一个根",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "D40三十二节点及外层加七个守卫完整",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "D04逐核验代码绑定",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "且中不满足优先且未知明细可保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "或中完整满足路径成立",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "无满足且仍未知时不能否定",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D04条件树中不满足优先且保留其他未知",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D04必要核验缺失时整体未知",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D02不共享时不执行共享条件",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D02共享时须满足共享条件",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D02守卫未知不擅自选择分支",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D40非住房分支不误用住房条件",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D40缺少公开输入按存在性分支处理",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "实际D40已知收入条件不满足不能留作推荐",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "既有排序权重与最多三项约定保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "全部二百一十九约束有归属",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "结构约束与业务语义分别路由",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "快照过期和未完整状态未升级",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "连接只有安全配置引用，无明文凭据",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "未将函数设计虚报运行实现",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "新增两类银行来源纳入模型",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "云端银行契约确为1.2",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "新增四类路径及详情入口保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "上下文查询定义使用银行真实参数",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "动态记录不写永久客户意图",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "完整性可表达待上下文查询",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "待上下文查询不误当缺银行数据",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "分页与修订核验覆盖超200域",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "351份文件分页完整导入",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "91条阶段条款及39登记产品完整导入",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "55条当前销售事实完整且有独立依据",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "当前销售事实与历史产品目录分离",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "当前客户9类业务记录身份独立",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "银行证据记录保留额外权限要求",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "月债务事实已可从银行记录定位",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "A94改取真实银行月债务字段且不改变教育阈值",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "八份原目录个人客群未确认时可选择有效独立销售事实",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "风险映射按项目或正式依据分支，不按文件顺序任选",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "专属客群不被通用自然人资格通过替代",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "特殊销售机构分支未知时保留待核",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "新旧贷款政策分支按精确上下文及有效性选择",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "文件原件性质和正文入口显式保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "206场景文件未升级成官方原件",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "原8份说明书缺失历史保持",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "场景取源可求值而不宣称银行核准",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "动态上下文样本和15分钟报价未静态塞入客户资料",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bankSystemRecord来源依据和时效完整保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "productSaleState来源依据和时效完整保留",
+        "passed": true,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "types": 61,
+      "properties": 976,
+      "links": 158,
+      "objects": 3163,
+      "objectTypes": 61,
+      "rules": 104
+    },
+    "scope": "本地包结构、来源、图引用及关键规则定义验证；非云端执行、非完整推荐引擎验收"
+  },
+  "providedChecksRerun": false,
+  "schemaCounts": {
+    "types": 61,
+    "properties": 976,
+    "links": 158
+  },
+  "runtimeSwitched": false,
+  "staticInstancesSeeded": false
+}

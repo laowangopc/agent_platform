@@ -1,0 +1,8 @@
+npm notice run uap-studio@1.0.0 npx
+npm notice run tsc -b
+src/AgentChatWorkspace.tsx(19,342): error TS2554: Expected 1 arguments, but got 0.
+src/AgentChatWorkspace.tsx(19,384): error TS2554: Expected 1 arguments, but got 0.
+src/AgentChatWorkspace.tsx(20,2): error TS2322: Type 'Data | undefined' is not assignable to type 'Data'.
+  Type 'undefined' is not assignable to type 'Data'.
+src/AgentChatWorkspace.tsx(59,4): error TS2322: Type 'undefined' is not assignable to type '{ sid: string; body: Data; }'.
+src/AgentChatWorkspace.tsx(88,462): error TS2322: Type 'undefined' is not assignable to type '{ sid: string; body: Data; }'.

@@ -174,6 +174,14 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
             raise MVPError('FORBIDDEN','无权访问这次运行',403)
         return run
 
+    app.state.open_caller = caller
+    app.state.admin = admin
+    @app.get('/api/open/v1/me')
+    @app.get('/open/v1/me')
+    def product_me(identity=Depends(caller)):
+        return {'id':identity['id'],'capabilities':identity.get('capabilities',[]),
+            'agents':identity.get('agents',[]),'mediaCapabilities':identity.get('mediaCapabilities',[])}
+
     async def execute(run_id):
         try:
             await engine.execute(run_id)
@@ -196,7 +204,16 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
             gateway.complete_run(run_id)
 
     def schedule(run_id):
-        task = asyncio.create_task(execute(run_id))
+        async def selected():
+            run=store.get_run(run_id)
+            if run.get('request',{}).get('executionKind') in {'plugin-workflow','design-preview','harness-capability'}:
+                try:
+                    if run['request']['executionKind']=='harness-capability':await app.state.direct_capabilities.execute(run_id)
+                    else:await app.state.plugin_coordinator.execute(run_id)
+                except asyncio.CancelledError:
+                    store.interrupt_run(run_id,canceled=run_id in cancellation_requests,message='插件执行已中断，未自动重新生成');raise
+            else:await execute(run_id)
+        task = asyncio.create_task(selected())
         run_tasks[run_id] = task
         active.add(task)
         def finished(value):
@@ -300,6 +317,7 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
 
     gateway = OpenGateway(store, engine, schedule, submission_lock)
     app.state.gateway = gateway
+    app.state.run_tasks = run_tasks
     app.state.cancel_run = cancel_run
 
     @app.get('/', response_class=HTMLResponse)
@@ -318,7 +336,7 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
         identity = current_identity() if integrated else None
         if integrated:
             runs = [run for run in runs if visible_run(run, identity)]
-        return {'runs':runs, 'assets':{k:store.list_assets(k) for k in sorted(KINDS)},
+        return {'runs':runs, 'assets':{k:store.list_assets(k) for k in sorted(KINDS|{'design-system','design-template','plugin-workflow'})},
                 'credentials':store.list_credentials() if not integrated or 'ADMIN' in identity['roles'] else [],
                 'identity':identity, 'publicPrefix': '', 'publicOrigin': getattr(app.state, 'public_origin', ''),
                 'platform':{'build':'integration-mvp-0.1.0','productionReady':False},
@@ -389,7 +407,7 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
         config = body['config']
         caps = config.get('capabilities', [])
         agents = config.get('agents', [])
-        if not isinstance(caps, list) or any(not isinstance(value, str) for value in caps) or not set(caps) <= {'agent:chat', *REPORT_CAPABILITIES}:
+        if not isinstance(caps, list) or any(not isinstance(value, str) for value in caps) or not set(caps) <= {'agent:chat', 'assets:read','workflows:execute', *REPORT_CAPABILITIES}:
             raise MVPError('CAPABILITY_INVALID','请选择聊天或报告下载权限')
         if not isinstance(agents, list) or any(not isinstance(value, str) or not value.strip() for value in agents) or ('agent:chat' in caps and not agents):
             raise MVPError('CALLER_AGENTS_REQUIRED','问答权限须指定可使用的智能体；仅下载报告可留空')
@@ -399,6 +417,13 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
         credential = store.get_credential(ref)
         if credential.get('purpose') != 'platform':
             raise MVPError('CALLER_CREDENTIAL_PURPOSE','接入方须使用平台访问凭据')
+        if 'assets:read' in caps or 'workflows:execute' in caps:
+            from .reusable_assets import KINDS as REUSABLE_KINDS
+            grants=config.get('assetGrants',{})
+            if not isinstance(grants,dict) or set(grants)-REUSABLE_KINDS:raise MVPError('ASSET_GRANTS_INVALID','须按资产类型明确授权标识')
+            for kind,ids in grants.items():
+                if not isinstance(ids,list) or len(ids)>100 or any(not isinstance(i,str) for i in ids):raise MVPError('ASSET_GRANTS_INVALID','资产授权须为有限标识数组')
+                for ident in ids:store.get_asset(kind,ident)
         return store.put_asset('caller',body['id'],{**config,'agents':agents,'status':'AVAILABLE'})
 
     @app.get('/api/admin/runs', dependencies=[Depends(admin)])
@@ -514,6 +539,8 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
             raise MVPError('ARTIFACT_NOT_UNIQUE','请使用本次运行清单中的唯一文件标识',404)
         return download(matches[0],run,store.public_report_file(matches[0]['artifactId']))
 
+    from .design_routes import install as install_design_routes
+    install_design_routes(app,store,engine,admin,caller,schedule,cancel_run,submission_lock)
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(OpenAuditMiddleware, store=store)
     if integrated:

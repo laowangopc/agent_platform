@@ -1,0 +1,25 @@
+{
+  "tests": 341,
+  "failures": 0,
+  "errors": 0,
+  "identitySuites": [
+    {
+      "name": "io.uap.core.BusinessAgentChatTest",
+      "tests": "12",
+      "errors": "0",
+      "failures": "0"
+    },
+    {
+      "name": "io.uap.core.BankingServiceTest",
+      "tests": "7",
+      "errors": "0",
+      "failures": "0"
+    },
+    {
+      "name": "io.uap.core.BankQuestionIdentityTest",
+      "tests": "8",
+      "errors": "0",
+      "failures": "0"
+    }
+  ]
+}

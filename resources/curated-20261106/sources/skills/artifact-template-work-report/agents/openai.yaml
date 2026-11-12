@@ -1,0 +1,7 @@
+interface:
+  display_name: "工作汇报 Work Report"
+  short_description: "Create presentations with the 工作汇报 Work Report template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-work-report to create a new presentation with this template."
+policy:
+  allow_implicit_invocation: true

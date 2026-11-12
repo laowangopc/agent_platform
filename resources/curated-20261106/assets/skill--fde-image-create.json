@@ -1,0 +1,53 @@
+{
+  "kind": "skill",
+  "id": "fde-image-create",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "图片制作与文件检查",
+    "description": "图片制作与文件检查；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "IMAGE"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "实际调用平台已配置的硅基流动图片模型，不调用DeepSeek文本服务代替。输入prompt及可选imageSize；仅一次供应商请求，超时只查询原运行。检查原件可解码、尺寸和摘要；美学与事实正确性仍需复核。",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "media.image.generate"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "execute",
+        "instructions": "实际调用平台已配置的硅基流动图片模型，不调用DeepSeek文本服务代替。输入prompt及可选imageSize；仅一次供应商请求，超时只查询原运行。检查原件可解码、尺寸和摘要；美学与事实正确性仍需复核。",
+        "completionCriteria": "实际制作与检查证据、原运行和工件摘要可读"
+      }
+    ],
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/mobile-bank-all-22-customers",
+  "state": "COMPLETE_22_CUSTOMER_SCOPE_CLOUD_READS_AND_ISOLATION_VERIFIED",
+  "createdAt": "2026-11-12",
+  "scope": "User-confirmed additive synchronization of the 22 bank-authorized customers into the existing mobile-bank-bff application; verify public caller authorization, bank reads, real runs, cross-customer session/run/file isolation, existing run compatibility and service protection. No bank-side grants or main-thread implementation changes.",
+  "exclusiveFiles": [
+    {
+      "path": "tools/external_bank_all_customers_delivery.py",
+      "finalSha256": "8cd6ee3b07df570fe24c0fee70e917899e196253048945d87209932891629806",
+      "finalBytes": 23435
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "finalSha256": "79d10f012a78e78e6ca4f31573d6323e76704a2c2e302358a74557fe659e0aa6",
+      "finalBytes": 7441
+    },
+    {
+      "path": "resources/bank-external-api-20261112/customer-scope.json",
+      "finalSha256": "66bc0dfa97732050c8792e6bd7dc88fc00a53995f8f242adf7c75a2f972a3aa6",
+      "finalBytes": 1580
+    },
+    {
+      "path": "server/手机银行22客户授权同步-20261112.md",
+      "finalSha256": "13738e4dd09a6094c5dfb0cb62da68391581642174d053ae04224c7e0191544a",
+      "finalBytes": 7418
+    },
+    {
+      "path": "server/交付/手机银行22客户授权同步-20261112"
+    },
+    {
+      "path": "server/手机银行用户身份接口修正-20261112.md",
+      "finalSha256": "e29ce99184964253d2f0a6b21905083bfc30eeecdca8389f193a716e452b2a06",
+      "finalBytes": 10059
+    }
+  ],
+  "cloudConfigClaim": {
+    "path": "/opt/yitong-uap/full/shared/bank-data-private-20261112/profile.json",
+    "section": "externalApplications.mobile-bank-p3401000002",
+    "mutation": "Add only currently bank-authorized userCustomers mappings and scope audit metadata; preserve original mapping, revision, expiry, credentials, unrelated application sections and published package capability digests. Compare latest bytes before atomic replacement."
+  },
+  "verificationBaseline": [
+    "Exactly the authorization package 22 customers and live bank access-context match",
+    "All 22 accepted by Core and public application token scope without generation",
+    "All 22 customer records actually read by cloud Worker connector",
+    "New real-model runs for two newly authorized identities and cross-user run/file/session rejection",
+    "Original single-customer runs and evidence remain readable",
+    "Business NEED_DATA/PARTIAL/failures preserved; no all-22 model acceptance claim",
+    "No service restart, credential rotation or unrelated service/config change"
+  ],
+  "completedAt": "2026-11-12T10:26:43.174509+00:00",
+  "finalHandoff": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行22客户授权同步-20261112\\FINAL-HANDOFF.json",
+  "publication": {
+    "status": "PASS_CLOUD_PACKAGE_FULL_READBACK",
+    "cloudZip": "/opt/yitong-uap/full/deliveries/external-bank-all-customers-20261112/mobile-bank-22-customers-20261112.zip",
+    "sha256": "a458ff02b396515851b7ec596fd27b8d38fcb938f624fddd1fb26e1e259f7034",
+    "bytes": 560837,
+    "zipEntries": 37,
+    "manifestFilesVerified": 36,
+    "credentialsIncluded": false,
+    "customerScopeCount": 22,
+    "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行22客户授权同步-20261112\\手机银行22客户授权同步-20261112.zip"
+  },
+  "verification": {
+    "publicScope": 22,
+    "cloudBankReads": 22,
+    "crossCustomerOwnership": 63,
+    "localTestsPassed": 45,
+    "realSampleRuns": 2,
+    "sampleOutcomes": {
+      "PARTIAL_NEED_DATA": 1,
+      "FAILED_NARRATIVE_NUMBER_UNSUPPORTED": 1
+    }
+  },
+  "serviceRestarts": 0,
+  "outboundThreadMessagesSent": false,
+  "unrelatedServicesChanged": false
+}

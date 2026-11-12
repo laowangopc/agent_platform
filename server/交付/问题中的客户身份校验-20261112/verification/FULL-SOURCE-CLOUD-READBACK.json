@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS_FULL_RELEASE_SOURCE_READBACK\", \"source\": \"/opt/yitong-uap/full/releases/20261112T081212321073Z-question-identity-v1\", \"files\": 999, \"independentWipExcluded\": true, \"unownedSourceOverwritten\": false}\n",
+  "stderr": ""
+}

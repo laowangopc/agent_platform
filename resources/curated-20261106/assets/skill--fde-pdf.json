@@ -1,0 +1,82 @@
+{
+  "kind": "skill",
+  "id": "fde-pdf",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "PDF制作与检查",
+    "description": "PDF提取、生成和实际渲染检查",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "PDF"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/pdf/SKILL.md",
+      "sha256": "724b72c932053fd87133144405b00fbeec30285ee770168328c8f591ec89c134",
+      "upstream": null,
+      "commit": null,
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "LICENSE_TEXT_PRESENT_SCOPE_REVIEW_REQUIRED",
+        "evidence": [
+          {
+            "archiveEntry": "skills/pdf/LICENSE.txt",
+            "sha256": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
+            "bytes": 10977,
+            "textType": "Apache-2.0-text"
+          }
+        ],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n输入title与sections（heading、paragraphs）后实际制作PDF、提取正文并逐页渲染。不得仅返回文件名或声称未经执行的视觉验收。",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "document.pdf.create"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "CONTROLLED_SUBSET",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

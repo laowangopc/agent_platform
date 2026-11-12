@@ -1,0 +1,161 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T15:11:07.319131+00:00",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261107-textarea-prompts-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T150214750628Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T142934691116Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T150719Z",
+  "changes": [
+    "Full-row multiline form controls",
+    "Explicit free-text example question list in create and maintenance",
+    "Exact list/newline/pagination/source preservation",
+    "Original runtime, credentials and backend contracts retained"
+  ],
+  "frontendTests": 133,
+  "localBrowserChecks": 27,
+  "stagedBrowserChecks": 27,
+  "liveBrowserChecks": 27,
+  "sameTypeFormRegressionChecks": 63,
+  "applicationCreationRegressionChecks": 45,
+  "actualReadonlyChecks": 14,
+  "verificationScope": "Actual authentication and real GETs; unsaved browser drafts plus explicit 409/success create fixtures; no real cloud database writes or model calls",
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "strictTlsChecks": 3,
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "browserOnlyCreateAttempts": 2,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T150214750628Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "changedFiles": [
+      "SOURCE-REVISION.json",
+      "docs/source-revisions/20261107-form-consistency-v1.json",
+      "platform/studio/DESIGN.md",
+      "platform/studio/src/EditorParts.tsx",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/PackageWorkbench.tsx",
+      "platform/studio/src/TextListEditor.tsx",
+      "platform/studio/src/experience-system.css",
+      "platform/worker/integration_mvp/web/experience-system.css"
+    ],
+    "priorReleaseFinalizationMetadata": [
+      "AGENTS.md",
+      "server/FORM-CONSISTENCY-DELIVERY.json",
+      "server/同类表单统一优化-20261107.md"
+    ],
+    "protectedBackendIdentityFiles": 324,
+    "backendIdentityUnchanged": true,
+    "nativeStaticOnlyChange": "platform/worker/integration_mvp/web/experience-system.css",
+    "schemaRuntimeRequiredStepsAndRefreshPreserved": true,
+    "dependencyLockUnchanged": true,
+    "removedFiles": 0
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/textarea-prompts-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/textarea-prompts-20261107/7f0eaa9b09fe2226",
+    "package": "/opt/yitong-uap/full/shared/deliveries/textarea-prompts-20261107/evidence-7f0eaa9b09fe2226d5bedcbe95a0b375e79d09052f369337f91d1bff6dc09035.zip",
+    "packageSha256": "7f0eaa9b09fe2226d5bedcbe95a0b375e79d09052f369337f91d1bff6dc09035",
+    "packageBytes": 30872159,
+    "filesVerified": 125
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-文本域布局与示例问题",
+    "packageSha256": "7f0eaa9b09fe2226d5bedcbe95a0b375e79d09052f369337f91d1bff6dc09035",
+    "filesVerifiedInsidePackage": 125,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-文本域布局与示例问题\\textarea-prompts-evidence.zip",
+        "bytes": 30872159,
+        "sha256": "7f0eaa9b09fe2226d5bedcbe95a0b375e79d09052f369337f91d1bff6dc09035",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-文本域布局与示例问题\\HANDOFF.md",
+        "bytes": 5420,
+        "sha256": "71a40d992593eacd026fc78be7768fb002ea4794559df1d1b2fa6a4fd5d86c19",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-文本域布局与示例问题\\EVIDENCE-MANIFEST.json",
+        "bytes": 21395,
+        "sha256": "7db2afaf09f5610a1a4a5c904219e8eb075298fef026337970072e38aea38bc9",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-文本域布局与示例问题\\live-use-entry.png",
+        "bytes": 37182,
+        "sha256": "a2fa28629e0ff4b5eabdebf804d0c4acea5bb5f74b18232a270005c1d3acbf87",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\文本域布局与示例问题-20261107.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\textarea-prompts-20261107",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 82312747,
+    "localDFreeBytes": 128263938048,
+    "sourceReleaseBytes": 300844042,
+    "supersededBackupOperations": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T131757Z",
+        "sha256": "cf4fcb007af5c6eca24f97367806f95e94648568d88bf5d11129f2a9ac1c8860",
+        "bytes": 1369,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T124457445383Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-07T13:17:57",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "cleanup": "Current source, dist, necessary rollback, original failures and screenshots retained; one unreferenced superseded static-mount snapshot removed after verification"
+  },
+  "notExecuted": [
+    "Real database write, model execution or business quick-question wiring",
+    "Firefox/Safari",
+    "Every historical schema and table-cell layout",
+    "Production business acceptance"
+  ],
+  "knownWarnings": [
+    "Existing bundle-size warning",
+    "Existing dependency audit warning; lockfile unchanged"
+  ],
+  "failuresPreserved": [
+    "Initial local TypeScript narrowing error corrected; original failure log kept. Two-character cancel locator corrected to match the actual accessible label, with failure receipt retained."
+  ]
+}

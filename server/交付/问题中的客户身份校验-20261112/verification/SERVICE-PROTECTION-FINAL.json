@@ -1,0 +1,10 @@
+{
+  "status": "PASS_PROTECTED_SERVICES_AND_PROFILE",
+  "otherBusinessContainers": 55,
+  "otherBusinessGatewayConfigs": 5,
+  "workerSemanticTemporalProductStudioAndBffPidsUnchanged": true,
+  "bankProfileAndCredentialsUnchanged": true,
+  "bankPackageVersion": "1.2.1",
+  "coreCurrentDirectory": "/opt/yitong-uap/full/releases/20261112T081212321073Z-question-identity-v1/platform/core",
+  "newPublicPorts": 0
+}

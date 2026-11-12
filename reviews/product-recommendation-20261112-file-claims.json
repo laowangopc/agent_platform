@@ -1,0 +1,167 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/product-recommendation-20261112",
+  "state": "COMPLETE_PLATFORM_IMPLEMENTATION_WEALTH_BANK_INPUT_PENDING",
+  "createdAt": "2026-11-12T04:23:05.541835+00:00",
+  "scope": "Complete approved recommendation gaps: managed intent parsing, source ontology 1.0.2 adapter, mandatory SHACL and independent versioned ranking, rollout proof, Skill via specified creator, full platform deployment only. Preserve bank and other business services.",
+  "exclusiveFiles": [
+    {
+      "path": "platform/worker/uap_worker/bank_recommendation.py",
+      "sha256": "73a31fcd477ddff162a9f488cd8d68dd4913557458667777255a64b75512ce74",
+      "bytes": 23432,
+      "finalSha256": "73a31fcd477ddff162a9f488cd8d68dd4913557458667777255a64b75512ce74",
+      "finalBytes": 23432
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_data.py",
+      "sha256": "61f117c465e71364d3b91e4743bb2473aa0c8dc432146e29a0e3aeea1cecd1a2",
+      "bytes": 14637,
+      "finalSha256": "36e32811e65cd3531cb9b4ccdba0e90104fcc5b508a50a97ddba25a103e87c01",
+      "finalBytes": 15405
+    },
+    {
+      "path": "platform/worker/uap_worker/recommendation_runtime.py",
+      "sha256": null,
+      "finalSha256": "893d833c1830868d798390d1ef07e39c81f0088ebac0abb9170dee4d5a795656",
+      "finalBytes": 27702
+    },
+    {
+      "path": "platform/worker/uap_worker/ranking.py",
+      "sha256": null,
+      "finalSha256": "ad03949ef641c52d314dbb0a3b30500c40d2bbf9094a8cfe4ee6b5b5d9f5eb81",
+      "finalBytes": 5250
+    },
+    {
+      "path": "platform/worker/uap_worker/tool_gates.py",
+      "sha256": null,
+      "finalSha256": "48e7720b1594b73f4e14a7d822899a422a1c0f7b256d7ff4acce0a9d1ad81e64",
+      "finalBytes": 3521
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_intent.py",
+      "sha256": null,
+      "finalSha256": "6981decf3d28dfc45258e54c53411fdbc6f96e5091c26f1cfe5ed6aee62efa30",
+      "finalBytes": 6213
+    },
+    {
+      "path": "platform/worker/uap_worker/capabilities.py",
+      "sha256": "56255a72a6135a559181e630967fa542d353b2d058ee949cc232e1f7048fc396",
+      "bytes": 35036,
+      "finalSha256": "7231d42b1adbe4c6f18c3046878af0193d09fed3c56447c146cc811a8bfdc378",
+      "finalBytes": 37169
+    },
+    {
+      "path": "platform/worker/uap_worker/definitions.py",
+      "sha256": "9746bdb4aab383296475e9cc29f20999676f782b0c55cb53c93a35ef0eaddee4",
+      "bytes": 16385,
+      "finalSha256": "9a35ac8042ddc5750f0b8499dfa690afcb5a061846da2765b42f3fa35cdbe0b6",
+      "finalBytes": 16590
+    },
+    {
+      "path": "platform/worker/uap_worker/execution.py",
+      "sha256": "64bf98a01a7c88d37a01b464624245968550336f791c303402d58eeefa01ec5e",
+      "bytes": 29332,
+      "finalSha256": "faa19ce077014753f17018d90be56e3a0523f650078160913bd241e4eca0cdea",
+      "finalBytes": 31255
+    },
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "sha256": "0a948bb1a805ecdf9ee2764fc8d1c53577e1839276b9d667f63c41fb3135c644",
+      "bytes": 29379,
+      "finalSha256": "f5f050d93e61c14d36379f7d16f5f57fe68d9ef79b989c5a75e0166d353f2f84",
+      "finalBytes": 30910
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingService.java",
+      "sha256": "c1336b4a5f335077bb7a3568037bb413fe0c6dfbd27513bdbaa9a0ec37740e59",
+      "bytes": 8555,
+      "finalSha256": "4fcade42f700d4bb4d4a5a74f57e37b02d3fd33e68886d472ab1de89f207cbfd",
+      "finalBytes": 9859
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0b4646cb988aeca322204799fb90da63f46f08619de8c912bc685eb5b0665010",
+      "bytes": 53904,
+      "finalSha256": "3bc0c7e3eb5ab4cb96c5ba737457ce00d847f76f7f3c9dd751614edb246a7d36",
+      "finalBytes": 54091
+    },
+    {
+      "path": "platform/worker/tests/test_product_recommendation.py",
+      "sha256": null,
+      "finalSha256": "146885daa059d53cc2503c4880673d8e6a838f4f39d21256b5c4a7195aeff0a5",
+      "finalBytes": 7735
+    },
+    {
+      "path": "platform/worker/tests/test_ranking.py",
+      "sha256": null,
+      "finalSha256": "a90a2cc3974007b59995207a43f8bd28b23ef829d5bbf7ddbcc8dc0c21bf7fd2",
+      "finalBytes": 2746
+    },
+    {
+      "path": "platform/worker/tests/test_bank_intent.py",
+      "sha256": null,
+      "finalSha256": "4d41abecd5505e6bf80fbf8bde31cea540c1e457e87d70206e6f894dca74f18d",
+      "finalBytes": 2066
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+      "sha256": "36f2ff165c490b11ddfb11fe4fbc032dd4c96b84711e796231e71d4f7d435c18",
+      "bytes": 2820,
+      "finalSha256": "a63c8a1b5dbc8d4c42db270249ba6dbe01aecce180d23ddab9d785610808dfb5",
+      "finalBytes": 3156
+    },
+    {
+      "path": "resources/product-recommendation-20261112",
+      "sha256": null
+    },
+    {
+      "path": "server/产品推荐-神经符号改造-20261112.md",
+      "sha256": null,
+      "finalSha256": "438271a28095dcad46dd34a6393cf2531dde62f15575e6efec259510348841b9",
+      "finalBytes": 11928
+    },
+    {
+      "path": "tools/product_recommendation_delivery.py",
+      "sha256": null,
+      "finalSha256": "dcaf207072142cee32f970bc4501945eee23b939aecb1ef39afed3908d78de07",
+      "finalBytes": 4619
+    },
+    {
+      "path": "tools/verify_product_recommendation.py",
+      "sha256": null,
+      "finalSha256": "4ff31c39efb1fc2f71570fd713f9cc34d656d7ae1dcd1cdfce2ee4ff8b22187b",
+      "finalBytes": 7263
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "cba09eeb146973cac7ab7d1618a1e663d380031ccc17883bb55605039153be69",
+      "bytes": 116025,
+      "finalSha256": "882102719e3d398cd0d069a977315395b7a5268e1912f11290190f1a39fb7413",
+      "finalBytes": 118555
+    },
+    {
+      "path": "platform/docs/BANK-DATA-RECOMMENDATION.md",
+      "sha256": "de40b118400f5b9863f33e50db797a0d617c414ba3201b0094175f93444fb3b1",
+      "bytes": 9570,
+      "finalSha256": "efa0e517e5a9687520b7ff2adcd269b39732b7639daeb4e170dda59dcc14d554",
+      "finalBytes": 12179
+    },
+    {
+      "path": "server/activate-product-recommendation.py",
+      "sha256": null,
+      "finalSha256": "b9a651c50af1cce5bc3a4a66d5158705afc0dad12c8e82e4263d1d7426198664",
+      "finalBytes": 6749
+    },
+    {
+      "path": "docs/source-revisions/20261112-bank-data-v7-docs.json",
+      "sha256": null,
+      "finalSha256": "cba09eeb146973cac7ab7d1618a1e663d380031ccc17883bb55605039153be69",
+      "finalBytes": 116025
+    },
+    {
+      "path": "server/交付/产品推荐-20261112",
+      "sha256": null
+    }
+  ],
+  "completedAt": "2026-11-12T05:30:32.814283+00:00",
+  "deliveryManifest": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\产品推荐-20261112\\DELIVERY-MANIFEST.json"
+}

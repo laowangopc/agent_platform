@@ -1,0 +1,164 @@
+{
+  "recordedAt": "2026-11-04T02:23:06.1061203+08:00",
+  "status": "LOCAL_VERIFIED_R31_PACKAGE_PREPARED_SERVER_NETWORK_DOWN",
+  "sourceRoot": "E:\\屹通\\项目\\通用智能体平台",
+  "runtimeRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\gap-completion-r3",
+  "productSourceSha256": "6159b9ed5df024cbd528464a902a0becf8c43b87443421a17dffc091c7560c16",
+  "productSourceFileCount": 768,
+  "requirements": {
+    "path": "E:/屹通/docs/本体认知平台/智能体平台联调MVP-需求规格说明书.md",
+    "version": "v0.3",
+    "originalUnchanged": true
+  },
+  "differencesLedger": "reviews/MVP-v0.3差异与补齐台账.md",
+  "verification": "GAP-COMPLETION-VERIFICATION.md",
+  "implementation": [
+    "Existing PC Web modules assembled with memory-only admin access",
+    "Versioned exact-origin routing with proxy-required external calls",
+    "Fixed current E-drive original asset verification; originals retained as incompatible drafts",
+    "Candidate Skill and ontology installed and actually executed locally",
+    "Explicit report filename adaptation and evidence-linked model feedback projection",
+    "Separate business template instances and host-routed HTTPS gateway",
+    "Business report delivery retains independent upstream PARTIAL state",
+    "Prepared scoped-account systemd upgrade with prior SQLite/settings/source rollback checkpoint"
+  ],
+  "tests": {
+    "passed": 237,
+    "subtestsPassed": 14,
+    "skipped": [
+      {
+        "test": "integration_mvp.tests.test_store.StoreContractTests.test_linked_artifacts_are_rejected_even_if_the_link_target_is_readable",
+        "reason": "Current OS identity cannot create symbolic links"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "junit": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/regression-r31-final-20261104T014307/junit.xml",
+    "networkFocusedPassed": 38,
+    "browserDesktopWidth": 1440,
+    "browserMobileWidth": 390,
+    "browserPlugin": "absent; installed Chrome via Playwright",
+    "pageErrors": 0,
+    "actualTlsFailureClassification": "NETWORK_TLS_FAILED",
+    "warnings": 0
+  },
+  "businessValidation": {
+    "model": "TEST_ONLY-local-fixture",
+    "commercialModelInvokedDuringThisTask": false,
+    "actualSkillInternalVersion": "1.5.4-candidate",
+    "actualOntologyInternalVersion": "1.1.1-candidate",
+    "originalVersionsPreserved": [
+      "1.5.3",
+      "1.1.0"
+    ],
+    "actualRunId": "run_ae5af8466ca04822b180cdf21883c15b",
+    "runStatus": "PARTIAL",
+    "artifactCount": 3,
+    "ruleCount": 88,
+    "rulesComputed": 4,
+    "rulesMissingFacts": 84,
+    "functionCount": 14,
+    "functionsComputed": 3,
+    "functionsMissingFacts": 11,
+    "completeBusinessApproval": false,
+    "businessOriginalDelivered": true,
+    "downloadDigestVerified": true,
+    "exportMembersVerified": 9,
+    "exportManifestGaps": [],
+    "originalReportSurvivedBusinessRestart": true,
+    "fullBusinessChainServerVerified": false
+  },
+  "server": {
+    "host": "192.168.0.76",
+    "lastVerifiedDeployedRevision": "r3",
+    "r3ActivationAttempted": true,
+    "lastConnectivity": {
+      "recordedAt": "2026-11-04T02:23:06.1061203+08:00",
+      "sshReachable": false,
+      "port": 22,
+      "reason": "TimeoutError",
+      "https8443Reachable": false,
+      "legacy8088Reachable": false
+    },
+    "releasePrepared": "20261103T175457Z-r3.1",
+    "releaseArchiveSha256": "e80d4881235501bbf09072ce3f8b9025cd89eb641beaea16d05f8d7e2b363887",
+    "resumeCommand": "D:/CodexRuntime/yitong-universal-agent-platform/deployment-tools/venv/Scripts/python.exe -B E:/屹通/项目/通用智能体平台/tools/upgrade_gap_server.py",
+    "currentRelease": "20261103T155606Z-r3",
+    "r3HealthEvidence": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/server-r3-recovery-20261104.json",
+    "unitRecovery": {
+      "status": "LIVE_R3_UNIT_FIXED_AND_ACTIVE",
+      "previousSha256": "8cba2fe1483e602ec280b97afd69b41b2559827404d1be208a98b1ab0aa10f34",
+      "currentSha256": "46baae149a1e5c064a878a91648240bfba385e0dc6b15ca699002e5a8f8b1105",
+      "packagedInNextRelease": true
+    },
+    "r31ActivationAttempted": false,
+    "lastSuccessfulConnectivity": {
+      "recordedAt": "2026-11-04T01:49:12.9589362+08:00",
+      "sshReachable": true,
+      "port": 22,
+      "hostKeyFingerprint": "SHA256:MNewav8W+wyuz4gIA7WjZySnGhenyIdH6kWNSu+h9/A"
+    },
+    "releaseArchivePath": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/20261103T175457Z-r3.1/release.tar.gz",
+    "privateArchiveSha256": "f03425cde3a19f5d5d0fdd06f65481454031edfbacb6c10b2bc1e29573406552",
+    "privateArchivePath": "D:/CodexRuntime/yitong-universal-agent-platform/private/20261103T175457Z-r3.1-bootstrap.tar.gz",
+    "r31Package": {
+      "release": "20261103T175457Z-r3.1",
+      "previousRelease": "20261103T155606Z-r3",
+      "releaseBytes": 25689230,
+      "privateBytes": 359049,
+      "releaseShaMatches": true,
+      "privateShaMatches": true,
+      "adminCredentialsDistinct": true,
+      "adminCredentialsInPublicRelease": false,
+      "activationAttempted": false
+    },
+    "latestTransportChecks": {
+      "ssh22": {
+        "checkedAt": "2026-11-04T02:23:06.1061203+08:00",
+        "reachable": false
+      },
+      "https8443": {
+        "checkedAt": "2026-11-04T02:17:04.6538901+08:00",
+        "reachable": false
+      },
+      "legacy8088": {
+        "checkedAt": "2026-11-04T02:17:04.6538901+08:00",
+        "reachable": false
+      }
+    },
+    "lastNetworkEvidence": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/server-network-check-20261104T022306.json"
+  },
+  "pending": [
+    "Company network/VPN recovery and r3.1 upload/activation/acceptance",
+    "Real outbound proxy address/authentication/CA from user",
+    "Corporate DNS or explicit client hostname resolution",
+    "Host/container egress enforcement actual verification",
+    "Current sample missing facts retained, no all-rule PASS or banking approval"
+  ],
+  "architectureDifference": "systemd dedicated processes instead of unavailable Compose; .test DNS uses explicit local resolver mapping in tests",
+  "formalArchive": {
+    "target": "Z:/屹通/项目/通用智能体平台/20261104-MVP缺口补齐-r3",
+    "status": "COMPLETE_WITH_MEMBER_SHA256_READBACK_R31_NOT_ACTIVATED",
+    "receipt": "Z:/屹通/项目/通用智能体平台/20261104-MVP缺口补齐-r3/ARCHIVE-READBACK.json",
+    "expectedMemberCount": 57,
+    "serverActivation": "R3.1_PREPARED_NOT_ACTIVATED_NETWORK_UNREACHABLE",
+    "memberCount": 60,
+    "privateArchiveIncluded": false,
+    "serverActivationStatus": "R3.1_PREPARED_NOT_ACTIVATED_NETWORK_UNREACHABLE",
+    "completedAt": "2026-11-04T02:25:52.8373358+08:00"
+  },
+  "activeLocalProcesses": [
+    "server.app 18501",
+    "server.business acceptance 18502",
+    "server.business loan 18503",
+    "server.gateway 18500"
+  ],
+  "privateOriginalsAndKeysExcludedFromDelivery": true,
+  "adminAuthRegressionEvidence": {
+    "status": "PASS",
+    "passed": 3,
+    "red": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/auth-regression-red-source-20261104T0107.log",
+    "green": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/auth-regression-green-2-20261104.log",
+    "windowsCodepageTargeted": "D:/CodexRuntime/yitong-universal-agent-platform/gap-completion-r3/windows-codepage-targeted-utf8-20261104/pytest.log"
+  }
+}

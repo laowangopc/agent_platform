@@ -1,0 +1,84 @@
+{
+  "protocolVersion": "uap.banking/1",
+  "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+  "status": "PARTIAL",
+  "state": "NEED_INPUT",
+  "decision": {
+    "authorizationRevision": "[REDACTED]",
+    "businessApproval": false,
+    "candidateCount": 0,
+    "candidateScopeComplete": false,
+    "cards": [],
+    "complete": false,
+    "compliance": {
+      "approvedIds": [],
+      "businessApproval": false,
+      "checkedFocusCount": 0,
+      "preparationDigest": "1eb8f9ef4760ff1a5671f9c4427f7706a6fc5b4cb358a42d8ea5e9ee85f777da",
+      "status": "NOT_RUN_NEED_INPUT"
+    },
+    "confirmedCount": 0,
+    "evaluations": [],
+    "gateReceipts": {
+      "prepare": "1eb8f9ef4760ff1a5671f9c4427f7706a6fc5b4cb358a42d8ea5e9ee85f777da",
+      "rank": "4d6742c3d6daec7cf85977099fc092030e79bff0e8d332c4fe857e588c90641d",
+      "validate": "b1819036a929e386e01a25ca545af3902b6a627bdb4e69e144043ac04aa29bde"
+    },
+    "intent": {
+      "amount": {
+        "amount_minor": 5000000,
+        "currency": "CNY",
+        "scale": 2
+      },
+      "channel": "mobile",
+      "compares_actual_cost": false,
+      "entry": "user_initiated",
+      "external_share": false,
+      "new_assessment_requested": false,
+      "requires_redemption": false,
+      "stage": "consultation",
+      "uses_existing_lots": false,
+      "uses_fast_redemption": false,
+      "uses_professional_treatment": false
+    },
+    "missingQuestions": [
+      "您是否接受本金随市场波动？",
+      "本次是首次购买、追加购买还是赎回？"
+    ],
+    "mode": "wealth",
+    "ontologyBinding": null,
+    "product_indices": [],
+    "protocolVersion": "uap.banking-recommendation/1",
+    "quality": null,
+    "ranking": {
+      "assignment": {
+        "bucket": 89,
+        "cohort": "bank-scenario-stable-subject-v1",
+        "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+        "percent": 0,
+        "selected": "baseline",
+        "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+        "strategyId": "wealth-source-ranking",
+        "strategyVersion": "1.0.0"
+      },
+      "authorizationChecks": "[REDACTED]",
+      "evaluatedCount": 0,
+      "excluded": [],
+      "preparationDigest": "1eb8f9ef4760ff1a5671f9c4427f7706a6fc5b4cb358a42d8ea5e9ee85f777da",
+      "product_indices": [],
+      "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+      "strategyId": "wealth-source-ranking",
+      "strategyVersion": "1.0.0",
+      "validationDigest": "b1819036a929e386e01a25ca545af3902b6a627bdb4e69e144043ac04aa29bde"
+    },
+    "sourceRevision": 0,
+    "state": "NEED_INPUT",
+    "summary": "需要补充本次意图。",
+    "toolRecords": [],
+    "unknownCount": 0
+  },
+  "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+  "originalRunPath": "/runs/a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+  "evidencePath": "/artifacts/60b59a93-260c-431a-ab2f-817ddfff8446/evidence",
+  "businessApproval": false
+}

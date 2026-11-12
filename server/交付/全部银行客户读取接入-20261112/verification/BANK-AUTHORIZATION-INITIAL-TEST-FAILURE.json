@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_WRONG_TEST_EXPECTATION",
+  "error": "Unknown customer not denied",
+  "initialExpectedHttp": 403,
+  "sourceContract": "GET unknown entity returns404 before field projection; existing unauthorized entity returns403",
+  "retest": "Assert exact404 for nonexistent id; preserve401/403 assertions for unauthenticated and writes",
+  "rawInitialResponsePreserved": false
+}

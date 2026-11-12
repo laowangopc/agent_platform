@@ -1,0 +1,126 @@
+{
+  "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/external-bank-user-context",
+  "state": "COMPLETE_BANK_USER_IDENTITY_CONTEXT_DEPLOYED_VERIFIED",
+  "createdAt": "2026-11-12",
+  "scope": "User-confirmed mobile-bank application token plus structured bank userId, independent of UAP login users; identity-isolated routing, trusted execution context and governed data access. No BankingService, BusinessAgentChat, Studio or manual edits owned by main thread.",
+  "exclusiveFiles": [
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankBusinessSubject.java",
+      "finalSha256": "dab756c1b4582da118dbd6465722c8f33bd497803c99297fc1a3df54f42ad42c",
+      "finalBytes": 2742
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingService.java",
+      "finalSha256": "39f1e77083b574aa27a8b37efe961c97249f66fb579c4b29531aee0ee7000cee",
+      "finalBytes": 9138
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingController.java",
+      "finalSha256": "8de41cb2e7c5250643b02e0ece2ede55be4d292dc55ab09eb7f10840b9aefe77",
+      "finalBytes": 1424
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "finalSha256": "61222b32c759f837f5b362620e932b4c6df0343a02b5ab6aedc5d6d8db408983",
+      "finalBytes": 55222
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "finalSha256": "6eeeeb454362d35cbd42ec60356bbae378995eb6734fc9e26609df1e4ff83762",
+      "finalBytes": 7011
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_data.py",
+      "finalSha256": "89ddf0d25af0b5ae39f20be7cdfd77d592f36eacb83f6d207171070faee974d6",
+      "finalBytes": 16767
+    },
+    {
+      "path": "platform/worker/tests/test_bank_business_subject.py",
+      "finalSha256": "c7d7672cdb6c2c12ff63e81fadabbf2970b7489db8a00710a7f7f8a8a4633985",
+      "finalBytes": 2720
+    },
+    {
+      "path": "server/bank_external.py",
+      "finalSha256": "851f568bf02a68b25c5f5f3491b5e1f176b62e2db423342e01841fb0186cbeec",
+      "finalBytes": 37207
+    },
+    {
+      "path": "tests/test_bank_external_api.py",
+      "finalSha256": "91d5d1283d6717af4af5d9c3c87c112cedfd8651816b08bfff2bf19faa9a9271",
+      "finalBytes": 21287
+    },
+    {
+      "path": "resources/bank-external-api-20261112/openapi.json",
+      "finalSha256": "d526409bb58b48723ae11a97ba8257ae9bf306571aada50e9c973015c03a8512",
+      "finalBytes": 33331
+    },
+    {
+      "path": "resources/bank-external-api-20261112/README.md",
+      "finalSha256": "11ab0fc9bdfc2ae63594069f85a78fc17078ed66f73e7c281796a3140bedf6b9",
+      "finalBytes": 7077
+    },
+    {
+      "path": "resources/bank-external-api-20261112/examples.json",
+      "finalSha256": "40e18ba2a5834d76c3857ea6bbc1dcdfbad95f243f40b991e33f5f87fe175b5c",
+      "finalBytes": 2503
+    },
+    {
+      "path": "resources/bank-external-api-20261112/client.py",
+      "finalSha256": "7a7b3b3c21e1b1520ffb049e0754310e9681b18c8da88762e46489a53f323af9",
+      "finalBytes": 3011
+    },
+    {
+      "path": "tools/external_bank_user_context_delivery.py",
+      "finalSha256": "f180b6f50307450a6582e9065ee7e4bacb255cefbbe33d4a0ec6fa2d43f59f53",
+      "finalBytes": 20287
+    },
+    {
+      "path": "server/手机银行用户身份接口修正-20261112.md",
+      "finalSha256": "cd58cb6a5efa9ee831fe1593ad5646708fce081efd1452ea3fa6ea4adae23192",
+      "finalBytes": 9637
+    },
+    {
+      "path": "server/交付/手机银行用户身份接口修正-20261112"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "finalSha256": "a5404f2c259a6d3528b5027469229450c2ea2bc39bdceeb3d481d62c5e3deeb5",
+      "finalBytes": 14655
+    },
+    {
+      "path": "platform/worker/uap_worker/authorization.py",
+      "finalSha256": "87f464f60ec646f15230f0b129a62015664c37872aa9f47a6ea6c01f1722a4eb",
+      "finalBytes": 2464
+    }
+  ],
+  "verificationBaseline": [
+    "Bank userId required alongside question",
+    "Same app different bank users cannot share conversation, idempotency, run or artifact",
+    "Worker resolves trusted bank subject and rechecks grants before bank calls",
+    "No UAP customer account or ID-in-question requirement",
+    "Legacy UI source and original evidence preserved",
+    "Real cloud model, tools and evidence verified separately from TEST_ONLY fixtures"
+  ],
+  "cloudScope": "Only existing UAP API/Core/Worker owned units and private integration config, side release staging and verification; preserve other services and published package definitions. Compare live service/source state before activation.",
+  "completedAt": "2026-11-12T09:18:19.443839+00:00",
+  "finalEvidence": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行用户身份接口修正-20261112\\FINAL-HANDOFF.json",
+  "cloudPublication": {
+    "status": "PASS_CLOUD_PACKAGE_FULL_READBACK",
+    "cloudZip": "/opt/yitong-uap/full/deliveries/external-bank-user-context-20261112/mobile-bank-agent-user-context-v2.0.zip",
+    "bytes": 1220240,
+    "sha256": "f10e8147c8092a568eed6a409598ea1e0110cce3feb20f2efeb243dccf097c6c",
+    "zipEntries": 66,
+    "manifestEntriesVerified": 65,
+    "credentialsIncluded": false,
+    "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行用户身份接口修正-20261112\\手机银行用户身份接口-v2.0.zip"
+  },
+  "bankingServiceAndMainUiFilesModified": false,
+  "outboundThreadMessagesSent": false,
+  "knownOpenItems": [
+    "Actual mobile-bank session wiring and trusted bank user mapping supplied by bank BFF owner",
+    "Second real bank-user authorization unavailable; two-user automated checks are TEST_ONLY",
+    "Additional structured-intent model/Schema and term-merge failures retained; specific model payload not fully localized; pinned business logic unchanged",
+    "Source revision changes remain a controlled failure, no automatic generation retry",
+    "One original-file acceptance skipped; formal Z archive unavailable"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": ".......................................................... [ 88%]\n........................................................................ [ 98%]\n..........                                                               [100%]\n=========================== short test summary info ============================\nSKIPPED [1] integration_mvp/tests/test_acceptance.py:263: 当前明确指定的原件根目录不可用；实物校验未执行\n715 passed, 1 skipped, 14 subtests passed in 50.51s\nPRODUCT_RECOMMENDATION_FINAL_/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1_PASS\n",
+  "stderr": ""
+}

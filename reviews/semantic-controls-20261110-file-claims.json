@@ -1,0 +1,472 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/semantic-controls-20261110",
+  "state": "COMPLETE",
+  "scope": "Four UAP-NORM mechanisms, platform-owned deployment and illustrated manual; no other business changes",
+  "exclusiveFiles": [
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "sha256": "d8e31e9ce0cbc55f5eaed532ffea7a41915931a62a9a4b8c6637aff8e3035008"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "sha256": "b3b843ce073e5a43fff4b657794590bc08ab7c1c465c47030fa55e4364bb7812"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "sha256": "bb772ea4185e6bcfe788e767760424cc621eb0177c006f0472a7d22ed224b826"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SnapshotStore.java",
+      "sha256": "e08289264b8b8764523de46b47955c0891d3ae71806a6a4484d9bdc21ddfde21"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ValidationViews.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/QueryContracts.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticControls.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticControlsTest.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/OntologyEngineTest.java",
+      "sha256": "76382fc943cdce69dce234d388d356ff65254eb753e7d5b14f7f1fdc60ca5787"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticIntegrationTest.java",
+      "sha256": "879be807230748ae3dc10e00c04d2222320e00f36d5868c4af9c3092b8493682"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticControlsHttpTest.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "sha256": "cdc3d2fa06c4f51a1b1d8ee1fc718e6ab75b902f7b1a6602e9a38c77f813d5bf"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "sha256": "400edba1248594e99d766a7bfed41d7c8a76a86a536bc5c34f091d63c2aa531b"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DraftService.java",
+      "sha256": "9a4205cd6a76c385937233514679fdb2d366bdac6f7a72168dd06ab7776c2180"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AnalyticsService.java",
+      "sha256": "570c87eb58723431a2d6dd23529ed465600705f99481d123d5071d2d17020b74"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "sha256": "7913f845c1ada30c2bc74fee0693f96c5a736f574961ebc4ed454925a0e0c11e"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ControlGateService.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ControlGateServiceTest.java",
+      "sha256": null
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ReasoningServiceTest.java",
+      "sha256": "f7ad997afeac204992c2b5f3f471d1b0de7fe9b9fb8beb99dd40db9aca04cfc4"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/OntologyBundleLifecycleTest.java",
+      "sha256": "3959c79d710717f2bacbade0822b5c24eb7a5430c9fde7a29f06d78cf3a99455"
+    },
+    {
+      "path": "platform/contracts/OntologyBundle.schema.json",
+      "sha256": "a63b27a72c6545b58f5656e937ce7e2b994f8831f46637496c1b0f6aadc5d835"
+    },
+    {
+      "path": "platform/contracts/SemanticValidationPlan.schema.json",
+      "sha256": null
+    },
+    {
+      "path": "platform/contracts/ControlReceipt.schema.json",
+      "sha256": null
+    },
+    {
+      "path": "platform/contracts/generate_schemas.py",
+      "sha256": "2d4938ec1df431e41253a2bfc60215e46250f20fe7c47bb47798a9e7aa734d09"
+    },
+    {
+      "path": "platform/studio/src/OntologyBundles.tsx",
+      "sha256": "35b0a812791a9f1252093502a445a7758b5e9b1c32219405dc2d520bb8f2ed70"
+    },
+    {
+      "path": "platform/studio/src/ReasoningResult.tsx",
+      "sha256": "b6699cfc4799592cd085e7a9189b6c8e1d9f0f7d8f9c20a1724a80a11dbbd54b"
+    },
+    {
+      "path": "platform/studio/src/Semantic.tsx",
+      "sha256": "90a6ed84dff6b40ec32003bed4f624f0fadab029ee9902dd9395f51c1800ec04"
+    },
+    {
+      "path": "platform/studio/src/ControlGateResult.tsx",
+      "sha256": null
+    },
+    {
+      "path": "platform/studio/scripts/reasoning.test.cjs",
+      "sha256": "2249f10f5bfd23ee5413c0129484494b94a38167ead7e6510dd3724715318993"
+    },
+    {
+      "path": "platform/studio/scripts/semantic-controls.test.cjs",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "d4a0459870bff58214e99ab4dd7c81c743e8de8b7a9bfc87745e81332fa03a49"
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "sha256": "f22d999250e6b79550bcb2547ed42e7bd828fc68137622b71adbe41523059bde"
+    },
+    {
+      "path": "platform/docs/SEMANTIC-CONTROLS.md",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "sha256": "673d267049d2e9e63a32e4ff330b89e5c591603cacc5bfd1c43a43f44832a706"
+    },
+    {
+      "path": "platform/docs/manual-images/38-validation-gate.png",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-images/39-diagnostic-quality.png",
+      "sha256": null
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "d9d7815e3b1843e107305299ef6069d00c2a0de9d6b606a6792529d7db391955"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "39a30715462cc1bc2fe2abe321c0cdd5c9b34a453ee7b1aa9a1ca0a83e27a6a1"
+    },
+    {
+      "path": "platform/docs/history/操作手册-业务人员与平台管理员-v1.4-20261109.md",
+      "sha256": null
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "d338e0ff376874b3d009de26f208f4244d53f89e9950f76b4baf43a8e1176223"
+    },
+    {
+      "path": "tools/semantic_controls_delivery.py",
+      "sha256": null
+    },
+    {
+      "path": "tools/verify_semantic_controls.py",
+      "sha256": null
+    },
+    {
+      "path": "server/activate-semantic-controls.py",
+      "sha256": null
+    },
+    {
+      "path": "server/语义校验与质量门禁-20261110.md",
+      "sha256": null
+    },
+    {
+      "path": "platform/contracts/DomainPackage.schema.json",
+      "sha256": "609d05a1150548b58820e8ce756d86f0b5849127b2d4803133af8b4d78bd88fa"
+    },
+    {
+      "path": "platform/studio/src/formGuidance.ts",
+      "sha256": "666e942732815ab4c3ce098f3486df583604080266f43c32fb338eb83bfe4fd7"
+    },
+    {
+      "path": "platform/studio/src/contractGuides.ts",
+      "sha256": "0b42c86ba3f49b5860f68a5d0d40a379574fe766cf9348fbfc87bdefeb77ca5e"
+    },
+    {
+      "path": "docs/source-revisions/20261109-ontology-reasoning-v2.json",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/语义校验与质量门禁-20261110/FINAL-HANDOFF.json",
+      "sha256": null
+    },
+    {
+      "path": "server/交付/语义校验与质量门禁-20261110/DELIVERY-MANIFEST.json",
+      "sha256": null
+    }
+  ],
+  "createdAt": "2026-11-10T05:26:14.412091+00:00",
+  "completedAt": "2026-11-10T06:53:26.849249+00:00",
+  "release": "20261110T063140336631Z-semantic-controls-v2",
+  "finalEvidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\semantic-controls-20261110\\FINAL-HANDOFF.json",
+  "finalFiles": [
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "sha256": "fe2c45f06023f1a5708f3b952a03ce324f1d9c2489821d5869585eacbfa957ab",
+      "bytes": 17263
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "sha256": "e3c43b137ef95d15c9578262654bc41cc8a22c600b5ad2299869c4480c07aeab",
+      "bytes": 23803
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "sha256": "494b226a3bf631d14ea1121a3afad5139e9d8773c0f7c648e851df52900b2c77",
+      "bytes": 14298
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SnapshotStore.java",
+      "sha256": "b60ea882c3eb4d17575d1f882d46c74712e49a882ca7920b879bb0b5c0d7c7ff",
+      "bytes": 6591
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ValidationViews.java",
+      "sha256": "a51f41b256fd16c275970f5ec43c862d4b141a9d7ae27bbac985c45c55ec296b",
+      "bytes": 8377
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/QueryContracts.java",
+      "sha256": "31a3eed3ef8f2b9870dad55ec7d6071c819c5c06dc887ad821196d1d78a6df6b",
+      "bytes": 11721
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticControls.java",
+      "sha256": "b733310ff42c178d23d3203b266f8c3381cde25b7beeb63f7ae72d1d16aa9c44",
+      "bytes": 1615
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticControlsTest.java",
+      "sha256": "63f1c68db7b5908976ca4c47b06dbd8f7f72be68dee94d990b439e6f16210ce1",
+      "bytes": 9494
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/OntologyEngineTest.java",
+      "sha256": "f04d162c1ce8f25406865e0c328fca5824c3e0b1c3ffbd07f2b7ee86acd0d84b",
+      "bytes": 8725
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticIntegrationTest.java",
+      "sha256": "879be807230748ae3dc10e00c04d2222320e00f36d5868c4af9c3092b8493682",
+      "bytes": 13623
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticControlsHttpTest.java",
+      "sha256": "2324a9391764930c9449eca36e56884f3606e7fd18499237ef8d83a616dbd5b6",
+      "bytes": 4747
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "sha256": "525bbb93ceae531b080280ebff56ed9315cbda0e64ce47e5e8c4e9d0294c74b0",
+      "bytes": 22626
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "sha256": "585babe15e501409346dc594f7f03abe1b3e56405a3f8287926cf47b1119fdd3",
+      "bytes": 46655
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DraftService.java",
+      "sha256": "4d55378a8a579909e263b8d981022af3c6aa29cfa3c4534115d82ddade60c0d5",
+      "bytes": 10430
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AnalyticsService.java",
+      "sha256": "9032d356808b7279d3ebea21c5e5f6107e65e3da282c4182447225444c10bc8a",
+      "bytes": 29182
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "sha256": "52162c8859e9814c7f3c3cf6f511404b08ea61a66ddaf734ac93124792dd3e7d",
+      "bytes": 13790
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ControlGateService.java",
+      "sha256": "0ed3a5e55283b3ecb0a3852c860ba30bcedfdec506b017cd30b869fa7c6c5e70",
+      "bytes": 12406
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4",
+      "bytes": 52348
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ControlGateServiceTest.java",
+      "sha256": "c093c7001a69536223104d860404ab63a89fe389cfbd953647cf67d562e201cd",
+      "bytes": 5549
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ReasoningServiceTest.java",
+      "sha256": "e96462be0e119cd9194a8f7c3af4ef405dc34e3af56d78f2533cc552cc7da7e2",
+      "bytes": 9404
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/OntologyBundleLifecycleTest.java",
+      "sha256": "dfe35f85fa0315d3fe7d0f3a13b2158f0164fdbdabbb6f2615d255bbce531ab4",
+      "bytes": 7778
+    },
+    {
+      "path": "platform/contracts/OntologyBundle.schema.json",
+      "sha256": "b1490bc5f2ab9865f42c4891202f39ec99c214507df144ecad7eb0598a360b4f",
+      "bytes": 13970
+    },
+    {
+      "path": "platform/contracts/SemanticValidationPlan.schema.json",
+      "sha256": "cde9388c7ca4a47edfba1668b1cfe46ce2068e841605b009092f91fe958cdf6f",
+      "bytes": 2170
+    },
+    {
+      "path": "platform/contracts/ControlReceipt.schema.json",
+      "sha256": "52a3350ce08d052df15f9e930cca2f37c86da7ea153680295c228fd78e014357",
+      "bytes": 1458
+    },
+    {
+      "path": "platform/contracts/generate_schemas.py",
+      "sha256": "b218124bed44d62df9215cafa081205a917634018fb9714e42a08e8bda604d79",
+      "bytes": 31612
+    },
+    {
+      "path": "platform/studio/src/OntologyBundles.tsx",
+      "sha256": "7aafb6ec8d18fb230d4ed8245aea7053b5d1e74d35e66fc4e974688d917e9c1f",
+      "bytes": 17573
+    },
+    {
+      "path": "platform/studio/src/ReasoningResult.tsx",
+      "sha256": "3721d77ba3993d1f5f157d1e71994f0ea1ebe4eabd8f51760d3dab3318d012c3",
+      "bytes": 5914
+    },
+    {
+      "path": "platform/studio/src/Semantic.tsx",
+      "sha256": "48bbb8a9910963c2fa2940b703ae909351f9b2c98abc37e2a1bd8acbaa81bbac",
+      "bytes": 7181
+    },
+    {
+      "path": "platform/studio/src/ControlGateResult.tsx",
+      "sha256": "8d8fd4012680ba2041b36e1e2f40cdd86d3b8d422fde22afc0d4f33e74e2e02e",
+      "bytes": 4572
+    },
+    {
+      "path": "platform/studio/scripts/reasoning.test.cjs",
+      "sha256": "accffc479b0e5d7dbff5a8a49a51d0640d4e20292d3143ec1d268415b698f02e",
+      "bytes": 2320
+    },
+    {
+      "path": "platform/studio/scripts/semantic-controls.test.cjs",
+      "sha256": "b04a58b66ac3eec881902a4f0266d2d70032710dfe452507f69072c35b6c94f9",
+      "bytes": 2171
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "0e6b0b5514f25223eea1f694deaa29704456ca1141af0a8ca54f9a0b11efe67b",
+      "bytes": 52276
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "sha256": "dba2cdaa63e417541e4527d9f124d6b1e3b880b389cd7af29edf6494c8ccbac7",
+      "bytes": 7812
+    },
+    {
+      "path": "platform/docs/SEMANTIC-CONTROLS.md",
+      "sha256": "1c0e62653fc04a4902ba7f6544ed960b4b0f9da87802dd515975aef099db668b",
+      "bytes": 7854
+    },
+    {
+      "path": "platform/docs/manual-images/manifest.json",
+      "sha256": "44367dcf23586dbdcf0185d8de6cd52528be9590e047d84cb536f71c5e319672",
+      "bytes": 42109
+    },
+    {
+      "path": "platform/docs/manual-images/38-validation-gate.png",
+      "sha256": "7d23cfb28acf3286ad3f26c5f1fd04ae5278c11819a33ed93946b1d5b78fa81d",
+      "bytes": 54211
+    },
+    {
+      "path": "platform/docs/manual-images/39-diagnostic-quality.png",
+      "sha256": "b0da068a45f2fc8e8261eaee9832357a7106620e17237420adce1a7c652656f9",
+      "bytes": 59932
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "sha256": "5db09b876dace77c56b7c49ac9e6f91f875259656df2a9baa9c87bd3e11958f4",
+      "bytes": 1815936
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "sha256": "f29bd629e6dd3249e4c782f97794dc74aa60a9cd6b3ae527515f79d8064dd741",
+      "bytes": 611
+    },
+    {
+      "path": "platform/docs/history/操作手册-业务人员与平台管理员-v1.4-20261109.md",
+      "sha256": "d4a0459870bff58214e99ab4dd7c81c743e8de8b7a9bfc87745e81332fa03a49",
+      "bytes": 49708
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "bec782c0421eb72ec57907cd223d308ab0f563f294926b7472c1706b1d63b288",
+      "bytes": 108870
+    },
+    {
+      "path": "tools/semantic_controls_delivery.py",
+      "sha256": "b18e9d206ab71abc54e4bcb32762c2e30d438da2f557233dcca9dbb435691f6e",
+      "bytes": 7050
+    },
+    {
+      "path": "tools/verify_semantic_controls.py",
+      "sha256": "66119ae05195481fad241c07a36fc48e14f485f8b82fd8303315f109fc586c4c",
+      "bytes": 10524
+    },
+    {
+      "path": "server/activate-semantic-controls.py",
+      "sha256": "b86cbebd69f5bcba97a52b7b231b702baac293fecdcc94a87883603b20052547",
+      "bytes": 8036
+    },
+    {
+      "path": "server/语义校验与质量门禁-20261110.md",
+      "sha256": "16e7970088d4fe406b82e4a95c3ea581e199c1664219f2a17632eab107e0bff5",
+      "bytes": 9529
+    },
+    {
+      "path": "platform/contracts/DomainPackage.schema.json",
+      "sha256": "6252c86530d5a1f7324fe0e531e4a85b57e843f552fdf13ce741071f9c1f4194",
+      "bytes": 83344
+    },
+    {
+      "path": "platform/studio/src/formGuidance.ts",
+      "sha256": "666e942732815ab4c3ce098f3486df583604080266f43c32fb338eb83bfe4fd7",
+      "bytes": 26729
+    },
+    {
+      "path": "platform/studio/src/contractGuides.ts",
+      "sha256": "28b5154adfb68067020aa6a43c872a03b9341e35fd90f47950f5bc2052437355",
+      "bytes": 13945
+    },
+    {
+      "path": "docs/source-revisions/20261109-ontology-reasoning-v2.json",
+      "sha256": "d338e0ff376874b3d009de26f208f4244d53f89e9950f76b4baf43a8e1176223",
+      "bytes": 102460
+    },
+    {
+      "path": "server/交付/语义校验与质量门禁-20261110/FINAL-HANDOFF.json",
+      "sha256": "cdb9d1e0924f4bab2327539448ac125a7e082a152f0128f22f9ac23740c4819a",
+      "bytes": 7280
+    },
+    {
+      "path": "server/交付/语义校验与质量门禁-20261110/DELIVERY-MANIFEST.json",
+      "sha256": "c7d857b06f23306d6e981460b4e366d5b21b10fb39647eb84835f07d144f84cc",
+      "bytes": 20940
+    }
+  ]
+}

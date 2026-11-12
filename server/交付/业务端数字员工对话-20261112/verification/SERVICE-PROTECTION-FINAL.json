@@ -1,0 +1,11 @@
+{
+  "status": "PASS_PROTECTED_SERVICES_WITH_INDEPENDENT_VERSION_UPDATE_RECORDED",
+  "nonUapContainersUnchanged": 55,
+  "businessGatewayConfigsUnchanged": 5,
+  "workerSemanticTemporalAndProductStudioPidsUnchanged": true,
+  "bankCredentialUnchanged": true,
+  "bankDomainAssetsUnchanged": true,
+  "bankPackageVersion": "1.2.1",
+  "concurrentPackageUpdatePreserved": true,
+  "newPorts": 0
+}

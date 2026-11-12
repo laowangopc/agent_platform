@@ -1,0 +1,52 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/github-publication-20261112",
+  "state": "ACTIVE",
+  "createdAt": "2026-11-12T11:30:04.762332+00:00",
+  "scope": "User requested complete project GitHub upload including operation manual and all project documentation. Reuse existing private laowangopc/agent_platform and preserve main history. Read source and active claims without editing their files; include no runtime secrets, installed dependencies or local databases.",
+  "exclusiveFiles": [
+    {
+      "path": ".gitignore",
+      "sha256": "0eab1e0c9f10af91d7e4a31c37918efb76490c221c9341873bc38ce080654589"
+    },
+    {
+      "path": "GITHUB-EXPORT.json",
+      "sha256": null
+    },
+    {
+      "path": "docs/github-publication-20261112.md",
+      "sha256": null
+    },
+    {
+      "path": "reviews/github-publication-20261112-file-claims.json",
+      "sha256": null
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": null
+    }
+  ],
+  "readOnlyOtherActiveClaims": [
+    {
+      "file": "bank-session-stability-20261112-file-claims.json",
+      "owner": "side-01a1cd6a-d1f7-7252-ba06-9a108c9d8717/bank-session-stability",
+      "files": [
+        "platform/worker/uap_worker/harness/graph.py",
+        "platform/worker/uap_worker/recommendation_response.py",
+        "platform/worker/tests/test_recommendation_response.py",
+        "server/bank_external.py",
+        "tests/test_bank_external_api.py",
+        "resources/bank-external-api-20261112/openapi.json",
+        "tools/bank_session_stability_delivery.py",
+        "server/手机银行会话稳定性修复-20261112.md",
+        "server/交付/手机银行会话稳定性修复-20261112"
+      ]
+    }
+  ],
+  "testBaseline": [
+    "Remote remains private and preserves existing main commit ancestry",
+    "All source modules, reusable assets and user operation documents included unless restricted by secret/data boundary; exact exclusions recorded",
+    "Manual text/44 referenced screenshot hashes/PDF validated",
+    "Scan actual Git staged blobs and archive members, never print secret values",
+    "Remote tree and fetched Git blobs agree with committed source snapshot"
+  ]
+}

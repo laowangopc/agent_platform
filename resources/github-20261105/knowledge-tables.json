@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "uap-local-design-knowledge/v1",
+  "retrieval": "local deterministic CSV search; not an embedding service",
+  "tables": [
+    {
+      "name": "charts",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/charts.csv",
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a",
+      "bytes": 23365,
+      "rows": 25
+    },
+    {
+      "name": "colors",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/colors.csv",
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c",
+      "bytes": 37940,
+      "rows": 192
+    },
+    {
+      "name": "landing",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/landing.csv",
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+      "bytes": 25449,
+      "rows": 34
+    },
+    {
+      "name": "products",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/products.csv",
+      "sha256": "5756125e2b0e0d2360926f175d0975c8cd846c7589e5e2ce02631ff645e66361",
+      "bytes": 76959,
+      "rows": 192
+    },
+    {
+      "name": "styles",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/styles.csv",
+      "sha256": "a6b37e5925d20b4c4b885a8a24aead64e1fcc779c3f0be91cfbe350de5628953",
+      "bytes": 150036,
+      "rows": 88
+    },
+    {
+      "name": "typography",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/typography.csv",
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+      "bytes": 49997,
+      "rows": 74
+    },
+    {
+      "name": "ui-reasoning",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ui-reasoning.csv",
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a",
+      "bytes": 77360,
+      "rows": 192
+    },
+    {
+      "name": "ux-guidelines",
+      "file": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ux-guidelines.csv",
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5",
+      "bytes": 27516,
+      "rows": 119
+    }
+  ]
+}

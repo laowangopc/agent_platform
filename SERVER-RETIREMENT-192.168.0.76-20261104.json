@@ -1,0 +1,59 @@
+{
+  "recordedAt": "2026-11-04T11:38:02.031870+08:00",
+  "host": "192.168.0.76",
+  "port": 8443,
+  "status": "REMOVED_AND_VERIFIED",
+  "userInstruction": "停止8443端口部署的服务，并删除部署包",
+  "removedRoot": "/opt/yitong-uap",
+  "removedRootExists": false,
+  "stoppedAndUnregisteredServices": [
+    "yitong-agent-api.service",
+    "yitong-agent-gateway.service",
+    "yitong-bank@small-loan.service",
+    "yitong-bank@bank-acceptance.service"
+  ],
+  "unitStateVerified": "not-found / inactive / MainPID=0",
+  "externalPort8443": "CONNECTION_REFUSED",
+  "removedDeploymentLogicalBytes": 320690541,
+  "removedDeploymentAllocatedFileBytes": 332361728,
+  "retainedPortsReachable": [
+    22,
+    8088,
+    8089,
+    8788
+  ],
+  "retainedServices": {
+    "yitong-acceptance-coldstart.service": {
+      "LoadState": "loaded",
+      "SubState": "running",
+      "WorkingDirectory": "/opt/yitong-acceptance-coldstart/current",
+      "MainPID": "7582",
+      "FragmentPath": "/etc/systemd/system/yitong-acceptance-coldstart.service",
+      "UnitFileState": "enabled",
+      "ActiveState": "active"
+    },
+    "yitong-product-studio.service": {
+      "LoadState": "loaded",
+      "SubState": "running",
+      "WorkingDirectory": "/app/product-studio/current",
+      "MainPID": "26270",
+      "FragmentPath": "/etc/systemd/system/yitong-product-studio.service",
+      "UnitFileState": "enabled",
+      "ActiveState": "active"
+    }
+  },
+  "otherServicesFullBusinessAcceptance": "NOT_PERFORMED",
+  "independentColdstartServiceHadRestartActivity": true,
+  "independentColdstartServiceRestartInitiator": "NOT_ESTABLISHED",
+  "thisTaskStoppedOrRestartedIndependentColdstartService": false,
+  "backupContainsPrivateConfiguration": true,
+  "backupLocation": "D:/CodexRuntime/yitong-uap-retirement-20261104/retired-8443.tar.gz",
+  "backupVerifiedMembers": 5916,
+  "backupSha256": "b589e77a941108e9556009cbaf0a041783295de81cf12d70997121d5152ac445",
+  "evidence": "D:/CodexRuntime/yitong-uap-retirement-20261104/manifest.json",
+  "report": "D:/CodexRuntime/yitong-uap-retirement-20261104/下线回执.md",
+  "archiveTarget": "Z:/屹通/项目/通用智能体平台/20261104-192.168.0.76-8443下线",
+  "archiveStatus": "PENDING_NETWORK_SHARE_UNAVAILABLE",
+  "otherServerTargetsModified": false,
+  "redeploymentRequiresNewUserAuthorization": true
+}

@@ -1,0 +1,69 @@
+ROUTE GET /platform/
+ROUTE GET /platform/assets/index-B7mnIjLI.js
+ROUTE GET /platform/assets/index-qOFozk77.css
+ROUTE GET /platform/config.json
+ROUTE GET /platform/form-defaults.json
+ROUTE GET /platform/favicon.svg
+ROUTE GET /identity/realms/uap/.well-known/openid-configuration
+ROUTE GET /identity/realms/uap/protocol/openid-connect/auth
+ROUTE GET /identity/resources/ujnx5/common/keycloak/vendor/patternfly-v4/patternfly.min.css
+ROUTE GET /identity/resources/ujnx5/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css
+ROUTE GET /identity/resources/ujnx5/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css
+ROUTE GET /identity/resources/ujnx5/common/keycloak/lib/pficon/pficon.css
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/css/uap-login-r2.css
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/css/login-recovery-v1.css
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/css/login-controls-v1.css
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/js/menu-button-links.js
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/js/passwordVisibility.js
+ROUTE GET /identity/resources/ujnx5/login/uap-unified-v1/js/authChecker.js
+ROUTE GET /identity/resources/ujnx5/common/keycloak/vendor/patternfly-v3/fonts/fontawesome-webfont.woff2
+ROUTE POST /identity/realms/uap/login-actions/authenticate
+ROUTE GET /platform/assets/index-B11FKjDu.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\index-B11FKjDu.js
+ROUTE GET /platform/assets/index-qOFozk77.css
+ROUTE GET /platform/config.json
+ROUTE GET /platform/form-defaults.json
+ROUTE GET /platform/favicon.svg
+ROUTE GET /identity/realms/uap/.well-known/openid-configuration
+ROUTE GET /platform/favicon.svg
+ROUTE POST /identity/realms/uap/protocol/openid-connect/token
+ROUTE GET /platform/api/me
+ROUTE GET /platform/favicon.svg
+ROUTE GET /platform/api/data/packages
+ROUTE GET /platform/api/data/runs
+ROUTE GET /platform/api/data/business-apps
+ROUTE GET /platform/assets/BusinessPortal-CmOy-lVX.js
+ROUTE GET /platform/assets/reportDocument-DRVmhyiP.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\BusinessPortal-CmOy-lVX.js
+ROUTE GET /platform/assets/ExecutionEvidence-WBc7tHC9.js
+ROUTE GET /platform/assets/index-HskhnJ56.js
+ROUTE GET /platform/assets/BusinessForm-x0sl4kFl.js
+ROUTE GET /platform/assets/HarnessSessions-zUQvhQFQ.js
+ROUTE GET /platform/assets/PageSections-DFdko6kb.js
+ROUTE GET /platform/assets/PlayCircleOutlined-D-ldxRV3.js
+ROUTE GET /platform/assets/Timeline-CYvHmBfI.js
+ROUTE GET /platform/assets/Objects-q_PTfyUj.js
+ROUTE GET /platform/assets/index-BdCWZkd3.js
+ROUTE GET /platform/assets/index-MGIyQWvA.js
+ROUTE GET /platform/assets/EditOutlined-BsgGX6S2.js
+ROUTE GET /platform/assets/pageRuntime-CN6pEsUc.js
+ROUTE GET /platform/assets/PageStatistic-CKeZSPIH.js
+ROUTE GET /platform/assets/index-C3QCLI7w.js
+ROUTE GET /platform/assets/ChangeRequests-lwrCAmuZ.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\ExecutionEvidence-WBc7tHC9.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\BusinessForm-x0sl4kFl.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\index-HskhnJ56.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\HarnessSessions-zUQvhQFQ.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\PageSections-DFdko6kb.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\PlayCircleOutlined-D-ldxRV3.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\Timeline-CYvHmBfI.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\Objects-q_PTfyUj.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\index-BdCWZkd3.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\index-MGIyQWvA.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\EditOutlined-BsgGX6S2.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\PageStatistic-CKeZSPIH.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\index-C3QCLI7w.js
+MISSING E:\屹通\项目\通用智能体平台\platform\studio\dist\assets\ChangeRequests-lwrCAmuZ.js
+ROUTE GET /platform/api/data/business-apps
+ROUTE GET /platform/api/harness/sessions
+{"status":"FAIL","classification":"TEST_ONLY_UI_FIXTURES_ON_CANDIDATE_SOURCE_WITH_REAL_CLOUD_LOGIN","modelCalls":0,"bankCalls":0,"checks":[],"errors":[],"failure":"locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.agent-launch-card') to be visible\u001b[22m\n\n    at D:\\CodexRuntime\\yitong-universal-agent-platform\\business-agent-chat-20261112\\ui-fixture-v3.mjs:35:195"}

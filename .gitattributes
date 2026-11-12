@@ -1,0 +1,16 @@
+# Keep original source bytes so exported SHA256 manifests remain reproducible.
+* -text
+
+# These are downloadable document/media originals, not line-oriented diffs.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.jar binary
+*.docx binary
+*.pptx binary
+*.xlsx binary

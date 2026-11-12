@@ -1,0 +1,188 @@
+{
+  "createdAt": "2026-11-12T10:25:32.084555+00:00",
+  "credentialsIncluded": false,
+  "sourceAuthorizationPackageDuplicated": false,
+  "historicalLargeArtifactDuplicated": false,
+  "files": [
+    {
+      "path": "FINAL-HANDOFF.json",
+      "bytes": 7776,
+      "sha256": "4127a08400ececb677292456ad2640f38a02288d64744cda5c917f123896054d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7418,
+      "sha256": "13738e4dd09a6094c5dfb0cb62da68391581642174d053ae04224c7e0191544a"
+    },
+    {
+      "path": "api/README.md",
+      "bytes": 7441,
+      "sha256": "79d10f012a78e78e6ca4f31573d6323e76704a2c2e302358a74557fe659e0aa6"
+    },
+    {
+      "path": "api/client.py",
+      "bytes": 3011,
+      "sha256": "7a7b3b3c21e1b1520ffb049e0754310e9681b18c8da88762e46489a53f323af9"
+    },
+    {
+      "path": "api/customer-scope.json",
+      "bytes": 1580,
+      "sha256": "66bc0dfa97732050c8792e6bd7dc88fc00a53995f8f242adf7c75a2f972a3aa6"
+    },
+    {
+      "path": "api/examples.json",
+      "bytes": 2503,
+      "sha256": "40e18ba2a5834d76c3857ea6bbc1dcdfbad95f243f40b991e33f5f87fe175b5c"
+    },
+    {
+      "path": "api/openapi.json",
+      "bytes": 33331,
+      "sha256": "d526409bb58b48723ae11a97ba8257ae9bf306571aada50e9c973015c03a8512"
+    },
+    {
+      "path": "certs/124.221.210.78-product-ca.pem",
+      "bytes": 1196,
+      "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6"
+    },
+    {
+      "path": "history/original-evidence-receipt.json",
+      "bytes": 294,
+      "sha256": "043c26d056ccba9bd143532f838897e07adb477b2f60086142177bf9bd5716af"
+    },
+    {
+      "path": "real-runs/be9d8a82-d36c-4ee0-a2d1-c9b512538680/download-receipt.json",
+      "bytes": 325,
+      "sha256": "424bb9d35bdf965202d8f2bfa6751fe2bcdeefe9dad7fa1810975d9296e76ac0"
+    },
+    {
+      "path": "real-runs/be9d8a82-d36c-4ee0-a2d1-c9b512538680/evidence.json",
+      "bytes": 5620679,
+      "sha256": "62ee2309d34ae105562bb132b0a9822c667bb14e29375181c2dc5a4bb313b881"
+    },
+    {
+      "path": "real-runs/cust-wealth-current.json",
+      "bytes": 3245,
+      "sha256": "adbde167c6accfaae48c3c9e384a478804cfe61622cd73816c47e995d1d43140"
+    },
+    {
+      "path": "real-runs/cust-wealth-initial.json",
+      "bytes": 1042,
+      "sha256": "6fabfa2c53e0508d0d54179d6fde609e97880ac7bc0c9e2d4b00559a9878a43b"
+    },
+    {
+      "path": "real-runs/cust-wealth-repeat-original.json",
+      "bytes": 3245,
+      "sha256": "adbde167c6accfaae48c3c9e384a478804cfe61622cd73816c47e995d1d43140"
+    },
+    {
+      "path": "real-runs/cust-wealth-request.json",
+      "bytes": 263,
+      "sha256": "851fd12b2eb8e567c648cbf1d86ac5523c687907bb46a78d6153822b2a382ca9"
+    },
+    {
+      "path": "real-runs/p1-wealth-current.json",
+      "bytes": 1170,
+      "sha256": "60bdd0478618b9eed4dd6fdd038e7a30649ae9d0b190d3d6197e4737b5523de8"
+    },
+    {
+      "path": "real-runs/p1-wealth-initial.json",
+      "bytes": 1006,
+      "sha256": "93746e6683056841329597738e590352ceefb230fe87666335d084db681a75d2"
+    },
+    {
+      "path": "real-runs/p1-wealth-repeat-original.json",
+      "bytes": 1170,
+      "sha256": "60bdd0478618b9eed4dd6fdd038e7a30649ae9d0b190d3d6197e4737b5523de8"
+    },
+    {
+      "path": "real-runs/p1-wealth-request.json",
+      "bytes": 245,
+      "sha256": "bab115a5f2f5fdb9467a73ef1836276374b4083efca30787f2bf4aea09d4594d"
+    },
+    {
+      "path": "source/external_bank_all_customers_delivery.py",
+      "bytes": 23435,
+      "sha256": "8cd6ee3b07df570fe24c0fee70e917899e196253048945d87209932891629806"
+    },
+    {
+      "path": "verification/ACTUAL-RUN-IDENTITY-READBACK.json",
+      "bytes": 1479,
+      "sha256": "027a046724585a4af45b2b0c9d23bd59791b3151d7907cbd80f563c0eebeecac"
+    },
+    {
+      "path": "verification/ALL-22-OWNERSHIP-ISOLATION.json",
+      "bytes": 3398,
+      "sha256": "3188579d3cf15247c9b0506bfc503de4b88af5d8c63c8548023c581c8cd34d6d"
+    },
+    {
+      "path": "verification/AUTHORIZED-INPUT.json",
+      "bytes": 1030,
+      "sha256": "9e3302c1c21bebdfbc8e7b687a3cb2e09674cd190b29b6278e3d2b981264a47b"
+    },
+    {
+      "path": "verification/BANK-READS-FAILURE.json",
+      "bytes": 661,
+      "sha256": "2136066dd645262443f25e5ccd8876457847653cef4a6bce9de0e5e623837b83"
+    },
+    {
+      "path": "verification/BASELINE-MANIFEST.json",
+      "bytes": 502,
+      "sha256": "39d1a8c4c06ce1a3df03546a3599f31e6f163cc8be9b357b89818a00b560b899"
+    },
+    {
+      "path": "verification/CLOUD-ALL-22-BANK-READS.json",
+      "bytes": 47252,
+      "sha256": "64c1105b73deaa942cbe0d56d4680e1fe340675584b9f41b4717edc1fda1ff3f"
+    },
+    {
+      "path": "verification/FINAL-CLOUD-VERIFICATION.json",
+      "bytes": 2990,
+      "sha256": "07dd80f3ec900aaff8912049acbd240c364c711a38932818d3fb9dd2795adbcd"
+    },
+    {
+      "path": "verification/HISTORICAL-RUN-READBACK.json",
+      "bytes": 3330,
+      "sha256": "ddb84d4ecea0555c95d3ca89cf62f7393068fa78009fa3285be663bf674a9352"
+    },
+    {
+      "path": "verification/HISTORY-ISOLATION-ACCEPTANCE.json",
+      "bytes": 1320,
+      "sha256": "d3f72040653e4e19636820597912dd635f6f77345e37cc998e8ae64012cede41"
+    },
+    {
+      "path": "verification/LIVE-ME.json",
+      "bytes": 575,
+      "sha256": "affe803f42ece218a9b6a4239e3bb00f5d025fb4ba38fbebdb7185ce3fb95f0f"
+    },
+    {
+      "path": "verification/LOCAL-REGRESSION.json",
+      "bytes": 557,
+      "sha256": "2a46c63290f8bf2c9bdf0dc6b6ff28780399a6693dab50eeb0d18f3cc380dd06"
+    },
+    {
+      "path": "verification/PUBLIC-ALL-22-AUTHORIZATION.json",
+      "bytes": 3842,
+      "sha256": "3876a7020ea40e640b070c7665bf00de752d2606744ddfe3e15eb47378eef642"
+    },
+    {
+      "path": "verification/REAL-RUN-ACCEPTANCE.json",
+      "bytes": 7023,
+      "sha256": "6062381253e0345c8ff7f634ef17205e37d2d0a0de88e526869ee3aa1cfb1dc1"
+    },
+    {
+      "path": "verification/RETAINED-VERIFICATION-ISSUES.json",
+      "bytes": 857,
+      "sha256": "0e12fc887ac883df2d1392f45bbae984ee8c19daaed5aad8290c92c167241813"
+    },
+    {
+      "path": "verification/SCOPE-SYNC.json",
+      "bytes": 4666,
+      "sha256": "faa8b4c2c478c9f7eb1d240d5abc46add1ec9590c25471c1f55713387a4df837"
+    },
+    {
+      "path": "verification/SERVICE-PROTECTION.json",
+      "bytes": 246,
+      "sha256": "854fced1dd3482d95d4308a0f2584a6742d6ff3a6ad75fe46f1e925174b6397f"
+    }
+  ]
+}

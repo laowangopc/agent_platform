@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "sessionId": "chat-482433361605134a7af0304aa5841b0fde9f",
+  "runIds": [
+    "b3716530-6249-4878-b5b2-f49a550f3c2a",
+    "883e1de5-f625-4826-b32b-d0227c0c242e"
+  ],
+  "classification": "READ_ORIGINAL_REAL_RUN_NO_MODEL_REPLAY",
+  "newSubmissions": 0,
+  "checks": [],
+  "errors": [],
+  "failure": "locator.waitFor: Error: strict mode violation: locator('.agent-recommendation-list') resolved to 2 elements:\n    1) <ol class=\"agent-recommendation-list\">…</ol> aka getByText('徽银理财徽安活期化净值型理财产品190001PN19000100_A评分 69（准高净值客户专属）徽安现金管理类理财产品32号PNHY240370_C评分').first()\n    2) <ol class=\"agent-recommendation-list\">…</ol> aka getByText('徽银理财徽安活期化净值型理财产品190001PN19000100_A评分 69（准高净值客户专属）徽安现金管理类理财产品32号PNHY240370_C评分').nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('.agent-recommendation-list') to be visible\u001b[22m\n\n    at D:\\CodexRuntime\\yitong-universal-agent-platform\\question-customer-identity-20261112\\final-readback.mjs:10:435"
+}

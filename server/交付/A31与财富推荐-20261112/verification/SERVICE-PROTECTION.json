@@ -1,0 +1,8 @@
+{
+  "status": "PASS_PROTECTED_SCOPE",
+  "nonUapContainersUnchanged": 55,
+  "businessGatewayConfigsUnchanged": 5,
+  "corePidUnchanged": true,
+  "credentialsUnchanged": true,
+  "profileVersion": "1.2.0"
+}

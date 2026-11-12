@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CLOUD_PACKAGE_FULL_READBACK",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/external-bank-all-customers-20261112/mobile-bank-22-customers-20261112.zip",
+  "sha256": "a458ff02b396515851b7ec596fd27b8d38fcb938f624fddd1fb26e1e259f7034",
+  "bytes": 560837,
+  "zipEntries": 37,
+  "manifestFilesVerified": 36,
+  "credentialsIncluded": false,
+  "customerScopeCount": 22,
+  "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行22客户授权同步-20261112\\手机银行22客户授权同步-20261112.zip"
+}

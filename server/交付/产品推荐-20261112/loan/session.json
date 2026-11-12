@@ -1,0 +1,18 @@
+{
+  "customerId": "P3401000002",
+  "id": "bank-a5d21738e0841fc1f7c925a82314ee424700",
+  "intent": {},
+  "mode": "loan",
+  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+  "requiredFields": [
+    "amount",
+    "term_months",
+    "purpose",
+    "guarantee",
+    "channel",
+    "stage"
+  ],
+  "state": "NEED_INPUT",
+  "revision": 1,
+  "createdAt": "2026-11-12T05:12:00.956777946Z"
+}

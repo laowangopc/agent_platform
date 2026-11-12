@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "uap-platform-followup/v1",
+  "recordedAt": "2026-11-05T12:52:23.312335+08:00",
+  "status": "DEPLOYED_VERIFIED_PENDING_SEAL",
+  "release": {
+    "release": "20261105T043142381374Z-harness-v1",
+    "source": "/opt/yitong-uap/full/releases/20261105T043142381374Z-harness-v1"
+  },
+  "entry": "https://124.221.210.78:9443/platform/",
+  "legacyApiBase": "https://124.221.210.78:9443/api/open/v1",
+  "designApiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+  "login": {
+    "username": "admin",
+    "credentialFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\full-platform-12422121078\\platform-login.json",
+    "password": "USER_SPECIFIED_RESTRICTED_CONFIGURATION_ONLY",
+    "userId": "2f11b7df-af7f-45fc-8325-116df45f9a09",
+    "existingRolesAndProjectOwnershipPreserved": true
+  },
+  "frozenArchitecture": "FRZ-UAP-20261105-001@1.0",
+  "agentVersions": [
+    {
+      "id": "product-demo-agent",
+      "version": "5",
+      "runtime": "deepseek-harness",
+      "modelRef": {
+        "id": "product-deepseek-demo",
+        "version": "2"
+      }
+    },
+    {
+      "id": "product-materials-agent",
+      "version": "3",
+      "runtime": "deepseek-harness",
+      "modelRef": {
+        "id": "product-deepseek-materials",
+        "version": "1"
+      }
+    },
+    {
+      "id": "product-requirements-agent",
+      "version": "5",
+      "runtime": "deepseek-harness",
+      "modelRef": {
+        "id": "product-deepseek-requirements",
+        "version": "2"
+      }
+    },
+    {
+      "id": "product-research-agent",
+      "version": "4",
+      "runtime": "deepseek-harness",
+      "modelRef": {
+        "id": "product-deepseek-chat",
+        "version": "1"
+      }
+    }
+  ],
+  "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+  "modelCredentialChanged": false,
+  "apiTokenChanged": false,
+  "caChanged": false,
+  "networkChanged": false,
+  "actualRuns": [
+    {
+      "case": "chat",
+      "runId": "run_e63edd105b6043ce966d5e7c11f1c1e6",
+      "agent": "product-research-agent",
+      "version": "4",
+      "modelCalls": 1,
+      "nativeSkillCount": 2
+    },
+    {
+      "case": "requirements",
+      "runId": "run_d2f5f2cc2051410aab0ceab842868d88",
+      "agent": "product-requirements-agent",
+      "version": "5",
+      "modelCalls": 1,
+      "nativeSkillCount": 3
+    },
+    {
+      "case": "demo",
+      "runId": "run_84a827ebfaf245bfb77839dc0fdc266c",
+      "agent": "product-demo-agent",
+      "version": "5",
+      "modelCalls": 1,
+      "nativeSkillCount": 3
+    },
+    {
+      "case": "docx",
+      "runId": "run_7bf74a81a348456ba23a6883344466c8",
+      "agent": "product-materials-agent",
+      "version": "3",
+      "modelCalls": 1,
+      "nativeSkillCount": 2
+    },
+    {
+      "case": "pptx",
+      "runId": "run_20c094c210dc45ce8a959a1f71a18746",
+      "agent": "product-materials-agent",
+      "version": "3",
+      "modelCalls": 1,
+      "nativeSkillCount": 2
+    },
+    {
+      "case": "chat-followup",
+      "runId": "run_a068cef319d54fb8b9c3a0a5e397ccb0",
+      "agent": "product-research-agent",
+      "version": "4",
+      "modelCalls": 1,
+      "nativeSkillCount": 2
+    }
+  ],
+  "verifiedOriginalFiles": 10,
+  "demoBrowserChecks": 13,
+  "regression": {
+    "status": "PASS",
+    "pythonWorker": 619,
+    "legacyCompatibility": 102,
+    "core": 280,
+    "studio": 76,
+    "totalPassed": 1077,
+    "subtestsPassed": 14,
+    "environmentSkipped": 1,
+    "suiteDetails": {
+      "harness-worker.xml": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "1",
+        "tests": "634",
+        "time": "45.620",
+        "timestamp": "2026-11-05T12:35:45.769558+08:00",
+        "hostname": "VM-0-3-ubuntu"
+      },
+      "followup-compatibility.xml": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "102",
+        "time": "18.903",
+        "timestamp": "2026-11-05T12:40:23.085198+08:00",
+        "hostname": "VM-0-3-ubuntu"
+      }
+    },
+    "realNativeFourModesFixture": "Actual installed Harness SDK with explicitly TEST_ONLY model transport; not vendor evidence",
+    "failedLogsRetained": "compatibility-failed-first-full.log and remote harness-checks-history; no tests weakened",
+    "dependenciesReused": "Pillow12.2.0, python-pptx1.0.2, XlsxWriter3.2.9 from owned cached wheels"
+  },
+  "protection": {
+    "status": "PASS",
+    "protectedContainers": 55,
+    "otherServiceMetadataUnchanged": true,
+    "protectedGatewayConfigurationsUnchanged": true,
+    "productStudioSourceAndServiceChanged": false,
+    "otherBusinessRegression": "NOT_RUN; actual metadata/config comparison"
+  },
+  "compatibility": {
+    "input": "agent/question/conversationId",
+    "requirementsOutput": "requirement/summary",
+    "demoOutput": "summary/files/smokeSteps",
+    "OfficeOutput": "Existing material JSON and controlled native rendering",
+    "legacyAndNewRunsPreserved": 13
+  },
+  "guide": "E:\\屹通\\项目\\通用智能体平台\\server\\平台续接-账号与旧Agent迁移-20261105.md",
+  "acceptanceFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\platform-followup-20261105\\ACCEPTANCE.json",
+  "finalHandoff": "D:\\CodexRuntime\\yitong-universal-agent-platform\\platform-followup-20261105\\FINAL-HANDOFF.json",
+  "sealReceipt": "D:\\CodexRuntime\\yitong-universal-agent-platform\\platform-followup-20261105\\RELEASE-SEAL.json",
+  "remaining": [
+    "Non-Web template input/plugin/rendering/format-specific checkers",
+    "Product Studio new plugin UI wiring by receiving owner",
+    "External embedding knowledge configuration and real-source acceptance",
+    "PostgreSQL/full disaster recovery and production capacity",
+    "Formal business acceptance",
+    "Z formal archive"
+  ],
+  "archive": {
+    "status": "PENDING_Z_UNAVAILABLE",
+    "target": "Z:/屹通/项目/通用智能体平台/20261105-平台续接"
+  },
+  "requiredUserInput": []
+}

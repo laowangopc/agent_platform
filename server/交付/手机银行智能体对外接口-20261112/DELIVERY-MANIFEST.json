@@ -1,0 +1,164 @@
+{
+  "recordedAt": "2026-11-12T08:08:57.801992+00:00",
+  "scope": "External BFF API contract, limited live run evidence and client; secrets excluded",
+  "files": [
+    {
+      "path": "contract/client.py",
+      "sha256": "922eb2a9e3ae4295c80b41cfef2d63fa8286fba7f2037cd7da1304c87bbde149",
+      "bytes": 2851
+    },
+    {
+      "path": "contract/examples.json",
+      "sha256": "bc98d16e65825088a2e6d56eff4de7c1b3290913e398b649ea99583a8213238d",
+      "bytes": 1146
+    },
+    {
+      "path": "contract/openapi.json",
+      "sha256": "6e727425a6461173e25addde11f8435ebcc479d4fa9beacb99563a2f0ac0a01f",
+      "bytes": 31386
+    },
+    {
+      "path": "contract/README.md",
+      "sha256": "bced1b02e6fc61ba9036e33f08d495175bb0637f805a99b7d1e0b00bc8c3600d",
+      "bytes": 8868
+    },
+    {
+      "path": "contract/runtime-scope-package.json",
+      "sha256": "228394063067b3a089eda586c0ffb478ed6ec34ad9d4e70c6e5f701faf8952e1",
+      "bytes": 18034
+    },
+    {
+      "path": "手机银行智能体对外接口-20261112.md",
+      "sha256": "f60f1cab24b2862ee275f3b191ee23dfb75ce20cdce564618de23140f44721cd",
+      "bytes": 8853
+    },
+    {
+      "path": "evidence/FINAL-HANDOFF.json",
+      "sha256": "e32798900f9fd3cba15d651697d99bbe47d7e01632836906e17539177891cbed",
+      "bytes": 17240
+    },
+    {
+      "path": "evidence/activation.json",
+      "sha256": "ca404d988a852b2cdd88b362f3772c5a749856dae0d93cfb708ace262cc807b3",
+      "bytes": 1908
+    },
+    {
+      "path": "evidence/SCOPE-REVISION.json",
+      "sha256": "c13a850369e10183c6d321cb933b78251fe0e81d4f6151bebefd789db731c5bb",
+      "bytes": 747
+    },
+    {
+      "path": "evidence/FINAL-PRINCIPAL-PERMISSIONS.json",
+      "sha256": "6970b45d1809ab035211adb5aebc79dea2791a91184b0e7632393779899b92ec",
+      "bytes": 345
+    },
+    {
+      "path": "evidence/SERVICE-PROTECTION.json",
+      "sha256": "758449d5df8e89a3cdff760f0582d3fdd04b9bf1be5210fbfae059ebe00e5543",
+      "bytes": 264
+    },
+    {
+      "path": "evidence/API-REGRESSION-V2.log",
+      "sha256": "78677c20c9cf3110ebac85f4af58be15b88b211b06d19ca86861b859050ea926",
+      "bytes": 102
+    },
+    {
+      "path": "evidence/LIVE-BOUNDARY-ACCEPTANCE.json",
+      "sha256": "fce2a02cc695a156decbeef6539739dcab342b030769946325bee21f9e4627b8",
+      "bytes": 1525
+    },
+    {
+      "path": "evidence/LEGACY-CALLER-CHECK.json",
+      "sha256": "bf2a2ed3c53b5c408389d6d6e201e5b87737276610e79f35c6f5d1998bf556dc",
+      "bytes": 224
+    },
+    {
+      "path": "evidence/REAL-MODEL-TOOL-ACCEPTANCE.json",
+      "sha256": "ea9d2317acdf83d96c8af49762f359602726aae265d203114702df3dc83a2d0b",
+      "bytes": 6847
+    },
+    {
+      "path": "evidence/MULTITURN-ACCEPTANCE.json",
+      "sha256": "c7f6cdb2e8a16eedf6d3648d740ad240008e42438c9ba18b6e1be7ddb4e8bc9d",
+      "bytes": 770
+    },
+    {
+      "path": "evidence/SCHEMA-LIVE-RESULTS.json",
+      "sha256": "a384bb9b146571068de2df86f140f1548b384a008dcdae4a95b2fc567c4b777a",
+      "bytes": 1745
+    },
+    {
+      "path": "evidence/FINAL-SERVICE-SOURCE.json",
+      "sha256": "14d299e67669f3744e61cd778a9af288c886e998d5241303b0aa8f2e4418cb9a",
+      "bytes": 2671
+    },
+    {
+      "path": "evidence/STORAGE-LIFECYCLE.json",
+      "sha256": "5584390114655e1023756fe61c3d95143c4ca4b9efb7fe7cee6d2aaed88012b3",
+      "bytes": 2509
+    },
+    {
+      "path": "evidence/REMOTE-STORAGE.json",
+      "sha256": "7722958d277ab95fa4c3f205efe44bc29076131164dbc6be31cdfad4e1c4adbf",
+      "bytes": 423
+    },
+    {
+      "path": "evidence/final-wealth.json",
+      "sha256": "1b1ad546011719dbbe9d517c2e8827e26a01ae17681b480d0a378baa6e8e0f44",
+      "bytes": 2819
+    },
+    {
+      "path": "evidence/final-loan.json",
+      "sha256": "17b668fee5cd86f979c1b7c3c0dca660979ccaf5ed155c3851d0be790e1a5287",
+      "bytes": 4257
+    },
+    {
+      "path": "evidence/final-need-input.json",
+      "sha256": "4bf26ea5123ceffb493dd3e978ef434de87e9d101e5271717a858f3955d71857",
+      "bytes": 2314
+    },
+    {
+      "path": "evidence/final-followup.json",
+      "sha256": "1abcf772c99df9d121fd11dd64269dbb691f8d095cabe52c3b54912c374f6480",
+      "bytes": 1070
+    },
+    {
+      "path": "evidence/final-followup-r2.json",
+      "sha256": "7578dff509e026abac5b7c060707693e8b1972b94ed2763f62ceeaaa6a4e02f6",
+      "bytes": 3270
+    },
+    {
+      "path": "evidence/loan-failure-readback-v2.json",
+      "sha256": "d12cea4c7eefad7f5645043b1058c9e5211258a14a874d6b1b41c27057bd6255",
+      "bytes": 1004
+    },
+    {
+      "path": "evidence/live-repeat-complete.sse",
+      "sha256": "ac4b44417f09ac9e70e4fcf8c12ec3f8ee4d70613c758d4158ddb46def334b7c",
+      "bytes": 6520
+    },
+    {
+      "path": "evidence/planned-wealth.json",
+      "sha256": "890576b7b993536dc0c4f90882c4fe58bc642e0408dd7b133ef7a17c5409bcfd",
+      "bytes": 471
+    },
+    {
+      "path": "evidence/planned-loan-r2.json",
+      "sha256": "08a90ff5d993461d26c662325e38742a15a4bce38b4cb048c42c603c564b581c",
+      "bytes": 674
+    },
+    {
+      "path": "evidence/original-evidence-wealth.json",
+      "sha256": "9fc457e691176aea5f2838e63d807505a3ecbc4db3be047e85e6d6b1fadf94fa",
+      "bytes": 6120597
+    },
+    {
+      "path": "evidence/original-evidence-loan.json",
+      "sha256": "17dff07fd589b2954c2a6bb4f838fa50760cd7cb4ea260f7c4bbe9d6b2d44887",
+      "bytes": 1021013
+    }
+  ],
+  "rawEvidenceClassification": "Actual platform cloud and bank scenario/public source labels retained; not production bank approval",
+  "temporaryLocalTests": "Retained because execution cleanup blocked",
+  "formalArchive": "PENDING_Z_UNAVAILABLE"
+}

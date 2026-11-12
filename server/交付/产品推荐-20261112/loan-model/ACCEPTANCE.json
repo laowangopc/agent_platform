@@ -1,0 +1,34 @@
+{
+  "status": "PASS_TECHNICAL",
+  "kind": "loan-model",
+  "runId": "c35271a7-2b0e-46a0-bf1d-a295bb6261be",
+  "runStatus": "COMPLETED",
+  "state": "RECOMMENDED",
+  "candidateCount": 5,
+  "confirmedCount": 1,
+  "unknownCount": 0,
+  "artifactId": "7a243e84-d3e9-465b-b057-2d4d7d8c6498",
+  "evidenceSha256": "9219dcf0904a981b1264a98186736e3029ff6276314ca6024e6b44686512c9c6",
+  "bytes": 1687377,
+  "modelResponses": 2,
+  "tools": [
+    "bank.recommend.prepare",
+    "semantic.shacl.validate",
+    "strategy.rank",
+    "recommendation.deliver"
+  ],
+  "shaclStatus": "PASSED",
+  "shaclFocusCount": 1,
+  "strategy": {
+    "bucket": 89,
+    "cohort": "bank-scenario-stable-subject-v1",
+    "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+    "percent": 0,
+    "selected": "baseline",
+    "strategyDigest": "3305acaa86f2843fca721116cafd6749e51c44161d90547d707845f8039236a1",
+    "strategyId": "loan-source-ranking",
+    "strategyVersion": "1.0.0"
+  },
+  "idempotentOriginalReused": true,
+  "businessApproval": false
+}

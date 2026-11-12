@@ -1,0 +1,133 @@
+{
+  "unknownEvaluations": [
+    {
+      "product_id": "PNHY210066",
+      "productName": "季季开8号“安盈”固收类净值型理财产品",
+      "gateFlags": {
+        "amountEligible": false,
+        "audienceAllowed": true,
+        "channelAllowed": true,
+        "requestConstraintsSatisfied": true,
+        "riskEligible": null,
+        "ruleSatisfied": false,
+        "saleable": true
+      },
+      "decisiveUnknownAtoms": [
+        {
+          "checkCode": null,
+          "id": "A21",
+          "name": "适用产品等级不高于客户能力",
+          "reasonCode": "FACT_MISSING_OR_STALE",
+          "requestDigest": "a1f8bda3967e2a1a9b5e3550340320589effa7aab6cd02b12ebd656356a18b4f",
+          "sourcePaths": "risk_scheme_mapping.mappings.comparable_grade;risk_assessment.grade",
+          "sources": [],
+          "truth": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "product_id": "PNHY250209_C",
+      "productName": "“安盈”悦鑫日申季赎理财产品3号",
+      "gateFlags": {
+        "amountEligible": false,
+        "audienceAllowed": true,
+        "channelAllowed": true,
+        "requestConstraintsSatisfied": true,
+        "riskEligible": null,
+        "ruleSatisfied": false,
+        "saleable": true
+      },
+      "decisiveUnknownAtoms": [
+        {
+          "checkCode": null,
+          "id": "A21",
+          "name": "适用产品等级不高于客户能力",
+          "reasonCode": "FACT_MISSING_OR_STALE",
+          "requestDigest": "a1f8bda3967e2a1a9b5e3550340320589effa7aab6cd02b12ebd656356a18b4f",
+          "sourcePaths": "risk_scheme_mapping.mappings.comparable_grade;risk_assessment.grade",
+          "sources": [],
+          "truth": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "product_id": "PNHY250351A",
+      "productName": "“安盈”稳进18个月持有期季分红1号理财产品",
+      "gateFlags": {
+        "amountEligible": false,
+        "audienceAllowed": true,
+        "channelAllowed": true,
+        "requestConstraintsSatisfied": true,
+        "riskEligible": null,
+        "ruleSatisfied": false,
+        "saleable": true
+      },
+      "decisiveUnknownAtoms": [
+        {
+          "checkCode": null,
+          "id": "A21",
+          "name": "适用产品等级不高于客户能力",
+          "reasonCode": "FACT_MISSING_OR_STALE",
+          "requestDigest": "a1f8bda3967e2a1a9b5e3550340320589effa7aab6cd02b12ebd656356a18b4f",
+          "sourcePaths": "risk_scheme_mapping.mappings.comparable_grade;risk_assessment.grade",
+          "sources": [],
+          "truth": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "product_id": "PNHY250352A",
+      "productName": "丰盈多资产最低持有1年（行业优选）理财产品",
+      "gateFlags": {
+        "amountEligible": false,
+        "audienceAllowed": true,
+        "channelAllowed": true,
+        "requestConstraintsSatisfied": true,
+        "riskEligible": null,
+        "ruleSatisfied": false,
+        "saleable": true
+      },
+      "decisiveUnknownAtoms": [
+        {
+          "checkCode": null,
+          "id": "A21",
+          "name": "适用产品等级不高于客户能力",
+          "reasonCode": "FACT_MISSING_OR_STALE",
+          "requestDigest": "a1f8bda3967e2a1a9b5e3550340320589effa7aab6cd02b12ebd656356a18b4f",
+          "sourcePaths": "risk_scheme_mapping.mappings.comparable_grade;risk_assessment.grade",
+          "sources": [],
+          "truth": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "product_id": "PNHY260318B",
+      "productName": "（长鑫专属）安盈稳健日开6号理财产品",
+      "gateFlags": {
+        "amountEligible": false,
+        "audienceAllowed": true,
+        "channelAllowed": true,
+        "requestConstraintsSatisfied": true,
+        "riskEligible": null,
+        "ruleSatisfied": false,
+        "saleable": true
+      },
+      "decisiveUnknownAtoms": [
+        {
+          "checkCode": null,
+          "id": "A21",
+          "name": "适用产品等级不高于客户能力",
+          "reasonCode": "FACT_MISSING_OR_STALE",
+          "requestDigest": "a1f8bda3967e2a1a9b5e3550340320589effa7aab6cd02b12ebd656356a18b4f",
+          "sourcePaths": "risk_scheme_mapping.mappings.comparable_grade;risk_assessment.grade",
+          "sources": [],
+          "truth": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "decisiveAtomCounts": {
+    "A21": 5
+  },
+  "unknownRequestConstraints": 0
+}

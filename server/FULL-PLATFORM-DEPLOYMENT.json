@@ -1,0 +1,88 @@
+{
+  "recordedAt": "2026-11-04T15:32:17.504819+00:00",
+  "release": "20261104T125244625660Z-full",
+  "platformUrl": "https://124.221.210.78:9443/platform/",
+  "defaultEntry": "https://124.221.210.78:9443/",
+  "apiBase": "https://124.221.210.78:9443/platform/api",
+  "legacyApiBase": "https://124.221.210.78:9443/api/open/v1",
+  "oidcIssuer": "https://124.221.210.78:9443/identity/realms/uap",
+  "caFile": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+  "caSha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+  "loginCredentialFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\full-platform-12422121078\\platform-login.json",
+  "credentialScope": {
+    "tenant": "yitong",
+    "account": "platform-owner",
+    "platformGrant": "ADMIN; bootstrap admin account; ordinary users require platform directory and project grants",
+    "accessToken": "OIDC Authorization Code + PKCE; lifespan per identity policy",
+    "productStudioToken": "Existing restricted file and expiration retained; no token value returned"
+  },
+  "acceptance": "D:\\CodexRuntime\\yitong-universal-agent-platform\\full-platform-20261104\\ACCEPTANCE.json",
+  "realModelEvidence": "D:\\CodexRuntime\\yitong-universal-agent-platform\\full-platform-20261104\\REAL-MODEL-ACCEPTANCE.json",
+  "tasks": [
+    {
+      "type": "requirements",
+      "taskId": "557fff5912da41cb391bf121294e72b030c4ed80",
+      "runId": "260a2fc8-5b19-4b33-86b7-ca9110357dde",
+      "status": "SUCCEEDED"
+    },
+    {
+      "type": "design",
+      "taskId": "548efbaf7e1ed74b93784f75b57d09a809863491",
+      "runId": "7148fefe-0dc1-45e4-ba8b-2e549d886dd9",
+      "status": "SUCCEEDED"
+    },
+    {
+      "type": "web",
+      "taskId": "5aad5004b7e1fed41cf737c67bef1745fed1e4a0",
+      "runId": "b79ab967-b640-4f3f-85be-c0f685d1fca6",
+      "status": "SUCCEEDED"
+    },
+    {
+      "type": "test",
+      "taskId": "7eca5036ef3b8984111fb608aaae2f4582d58a2e",
+      "runId": "962b5717-160c-4b66-9c5e-c3b6c6462b67",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "guide": "E:\\屹通\\项目\\通用智能体平台\\server\\完整平台上线与项目协作-20261104.md",
+  "remaining": [
+    {
+      "item": "Real Git repository / isolated worktrees / CI / PR and merge coordination",
+      "status": "NOT_IMPLEMENTED_IN_THIS_CONTROLLED_FILE_PRESET"
+    },
+    {
+      "item": "GitHub and IM event Sources",
+      "status": "NOT_ENABLED; typed authorized platform tasks are the active Source"
+    },
+    {
+      "item": "Mobile/PAD actual code and repositories",
+      "status": "TEMPLATE_TYPES_ONLY; no actual engineering delivery claimed"
+    },
+    {
+      "item": "Knowledge embeddings and full knowledge ingest/search",
+      "status": "NOT_CONFIGURED_OR_REAL_VALIDATED; pgvector and S3 deployed, no fabricated embedding fallback"
+    },
+    {
+      "item": "Company PPT templates / image-slide workflow and previous bank fact/ontology gaps",
+      "status": "REMAIN_AS_PREVIOUS_HANDOFF; legacy media and Product Studio untouched"
+    },
+    {
+      "item": "Mid-activation crash recovery / complete backup restore / load and capacity qualification",
+      "status": "NOT_RUN; terminal restart and scoped contracts passed"
+    },
+    {
+      "item": "Existing legacy API assets and new full-stack workspace catalog",
+      "status": "SEPARATE_EXISTING_STATE; previous product agents/tokens stay at original API; full workspace has its own managed model and collaboration records"
+    },
+    {
+      "item": "Formal Product Studio or bank business acceptance",
+      "status": "NOT_CLAIMED"
+    },
+    {
+      "item": "Formal Z archive",
+      "status": "PENDING_Z_NOT_MOUNTED",
+      "target": "Z:/屹通/项目/通用智能体平台/20261104-完整平台与项目协作"
+    }
+  ],
+  "secretsReturned": false
+}

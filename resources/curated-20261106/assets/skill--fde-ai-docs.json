@@ -1,0 +1,74 @@
+{
+  "kind": "skill",
+  "id": "fde-ai-docs",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "业务文档整理",
+    "description": "企业文档、规则与API契约规范",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT",
+      "HTML"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/ai-docs/SKILL.md",
+      "sha256": "68ec80a17b5b6c7aa5d329b4197d2821605f2206562313e4eb859bcbc7c9630b",
+      "upstream": null,
+      "commit": null,
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+        "evidence": [],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "instructions-only-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n# AI Docs\n\n## Purpose\n\nUse this skill as both:\n\n- an authoring standard for creating enterprise documents from goals, decisions, interviews, or a short brief; and\n- a transformation standard for restructuring, reviewing, or normalizing existing documents.\n\nProduce documents that separate human guidance, business process, decision specifications, data contracts, and verification evidence. Preserve the user's authoritative facts and business meaning; scale detail to the requested deliverable.\n\n## Choose the Operating Mode\n\nSelect the mode before writing. Read `references/authoring-modes.md`.\n\n- **Create**: Build a new document when no authoritative source document exists.\n- **Transform**: Convert existing material without silently changing its business meaning.\n- **Review**: Identify gaps, conflicts, ambiguity, and non-testable requirements; edit only when requested.\n- **Normalize**: Align multiple documents to one governed structure, terminology set, and version policy.\n\nMixed requests may use more than one mode. State the selected mode or sequence in the deliverable.\n\n## Routing First\n\nBefore authoring or editing, classify the business content:\n\n- PRD/SRS/product feature/change/acceptance criteria: use the PRD module.\n- Knowledge-base article, FAQ, operation guide, manual, or policy explanation: use the knowledge module.\n- Workflow, approval, handoff, state transition, or exception path: use the process module.\n- Permission, export, risk, state-machine, device-control, or safety boundary: use the Harness rule module.\n- Agent tool, data query, report, export, download, or backend API call: use the tool contract module.\n- Mixed document: use the route map, then split the document into modules and produce one coherent deliverable.\n\nRead `references/routing-map.md` for the decision matrix.\n\n## Standard Mix\n\n- PRD layer: structured feature specs, OpenSpec-style Given/When/Then scenarios, acceptance criteria, data dictionaries, and validation.\n- DITA-style knowledge layer: one topic answers one business question, with metadata and retrieval tests.\n- BPMN-style process specification: trigger, role, activity, gateway, exception, escalation, end state.\n- DMN-style decision specification: decision table, hit policy, reason code, audit evidence, test cases.\n- OpenAPI/JSON Schema tool layer: stable tool contracts, permissions, schemas, errors, audit, download governance.\n\nThese are authoring conventions. A Markdown process, CSV decision table, or YAML tool description is not a BPMN/DMN model, valid OpenAPI document, or deployed enforcement. Claim executable behavior only for the actual generated artifact and the checks or engine runs performed.\n\n## Workflow\n\n1. Establish the document contract.\n   - Define purpose, audience, scope, status, source of truth, and target format. Add owners, approval/effective dates, confidentiality, and version metadata when they matter; use `TBD` rather than inventing them.\n   - Separate confirmed facts, user decisions, assumptions, and unresolved questions.\n   - Ask only for information that blocks a materially correct result; otherwise use explicit `TBD` markers and proceed.\n   - Reuse available briefs, source documents, and decisions. Do not add a planning document or recurring approval round as a prerequisite to writing.\n\n2. Select the operating mode.\n   - For Create, build a content blueprint from the brief.\n   - For Transform, inventory sources and preserve traceability.\n   - For Review, define review criteria and return evidence-backed findings.\n   - For Normalize, define canonical terminology, applicability, precedence, and version rules.\n\n3. Route and segment.\n   - Use `references/routing-map.md`.\n   - If the document is mixed, create a module map before authoring.\n   - Keep formal Word/report appearance when required, but make the internal content structured.\n\n4. Author with the relevant module.\n   - PRD/SRS: read `references/prd-module.md`; use `assets/prd-templates/`.\n   - Knowledge/RAG: read `references/knowledge-module.md`; use `assets/standardization-templates/knowledge-topic-template.md`.\n   - Process: read `references/process-module.md`.\n   - Harness rules: read `references/harness-rule-module.md`; use `assets/standardization-templates/dmn-decision-table-template.csv`.\n   - Tools/API/query: read `references/tool-contract-module.md`; use `assets/standardization-templates/tool-contract-template.yaml`.\n\n5. Resolve cross-module links.\n   - Link requirements to rules, scenarios, fields, states, APIs, decisions, and evidence using stable IDs.\n   - Define precedence when policy, process, rule, and interface behavior conflict.\n   - For requirement handoffs and material transformations, read `references/traceability.md`. Map source locations and status to requirements/rules, then to scenarios and acceptance. Keep unverified assumptions visible.\n\n6. Add verification.\n   - Read `references/verification.md`.\n   - For PRD/feature Markdown, run `scripts/validate_prd.py` with the matching profile. It checks each definition and reference; use `--trace` for source hashes and declared coverage. It does not judge business meaning.\n   - For knowledge assets, create retrieval questions.\n   - For Harness rules, create positive, negative, boundary, conflict, and missing-data cases.\n   - For tool contracts, check schemas, permissions, errors, and audit fields.\n   - For standalone JSON Schemas, run `scripts/validate_schema.py` with valid and invalid fixtures when available. Validate whole OpenAPI files and real process/decision models with appropriate installed tooling; record unavailable validation as not performed.\n   - For handoff documents, use `references/reader-review.md` to test understanding without relying on the conversation. A self-review is not an independent reader test.\n\n7. Deliver.\n   - State the operating mode, modules applied, assumptions, unresolved items, validation performed, and generated files.\n   - Keep generated files UTF-8.\n   - For Word/DOCX, use an available document tool and render/inspect the result. Do not assume a skill named Documents exists; if rendering is unavailable, report that formatting remains unverified.\n\n## Assets\n\n- `assets/prd-templates/prd-template.md`\n- `assets/prd-templates/feature-template.md`\n- `assets/prd-templates/scenario-template.md`\n- `assets/prd-templates/data-dictionary-template.md`\n- `assets/prd-templates/interface-template.md`\n- `assets/standardization-templates/normalized-word-outline.md`\n- `assets/standardization-templates/knowledge-topic-template.md`\n- `assets/standardization-templates/dmn-decision-table-template.csv`\n- `assets/standardization-templates/tool-contract-template.yaml`\n- `assets/standardization-templates/traceability-template.json` (optional machine-checked provenance and coverage)\n\n## Guardrails\n\n- Do not invent company facts, policy decisions, legal thresholds, approvals, production permissions, API behavior, or source authority. Mark unknowns as `TBD`, assumption, or decision required.\n- Do not present draft assumptions as approved or effective rules.\n- Do not silently change business meaning during transformation; record material changes and unresolved conflicts.\n- Do not use Prompt text as the only safety mechanism for production Agent behavior. Specify and test the actual code, policy/decision engine, or service boundary; writing a decision table alone does not enforce it.\n- Do not force formal reports or meeting notes into PRD format unless they contain actual product requirements.\n- Do not store obsolete and active rules together without version and effective-date metadata.\n- Do not leave decisive knowledge only in screenshots, images, or complex merged tables.\n- Do not mix UI behavior, business rules, data schema, and API contracts in one paragraph; separate them.\n",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-guidance/v1",
+      "tools": []
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "PUBLISHED_GUIDANCE",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

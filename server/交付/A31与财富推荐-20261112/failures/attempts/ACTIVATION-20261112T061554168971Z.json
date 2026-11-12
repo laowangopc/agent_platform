@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nKeyError: 'UAP_BANK_CATALOG_FILE'\n"
+}

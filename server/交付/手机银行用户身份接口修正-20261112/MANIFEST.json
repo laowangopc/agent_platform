@@ -1,0 +1,333 @@
+{
+  "createdAt": "2026-11-12T09:15:27.166088+00:00",
+  "status": "LOCAL_SEALED_PENDING_CLOUD_READBACK",
+  "credentialsIncluded": false,
+  "archiveStatus": "PENDING_Z_UNAVAILABLE",
+  "files": [
+    {
+      "path": "FINAL-HANDOFF.json",
+      "bytes": 12165,
+      "sha256": "731474287e729fdd4de670455462fd6cf590b4b63f9bfcb70a337caccc898ab6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7077,
+      "sha256": "11ab0fc9bdfc2ae63594069f85a78fc17078ed66f73e7c281796a3140bedf6b9"
+    },
+    {
+      "path": "api/client.py",
+      "bytes": 3011,
+      "sha256": "7a7b3b3c21e1b1520ffb049e0754310e9681b18c8da88762e46489a53f323af9"
+    },
+    {
+      "path": "api/examples.json",
+      "bytes": 2503,
+      "sha256": "40e18ba2a5834d76c3857ea6bbc1dcdfbad95f243f40b991e33f5f87fe175b5c"
+    },
+    {
+      "path": "api/openapi.json",
+      "bytes": 33331,
+      "sha256": "d526409bb58b48723ae11a97ba8257ae9bf306571aada50e9c973015c03a8512"
+    },
+    {
+      "path": "certs/124.221.210.78-product-ca.pem",
+      "bytes": 1196,
+      "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6"
+    },
+    {
+      "path": "evidence/10f1cafe-3dda-4ef8-8e05-328c3b89bcc6/download-receipt.json",
+      "bytes": 317,
+      "sha256": "5face584f1b9fb474a18d842922d79bc73c85a4e8076c297523c998a4805949d"
+    },
+    {
+      "path": "evidence/10f1cafe-3dda-4ef8-8e05-328c3b89bcc6/evidence.json",
+      "bytes": 45980,
+      "sha256": "a1ea3d5d822852b4c386f48a044f7e1867fcb3197c22d80c245a0962e75625ea"
+    },
+    {
+      "path": "evidence/6614d064-6b4c-4079-9827-4d8922014deb/download-receipt.json",
+      "bytes": 319,
+      "sha256": "d92c76fbf6d54efafdc911b74759de19dcb23c4196286f6469b9a0cc3a52a2f1"
+    },
+    {
+      "path": "evidence/6614d064-6b4c-4079-9827-4d8922014deb/evidence.json",
+      "bytes": 6120551,
+      "sha256": "caa750ef81f1b34f747ee05cebcd57c0881750dcd63c69b594f095aca0033379"
+    },
+    {
+      "path": "evidence/7dbd8422-02cc-42e2-b0d7-0a414ef6ec98/download-receipt.json",
+      "bytes": 319,
+      "sha256": "c2638348f0e9c75562214bfc65667006d52c0659bb81efc3906c56711f644b59"
+    },
+    {
+      "path": "evidence/7dbd8422-02cc-42e2-b0d7-0a414ef6ec98/evidence.json",
+      "bytes": 1014875,
+      "sha256": "c100d8cb7e7eaf161c0228a122758183c6f93a8c99319265729fa694d654d2ef"
+    },
+    {
+      "path": "evidence/fd63705d-240b-4b26-a82e-6d09c4fe08e4/download-receipt.json",
+      "bytes": 319,
+      "sha256": "8a6f39ae0d7a895c6d3954cc1d3c8f4117901425d09279c1cc1dc1dfa6104b39"
+    },
+    {
+      "path": "evidence/fd63705d-240b-4b26-a82e-6d09c4fe08e4/evidence.json",
+      "bytes": 1014174,
+      "sha256": "cd7382c3bd97102e1075e8017fafcf7d9154bd5cc5697e21d760b395a3b6a183"
+    },
+    {
+      "path": "source/changes.patch",
+      "bytes": 132510,
+      "sha256": "e90964e74fe2418cd389b1a3e1c14817a5a35ec6563e87dee96707a2cd620ba0"
+    },
+    {
+      "path": "source/platform/core/src/main/java/io/uap/core/BankBusinessSubject.java",
+      "bytes": 2742,
+      "sha256": "dab756c1b4582da118dbd6465722c8f33bd497803c99297fc1a3df54f42ad42c"
+    },
+    {
+      "path": "source/platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 14655,
+      "sha256": "a5404f2c259a6d3528b5027469229450c2ea2bc39bdceeb3d481d62c5e3deeb5"
+    },
+    {
+      "path": "source/platform/core/src/main/java/io/uap/core/ExternalBankingController.java",
+      "bytes": 1424,
+      "sha256": "8de41cb2e7c5250643b02e0ece2ede55be4d292dc55ab09eb7f10840b9aefe77"
+    },
+    {
+      "path": "source/platform/core/src/main/java/io/uap/core/ExternalBankingService.java",
+      "bytes": 9138,
+      "sha256": "39f1e77083b574aa27a8b37efe961c97249f66fb579c4b29531aee0ee7000cee"
+    },
+    {
+      "path": "source/platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 55222,
+      "sha256": "61222b32c759f837f5b362620e932b4c6df0343a02b5ab6aedc5d6d8db408983"
+    },
+    {
+      "path": "source/platform/core/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "bytes": 7011,
+      "sha256": "6eeeeb454362d35cbd42ec60356bbae378995eb6734fc9e26609df1e4ff83762"
+    },
+    {
+      "path": "source/platform/worker/tests/test_bank_business_subject.py",
+      "bytes": 2720,
+      "sha256": "c7d7672cdb6c2c12ff63e81fadabbf2970b7489db8a00710a7f7f8a8a4633985"
+    },
+    {
+      "path": "source/platform/worker/uap_worker/authorization.py",
+      "bytes": 2464,
+      "sha256": "87f464f60ec646f15230f0b129a62015664c37872aa9f47a6ea6c01f1722a4eb"
+    },
+    {
+      "path": "source/platform/worker/uap_worker/bank_data.py",
+      "bytes": 16767,
+      "sha256": "89ddf0d25af0b5ae39f20be7cdfd77d592f36eacb83f6d207171070faee974d6"
+    },
+    {
+      "path": "source/resources/bank-external-api-20261112/README.md",
+      "bytes": 7077,
+      "sha256": "11ab0fc9bdfc2ae63594069f85a78fc17078ed66f73e7c281796a3140bedf6b9"
+    },
+    {
+      "path": "source/resources/bank-external-api-20261112/client.py",
+      "bytes": 3011,
+      "sha256": "7a7b3b3c21e1b1520ffb049e0754310e9681b18c8da88762e46489a53f323af9"
+    },
+    {
+      "path": "source/resources/bank-external-api-20261112/examples.json",
+      "bytes": 2503,
+      "sha256": "40e18ba2a5834d76c3857ea6bbc1dcdfbad95f243f40b991e33f5f87fe175b5c"
+    },
+    {
+      "path": "source/resources/bank-external-api-20261112/openapi.json",
+      "bytes": 33331,
+      "sha256": "d526409bb58b48723ae11a97ba8257ae9bf306571aada50e9c973015c03a8512"
+    },
+    {
+      "path": "source/server/bank_external.py",
+      "bytes": 37207,
+      "sha256": "851f568bf02a68b25c5f5f3491b5e1f176b62e2db423342e01841fb0186cbeec"
+    },
+    {
+      "path": "source/server/手机银行用户身份接口修正-20261112.md",
+      "bytes": 9637,
+      "sha256": "cd58cb6a5efa9ee831fe1593ad5646708fce081efd1452ea3fa6ea4adae23192"
+    },
+    {
+      "path": "source/tests/test_bank_external_api.py",
+      "bytes": 21287,
+      "sha256": "91d5d1283d6717af4af5d9c3c87c112cedfd8651816b08bfff2bf19faa9a9271"
+    },
+    {
+      "path": "source/tools/external_bank_user_context_delivery.py",
+      "bytes": 20287,
+      "sha256": "f180b6f50307450a6582e9065ee7e4bacb255cefbbe33d4a0ec6fa2d43f59f53"
+    },
+    {
+      "path": "verification/ACTIVATION.json",
+      "bytes": 3943,
+      "sha256": "2e346810d4fd758d87ca09439220ab962060d8326be8cea5994c1385c06cfdbd"
+    },
+    {
+      "path": "verification/BASELINE-MANIFEST.json",
+      "bytes": 1983,
+      "sha256": "2e9901707a05f4b384bc5f5442d3e78c66c358c07c7355dc01454810d8cad296"
+    },
+    {
+      "path": "verification/CLOUD-HTTPS-ACCEPTANCE.json",
+      "bytes": 324,
+      "sha256": "b7174c987b563d08f643a52c2dc03508bb8fe8c3c98d339c8b820c7a59a9beb9"
+    },
+    {
+      "path": "verification/CORE-REGRESSION.json",
+      "bytes": 150,
+      "sha256": "2b25c6743da3f4f7014345b4c6c9a54de9c20375eb7ca6adc156b4cb74effa38"
+    },
+    {
+      "path": "verification/FINAL-CLOUD-VERIFICATION.json",
+      "bytes": 6756,
+      "sha256": "f3a47e32610e61f58d9e81e30de61af3eb85a02ab1ceda10ba63afaafde45109"
+    },
+    {
+      "path": "verification/FINAL-RUNTIME-SOURCE-VERIFICATION.json",
+      "bytes": 1525,
+      "sha256": "3172d081e068053b5ac99965c82f56857e96847b5579245d6113506e3506896a"
+    },
+    {
+      "path": "verification/LEGACY-ORIGINAL-RUN.json",
+      "bytes": 4368,
+      "sha256": "7b850c3449c954ea6295292f2212afe963ca9d95c67f6f470c66c3df83e61430"
+    },
+    {
+      "path": "verification/LIVE-BOUNDARY-ACCEPTANCE.json",
+      "bytes": 1656,
+      "sha256": "489ca2b6778d0b850a7eb44db8e7a1711b2e3007a6e9f1d141c83690105f0a6e"
+    },
+    {
+      "path": "verification/LIVE-ME.json",
+      "bytes": 575,
+      "sha256": "affe803f42ece218a9b6a4239e3bb00f5d025fb4ba38fbebdb7185ce3fb95f0f"
+    },
+    {
+      "path": "verification/LIVE-OPENAPI.json",
+      "bytes": 33331,
+      "sha256": "d526409bb58b48723ae11a97ba8257ae9bf306571aada50e9c973015c03a8512"
+    },
+    {
+      "path": "verification/LIVE-STREAM-ACCEPTANCE.json",
+      "bytes": 256,
+      "sha256": "030d492a410ddd51f229040e69e887348c066a7d773e8640f3d1013d5976a815"
+    },
+    {
+      "path": "verification/LOCAL-REGRESSION.json",
+      "bytes": 440,
+      "sha256": "bb334e60c310a303aac7cf444afa89967a78ab6f0662c1a02072bf8a9eaf1aac"
+    },
+    {
+      "path": "verification/ORIGINAL-REQUEST-REUSED.json",
+      "bytes": 2628,
+      "sha256": "d8a3e777645e15653f5c9483128a9102b5fcc70f76ff44c99625233d80ff01e6"
+    },
+    {
+      "path": "verification/REAL-MODEL-ACCEPTANCE.json",
+      "bytes": 21338,
+      "sha256": "1b94ca366123eef70313522d7447f28bc7dad71d89c0b2b8f99e544307d49824"
+    },
+    {
+      "path": "verification/RETAINED-FAILURES.json",
+      "bytes": 1485,
+      "sha256": "0782fef0640ee596e473f8b4e2ae8c3b98337c2075ebf5c783ef3c4f4b2eb3e9"
+    },
+    {
+      "path": "verification/SEQUENTIAL-CASE-SCOPE.json",
+      "bytes": 337,
+      "sha256": "ad52f1bd286f98e969cd99eee70981a2cb6ee0c31d0920190a9bc922f7ceb90c"
+    },
+    {
+      "path": "verification/SERVICE-PROTECTION.json",
+      "bytes": 750,
+      "sha256": "e2c93cbad046e19bb901d1e5b64bde25b2ce198450274717f71116ce27de7f18"
+    },
+    {
+      "path": "verification/SOURCE-MANIFEST.json",
+      "bytes": 3611,
+      "sha256": "e0fbf2c748df2dd438c456241aa7fcbdb7cc5d926cdcd2e0afee4d6ca9b10d80"
+    },
+    {
+      "path": "verification/cases/loan-continuation.json",
+      "bytes": 4590,
+      "sha256": "a491e378ea30c1f1c6181643fbcc50bce779fa3ee8dde36cd74e70aaf8565f5d"
+    },
+    {
+      "path": "verification/cases/loan-followup.json",
+      "bytes": 724,
+      "sha256": "3395dab3fddc95ad6c82fa28ba3e835ef6eac6571b38342e81b17f1ddb7e409f"
+    },
+    {
+      "path": "verification/cases/loan-need-input.json",
+      "bytes": 3659,
+      "sha256": "adce28bfb276d925ac521f119466c820ffe588d9258612337d896d286006745a"
+    },
+    {
+      "path": "verification/cases/loan-sequential.json",
+      "bytes": 4178,
+      "sha256": "11ea0b131d45d35f5b3c114bf7fb431cfa22d5b64b5c78b23c9a74639b856699"
+    },
+    {
+      "path": "verification/cases/loan-text.json",
+      "bytes": 756,
+      "sha256": "57b5a62865c16a6d5993308ef089ac2d314908bf1a711b4ca95b2e2fbd6ced4e"
+    },
+    {
+      "path": "verification/cases/wealth-text.json",
+      "bytes": 4546,
+      "sha256": "be89edae9519f38fa6f7b24d0108bc7c195fb9c859851d9a17b74e5bb6a15e88"
+    },
+    {
+      "path": "verification/cases/wealth.json",
+      "bytes": 712,
+      "sha256": "bfaaeb30cb3e6cf9d98cf6afdbba41e71ad2c0f10b0b2bfeb1586bebadffa8d3"
+    },
+    {
+      "path": "verification/requests/attempt-loan-continuation.json",
+      "bytes": 319,
+      "sha256": "1bed01d5ac5ee97503d3d82b3a6e2ae5514156942a449b517e4ef1d3d727398b"
+    },
+    {
+      "path": "verification/requests/attempt-loan-followup.json",
+      "bytes": 703,
+      "sha256": "14d6f55de24c16a1759da47430f6a94a5b917574077dff9636cb7a0d12b033d4"
+    },
+    {
+      "path": "verification/requests/attempt-loan-need-input.json",
+      "bytes": 210,
+      "sha256": "8a73c15504d1b52e29d13ae5f1e2cf4d4414f09a427c314773bacc3f9f3b54a8"
+    },
+    {
+      "path": "verification/requests/attempt-loan-sequential.json",
+      "bytes": 249,
+      "sha256": "69bf92fe0839933a70273d0b4f66a6118dcd5d1840ed86bcc3d8b1ff11c9834a"
+    },
+    {
+      "path": "verification/requests/attempt-loan-text.json",
+      "bytes": 243,
+      "sha256": "bac2056c591044887ba2f53c8756c9d7d434775b7c2023ee80e9b6589c9a3d94"
+    },
+    {
+      "path": "verification/requests/attempt-wealth-text.json",
+      "bytes": 240,
+      "sha256": "414cc7d4abd761c78677792e081665defe8d9cf91089b32fdc863402de712832"
+    },
+    {
+      "path": "verification/requests/attempt-wealth.json",
+      "bytes": 554,
+      "sha256": "41673a906c52c9e1d1bd05641a8b016c5a2de1e933e9f9bea2bf4067f6433661"
+    },
+    {
+      "path": "接入交接.md",
+      "bytes": 9637,
+      "sha256": "cd58cb6a5efa9ee831fe1593ad5646708fce081efd1452ea3fa6ea4adae23192"
+    }
+  ]
+}

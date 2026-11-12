@@ -1,0 +1,17 @@
+{
+  "id": "my-business-demo",
+  "name": "我的业务工作台",
+  "example": "contract",
+  "operator": "经办人员",
+  "department": "业务部门",
+  "tagline": "资料核对与签前审阅",
+  "labels": {
+    "workbench": "工作台",
+    "list": "业务台账",
+    "detail": "业务详情",
+    "verify": "材料核验",
+    "report": "文档审阅",
+    "capture": "资料接收"
+  },
+  "stages": ["资料准备", "要素核对", "专业审阅", "补正", "签前定稿"]
+}

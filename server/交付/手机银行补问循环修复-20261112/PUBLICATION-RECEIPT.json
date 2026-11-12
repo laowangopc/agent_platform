@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CLOUD_ZIP_FULL_READBACK",
+  "cloudZip": "/opt/yitong-uap/full/deliveries/bank-clarification-loop-20261112/mobile-bank-clarification-fix-20261112.zip",
+  "sha256": "896783ecb4a71f764176f401af7e242a43fe38beda67749bb1977c2e096e5504",
+  "bytes": 2066495,
+  "zipEntries": 56,
+  "manifestFilesVerified": 55,
+  "credentialsIncluded": false,
+  "databasesIncluded": false,
+  "localZip": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\手机银行补问循环修复-20261112\\手机银行补问循环修复-20261112.zip"
+}

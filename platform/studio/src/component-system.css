@@ -1,0 +1,72 @@
+/* Component adapters. Layout remains owned by the existing workspace/editor modules. */
+body { color:var(--text); font-family:var(--font); }
+.mono,code,pre { font-family:var(--mono); }
+.ant-btn { font-weight:500; }
+.ant-btn:focus-visible,.ant-select-focused .ant-select-selector { outline-color:var(--accent); }
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled) { background:var(--accent); border-color:var(--accent); }
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):active { background:var(--accent-pressed); border-color:var(--accent-pressed); }
+.ant-btn-primary.ant-btn-dangerous:not(:disabled):not(.ant-btn-disabled) { background:var(--negative); border-color:var(--negative); }
+.ant-btn-primary.ant-btn-dangerous:not(:disabled):not(.ant-btn-disabled):hover { background:var(--negative-hover); border-color:var(--negative-hover); }
+.ant-btn-primary.ant-btn-dangerous:not(:disabled):not(.ant-btn-disabled):active { background:var(--negative-hover); border-color:var(--negative-hover); }
+.ant-input:focus,.ant-input-affix-wrapper-focused,.ant-input-number-focused { box-shadow:0 0 0 3px var(--focus-ring)!important; }
+.ant-input-status-error:focus,.ant-input-affix-wrapper-status-error.ant-input-affix-wrapper-focused,.ant-input-number-status-error.ant-input-number-focused { border-color:var(--negative)!important; box-shadow:0 0 0 3px var(--negative-bg)!important; }
+/* Affix inputs own their height; the inner input must not add another control height. */
+.task-navigation .nav-search.ant-input-affix-wrapper { height:var(--control-height); min-height:var(--control-height); padding:0 12px; border-color:var(--control); border-radius:var(--radius-control); }
+.task-navigation .nav-search.ant-input-affix-wrapper > input { height:auto; min-height:0; padding:0; border-radius:0!important; }
+.ant-input-affix-wrapper > .ant-input { border-radius:0!important; }
+.ant-segmented { border-radius:var(--radius-control); padding:3px; background:var(--raised); }
+.ant-segmented .ant-segmented-item { border-radius:var(--radius-compact); }
+.ant-segmented .ant-segmented-item-label { min-height:var(--control-compact); line-height:var(--control-compact); padding:0 12px; }
+.json-editor-toolbar .ant-segmented-item { font-size:13px; }
+.workspace-switch-desktop { border-radius:var(--radius-control); background:var(--raised); border-color:var(--border); }
+.workspace-switch-desktop button { min-height:var(--control-compact); border-radius:var(--radius-compact); }
+.workspace-help-button.ant-btn,.workspace-account-button.ant-btn { height:var(--control-height); }
+.workspace-help-button.ant-btn { width:var(--control-height); color:var(--muted); }
+.workspace-nav .nav-single.active,.workspace-nav .nav-group-items button.active { color:var(--accent); background:var(--active); }
+.workspace-nav .nav-group-items button { border-radius:var(--radius-control); min-height:40px; }
+/* Page-level tabs share a quiet filled state; editor steps and overview underline tabs retain their distinct jobs. */
+.page-section-nav,.asset-section-tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:0 0 14px; margin-bottom:24px; border-bottom:1px solid var(--border); }
+.page-section-nav > button,.asset-section-tabs > .ant-btn { flex:0 0 auto; min-height:var(--control-height); height:var(--control-height); padding:0 14px; border:0; border-radius:var(--radius-control); color:var(--muted); background:transparent; font-size:14px; line-height:1.5; font-weight:400; white-space:nowrap; }
+.page-section-nav > button:not(:disabled):hover,.asset-section-tabs > .ant-btn:not(:disabled):hover { background:var(--raised); color:var(--accent); }
+.page-section-nav > button[aria-selected=true],.asset-section-tabs > .ant-btn[aria-pressed=true],.page-section-nav > button[aria-selected=true]:not(:disabled):hover,.asset-section-tabs > .ant-btn[aria-pressed=true]:not(:disabled):hover { color:var(--accent); background:var(--active); font-weight:500; }
+.ant-card { border-radius:var(--radius-card); }
+.ant-card .ant-card-head { padding-inline:var(--space-component); }
+.ant-card .ant-card-body { padding:var(--space-component); }
+.ant-table-thead > tr > th { background:var(--raised)!important; color:var(--muted); }
+.ant-table-tbody > tr > td { padding-block:16px!important; }
+.ant-table-tbody > tr.ant-table-row:hover > td { background:var(--raised)!important; }
+.ant-table-small .ant-table-tbody > tr > td { padding-block:10px!important; }
+.ant-table-cell .ant-btn { height:var(--control-compact); min-height:var(--control-compact); padding:0 12px; font-size:13px; border-radius:var(--radius-compact); }
+.ant-tag { border-radius:4px; font-size:12px; line-height:20px; padding:0 7px; }
+body .ant-tag:is(.ant-tag-green,.ant-tag-success) { color:var(--positive); background:var(--positive-bg); border-color:var(--positive-border); }
+body .ant-tag:is(.ant-tag-red,.ant-tag-error) { color:var(--negative); background:var(--negative-bg); border-color:var(--negative-border); }
+body .ant-tag:is(.ant-tag-orange,.ant-tag-gold,.ant-tag-warning) { color:var(--warning); background:var(--warning-bg); border-color:var(--warning-border); }
+body .ant-tag:is(.ant-tag-blue,.ant-tag-processing) { color:var(--accent); background:var(--info-bg); border-color:var(--info-border); }
+.ant-modal-content { border-radius:var(--radius-sheet)!important; box-shadow:var(--shadow-overlay)!important; }
+.ant-modal .ant-modal-title,.ant-drawer .ant-drawer-title { font-size:20px; line-height:1.5; font-weight:600; }
+.ant-drawer .ant-drawer-header,.ant-drawer .ant-drawer-body { padding:var(--space-component); }
+.field-help-popover .ant-popover-inner { border-radius:var(--radius-card); box-shadow:var(--shadow-popover); }
+.ant-empty { margin-block:32px; }
+.ant-empty .ant-empty-description { color:var(--muted); }
+.ant-alert { border-radius:var(--radius-control); }
+.workspace-manual-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.ant-pagination .ant-pagination-item,.ant-pagination .ant-pagination-prev,.ant-pagination .ant-pagination-next { border-radius:var(--radius-compact); }
+.select-more button { min-height:var(--control-compact); padding:0 12px; border:1px solid var(--control); border-radius:var(--radius-compact); color:var(--text); background:var(--surface); }
+.select-more button:not(:disabled):hover { color:var(--accent); border-color:var(--accent); }
+.select-more button:disabled { color:var(--disabled-text); background:var(--disabled-bg); cursor:not-allowed; }
+@media(max-width:620px) {
+ .ant-btn:not(.ant-btn-sm):not(.field-help-trigger):not(.field-help-close):not(.ant-btn-icon-only),.page-section-nav > button,.asset-section-tabs > .ant-btn { min-height:var(--control-touch); }
+ .ant-input:not(textarea):not(.ant-input-sm),.ant-input-affix-wrapper:not(.ant-input-affix-wrapper-sm),.ant-input-number:not(.ant-input-number-sm),.ant-select-single:not(.ant-select-sm) { min-height:var(--control-touch); }
+ .ant-input-affix-wrapper > .ant-input { min-height:0; }
+ .ant-input-number:not(.ant-input-number-sm) .ant-input-number-input { height:42px; }
+ .workspace-help-button.ant-btn,.workspace-account-button.ant-btn { height:var(--control-touch); width:var(--control-touch); }
+ .task-navigation .nav-search.ant-input-affix-wrapper { height:var(--control-touch); }
+ .ant-table-cell .ant-btn { min-height:var(--control-touch); height:auto; }
+ .ant-card .ant-card-head { padding-inline:20px; }
+ .ant-card .ant-card-body,.ant-drawer .ant-drawer-header,.ant-drawer .ant-drawer-body { padding:20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .page-section-nav > button,.workspace-switch-desktop button,.select-more button { transition:none; }
+ .ant-input,.ant-input-affix-wrapper,.ant-input-number,.ant-select-selector,.ant-segmented-item { transition:none!important; }
+}

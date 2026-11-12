@@ -1,0 +1,40 @@
+{
+  "customerId": "P3401000002",
+  "id": "bank-341f00c426aa6dacaf57af4824d97fae53de",
+  "intent": {
+    "amount": {
+      "amount_minor": 5000000,
+      "currency": "CNY",
+      "scale": 2
+    },
+    "channel": "mobile",
+    "compares_actual_cost": false,
+    "entry": "user_initiated",
+    "external_share": false,
+    "max_term_days": 90,
+    "new_assessment_requested": false,
+    "preference": "yield",
+    "requires_redemption": false,
+    "stage": "consultation",
+    "uses_existing_lots": false,
+    "uses_fast_redemption": false,
+    "uses_professional_treatment": false
+  },
+  "lastRunId": "9f5cba3f-b008-4f60-a15a-1dd75be1666b",
+  "mode": "wealth",
+  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+  "requiredFields": [
+    "amount",
+    "purchase_stage",
+    "channel",
+    "stage",
+    "principal_requirement"
+  ],
+  "state": "NEED_INPUT",
+  "missingQuestions": [
+    "您是否接受本金随市场波动？",
+    "本次是首次购买、追加购买还是赎回？"
+  ],
+  "revision": 2,
+  "createdAt": "2026-11-12T06:24:55.814522384Z"
+}

@@ -1,0 +1,65 @@
+{
+  "ownerClaim": "external-bank-user-context-20261112-file-claims.json",
+  "source": "/opt/yitong-uap/full/releases/20261112T083628276703Z-bank-user-context-core-v1",
+  "readOnlyFiles": [
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankBusinessSubject.java",
+      "sha256": "dab756c1b4582da118dbd6465722c8f33bd497803c99297fc1a3df54f42ad42c",
+      "bytes": 2742
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingService.java",
+      "sha256": "39f1e77083b574aa27a8b37efe961c97249f66fb579c4b29531aee0ee7000cee",
+      "bytes": 9138
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingController.java",
+      "sha256": "8de41cb2e7c5250643b02e0ece2ede55be4d292dc55ab09eb7f10840b9aefe77",
+      "bytes": 1424
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "61222b32c759f837f5b362620e932b4c6df0343a02b5ab6aedc5d6d8db408983",
+      "bytes": 55222
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "sha256": "6eeeeb454362d35cbd42ec60356bbae378995eb6734fc9e26609df1e4ff83762",
+      "bytes": 7011
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_data.py",
+      "sha256": "89ddf0d25af0b5ae39f20be7cdfd77d592f36eacb83f6d207171070faee974d6",
+      "bytes": 16767
+    },
+    {
+      "path": "platform/worker/tests/test_bank_business_subject.py",
+      "sha256": "c7d7672cdb6c2c12ff63e81fadabbf2970b7489db8a00710a7f7f8a8a4633985",
+      "bytes": 2720
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "sha256": "a5404f2c259a6d3528b5027469229450c2ea2bc39bdceeb3d481d62c5e3deeb5",
+      "bytes": 14655
+    },
+    {
+      "path": "platform/worker/uap_worker/authorization.py",
+      "sha256": "87f464f60ec646f15230f0b129a62015664c37872aa9f47a6ea6c01f1722a4eb",
+      "bytes": 2464
+    }
+  ],
+  "providerCoreTests": {
+    "tests": 349,
+    "failures": 0,
+    "externalBanking": [
+      {
+        "name": "io.uap.core.ExternalBankingTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0"
+      }
+    ]
+  },
+  "providerWorkerSummary": "........................................................................ [  9%]\n........................................................................ [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 49%]\n........................................................................ [ 59%]\n..........................................................s............. [ 69%]\n........................................................................ [ 79%]\n.......................................................... [ 86%]\n........................................................................ [ 96%]\n.......................                                                  [100%]\n=========================== short test summary info ============================\nSKIPPED [1] integration_mvp/tests/test_acceptance.py:263: 当前明确指定的原件根目录不可用；实物校验未执行\n728 passed, 1 skipped, 14 subtests passed in 50.77s",
+  "originalSourceFilesEdited": false
+}

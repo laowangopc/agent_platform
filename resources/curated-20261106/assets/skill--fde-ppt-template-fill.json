@@ -1,0 +1,53 @@
+{
+  "kind": "skill",
+  "id": "fde-ppt-template-fill",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "固定底稿填充与检查",
+    "description": "固定底稿填充与检查；固定本地原件及本次受控适配。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "PPTX"
+    ],
+    "scope": [
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-authorized-local-resource",
+      "license": {
+        "scope": "tenant-internal",
+        "publicRedistribution": "NOT_GRANTED",
+        "assetsAndBrandRights": "Original owner rights retained"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "选用本次固定PPT底稿，依据实际文字清单填写replacements=[{old,new}]。只替换完整文本节点，保留母版、布局、图片及未修改部件。工具完成原生PPTX输出、全份PDF渲染和逐页图片检查。没有匹配文字时失败；不编造完成。",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "presentation.template.fill"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "fill",
+        "instructions": "固定底稿后填充并检查",
+        "completionCriteria": "原件摘要、部件对照、渲染和交付文件均可查"
+      }
+    ],
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

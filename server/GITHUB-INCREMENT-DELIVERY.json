@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "uap-github-increment-delivery/v1",
+  "status": "DEPLOYED_VERIFIED_INCREMENTAL",
+  "recordedAt": "2026-11-06T11:58:18.627335+00:00",
+  "task": "Continue GitHub resource adoption without duplicating today resources",
+  "source": {
+    "release": "20261106T114630759746Z-curated-resources-v1",
+    "source": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1"
+  },
+  "publicUrl": "https://124.221.210.78:9443/platform/",
+  "apiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+  "newRepositories": 18,
+  "newAssets": [
+    {
+      "kind": "skill",
+      "id": "ghx-tabular-validation",
+      "version": "1",
+      "sha256": "732f3a328ed8df5404e58e46baf9702616aca3cd108ee92f22956710b21bf2b6",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "TEXT"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-xlsx-report",
+      "version": "1",
+      "sha256": "fd7b9462ebf8f714df11858b2a1f65930e7ac5b055a095bce7c38b0c1071fc70",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-static-accessibility",
+      "version": "1",
+      "sha256": "dda7b7ada376b922cb5e71fb4b86c2df0c2b207bf359b0006de9d2fb83459194",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ghx-llm-evaluation-cases",
+      "version": "1",
+      "sha256": "1a33a8a3e783a066581b0eefa6b870124e96af54780be7758ba0d47f4c0b14bb",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "GUIDANCE_ONLY",
+        "executionMode": "instructions-only",
+        "formats": [
+          "TEXT"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "ghx-xlsx-ledger",
+      "version": "1",
+      "sha256": "da03f7a3028c8d5ab1ab16877f9e6f6bc03f83c212aa9f455a0ce18ba6fd5493",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "uap-controlled-resources/v1",
+        "formats": [
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "toolExecution": "NOT_RUN",
+        "checked": false
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "ghx-tabular-contract-reference",
+      "version": "1",
+      "sha256": "3b4eb066121b9a07a04971f2d2410cd0b0f3f3020192a8294905ce8af470fe3c",
+      "status": "AVAILABLE",
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "lexical-fixed-records/v1",
+        "formats": [
+          "TEXT",
+          "XLSX"
+        ],
+        "missingDependencies": [],
+        "retrievalExecuted": "NOT_RUN",
+        "checked": false
+      }
+    }
+  ],
+  "priorAssetsChanged": false,
+  "deduplication": {
+    "status": "PASS",
+    "source": "Verified pre-activation SQLite snapshot and current live SQLite, both read only",
+    "beforeAllAssetVersions": 201,
+    "afterAllAssetVersions": 208,
+    "changedOrRemovedOldVersions": [],
+    "addedResources": [
+      {
+        "kind": "skill",
+        "id": "ghx-tabular-validation",
+        "version": 1
+      },
+      {
+        "kind": "skill",
+        "id": "ghx-xlsx-report",
+        "version": 1
+      },
+      {
+        "kind": "skill",
+        "id": "ghx-static-accessibility",
+        "version": 1
+      },
+      {
+        "kind": "skill",
+        "id": "ghx-llm-evaluation-cases",
+        "version": 1
+      },
+      {
+        "kind": "design-template",
+        "id": "ghx-xlsx-ledger",
+        "version": 1
+      },
+      {
+        "kind": "knowledge",
+        "id": "ghx-tabular-contract-reference",
+        "version": 1
+      }
+    ],
+    "addedCaller": [
+      {
+        "kind": "caller",
+        "id": "github-increment-validation",
+        "version": 1
+      }
+    ],
+    "oldRowsUnchanged": true,
+    "beforeCreativeVersions": 188
+  },
+  "runtime": {
+    "imageId": "sha256:5712103daa52538427f7d6daeb49ce6a9f3fd2d4ec3c888f47551ae02b6abb1a",
+    "root": "/opt/yitong-uap/full/runtime/github-incremental-20261106-r2",
+    "baseRoot": "/opt/yitong-uap/full/runtime/curated-20261106",
+    "newToolIds": [
+      "data.table.validate",
+      "spreadsheet.report.create",
+      "web.accessibility.check"
+    ]
+  },
+  "build": {
+    "status": "PASS",
+    "workerTests": 647,
+    "workerSkipped": [
+      {
+        "class": "integration_mvp.tests.test_acceptance",
+        "name": "test_s019_designated_desktop_packages_read_only_import_exact_manifest_rules_and_versions",
+        "reason": "当前明确指定的原件根目录不可用；实物校验未执行"
+      }
+    ],
+    "subtestsPassed": 14,
+    "frontendTests": 116,
+    "typescript": "PASS",
+    "sourceFiles": 1110,
+    "artifacts": 55,
+    "core": {
+      "tests": 294,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "Owned Core download route, Worker and whole Studio; identity and unrelated business unchanged"
+  },
+  "verification": {
+    "integrationChecks": 121,
+    "layoutChecks": 24,
+    "liveResourceUI": 9,
+    "existingWorkspaces": 12,
+    "oldOriginalReadbacks": 43,
+    "offlineNewTools": 5,
+    "oldToolCompatibility": 3,
+    "newModelJobs": 2,
+    "providerCalls": 4,
+    "runCount": 8,
+    "artifacts": 64,
+    "artifactBytes": 354880
+  },
+  "runs": [
+    {
+      "name": "table-valid",
+      "runId": "run_f4060afddf2749aa870122ee2168b1f9",
+      "status": "SUCCEEDED",
+      "quality": "PASS",
+      "files": 5
+    },
+    {
+      "name": "table-invalid",
+      "runId": "run_39638263c08d4300b69754ee3bac3a8a",
+      "status": "PARTIAL",
+      "quality": "PARTIAL",
+      "files": 5
+    },
+    {
+      "name": "excel-template",
+      "runId": "run_2524bc66a9a043b6849a1d7283d2186e",
+      "status": "SUCCEEDED",
+      "quality": "PASS",
+      "files": 11
+    },
+    {
+      "name": "accessibility-valid",
+      "runId": "run_3f0ac22c5d784e0db664d8ae081d3145",
+      "status": "SUCCEEDED",
+      "quality": "PASS",
+      "files": 7
+    },
+    {
+      "name": "accessibility-invalid",
+      "runId": "run_f0a5b52d98334d60bcd4ec464a2357de",
+      "status": "PARTIAL",
+      "quality": "PARTIAL",
+      "files": 7
+    },
+    {
+      "name": "excel-model",
+      "runId": "run_cbaa1d9e582f4a56a298014759fea9bd",
+      "status": "SUCCEEDED",
+      "quality": "PASS",
+      "files": 12
+    },
+    {
+      "name": "evaluation-guidance",
+      "runId": "run_315ad63ceee64b19b24124d76d33f7bc",
+      "status": "SUCCEEDED",
+      "quality": "NOT_RUN",
+      "files": 6
+    },
+    {
+      "name": "excel-layout-correction",
+      "runId": "run_15156528c3c64be9ae353d868d938a66",
+      "status": "SUCCEEDED",
+      "quality": "PASS",
+      "files": 11
+    }
+  ],
+  "credential": {
+    "file": "D:/CodexRuntime/yitong-universal-agent-platform/private/github-increment-validation.json",
+    "permissions": [
+      "assets:read",
+      "workflows:execute",
+      "agent:chat/report"
+    ],
+    "assetIds": 6,
+    "expiresAt": "2026-11-20T11:36:14.526Z",
+    "secretPrinted": false
+  },
+  "acceptanceFiles": [
+    "PACK-VALIDATION.json",
+    "BUILD-ACCEPTANCE.json",
+    "CORE-BUILD-ACCEPTANCE.json",
+    "SMOKE-CURRENT.json",
+    "PREVIOUS-TOOL-SMOKE.json",
+    "INCREMENT-ACCEPTANCE.json",
+    "LAYOUT-CORRECTION-ACCEPTANCE.json",
+    "NON-DUPLICATE-CLOUD-ACCEPTANCE.json",
+    "LIVE-UI-ACCEPTANCE.json",
+    "ACTUAL-UI-ACCEPTANCE.json",
+    "POST-CLEANUP-ORIGINALS.json",
+    "PROTECTED-SERVICES-ACCEPTANCE.json",
+    "STRICT-TLS-ACCEPTANCE.json",
+    "RUN-EVIDENCE.json",
+    "DOWNLOAD-MANIFEST.json",
+    "STORAGE-ACCEPTANCE.json",
+    "DEPENDENCY-LOCK.json"
+  ],
+  "protected": {
+    "status": "PASS",
+    "checks": [
+      {
+        "kind": "container",
+        "name": "content-preflight-beta",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v44-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v45-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v46-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-063cbbe788ea90b7",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-9baa1c878b149ed1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "content-preflight-beta-v47-rollback-f7a0a44258b9ca25",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-avatar-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-data-rights-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-export-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-health-monitor-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "female-workbench-s0-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-analysis-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-artifact-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-collection-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-migrator-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "geo-saas-staging-web-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-maxkb-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-db-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-server-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-platform-twenty-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "opc-website-opc-website-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "prj-202608-003-wiki",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wealth-flow-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wealth-flow-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T174200",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T200000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-build-20260831T205441",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T112000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T112000-r2",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "wechat-h5-build-20260831T163300",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhi-template-showcase",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhi-wechat-h5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-network",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-us-route",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn-previous-20261011-r4",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-browser-vpn-previous-20261011-r5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-fulfillment",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-mail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-mail-prepublic-20260923",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-store",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-webmail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "weizhihub-webmail-tls",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "yitong-product-studio-gateway",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "yitong-product-studio-validator",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-full-dsh.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-full-semantic.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-api.service",
+        "unchanged": true
+      },
+      {
+        "kind": "service",
+        "name": "yitong-uap-design-browser.service",
+        "unchanged": true
+      }
+    ],
+    "ownSmokeClassification": [],
+    "protectedContainers": 55,
+    "protectedServices": 4,
+    "intentionalChanges": [
+      "owned Core download route and eager safety headers",
+      "owned Worker",
+      "whole Studio static mount",
+      "owned loopback resource tool broker"
+    ],
+    "identityRestarted": false,
+    "otherBusinessChanged": false
+  },
+  "storage": {
+    "status": "PASS",
+    "remote": {
+      "status": "PASS",
+      "paths": [
+        {
+          "path": "/opt/yitong-uap/full/runtime/github-incremental-20261106",
+          "bytes": 664630
+        },
+        {
+          "path": "/opt/yitong-uap/full/runtime/github-incremental-20261106-r2",
+          "bytes": 646156
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/data/incremental-smoke",
+          "bytes": 3285881
+        },
+        {
+          "path": "/opt/yitong-uap/full/releases/20261106T112511559244Z-curated-resources-v1",
+          "bytes": 346542199
+        },
+        {
+          "path": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1",
+          "bytes": 346562515
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T113549Z",
+          "bytes": 33566296
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T115201Z",
+          "bytes": 34893607
+        }
+      ],
+      "imageFullBytes": 1214367964,
+      "additionalImageBytes": 30063147,
+      "retainedBackups": [
+        "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T113549Z",
+        "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T115201Z"
+      ],
+      "cleanup": [
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T101632Z",
+          "bytes": 33451239,
+          "classification": "verified obsolete version backup",
+          "reason": "Two newer integrity-checked version backup snapshots retained; no active process/file reference",
+          "manifest": "/opt/yitong-uap/full/incoming/github-incremental-sources/curated-resources-before-20261106T101632Z-retired-manifest.json",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/curated-resources-before-20261106T102422Z",
+          "bytes": 33451361,
+          "classification": "verified obsolete version backup",
+          "reason": "Two newer integrity-checked version backup snapshots retained; no active process/file reference",
+          "manifest": "/opt/yitong-uap/full/incoming/github-incremental-sources/curated-resources-before-20261106T102422Z-retired-manifest.json",
+          "status": "REMOVED"
+        }
+      ],
+      "freeServerBytes": 97806147584,
+      "imageId": "sha256:5712103daa52538427f7d6daeb49ce6a9f3fd2d4ec3c888f47551ae02b6abb1a",
+      "existingCuratedBaseRetained": "/opt/yitong-uap/full/runtime/curated-20261106",
+      "globalPrune": false
+    },
+    "local": [
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-incremental-20261106",
+        "bytes": 72916889
+      },
+      {
+        "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-incremental-r2-20261106",
+        "bytes": 12926023
+      },
+      {
+        "path": "E:\\屹通\\项目\\通用智能体平台\\resources\\github-incremental-20261106",
+        "bytes": 829849
+      }
+    ],
+    "localDFreeBytes": 133406748672,
+    "zArchive": "PENDING_UNAVAILABLE",
+    "retention": "Current, necessary previous rollback and preceding curated baseline retained because referenced by runtime/rollback or today evidence; sources and manifests retained; no business or shared cache cleanup"
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\GitHub增量资源-去重与云端交接-20261106.md",
+  "unexecuted": [
+    "Remaining 13 repository candidates not installed",
+    "promptfoo CLI and evaluator model not executed",
+    "full WCAG/manual or live application accessibility not executed",
+    "arbitrary workbook editing/business acceptance not executed",
+    "Figma target and credentials remain pending from previous scope",
+    "Z archive unavailable"
+  ],
+  "cloudDelivery": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/github-incremental-20261106",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/github-incremental-20261106/3a492b25f2605cd6",
+    "package": "/opt/yitong-uap/full/shared/deliveries/github-incremental-20261106/delivery-3a492b25f2605cd6b21f3d8a7bad225e22fa53db3ebad8568d8daa3f78524076.zip",
+    "packageSha256": "3a492b25f2605cd6b21f3d8a7bad225e22fa53db3ebad8568d8daa3f78524076",
+    "packageBytes": 2492618,
+    "entries": 169,
+    "hashesVerified": 168,
+    "credentialIncluded": false,
+    "zArchive": "PENDING_UNAVAILABLE"
+  },
+  "lifecycle": {
+    "state": "COMPLETE",
+    "activeTemporaryModelRuns": 0,
+    "sourceArchiveRetained": true,
+    "noExistingBusinessChanged": true,
+    "zArchive": "PENDING_UNAVAILABLE",
+    "completedAt": "2026-11-06T11:59:57.756416+00:00"
+  }
+}

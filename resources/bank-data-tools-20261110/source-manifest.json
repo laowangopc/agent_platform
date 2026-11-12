@@ -1,0 +1,28 @@
+{
+  "mode": "Transform/Create tool contracts",
+  "recordedAt": "2026-11-10T10:00:09.654841+00:00",
+  "inputs": [
+    {
+      "path": "sources\\openapi-bank-data-1.0.0.json",
+      "bytes": 157038,
+      "sha256": "c8826895ebbc336281dfe598bb7481e14aaf850dbe5fe770c88b8ba655577f2d"
+    },
+    {
+      "path": "E:\\屹通\\demo\\澄川银行\\Chengchuan-Banking-Agent\\docs\\BANK-DATA-SERVICE.md",
+      "bytes": 18407,
+      "sha256": "b325c471d8879358f238e6b84a7e9403fa8bc23e4e7695a8531e51f7869e258c"
+    },
+    {
+      "path": "E:\\屹通\\项目\\通用智能体平台\\platform\\contracts\\CapabilitySpec.schema.json",
+      "bytes": 3670,
+      "sha256": "d86a8a30eab4af03cabcbc74e4cbec17ecf2860054465710ae040368dd12ba10"
+    }
+  ],
+  "sourceEndpoint": "http://127.0.0.1:5215/api/data/v1/openapi.json",
+  "activeVersionAtCapture": "1.0.0",
+  "notPerformed": [
+    "No credentials captured",
+    "No application or platform registration",
+    "No bank service restart or data mutation"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "owner": "01a1a0bd-4415-7493-b16d-caea146bbe2e/bank-data-integration-20261112",
+  "state": "COMPLETE",
+  "createdAt": "2026-11-12T01:42:21.330220+00:00",
+  "scope": "Bank read tool v1.1, server app auth, fixed customer P3401000002, evidence/checks, versioned ontology recommendation execution, platform-only cloud release; no bank or other service changes",
+  "exclusiveFiles": [
+    {
+      "path": "tools/bank_data_delivery.py",
+      "sha256": null,
+      "finalSha256": "df3bb85b4b9f2142666c357ffaa253c2809924377d947d7fd1e209edc65a0363",
+      "finalBytes": 4342
+    },
+    {
+      "path": "tools/verify_bank_data.py",
+      "sha256": null,
+      "finalSha256": "cd1a1c7259045d6dd1e3048427ff21c9e77670983611b59e90a6cbbdcb8a3e8a",
+      "finalBytes": 5533
+    },
+    {
+      "path": "server/activate-bank-data.py",
+      "sha256": null,
+      "finalSha256": "a4925b766a9cbd528f501d8eaab78d5069b161339d9398272105fa26d7c8251b",
+      "finalBytes": 8634
+    },
+    {
+      "path": "server/银行数据服务与推荐-接入交付-20261112.md",
+      "sha256": null,
+      "finalSha256": "eb9a097bedb985b10009a46fd28a30b92abb63a42a8782cb64a91e600dd26470",
+      "finalBytes": 14667
+    },
+    {
+      "path": "resources/bank-data-tools-20261112",
+      "sha256": null
+    },
+    {
+      "path": "resources/wealth-loan-runtime-20261112",
+      "sha256": null
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_data.py",
+      "sha256": null,
+      "finalSha256": "61f117c465e71364d3b91e4743bb2473aa0c8dc432146e29a0e3aeea1cecd1a2",
+      "finalBytes": 14637
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_recommendation.py",
+      "sha256": null,
+      "finalSha256": "73a31fcd477ddff162a9f488cd8d68dd4913557458667777255a64b75512ce74",
+      "finalBytes": 23432
+    },
+    {
+      "path": "platform/worker/uap_worker/capabilities.py",
+      "sha256": "046fcaf07d28170082fbca95ce78faa08530b12732e715ff0bf86b8d24e9b662",
+      "bytes": 34787,
+      "finalSha256": "56255a72a6135a559181e630967fa542d353b2d058ee949cc232e1f7048fc396",
+      "finalBytes": 35036
+    },
+    {
+      "path": "platform/worker/uap_worker/definitions.py",
+      "sha256": "ea1950db3442e435b9301d3ffb6cf2370560f066b87e1a3d897a2510128e5c9f",
+      "bytes": 16154,
+      "finalSha256": "9746bdb4aab383296475e9cc29f20999676f782b0c55cb53c93a35ef0eaddee4",
+      "finalBytes": 16385
+    },
+    {
+      "path": "platform/worker/tests/test_bank_data.py",
+      "sha256": null,
+      "finalSha256": "c71711c0980c3f6efcae6d4f1db82f76b7ccb28a7537f68b7ca8ebbce9e55f17",
+      "finalBytes": 12156
+    },
+    {
+      "path": "platform/worker/tests/test_bank_recommendation.py",
+      "sha256": null,
+      "finalSha256": "3c9011caf5929b18dda8588727c35377fe8737e6fa815457d452c3561cadcb92",
+      "finalBytes": 4668
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingController.java",
+      "sha256": null,
+      "finalSha256": "54ccc4de8618f8532408a717ceb55d0ce4c01577a4151098b3d2aff1f7e94a97",
+      "finalBytes": 1124
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingService.java",
+      "sha256": null,
+      "finalSha256": "c1336b4a5f335077bb7a3568037bb413fe0c6dfbd27513bdbaa9a0ec37740e59",
+      "finalBytes": 8555
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+      "sha256": null,
+      "finalSha256": "36f2ff165c490b11ddfb11fe4fbc032dd4c96b84711e796231e71d4f7d435c18",
+      "finalBytes": 2820
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4",
+      "bytes": 52348,
+      "finalSha256": "0b4646cb988aeca322204799fb90da63f46f08619de8c912bc685eb5b0665010",
+      "finalBytes": 53904
+    },
+    {
+      "path": "platform/docs/BANK-DATA-RECOMMENDATION.md",
+      "sha256": null,
+      "finalSha256": "de40b118400f5b9863f33e50db797a0d617c414ba3201b0094175f93444fb3b1",
+      "finalBytes": 9570
+    },
+    {
+      "path": "SOURCE-REVISION.json",
+      "sha256": "9141abd5a49919e8ef99975ad0fe9941f2596bd29671cb12fd258577e2c00d38",
+      "bytes": 112096,
+      "finalSha256": "cba09eeb146973cac7ab7d1618a1e663d380031ccc17883bb55605039153be69",
+      "finalBytes": 116025
+    },
+    {
+      "path": "docs/source-revisions/20261110-abox-v1.json",
+      "sha256": null,
+      "finalSha256": "9141abd5a49919e8ef99975ad0fe9941f2596bd29671cb12fd258577e2c00d38",
+      "finalBytes": 112096
+    },
+    {
+      "path": "platform/worker/uap_worker/execution.py",
+      "sha256": "2ed4a46fb79993a9ff6b4ca49a80bfec70e67090bc8f55c30a059ae6fd1a120c",
+      "bytes": 27208,
+      "finalSha256": "64bf98a01a7c88d37a01b464624245968550336f791c303402d58eeefa01ec5e",
+      "finalBytes": 29332
+    },
+    {
+      "path": "platform/worker/uap_worker/common.py",
+      "sha256": "ad1310614ae1b112edfc85d6bd2f5a52beeaebaf63198917f7935d2d15739420",
+      "bytes": 4499,
+      "finalSha256": "f9d4b1e711b08ff258dc355a3c338c2c1eb3ddf1136df47cffe26ded56896eae",
+      "finalBytes": 4733
+    },
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "sha256": "4c17263c7544f0a5d34dba3d9e7c0cc1f346259e5df5080b173262d9f74e5307",
+      "bytes": 29113,
+      "finalSha256": "0a948bb1a805ecdf9ee2764fc8d1c53577e1839276b9d667f63c41fb3135c644",
+      "finalBytes": 29379
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BankSourceBindingTest.java",
+      "sha256": null,
+      "finalSha256": "4cf39aa41d5e5c4579772d253cbe600487e451de9c46145d477de9d3c61971ad",
+      "finalBytes": 3657
+    },
+    {
+      "path": "server/交付/银行数据服务-20261112",
+      "sha256": null
+    },
+    {
+      "path": "resources/bank-data-tools-20261112-v1.2.0",
+      "sha256": null
+    }
+  ],
+  "completedAt": "2026-11-12T03:41:24.291581+00:00",
+  "delivery": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\银行数据服务-20261112\\DELIVERY-MANIFEST.json"
+}

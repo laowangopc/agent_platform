@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"workerDirectory\": \"/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1/platform/worker\", \"profileFile\": \"/opt/yitong-uap/full/shared/bank-data-private-20261112/profile.json\", \"profileKeys\": [\"tenantId\", \"subjectCustomers\", \"baseUrl\", \"credentialFile\", \"runtimeFile\", \"runtimeDigest\", \"sourceMode\", \"packageId\", \"packageVersion\", \"recommendationRuntimeFile\"], \"externalApplicationCount\": 0, \"accessHttp\": 200, \"authorizedCustomerIds\": [\"P3401000002\"], \"scopeCustomerCount\": 1, \"customerListHttp\": 200, \"visibleCustomerCount\": 1, \"visibleCustomerIds\": [\"P3401000002\"], \"privateEvidence\": \"/opt/yitong-uap/full/shared/private/bank-all-customers-20261112/source-scope-before.json\", \"authorizationRevision\": \"23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697\"}\n",
+  "stderr": ""
+}

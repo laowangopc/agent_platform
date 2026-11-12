@@ -63,10 +63,11 @@ function mvpRunDuration(value) {
 function runRows(runs) {
   return (runs||[]).map(run=>{
     const title=mvpRunTitle(run);
+    const displayTitle=standaloneWorkbench?experienceTaskLabel(run):title;
     const reference=run.clientRequestId||run.externalCorrelation?.clientRequestId||run.request?.clientRequestId;
     const mode=mvpRunMode(run);
     return `<tr>
-      <td class="run-request"><button type="button" class="linkbtn run-title" data-run="${esc(run.runId)}" title="${esc(title)}">${esc(mvpRunText(title,96))}</button>
+      <td class="run-request"><button type="button" class="linkbtn run-title" data-run="${esc(run.runId)}" title="${esc(title)}">${esc(mvpRunText(displayTitle,96))}</button>
         <div class="muted">${esc(reference?'业务请求 '+reference:mode)}${reference?' · '+esc(mode):''}</div></td>
       <td><div class="id-row"><button type="button" class="linkbtn id-inline" data-run="${esc(run.runId)}" title="${esc(run.runId)}">${esc(mvpRunShort(run.runId))}</button>${mvpRunCopy(run.runId,'复制运行编号')}</div>
         <div class="muted" title="${esc(run.taskId||'')}">任务 ${esc(mvpRunShort(run.taskId))}</div></td>
@@ -99,10 +100,10 @@ function renderRuns() {
       <button type="button" id="runs-refresh">${icons('refresh')}刷新</button></div>
     <div class="filter-row">
       <label class="search-control"><span class="sr-only">查找运行</span>${icons('search')}<input id="search" type="search" value="${esc(mvpRunsView.query)}" placeholder="要做的事、业务请求号或执行编号" autocomplete="off"></label>
-      <label class="filter-control"><span class="sr-only">执行状态</span><select id="run-status">${statuses.map(([value,label])=>`<option value="${value}" ${mvpRunsView.status===value?'selected':''}>${label}</option>`).join('')}</select></label>
+      <label class="filter-control"><span class="sr-only">执行状态</span><select id="run-status" aria-label="执行状态">${statuses.map(([value,label])=>`<option value="${value}" ${mvpRunsView.status===value?'selected':''}>${label}</option>`).join('')}</select></label>
       <button type="button" id="runs-clear" ${mvpRunsView.query||mvpRunsView.status?'':'hidden'}>清除筛选</button>
     </div>
-    ${mvpRunAdvancedFilters()}<details class="advanced-details"><summary>保留与导出</summary><button type="button" id="retention-settings">修改设置</button></details>
+    <div class="run-options">${mvpRunAdvancedFilters()}<details class="advanced-details"><summary>保留与导出</summary><button type="button" id="retention-settings">修改设置</button></details></div>
     <div id="runs-error" class="muted" role="status" hidden></div>
     <div class="table-wrap"><table class="data-table runs-table"><thead><tr><th scope="col">本次要做的事</th><th scope="col">执行编号</th><th scope="col">处理结果</th><th scope="col">过程记录</th><th scope="col" class="num">创建时间</th></tr></thead><tbody id="rows"></tbody></table></div>
     <div id="runs-empty" class="empty" hidden></div>
@@ -111,13 +112,13 @@ function renderRuns() {
   const paint=(values,serverFiltered=false)=>{
     if(current!=='runs'||selectedRun||!rows.isConnected) return;
     const query=mvpRunsView.query.trim().toLocaleLowerCase();
-    const filtered=values.filter(run=>(!mvpRunsView.status||run.status===mvpRunsView.status)&&
+    const filtered=values.filter(run=>(!mvpRunsView.attentionOnly||['FAILED','PARTIAL','UNKNOWN'].includes(run.status))&&(!mvpRunsView.status||run.status===mvpRunsView.status)&&
       (!query||serverFiltered||JSON.stringify(run).toLocaleLowerCase().includes(query)));
     rows.innerHTML=runRows(filtered);
-    counter.textContent=`${filtered.length.toLocaleString()} 次运行${query||mvpRunsView.status?' · 当前筛选':''}`;
+    counter.textContent=`${filtered.length.toLocaleString()} 次运行${mvpRunsView.attentionOnly?' · 需要查看':query||mvpRunsView.status?' · 当前筛选':''}`;
     empty.hidden=filtered.length>0;
     empty.textContent=(query||mvpRunsView.status)?'没有符合条件的运行。试试其他关键词或清除筛选。':'尚无执行记录。先配置智能体，再从“新建运行”开始。';
-    $('#runs-clear').hidden=!(query||mvpRunsView.status);
+    $('#runs-clear').hidden=!(query||mvpRunsView.status||mvpRunsView.attentionOnly);
     bindRunButtons();
   };
   const update=async()=>{
@@ -144,8 +145,8 @@ function renderRuns() {
     clearTimeout(mvpRunsView.timer);
     mvpRunsView.timer=setTimeout(update,250);
   };
-  status.onchange=()=>{mvpRunsView.status=status.value;paint(mvpRunsView.list);update()};
-  $('#runs-clear').onclick=()=>{mvpRunsView.query='';mvpRunsView.status='';mvpRunsView.filters={};document.querySelectorAll('[data-run-filter]').forEach(input=>{input.type==='checkbox'?input.checked=false:input.value='';});search.value='';status.value='';update()};
+  status.onchange=()=>{mvpRunsView.attentionOnly=false;mvpRunsView.status=status.value;paint(mvpRunsView.list);update()};
+  $('#runs-clear').onclick=()=>{mvpRunsView.query='';mvpRunsView.status='';mvpRunsView.attentionOnly=false;mvpRunsView.filters={};document.querySelectorAll('[data-run-filter]').forEach(input=>{input.type==='checkbox'?input.checked=false:input.value='';});search.value='';status.value='';update()};
   $('#runs-refresh').onclick=update;
   $('#retention-settings').onclick=mvpRetentionDialog;
   document.querySelectorAll('[data-run-filter]').forEach(input=>input.onchange=()=>{mvpRunsView.filters[input.dataset.runFilter]=input.type==='checkbox'?input.checked:input.value.trim();update();});

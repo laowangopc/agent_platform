@@ -1,0 +1,572 @@
+{
+  "revisionId": "20261105-workspace-focus-r2",
+  "recordedAt": "2026-11-05T06:09:46.989750+00:00",
+  "basedOnSourceSha256": "e10b74b2f74d00da854036ed465a325f3a39f24b6a8b9ca8ceefbf5554d18389",
+  "previousRevision": {
+    "path": "docs/source-revisions/20261105-workspace-focus-v1.json",
+    "sha256": "86be20bbdb31603c4a2e018c2cdc85bf9cd1c7b8b11f68006dd52cadd2d3338c"
+  },
+  "changes": [
+    {
+      "path": "collaboration/capability-runner.mjs",
+      "sha256": "0373244f487b0974692cd23487b8d14da9e89a24955dfedc49db3042c5fecd9a",
+      "bytes": 5855,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "collaboration/controlled-capabilities.mjs",
+      "sha256": "90f2764cc724c76c5bacace9ea34ae5909522eee75769e6e089f7ca3bb82e0fd",
+      "bytes": 2817,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "collaboration/host.mjs",
+      "sha256": "9b0f8a40577648eb5f6a864898fee1b109754cf0997039b930ca1235dd8dc5ba",
+      "bytes": 6084,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "collaboration/team-runtime.mjs",
+      "sha256": "17050a373acb7f174d293b74c4ced15d0b4eba6ecd24e7aaac5a8fb215394e0c",
+      "bytes": 26394,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollaborationController.java",
+      "sha256": "f3e70eac548047c1ea064a4c7cd466637239045fcde63c12239b707f51711d25",
+      "bytes": 3885,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/CollaborationService.java",
+      "sha256": "220b27fb6ff5e817f0be6a99b894c8167cca95010bc8220799d9eb00d6756f9c",
+      "bytes": 21711,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "d0e20dc98d4f0b978b05c47f340efeced7cc88b9d14e1b1871180ef0d995dff0",
+      "bytes": 50986,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/java/io/uap/core/WorkbenchPaths.java",
+      "sha256": "1efb269bf8a29fbddc29fe080569e3632075be958d834d572925471fb4f815b5",
+      "bytes": 1207,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/main/resources/db/migration/V26__project_collaboration.sql",
+      "sha256": "3b176bfa25e1ea254436e1921cd1ecbe18c2571244a03353bf9362af459c1b63",
+      "bytes": 1547,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "core/src/test/java/io/uap/core/CollaborationIntegrationTest.java",
+      "sha256": "faf3d5c189ff0fd81bb33cd55e24ebbf514d00089d0fc5dd9dcafcd9fe161d1e",
+      "bytes": 5780,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "deploy/Dockerfile.studio",
+      "sha256": "a7a3d0a3fd0f1d0a36af1bfc417b5b3c724de636e3a70bce09501b19fb0f96f9",
+      "bytes": 733,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/UPSTREAM.json",
+      "sha256": "e1ea01950c1e9445764f74c8f9a5a9824d74da7a6cb587f549e3b1a1c98e6661",
+      "bytes": 1906,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/template.ftl",
+      "sha256": "c78152ef418ef99f9b8af363d3f1dcffbfd8283683f7a6effed4607429c7a535",
+      "bytes": 11724,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/theme.properties",
+      "sha256": "20847095ce0df3e900e011a8968755c08e2479ae4130afa45e96c21763f4eae7",
+      "bytes": 88,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/messages/messages_en.properties",
+      "sha256": "6c49de611b46e9ed4a49ee87b4d008cccc9969e5c7bfc6946b74cece3f94eca5",
+      "bytes": 136,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/messages/messages_zh_CN.properties",
+      "sha256": "652edfeee1913eb5dcb25d9cb218f5a76bd5f62d30634147572c8e8c48143dfa",
+      "bytes": 158,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/uap-login-r2.css",
+      "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294",
+      "bytes": 10913,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "identity/themes/uap-unified-v1/login/resources/css/uap-login.css",
+      "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294",
+      "bytes": 10913,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/DESIGN.md",
+      "sha256": "6528e583b95d45bd48bb8af06bdf69b34d4332d9cd2368c0bc7695a1020c544b",
+      "bytes": 3879,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/index.html",
+      "sha256": "d68716f92860fdcba29a481bf49a455678a665f8df6b543f5cc9630942587150",
+      "bytes": 446,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/vite.config.ts",
+      "sha256": "cb2f77b2c02c9ad7d06a7c7745c56bf1b5dcbd8ad734e63746783b92a100a40c",
+      "bytes": 401,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/workbenchPlugin.mjs",
+      "sha256": "ca496a572d7458d1210f1872bc44464d795f021a3cb64cfee325759682ac8d9f",
+      "bytes": 1242,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/scripts/auth_callback.test.cjs",
+      "sha256": "a7713b0991a0e8984cb41a582682f8d53237237929a74a22fc3cf580e9a4b0a4",
+      "bytes": 6463,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/scripts/workbench_mount.test.cjs",
+      "sha256": "ac8dc2d9fc772f63aa53dbf10560ebcfcc98829c4a39e290174eead207ad52a5",
+      "bytes": 7855,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/scripts/workspace_navigation.test.cjs",
+      "sha256": "e96734f1504e723d995446b721141d0476127ca6998b985b81023abf1defa2da",
+      "bytes": 4319,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/App.tsx",
+      "sha256": "fcf9fb61932c7250de0a0ebce436a6a296e53260d7b37a623b494cfc4c298296",
+      "bytes": 21470,
+      "operation": "modify",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/BusinessPortal.tsx",
+      "sha256": "8a66842507be6371ada1e25f1a164b00b2cc899c90b3faacb5c204616a7ad339",
+      "bytes": 23920,
+      "operation": "modify",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/DesignAssets.tsx",
+      "sha256": "c4b43df0b84c5bd73320ba29d8882b2d617ef1e6528912bdac453cfc929a8797",
+      "bytes": 13220,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/PackageWorkbench.tsx",
+      "sha256": "c36538bd097ae9d99b507293707d4f25fa9e4d55ac24f34f65166fc7e3168a1d",
+      "bytes": 22342,
+      "operation": "modify",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/ProjectCollaboration.tsx",
+      "sha256": "453dc60a5998c9f30a6dee65897d9de59b2e7504c2444d1d5d55dd6674e4e156",
+      "bytes": 11940,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/WorkspaceNavigation.tsx",
+      "sha256": "3aa7cf27e6a24d326467bf9db9050f915138b73f92624c8ec0a309125f0a766c",
+      "bytes": 3001,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/WorkspaceOverview.tsx",
+      "sha256": "6e67fbdd3b6ab7e2c27b2a179bdd464e68cce64741ccf334d160486f27ff1958",
+      "bytes": 3653,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/api.ts",
+      "sha256": "6dc72f021e026a10acaa33ce5b1361869e28776d89a072f3b282c7bc91c30c68",
+      "bytes": 6864,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/auth.ts",
+      "sha256": "5bacff4ae265de59c6952bc681738b92f6df86d46713a21ed2301e290f3f601a",
+      "bytes": 8605,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/collaboration.css",
+      "sha256": "cf4baa86a9a261572fc905790ea1a504ba9a05fc52b51553656f347553a764a6",
+      "bytes": 2466,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/deployment.ts",
+      "sha256": "590eb52172a75f59c479062a9dd8610c418871bc72255d5c381400e6673868d6",
+      "bytes": 309,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "studio/src/main.tsx",
+      "sha256": "665f8a9e663f721371c958d91d1085686cfd127f11a55d5391afb8b4143e8137",
+      "bytes": 2993,
+      "operation": "modify",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/workspace-focus.css",
+      "sha256": "4f53f9e94a45b0f60ee3d0afe7467d7aabadc8b705b76b3f8782fe4a4c7ddae2",
+      "bytes": 6710,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "studio/src/workspaceNavigation.ts",
+      "sha256": "0b9c84521bffd210db8ef87ee0e6f559dac2212419eb9c1d8a8318373725ce39",
+      "bytes": 3620,
+      "operation": "add",
+      "reason": "Task-oriented dual-workspace navigation and focused page contexts; original authorization, routes, task/report contracts and draft state retained"
+    },
+    {
+      "path": "worker/integration_mvp/app.py",
+      "sha256": "ec0d771de28d36d21001d485d24907a6ef15be924f52919b35019d4eedae4258",
+      "bytes": 29583,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/configuration.py",
+      "sha256": "5714aa348dc4b00c723137fa62f976c88edac573ce76121b181a1568fc8b715c",
+      "bytes": 4205,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/connection_checks.py",
+      "sha256": "49e482d31a567ca8a7dfb89e8da0d0df4a58e7a70d6d8cbae059e976c68db5c1",
+      "bytes": 8419,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/design_routes.py",
+      "sha256": "b940eb9f6f14c51348f92cc9335a853939a1aa07e0ad90b04d6ec560acfe7fbc",
+      "bytes": 18648,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/design_seeds.py",
+      "sha256": "59037056b9ffa5e5bd8c88671c043f30aee6eb2cfdf74e9bc91db631689caebb",
+      "bytes": 22164,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/direct_capabilities.py",
+      "sha256": "2c1a45122b187bfeedffec57886ccd6dd17543defec64896951c20f9bf972230",
+      "bytes": 11930,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/gateway.py",
+      "sha256": "b9bd11dc9b84c29606231eb7aa2e5dc11942d3ced9ee67d63030bf9cbea036f0",
+      "bytes": 20320,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/generic_assets.py",
+      "sha256": "0d68d458189577094497a348c3b466cf95acf001439d4544befe9c723fcad2aa",
+      "bytes": 5936,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/harness_runtime.py",
+      "sha256": "75d928960005f63518a4263c40d0bd67af4c6ae3aba9b05d9e1bad0612e1ee18",
+      "bytes": 17597,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/material_output.py",
+      "sha256": "342a4f4f71411115c6b22f59b67c9af051e9daa470060bd6c3d2df6e6bac946e",
+      "bytes": 7356,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/media_api.py",
+      "sha256": "70bb18c0679ecf4cf0ece8247d4b09d968932ae4a71340382bb5eef3adf202a1",
+      "bytes": 10844,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/network.py",
+      "sha256": "e1ed231c813fa3cb93e846f2d1810913cebd51f7d6e27d74da2c8f7c9f556bf9",
+      "bytes": 11050,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/plugin_workflows.py",
+      "sha256": "7174dbe87587a0ace23d3e8f3be907ed0f9622eb63e1ade186483258c6ff37af",
+      "bytes": 31822,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/product_harness.py",
+      "sha256": "a0bc5c0a25911982778f50045b83a637712ff3727d8577499f0791634e83530f",
+      "bytes": 4043,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/product_output.py",
+      "sha256": "66ea1f6c8445e769fc21f5a4b9a806896e1bc139c617846d8d6054d422d39f44",
+      "bytes": 11530,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/resource_limits.py",
+      "sha256": "860171bc4cbf192481103dacea613f1dd191243cc103b8d588f7c4a7b8edb7d9",
+      "bytes": 20454,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/reusable_assets.py",
+      "sha256": "b1b382afd6f641471b72eb6a8401188a3fc0fd3e20419b393b793e0fc3f0789b",
+      "bytes": 16752,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/runtime.py",
+      "sha256": "b6060c000f2d32306e2c6a1d520782617e869ecd8f7f9f7524af7de02fad0873",
+      "bytes": 92839,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/script_host.py",
+      "sha256": "07bd1f60307579722cb0a076696dc0c07f4bf2bdf0e7d1e56835321f109cd62f",
+      "bytes": 23334,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/siliconflow.py",
+      "sha256": "f2e99cf350bc0f09244e3f842f1ac4a606b65477cc0e4fed1aaad7cc40676efa",
+      "bytes": 8661,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/skill_runtime.py",
+      "sha256": "1f4266ac6320b5997d753b2879d239357319b60f2609e8bf06c1cc6c6ffa7912",
+      "bytes": 53787,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/store.py",
+      "sha256": "e70f00c26e6f49d335c6882f713726b031365cd3698f8c95869c410c78a4b548",
+      "bytes": 71913,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web_demo_check.mjs",
+      "sha256": "a9e88d8cc3954d30a682ba085275fa083921efe19beee24fe840aa07f62662eb",
+      "bytes": 12760,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/workbench_auth.py",
+      "sha256": "0fad368565e386354e6efb10b80709f997ce431d376af1d274cb5d1a51ed3a57",
+      "bytes": 5257,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_acceptance.py",
+      "sha256": "f0be1b0398017dbf68d8a2cde54a46ea91161cbda9a800f54f914d31b1be6a31",
+      "bytes": 15689,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_design_plugin.py",
+      "sha256": "b4ac23ea7998d91766b82182f992f5b08592ca4250ff821307414625a2255960",
+      "bytes": 20026,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_direct_capabilities.py",
+      "sha256": "b287c5af41ea5bfda92a6c8da315549228c9924eaa3d7ec4d3d4f37e87532fbf",
+      "bytes": 1820,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_harness_runtime.py",
+      "sha256": "cc47a8a9da065e0876531d89e64882c6b75cb9d051ef0a41a0b8492bb9978b0f",
+      "bytes": 6526,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/tests/test_runtime.py",
+      "sha256": "747078db9c4d9e3c1a056ee578ccae86714c80b6b89ccd53019cce80156b01b9",
+      "bytes": 16800,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/app.js",
+      "sha256": "7120845b04e4ceb91b2d1cd51bae39334341553f5c8f5141ec51efad1e479a43",
+      "bytes": 21094,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/experience.js",
+      "sha256": "d521e194f73065ed3f1770729afa631d6006e3291ee3969624dd8c2e16802a0c",
+      "bytes": 18033,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/forms.js",
+      "sha256": "72c740dc9da3ffaf3bdaf9661be9250cee75cc6d55ff78cc7f7b7fb67794800b",
+      "bytes": 79461,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/mount-entry.js",
+      "sha256": "f24bbb8e6eaf2889d0c8d1f53772a63dd18da68d5261d6388fb26676bd20a4e2",
+      "bytes": 2966,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/mount-prelude.js",
+      "sha256": "3bcbde06ac0bdbe70fe075a1d113adbd62941f699c45b6e1adff3d4a09339025",
+      "bytes": 9614,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/platform-model.js",
+      "sha256": "a9a9676f3af949b0b20ceeec6fed1ee5dbe49b703c65cf32314a62896ad3b008",
+      "bytes": 4604,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/integration_mvp/web/runs.js",
+      "sha256": "0d11c3fbecb5342996195c880060d9253325a1a1ea4718a4225fec032e09b230",
+      "bytes": 38721,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/tests/test_collaboration_gateway.py",
+      "sha256": "8b1864bbc64f4878db881ed966e25544e14904046a3a81d325753ef7d9b89212",
+      "bytes": 4516,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/app.py",
+      "sha256": "264b9e4afe98d5ad17d0d36ba742e733443d2e76263e5c5ed0f6edbd251944f3",
+      "bytes": 15259,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/collaboration_gateway.py",
+      "sha256": "ba86abb12db2bb1f8c221efa7af2695712dd8d03c5896e87c3ea700861512709",
+      "bytes": 10246,
+      "operation": "add",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    },
+    {
+      "path": "worker/uap_worker/workbench.py",
+      "sha256": "256ef0b90f96895083de2913767ea882fc1db30ddfd015c6067d273ee9108855",
+      "bytes": 17619,
+      "operation": "modify",
+      "reason": "Preserved frozen Harness platform plus unified login/home entry; official identity templates, code+PKCE and original APIs retained"
+    }
+  ],
+  "runtimeBoundary": "Complete Studio UI only. Backend immutable source and unified Keycloak theme remain mounted from their prior releases."
+}

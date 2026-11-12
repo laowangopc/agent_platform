@@ -1,0 +1,54 @@
+{
+  "kind": "skill",
+  "id": "fde-figma-read",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "读取Figma设计文件（按需）",
+    "description": "读取专用凭据获授权的固定文件与节点；不自动写入设计。",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "TEXT",
+      "HTML"
+    ],
+    "scope": [
+      "explicit-task-selection",
+      "tenant-restricted"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "platform-adapter",
+      "license": {
+        "name": "project-internal",
+        "externalService": "Figma API terms; credentials and file access required"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "只有明确选择Figma且管理员已保存固定文件与节点白名单时调用。输入可选nodeId；读取返回原始JSON与文件证据，不能宣称使用了宿主MCP的get_design_context或执行设计写入。未配置时明确FIGMA_NOT_CONFIGURED。",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "connector.figma.read"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "read",
+        "instructions": "读取固定获授权文件",
+        "completionCriteria": "真实接口回执和原始JSON工件可查"
+      }
+    ],
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

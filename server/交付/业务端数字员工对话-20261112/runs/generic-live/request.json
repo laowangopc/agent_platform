@@ -1,0 +1,6 @@
+{
+  "prompt": "请核查当前本体事实并列出实际依据。",
+  "clientTurnId": "verify-generic-turn-1",
+  "expectedRevision": 1,
+  "inputs": {}
+}

@@ -68,6 +68,8 @@ def validate_definitions(body: dict) -> dict:
         check_business_form_schema(app['inputSchema'], 'Business application inputSchema')
     used = set()
     for sid, skill in skills.items():
+        if skill.get('outputMode') not in {None,'last'}:
+            raise WorkerError('SKILL_OUTPUT_MODE_INVALID','Unsupported legacy Skill output selection',422)
         from .skill_plan import compile_plan
         compile_plan(skill, package)
         for field in ('inputSchema', 'outputSchema'):
@@ -120,8 +122,12 @@ def validate_definitions(body: dict) -> dict:
     manifest = []
     for tid in sorted(used):
         spec = configured.get(tid)
-        if not isinstance(spec, dict) or spec.get('effect') not in {'read', 'write'} or spec.get('adapter') not in {'knowledge', 'semantic', 'ontology', 'decision', 'document', 'sandbox', 'csv', 'sqlite', 'postgresql', 'mysql', 'http', 'mcp'}:
+        if not isinstance(spec, dict) or spec.get('effect') not in {'read', 'write'} or spec.get('adapter') not in {'knowledge', 'semantic', 'ontology', 'reasoning', 'decision', 'document', 'sandbox', 'csv', 'sqlite', 'postgresql', 'mysql', 'http', 'mcp', 'banking', 'recommendation'}:
             raise WorkerError('CAPABILITY_NOT_REGISTERED', 'Referenced capability has no supported registered adapter/effect', 422)
+        if spec.get('adapter') in {'banking','recommendation'} and (tid not in capabilities.registry() or spec['effect']!='read'):
+            raise WorkerError('BANK_CAPABILITY_DENIED','银行工具仅允许已登记的只读能力',403)
+        if spec.get('adapter') == 'reasoning' and (tid != 'semantic.reason' or spec['effect'] != 'read'):
+            raise WorkerError('REASONING_CAPABILITY_DENIED', 'Only the built-in read-only semantic.reason capability uses this adapter', 403)
         for grant in ('tenants', 'subjects'):
             if grant in spec:
                 _strings(spec[grant], f'Capability {grant}', 1000)

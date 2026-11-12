@@ -1,17 +1,23 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智能体联调工作台</title><link rel="stylesheet" href="/workbench/shell.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111c30"><title>屹通 · 通用智能体平台</title><link rel="stylesheet" href="/workbench/shell.css"></head>
 <body>
-<header><a class="brand" href="/">智能体联调工作台</a><span class="environment">独立联调环境</span><button id="logout" hidden>退出工作台</button></header>
+<a class="skip-link" href="#workspace">跳转到工作区</a>
+<header class="app-header">
+  <a class="brand" href="/" aria-label="屹通通用智能体平台首页"><span class="brand-mark" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none"><path d="m16 3 12 7v12l-12 7-12-7V10L16 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 10 12 7 12-7M16 17v12M10 6.5l12 7v11" stroke="currentColor" stroke-width="1.5"/></svg></span><span>屹通<span class="brand-divider"></span>智能体平台</span></a>
+  <div class="header-workspace" hidden><button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-label="打开导航" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><span class="header-context">管理控制台 <span aria-hidden="true">/</span> <strong id="current-page-label">工作总览</strong></span></div>
+  <div class="header-actions" hidden><button type="button" id="search-launcher" class="search-launcher"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>搜索功能与配置</span><kbd>Ctrl K</kbd></button><button type="button" id="guide-launcher" class="icon-button" aria-label="打开使用指引" title="使用指引"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8 7a2 2 0 0 1 4 0c0 2-2 2-2 4m0 3h.01"/></svg></button><span class="session-label"><i aria-hidden="true"></i>已连接</span><button type="button" id="logout">退出工作台</button></div>
+  <span class="login-context">通用智能体 · 管理与联调</span>
+</header>
 <main>
-  <section id="login" class="login-panel">
-    <div class="eyebrow">运行 · 配置 · 证据</div><h1>查看每一次实际执行</h1>
-    <p>管理智能体、Skill、本体与连接，沿模型和工具调用定位问题。</p>
-    <form id="login-form"><label for="access-code">管理员访问码</label><input id="access-code" type="password" autocomplete="off" required aria-describedby="login-help"><p id="login-help">使用本项目的管理员访问码，业务调用 Token 不能登录管理界面。</p><button type="submit" id="connect">进入工作台</button><p id="login-error" role="alert" hidden></p></form>
+  <section id="login" class="login-layout">
+    <div class="login-story"><div class="story-content"><h1>连接智能，<br>让业务有序发生。</h1><p>从能力配置到每一次执行，<br>在一个工作空间里构建、验证与追溯。</p><div class="story-system" aria-hidden="true"><div class="system-orbit orbit-outer"></div><div class="system-orbit orbit-inner"></div><div class="system-center"><span class="system-core"></span></div><div class="system-node node-model">模型</div><div class="system-node node-agent">智能体</div><div class="system-node node-tool">工具</div><div class="system-node node-record">运行记录</div></div><div class="story-caption"><span>配置能力</span><span class="caption-rule"></span><span>验证执行</span><span class="caption-rule"></span><span>连接业务</span></div></div><div class="story-foot"><span class="story-dot"></span>模型建议、实际执行与业务决定，分别留痕。</div></div>
+    <div class="login-access"><section class="login-panel" aria-labelledby="login-title"><span class="login-monogram" aria-hidden="true">YT</span><h2 id="login-title">欢迎回到控制台</h2><p class="login-intro">登录后管理智能体与能力，查看运行和交付。</p>
+      <form id="login-form"><label for="access-code">管理员访问码</label><div class="password-field"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2"/></svg><input id="access-code" type="password" autocomplete="off" required placeholder="请输入本项目的管理员访问码" aria-describedby="login-help"><button id="show-code" type="button" class="password-toggle" aria-label="显示访问码" aria-pressed="false">显示</button></div><p id="login-help">管理员访问码用于控制台登录；业务 Token 用于 API 接入。</p><p id="login-error" role="alert" hidden></p><button type="submit" id="connect"><span id="connect-label">进入工作台</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></form>
+      <div class="access-guidance"><strong>第一次使用？</strong><p>进入后按“配置能力 → 调试验证 → 业务接入”完成设置。每一步都可返回查看记录。</p></div><p class="private-note"><span aria-hidden="true">◇</span> 访问码仅用于当前会话，退出后清除。</p></section><div class="login-footer">屹通 · 通用智能体平台</div></div>
   </section>
-  <section id="difference-note" class="difference-note" hidden><strong>验证边界</strong><span id="difference-text">合成联调用于技术验证。资产差异、待执行检查与真实模型可用性以各项记录为准。</span></section>
-  <section id="workspace" hidden aria-label="联调管理与诊断"></section>
+  <section id="workspace" hidden tabindex="-1" aria-label="联调管理与诊断"></section>
+  <section id="difference-note" hidden aria-label="验证边界"><span id="difference-text">合成联调用于技术验证。资产差异、待执行检查与真实模型可用性以各项记录为准。</span></section>
 </main>
-<footer>模型建议、实际执行、业务决定分别留痕。真实模型出网以已登记网络策略为准。</footer>
 <script type="module" src="/workbench/shell.js"></script>
 </body></html>

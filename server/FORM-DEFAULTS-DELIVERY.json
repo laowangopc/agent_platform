@@ -1,0 +1,299 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T16:36:17.229574+00:00",
+  "localDate": "2026-11-08",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261108-form-defaults-v2",
+  "source": "/opt/yitong-uap/full/releases/20261107T162822479019Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T161612738806Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T163233Z",
+  "changes": [
+    "Actual default values in guided configuration forms",
+    "Application name, description, employee and runtime inheritance",
+    "Schema defaults use one effective value for rendering, validation and submit",
+    "Explicit false, zero, null and empty values preserved",
+    "Read-only nested fields do not fabricate defaults or become editable",
+    "Separate executor defaults and new-resource presets in embedded configuration"
+  ],
+  "frontendTests": 144,
+  "liveChecks": {
+    "defaults": 33,
+    "sameTypeForms": 63,
+    "applicationCreation": 45,
+    "multilineAndTextLists": 27,
+    "actualReadonly": 14
+  },
+  "totalLiveBrowserAndReadonlyChecks": 182,
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "verificationScope": "Real authentication and actual GETs; generated browser-only TEST_ONLY fixtures capture/reject business saves. Not a production business write or model acceptance run.",
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "capturedScheduleRequests": [
+    {
+      "name": "TEST_ONLY 缺省参数日程",
+      "description": "",
+      "packageId": "TEST_ONLY-form-defaults",
+      "version": "1.0.0",
+      "snapshotId": "TEST_ONLY-defaults-snapshot",
+      "agentId": "reviewer",
+      "inputs": {
+        "customerName": "已保存客户",
+        "group": {
+          "saved": "保存的补充",
+          "city": "上海"
+        },
+        "agreed": false,
+        "amount": 0
+      },
+      "prompt": "",
+      "timing": {
+        "kind": "DAILY",
+        "hour": 9,
+        "minute": 0,
+        "timeZone": "Asia/Manila"
+      },
+      "expectedRevision": 1
+    }
+  ],
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T162822479019Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "d32d188caf65670afdb90bb7b9db742deb2da25ece830adb3b64661b57ad3075",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "55d7bed4d6c389430e7e333bf4fb8a1b0e578d67cdd471c2dfbae8f0dabae692",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "d23ddb4adffd57d95a99153a6cf5f20d1f6485f620cc63b75e2a6d374150c238",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "runtimeDefaults": {
+    "schemaVersion": 1,
+    "source": "running-uap-worker",
+    "generatedAt": "2026-11-07T16:29:30.323680+00:00",
+    "agentBudget": {
+      "maxSteps": 6,
+      "maxToolCalls": 16,
+      "maxTokens": 20000,
+      "timeoutSeconds": 90
+    }
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineSource": "/opt/yitong-uap/full/releases/20261107T150214750628Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/studio/DESIGN.md",
+      "platform/studio/scripts/package_wizard_model.test.cjs",
+      "platform/studio/src/BusinessApplication.tsx",
+      "platform/studio/src/BusinessForm.tsx",
+      "platform/studio/src/BusinessPortal.tsx",
+      "platform/studio/src/ChangeRequests.tsx",
+      "platform/studio/src/HarnessSessions.tsx",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/Objects.tsx",
+      "platform/studio/src/PackageAssemblies.tsx",
+      "platform/studio/src/PackageDraftForm.tsx",
+      "platform/studio/src/PackageWorkbench.tsx",
+      "platform/studio/src/Scheduling.tsx",
+      "platform/studio/src/SchemaDefinitionForm.tsx",
+      "platform/studio/src/Tasks.tsx",
+      "platform/studio/src/formGuidance.ts",
+      "platform/studio/src/main.tsx",
+      "platform/studio/src/packageWizardModel.ts",
+      "platform/worker/integration_mvp/web/forms.js",
+      "server/activate-workspace-focus.py",
+      "tools/deploy_workspace_focus.py",
+      "AGENTS.md",
+      "SOURCE-REVISION.json"
+    ],
+    "newFiles": [
+      "platform/studio/public/form-defaults.json",
+      "platform/studio/scripts/form_defaults.test.cjs",
+      "platform/studio/src/RuntimeFormDefaults.tsx",
+      "platform/studio/src/formDefaults.ts",
+      "server/TEXTAREA-PROMPTS-DELIVERY.json",
+      "server/write-form-defaults.py",
+      "server/文本域布局与示例问题-20261107.md",
+      "server/表单默认值回显-20261108.md",
+      "docs/source-revisions/20261107-textarea-prompts-v1.json",
+      "docs/source-revisions/20261108-form-defaults-v1.json"
+    ],
+    "removedFiles": [],
+    "protectedBackendIdentityAndLockFiles": 281,
+    "backendIdentityAndLocksUnchanged": true,
+    "staticSourcesOnlyRuntimeCodeChange": "platform/worker/integration_mvp/web/forms.js",
+    "runtimeDeploymentChanges": "UAP-owned static publication and safe default snapshot only",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261107T162822479019Z-workspace-focus-v1"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/form-defaults-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/form-defaults-20261107/adfcdce25d26a679",
+    "package": "/opt/yitong-uap/full/shared/deliveries/form-defaults-20261107/evidence-adfcdce25d26a6795d604f48ab5735a46fd026a7c0a5c720b96e820b4882bd7c.zip",
+    "sha256": "adfcdce25d26a6795d604f48ab5735a46fd026a7c0a5c720b96e820b4882bd7c",
+    "bytes": 36280555,
+    "filesVerified": 180
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显",
+    "packageSha256": "adfcdce25d26a6795d604f48ab5735a46fd026a7c0a5c720b96e820b4882bd7c",
+    "filesVerifiedInsidePackage": 180,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显\\form-defaults-evidence.zip",
+        "bytes": 36280555,
+        "sha256": "adfcdce25d26a6795d604f48ab5735a46fd026a7c0a5c720b96e820b4882bd7c",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显\\HANDOFF.md",
+        "bytes": 4104,
+        "sha256": "80868e2c579d57a43bbd33966806e4360e787a51f17411fe25b5e58b09d18e76",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显\\EVIDENCE-MANIFEST.json",
+        "bytes": 31334,
+        "sha256": "6195eaba5c3c75743750dc26ba65efc028bda599af78674ee9a9879ba03cf625",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显\\live-defaults-entry.png",
+        "bytes": 37612,
+        "sha256": "69fce5bacaca3eb149f5d5021b99dce9e358b6ed44269aa4d3fc1749dd282d31",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-表单默认值回显\\live-defaults-business.png",
+        "bytes": 35694,
+        "sha256": "f7d4e18c30ac535452fedf94d2275526897e31d45645356aec642763fcb76a1e",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\表单默认值回显-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\form-defaults-20261107",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 96304115,
+    "localDFreeBytes": 128157745152,
+    "sourceReleaseBytes": 301023249,
+    "cleanup": {
+      "status": "PASS",
+      "activeSource": "/opt/yitong-uap/full/releases/20261107T162822479019Z-workspace-focus-v1",
+      "activeReleaseBytes": 301023249,
+      "retainedBackupSnapshots": [
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T162237Z",
+          "sha256": "b1b2d7617d0a441fa18d90615dc32567964eb93fc71d108bfcb4c2024d03618a",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T150214750628Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T16:22:37"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T163233Z",
+          "sha256": "6ce0b5090290219e205a7f6bf31f3882ea5f7b8bfe1139d7d112593b4a0ddca8",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T161612738806Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T16:32:33"
+        }
+      ],
+      "operations": [
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T144046Z",
+          "sha256": "701af9a9f2284045fdebdf4555c0cd306c7e273bbb2f7d3b7055e6104f3b062e",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T131535030020Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T14:40:46",
+          "classification": "superseded verified gateway mount snapshot",
+          "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T150719Z",
+          "sha256": "b1d654dae400ec90812674a2dc46242bccb0cd298aea0a756f92415381343b70",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T142934691116Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T15:07:19",
+          "classification": "superseded verified gateway mount snapshot",
+          "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+          "status": "REMOVED"
+        }
+      ],
+      "freeCloudBytes": 94187479040,
+      "sourceAndEvidenceKept": true,
+      "businessDataAndDockerVolumesTouched": false
+    },
+    "priorValidatedReleaseEvidence": "validated-r1"
+  },
+  "failuresPreserved": [
+    "Missing new-module and module-loader test failures corrected; original logs retained",
+    "Browser accessible-name, step-count and confirmation timing locator failures retained separately"
+  ],
+  "knownWarnings": [
+    "Existing build chunk-size warning",
+    "Existing dependency audit warning; package-lock unchanged"
+  ],
+  "notExecuted": [
+    "Real business database writes or model calls",
+    "Firefox/Safari",
+    "Every historical or composed/ref-based Schema",
+    "Production business acceptance",
+    "Standalone legacy API-workbench upgrade; only current two workspaces and embedded static configuration were changed"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/ABoxProjection.schema.json",
+  "title": "ABoxProjection",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "graphs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2000
+      },
+      "uniqueItems": true,
+      "maxItems": 128
+    },
+    "includeDefaultGraph": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false
+}

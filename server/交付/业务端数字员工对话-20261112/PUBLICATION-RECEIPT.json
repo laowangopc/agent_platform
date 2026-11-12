@@ -1,0 +1,17 @@
+{
+  "status": "PASS_LOCAL_AND_CLOUD_DELIVERY_READBACK",
+  "archive": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\业务端数字员工对话-20261112\\业务端数字员工对话-20261112.zip",
+  "sha256": "b6cc61837607498ee0901799f76240bbc3c8eaf578877f9a48b7c1625f85d3c6",
+  "bytes": 6874601,
+  "files": 82,
+  "cloudPath": "/opt/yitong-uap/full/deliverables/business-agent-chat-20261112/业务端数字员工对话-20261112.zip",
+  "cloudReadback": {
+    "status": "PASS_CLOUD_DELIVERY_FULL_READBACK",
+    "path": "/opt/yitong-uap/full/deliverables/business-agent-chat-20261112/业务端数字员工对话-20261112.zip",
+    "sha256": "b6cc61837607498ee0901799f76240bbc3c8eaf578877f9a48b7c1625f85d3c6",
+    "bytes": 6874601,
+    "files": 81
+  },
+  "recordedAt": "2026-11-12T07:50:00.026034+00:00",
+  "formalArchive": "PENDING_Z_UNAVAILABLE"
+}

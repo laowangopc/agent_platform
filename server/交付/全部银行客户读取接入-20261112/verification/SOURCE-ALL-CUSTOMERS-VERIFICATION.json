@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PENDING_BANK_DATA_SOURCE_AUTHORIZATION\", \"expectedCustomers\": 22, \"bankAuthorizedCustomers\": [\"P3401000002\"], \"bankVisibleCustomers\": [\"P3401000002\"], \"bankAuthorizedCount\": 1, \"cloudAllCustomerVerified\": false, \"newModelCalls\": 0, \"authorizationRevision\": \"23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697\"}\n",
+  "stderr": ""
+}

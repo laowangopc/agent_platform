@@ -1,0 +1,365 @@
+{
+  "id": "bank-data-platform-delivery-20261112",
+  "recordedAt": "2026-11-12T03:40:45.734872+00:00",
+  "state": "ACTUAL_PLATFORM_CLOUD_TECHNICAL_VALIDATION_BUSINESS_NEED_DATA",
+  "files": [
+    {
+      "path": "124.221.210.78-product-ca.pem",
+      "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+      "bytes": 1196
+    },
+    {
+      "path": "ACTIVE-RELEASE-VERIFICATION-V7.json",
+      "sha256": "b99264baa2f9670026f48971d3904979c292d069e123825985096c8c10006909",
+      "bytes": 2205
+    },
+    {
+      "path": "bank-data-1.1.0.openapi.json",
+      "sha256": "591f19c457a683a26364aabbab3c658b349e0934c7c59fcce803f0979da3ff9c",
+      "bytes": 1381660
+    },
+    {
+      "path": "bank-data-1.2.0.openapi.json",
+      "sha256": "ffe1e192bb5acc26f59a70e2eb1087ef7ff5ce2005ada42d79904838e6e42f29",
+      "bytes": 536490
+    },
+    {
+      "path": "BANK-DATA-RECOMMENDATION.md",
+      "sha256": "de40b118400f5b9863f33e50db797a0d617c414ba3201b0094175f93444fb3b1",
+      "bytes": 9570
+    },
+    {
+      "path": "BROWSER-ACCEPTANCE.json",
+      "sha256": "a97fd8903f1578b94bc93a00ac66129fc8fc244ed255db05ba2553cf44edcd04",
+      "bytes": 1937
+    },
+    {
+      "path": "browser-v7-original-evidence.json",
+      "sha256": "98ccb3465a3cd923e910e0ae891b1a93d9d511c0ba1b0b8b357bebd2e77002f4",
+      "bytes": 1048121
+    },
+    {
+      "path": "client_example.py",
+      "sha256": "ffaa7cbf4ff691eef5ab898b2643072325b504f0ec972da025668b281bf72492",
+      "bytes": 3843
+    },
+    {
+      "path": "CLOUD-BOUNDARY-SUMMARY-1.2.0.json",
+      "sha256": "a981c79262bcabb04897c537d52e24b4451daf491d58b99d6ee018313e5dd2ca",
+      "bytes": 16119
+    },
+    {
+      "path": "CLOUD-LIFECYCLE-FINAL.json",
+      "sha256": "56a2011fa2ad5d4bfead3e8e26d1c7d5655ad47d5355585bd0c0965f51f4e69d",
+      "bytes": 12746
+    },
+    {
+      "path": "cloud-v7-bank-evidence.png",
+      "sha256": "12551d510cfe2d70a706edcea6249ab3f7a8aaf6f02f4250f1c7d0fe7720ca0a",
+      "bytes": 102867
+    },
+    {
+      "path": "cloud-v7-bank-report.png",
+      "sha256": "080e9c05dc47e75e6f2d7dbd8e6cc302bbbad598395bd511fd6609645e0a50d7",
+      "bytes": 238615
+    },
+    {
+      "path": "core-318-tests.log",
+      "sha256": "7d9bee20a3b0db9406541b28d4571e3db2bab977fff775991f210c078dacca9b",
+      "bytes": 162351
+    },
+    {
+      "path": "DELIVERY-CONTENT-CHECK.json",
+      "sha256": "71936819287e83a923fe3539201bb945375cac6d302c06ce53934d7a15120bcc",
+      "bytes": 228
+    },
+    {
+      "path": "deterministic-loan/ACCEPTANCE.json",
+      "sha256": "bd388c3c5969f101cf2cd2120804502b4c3a13b22cd4bc671110bfd4fdf167d7",
+      "bytes": 889
+    },
+    {
+      "path": "deterministic-loan/evidence.json",
+      "sha256": "19e0008aa298a170e8aca433df0e814cf5b0de8d657abf553901aa95aeef62ef",
+      "bytes": 1778360
+    },
+    {
+      "path": "deterministic-loan/final.json",
+      "sha256": "e2531c8b4056ab4d442f5ec52152fdf2f07bad24959f6f0f9d9206761a1fc639",
+      "bytes": 807579
+    },
+    {
+      "path": "deterministic-loan/initial.json",
+      "sha256": "72d257a0476e95358026e081d069b7b0ab4f2d7274abbb8a2fe78d91528d0d0c",
+      "bytes": 281
+    },
+    {
+      "path": "deterministic-loan/original-run.json",
+      "sha256": "319b8852f2fdc26e0a75212ea13cb503ced9e0348c58b1ae5191710507e18e1d",
+      "bytes": 1838938
+    },
+    {
+      "path": "deterministic-loan/report.html",
+      "sha256": "686a6658385064b1b9e2b9964737e586f7a3563d39f9d9e3d323d08f29003e8d",
+      "bytes": 440
+    },
+    {
+      "path": "deterministic-loan/request-planned.json",
+      "sha256": "2d00b05dae1e41ed39dabe45ea780fd9483ef57f2828f7646503fb1b82709d30",
+      "bytes": 921
+    },
+    {
+      "path": "deterministic-loan/response-summary.json",
+      "sha256": "2a2c26b86097a48509b8399446e635fad426338aeebdca019070ceb2b6a29cc5",
+      "bytes": 14509
+    },
+    {
+      "path": "deterministic-loan/session.json",
+      "sha256": "950761bd910d4ecf8a757053486d3aa035ee75261f23a072fdec07054e04c42f",
+      "bytes": 404
+    },
+    {
+      "path": "deterministic-wealth/ACCEPTANCE.json",
+      "sha256": "d51b944c0d845ba08828802ddea83ea1c438eac8c40aa467518be61f7b4a0d35",
+      "bytes": 895
+    },
+    {
+      "path": "deterministic-wealth/evidence.json",
+      "sha256": "307c9cb0b1462cbd61e0d4475dfd530715d6916d93ed83368dbc47183abb15e7",
+      "bytes": 10058681
+    },
+    {
+      "path": "deterministic-wealth/final.json",
+      "sha256": "aecf455c18cc1be3cb78783631a6c02c0c3cfc0f23c655feab7c4c2be1a4b16c",
+      "bytes": 4605153
+    },
+    {
+      "path": "deterministic-wealth/initial.json",
+      "sha256": "0502205932d446d772db172f43cc2528d68d5b3aac59730c136713583d583150",
+      "bytes": 281
+    },
+    {
+      "path": "deterministic-wealth/original-run.json",
+      "sha256": "eb3771ae0fae32209ae93cc9ac2f2a63a5f170602702058053841008f432550f",
+      "bytes": 10461834
+    },
+    {
+      "path": "deterministic-wealth/report.html",
+      "sha256": "686a6658385064b1b9e2b9964737e586f7a3563d39f9d9e3d323d08f29003e8d",
+      "bytes": 440
+    },
+    {
+      "path": "deterministic-wealth/request-planned.json",
+      "sha256": "f9f1a3f7f9404d064df47a6510a627fa36874a7dff0a74479269fe183117190c",
+      "bytes": 915
+    },
+    {
+      "path": "deterministic-wealth/response-summary.json",
+      "sha256": "fdd62ac5e0d1e9858fe6fa0b07ab836da2efac6546bc269deae8b0b00fb13e7a",
+      "bytes": 14406
+    },
+    {
+      "path": "deterministic-wealth/session.json",
+      "sha256": "7a0d48e224b54a9f7ed55c29eaeecb2a37ffbec49e4a823f730ad5ca5f64cc03",
+      "bytes": 405
+    },
+    {
+      "path": "FINAL-HANDOFF.json",
+      "sha256": "72ec57f87dc719bd64e7e95463f3f0df76e35c4a8d3222c6a6041f13de27b95e",
+      "bytes": 6161
+    },
+    {
+      "path": "FINAL-V6-RUN-FAILURE.json",
+      "sha256": "62d3d785c05f1a3f19db9e36323f2a004916da748215d94164bb525ee788251c",
+      "bytes": 1940
+    },
+    {
+      "path": "LOAN-ORIGINAL-RECOVERY.json",
+      "sha256": "220d3c00f699e6aa47abfaa4e6906e79c76dd37cd96b69a55ec8737265f63a6c",
+      "bytes": 1940
+    },
+    {
+      "path": "LOCAL-LIFECYCLE-FINAL.json",
+      "sha256": "1a748f6f6a557d5be9547c0578b2958f168205196241e4096f76b1b760b42466",
+      "bytes": 1462
+    },
+    {
+      "path": "LOCAL-SOURCE-VERIFY.json",
+      "sha256": "12dad796b55ea31310a1a996ff4a3166a593f9334c6b3215c672db563a9f8eeb",
+      "bytes": 121058
+    },
+    {
+      "path": "model-loan/ACCEPTANCE.json",
+      "sha256": "c679699e4fb8f06b6a34604584057d6424e734f16082d3005da9a54126ed716b",
+      "bytes": 888
+    },
+    {
+      "path": "model-loan/evidence.json",
+      "sha256": "f0d12201aac68f2ded888be93f0b07b67e043816d67cec09b90c697724757aab",
+      "bytes": 1806212
+    },
+    {
+      "path": "model-loan/final.json",
+      "sha256": "392df0f2c1e5319b38d69dc6b4fe8a40a7f649ca218bc7a008b1f83cef388d55",
+      "bytes": 817696
+    },
+    {
+      "path": "model-loan/initial.json",
+      "sha256": "79f156de975a55c08daf5905e70455c55f90812f505c30e2f05a5fd27e995f57",
+      "bytes": 281
+    },
+    {
+      "path": "model-loan/original-run.json",
+      "sha256": "b69af107ece84f7f6b3b2e487dedaa0d13d55dee9b3293dafdb6f4eb643910c4",
+      "bytes": 1864197
+    },
+    {
+      "path": "model-loan/report.html",
+      "sha256": "efd86d0d5015311b0df80690640a743720140148b07ee42b2d8a31249f16e9ee",
+      "bytes": 1171
+    },
+    {
+      "path": "model-loan/request-planned.json",
+      "sha256": "4df8d4ad0d9a1fb8819790eaecad2772a082bf5e42eff9898ea8f51dd5348d93",
+      "bytes": 913
+    },
+    {
+      "path": "model-loan/response-summary.json",
+      "sha256": "4a1ee2381dfcffd725c8029ff16592c5b4bff5059ef42efa806c1f6ae5dd002a",
+      "bytes": 14515
+    },
+    {
+      "path": "model-loan/session.json",
+      "sha256": "903d215a6c66030abd66992da8b19bc4aaa24001d104e73583b046ccfcbd3202",
+      "bytes": 404
+    },
+    {
+      "path": "model-wealth/ACCEPTANCE.json",
+      "sha256": "2d5cb360ee14819fc09bbb9f2e825c02f088dd9802f145d5c7a374687ed59f95",
+      "bytes": 894
+    },
+    {
+      "path": "model-wealth/evidence.json",
+      "sha256": "3d5b32dfe32250c5270aa036b49c64e91bd658fd911e80403ae154b5ba294310",
+      "bytes": 10064295
+    },
+    {
+      "path": "model-wealth/final.json",
+      "sha256": "15f947b7ce6401f9e4ed1a193e8394a1161d298277e06b1564dd19e92b36881c",
+      "bytes": 4605153
+    },
+    {
+      "path": "model-wealth/initial.json",
+      "sha256": "b058f75cc43d7b70cd69118f34f24dd7d09a9f4be82b0e2e6274e6dd46cf9fb8",
+      "bytes": 281
+    },
+    {
+      "path": "model-wealth/original-run.json",
+      "sha256": "94c61156748a2221f4756c0c256d84d284fcf6ed4a968c92bd238a67ee95c610",
+      "bytes": 10463543
+    },
+    {
+      "path": "model-wealth/report.html",
+      "sha256": "7a68b47ba719cf3f7c7adc1abf1bad8f644bf5d5b8925a0111dd75799939e548",
+      "bytes": 1046
+    },
+    {
+      "path": "model-wealth/request-planned.json",
+      "sha256": "710b8ef07efbf46e31136c935ea554734e3e6e4d119e16527933ae1c18f92a11",
+      "bytes": 907
+    },
+    {
+      "path": "model-wealth/response-summary.json",
+      "sha256": "90167cfd7194f38278357fc4ac742233b8e7509ce2bf33971c6fe9a497b349b6",
+      "bytes": 14406
+    },
+    {
+      "path": "model-wealth/session.json",
+      "sha256": "fb4de51d1ba3dfa141f45f3e0beb6c7644220f387e144fc3ef1678b401aacf13",
+      "bytes": 405
+    },
+    {
+      "path": "ORIGINAL-RUNS-V6-READBACK.json",
+      "sha256": "51556d48d58954773420ca95f0f32eb1e613d1f8923f4f361e5bd6051ef8cfa3",
+      "bytes": 1323
+    },
+    {
+      "path": "ORIGINALS-FINAL-READBACK.json",
+      "sha256": "e4ab9c6da04c9708b431956ff7236fbce4889a67791134314e51feab24f346b6",
+      "bytes": 982
+    },
+    {
+      "path": "platform-banking.openapi.json",
+      "sha256": "ee8a369cbc6e133f41a095d3b4563814d7979357b31c94039ea7fb062dab2172",
+      "bytes": 8518
+    },
+    {
+      "path": "PROFILE-AND-STORAGE-FINAL.json",
+      "sha256": "a3ed68e70f918a5c2d58c27801af0d888fbe4b5a6035ebfd360dd95b339ab0a3",
+      "bytes": 1413
+    },
+    {
+      "path": "PROTECTED-BUSINESS-UNITS-AFTER.json",
+      "sha256": "34d01c9561784c367310b9a2cbb0de2ccf12af037a431eda076d0f2c35d79924",
+      "bytes": 1327
+    },
+    {
+      "path": "RUN-ACCEPTANCE.json",
+      "sha256": "61c0019433ee6125a2e779a2cf5b8d6024652b00d8869413e1d274358e768189",
+      "bytes": 30052
+    },
+    {
+      "path": "SERVICE-PROTECTION-FINAL.json",
+      "sha256": "af81569c93f419932bc9d20152ca7e1dc7f0435eecf24e4c3ba140e9fb25b418",
+      "bytes": 246
+    },
+    {
+      "path": "SOURCE-BINDING-BINARY-DIAGNOSIS.json",
+      "sha256": "b208a7726089b964453ac984e80ac36efb543236ac6c9313abb17beba06cccfa",
+      "bytes": 137
+    },
+    {
+      "path": "TOOL-REGISTRY-PUBLICATION-1.2.0.json",
+      "sha256": "05f2db4e096a7ece33be306693069242853d3af126d8e21b5e06cc7d25b74ce0",
+      "bytes": 363
+    },
+    {
+      "path": "TOOL-REGISTRY-PUBLICATION.json",
+      "sha256": "7bb02395be009baa8eed8361da621bca783681125e86754ee62634f407f2b9f1",
+      "bytes": 363
+    },
+    {
+      "path": "TOOL-SCHEMA-1.2.0-ACCEPTANCE.json",
+      "sha256": "0509970f4682a9da5c863eb31ecfd44dbe95851710f38ade48bd4f4eb8bdf52d",
+      "bytes": 128
+    },
+    {
+      "path": "worker-686-tests.log",
+      "sha256": "ebb8cbbe6033f47e5710eed8477075edc25e02bd5ece3de65d06553ddfaf9737",
+      "bytes": 1051
+    },
+    {
+      "path": "WORKER-V7-FINAL.json",
+      "sha256": "6a6f82bd55418b0addbcf87ad5024a9f495733f32da8476ac481d6f477de9361",
+      "bytes": 541
+    },
+    {
+      "path": "接入交付说明.md",
+      "sha256": "eb9a097bedb985b10009a46fd28a30b92abb63a42a8782cb64a91e600dd26470",
+      "bytes": 14667
+    },
+    {
+      "path": "银行数据工具包-v1.1.0.zip",
+      "sha256": "fd8b08c07df79d4fe30f9bc359f2837caceb4003991e3bd12889945685d28112",
+      "bytes": 112111
+    },
+    {
+      "path": "银行数据工具包-v1.2.0.zip",
+      "sha256": "53a8a48e46858e51975e480b8085d9f6d68629d4b705a34f092b508f114e17b3",
+      "bytes": 104352
+    }
+  ],
+  "credentialsIncluded": false,
+  "cloudRoot": "/opt/yitong-uap/full/evidence/bank-data-integration-20261112/delivery",
+  "formalArchive": "PENDING_Z_UNAVAILABLE"
+}

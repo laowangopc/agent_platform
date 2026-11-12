@@ -1,0 +1,478 @@
+{
+  "status": "DEPLOYED_VERIFIED",
+  "recordedAt": "2026-11-07T02:23:41.071874+00:00",
+  "entry": "https://124.221.210.78:9443/platform/",
+  "changes": [
+    "Native language labels are 简体中文 / English with no duplicates",
+    "Only the inherited accessible password visibility button remains"
+  ],
+  "themeManifest": {
+    "status": "PASS",
+    "source": "/opt/yitong-uap/full/releases/20261107T021735489921Z-login-controls-v1",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "UPSTREAM.json",
+        "bytes": 2127,
+        "sha256": "4e29786f6e4b46c424aa79bf6f0916c99652bf7538060a04419f620e248753ae"
+      },
+      {
+        "path": "login/error.ftl",
+        "bytes": 1667,
+        "sha256": "a4f95df9dcbef47b81fbc5b869fb976d8695e3ed442391588500bd38e9a79995"
+      },
+      {
+        "path": "login/template.ftl",
+        "bytes": 11724,
+        "sha256": "c78152ef418ef99f9b8af363d3f1dcffbfd8283683f7a6effed4607429c7a535"
+      },
+      {
+        "path": "login/theme.properties",
+        "bytes": 140,
+        "sha256": "86e6cbc9b0eb47e083d654490b2b4a45fc336ca8ba42137170bad4d26c2d984f"
+      },
+      {
+        "path": "login/messages/messages_en.properties",
+        "bytes": 537,
+        "sha256": "4e3cf10e0d01e559f2ef05f14561854bdc048b01c51b37fc6bf25d7626fb4e43"
+      },
+      {
+        "path": "login/messages/messages_zh_CN.properties",
+        "bytes": 546,
+        "sha256": "8a1bdb4232e363bffe1bd263e3852bb9c86d4c922ab26f4bb60299b14c2f1b05"
+      },
+      {
+        "path": "login/resources/css/login-controls-v1.css",
+        "bytes": 168,
+        "sha256": "2c28ed5fcda3cc73cfdb4864651cfc901058ca2e1f2cd6d96f0b6865f83675a4"
+      },
+      {
+        "path": "login/resources/css/login-recovery-v1.css",
+        "bytes": 551,
+        "sha256": "bbb62855ec4066528e8b5e2465776426980dbdc00b323d90a892647c9f3c8dcf"
+      },
+      {
+        "path": "login/resources/css/uap-login-r2.css",
+        "bytes": 10913,
+        "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294"
+      },
+      {
+        "path": "login/resources/css/uap-login.css",
+        "bytes": 10913,
+        "sha256": "17439a8701ab16408742632c900a36039e0fb28f8103fc31f1c88ba35299d294"
+      },
+      {
+        "path": "login/resources/js/login-recovery-v1.js",
+        "bytes": 1147,
+        "sha256": "a0726e920041259bd897a6e8f762dc1597f3d85acfb83e22643bd4fcb72868d7"
+      }
+    ],
+    "changedFiles": [
+      "login/theme.properties",
+      "login/messages/messages_en.properties",
+      "login/messages/messages_zh_CN.properties",
+      "login/resources/css/login-controls-v1.css"
+    ],
+    "archiveSha256": "7abb5f20779419dcfbb24d713d10faef301ed6852eca0719803d9d306518abce",
+    "priorThemeSource": "/opt/yitong-uap/full/releases/20261105T063126322198Z-login-recovery-v1/platform/identity/themes/uap-unified-v1",
+    "scope": "Entire UAP login theme only; Studio static source, backend and data unchanged",
+    "utf8Readback": "PASS"
+  },
+  "deployment": {
+    "status": "ACTIVATED_REQUIRES_BROWSER_QA",
+    "source": "/opt/yitong-uap/full/releases/20261107T021735489921Z-login-controls-v1",
+    "themeSource": "/opt/yitong-uap/full/releases/20261107T021735489921Z-login-controls-v1/platform/identity/themes/uap-unified-v1",
+    "previousThemeMount": "/opt/yitong-uap/full/releases/20261105T063126322198Z-login-recovery-v1/platform/identity/themes/uap-unified-v1:/opt/keycloak/themes/uap-unified-v1:ro",
+    "rollbackBackup": "/opt/yitong-uap/full/shared/private/login-controls-before-20261107T021858Z",
+    "identitySnapshotPreserved": true,
+    "userCount": 1,
+    "affectedContainers": [
+      "yitong-uap-full-live-keycloak-1"
+    ],
+    "sameKeycloakImage": true,
+    "gatewayChanged": false,
+    "backendRestarted": false,
+    "otherBusinessChanged": false,
+    "newPasswordGrantEnabled": false,
+    "modelCalls": 0,
+    "credentialsPrinted": false,
+    "themeFiles": 12
+  },
+  "tests": {
+    "stagedBrowser": 77,
+    "liveBrowser": 77,
+    "liveLoginFlow": 12,
+    "strictTLS": "PASS",
+    "sourceFiles": 852
+  },
+  "serviceProtection": {
+    "status": "PASS",
+    "checks": [
+      {
+        "kind": "container",
+        "name": "/yitong-uap-gateway",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/yitong-uap-full-live-temporal-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/yitong-uap-full-live-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/yitong-uap-full-live-opa-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/yitong-product-studio-validator",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/yitong-product-studio-gateway",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v47-rollback-9baa1c878b149ed1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v47-rollback-063cbbe788ea90b7",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v47-rollback-f7a0a44258b9ca25",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v46-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v45-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/content-preflight-beta-v44-rollback",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-fulfillment",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser-network",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser-us-route",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-store",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser-vpn",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser-vpn-previous-20261011-r5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-browser-vpn-previous-20261011-r4",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhi-wechat-h5",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-website-opc-website-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-webmail-tls",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-webmail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-mail",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhihub-mail-prepublic-20260923",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-web-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-analysis-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-collection-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-build-20260831T205441",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-build-20260831T200000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-build-20260831T174200",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-h5-build-20260831T163300",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-h5-build-20260831T112000-r2",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wechat-h5-build-20260831T112000",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wealth-flow-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/weizhi-template-showcase",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-api-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-gateway-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-migrator-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-health-monitor-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-data-rights-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/prj-202608-003-wiki",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/wealth-flow-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-artifact-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/geo-saas-staging-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-platform-twenty-worker-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-platform-twenty-server-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-platform-maxkb-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-platform-twenty-db-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/opc-platform-twenty-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-export-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-avatar-init-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-postgres-1",
+        "unchanged": true
+      },
+      {
+        "kind": "container",
+        "name": "/female-workbench-s0-redis-1",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-full-core.service",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-full-worker.service",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-resource-tools.service",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-full-dsh.service",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-api.service",
+        "unchanged": true
+      },
+      {
+        "kind": "unit",
+        "name": "yitong-uap-full-semantic.service",
+        "unchanged": true
+      }
+    ],
+    "protectedContainers": 59,
+    "protectedUnits": 6,
+    "gatewayMountPreserved": true,
+    "identityImagePreserved": true,
+    "affectedContainers": [
+      "yitong-uap-full-live-keycloak-1"
+    ],
+    "accountsRolesCredentialsClient": true
+  },
+  "limitations": [
+    "Edge tested, Firefox/Safari not run",
+    "Browser extension injected controls not covered",
+    "Full accessibility audit not run",
+    "Z unavailable"
+  ],
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "credentialsPrinted": false,
+  "zArchive": "PENDING_UNAVAILABLE",
+  "localTaskBytes": 2655750,
+  "doc": "E:\\屹通\\项目\\通用智能体平台\\server\\登录页语言与密码按钮修复-20261107.md",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "testBrowsersClosed": true,
+    "temporaryServicesStarted": false,
+    "inputScreenshotsReadOnly": true,
+    "sourceAndEvidenceRetained": true
+  },
+  "cloudDelivery": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/login-controls-20261107",
+    "package": "/opt/yitong-uap/full/shared/deliveries/login-controls-20261107/evidence-086cab21ccdccbf543a49693911b3f37c42a759e4a8a7b9b96e0f7f99baa12ff.zip",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/login-controls-20261107/086cab21ccdccbf5",
+    "packageSha256": "086cab21ccdccbf543a49693911b3f37c42a759e4a8a7b9b96e0f7f99baa12ff",
+    "packageBytes": 769409,
+    "filesVerified": 72
+  }
+}

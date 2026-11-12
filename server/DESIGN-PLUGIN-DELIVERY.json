@@ -1,0 +1,3977 @@
+{
+  "schemaVersion": "uap-design-delivery/v1",
+  "recordedAt": "2026-11-05T10:24:38.450930+08:00",
+  "status": "PLATFORM_DEPLOYED_TECHNICALLY_VERIFIED_RECEIVER_WIRING_PENDING",
+  "assessment": "Reusable asset governance and execution belong in UAP; Product Studio retains business selections, projects, revisions, final preview/download and reviewed business templates",
+  "release": {
+    "release": "20261105T010931773876Z-design-v1",
+    "source": "/opt/yitong-uap/full/releases/20261105T010931773876Z-design-v1"
+  },
+  "fullPlatformEntry": "https://124.221.210.78:9443/platform/",
+  "apiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+  "adminApiBase": "https://124.221.210.78:9443/platform/api/workbench/design",
+  "managementNavigation": "建设工作台 > 设计资产与插件",
+  "openapi": "E:\\屹通\\项目\\通用智能体平台\\server\\openapi-design-v1.json",
+  "openapiSha256": "dbd091b70a2b61aca03f5f78fecb419cc8e599275c818392498b40971ef17bad",
+  "ca": {
+    "file": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+    "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+    "networkChange": "No new public port. Existing TCP9443 and TLS identity retained; broker loopback19449 only"
+  },
+  "credential": {
+    "callerId": "product-design",
+    "tokenFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\design-plugin-20261105\\business-token.txt",
+    "capabilities": [
+      "assets:read",
+      "workflows:execute",
+      "agent:chat/report"
+    ],
+    "assetGrants": {
+      "design-system": [
+        "uap-enterprise-slate",
+        "uap-editorial-jade"
+      ],
+      "design-template": [
+        "uap-ledger",
+        "uap-form-detail",
+        "uap-kanban"
+      ],
+      "skill": [
+        "design-ia",
+        "design-tokens",
+        "demo-interactions",
+        "demo-static",
+        "demo-browser",
+        "demo-package"
+      ],
+      "plugin-workflow": [
+        "uap-web-demo"
+      ]
+    },
+    "expiresAt": "2026-12-05T23:59:00+08:00"
+  },
+  "assets": [
+    {
+      "kind": "design-system",
+      "id": "uap-editorial-jade",
+      "version": "2",
+      "sha256": "bca52261c033ed7c7ad6f8ed9001b1cf2a38d1548be61dd2121df7736ce81ad1",
+      "status": "DISABLED",
+      "dependencies": [],
+      "previews": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-editorial-jade",
+      "version": "1",
+      "sha256": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_64186e918ffa400b946434479c9af949",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_64186e918ffa400b946434479c9af949",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_cc49fcbcde38475aa09fdff04731667c",
+              "bytes": 45825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cc49fcbcde38475aa09fdff04731667c",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "6260bd84991a588c1a8e57a8a0054fecff70954b0c7b85046fbd323fd2e313b9"
+            },
+            {
+              "artifactId": "artifact_3827a8fd389a4d66835c82c22f034923",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3827a8fd389a4d66835c82c22f034923",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_c5d14fadbb8740cd8dccd7d0d96e0d7f",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c5d14fadbb8740cd8dccd7d0d96e0d7f",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "892be6214a68f5743b668e00b9be5b2353aca515e655ce9cdfd2ac18830060b0"
+            },
+            {
+              "artifactId": "artifact_4c2a0150459b45409a70ce98f79d5302",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_4c2a0150459b45409a70ce98f79d5302",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "FINAL_ANSWER",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_608100c42ef44aa685eb5621c11e3284",
+              "bytes": 8821,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_608100c42ef44aa685eb5621c11e3284",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "QUALITY_REPORT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "680cf0ef72bbc50bcaf33c790e3edec9af4e23e25ab744ed6065813e33383525"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_f218992260694e3992ee5adb28165ef8",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f218992260694e3992ee5adb28165ef8",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_7952e012651e40ee925813e9fe0b0a21",
+              "bytes": 61561,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7952e012651e40ee925813e9fe0b0a21",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "49d61b5eb9aaa40e9ddd55c12063967658b4913ba33993fd1514e0a1ccbac426"
+            },
+            {
+              "artifactId": "artifact_b515f633fa41438f9b3034c422efa808",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b515f633fa41438f9b3034c422efa808",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_867a20fe34e74ab2bb9a5172151f57d9",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_867a20fe34e74ab2bb9a5172151f57d9",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "e590022fed0090ac1921d874b3464a84cd478f849c08369d97f0e83ba9b1b05d"
+            },
+            {
+              "artifactId": "artifact_40c1dbaf3cdd4d379d0b0f72971e181e",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_40c1dbaf3cdd4d379d0b0f72971e181e",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "FINAL_ANSWER",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_f912656bc47a467492206d9a8bb7f56e",
+              "bytes": 9260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f912656bc47a467492206d9a8bb7f56e",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "QUALITY_REPORT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "8d452441e8974b5a03197f9513068b010b9a7b2837dd729ee1a1cfcd4301311a"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_13b745bec46943feb392d4876dd97fa9",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_280ee06b113a47aea4de6d7f1c8eb20e",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_280ee06b113a47aea4de6d7f1c8eb20e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_8cb0ace6c57742c7af10b72ad073971f",
+              "bytes": 73462,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8cb0ace6c57742c7af10b72ad073971f",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "cdb380ec20daba28c8026077b28f7f2a1f09da9a22005c0bd8868ecfc77ca2bb"
+            },
+            {
+              "artifactId": "artifact_b98fbfbb2ace42c1834840b72204d193",
+              "bytes": 62085,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b98fbfbb2ace42c1834840b72204d193",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "5ed55d91b334a71084676de9e095b8f76d318a305b558bf6ea415bd670cae308"
+            },
+            {
+              "artifactId": "artifact_89654d0d19b0462f8efdf48c1559c4f1",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_89654d0d19b0462f8efdf48c1559c4f1",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "b38b22ccc024471327a3d0d1761e29593ad85938f32cc4f76892d1cef02d1ee8"
+            },
+            {
+              "artifactId": "artifact_2c4791dcfb8549658cc67a2626ac93b3",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2c4791dcfb8549658cc67a2626ac93b3",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "FINAL_ANSWER",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_e8ecc2111ec647dfb9d7826d65792ae6",
+              "bytes": 9267,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e8ecc2111ec647dfb9d7826d65792ae6",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "QUALITY_REPORT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "a7e0a3c2edd2c748b457c27fe2ef0707f3ee1e34f78b8585e1bdda0133c02101"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_bfd14f47374141cfafcbd9666cf07e0c",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bfd14f47374141cfafcbd9666cf07e0c",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_f28421c097394535be37da917a1f2ef6",
+              "bytes": 47260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f28421c097394535be37da917a1f2ef6",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "775cfeed9f074a297748ec78f26ec60e885dd3da61d2b0d05a0a718a7ad9bd13"
+            },
+            {
+              "artifactId": "artifact_8123bd716df54c0cba02ac49f62b4fea",
+              "bytes": 45825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8123bd716df54c0cba02ac49f62b4fea",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "6260bd84991a588c1a8e57a8a0054fecff70954b0c7b85046fbd323fd2e313b9"
+            },
+            {
+              "artifactId": "artifact_960fb30d62e441c68bc432b88e612f03",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_960fb30d62e441c68bc432b88e612f03",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_330d5ed919f34002b6e6c53d74875396",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_330d5ed919f34002b6e6c53d74875396",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "9053d69e3e06d22ffea22989544a87babf1dc45c6f694bbdbc3bbc9e226e2285"
+            },
+            {
+              "artifactId": "artifact_2fd0217434084e41b82ce6a0aece27a1",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2fd0217434084e41b82ce6a0aece27a1",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "FINAL_ANSWER",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_c9aa934b3b0848ba8f2a03bff29f0862",
+              "bytes": 9516,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c9aa934b3b0848ba8f2a03bff29f0862",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "QUALITY_REPORT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "1e7a036a87f808d76da76ee2d924f1a65aa6911d0a8d2ae3cacd2c0ef2a0b994"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_0478f1074db14a9e99fd6769e923eef2",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0478f1074db14a9e99fd6769e923eef2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_7482092e13ce4d85ac3f5bd2160f8e94",
+              "bytes": 61561,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7482092e13ce4d85ac3f5bd2160f8e94",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "49d61b5eb9aaa40e9ddd55c12063967658b4913ba33993fd1514e0a1ccbac426"
+            },
+            {
+              "artifactId": "artifact_2ff423b2c3524e07b17ecd6c58f4f3d3",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2ff423b2c3524e07b17ecd6c58f4f3d3",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_6fea81d2a9a844d39fea5bc006534680",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6fea81d2a9a844d39fea5bc006534680",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "ae20c47ecc799ee16df8e0c3a72cc0a083711dbd5a257a4d543632e30e72c3f1"
+            },
+            {
+              "artifactId": "artifact_117f3027541147ae9e5dbb5ed867c1b7",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_117f3027541147ae9e5dbb5ed867c1b7",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "FINAL_ANSWER",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_1c4394d9ae2e4984a0bd8990c7ceba03",
+              "bytes": 10005,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1c4394d9ae2e4984a0bd8990c7ceba03",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "QUALITY_REPORT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "0d6abe95d6c04954937d840622b7f97f8a771c7c6b5a56d39645fe0f64140509"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_bca4db1ee48e46a98fccac0210066730",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bca4db1ee48e46a98fccac0210066730",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_3a5976f307d5493b9bd51bfe263b4c3b",
+              "bytes": 73462,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a5976f307d5493b9bd51bfe263b4c3b",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "cdb380ec20daba28c8026077b28f7f2a1f09da9a22005c0bd8868ecfc77ca2bb"
+            },
+            {
+              "artifactId": "artifact_aef6b5a9ce744ad9ae5b9794c87fe0bf",
+              "bytes": 62071,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_aef6b5a9ce744ad9ae5b9794c87fe0bf",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "2af76f7318a698b7f7a99dac300c5de0683c0c5b32aa5b643641fd77fbfb21f5"
+            },
+            {
+              "artifactId": "artifact_eabc86baae7344ffb73ba19d91e305b6",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_eabc86baae7344ffb73ba19d91e305b6",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "bf7e447ef7ba1e8ae3fa95d0c92b5fc2376ff851d15e22dc1ab4805c520aef04"
+            },
+            {
+              "artifactId": "artifact_ac66c922f3c14ab1b909e1c36c82ff95",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ac66c922f3c14ab1b909e1c36c82ff95",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "FINAL_ANSWER",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_e272eed4a4054dc893e23093307f201c",
+              "bytes": 10007,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e272eed4a4054dc893e23093307f201c",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "QUALITY_REPORT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "50b1df0499bae6cc5a8c5fbec852b1acb5ee23bc4ba178678f997d7141966fc9"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_644b1299e4f84f5b86005c52f07055db",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_a049200df0cc43f49616309716bcf6e2",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a049200df0cc43f49616309716bcf6e2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_f74c8c05a36945cfb3d597cb56afa04f",
+              "bytes": 47260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f74c8c05a36945cfb3d597cb56afa04f",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "775cfeed9f074a297748ec78f26ec60e885dd3da61d2b0d05a0a718a7ad9bd13"
+            },
+            {
+              "artifactId": "artifact_fc29ba7866ec44778fe6ff3862d39053",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fc29ba7866ec44778fe6ff3862d39053",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_ca46c7c9407440199cd10559a10ae53a",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ca46c7c9407440199cd10559a10ae53a",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_3339e1a71956422c86789096bf14d2ca",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3339e1a71956422c86789096bf14d2ca",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "66191a12390e057d489194cac0f025360ce83af82cca83772e2cbca7c395a074"
+            },
+            {
+              "artifactId": "artifact_d451642cf10c454a9c6e2c8662172b3b",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d451642cf10c454a9c6e2c8662172b3b",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "FINAL_ANSWER",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_bbc34e68104f41fe95baccf8048dcf24",
+              "bytes": 9810,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bbc34e68104f41fe95baccf8048dcf24",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "QUALITY_REPORT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "c4c1ff975e26967dd01269a831d71390d765537e04543bb103de5fdc9b601cda"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_805050820d28420d87473652ff5643cd",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_29072adade104fcbb53a86b27206800e",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_29072adade104fcbb53a86b27206800e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_d28cabcf0bea47caa6709ecf1ef4bce4",
+              "bytes": 61526,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d28cabcf0bea47caa6709ecf1ef4bce4",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "4a2d5be2d07d1d975e74fd7ac23a336a433e6b5e82cae2872881eff7d05cbb08"
+            },
+            {
+              "artifactId": "artifact_3383a954a8044a34831b12dbbe7621cb",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3383a954a8044a34831b12dbbe7621cb",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_20e3f130e5e649bdbacaebe05346f3cd",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_20e3f130e5e649bdbacaebe05346f3cd",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "94fd2566e96fcafff809bbed1e151d80ebf817c3d29cb0397565bd11cc1fb44c"
+            },
+            {
+              "artifactId": "artifact_7691e3d0021d435aac5ac9ed8e43a9b6",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7691e3d0021d435aac5ac9ed8e43a9b6",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "FINAL_ANSWER",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_1e16d7716d1f4cb8ad826569469328fa",
+              "bytes": 10299,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1e16d7716d1f4cb8ad826569469328fa",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "QUALITY_REPORT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "73a6bf118800671470df0b96ff75a59e11b5ebb6c9fd8900777215c03e3dc56f"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_9b10216ce2c045218f8769e36812b47d",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_1a7f83b8d43140cc9f945fa7d6702440",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1a7f83b8d43140cc9f945fa7d6702440",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_3498f6d09c5d482aac9c28e0073f237f",
+              "bytes": 73430,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3498f6d09c5d482aac9c28e0073f237f",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "31c3966758e2702fab43337fc29639e847012fa6227268c622dfe8df65ec470a"
+            },
+            {
+              "artifactId": "artifact_6293050644d145c19f8ba15bad92403a",
+              "bytes": 62085,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6293050644d145c19f8ba15bad92403a",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "5ed55d91b334a71084676de9e095b8f76d318a305b558bf6ea415bd670cae308"
+            },
+            {
+              "artifactId": "artifact_4078557bea0446a995c40a90e5042f0a",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_4078557bea0446a995c40a90e5042f0a",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "fd2bfdf7d7107b09e784f7339310ef84adf14ce0d3fba5a6120950bdd9b616d8"
+            },
+            {
+              "artifactId": "artifact_3a524f61b4314b5fb4ffcc883830a5a6",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a524f61b4314b5fb4ffcc883830a5a6",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "FINAL_ANSWER",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_36f8acbcfae849ff83a3b03b090dabad",
+              "bytes": 10301,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_36f8acbcfae849ff83a3b03b090dabad",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "QUALITY_REPORT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "cfbc41b229533ace81c0f18e698cdf8fed9d651199c4941f7a6655967f391db6"
+            }
+          ],
+          "assetDigest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+          "assetId": "uap-editorial-jade",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+          "syntheticData": true
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-enterprise-slate",
+      "version": "2",
+      "sha256": "9d24bf84edfa0f508a1a627f5d6c36e97c314bb7d59bbb0fd2361ec450cc38d8",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-enterprise-slate",
+      "version": "1",
+      "sha256": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_2b48badf0b37448d8ec8b86568016247",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2b48badf0b37448d8ec8b86568016247",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_7825af024ce34309aab192795bac78ba",
+              "bytes": 41328,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7825af024ce34309aab192795bac78ba",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "14c53fa79b4b2c37590907dece12aa92a21cc5891a4ed99b293379236ede7a84"
+            },
+            {
+              "artifactId": "artifact_fff6790c445d476d84657e5cee843325",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fff6790c445d476d84657e5cee843325",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_6a9c16da542142a28c4eed8bf8bf357c",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6a9c16da542142a28c4eed8bf8bf357c",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "305a243891b56c035b8dc30eca0191d5373deed9cf01f4ebdde96515052b6801"
+            },
+            {
+              "artifactId": "artifact_ef525fba45c74624bdf074286fdf30dc",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ef525fba45c74624bdf074286fdf30dc",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "FINAL_ANSWER",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_6d0931b4831c4da8bdbdc5cbeed2a538",
+              "bytes": 8837,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6d0931b4831c4da8bdbdc5cbeed2a538",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "QUALITY_REPORT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "03b9c37542571ef181b1226a40d7bd6db2c63e4bf33296b9650cf4f27abbe891"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_014e4818049b44009deadc938fbc961e",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_014e4818049b44009deadc938fbc961e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_8760ed31d45d415eafbccb8541793bec",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8760ed31d45d415eafbccb8541793bec",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_1a58747b503e47b98df4edeaa978f183",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1a58747b503e47b98df4edeaa978f183",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_621689d3bea34f8cb9a96d41bd4372bd",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_621689d3bea34f8cb9a96d41bd4372bd",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "0f06a7c8d914143b7b0ddfac7b353adef61edbb0b45fe187586717ad209f5aca"
+            },
+            {
+              "artifactId": "artifact_b4e19d5c72894046b545f8550b34b47f",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b4e19d5c72894046b545f8550b34b47f",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "FINAL_ANSWER",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_5c0f39d42a744a37bbf390c955d4fa21",
+              "bytes": 9276,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_5c0f39d42a744a37bbf390c955d4fa21",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "QUALITY_REPORT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "66d047feaf69804f5f9a3f29f54720a0ef411d166b14973213af615c2a39081c"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_fe982866dc80419aa3b4724008b4d57a",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fe982866dc80419aa3b4724008b4d57a",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_62bb6eb5485b4a7fa62fb9bb738cbfe0",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_62bb6eb5485b4a7fa62fb9bb738cbfe0",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_d29c1db6009843b98db39832247c86a4",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d29c1db6009843b98db39832247c86a4",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_bff5a369d2914e15b9b6f7f104fc406e",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bff5a369d2914e15b9b6f7f104fc406e",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "9cd035a9e50a2c3f9ea022e7e12397cfebdd84cdcfc4cd0f962fbbc4174cbc89"
+            },
+            {
+              "artifactId": "artifact_e4eec46c153242bcb6a560368ab4f0cf",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e4eec46c153242bcb6a560368ab4f0cf",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_e0b9eaae8b1642f29c645eb0831310c4",
+              "bytes": 9283,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e0b9eaae8b1642f29c645eb0831310c4",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "28163504913acb1525fd266fd65b194dc3145a88aae01b59a74a1dbe8d12b380"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_45f0ea4ad2684a1d83b1137df53610ab",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_45f0ea4ad2684a1d83b1137df53610ab",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_77402f4d2fb84b10a22730d726c5ddb9",
+              "bytes": 42405,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_77402f4d2fb84b10a22730d726c5ddb9",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "0c2a39a828c69f41dbccd3b2c7edf10f85095cdbce476378968a520cb25bbf74"
+            },
+            {
+              "artifactId": "artifact_b15a6b5a78ff4c2c9379eea2344d411e",
+              "bytes": 41328,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b15a6b5a78ff4c2c9379eea2344d411e",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "14c53fa79b4b2c37590907dece12aa92a21cc5891a4ed99b293379236ede7a84"
+            },
+            {
+              "artifactId": "artifact_a609f1cc56584798a28633114cedff8f",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a609f1cc56584798a28633114cedff8f",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_8754eccac37647819c88f7092b4359df",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8754eccac37647819c88f7092b4359df",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "def79b1a2b79c07d6cf79c19acbd3e59dc725dc51930258829cbff3b2a9819b1"
+            },
+            {
+              "artifactId": "artifact_57bd9c51a289451aa4cf0360409d1197",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_57bd9c51a289451aa4cf0360409d1197",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_cf5bbd3690b94fb38cdcf377636cc4c9",
+              "bytes": 9531,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cf5bbd3690b94fb38cdcf377636cc4c9",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "2279daa162f3c78a1c9ca4e86ab5ea356e21f62ebbeebc68c7c7f78dec965b8d"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_1dcfa59889a6476a900f999f70c7f37c",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1dcfa59889a6476a900f999f70c7f37c",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_0acc7f8ccb7e41bc98361946c220d377",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0acc7f8ccb7e41bc98361946c220d377",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_d3651169900e4478b26ebf913e4b3b3c",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d3651169900e4478b26ebf913e4b3b3c",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_c374f64d9fe5461eb521d9b223d81c64",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c374f64d9fe5461eb521d9b223d81c64",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "9c1ee64991b156e404d26ea5504aa96730b7ed29d9ed5e31b86bdc0e329dfc7a"
+            },
+            {
+              "artifactId": "artifact_cf8a9d328e2c45d8b632da2fa7e657ce",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cf8a9d328e2c45d8b632da2fa7e657ce",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "FINAL_ANSWER",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_09fabce6252d43a589d55b3b47bfb9ce",
+              "bytes": 10020,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_09fabce6252d43a589d55b3b47bfb9ce",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "QUALITY_REPORT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "8e3f2788be9c3d338cc3dfbee552be09e0fc44b8cf639977f5501af9185324cd"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_e832494b908d43d9b5ede57df3712564",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_26b7a7aed72b4c069980817ab87b827f",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_26b7a7aed72b4c069980817ab87b827f",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_216be0826fdf49d79f51988d41c4a2c9",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_216be0826fdf49d79f51988d41c4a2c9",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_0f1e89100eae4d5db2a3c1e915e90578",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0f1e89100eae4d5db2a3c1e915e90578",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_db1244f99a51499bb5089ddf13b60464",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_db1244f99a51499bb5089ddf13b60464",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "007959842d0e70db213e00802ccd8643d159127af14854402cb8197ecacd01fa"
+            },
+            {
+              "artifactId": "artifact_a1b01682e22549beae9d6c9eb77e6cde",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a1b01682e22549beae9d6c9eb77e6cde",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "FINAL_ANSWER",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_0b017e3a0b634b4985a22ace575db459",
+              "bytes": 10022,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0b017e3a0b634b4985a22ace575db459",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "QUALITY_REPORT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "ed91463125104977efcebbe7d6dd371f2bf2db3ad839496e8372ecdd8379b72a"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_317ece5e156543379cf7627d46cea014",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_85a60921469a4dcabf7cc00ea40725aa",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_85a60921469a4dcabf7cc00ea40725aa",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_647b6da5ff534054ba84dd5075f98593",
+              "bytes": 42405,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_647b6da5ff534054ba84dd5075f98593",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "0c2a39a828c69f41dbccd3b2c7edf10f85095cdbce476378968a520cb25bbf74"
+            },
+            {
+              "artifactId": "artifact_54d5b02c8bb44006b4f6a2dbeb411ba8",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_54d5b02c8bb44006b4f6a2dbeb411ba8",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_f2485fde4eb8416db0030e175f258930",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f2485fde4eb8416db0030e175f258930",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_72c2e60bed6e41ce983876ab9039b910",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_72c2e60bed6e41ce983876ab9039b910",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1683f402fe1a2824c6348e6f4a011c3d0423e600ac45cba0ccb794a0212f5e97"
+            },
+            {
+              "artifactId": "artifact_6a005fe8a05646a898dffc9cc8fc3b91",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6a005fe8a05646a898dffc9cc8fc3b91",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_3317b411925445ed85cdd92483ce0728",
+              "bytes": 9825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3317b411925445ed85cdd92483ce0728",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "ac3aecebd298af0b09968c220a2a8f3e9b998b803d2d4502bf01378d399c0ac6"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7a321a699dad41d7b02230265a8764f4",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_3a615652a64b43f29866333f3d5216a2",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a615652a64b43f29866333f3d5216a2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_785bee4e9d5c4abca4046eabac05e1a6",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_785bee4e9d5c4abca4046eabac05e1a6",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_1482fef660254e2a849470eed97d93e3",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1482fef660254e2a849470eed97d93e3",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_2bc2a7e6a3b542a7b92e6f43f3dbc994",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2bc2a7e6a3b542a7b92e6f43f3dbc994",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "d0dd744b757dee3f627cafe6e4d41387bf0ee3277a45c2032a1e2aa8886ac100"
+            },
+            {
+              "artifactId": "artifact_9741d4167b5a46709221fdb5c6b0faf7",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_9741d4167b5a46709221fdb5c6b0faf7",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "FINAL_ANSWER",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_9728b1aea4094db1b181fedd362b0705",
+              "bytes": 10314,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_9728b1aea4094db1b181fedd362b0705",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "QUALITY_REPORT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "26e6a8c27a217decd5a29ad050f77a415693dfcee47736906e91963bc1dd6ce4"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_d86b77b294e9436da441a70053bf746f",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d86b77b294e9436da441a70053bf746f",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_d250c9a70a074fb395c0f09c6075d9c5",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d250c9a70a074fb395c0f09c6075d9c5",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_2cf1ab32c2664a1fa06ab8ba483eb9eb",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2cf1ab32c2664a1fa06ab8ba483eb9eb",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_ff202c64d77549dcb922e81f5cd8d4a8",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ff202c64d77549dcb922e81f5cd8d4a8",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "9c16f80359adf9d4556e24ed517497998cba56dfb9b1a5126faabe893250e2c6"
+            },
+            {
+              "artifactId": "artifact_f8b62aac4bed4ef1a0fdb945025f44f0",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f8b62aac4bed4ef1a0fdb945025f44f0",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "FINAL_ANSWER",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_ec1c3560583b4028919e4800fb218f10",
+              "bytes": 10316,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ec1c3560583b4028919e4800fb218f10",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "QUALITY_REPORT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "a205236786eb56f0330e7cda6076fa837e469c37347b2e75a5af02ecd0a3cca4"
+            }
+          ],
+          "assetDigest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+          "assetId": "uap-enterprise-slate",
+          "assetKind": "design-system",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+          "syntheticData": true
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-form-detail",
+      "version": "1",
+      "sha256": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_014e4818049b44009deadc938fbc961e",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_014e4818049b44009deadc938fbc961e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_8760ed31d45d415eafbccb8541793bec",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8760ed31d45d415eafbccb8541793bec",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_1a58747b503e47b98df4edeaa978f183",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1a58747b503e47b98df4edeaa978f183",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_e3f6542548c44447a8f02e8742acc867",
+              "role": "SCREENSHOT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_621689d3bea34f8cb9a96d41bd4372bd",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_621689d3bea34f8cb9a96d41bd4372bd",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "0f06a7c8d914143b7b0ddfac7b353adef61edbb0b45fe187586717ad209f5aca"
+            },
+            {
+              "artifactId": "artifact_b4e19d5c72894046b545f8550b34b47f",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b4e19d5c72894046b545f8550b34b47f",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "FINAL_ANSWER",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_5c0f39d42a744a37bbf390c955d4fa21",
+              "bytes": 9276,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_5c0f39d42a744a37bbf390c955d4fa21",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_9c9bec1e9cb545b980f818678aeabb72",
+              "role": "QUALITY_REPORT",
+              "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+              "sha256": "66d047feaf69804f5f9a3f29f54720a0ef411d166b14973213af615c2a39081c"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_68f02725b94f4a58b2d8ec1167ae6965",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_f218992260694e3992ee5adb28165ef8",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f218992260694e3992ee5adb28165ef8",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_7952e012651e40ee925813e9fe0b0a21",
+              "bytes": 61561,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7952e012651e40ee925813e9fe0b0a21",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "49d61b5eb9aaa40e9ddd55c12063967658b4913ba33993fd1514e0a1ccbac426"
+            },
+            {
+              "artifactId": "artifact_b515f633fa41438f9b3034c422efa808",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b515f633fa41438f9b3034c422efa808",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_792dc85f3ca5488487e6da716faa1b04",
+              "role": "SCREENSHOT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_867a20fe34e74ab2bb9a5172151f57d9",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_867a20fe34e74ab2bb9a5172151f57d9",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "e590022fed0090ac1921d874b3464a84cd478f849c08369d97f0e83ba9b1b05d"
+            },
+            {
+              "artifactId": "artifact_40c1dbaf3cdd4d379d0b0f72971e181e",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_40c1dbaf3cdd4d379d0b0f72971e181e",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "FINAL_ANSWER",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_f912656bc47a467492206d9a8bb7f56e",
+              "bytes": 9260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f912656bc47a467492206d9a8bb7f56e",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_209ddf15e2b546a3ac975fd58a7d4286",
+              "role": "QUALITY_REPORT",
+              "runId": "run_13b745bec46943feb392d4876dd97fa9",
+              "sha256": "8d452441e8974b5a03197f9513068b010b9a7b2837dd729ee1a1cfcd4301311a"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_13b745bec46943feb392d4876dd97fa9",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_1dcfa59889a6476a900f999f70c7f37c",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1dcfa59889a6476a900f999f70c7f37c",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_0acc7f8ccb7e41bc98361946c220d377",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0acc7f8ccb7e41bc98361946c220d377",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_d3651169900e4478b26ebf913e4b3b3c",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d3651169900e4478b26ebf913e4b3b3c",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_2981b1e3de7e459da1194d57ee06bb44",
+              "role": "SCREENSHOT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_c374f64d9fe5461eb521d9b223d81c64",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c374f64d9fe5461eb521d9b223d81c64",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "9c1ee64991b156e404d26ea5504aa96730b7ed29d9ed5e31b86bdc0e329dfc7a"
+            },
+            {
+              "artifactId": "artifact_cf8a9d328e2c45d8b632da2fa7e657ce",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cf8a9d328e2c45d8b632da2fa7e657ce",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "FINAL_ANSWER",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_09fabce6252d43a589d55b3b47bfb9ce",
+              "bytes": 10020,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_09fabce6252d43a589d55b3b47bfb9ce",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_73a52a6bdc874fd790173cbc7ea51608",
+              "role": "QUALITY_REPORT",
+              "runId": "run_e832494b908d43d9b5ede57df3712564",
+              "sha256": "8e3f2788be9c3d338cc3dfbee552be09e0fc44b8cf639977f5501af9185324cd"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_e832494b908d43d9b5ede57df3712564",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_0478f1074db14a9e99fd6769e923eef2",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0478f1074db14a9e99fd6769e923eef2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_7482092e13ce4d85ac3f5bd2160f8e94",
+              "bytes": 61561,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7482092e13ce4d85ac3f5bd2160f8e94",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "49d61b5eb9aaa40e9ddd55c12063967658b4913ba33993fd1514e0a1ccbac426"
+            },
+            {
+              "artifactId": "artifact_2ff423b2c3524e07b17ecd6c58f4f3d3",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2ff423b2c3524e07b17ecd6c58f4f3d3",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_da7f4fa0645946cdbf758b16cdaf3337",
+              "role": "SCREENSHOT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_6fea81d2a9a844d39fea5bc006534680",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6fea81d2a9a844d39fea5bc006534680",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "ae20c47ecc799ee16df8e0c3a72cc0a083711dbd5a257a4d543632e30e72c3f1"
+            },
+            {
+              "artifactId": "artifact_117f3027541147ae9e5dbb5ed867c1b7",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_117f3027541147ae9e5dbb5ed867c1b7",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "FINAL_ANSWER",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_1c4394d9ae2e4984a0bd8990c7ceba03",
+              "bytes": 10005,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1c4394d9ae2e4984a0bd8990c7ceba03",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_5f6002718bc84ff6bb32b400741e60d0",
+              "role": "QUALITY_REPORT",
+              "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+              "sha256": "0d6abe95d6c04954937d840622b7f97f8a771c7c6b5a56d39645fe0f64140509"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_846e82645d7c49d98c159f6cb65429f9",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_3a615652a64b43f29866333f3d5216a2",
+              "bytes": 53099,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a615652a64b43f29866333f3d5216a2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "06e9cce7acc6cf636b09264b9bc1decaaaa7877be02f255df00d90b6816a48ee"
+            },
+            {
+              "artifactId": "artifact_785bee4e9d5c4abca4046eabac05e1a6",
+              "bytes": 54131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_785bee4e9d5c4abca4046eabac05e1a6",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "23e83818a6c801504ea053ab028653418544b676c7c7272b1857c2e69c88dd90"
+            },
+            {
+              "artifactId": "artifact_1482fef660254e2a849470eed97d93e3",
+              "bytes": 42563,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1482fef660254e2a849470eed97d93e3",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_6e99305cff0e4b228989ffca93d06161",
+              "role": "SCREENSHOT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "df4fad465e2172c28cf06d46cbe4c9688ab19bd7fe4825d489326fff3a5de119"
+            },
+            {
+              "artifactId": "artifact_2bc2a7e6a3b542a7b92e6f43f3dbc994",
+              "bytes": 3095,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2bc2a7e6a3b542a7b92e6f43f3dbc994",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "d0dd744b757dee3f627cafe6e4d41387bf0ee3277a45c2032a1e2aa8886ac100"
+            },
+            {
+              "artifactId": "artifact_9741d4167b5a46709221fdb5c6b0faf7",
+              "bytes": 8139,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_9741d4167b5a46709221fdb5c6b0faf7",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "FINAL_ANSWER",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "583a21950f1e9e87159cb15f8572a04a936ae758c7a472ee6d56e8efee38395b"
+            },
+            {
+              "artifactId": "artifact_9728b1aea4094db1b181fedd362b0705",
+              "bytes": 10314,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_9728b1aea4094db1b181fedd362b0705",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_17d5359cf98c4dc5b34a4b63190427a4",
+              "role": "QUALITY_REPORT",
+              "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+              "sha256": "26e6a8c27a217decd5a29ad050f77a415693dfcee47736906e91963bc1dd6ce4"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_50e21a33d4f94c238baf0dfad8695c8f",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_29072adade104fcbb53a86b27206800e",
+              "bytes": 59699,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_29072adade104fcbb53a86b27206800e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "810afab46624cafb3ca6008ee724f517fa38733459d9abfeb994198838812726"
+            },
+            {
+              "artifactId": "artifact_d28cabcf0bea47caa6709ecf1ef4bce4",
+              "bytes": 61526,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d28cabcf0bea47caa6709ecf1ef4bce4",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "4a2d5be2d07d1d975e74fd7ac23a336a433e6b5e82cae2872881eff7d05cbb08"
+            },
+            {
+              "artifactId": "artifact_3383a954a8044a34831b12dbbe7621cb",
+              "bytes": 47826,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3383a954a8044a34831b12dbbe7621cb",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_dd9286be16504d639535480e44f654b0",
+              "role": "SCREENSHOT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "cfe6b31de81f1f99e4a285e40d838175650260837b8434d9cc800feb5b7618c0"
+            },
+            {
+              "artifactId": "artifact_20e3f130e5e649bdbacaebe05346f3cd",
+              "bytes": 3119,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_20e3f130e5e649bdbacaebe05346f3cd",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "94fd2566e96fcafff809bbed1e151d80ebf817c3d29cb0397565bd11cc1fb44c"
+            },
+            {
+              "artifactId": "artifact_7691e3d0021d435aac5ac9ed8e43a9b6",
+              "bytes": 8131,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7691e3d0021d435aac5ac9ed8e43a9b6",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "FINAL_ANSWER",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "e9f171a9e7bd3b30bee3252343bd9cde9856eb89eaeedadb33b8d493718bdfd4"
+            },
+            {
+              "artifactId": "artifact_1e16d7716d1f4cb8ad826569469328fa",
+              "bytes": 10299,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1e16d7716d1f4cb8ad826569469328fa",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_bb03f85bc24346648cc75206f2a66b2a",
+              "role": "QUALITY_REPORT",
+              "runId": "run_9b10216ce2c045218f8769e36812b47d",
+              "sha256": "73a6bf118800671470df0b96ff75a59e11b5ebb6c9fd8900777215c03e3dc56f"
+            }
+          ],
+          "assetDigest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+          "assetId": "uap-form-detail",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+            "id": "uap-form-detail",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_9b10216ce2c045218f8769e36812b47d",
+          "syntheticData": true
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-kanban",
+      "version": "1",
+      "sha256": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_fe982866dc80419aa3b4724008b4d57a",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fe982866dc80419aa3b4724008b4d57a",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_62bb6eb5485b4a7fa62fb9bb738cbfe0",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_62bb6eb5485b4a7fa62fb9bb738cbfe0",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_d29c1db6009843b98db39832247c86a4",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d29c1db6009843b98db39832247c86a4",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_87b6b67448d141339ff28f8b63f884e0",
+              "role": "SCREENSHOT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_bff5a369d2914e15b9b6f7f104fc406e",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bff5a369d2914e15b9b6f7f104fc406e",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "9cd035a9e50a2c3f9ea022e7e12397cfebdd84cdcfc4cd0f962fbbc4174cbc89"
+            },
+            {
+              "artifactId": "artifact_e4eec46c153242bcb6a560368ab4f0cf",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e4eec46c153242bcb6a560368ab4f0cf",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_e0b9eaae8b1642f29c645eb0831310c4",
+              "bytes": 9283,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e0b9eaae8b1642f29c645eb0831310c4",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_b7d66ecb4b884176ad706629e0ff8ec6",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+              "sha256": "28163504913acb1525fd266fd65b194dc3145a88aae01b59a74a1dbe8d12b380"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7165917676834d6ea7a4a91a06d1d58f",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_280ee06b113a47aea4de6d7f1c8eb20e",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_280ee06b113a47aea4de6d7f1c8eb20e",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_8cb0ace6c57742c7af10b72ad073971f",
+              "bytes": 73462,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8cb0ace6c57742c7af10b72ad073971f",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "cdb380ec20daba28c8026077b28f7f2a1f09da9a22005c0bd8868ecfc77ca2bb"
+            },
+            {
+              "artifactId": "artifact_b98fbfbb2ace42c1834840b72204d193",
+              "bytes": 62085,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b98fbfbb2ace42c1834840b72204d193",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_f6d5b7fccd07491eb1c105be192c81ac",
+              "role": "SCREENSHOT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "5ed55d91b334a71084676de9e095b8f76d318a305b558bf6ea415bd670cae308"
+            },
+            {
+              "artifactId": "artifact_89654d0d19b0462f8efdf48c1559c4f1",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_89654d0d19b0462f8efdf48c1559c4f1",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "b38b22ccc024471327a3d0d1761e29593ad85938f32cc4f76892d1cef02d1ee8"
+            },
+            {
+              "artifactId": "artifact_2c4791dcfb8549658cc67a2626ac93b3",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2c4791dcfb8549658cc67a2626ac93b3",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "FINAL_ANSWER",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_e8ecc2111ec647dfb9d7826d65792ae6",
+              "bytes": 9267,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e8ecc2111ec647dfb9d7826d65792ae6",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_9e9d88e084d9462ba20c8ce3c2d4defd",
+              "role": "QUALITY_REPORT",
+              "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+              "sha256": "a7e0a3c2edd2c748b457c27fe2ef0707f3ee1e34f78b8585e1bdda0133c02101"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_8f3b7e78acd546dbbb53445737bd4697",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_26b7a7aed72b4c069980817ab87b827f",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_26b7a7aed72b4c069980817ab87b827f",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_216be0826fdf49d79f51988d41c4a2c9",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_216be0826fdf49d79f51988d41c4a2c9",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_0f1e89100eae4d5db2a3c1e915e90578",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0f1e89100eae4d5db2a3c1e915e90578",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_ac3cafa3f7bd4878936f8f4bfe4ba81d",
+              "role": "SCREENSHOT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_db1244f99a51499bb5089ddf13b60464",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_db1244f99a51499bb5089ddf13b60464",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "007959842d0e70db213e00802ccd8643d159127af14854402cb8197ecacd01fa"
+            },
+            {
+              "artifactId": "artifact_a1b01682e22549beae9d6c9eb77e6cde",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a1b01682e22549beae9d6c9eb77e6cde",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "FINAL_ANSWER",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_0b017e3a0b634b4985a22ace575db459",
+              "bytes": 10022,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_0b017e3a0b634b4985a22ace575db459",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_25efaede5dba4e1ab4ef60193af4adc3",
+              "role": "QUALITY_REPORT",
+              "runId": "run_317ece5e156543379cf7627d46cea014",
+              "sha256": "ed91463125104977efcebbe7d6dd371f2bf2db3ad839496e8372ecdd8379b72a"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_317ece5e156543379cf7627d46cea014",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_bca4db1ee48e46a98fccac0210066730",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bca4db1ee48e46a98fccac0210066730",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_3a5976f307d5493b9bd51bfe263b4c3b",
+              "bytes": 73462,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a5976f307d5493b9bd51bfe263b4c3b",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "cdb380ec20daba28c8026077b28f7f2a1f09da9a22005c0bd8868ecfc77ca2bb"
+            },
+            {
+              "artifactId": "artifact_aef6b5a9ce744ad9ae5b9794c87fe0bf",
+              "bytes": 62071,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_aef6b5a9ce744ad9ae5b9794c87fe0bf",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_4b0c39c6705d4fdd98daadda2bf8dc5e",
+              "role": "SCREENSHOT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "2af76f7318a698b7f7a99dac300c5de0683c0c5b32aa5b643641fd77fbfb21f5"
+            },
+            {
+              "artifactId": "artifact_eabc86baae7344ffb73ba19d91e305b6",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_eabc86baae7344ffb73ba19d91e305b6",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "bf7e447ef7ba1e8ae3fa95d0c92b5fc2376ff851d15e22dc1ab4805c520aef04"
+            },
+            {
+              "artifactId": "artifact_ac66c922f3c14ab1b909e1c36c82ff95",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ac66c922f3c14ab1b909e1c36c82ff95",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "FINAL_ANSWER",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_e272eed4a4054dc893e23093307f201c",
+              "bytes": 10007,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_e272eed4a4054dc893e23093307f201c",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_8bd8e9aaa03943178f0be366fdb0ec72",
+              "role": "QUALITY_REPORT",
+              "runId": "run_644b1299e4f84f5b86005c52f07055db",
+              "sha256": "50b1df0499bae6cc5a8c5fbec852b1acb5ee23bc4ba178678f997d7141966fc9"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_644b1299e4f84f5b86005c52f07055db",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_d86b77b294e9436da441a70053bf746f",
+              "bytes": 65403,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d86b77b294e9436da441a70053bf746f",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "6e4207cca6b367ec26bf349450f4430ba1a977bac6e13f2fd64edd16f84b7973"
+            },
+            {
+              "artifactId": "artifact_d250c9a70a074fb395c0f09c6075d9c5",
+              "bytes": 66306,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d250c9a70a074fb395c0f09c6075d9c5",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "f028c852bb60f5654146bd1d8923a362c899ae7e8cfe598b4d22c74b43d55dd6"
+            },
+            {
+              "artifactId": "artifact_2cf1ab32c2664a1fa06ab8ba483eb9eb",
+              "bytes": 56983,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2cf1ab32c2664a1fa06ab8ba483eb9eb",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_cde4b049185b450f8f63c07af69b8502",
+              "role": "SCREENSHOT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "1abac3c1e9ed380034c3b324fbaf2310415e3a1fc152877a7644cb1d2981ef20"
+            },
+            {
+              "artifactId": "artifact_ff202c64d77549dcb922e81f5cd8d4a8",
+              "bytes": 3460,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ff202c64d77549dcb922e81f5cd8d4a8",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "9c16f80359adf9d4556e24ed517497998cba56dfb9b1a5126faabe893250e2c6"
+            },
+            {
+              "artifactId": "artifact_f8b62aac4bed4ef1a0fdb945025f44f0",
+              "bytes": 8881,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f8b62aac4bed4ef1a0fdb945025f44f0",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "FINAL_ANSWER",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "9d7e3ed15e0bf640c0d8687a4352984916bd9edfe66e68d5686602213060bc8e"
+            },
+            {
+              "artifactId": "artifact_ec1c3560583b4028919e4800fb218f10",
+              "bytes": 10316,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ec1c3560583b4028919e4800fb218f10",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_debc8455f60444caaf3a032157fe7512",
+              "role": "QUALITY_REPORT",
+              "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+              "sha256": "a205236786eb56f0330e7cda6076fa837e469c37347b2e75a5af02ecd0a3cca4"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_72a88b03cbdd43acb15d2d7dc8494bb7",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_1a7f83b8d43140cc9f945fa7d6702440",
+              "bytes": 71887,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_1a7f83b8d43140cc9f945fa7d6702440",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "63ecfc7ce3a4a2605ca09c32fc050639e8fc1fdc1710a914aee65385b997fd9e"
+            },
+            {
+              "artifactId": "artifact_3498f6d09c5d482aac9c28e0073f237f",
+              "bytes": 73430,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3498f6d09c5d482aac9c28e0073f237f",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "31c3966758e2702fab43337fc29639e847012fa6227268c622dfe8df65ec470a"
+            },
+            {
+              "artifactId": "artifact_6293050644d145c19f8ba15bad92403a",
+              "bytes": 62085,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6293050644d145c19f8ba15bad92403a",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_7dfb5f4704cf46cfbb2248edc8c08072",
+              "role": "SCREENSHOT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "5ed55d91b334a71084676de9e095b8f76d318a305b558bf6ea415bd670cae308"
+            },
+            {
+              "artifactId": "artifact_4078557bea0446a995c40a90e5042f0a",
+              "bytes": 3484,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_4078557bea0446a995c40a90e5042f0a",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "fd2bfdf7d7107b09e784f7339310ef84adf14ce0d3fba5a6120950bdd9b616d8"
+            },
+            {
+              "artifactId": "artifact_3a524f61b4314b5fb4ffcc883830a5a6",
+              "bytes": 8873,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3a524f61b4314b5fb4ffcc883830a5a6",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "FINAL_ANSWER",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "3fb6acec91afbec45d0dc1095aa300a004c81856baed0c109fbbcfda42c25a6c"
+            },
+            {
+              "artifactId": "artifact_36f8acbcfae849ff83a3b03b090dabad",
+              "bytes": 10301,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_36f8acbcfae849ff83a3b03b090dabad",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_ee9ad05ba1fa41009137bcf4637be8b5",
+              "role": "QUALITY_REPORT",
+              "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+              "sha256": "cfbc41b229533ace81c0f18e698cdf8fed9d651199c4941f7a6655967f391db6"
+            }
+          ],
+          "assetDigest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+          "assetId": "uap-kanban",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+            "id": "uap-kanban",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_443b0d429ddd473ebe3f71df19d1198f",
+          "syntheticData": true
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-ledger",
+      "version": "1",
+      "sha256": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "previews": [
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_2b48badf0b37448d8ec8b86568016247",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2b48badf0b37448d8ec8b86568016247",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_7825af024ce34309aab192795bac78ba",
+              "bytes": 41328,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_7825af024ce34309aab192795bac78ba",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "14c53fa79b4b2c37590907dece12aa92a21cc5891a4ed99b293379236ede7a84"
+            },
+            {
+              "artifactId": "artifact_fff6790c445d476d84657e5cee843325",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fff6790c445d476d84657e5cee843325",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_40c6e2464ea54e7eac228a7905d12d8c",
+              "role": "SCREENSHOT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_6a9c16da542142a28c4eed8bf8bf357c",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6a9c16da542142a28c4eed8bf8bf357c",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "305a243891b56c035b8dc30eca0191d5373deed9cf01f4ebdde96515052b6801"
+            },
+            {
+              "artifactId": "artifact_ef525fba45c74624bdf074286fdf30dc",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ef525fba45c74624bdf074286fdf30dc",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "FINAL_ANSWER",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_6d0931b4831c4da8bdbdc5cbeed2a538",
+              "bytes": 8837,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6d0931b4831c4da8bdbdc5cbeed2a538",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_18652cb8c7334fc183269bf6a464db9e",
+              "role": "QUALITY_REPORT",
+              "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+              "sha256": "03b9c37542571ef181b1226a40d7bd6db2c63e4bf33296b9650cf4f27abbe891"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_4aac6ea888e54c4986a63a601c9ef431",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_64186e918ffa400b946434479c9af949",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_64186e918ffa400b946434479c9af949",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_cc49fcbcde38475aa09fdff04731667c",
+              "bytes": 45825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cc49fcbcde38475aa09fdff04731667c",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "6260bd84991a588c1a8e57a8a0054fecff70954b0c7b85046fbd323fd2e313b9"
+            },
+            {
+              "artifactId": "artifact_3827a8fd389a4d66835c82c22f034923",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3827a8fd389a4d66835c82c22f034923",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_448a446756a146889540b1b67074959c",
+              "role": "SCREENSHOT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_c5d14fadbb8740cd8dccd7d0d96e0d7f",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c5d14fadbb8740cd8dccd7d0d96e0d7f",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "892be6214a68f5743b668e00b9be5b2353aca515e655ce9cdfd2ac18830060b0"
+            },
+            {
+              "artifactId": "artifact_4c2a0150459b45409a70ce98f79d5302",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_4c2a0150459b45409a70ce98f79d5302",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "FINAL_ANSWER",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_608100c42ef44aa685eb5621c11e3284",
+              "bytes": 8821,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_608100c42ef44aa685eb5621c11e3284",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_63bfe95ca9ac43038d99b7f7cddda831",
+              "role": "QUALITY_REPORT",
+              "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+              "sha256": "680cf0ef72bbc50bcaf33c790e3edec9af4e23e25ab744ed6065813e33383525"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_3ce25f49c5694d8b86e3f0a88fc5f55a",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_45f0ea4ad2684a1d83b1137df53610ab",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_45f0ea4ad2684a1d83b1137df53610ab",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_77402f4d2fb84b10a22730d726c5ddb9",
+              "bytes": 42405,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_77402f4d2fb84b10a22730d726c5ddb9",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "0c2a39a828c69f41dbccd3b2c7edf10f85095cdbce476378968a520cb25bbf74"
+            },
+            {
+              "artifactId": "artifact_b15a6b5a78ff4c2c9379eea2344d411e",
+              "bytes": 41328,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_b15a6b5a78ff4c2c9379eea2344d411e",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "14c53fa79b4b2c37590907dece12aa92a21cc5891a4ed99b293379236ede7a84"
+            },
+            {
+              "artifactId": "artifact_a609f1cc56584798a28633114cedff8f",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a609f1cc56584798a28633114cedff8f",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_57126f9cde6647c2bde873a009ddce90",
+              "role": "SCREENSHOT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_8754eccac37647819c88f7092b4359df",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8754eccac37647819c88f7092b4359df",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "def79b1a2b79c07d6cf79c19acbd3e59dc725dc51930258829cbff3b2a9819b1"
+            },
+            {
+              "artifactId": "artifact_57bd9c51a289451aa4cf0360409d1197",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_57bd9c51a289451aa4cf0360409d1197",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_cf5bbd3690b94fb38cdcf377636cc4c9",
+              "bytes": 9531,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_cf5bbd3690b94fb38cdcf377636cc4c9",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_2c33d82f3a4d46a3bcc9af6df6796481",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+              "sha256": "2279daa162f3c78a1c9ca4e86ab5ea356e21f62ebbeebc68c7c7f78dec965b8d"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7b9011dce14c4551b3a92625af961ad3",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_bfd14f47374141cfafcbd9666cf07e0c",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bfd14f47374141cfafcbd9666cf07e0c",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_f28421c097394535be37da917a1f2ef6",
+              "bytes": 47260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f28421c097394535be37da917a1f2ef6",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "775cfeed9f074a297748ec78f26ec60e885dd3da61d2b0d05a0a718a7ad9bd13"
+            },
+            {
+              "artifactId": "artifact_8123bd716df54c0cba02ac49f62b4fea",
+              "bytes": 45825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_8123bd716df54c0cba02ac49f62b4fea",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "6260bd84991a588c1a8e57a8a0054fecff70954b0c7b85046fbd323fd2e313b9"
+            },
+            {
+              "artifactId": "artifact_960fb30d62e441c68bc432b88e612f03",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_960fb30d62e441c68bc432b88e612f03",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_7910b214cd2f4601b3872bce5f208f04",
+              "role": "SCREENSHOT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_330d5ed919f34002b6e6c53d74875396",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_330d5ed919f34002b6e6c53d74875396",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "9053d69e3e06d22ffea22989544a87babf1dc45c6f694bbdbc3bbc9e226e2285"
+            },
+            {
+              "artifactId": "artifact_2fd0217434084e41b82ce6a0aece27a1",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_2fd0217434084e41b82ce6a0aece27a1",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "FINAL_ANSWER",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_c9aa934b3b0848ba8f2a03bff29f0862",
+              "bytes": 9516,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_c9aa934b3b0848ba8f2a03bff29f0862",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_45d82ef08cc74371922ed7aa2259c347",
+              "role": "QUALITY_REPORT",
+              "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+              "sha256": "1e7a036a87f808d76da76ee2d924f1a65aa6911d0a8d2ae3cacd2c0ef2a0b994"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_dd85b9eb27714c6eb8f9bcb7fb9f8b94",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_85a60921469a4dcabf7cc00ea40725aa",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_85a60921469a4dcabf7cc00ea40725aa",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_647b6da5ff534054ba84dd5075f98593",
+              "bytes": 42405,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_647b6da5ff534054ba84dd5075f98593",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "0c2a39a828c69f41dbccd3b2c7edf10f85095cdbce476378968a520cb25bbf74"
+            },
+            {
+              "artifactId": "artifact_54d5b02c8bb44006b4f6a2dbeb411ba8",
+              "bytes": 41339,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_54d5b02c8bb44006b4f6a2dbeb411ba8",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1493c0c9d9a40da5e5b6725ac72f190304f3f407d7b0aaa214b14a300524a914"
+            },
+            {
+              "artifactId": "artifact_f2485fde4eb8416db0030e175f258930",
+              "bytes": 64122,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f2485fde4eb8416db0030e175f258930",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_4ab38247e54e4d8089fc1fb1418337c4",
+              "role": "SCREENSHOT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "f281f122896d74aec58e24b874d1537ca0a23402e2b82fd94e41be50852583f2"
+            },
+            {
+              "artifactId": "artifact_72c2e60bed6e41ce983876ab9039b910",
+              "bytes": 3514,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_72c2e60bed6e41ce983876ab9039b910",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "1683f402fe1a2824c6348e6f4a011c3d0423e600ac45cba0ccb794a0212f5e97"
+            },
+            {
+              "artifactId": "artifact_6a005fe8a05646a898dffc9cc8fc3b91",
+              "bytes": 8523,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_6a005fe8a05646a898dffc9cc8fc3b91",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "FINAL_ANSWER",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "4d48079fe4337a9fe306bfa9e222db44be91e1317feec5632b46a6e931b17d57"
+            },
+            {
+              "artifactId": "artifact_3317b411925445ed85cdd92483ce0728",
+              "bytes": 9825,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3317b411925445ed85cdd92483ce0728",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_1625a82554544512aa07f322ab2b73a1",
+              "role": "QUALITY_REPORT",
+              "runId": "run_7a321a699dad41d7b02230265a8764f4",
+              "sha256": "ac3aecebd298af0b09968c220a2a8f3e9b998b803d2d4502bf01378d399c0ac6"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+            "id": "uap-enterprise-slate",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_7a321a699dad41d7b02230265a8764f4",
+          "syntheticData": true
+        },
+        {
+          "actualBrowser": true,
+          "artifacts": [
+            {
+              "artifactId": "artifact_a049200df0cc43f49616309716bcf6e2",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_a049200df0cc43f49616309716bcf6e2",
+              "logicalPath": "attempt-1/evidence/after-interaction.png",
+              "mediaType": "image/png",
+              "name": "after-interaction.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_f74c8c05a36945cfb3d597cb56afa04f",
+              "bytes": 47260,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_f74c8c05a36945cfb3d597cb56afa04f",
+              "logicalPath": "attempt-1/evidence/empty.png",
+              "mediaType": "image/png",
+              "name": "empty.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "775cfeed9f074a297748ec78f26ec60e885dd3da61d2b0d05a0a718a7ad9bd13"
+            },
+            {
+              "artifactId": "artifact_fc29ba7866ec44778fe6ff3862d39053",
+              "bytes": 45851,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_fc29ba7866ec44778fe6ff3862d39053",
+              "logicalPath": "attempt-1/evidence/focus.png",
+              "mediaType": "image/png",
+              "name": "focus.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "056195c06af0f27d15e5364fd537c8ef40fb37f12545ef9ab4d73a739e4ef63e"
+            },
+            {
+              "artifactId": "artifact_ca46c7c9407440199cd10559a10ae53a",
+              "bytes": 71198,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_ca46c7c9407440199cd10559a10ae53a",
+              "logicalPath": "attempt-1/evidence/initial.png",
+              "mediaType": "image/png",
+              "name": "initial.png",
+              "producerSpanId": "span_db40d055bd6349a99b50546c5dca0df4",
+              "role": "SCREENSHOT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "5f54ab65639fc477887294dfe40634ae430c67cec12d7b34f99e62d55a0b1992"
+            },
+            {
+              "artifactId": "artifact_3339e1a71956422c86789096bf14d2ca",
+              "bytes": 3538,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_3339e1a71956422c86789096bf14d2ca",
+              "logicalPath": "demo-source.zip",
+              "mediaType": "application/zip",
+              "name": "demo-source.zip",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "SOURCE_PACKAGE",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "66191a12390e057d489194cac0f025360ce83af82cca83772e2cbca7c395a074"
+            },
+            {
+              "artifactId": "artifact_d451642cf10c454a9c6e2c8662172b3b",
+              "bytes": 8515,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_d451642cf10c454a9c6e2c8662172b3b",
+              "logicalPath": "answer.json",
+              "mediaType": "application/json",
+              "name": "answer.json",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "FINAL_ANSWER",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "32283a80d936bcc31bccb6718b3aaeca7c0a3a9f12a75ea790c77e37766f4548"
+            },
+            {
+              "artifactId": "artifact_bbc34e68104f41fe95baccf8048dcf24",
+              "bytes": 9810,
+              "downloadUrl": "/platform/api/open/v1/design/artifacts/artifact_bbc34e68104f41fe95baccf8048dcf24",
+              "logicalPath": "quality-report.json",
+              "mediaType": "application/json",
+              "name": "quality-report.json",
+              "producerSpanId": "span_5a1282202164407eadb1733d822234ce",
+              "role": "QUALITY_REPORT",
+              "runId": "run_805050820d28420d87473652ff5643cd",
+              "sha256": "c4c1ff975e26967dd01269a831d71390d765537e04543bb103de5fdc9b601cda"
+            }
+          ],
+          "assetDigest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+          "assetId": "uap-ledger",
+          "assetKind": "design-template",
+          "assetVersion": "1",
+          "designSystemRef": {
+            "digest": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+            "id": "uap-editorial-jade",
+            "version": "1"
+          },
+          "designTemplateRef": {
+            "digest": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+            "id": "uap-ledger",
+            "version": "1"
+          },
+          "realModelInvoked": false,
+          "runId": "run_805050820d28420d87473652ff5643cd",
+          "syntheticData": true
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "bound-input",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "uap-web-demo",
+      "version": "1",
+      "sha256": "83bc2b07dcf3f1be95d9fc6741f9440640ccfc38f49122c45348e0e2b5ff2d5c",
+      "status": "AVAILABLE",
+      "dependencies": [
+        {
+          "id": "design-ia",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "design-tokens",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-interactions",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-static",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-browser",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-package",
+          "kind": "skill",
+          "version": "1"
+        }
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "demo-browser",
+      "version": "1",
+      "sha256": "eb2654763df3ef710e205f866b8df1015887b99e5c650c149a90d98876573fe3",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "demo-interactions",
+      "version": "1",
+      "sha256": "a288f28193f7c20f490b84701e6e253aafa425fefec77a6b62a994c7fa474f5b",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "demo-package",
+      "version": "1",
+      "sha256": "6b05695cc2ea140722e57bd61c92a6d1403b64f4f6b777f8d417be90d5551210",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "demo-static",
+      "version": "1",
+      "sha256": "3a8a445e50e783f838b3f472a9cdd1809596753a05a1875a563689470b988fac",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "design-ia",
+      "version": "1",
+      "sha256": "72efd991f65b92fb616521f05ca4dc501e023316c79de697c525a2118a7bf020",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "design-tokens",
+      "version": "1",
+      "sha256": "0fe35937506a2982f4850c9975615b7f4c8a935480bdf94f7aa8a2fab183da1a",
+      "status": "AVAILABLE",
+      "dependencies": [],
+      "formats": [
+        "HTML"
+      ],
+      "executionReadiness": {
+        "status": "INSTALLED",
+        "executionMode": "platform-fixed-orchestration",
+        "formats": [
+          "HTML"
+        ],
+        "missingDependencies": [],
+        "checked": false
+      }
+    }
+  ],
+  "defaults": {
+    "workflowRef": {
+      "id": "uap-web-demo",
+      "version": "1"
+    },
+    "designSystemRef": {
+      "id": "uap-enterprise-slate",
+      "version": "1"
+    },
+    "designTemplateRef": {
+      "id": "uap-ledger",
+      "version": "1"
+    }
+  },
+  "model": {
+    "managedAgentId": "uap-web-demo-executor",
+    "asset": "platform-deepseek-flash@2",
+    "actualProviderModel": "deepseek-flash",
+    "credentials": "Existing encrypted platform credential reference only"
+  },
+  "protocol": {
+    "legacyRequest": "agent/question/conversationId",
+    "legacyDemoAnswer": [
+      "summary",
+      "files",
+      "smokeSteps"
+    ],
+    "requirementsAnswer": [
+      "requirement",
+      "summary"
+    ],
+    "otherEvidence": "Independent standard artifacts/versioned workflow result",
+    "repairTotal": 1,
+    "repairOwner": "platform by default; caller must disable nested retry",
+    "unknownAndDownloadFailure": "Query/retrieve same originals; never regenerate"
+  },
+  "acceptance": {
+    "A01_A10": "D:\\CodexRuntime\\yitong-universal-agent-platform\\design-assets-demo-plugin-20261105\\ACCEPTANCE-A01-A10.json",
+    "generic": "D:\\CodexRuntime\\yitong-universal-agent-platform\\design-assets-demo-plugin-20261105\\GENERIC-ACCEPTANCE.json",
+    "successfulRealModelRuns": [
+      {
+        "case": "ledger-slate",
+        "runId": "run_470035f593c747f8a8b5a981aab74126",
+        "status": "SUCCEEDED",
+        "quality": "PASS",
+        "bindingSha256": "eddf62a5f750551d9a0dc246c53a81342d005e36765cac042d81a034afbd613f",
+        "artifactCount": 17,
+        "queryUrl": "/platform/api/open/v1/design/runs/run_470035f593c747f8a8b5a981aab74126"
+      },
+      {
+        "case": "ledger-jade",
+        "runId": "run_27852cfc015b441badc5730a8c45ed4e",
+        "status": "SUCCEEDED",
+        "quality": "PASS",
+        "bindingSha256": "0144c4ef0f981da5c3bd893d2ed3dac4f712a2b192e9eeb12f28b24ab647f654",
+        "artifactCount": 16,
+        "queryUrl": "/platform/api/open/v1/design/runs/run_27852cfc015b441badc5730a8c45ed4e"
+      },
+      {
+        "case": "form",
+        "runId": "run_df1262e5b0aa459199ca88565ad2ec47",
+        "status": "SUCCEEDED",
+        "quality": "PASS",
+        "bindingSha256": "09deb91c576fb0f77927c60d403e73be5e22694b0d63abc9e4faf8847ad1a869",
+        "artifactCount": 16,
+        "queryUrl": "/platform/api/open/v1/design/runs/run_df1262e5b0aa459199ca88565ad2ec47"
+      },
+      {
+        "case": "kanban",
+        "runId": "run_f47db90f2c994f13b548ffb36248c97f",
+        "status": "SUCCEEDED",
+        "quality": "PASS",
+        "bindingSha256": "43fd33e560ffbd94ddd5bb15e451f69646a423cfd773bace6df99fb6edeb5692",
+        "artifactCount": 16,
+        "queryUrl": "/platform/api/open/v1/design/runs/run_f47db90f2c994f13b548ffb36248c97f"
+      }
+    ],
+    "actualBrowserChecker": "uap-browser-checker/1.2.0",
+    "downloadedAndVerified": 185,
+    "uiChecks": 11
+  },
+  "openDesignReview": {
+    "file": "E:\\屹通\\项目\\通用智能体平台\\server\\OPENDESIGN-SOURCE-REVIEW.json",
+    "commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
+    "imports": "No upstream code, brand, font or image copied; project-authored assets absorb structural ideas only"
+  },
+  "serviceProtection": {
+    "status": "PASS",
+    "protectedContainers": 55,
+    "containerMetadataUnchanged": true,
+    "protectedGatewayConfigDigestsUnchanged": true,
+    "productStudioSourceOrServiceChanged": false,
+    "existingBusinessFunctionalRegression": "NOT_RUN; scoped metadata/config comparison only"
+  },
+  "receivingIntegration": {
+    "status": "READY_FOR_PRODUCT_STUDIO_OWNER_TO_WIRE",
+    "sourceOrServiceModified": false,
+    "steps": [
+      "Inject restricted business token and current CA in backend",
+      "Discover/filter authorized assets and real previews",
+      "Validate pinned binding",
+      "Execute with stable requestId and one shared repair budget",
+      "Poll exact runId and download/verify original descriptors",
+      "Hand result.demo to existing project revision, browser preview, download and business-template review chain"
+    ]
+  },
+  "pending": [
+    "Receiving Product Studio new plugin wiring",
+    "Non-Web template execution/rendering/checker plugins separately accepted",
+    "Formal Z archive unavailable",
+    "Formal product/business acceptance"
+  ],
+  "requiredUserInputs": [],
+  "archive": {
+    "status": "PENDING_Z_UNAVAILABLE",
+    "destination": "Z:/屹通/项目/通用智能体平台/20261105-设计资产与Demo插件",
+    "localAndCloudEvidenceRetained": true
+  },
+  "releaseSealReceipt": "D:\\CodexRuntime\\yitong-universal-agent-platform\\design-assets-demo-plugin-20261105\\RELEASE-SEAL.json"
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uap.local/schema/ReasoningRequest.schema.json",
+  "title": "固定数据版本的本体查询与解释",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["questionType"],
+  "properties": {
+    "snapshotId": {"type": "string", "minLength": 1, "maxLength": 50},
+    "clientRequestId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,49}$"},
+    "questionType": {"enum": ["entails", "satisfiable", "classify", "consistency"]},
+    "kind": {"enum": ["type", "objectProperty", "dataProperty", "subClassOf", "equivalentClasses"]},
+    "subject": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "predicate": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "object": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "classIri": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "classExpression": {"$ref": "#/$defs/expression"},
+    "subClassExpression": {"$ref": "#/$defs/expression"},
+    "expressionText": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "subExpressionText": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "literal": {
+      "type": "object", "additionalProperties": false, "required": ["value", "datatype"],
+      "properties": {"value": {"type": "string", "maxLength": 4000}, "datatype": {"enum": ["http://www.w3.org/2001/XMLSchema#string", "http://www.w3.org/2001/XMLSchema#integer", "http://www.w3.org/2001/XMLSchema#decimal", "http://www.w3.org/2001/XMLSchema#boolean"]}}
+    },
+    "includeExplanation": {"type": "boolean", "default": true},
+    "maxExplanations": {"type": "integer", "minimum": 1, "maximum": 3, "default": 1},
+    "explanationTimeoutMs": {"type": "integer", "minimum": 100, "maximum": 10000, "default": 8000}
+  },
+  "$defs": {
+    "expression": {
+      "type": "object", "additionalProperties": false, "required": ["op"],
+      "properties": {
+        "op": {"enum": ["class", "and", "or", "not", "some", "only", "min", "max", "exactly", "hasValue"]},
+        "iri": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "propertyIri": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "valueIri": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "cardinality": {"type": "integer", "minimum": 0, "maximum": 100},
+        "operand": {"$ref": "#/$defs/expression"},
+        "operands": {"type": "array", "minItems": 2, "maxItems": 10, "items": {"$ref": "#/$defs/expression"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"op": {"const": "class"}}}, "then": {"required": ["iri"]}},
+        {"if": {"properties": {"op": {"enum": ["and", "or"]}}}, "then": {"required": ["operands"]}},
+        {"if": {"properties": {"op": {"const": "not"}}}, "then": {"required": ["operand"]}},
+        {"if": {"properties": {"op": {"enum": ["some", "only", "min", "max", "exactly"]}}}, "then": {"required": ["propertyIri", "operand"]}},
+        {"if": {"properties": {"op": {"enum": ["min", "max", "exactly"]}}}, "then": {"required": ["cardinality"]}},
+        {"if": {"properties": {"op": {"const": "hasValue"}}}, "then": {"required": ["propertyIri", "valueIri"]}}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"questionType": {"const": "entails"}}}, "then": {"required": ["kind", "subject"]}},
+    {"if": {"properties": {"questionType": {"const": "entails"}, "kind": {"const": "objectProperty"}}, "required": ["kind"]}, "then": {"required": ["predicate", "object"]}},
+    {"if": {"properties": {"questionType": {"const": "entails"}, "kind": {"const": "dataProperty"}}, "required": ["kind"]}, "then": {"required": ["predicate", "literal"]}}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "newPackage": "bank-data-tools-source-1.1.0",
+  "definitions": 73,
+  "created": 74,
+  "previousRowsUnchanged": 19,
+  "resourceRoot": "/opt/yitong-uap/full/resources/bank-data-read-tools-1.1.0-20261112",
+  "archiveSha256": "fd8b08c07df79d4fe30f9bc359f2837caceb4003991e3bd12889945685d28112",
+  "allOperationsLiveVerified": false
+}

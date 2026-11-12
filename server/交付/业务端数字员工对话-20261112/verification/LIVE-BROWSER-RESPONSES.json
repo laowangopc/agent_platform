@@ -1,0 +1,4172 @@
+[
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/agents?q=&offset=0",
+    "status": 200,
+    "data": {
+      "scope": "CURRENT_AUTHORIZED_CATALOG",
+      "nextOffset": 2,
+      "hasMore": false,
+      "items": [
+        {
+          "key": "app:ontology-reasoning-acceptance",
+          "adapter": "harness",
+          "name": "TEST_ONLY 本体核验员",
+          "description": "独立技术联调；没有客户数据、业务审批或外部业务写入。",
+          "packageId": "ontology-reasoning-acceptance",
+          "version": "1.0.0",
+          "agentId": "ontology-reviewer",
+          "skills": [
+            "检查本体事实并查询依据"
+          ],
+          "ready": true,
+          "reason": "",
+          "category": "业务助手",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "adapter": "banking",
+          "ready": true,
+          "packageId": "wealth-loan-recommendation-runtime",
+          "description": "查询当前已授权客户的理财与贷款，核对规则、排序及推荐依据。",
+          "skills": [
+            "产品推荐"
+          ],
+          "version": "1.2.0",
+          "name": "理财与贷款推荐助手",
+          "agentId": "wealth-loan-recommender",
+          "key": "bank:recommendation",
+          "category": "金融助手",
+          "reason": "",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/platform/api/business/agent-chat/sessions",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [],
+      "revision": 1,
+      "lastRunId": "",
+      "busy": false,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [],
+      "revision": 1,
+      "lastRunId": "",
+      "busy": false,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/turns",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:23:55.975218602Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 2,
+      "lastRunId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=a1a0b293-d595-4f59-82ff-73b9cd15d2da&after=0",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:23:55.134577194Z",
+        "updatedAt": "2026-11-12T07:23:55.975218602Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 289,
+          "type": "started",
+          "node": "runtime",
+          "createdAt": "2026-11-12T07:23:57.035760+00:00",
+          "data": {}
+        }
+      ],
+      "nextCursor": 289,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:23:55.975218602Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 2,
+      "lastRunId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=a1a0b293-d595-4f59-82ff-73b9cd15d2da&after=289",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:23:55.134577194Z",
+        "updatedAt": "2026-11-12T07:23:55.975218602Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 290,
+          "type": "plan",
+          "node": "plan",
+          "createdAt": "2026-11-12T07:23:58.652934+00:00",
+          "data": {
+            "step": 1,
+            "action": "skill",
+            "skillId": "recommend-products"
+          }
+        },
+        {
+          "seq": 291,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:58.717519+00:00",
+          "data": {
+            "capabilityId": "bank.recommend.prepare",
+            "effect": "read",
+            "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a"
+          }
+        },
+        {
+          "seq": 292,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:58.828313+00:00",
+          "data": {
+            "capabilityId": "bank.recommend.prepare"
+          }
+        },
+        {
+          "seq": 293,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:58.901487+00:00",
+          "data": {
+            "capabilityId": "semantic.shacl.validate",
+            "effect": "read",
+            "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a"
+          }
+        },
+        {
+          "seq": 294,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.041581+00:00",
+          "data": {
+            "capabilityId": "semantic.shacl.validate"
+          }
+        },
+        {
+          "seq": 295,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.177624+00:00",
+          "data": {
+            "capabilityId": "strategy.rank",
+            "effect": "read",
+            "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a"
+          }
+        },
+        {
+          "seq": 296,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.329904+00:00",
+          "data": {
+            "capabilityId": "strategy.rank"
+          }
+        },
+        {
+          "seq": 297,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.392961+00:00",
+          "data": {
+            "capabilityId": "recommendation.deliver",
+            "effect": "read",
+            "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a"
+          }
+        },
+        {
+          "seq": 298,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.529090+00:00",
+          "data": {
+            "capabilityId": "recommendation.deliver"
+          }
+        },
+        {
+          "seq": 299,
+          "type": "skill-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:23:59.531444+00:00",
+          "data": {
+            "skillId": "recommend-products",
+            "outputDigest": "ad6043c64cc85d52426e05c42ce99210c57787bcb9b057ee072ae57db3439430"
+          }
+        },
+        {
+          "seq": 300,
+          "type": "plan",
+          "node": "plan",
+          "createdAt": "2026-11-12T07:23:59.588309+00:00",
+          "data": {
+            "step": 2,
+            "action": "finish",
+            "skillId": ""
+          }
+        }
+      ],
+      "nextCursor": 300,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:23:55.975218602Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 2,
+      "lastRunId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=a1a0b293-d595-4f59-82ff-73b9cd15d2da&after=300",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:23:55.134577194Z",
+        "updatedAt": "2026-11-12T07:23:55.975218602Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 300,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:23:55.975218602Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 2,
+      "lastRunId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=a1a0b293-d595-4f59-82ff-73b9cd15d2da&after=300",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:23:55.134577194Z",
+        "updatedAt": "2026-11-12T07:23:55.975218602Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 301,
+          "type": "completed",
+          "node": "respond",
+          "createdAt": "2026-11-12T07:24:02.507490+00:00",
+          "data": {
+            "resultDigest": "261e82681e9e1b94d85b93d82b7d784d7a8f5575955b9dcdae28ae7f1626aa3c",
+            "artifactDigest": "40065c49830d68c3b570543a8b5c925b240813b52a8d813c9c7ca8a136450721"
+          }
+        }
+      ],
+      "nextCursor": 301,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        }
+      ],
+      "revision": 2,
+      "lastRunId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+      "busy": false,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=a1a0b293-d595-4f59-82ff-73b9cd15d2da&after=301",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+        "status": "PARTIAL",
+        "createdAt": "2026-11-12T07:23:55.134577194Z",
+        "updatedAt": "2026-11-12T07:24:02.562594597Z",
+        "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+        "version": "1.2.0",
+        "sourceMode": "mixed",
+        "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+        "modelUsed": true,
+        "errorCode": "",
+        "decision": {
+          "state": "NEED_INPUT",
+          "candidateCount": 0,
+          "confirmedCount": 0,
+          "unknownCount": 0,
+          "candidateScopeComplete": false,
+          "businessApproval": false,
+          "missingQuestions": [
+            "您是否接受本金随市场波动？",
+            "本次是首次购买、追加购买还是赎回？"
+          ],
+          "product_indices": [],
+          "recommendations": []
+        }
+      },
+      "events": [],
+      "nextCursor": 301,
+      "steps": [
+        {
+          "capabilityId": "bank.recommend.prepare",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a",
+          "replayedReceipt": false,
+          "state": "NEED_INPUT",
+          "candidateCount": 0,
+          "unknownCount": 0,
+          "receiptDigest": "1eb8f9ef4760ff1a5671f9c4427f7706a6fc5b4cb358a42d8ea5e9ee85f777da"
+        },
+        {
+          "capabilityId": "semantic.shacl.validate",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a",
+          "replayedReceipt": false,
+          "checkedFocusCount": 0
+        },
+        {
+          "capabilityId": "strategy.rank",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a",
+          "replayedReceipt": false
+        },
+        {
+          "capabilityId": "recommendation.deliver",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "060318608f5e4e625249601f3b4640c5f8f7cac32fefb6bed969a8559b401f4a",
+          "replayedReceipt": false,
+          "state": "NEED_INPUT",
+          "candidateCount": 0,
+          "unknownCount": 0
+        }
+      ],
+      "skills": [
+        {
+          "skillId": "recommend-products",
+          "guidanceLoaded": true,
+          "guidanceDigest": "d46ed591ab841cfc1f7845d5370b7b3d1ce5c781319de7d1f51099d0e59c66dc",
+          "status": "COMPLETED"
+        }
+      ],
+      "models": [
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "product_recommendation_intent",
+          "providerResponseId": "a8dc0478-ddec-4b15-99cf-5b886c39b109"
+        },
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "harness_report_narrative",
+          "providerResponseId": "0d1e0d15-cf94-4419-af1f-941c44b2d4a7"
+        }
+      ],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/turns",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "CREATED",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:06.998146854Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=0",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 302,
+          "type": "started",
+          "node": "runtime",
+          "createdAt": "2026-11-12T07:24:08.939297+00:00",
+          "data": {}
+        }
+      ],
+      "nextCursor": 302,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=302",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 303,
+          "type": "plan",
+          "node": "plan",
+          "createdAt": "2026-11-12T07:24:09.944018+00:00",
+          "data": {
+            "step": 1,
+            "action": "skill",
+            "skillId": "recommend-products"
+          }
+        },
+        {
+          "seq": 304,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:10.081763+00:00",
+          "data": {
+            "capabilityId": "bank.recommend.prepare",
+            "effect": "read",
+            "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251"
+          }
+        }
+      ],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 304,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=304",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 305,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:37.143452+00:00",
+          "data": {
+            "capabilityId": "bank.recommend.prepare"
+          }
+        },
+        {
+          "seq": 306,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:37.221478+00:00",
+          "data": {
+            "capabilityId": "semantic.shacl.validate",
+            "effect": "read",
+            "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251"
+          }
+        }
+      ],
+      "nextCursor": 306,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=306",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 306,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=306",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 307,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:40.866440+00:00",
+          "data": {
+            "capabilityId": "semantic.shacl.validate"
+          }
+        },
+        {
+          "seq": 308,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:40.926863+00:00",
+          "data": {
+            "capabilityId": "strategy.rank",
+            "effect": "read",
+            "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251"
+          }
+        },
+        {
+          "seq": 309,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:41.459400+00:00",
+          "data": {
+            "capabilityId": "strategy.rank"
+          }
+        },
+        {
+          "seq": 310,
+          "type": "tool-started",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:41.525539+00:00",
+          "data": {
+            "capabilityId": "recommendation.deliver",
+            "effect": "read",
+            "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251"
+          }
+        }
+      ],
+      "nextCursor": 310,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=310",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 311,
+          "type": "tool-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:42.806399+00:00",
+          "data": {
+            "capabilityId": "recommendation.deliver"
+          }
+        },
+        {
+          "seq": 312,
+          "type": "skill-completed",
+          "node": "tool",
+          "createdAt": "2026-11-12T07:24:42.841739+00:00",
+          "data": {
+            "skillId": "recommend-products",
+            "outputDigest": "8ae153e1c030003c6082403e7be45125d053153222b75c5bc8b400d4df2d4562"
+          }
+        },
+        {
+          "seq": 313,
+          "type": "plan",
+          "node": "plan",
+          "createdAt": "2026-11-12T07:24:43.092853+00:00",
+          "data": {
+            "step": 2,
+            "action": "finish",
+            "skillId": ""
+          }
+        }
+      ],
+      "nextCursor": 313,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=313",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 313,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=313",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [],
+      "nextCursor": 313,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=313",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "RUNNING",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:07.864539191Z",
+        "artifactId": "",
+        "version": "1.2.0",
+        "sourceMode": "unknown",
+        "summary": "",
+        "modelUsed": false,
+        "errorCode": ""
+      },
+      "events": [
+        {
+          "seq": 314,
+          "type": "completed",
+          "node": "respond",
+          "createdAt": "2026-11-12T07:24:47.896440+00:00",
+          "data": {
+            "resultDigest": "3ee43118e8592c48012338a940acf21fa14b8c6c5e85209cd41e90b4120d9bc1",
+            "artifactDigest": "ae86944519cdc7014afd5450cf63f63adc8483ed6049a4312deb599c6a28f545"
+          }
+        }
+      ],
+      "nextCursor": 314,
+      "steps": [],
+      "skills": [],
+      "models": [],
+      "ruleCounts": {}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "RUNNING",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:07.864539191Z",
+          "artifactId": "",
+          "version": "1.2.0",
+          "sourceMode": "unknown",
+          "summary": "",
+          "modelUsed": false,
+          "errorCode": "",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": ""
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": true,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=314",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "COMPLETED",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:50.644636657Z",
+        "artifactId": "cd611bfe-197e-4316-a5d4-a6fe4b09b7f5",
+        "version": "1.2.0",
+        "sourceMode": "mixed",
+        "summary": "平台按固定的 recommend-products 工具链完成了本次咨询场景的规则核验与确定性排序，最终状态为 RECOMMENDED，返回三只银行理财产品的排序结果。排名依次为第1位 PN19000100_A（去重键 Z7002421000054）、第2位 PNHY240370_C（去重键 Z7002424000322）、第3位 PNHY250098_B（去重键 Z7002425000082），三者评分均为 69，且各自的评分构成相同：document_available 贡献 15（取值 1，权重 15），risk_headroom 贡献 4（取值 2，权重 2）。本次候选范围为 50，其中已确认 3 项、未知 5 项，候选范围未标记为完整（candidateScopeComplete 为 false），工具摘要说明为“已完成本次场景规则核验与确定性排序”。业务审批标记为 false，即未经过任何业务审批，本结果不构成购买办理或贷款审批。工具返回的是排序与评分结果，所给证据节选未包含产品期限、风险等级、费用、历史业绩或是否匹配 2027-12-31 最晚用款日的结论，这些信息不在可证范围内，需查看完整原始证据。已记录您的结构化输入：首次购买、金额以 amount_minor 5000000、currency CNY、scale 2 表示、渠道 mobile、本金接受随市场波动、最晚用款日 2027-12-31；意图字段 requires_redemption、uses_fast_redemption、uses_existing_lots、uses_professional_treatment、external_share 均为 false，compares_actual_cost 为 false。上述输入仅作为意图记录，不改变工具结果。",
+        "modelUsed": true,
+        "errorCode": "",
+        "decision": {
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "confirmedCount": 3,
+          "unknownCount": 5,
+          "candidateScopeComplete": false,
+          "businessApproval": false,
+          "missingQuestions": [
+            "适用产品等级不高于客户能力"
+          ],
+          "product_indices": [
+            {
+              "dedupeKey": "Z7002421000054",
+              "kind": "bank_wealth",
+              "product_id": "PN19000100_A",
+              "product_share_id": "PN19000100_A",
+              "rank": 1,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            },
+            {
+              "dedupeKey": "Z7002424000322",
+              "kind": "bank_wealth",
+              "product_id": "PNHY240370_C",
+              "product_share_id": "PNHY240370_C",
+              "rank": 2,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            },
+            {
+              "dedupeKey": "Z7002425000082",
+              "kind": "bank_wealth",
+              "product_id": "PNHY250098_B",
+              "product_share_id": "PNHY250098_B",
+              "rank": 3,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            }
+          ],
+          "recommendations": [
+            {
+              "dedupeKey": "Z7002421000054",
+              "kind": "bank_wealth",
+              "product_id": "PN19000100_A",
+              "product_share_id": "PN19000100_A",
+              "rank": 1,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "徽银理财徽安活期化净值型理财产品190001"
+            },
+            {
+              "dedupeKey": "Z7002424000322",
+              "kind": "bank_wealth",
+              "product_id": "PNHY240370_C",
+              "product_share_id": "PNHY240370_C",
+              "rank": 2,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "（准高净值客户专属）徽安现金管理类理财产品32号"
+            },
+            {
+              "dedupeKey": "Z7002425000082",
+              "kind": "bank_wealth",
+              "product_id": "PNHY250098_B",
+              "product_share_id": "PNHY250098_B",
+              "rank": 3,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "（手机银行新客专属，夜市理财）徽安现金管理类理财产品40号_B"
+            }
+          ]
+        }
+      },
+      "events": [],
+      "nextCursor": 314,
+      "steps": [
+        {
+          "capabilityId": "bank.recommend.prepare",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "unknownCount": 5,
+          "receiptDigest": "585c04c007eaeb2149ad33ec41d80fa189ed552f6f549a7476414583d1885a6c"
+        },
+        {
+          "capabilityId": "semantic.shacl.validate",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "checkedFocusCount": 22,
+          "shapeVersion": "1.0.0",
+          "shapeDigest": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944"
+        },
+        {
+          "capabilityId": "strategy.rank",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false
+        },
+        {
+          "capabilityId": "recommendation.deliver",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "unknownCount": 5
+        }
+      ],
+      "skills": [
+        {
+          "skillId": "recommend-products",
+          "guidanceLoaded": true,
+          "guidanceDigest": "d46ed591ab841cfc1f7845d5370b7b3d1ce5c781319de7d1f51099d0e59c66dc",
+          "status": "COMPLETED"
+        }
+      ],
+      "models": [
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "product_recommendation_intent",
+          "providerResponseId": "934e11b6-c935-4172-af02-aaf793116f17"
+        },
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "harness_report_narrative",
+          "providerResponseId": "ce14b783-eb93-491a-884f-100e3a7bbf6f"
+        }
+      ],
+      "ruleCounts": {
+        "A31": {
+          "TRUE": 50
+        },
+        "D12": {
+          "TRUE": 50
+        },
+        "D17": {
+          "TRUE": 22,
+          "UNKNOWN": 5,
+          "FALSE": 23
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10",
+    "status": 200,
+    "data": {
+      "id": "chat-6d9d2df18fab63955ed474403c7bd676db10",
+      "agentKey": "bank:recommendation",
+      "name": "理财与贷款推荐助手",
+      "agentId": "wealth-loan-recommender",
+      "packageId": "wealth-loan-recommendation-runtime",
+      "version": "1.2.0",
+      "adapter": "banking",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "messages": [
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:ed948be8-7008-4ce2-a63d-1f629f785a76",
+          "role": "user",
+          "content": "我有5万元，想买理财。",
+          "createdAt": "2026-11-12T07:23:53.383938243Z",
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da"
+        },
+        {
+          "id": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "status": "PARTIAL",
+          "createdAt": "2026-11-12T07:23:55.134577194Z",
+          "updatedAt": "2026-11-12T07:24:02.562594597Z",
+          "artifactId": "60b59a93-260c-431a-ab2f-817ddfff8446",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "NEED_INPUT",
+            "candidateCount": 0,
+            "confirmedCount": 0,
+            "unknownCount": 0,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "您是否接受本金随市场波动？",
+              "本次是首次购买、追加购买还是赎回？"
+            ],
+            "product_indices": [],
+            "recommendations": []
+          },
+          "runId": "a1a0b293-d595-4f59-82ff-73b9cd15d2da",
+          "role": "assistant",
+          "content": "推荐理财产品的工具链已完成，但本次结果是需要补充输入，而不是已产出任何产品或推荐结论。原工具结果给出两个待确认问题：您是否接受本金随市场波动，以及本次是首次购买、追加购买还是赎回。工具原结果同时显示：候选产品数量为 0，已确认数量为 0，未知数量为 0，候选范围未完整，本次不构成业务审批。因此目前无法提供通过筛选的产品卡片，也不对能否购买作出判断。您的金额信息已记录为金额数值 5000000、币种 CNY、小数位 2，但缺少单位说明，不能据此换算或描述该金额。"
+        },
+        {
+          "id": "chat-6d9d2df18fab63955ed474403c7bd676db10:aa5da822-3b16-4f4a-b658-aa00e84dda82",
+          "role": "user",
+          "content": "我接受本金随市场波动，本次首次购买，金额仍是5万元，最晚用款日2027年12月31日。",
+          "createdAt": "2026-11-12T07:24:05.284078548Z",
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c"
+        },
+        {
+          "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "status": "COMPLETED",
+          "createdAt": "2026-11-12T07:24:06.998146854Z",
+          "updatedAt": "2026-11-12T07:24:50.644636657Z",
+          "artifactId": "cd611bfe-197e-4316-a5d4-a6fe4b09b7f5",
+          "version": "1.2.0",
+          "sourceMode": "mixed",
+          "summary": "平台按固定的 recommend-products 工具链完成了本次咨询场景的规则核验与确定性排序，最终状态为 RECOMMENDED，返回三只银行理财产品的排序结果。排名依次为第1位 PN19000100_A（去重键 Z7002421000054）、第2位 PNHY240370_C（去重键 Z7002424000322）、第3位 PNHY250098_B（去重键 Z7002425000082），三者评分均为 69，且各自的评分构成相同：document_available 贡献 15（取值 1，权重 15），risk_headroom 贡献 4（取值 2，权重 2）。本次候选范围为 50，其中已确认 3 项、未知 5 项，候选范围未标记为完整（candidateScopeComplete 为 false），工具摘要说明为“已完成本次场景规则核验与确定性排序”。业务审批标记为 false，即未经过任何业务审批，本结果不构成购买办理或贷款审批。工具返回的是排序与评分结果，所给证据节选未包含产品期限、风险等级、费用、历史业绩或是否匹配 2027-12-31 最晚用款日的结论，这些信息不在可证范围内，需查看完整原始证据。已记录您的结构化输入：首次购买、金额以 amount_minor 5000000、currency CNY、scale 2 表示、渠道 mobile、本金接受随市场波动、最晚用款日 2027-12-31；意图字段 requires_redemption、uses_fast_redemption、uses_existing_lots、uses_professional_treatment、external_share 均为 false，compares_actual_cost 为 false。上述输入仅作为意图记录，不改变工具结果。",
+          "modelUsed": true,
+          "errorCode": "",
+          "decision": {
+            "state": "RECOMMENDED",
+            "candidateCount": 50,
+            "confirmedCount": 3,
+            "unknownCount": 5,
+            "candidateScopeComplete": false,
+            "businessApproval": false,
+            "missingQuestions": [
+              "适用产品等级不高于客户能力"
+            ],
+            "product_indices": [
+              {
+                "dedupeKey": "Z7002421000054",
+                "kind": "bank_wealth",
+                "product_id": "PN19000100_A",
+                "product_share_id": "PN19000100_A",
+                "rank": 1,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ]
+              },
+              {
+                "dedupeKey": "Z7002424000322",
+                "kind": "bank_wealth",
+                "product_id": "PNHY240370_C",
+                "product_share_id": "PNHY240370_C",
+                "rank": 2,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ]
+              },
+              {
+                "dedupeKey": "Z7002425000082",
+                "kind": "bank_wealth",
+                "product_id": "PNHY250098_B",
+                "product_share_id": "PNHY250098_B",
+                "rank": 3,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ]
+              }
+            ],
+            "recommendations": [
+              {
+                "dedupeKey": "Z7002421000054",
+                "kind": "bank_wealth",
+                "product_id": "PN19000100_A",
+                "product_share_id": "PN19000100_A",
+                "rank": 1,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ],
+                "name": "徽银理财徽安活期化净值型理财产品190001"
+              },
+              {
+                "dedupeKey": "Z7002424000322",
+                "kind": "bank_wealth",
+                "product_id": "PNHY240370_C",
+                "product_share_id": "PNHY240370_C",
+                "rank": 2,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ],
+                "name": "（准高净值客户专属）徽安现金管理类理财产品32号"
+              },
+              {
+                "dedupeKey": "Z7002425000082",
+                "kind": "bank_wealth",
+                "product_id": "PNHY250098_B",
+                "product_share_id": "PNHY250098_B",
+                "rank": 3,
+                "score": "69",
+                "scoreComponents": [
+                  {
+                    "contribution": "15",
+                    "metric": "document_available",
+                    "missingPolicy": "zero",
+                    "value": "1",
+                    "weight": "15"
+                  },
+                  {
+                    "contribution": "4",
+                    "metric": "risk_headroom",
+                    "missingPolicy": "zero",
+                    "value": "2",
+                    "weight": "2"
+                  }
+                ],
+                "name": "（手机银行新客专属，夜市理财）徽安现金管理类理财产品40号_B"
+              }
+            ]
+          },
+          "runId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+          "role": "assistant",
+          "content": "平台按固定的 recommend-products 工具链完成了本次咨询场景的规则核验与确定性排序，最终状态为 RECOMMENDED，返回三只银行理财产品的排序结果。排名依次为第1位 PN19000100_A（去重键 Z7002421000054）、第2位 PNHY240370_C（去重键 Z7002424000322）、第3位 PNHY250098_B（去重键 Z7002425000082），三者评分均为 69，且各自的评分构成相同：document_available 贡献 15（取值 1，权重 15），risk_headroom 贡献 4（取值 2，权重 2）。本次候选范围为 50，其中已确认 3 项、未知 5 项，候选范围未标记为完整（candidateScopeComplete 为 false），工具摘要说明为“已完成本次场景规则核验与确定性排序”。业务审批标记为 false，即未经过任何业务审批，本结果不构成购买办理或贷款审批。工具返回的是排序与评分结果，所给证据节选未包含产品期限、风险等级、费用、历史业绩或是否匹配 2027-12-31 最晚用款日的结论，这些信息不在可证范围内，需查看完整原始证据。已记录您的结构化输入：首次购买、金额以 amount_minor 5000000、currency CNY、scale 2 表示、渠道 mobile、本金接受随市场波动、最晚用款日 2027-12-31；意图字段 requires_redemption、uses_fast_redemption、uses_existing_lots、uses_professional_treatment、external_share 均为 false，compares_actual_cost 为 false。上述输入仅作为意图记录，不改变工具结果。"
+        }
+      ],
+      "revision": 3,
+      "lastRunId": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+      "busy": false,
+      "submissionUnknown": false,
+      "olderMessagesAvailable": false,
+      "sourceId": "bank-8d1d21573534755ca3539b2884bda2f59022"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/platform/api/business/agent-chat/sessions/chat-6d9d2df18fab63955ed474403c7bd676db10/process?runId=49f5478e-dc5c-4398-9a78-6c5b0858082c&after=314",
+    "status": 200,
+    "data": {
+      "run": {
+        "id": "49f5478e-dc5c-4398-9a78-6c5b0858082c",
+        "status": "COMPLETED",
+        "createdAt": "2026-11-12T07:24:06.998146854Z",
+        "updatedAt": "2026-11-12T07:24:50.644636657Z",
+        "artifactId": "cd611bfe-197e-4316-a5d4-a6fe4b09b7f5",
+        "version": "1.2.0",
+        "sourceMode": "mixed",
+        "summary": "平台按固定的 recommend-products 工具链完成了本次咨询场景的规则核验与确定性排序，最终状态为 RECOMMENDED，返回三只银行理财产品的排序结果。排名依次为第1位 PN19000100_A（去重键 Z7002421000054）、第2位 PNHY240370_C（去重键 Z7002424000322）、第3位 PNHY250098_B（去重键 Z7002425000082），三者评分均为 69，且各自的评分构成相同：document_available 贡献 15（取值 1，权重 15），risk_headroom 贡献 4（取值 2，权重 2）。本次候选范围为 50，其中已确认 3 项、未知 5 项，候选范围未标记为完整（candidateScopeComplete 为 false），工具摘要说明为“已完成本次场景规则核验与确定性排序”。业务审批标记为 false，即未经过任何业务审批，本结果不构成购买办理或贷款审批。工具返回的是排序与评分结果，所给证据节选未包含产品期限、风险等级、费用、历史业绩或是否匹配 2027-12-31 最晚用款日的结论，这些信息不在可证范围内，需查看完整原始证据。已记录您的结构化输入：首次购买、金额以 amount_minor 5000000、currency CNY、scale 2 表示、渠道 mobile、本金接受随市场波动、最晚用款日 2027-12-31；意图字段 requires_redemption、uses_fast_redemption、uses_existing_lots、uses_professional_treatment、external_share 均为 false，compares_actual_cost 为 false。上述输入仅作为意图记录，不改变工具结果。",
+        "modelUsed": true,
+        "errorCode": "",
+        "decision": {
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "confirmedCount": 3,
+          "unknownCount": 5,
+          "candidateScopeComplete": false,
+          "businessApproval": false,
+          "missingQuestions": [
+            "适用产品等级不高于客户能力"
+          ],
+          "product_indices": [
+            {
+              "dedupeKey": "Z7002421000054",
+              "kind": "bank_wealth",
+              "product_id": "PN19000100_A",
+              "product_share_id": "PN19000100_A",
+              "rank": 1,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            },
+            {
+              "dedupeKey": "Z7002424000322",
+              "kind": "bank_wealth",
+              "product_id": "PNHY240370_C",
+              "product_share_id": "PNHY240370_C",
+              "rank": 2,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            },
+            {
+              "dedupeKey": "Z7002425000082",
+              "kind": "bank_wealth",
+              "product_id": "PNHY250098_B",
+              "product_share_id": "PNHY250098_B",
+              "rank": 3,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ]
+            }
+          ],
+          "recommendations": [
+            {
+              "dedupeKey": "Z7002421000054",
+              "kind": "bank_wealth",
+              "product_id": "PN19000100_A",
+              "product_share_id": "PN19000100_A",
+              "rank": 1,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "徽银理财徽安活期化净值型理财产品190001"
+            },
+            {
+              "dedupeKey": "Z7002424000322",
+              "kind": "bank_wealth",
+              "product_id": "PNHY240370_C",
+              "product_share_id": "PNHY240370_C",
+              "rank": 2,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "（准高净值客户专属）徽安现金管理类理财产品32号"
+            },
+            {
+              "dedupeKey": "Z7002425000082",
+              "kind": "bank_wealth",
+              "product_id": "PNHY250098_B",
+              "product_share_id": "PNHY250098_B",
+              "rank": 3,
+              "score": "69",
+              "scoreComponents": [
+                {
+                  "contribution": "15",
+                  "metric": "document_available",
+                  "missingPolicy": "zero",
+                  "value": "1",
+                  "weight": "15"
+                },
+                {
+                  "contribution": "4",
+                  "metric": "risk_headroom",
+                  "missingPolicy": "zero",
+                  "value": "2",
+                  "weight": "2"
+                }
+              ],
+              "name": "（手机银行新客专属，夜市理财）徽安现金管理类理财产品40号_B"
+            }
+          ]
+        }
+      },
+      "events": [],
+      "nextCursor": 314,
+      "steps": [
+        {
+          "capabilityId": "bank.recommend.prepare",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "unknownCount": 5,
+          "receiptDigest": "585c04c007eaeb2149ad33ec41d80fa189ed552f6f549a7476414583d1885a6c"
+        },
+        {
+          "capabilityId": "semantic.shacl.validate",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "checkedFocusCount": 22,
+          "shapeVersion": "1.0.0",
+          "shapeDigest": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944"
+        },
+        {
+          "capabilityId": "strategy.rank",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false
+        },
+        {
+          "capabilityId": "recommendation.deliver",
+          "status": "COMPLETED",
+          "effect": "read",
+          "argumentsDigest": "c7ac5384423bfc183ef60302b98acbaec889f1d038d6b4c7dacbfbc367347251",
+          "replayedReceipt": false,
+          "state": "RECOMMENDED",
+          "candidateCount": 50,
+          "unknownCount": 5
+        }
+      ],
+      "skills": [
+        {
+          "skillId": "recommend-products",
+          "guidanceLoaded": true,
+          "guidanceDigest": "d46ed591ab841cfc1f7845d5370b7b3d1ce5c781319de7d1f51099d0e59c66dc",
+          "status": "COMPLETED"
+        }
+      ],
+      "models": [
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "product_recommendation_intent",
+          "providerResponseId": "934e11b6-c935-4172-af02-aaf793116f17"
+        },
+        {
+          "provider": "deepseek",
+          "providerResponseModel": "deepseek-flash",
+          "schema": "harness_report_narrative",
+          "providerResponseId": "ce14b783-eb93-491a-884f-100e3a7bbf6f"
+        }
+      ],
+      "ruleCounts": {
+        "A31": {
+          "TRUE": 50
+        },
+        "D12": {
+          "TRUE": 50
+        },
+        "D17": {
+          "TRUE": 22,
+          "UNKNOWN": 5,
+          "FALSE": 23
+        }
+      }
+    }
+  }
+]

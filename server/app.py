@@ -178,7 +178,11 @@ def application(settings):
                 'fullStudioDeployed': False, 'pcWorkbenchAvailable': True}
 
     from .workbench import install_workbench_routes
-    install_workbench_routes(app)
+    access_code = read_secret(settings['adminAccessCodeFile']) if settings.get('adminAccessCodeFile') else None
+    install_workbench_routes(app, access_code=access_code, admin_token=admin)
+
+    from .bank_external import install as install_bank_external
+    install_bank_external(app)
 
     return app
 

@@ -1,0 +1,480 @@
+{
+  "version": "1.2.0",
+  "sourceSha256": "ffe1e192bb5acc26f59a70e2eb1087ef7ff5ce2005ada42d79904838e6e42f29",
+  "tools": [
+    {
+      "id": "bank.customer.list",
+      "operation": "list_customer",
+      "path": "/customers",
+      "method": "GET"
+    },
+    {
+      "id": "bank.customer.get",
+      "operation": "get_customer",
+      "path": "/customers/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.account.list",
+      "operation": "list_account",
+      "path": "/accounts",
+      "method": "GET"
+    },
+    {
+      "id": "bank.account.get",
+      "operation": "get_account",
+      "path": "/accounts/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product.list",
+      "operation": "list_product",
+      "path": "/products",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product.get",
+      "operation": "get_product",
+      "path": "/products/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.holding.list",
+      "operation": "list_holding",
+      "path": "/holdings",
+      "method": "GET"
+    },
+    {
+      "id": "bank.holding.get",
+      "operation": "get_holding",
+      "path": "/holdings/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan.list",
+      "operation": "list_loan",
+      "path": "/loans",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan.get",
+      "operation": "get_loan",
+      "path": "/loans/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.risk_assessment.list",
+      "operation": "list_risk_assessment",
+      "path": "/risk-assessments",
+      "method": "GET"
+    },
+    {
+      "id": "bank.risk_assessment.get",
+      "operation": "get_risk_assessment",
+      "path": "/risk-assessments/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.label.list",
+      "operation": "list_label",
+      "path": "/labels",
+      "method": "GET"
+    },
+    {
+      "id": "bank.label.get",
+      "operation": "get_label",
+      "path": "/labels/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.event.list",
+      "operation": "list_event",
+      "path": "/events",
+      "method": "GET"
+    },
+    {
+      "id": "bank.event.get",
+      "operation": "get_event",
+      "path": "/events/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.relationship.list",
+      "operation": "list_relationship",
+      "path": "/relationships",
+      "method": "GET"
+    },
+    {
+      "id": "bank.relationship.get",
+      "operation": "get_relationship",
+      "path": "/relationships/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.transaction.list",
+      "operation": "list_transaction",
+      "path": "/transactions",
+      "method": "GET"
+    },
+    {
+      "id": "bank.transaction.get",
+      "operation": "get_transaction",
+      "path": "/transactions/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.qualification.list",
+      "operation": "list_qualification",
+      "path": "/qualifications",
+      "method": "GET"
+    },
+    {
+      "id": "bank.qualification.get",
+      "operation": "get_qualification",
+      "path": "/qualifications/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.quote.list",
+      "operation": "list_quote",
+      "path": "/quotes",
+      "method": "GET"
+    },
+    {
+      "id": "bank.quote.get",
+      "operation": "get_quote",
+      "path": "/quotes/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.calendar.list",
+      "operation": "list_calendar",
+      "path": "/calendars",
+      "method": "GET"
+    },
+    {
+      "id": "bank.calendar.get",
+      "operation": "get_calendar",
+      "path": "/calendars/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.registered_product.list",
+      "operation": "list_registered_product",
+      "path": "/registered-products",
+      "method": "GET"
+    },
+    {
+      "id": "bank.registered_product.get",
+      "operation": "get_registered_product",
+      "path": "/registered-products/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_share.list",
+      "operation": "list_product_share",
+      "path": "/product-shares",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_share.get",
+      "operation": "get_product_share",
+      "path": "/product-shares/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_terms.list",
+      "operation": "list_product_terms",
+      "path": "/product-terms",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_terms.get",
+      "operation": "get_product_terms",
+      "path": "/product-terms/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_document.list",
+      "operation": "list_product_document",
+      "path": "/product-documents",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_document.get",
+      "operation": "get_product_document",
+      "path": "/product-documents/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.organization.list",
+      "operation": "list_organization",
+      "path": "/organizations",
+      "method": "GET"
+    },
+    {
+      "id": "bank.organization.get",
+      "operation": "get_organization",
+      "path": "/organizations/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.sales_channel.list",
+      "operation": "list_sales_channel",
+      "path": "/sales-channels",
+      "method": "GET"
+    },
+    {
+      "id": "bank.sales_channel.get",
+      "operation": "get_sales_channel",
+      "path": "/sales-channels/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.risk_scheme_mapping.list",
+      "operation": "list_risk_scheme_mapping",
+      "path": "/risk-scheme-mappings",
+      "method": "GET"
+    },
+    {
+      "id": "bank.risk_scheme_mapping.get",
+      "operation": "get_risk_scheme_mapping",
+      "path": "/risk-scheme-mappings/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_identity_mapping.list",
+      "operation": "list_product_identity_mapping",
+      "path": "/product-identity-mappings",
+      "method": "GET"
+    },
+    {
+      "id": "bank.product_identity_mapping.get",
+      "operation": "get_product_identity_mapping",
+      "path": "/product-identity-mappings/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.holding_lot.list",
+      "operation": "list_holding_lot",
+      "path": "/holding-lots",
+      "method": "GET"
+    },
+    {
+      "id": "bank.holding_lot.get",
+      "operation": "get_holding_lot",
+      "path": "/holding-lots/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.property.list",
+      "operation": "list_property",
+      "path": "/properties",
+      "method": "GET"
+    },
+    {
+      "id": "bank.property.get",
+      "operation": "get_property",
+      "path": "/properties/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.collateral.list",
+      "operation": "list_collateral",
+      "path": "/collaterals",
+      "method": "GET"
+    },
+    {
+      "id": "bank.collateral.get",
+      "operation": "get_collateral",
+      "path": "/collaterals/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.guarantee.list",
+      "operation": "list_guarantee",
+      "path": "/guarantees",
+      "method": "GET"
+    },
+    {
+      "id": "bank.guarantee.get",
+      "operation": "get_guarantee",
+      "path": "/guarantees/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan_policy.list",
+      "operation": "list_loan_policy",
+      "path": "/loan-policies",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan_policy.get",
+      "operation": "get_loan_policy",
+      "path": "/loan-policies/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan_application_evidence.list",
+      "operation": "list_loan_application_evidence",
+      "path": "/loan-application-evidence",
+      "method": "GET"
+    },
+    {
+      "id": "bank.loan_application_evidence.get",
+      "operation": "get_loan_application_evidence",
+      "path": "/loan-application-evidence/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.housing_exception.list",
+      "operation": "list_housing_exception",
+      "path": "/housing-exceptions",
+      "method": "GET"
+    },
+    {
+      "id": "bank.housing_exception.get",
+      "operation": "get_housing_exception",
+      "path": "/housing-exceptions/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.label_definition.list",
+      "operation": "list_label_definition",
+      "path": "/label-definitions",
+      "method": "GET"
+    },
+    {
+      "id": "bank.label_definition.get",
+      "operation": "get_label_definition",
+      "path": "/label-definitions/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.limit_check.list",
+      "operation": "list_limit_check",
+      "path": "/limit-checks",
+      "method": "GET"
+    },
+    {
+      "id": "bank.limit_check.get",
+      "operation": "get_limit_check",
+      "path": "/limit-checks/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.liquidity_quote.list",
+      "operation": "list_liquidity_quote",
+      "path": "/liquidity-quotes",
+      "method": "GET"
+    },
+    {
+      "id": "bank.liquidity_quote.get",
+      "operation": "get_liquidity_quote",
+      "path": "/liquidity-quotes/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.check_definition.list",
+      "operation": "list_check_definition",
+      "path": "/check-definitions",
+      "method": "GET"
+    },
+    {
+      "id": "bank.check_definition.get",
+      "operation": "get_check_definition",
+      "path": "/check-definitions/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.changes.list",
+      "operation": "list_changes",
+      "path": "/changes",
+      "method": "GET"
+    },
+    {
+      "id": "bank.schema.read",
+      "operation": "schema",
+      "path": "/schema",
+      "method": "GET"
+    },
+    {
+      "id": "bank.dictionary.read",
+      "operation": "dictionary",
+      "path": "/dictionary",
+      "method": "GET"
+    },
+    {
+      "id": "bank.capabilities.read",
+      "operation": "capabilities",
+      "path": "/capabilities",
+      "method": "GET"
+    },
+    {
+      "id": "bank.facts.check",
+      "operation": "checks",
+      "path": "/checks",
+      "method": "POST"
+    },
+    {
+      "id": "bank.entities.batch",
+      "operation": "query",
+      "path": "/query",
+      "method": "POST"
+    },
+    {
+      "id": "bank.snapshot.read",
+      "operation": "snapshot",
+      "path": "/snapshot",
+      "method": "POST"
+    },
+    {
+      "id": "bank.access.read",
+      "operation": "access_context",
+      "path": "/access-context",
+      "method": "GET"
+    },
+    {
+      "id": "bank.coverage.read",
+      "operation": "coverage",
+      "path": "/coverage",
+      "method": "GET"
+    },
+    {
+      "id": "bank.bank_record.list",
+      "operation": "list_bank_record",
+      "path": "/bank-records",
+      "method": "GET"
+    },
+    {
+      "id": "bank.bank_record.get",
+      "operation": "get_bank_record",
+      "path": "/bank-records/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.sale_state.list",
+      "operation": "list_sale_state",
+      "path": "/sale-states",
+      "method": "GET"
+    },
+    {
+      "id": "bank.sale_state.get",
+      "operation": "get_sale_state",
+      "path": "/sale-states/{id}",
+      "method": "GET"
+    },
+    {
+      "id": "bank.facts.query",
+      "operation": "query_contextual_bank_facts",
+      "path": "/business-facts/query",
+      "method": "POST"
+    },
+    {
+      "id": "bank.product_document.content",
+      "operation": "read_product_document_content",
+      "path": "/product-documents/{id}/content",
+      "method": "GET"
+    }
+  ]
+}

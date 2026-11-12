@@ -1,0 +1,250 @@
+{
+  "data": {
+    "customer_id": "P3401000002",
+    "product_id": "PNHY220218_A",
+    "status": "UNKNOWN",
+    "checks": [
+      {
+        "check": "risk_suitability",
+        "status": "PASS",
+        "reason_code": "APPROVED_EXACT_RISK_MAPPING",
+        "evidence": [
+          {
+            "entity_type": "risk_assessment",
+            "entity_id": "P3401000002:investment-risk",
+            "version": 4,
+            "source_system": "crm-research-snapshot",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          },
+          {
+            "entity_type": "risk_scheme_mapping",
+            "entity_id": "bank-risk-mapping:scenario",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "product_document",
+            "entity_id": "bank-document:policies:risk-mapping-and-assessment-process",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "product",
+            "entity_id": "PNHY220218_A",
+            "version": 4,
+            "source_system": "public-product-research",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "purchase_stage_resolved",
+        "status": "PASS",
+        "reason_code": "BANK_CURRENT_HOLDING_REGISTER_AND_OPERATION",
+        "value": {
+          "type": "boolean",
+          "boolean_value": true
+        },
+        "evidence": [
+          {
+            "entity_type": "qualification",
+            "entity_id": "bank-check:P3401000002:purchase_stage_resolved:04c9bfb9eb65ebdeabcd",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "bank_record",
+            "entity_id": "bank-record:limits:P3401000002",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "product_document",
+            "entity_id": "bank-document:PNHY220218_A:distribution-and-business-conditions",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "minimum_purchase",
+        "status": "PASS",
+        "reason_code": "EXACT_PURCHASE_STAGE_MINIMUM",
+        "evidence": [
+          {
+            "entity_type": "product_terms",
+            "entity_id": "PNHY220218_A:initial",
+            "version": 2,
+            "source_system": "public-product-research",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          },
+          {
+            "entity_type": "product_document",
+            "entity_id": "PNHY220218_A:document:PDF-3bf9ffa0130e1445",
+            "version": 1,
+            "source_system": "public-product-research",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "purchase_increment",
+        "status": "PASS",
+        "reason_code": "EXACT_STAGE_INCREMENT_AND_ANCHOR",
+        "evidence": [
+          {
+            "entity_type": "product_terms",
+            "entity_id": "PNHY220218_A:initial",
+            "version": 2,
+            "source_system": "public-product-research",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "available_funds",
+        "status": "UNKNOWN",
+        "reason_code": "CURRENT_AVAILABLE_FUNDS",
+        "evidence": []
+      },
+      {
+        "check": "sale_state",
+        "status": "PASS",
+        "reason_code": "BANK_RECORDED_CONDITION",
+        "value": {
+          "type": "boolean",
+          "boolean_value": true
+        },
+        "evidence": [
+          {
+            "entity_type": "qualification",
+            "entity_id": "bank-check:P3401000002:sale_state:04c9bfb9eb65ebdeabcd",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "sale_state",
+            "entity_id": "PNHY220218_A:bank-sale-state",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "channel_permission",
+        "status": "PASS",
+        "reason_code": "BANK_RECORDED_CONDITION",
+        "value": {
+          "type": "boolean",
+          "boolean_value": true
+        },
+        "evidence": [
+          {
+            "entity_type": "qualification",
+            "entity_id": "bank-check:P3401000002:channel_permission:04c9bfb9eb65ebdeabcd",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "sale_state",
+            "entity_id": "PNHY220218_A:bank-sale-state",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "check": "financial_suitability_ok",
+        "status": "PASS",
+        "reason_code": "A31_AMOUNT_WITHIN_REVIEWED_PAYMENT_CAPACITY",
+        "value": {
+          "type": "boolean",
+          "boolean_value": true
+        },
+        "assessment_record_id": "bank-record:a31-assessment:P3401000002:04c9bfb9eb65ebdeabcd",
+        "evidence": [
+          {
+            "entity_type": "qualification",
+            "entity_id": "bank-check:P3401000002:financial_suitability_ok:04c9bfb9eb65ebdeabcd",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T06:18:18.502Z"
+          },
+          {
+            "entity_type": "product_document",
+            "entity_id": "bank-document:policies:financial-payment-capacity-a31-v1",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "bank_record",
+            "entity_id": "bank-record:financial-capacity:P3401000002",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T00:00:00+08:00"
+          },
+          {
+            "entity_type": "bank_record",
+            "entity_id": "bank-record:a31-assessment:P3401000002:04c9bfb9eb65ebdeabcd",
+            "version": 1,
+            "source_system": "bank-unified-business-scenario",
+            "source_as_of": "2026-11-12T06:18:18.502Z"
+          }
+        ]
+      },
+      {
+        "check": "product_freshness",
+        "status": "PASS",
+        "reason_code": "CURRENT_BANK_SALES_FACT_PUBLIC_RESEARCH_DATE_RETAINED",
+        "evidence": [
+          {
+            "entity_type": "product",
+            "entity_id": "PNHY220218_A",
+            "version": 4,
+            "source_system": "public-product-research",
+            "source_as_of": "2026-11-09T00:00:00+08:00"
+          }
+        ]
+      }
+    ],
+    "bank_verified": false,
+    "fact_basis": "BANK_BUSINESS_SCENARIO_20261112",
+    "authority_scope": "TEST_ONLY_BANK_SYSTEM_RECORDS",
+    "decision_kind": "BUSINESS_FACT_CHECK_NOT_ONTOLOGY_REASONING",
+    "source_revision": 6437,
+    "check_dictionary_version": "bank-check-codes/v1",
+    "data_revision": "ecd1f00f18d4f4f422a819279da2555e635c6024f039cb4cce5f5c6741c84945",
+    "request_context": {
+      "customer_id": "P3401000002",
+      "product_id": "PNHY220218_A",
+      "product_share_id": "PNHY220218_A",
+      "channel": "mobile",
+      "stage": "candidate_admission",
+      "purchase_stage": "initial",
+      "checks": [
+        "financial_suitability_ok"
+      ],
+      "amount": {
+        "amount_minor": 24000000,
+        "currency": "CNY",
+        "scale": 2
+      }
+    }
+  },
+  "meta": {
+    "schema_version": "bank-data/v1",
+    "request_id": "cca5e3e9-5672-4c0e-b38e-b6777876e26c",
+    "queried_at": "2026-11-12T06:18:18.741Z",
+    "data_owner": "BANK_BUSINESS_DATA_SERVICES"
+  }
+}

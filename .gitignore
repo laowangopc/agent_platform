@@ -13,18 +13,39 @@ node_modules/
 *.log
 *.partial
 
-# Machine-local runtime and deployment evidence
+# Installed dependencies and reproducible build/cache output.
+*.pyo
+*.class
+*.tsbuildinfo
+**/target/
+platform/studio/dist/
+**/*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.playwright-cli/
+
+# Runtime credentials and databases stay in the private runtime directory.
 *.sqlite
 *.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 *.db
 *.key
+*.pfx
+*.p12
+*.jks
 id_rsa
 id_ed25519
-*-bootstrap.tar.gz
-*.tar.gz
-/ARCHIVE-RECEIPT.json
-/SERVER-ARCHIVE-RECEIPT.json
-/SERVER-DEPLOYMENT.json
-/GAP-COMPLETION.json
-/GAP-COMPLETION-VERIFICATION.md
-/SESSION-MANIFEST.json
+browser-session.json
+platform-login.json
+credential.json
+credentials.json
+*.incomplete
+*.crdownload
+
+# This bank-function package contains a runtime SQLite database, not platform source.
+# Its manifest, authorization description and verification documents remain versioned.
+/resources/bank-all-customers-20261112/yitong-bank-data-1.2.1-all-customers-20261112.zip
+
+# Retained delivery/verification logs are documented evidence, not active service logs.
+!/server/交付/**/*.log

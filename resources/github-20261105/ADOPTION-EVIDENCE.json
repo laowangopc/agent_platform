@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "uap-resource-adoption-evidence/v1",
+  "packVersion": "20261105.1",
+  "validationResult": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\VALIDATION-CURRENT.json",
+  "scope": "isolated local import and browser rendering",
+  "livePlatformImported": false,
+  "modelCalls": 0,
+  "assetBindings": [
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-frontend-design",
+      "version": "1",
+      "sha256": "95f6ebaf70865b570e7a96effd0aeeafe33f0c39292f0a2906f40fc5df7166b3"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-theme-factory",
+      "version": "1",
+      "sha256": "41f4a46c8a10410863d4f1477de0219e02f4354e158eaba17f24fae7793ea165"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-canvas-design",
+      "version": "1",
+      "sha256": "f3f105362cd4e72232eeea95d835ecff6aa9b80f458c1772739fa7ad7f73d2ba"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-webapp-testing",
+      "version": "1",
+      "sha256": "97f19f4f3d6367a4ab6757139cd18f84180f90b9867d5bbb087ef83b65f9cd9e"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-web-artifacts-builder",
+      "version": "1",
+      "sha256": "db36dd2b67f94f38fb84dfe5bd35ed5a19dd3b2489c591d14e3c6e206981df92"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-mcp-builder",
+      "version": "1",
+      "sha256": "1ed90925553245a0cdad07d0334b2ad011fa377ae2852c78fabbc719496f6c4f"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-audit",
+      "version": "1",
+      "sha256": "cc2640bcaceafca9b85165e75a79dc8fd2590f1aedce62741efd7b39f91f7d3f"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-critique",
+      "version": "1",
+      "sha256": "6c6f709b5b90437edf8a30e364940539c932cd027169b3514e50f1cf388212f8"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-polish",
+      "version": "1",
+      "sha256": "39839f106ef01d0cf6094aa915c3aaab1a425fa95a271ac2ab16fa4a2c8ac2c0"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-typeset",
+      "version": "1",
+      "sha256": "14d383038e13064db5b810622a4f4a6578ca4743dc565fff18fe113da2483408"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-layout",
+      "version": "1",
+      "sha256": "518f8b66e780993f5d7a403b291752af22d46a9e6066fb7ad841e9f3b2145357"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-colorize",
+      "version": "1",
+      "sha256": "6280f9e2961c535883cb6a127bd03c0caff79ad8938548bddd5ff9b07721977a"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-animate",
+      "version": "1",
+      "sha256": "d1b6bc15b5964d3c2534e11831acf3225017fc17077081071fdfbdc0081ec5b2"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-harden",
+      "version": "1",
+      "sha256": "9e42f3f535d2d69fe2167b10ddc990f4731168652bf88e14dec96f2b242ca8ad"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-onboard",
+      "version": "1",
+      "sha256": "adbf8f05beb915604fff9c3e1cda86d27d09c0b7b2096f48bd49d4fe3ca1f13e"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-adapt",
+      "version": "1",
+      "sha256": "c9059c747a20fb81aa6bbb9b885143894c350c89206479cc0fd1b1248655b9fb"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-craft-floor",
+      "version": "1",
+      "sha256": "ca33dcde4901a676a4c861299edf23e842db6e3c676703b155b25b663ecd87e2"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-uiux-design-selection",
+      "version": "1",
+      "sha256": "1c0a234ca3bb3075b439eb80a083e8c518a2a18a36a073b0cd6751de43a75433"
+    },
+    {
+      "kind": "skill",
+      "id": "gh-taste-interface-design",
+      "version": "1",
+      "sha256": "ae452e87c74b16afd9bf14c0738332295e43c9966b5be3e75b3a187244b98e79"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-arctic-frost",
+      "version": "1",
+      "sha256": "4a05d88fcdffb9c0730c2fc0e400d1d957bf22717fbc09605c219d8515f2848d"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-botanical-garden",
+      "version": "1",
+      "sha256": "5668222c664298f8a2a5e23c244d415262d80db1cce612a70c1ff1e1a5b5458f"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-desert-rose",
+      "version": "1",
+      "sha256": "f2d9d18ea8933823bb8d9e8372e3967668cd13d8a1a0641c3e205fdaf38f4e5f"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-forest-canopy",
+      "version": "1",
+      "sha256": "6f3c0957d7e2b860720056691892c4520da0114b6568f46193b6e09e58736266"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-golden-hour",
+      "version": "1",
+      "sha256": "f0231ef1f3ad1d018f037668dad5616f2e5f0ce57fb67dbf46bdb569c7d1f736"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-midnight-galaxy",
+      "version": "1",
+      "sha256": "cd0575f050d8ac8c823664b3e4b2bd2f5e82eacfb1442da667b6309b6be56c07"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-modern-minimalist",
+      "version": "1",
+      "sha256": "26f4fbdf57a62b2768bec405ba2509c1cf9725b779069374b5af762770048b6a"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-ocean-depths",
+      "version": "1",
+      "sha256": "4acc77ec9a8c25d5b77aa18796b84e110b2362ecadde8819ab366e69cdc49df6"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-sunset-boulevard",
+      "version": "1",
+      "sha256": "8b177f77f4d49d527bc0a7c5602abd526621cf9ba74548798391e79704fb01a5"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-tech-innovation",
+      "version": "1",
+      "sha256": "d87e77001c8d437fba36e13f99bafa336c00a9de7fef3e03efc246dba894797b"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-blue",
+      "version": "1",
+      "sha256": "dface7a1c34507e8b2d06a692694549dc5c51144fc07277f8c3406aa9e6fe6a2"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-jade",
+      "version": "1",
+      "sha256": "87824009d958392d051f642429ee07cee8f7fe7a69b01799e242c3af30d75535"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-ocean-depths",
+      "version": "1",
+      "sha256": "604e5baf38f70c7b716bf6c5156f722239880fe41a69567ddb07b0092f04bed3"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-forest-canopy",
+      "version": "1",
+      "sha256": "b3d34fdf718307cd31ae477cf1aacd2a794e0dfd32f30f66c93c60d854527d91"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-modern-minimalist",
+      "version": "1",
+      "sha256": "cc6fbd2146216fa2c4b7143cf1045c0a862542b99f161bd5cec1777df8d9d05d"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-tech-innovation",
+      "version": "1",
+      "sha256": "b5c0bfe6e4363ba60d6ea347a45efda54a6b5152b9b211bd671864c4fdb31420"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-shadcn-slate",
+      "version": "1",
+      "sha256": "d2994dcef94f99f646ddec6f831c81366f1012cd9704aa5bf4f319bc4fe0d8f3"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-openprops-indigo",
+      "version": "1",
+      "sha256": "5a6a143a6950d6f44ac940ac75c2713f857e4dfd987efc652651d872ce710d0e"
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-ant-enterprise",
+      "version": "1",
+      "sha256": "38ab86c8abd012370c1c25dbc580c026ef8d2c0474b79d28f24f4941580c1551"
+    }
+  ],
+  "browserCases": [
+    {
+      "runId": "run_789fef839f744da6826046f61d88eab9",
+      "system": "gh-radix-blue",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_789fef839f744da6826046f61d88eab9\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_789fef839f744da6826046f61d88eab9\\output\\initial.png"
+    },
+    {
+      "runId": "run_b6054082807843fd953f3e271ffae332",
+      "system": "gh-radix-blue",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_b6054082807843fd953f3e271ffae332\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_b6054082807843fd953f3e271ffae332\\output\\initial.png"
+    },
+    {
+      "runId": "run_5e2ae3c3d20d4b388ae28f489795bdac",
+      "system": "gh-radix-blue",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_5e2ae3c3d20d4b388ae28f489795bdac\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_5e2ae3c3d20d4b388ae28f489795bdac\\output\\initial.png"
+    },
+    {
+      "runId": "run_1a1bc3ab217d4176940174fe48fb829f",
+      "system": "gh-radix-jade",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_1a1bc3ab217d4176940174fe48fb829f\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_1a1bc3ab217d4176940174fe48fb829f\\output\\initial.png"
+    },
+    {
+      "runId": "run_a36e4e9c9a254b608f7bbdcec49d8b5a",
+      "system": "gh-radix-jade",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_a36e4e9c9a254b608f7bbdcec49d8b5a\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_a36e4e9c9a254b608f7bbdcec49d8b5a\\output\\initial.png"
+    },
+    {
+      "runId": "run_164a32e7517f430dbe2cd6fc25b1b5b8",
+      "system": "gh-radix-jade",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_164a32e7517f430dbe2cd6fc25b1b5b8\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_164a32e7517f430dbe2cd6fc25b1b5b8\\output\\initial.png"
+    },
+    {
+      "runId": "run_08e38b758c9342aa8e264a29f6df10c8",
+      "system": "gh-web-ocean-depths",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_08e38b758c9342aa8e264a29f6df10c8\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_08e38b758c9342aa8e264a29f6df10c8\\output\\initial.png"
+    },
+    {
+      "runId": "run_71c51934c77a457eb63b7343b64b56ad",
+      "system": "gh-web-ocean-depths",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_71c51934c77a457eb63b7343b64b56ad\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_71c51934c77a457eb63b7343b64b56ad\\output\\initial.png"
+    },
+    {
+      "runId": "run_2fb5d0df36c4489d8a0c965f08901086",
+      "system": "gh-web-ocean-depths",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_2fb5d0df36c4489d8a0c965f08901086\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_2fb5d0df36c4489d8a0c965f08901086\\output\\initial.png"
+    },
+    {
+      "runId": "run_8449a50b957c4f4d8d35cfd1d715c9ba",
+      "system": "gh-web-forest-canopy",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_8449a50b957c4f4d8d35cfd1d715c9ba\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_8449a50b957c4f4d8d35cfd1d715c9ba\\output\\initial.png"
+    },
+    {
+      "runId": "run_2d0e244349b54a7ca58ed84838514e0f",
+      "system": "gh-web-forest-canopy",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_2d0e244349b54a7ca58ed84838514e0f\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_2d0e244349b54a7ca58ed84838514e0f\\output\\initial.png"
+    },
+    {
+      "runId": "run_1f01ce2c12ce485aa1d8ddc7e33601e0",
+      "system": "gh-web-forest-canopy",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_1f01ce2c12ce485aa1d8ddc7e33601e0\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_1f01ce2c12ce485aa1d8ddc7e33601e0\\output\\initial.png"
+    },
+    {
+      "runId": "run_aba03a16f99c45279ab2413a50320844",
+      "system": "gh-web-modern-minimalist",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_aba03a16f99c45279ab2413a50320844\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_aba03a16f99c45279ab2413a50320844\\output\\initial.png"
+    },
+    {
+      "runId": "run_a1dcfea368fe4984986a2dffa0e86a02",
+      "system": "gh-web-modern-minimalist",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_a1dcfea368fe4984986a2dffa0e86a02\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_a1dcfea368fe4984986a2dffa0e86a02\\output\\initial.png"
+    },
+    {
+      "runId": "run_e74933a998324348a814c416dbe26f47",
+      "system": "gh-web-modern-minimalist",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_e74933a998324348a814c416dbe26f47\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_e74933a998324348a814c416dbe26f47\\output\\initial.png"
+    },
+    {
+      "runId": "run_72bcd0bdbd59435197539373bd6d13bd",
+      "system": "gh-web-tech-innovation",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_72bcd0bdbd59435197539373bd6d13bd\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_72bcd0bdbd59435197539373bd6d13bd\\output\\initial.png"
+    },
+    {
+      "runId": "run_342864f91d374811bf2f9cb891ae4da5",
+      "system": "gh-web-tech-innovation",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_342864f91d374811bf2f9cb891ae4da5\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_342864f91d374811bf2f9cb891ae4da5\\output\\initial.png"
+    },
+    {
+      "runId": "run_e4d29f0602e04222b514dc3542b4c0bf",
+      "system": "gh-web-tech-innovation",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_e4d29f0602e04222b514dc3542b4c0bf\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_e4d29f0602e04222b514dc3542b4c0bf\\output\\initial.png"
+    },
+    {
+      "runId": "run_9e73730b734b4a8ebca10631df617221",
+      "system": "gh-shadcn-slate",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_9e73730b734b4a8ebca10631df617221\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_9e73730b734b4a8ebca10631df617221\\output\\initial.png"
+    },
+    {
+      "runId": "run_c2ef621cb774457091e9180c629e39bf",
+      "system": "gh-shadcn-slate",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_c2ef621cb774457091e9180c629e39bf\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_c2ef621cb774457091e9180c629e39bf\\output\\initial.png"
+    },
+    {
+      "runId": "run_728d0e338c2c4a659800369d920fe045",
+      "system": "gh-shadcn-slate",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_728d0e338c2c4a659800369d920fe045\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_728d0e338c2c4a659800369d920fe045\\output\\initial.png"
+    },
+    {
+      "runId": "run_d631d07d33b04bdf8f51f2fba0ec055f",
+      "system": "gh-openprops-indigo",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_d631d07d33b04bdf8f51f2fba0ec055f\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_d631d07d33b04bdf8f51f2fba0ec055f\\output\\initial.png"
+    },
+    {
+      "runId": "run_ccbeee2a4071477185dd589138a1eb3e",
+      "system": "gh-openprops-indigo",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_ccbeee2a4071477185dd589138a1eb3e\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_ccbeee2a4071477185dd589138a1eb3e\\output\\initial.png"
+    },
+    {
+      "runId": "run_cb0d3701bebb4459b1c5c2cc48d31fe5",
+      "system": "gh-openprops-indigo",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_cb0d3701bebb4459b1c5c2cc48d31fe5\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_cb0d3701bebb4459b1c5c2cc48d31fe5\\output\\initial.png"
+    },
+    {
+      "runId": "run_73743d9d81614370b296a3f459f1d7fa",
+      "system": "gh-ant-enterprise",
+      "template": "uap-ledger",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_73743d9d81614370b296a3f459f1d7fa\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_73743d9d81614370b296a3f459f1d7fa\\output\\initial.png"
+    },
+    {
+      "runId": "run_119d06019cb3414d9d73203fc8f2aa2b",
+      "system": "gh-ant-enterprise",
+      "template": "uap-form-detail",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_119d06019cb3414d9d73203fc8f2aa2b\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_119d06019cb3414d9d73203fc8f2aa2b\\output\\initial.png"
+    },
+    {
+      "runId": "run_0fd1d0a626a24299be2b7ef55d9f4ed3",
+      "system": "gh-ant-enterprise",
+      "template": "uap-kanban",
+      "status": "PASS",
+      "qualityPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_0fd1d0a626a24299be2b7ef55d9f4ed3\\output\\quality.json",
+      "screenshot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\isolated-store\\runs\\run_0fd1d0a626a24299be2b7ef55d9f4ed3\\output\\initial.png"
+    }
+  ],
+  "sourceIntegrity": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\validation-attempts\\20261105T152226723911\\SOURCE-INTEGRITY.json"
+}

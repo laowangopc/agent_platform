@@ -1,12 +1,16 @@
+import {deploymentPath} from './deployment';
 import {errorMessage} from './display';
 import {SessionExpiredError} from './auth';
 export type Data = Record<string, any>;
 let bearer='';
 let renewToken:((force?:boolean)=>Promise<string>)|undefined;
 let sessionRevision=0;
+let readRevision=0;
+const activeReads=new Map<string,Promise<unknown>>();
 
 export function setToken(token:string,renew?:(force?:boolean)=>Promise<string>){
  sessionRevision++;
+ activeReads.clear();readRevision++;
  bearer=token;
  renewToken=token?renew:undefined;
 }
@@ -31,7 +35,7 @@ async function request(path:string,init:RequestInit={}):Promise<Response>{
   const headers=new Headers(init.headers);
   if(token)headers.set('Authorization','Bearer '+token);
   else headers.delete('Authorization');
-  return fetch(path,{...init,headers});
+  return fetch(deploymentPath(path),{...init,headers});
  };
  const sentToken=bearer;
  let response=await send(sentToken);
@@ -125,11 +129,16 @@ export async function events(after:string|undefined,onEvent:(data:Data)=>void,si
  }
 }
 
-export async function api<T=any>(path:string,body?:unknown,method?:string):Promise<T>{
- const r=await request('/api'+path,{method:method||(body===undefined?'GET':'POST'),headers:body!==undefined?{'Content-Type':'application/json'}:undefined,body:body===undefined?undefined:JSON.stringify(body)});
- if(!r.ok)return failure(r);
- if(r.status===204)return undefined as T;
- return ((r.headers.get('content-type')?.includes('application/json')||r.headers.get('content-type')?.includes('application/ld+json'))?r.json():r.text()) as Promise<T>;
+export async function api<T=any>(path:string,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
+ const verb=(method||(body===undefined?'GET':'POST')).toUpperCase(),read=verb==='GET'&&body===undefined;
+ const identityRevision=sessionRevision;
+ if(!read){readRevision++;activeReads.clear();}
+ const key=sessionRevision+':'+readRevision+':'+path;
+ const load=async()=>{const r=await request('/api'+path,{method:verb,headers:body!==undefined?{'Content-Type':'application/json'}:undefined,body:body===undefined?undefined:JSON.stringify(body),signal});if(!r.ok)return failure(r);if(r.status===204)return undefined;return (r.headers.get('content-type')?.includes('application/json')||r.headers.get('content-type')?.includes('application/ld+json'))?r.json():r.text();};
+ const current=(value:unknown)=>{if(identityRevision!==sessionRevision)throw new DOMException('身份会话已切换','AbortError');return value;};
+ if(!read||signal)return current(await load()) as T;
+ let pending=activeReads.get(key);if(!pending){pending=load();activeReads.set(key,pending);void pending.finally(()=>{if(activeReads.get(key)===pending)activeReads.delete(key);}).catch(()=>{});}
+ return structuredClone(current(await pending)) as T;
 }
 
 export const enc=encodeURIComponent;

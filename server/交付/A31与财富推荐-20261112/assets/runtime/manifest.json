@@ -1,0 +1,32 @@
+{
+  "version": "1.2.0",
+  "sourceOntology": {
+    "bundleId": "wealth-loan",
+    "version": "1.0.3",
+    "digest": "ade23de74776a5f5eca1aca0d46a3290e2bef32e61bd4b4e3a2a656c62335aef"
+  },
+  "files": [
+    {
+      "path": "model.json",
+      "sha256": "09e0eb7b5919930acf19b4aaff42c74e7763e9bbf1daf2aed83db153d6a7db5c",
+      "bytes": 360500
+    },
+    {
+      "path": "package.json",
+      "sha256": "32844f9aa3677a695fd9cdc547dd412a110b0a7f6f8ac23f1c3393c7892031ea",
+      "bytes": 17746
+    },
+    {
+      "path": "skills/product-recommendation/SKILL.md",
+      "sha256": "98b86e80bddf668a243ec0fdd6de4c762f07f7a8164e21402dc58b1b2ea8ea37",
+      "bytes": 2941
+    },
+    {
+      "path": "skills/product-recommendation/references/execution-contract.json",
+      "sha256": "c41e797022d3037972e56eefc0f4587112deaeb1e14d3472ff4fd6300098b3c8",
+      "bytes": 1129
+    }
+  ],
+  "executorUnchanged": true,
+  "credentialsIncluded": false
+}

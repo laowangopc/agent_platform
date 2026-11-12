@@ -1,0 +1,74 @@
+{
+  "id": "bank-data-read-tools",
+  "version": "1.0.0",
+  "status": "LOCAL_DEFINED_AND_FIXTURE_VERIFIED_NOT_REGISTERED",
+  "recordedAt": "2026-11-10T10:03:39.968405+00:00",
+  "files": [
+    {
+      "path": "binding-template.json",
+      "sha256": "6fb9b9e32f9c4cf0cde62f09195f119ad3222f1b2cecd46e023bec4dda079dfd",
+      "bytes": 3517
+    },
+    {
+      "path": "build.py",
+      "sha256": "dfea3556559f0b707535f3f6adad196dbfedc8c5eed73e1024e973b20a0a3591",
+      "bytes": 11882
+    },
+    {
+      "path": "connection-templates.json",
+      "sha256": "6eeb5d25789cb285ddbe72885c65f63688486ee7dec40ffd5cb49b39ca4b9a3a",
+      "bytes": 295350
+    },
+    {
+      "path": "fixtures.json",
+      "sha256": "7279bf0e863ee8b9342e560865919c7f0da59afeb7cdf36ab202cc05b8b93723",
+      "bytes": 16982
+    },
+    {
+      "path": "future-tools-1.1.json",
+      "sha256": "97729c1ede4b7e76ee919999fa61278e6a369b8850ecf6ab127807676780befd",
+      "bytes": 3622
+    },
+    {
+      "path": "README.md",
+      "sha256": "3735c0e344dc02dc8540271f61674eee992b536b87248bbed31373cc49ae3eee",
+      "bytes": 10127
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "f307a10f6d304cb2c7c5faa0d6bfa3faf818a95c373556c88ce7cc5aabed50c6",
+      "bytes": 1022
+    },
+    {
+      "path": "sources/openapi-bank-data-1.0.0.json",
+      "sha256": "c8826895ebbc336281dfe598bb7481e14aaf850dbe5fe770c88b8ba655577f2d",
+      "bytes": 157038
+    },
+    {
+      "path": "tool-definitions.json",
+      "sha256": "426b3b5cf90a561c9008f97a0aa0542b6b40ab7bdd1b17a2e3ff6d11b18edaa1",
+      "bytes": 276973
+    },
+    {
+      "path": "validation.json",
+      "sha256": "ebcbaf8fffaf3967b16a1d25334663204803573677e149d7c5468e22bba19c0c",
+      "bytes": 21108
+    },
+    {
+      "path": "verify.py",
+      "sha256": "b5c0a64cd4563eeb6ff8a0ddad3d08d2e5cbd97933b54d4bec6361d9316b679e",
+      "bytes": 14531
+    }
+  ],
+  "definitionCount": 17,
+  "validationPassed": 191,
+  "actualBankAuthenticatedReads": 0,
+  "platformMutations": 0,
+  "bankServiceMutations": 0,
+  "sourceApiVersion": "1.0.0",
+  "ontologyBinding": "PENDING_USER_PACKAGE",
+  "credentialValuesIncluded": false,
+  "runtimeRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-data-tools-side-20261110",
+  "formalArchive": "PENDING_Z_UNAVAILABLE",
+  "cloudDeployment": "NOT_PERFORMED"
+}

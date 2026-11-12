@@ -1,0 +1,5066 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UAP reusable design assets and Web Demo plugin",
+    "version": "1.0.0",
+    "description": "Versioned business caller contract; original chat routes remain unchanged. All source and evidence downloads preserve original bytes."
+  },
+  "paths": {
+    "/api/open/v1/design/capabilities": {
+      "get": {
+        "summary": "Capabilities",
+        "operationId": "capabilities_api_open_v1_design_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/assets": {
+      "get": {
+        "summary": "Assets",
+        "operationId": "assets_api_open_v1_design_assets_get",
+        "responses": {
+          "200": {
+            "description": "Authorized versioned assets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "id",
+                          "version",
+                          "sha256",
+                          "status",
+                          "dependencies"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "design-system",
+                              "design-template",
+                              "skill",
+                              "plugin-workflow"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string"
+                          },
+                          "digest": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "DRAFT",
+                              "AVAILABLE",
+                              "DISABLED",
+                              "ARCHIVED"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "dependencies": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          },
+                          "previews": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          },
+                          "content": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/assets/{kind}/{ident}/{version}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_open_v1_design_assets__kind___ident___version__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "ident",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ident"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized exact version detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "id",
+                    "version",
+                    "sha256",
+                    "status",
+                    "dependencies"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "design-system",
+                        "design-template",
+                        "skill",
+                        "plugin-workflow"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "digest": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "DRAFT",
+                        "AVAILABLE",
+                        "DISABLED",
+                        "ARCHIVED"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "dependencies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "previews": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "content": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/assets/{kind}/{ident}/{version}/previews": {
+      "get": {
+        "summary": "Previews",
+        "operationId": "previews_api_open_v1_design_assets__kind___ident___version__previews_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "ident",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ident"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/bindings/validate": {
+      "post": {
+        "summary": "Binding",
+        "operationId": "binding_api_open_v1_design_bindings_validate_post",
+        "responses": {
+          "200": {
+            "description": "Validated fixed binding; no model called",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "valid",
+                    "bindingManifest",
+                    "modelCallPerformed"
+                  ],
+                  "properties": {
+                    "valid": {
+                      "const": true
+                    },
+                    "bindingManifest": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "schemaVersion",
+                            "assets",
+                            "sha256"
+                          ],
+                          "properties": {
+                            "schemaVersion": {
+                              "const": "uap-asset-binding/v1"
+                            },
+                            "assets": {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            },
+                            "sha256": {
+                              "type": "string"
+                            },
+                            "designOverrides": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "density": {
+                                  "enum": [
+                                    "comfortable",
+                                    "compact"
+                                  ]
+                                }
+                              }
+                            },
+                            "executors": {
+                              "type": "object"
+                            },
+                            "toolContracts": {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "schemaVersion",
+                            "assets",
+                            "sha256"
+                          ],
+                          "properties": {
+                            "schemaVersion": {
+                              "const": "uap-generic-binding/v1"
+                            },
+                            "assets": {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            },
+                            "sha256": {
+                              "type": "string"
+                            },
+                            "guidanceLoaded": {
+                              "const": false
+                            },
+                            "toolExecuted": {
+                              "const": false
+                            },
+                            "resultChecked": {
+                              "const": false
+                            },
+                            "capabilities": {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "modelCallPerformed": {
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "workflowRef": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "designSystemRef": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "designTemplateRef": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "designOverrides": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "density": {
+                            "enum": [
+                              "comfortable",
+                              "compact"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "references"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "references": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "kind",
+                            "id",
+                            "version"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "design-system",
+                                "design-template",
+                                "skill",
+                                "plugin-workflow"
+                              ]
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                            },
+                            "version": {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]*$"
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            }
+                          }
+                        }
+                      },
+                      "artifactFormat": {
+                        "enum": [
+                          "HTML",
+                          "PPTX",
+                          "XLSX",
+                          "DOCX",
+                          "TEXT",
+                          "IMAGE"
+                        ]
+                      },
+                      "consumerRef": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/open/v1/design/workflows/execute": {
+      "post": {
+        "summary": "Execute",
+        "operationId": "execute_api_open_v1_design_workflows_execute_post",
+        "responses": {
+          "200": {
+            "description": "Authorized original workflow run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Original asynchronous run; poll Location; never repost on timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "requestId",
+                  "projectRef",
+                  "requirementRevision",
+                  "input"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+                  },
+                  "projectRef": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "requirementRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "workflowRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "designSystemRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "designTemplateRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "designOverrides": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "density": {
+                        "enum": [
+                          "comfortable",
+                          "compact"
+                        ]
+                      }
+                    }
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "requirement"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "requirement": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30000
+                      },
+                      "existingDemoArtifactRef": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200
+                      }
+                    }
+                  },
+                  "repairPolicy": {
+                    "type": "object",
+                    "required": [
+                      "owner",
+                      "total",
+                      "used"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner": {
+                        "enum": [
+                          "platform",
+                          "caller"
+                        ]
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "used": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/open/v1/design/capabilities/execute": {
+      "post": {
+        "summary": "Execute Capability",
+        "operationId": "execute_capability_api_open_v1_design_capabilities_execute_post",
+        "responses": {
+          "200": {
+            "description": "Authorized original workflow run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Original asynchronous run; poll Location; never repost on timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "requestId",
+                  "projectRef",
+                  "skillRef",
+                  "input"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+                  },
+                  "projectRef": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "skillRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "designSystemRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "designTemplateRef": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "input": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "question"
+                    ],
+                    "properties": {
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10000
+                      },
+                      "sourceArtifactRef": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/open/v1/design/runs/{run_id}": {
+      "get": {
+        "summary": "Query",
+        "operationId": "query_api_open_v1_design_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized original workflow run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/runs/{run_id}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_open_v1_design_runs__run_id__cancel_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized original workflow run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "runId",
+                    "taskId",
+                    "status",
+                    "phase",
+                    "bindingManifest",
+                    "nodes",
+                    "reportFiles",
+                    "queryUrl"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "uap-workflow-result/v1"
+                    },
+                    "runId": {
+                      "type": "string"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "projectRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "RUNNING",
+                        "SUCCEEDED",
+                        "PARTIAL",
+                        "FAILED",
+                        "UNKNOWN",
+                        "CANCELED"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "bindingManifest": {
+                      "type": "object",
+                      "required": [
+                        "schemaVersion",
+                        "assets",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "schemaVersion": {
+                          "const": "uap-asset-binding/v1"
+                        },
+                        "assets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "sha256": {
+                          "type": "string"
+                        },
+                        "designOverrides": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "density": {
+                              "enum": [
+                                "comfortable",
+                                "compact"
+                              ]
+                            }
+                          }
+                        },
+                        "executors": {
+                          "type": "object"
+                        },
+                        "toolContracts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spanId": {
+                            "type": "string"
+                          },
+                          "callId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "actualModel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "demo": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "files",
+                                "summary",
+                                "smokeSteps"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "summary": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 4000
+                                },
+                                "files": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 40,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path",
+                                      "encoding",
+                                      "content"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 180
+                                      },
+                                      "encoding": {
+                                        "const": "utf8"
+                                      },
+                                      "content": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100000
+                                      }
+                                    }
+                                  }
+                                },
+                                "smokeSteps": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 15,
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "action",
+                                      "selector"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "action": {
+                                        "enum": [
+                                          "click",
+                                          "fill",
+                                          "select",
+                                          "check",
+                                          "assertText",
+                                          "assertCount"
+                                        ]
+                                      },
+                                      "selector": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 250
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "integer",
+                                          "boolean"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "qualityStatus": {
+                          "enum": [
+                            "PASS",
+                            "FAIL",
+                            "NOT_RUN"
+                          ]
+                        },
+                        "repairBudget": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "reportFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifactId",
+                          "runId",
+                          "producerSpanId",
+                          "sha256",
+                          "bytes",
+                          "downloadUrl"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "runId": {
+                            "type": "string"
+                          },
+                          "producerSpanId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "logicalPath": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                          }
+                        }
+                      }
+                    },
+                    "qualityPassed": {
+                      "type": "boolean"
+                    },
+                    "clientAutoRepairAllowed": {
+                      "const": false
+                    },
+                    "queryUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/artifacts/{ident}": {
+      "get": {
+        "summary": "Artifact",
+        "operationId": "artifact_api_open_v1_design_artifacts__ident__get",
+        "parameters": [
+          {
+            "name": "ident",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ident"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original artifact bytes; verify X-Content-SHA256, descriptor bytes and runId",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "X-Content-SHA256": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/open/v1/design/openapi.json": {
+      "get": {
+        "summary": "Openapi",
+        "operationId": "openapi_api_open_v1_design_openapi_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or request fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid/expired caller token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing capability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No authorized asset, run or artifact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, digest, idempotency or lifecycle conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid binding/schema/overrides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor/model unavailable or original result UNKNOWN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ReusableAsset": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "version",
+          "sha256",
+          "status",
+          "dependencies"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "design-system",
+              "design-template",
+              "skill",
+              "plugin-workflow"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "DRAFT",
+              "AVAILABLE",
+              "DISABLED",
+              "ARCHIVED"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "previews": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "content": {
+            "type": "object"
+          }
+        }
+      },
+      "WorkflowRun": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "runId",
+          "taskId",
+          "status",
+          "phase",
+          "bindingManifest",
+          "nodes",
+          "reportFiles",
+          "queryUrl"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "uap-workflow-result/v1"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "projectRef": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "CREATED",
+              "RUNNING",
+              "SUCCEEDED",
+              "PARTIAL",
+              "FAILED",
+              "UNKNOWN",
+              "CANCELED"
+            ]
+          },
+          "phase": {
+            "type": "string"
+          },
+          "bindingManifest": {
+            "type": "object",
+            "required": [
+              "schemaVersion",
+              "assets",
+              "sha256"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "uap-asset-binding/v1"
+              },
+              "assets": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "designOverrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "density": {
+                    "enum": [
+                      "comfortable",
+                      "compact"
+                    ]
+                  }
+                }
+              },
+              "executors": {
+                "type": "object"
+              },
+              "toolContracts": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "spanId": {
+                  "type": "string"
+                },
+                "callId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "actualModel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "demo": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "files",
+                      "summary",
+                      "smokeSteps"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "files": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 40,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "path",
+                            "encoding",
+                            "content"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            },
+                            "encoding": {
+                              "const": "utf8"
+                            },
+                            "content": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100000
+                            }
+                          }
+                        }
+                      },
+                      "smokeSteps": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 15,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "action",
+                            "selector"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "enum": [
+                                "click",
+                                "fill",
+                                "select",
+                                "check",
+                                "assertText",
+                                "assertCount"
+                              ]
+                            },
+                            "selector": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 250
+                            },
+                            "value": {
+                              "type": [
+                                "string",
+                                "integer",
+                                "boolean"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "qualityStatus": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "NOT_RUN"
+                ]
+              },
+              "repairBudget": {
+                "type": "object"
+              }
+            }
+          },
+          "reportFiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "artifactId",
+                "runId",
+                "producerSpanId",
+                "sha256",
+                "bytes",
+                "downloadUrl"
+              ],
+              "properties": {
+                "artifactId": {
+                  "type": "string"
+                },
+                "runId": {
+                  "type": "string"
+                },
+                "producerSpanId": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "logicalPath": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "downloadUrl": {
+                  "type": "string",
+                  "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+                }
+              }
+            }
+          },
+          "qualityPassed": {
+            "type": "boolean"
+          },
+          "clientAutoRepairAllowed": {
+            "const": false
+          },
+          "queryUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "BindingManifest": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "assets",
+          "sha256"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "uap-asset-binding/v1"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "designOverrides": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "density": {
+                "enum": [
+                  "comfortable",
+                  "compact"
+                ]
+              }
+            }
+          },
+          "executors": {
+            "type": "object"
+          },
+          "toolContracts": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "ArtifactDescriptor": {
+        "type": "object",
+        "required": [
+          "artifactId",
+          "runId",
+          "producerSpanId",
+          "sha256",
+          "bytes",
+          "downloadUrl"
+        ],
+        "properties": {
+          "artifactId": {
+            "type": "string"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "producerSpanId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "logicalPath": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "downloadUrl": {
+            "type": "string",
+            "description": "Origin-relative path including the deployment prefix; use exactly as returned"
+          }
+        }
+      },
+      "GenericAsset": {
+        "type": "object",
+        "required": [
+          "assetSchema",
+          "name",
+          "description",
+          "owner",
+          "source",
+          "formats",
+          "scope",
+          "dependencies"
+        ],
+        "properties": {
+          "assetSchema": {
+            "const": "uap-generic-asset/v1"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "type",
+              "license"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "license": {
+                "type": "object"
+              }
+            }
+          },
+          "formats": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "HTML",
+                "PPTX",
+                "XLSX",
+                "DOCX",
+                "TEXT",
+                "IMAGE"
+              ]
+            }
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "id",
+                "version"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "design-system",
+                    "design-template",
+                    "skill",
+                    "plugin-workflow"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "GenericAssetBinding": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "assets",
+          "sha256"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "uap-generic-binding/v1"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "guidanceLoaded": {
+            "const": false
+          },
+          "toolExecuted": {
+            "const": false
+          },
+          "resultChecked": {
+            "const": false
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "GenericBindingRequest": {
+        "type": "object",
+        "required": [
+          "references"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "id",
+                "version"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "design-system",
+                    "design-template",
+                    "skill",
+                    "plugin-workflow"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "artifactFormat": {
+            "enum": [
+              "HTML",
+              "PPTX",
+              "XLSX",
+              "DOCX",
+              "TEXT",
+              "IMAGE"
+            ]
+          },
+          "consumerRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://124.221.210.78:9443/platform"
+    }
+  ],
+  "x-uap-limits": {
+    "maxFiles": 40,
+    "maxAnswerCharacters": 100000,
+    "maxRequirementCharacters": 30000,
+    "modelCallsPerGeneration": {
+      "legacyWorkflowV1": 2,
+      "harnessWorkflowV2": 6,
+      "directSkill": 4
+    },
+    "controlledToolCallsPerRun": 12,
+    "totalRepairRounds": 1,
+    "browserDeadlineSeconds": 75,
+    "retention": "Original assets, runs and artifacts retained; no automatic delete configured",
+    "onTimeout": "Save original runId; GET only; never start another generation",
+    "runtimeCancellation": "Confirmed cancellation becomes CANCELED; interrupted unknown effect stays UNKNOWN",
+    "repairOwner": "platform by default; caller repair loop must be disabled"
+  }
+}

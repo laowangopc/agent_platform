@@ -16,7 +16,7 @@ from typing import TypedDict
 from ..authorization import reauthorize
 from .. import capabilities
 from ..common import WorkerError, digest, redact, state_path, private_execution
-from ..execution import AGENT_STEP_SCHEMA, NARRATIVE_SCHEMA, PROTOCOL2_NARRATIVE_SCHEMA, DEFAULT_TEMPLATE, model_json, model_configured
+from ..execution import AGENT_STEP_SCHEMA, NARRATIVE_SCHEMA, PROTOCOL2_NARRATIVE_SCHEMA, DEFAULT_TEMPLATE, model_json, model_configured, model_skills, banking_report_scope
 from ..decision_claims import CLAIM_INSTRUCTIONS, validate_decision_claims
 from ..model_gateway import allocate_request_budget, model_output_limit
 from ..workbench_models import with_workspace_model
@@ -180,7 +180,19 @@ async def plan(state: GraphState) -> GraphState:
     p = deepcopy(state['payload'])
     await safe_boundary(p, 'plan')
     body, context = p['body'], p['body']['context']
-    if body.get('mode') == 'deterministic':
+    contract=body['package'].get('metadata',{})
+    if contract.get('taskContract')=='product-recommendation/1':
+        if not p.get('intentParsed'):
+            if body.get('mode')=='model':
+                from ..bank_intent import SCHEMA,INSTRUCTIONS
+                from ..dialogue_intent import clarification_context,contextual_extraction
+                clarification=clarification_context(context)
+                parsed=await model_call(p,'product_recommendation_intent',SCHEMA,INSTRUCTIONS+'\npreviousQuestions是上一轮实际追问，仅用于解释本轮简短答复，不是用户的回答。仅有一个明确的是非问题时可以对应“是/否”；多选问题的“是”不能猜作首次购买。\n平台工作技能作业指引：\n'+p['skills']['recommend-products'].get('instructions',''),{'message':body.get('inputs',{}).get('message',''),'confirmedIntent':body.get('inputs',{}).get('intent',{}),'sessionMode':body.get('inputs',{}).get('mode'),'previousQuestions':clarification['questions']})
+                body['inputs']=contextual_extraction(body.get('inputs',{}),parsed,body.get('inputs',{}).get('message',''),clarification)
+            p['intentParsed']=True
+        complete={s['skillId'] for s in p['skillResults']}
+        decision={'action':'finish','skillId':'','arguments':{},'reason':'Server-enforced tool chain completed'} if 'recommend-products' in complete else {'action':'skill','skillId':'recommend-products','arguments':body.get('inputs',{}),'reason':'Declared product recommendation Skill with mandatory tool gates'}
+    elif body.get('mode') == 'deterministic':
         complete = {s['skillId'] for s in p['skillResults']}
         from ..skill_plan import entry_skills
         pending = [s for s in entry_skills(p['skills'], body['package']) if s not in complete]
@@ -192,7 +204,7 @@ async def plan(state: GraphState) -> GraphState:
     else:
         if p['steps'] >= p['budget']['maxSteps']:
             raise WorkerError('AGENT_STEP_BUDGET', 'Agent did not finish within its step budget', 422)
-        data, report = pack(body, list(p['skills'].values()), p['skillResults'], p['budget']['maxTokens'] - p['tokens'])
+        data, report = pack(body, list(p['skills'].values()), model_skills(p['skillResults']), p['budget']['maxTokens'] - p['tokens'])
         p['contextReports'].append(report)
         store.event(context, 'context', 'plan', report)
         decision = await model_call(p, 'harness_agent_step', AGENT_STEP_SCHEMA,
@@ -287,11 +299,11 @@ async def tool(state: GraphState) -> GraphState:
         p['currentOutputs'].append(outcome['result'])
         store.event(context, 'tool-completed', 'tool', {'capabilityId': tid, 'evidence': ref, 'preview': preview(outcome['result'], 800)})
     if p['toolCursor'] >= len(tools):
-        output = p['currentOutputs'][0] if len(p['currentOutputs']) == 1 else {'outputs': p['currentOutputs']}
+        output = p['currentOutputs'][-1] if skill.get('outputMode')=='last' else p['currentOutputs'][0] if len(p['currentOutputs']) == 1 else {'outputs': p['currentOutputs']}
         capabilities._schema(skill.get('outputSchema', {}), output, 'Skill output')
         citation_start = len(p['toolResults']) - len(p['currentOutputs']) + 1
         output_citations = [f'tool-{i}' for i in range(citation_start, len(p['toolResults']) + 1)]
-        p['skillResults'].append({'skillId': skill['id'], 'status': 'COMPLETED', 'output': output,
+        p['skillResults'].append({'skillId': skill['id'], 'status': 'COMPLETED', 'output': output,'guidanceLoaded':bool(skill.get('instructions')),'guidanceDigest':digest(skill.get('instructions','').encode()),'toolExecuted':bool(tools),'outputChecked':True,
                                  'outputCitationIds': output_citations})
         store.event(context, 'skill-completed', 'tool', {'skillId': skill['id'], 'outputDigest': digest(output)})
         p['currentSkill'] = None
@@ -303,6 +315,8 @@ async def tool(state: GraphState) -> GraphState:
 
 async def respond(state: GraphState) -> GraphState:
     p = deepcopy(state['payload'])
+    from ..execution import required_tools
+    required_tools(p['body']['package'],p['toolResults'])
     await safe_boundary(p, 'respond')
     body, context = p['body'], p['body']['context']
     facts, citations = [], []
@@ -320,10 +334,31 @@ async def respond(state: GraphState) -> GraphState:
     if p['omittedWriteSkills']:
         limitations.append('本次已排除写入技能：' + ', '.join(p['omittedWriteSkills']))
     claim_validation = None
-    if body.get('mode') == 'model':
+    if body.get('mode') == 'model' and body['package'].get('metadata',{}).get('taskContract')=='product-recommendation/1' and body['package'].get('protocolVersion')!='2.0':
+        from ..recommendation_response import explanation_projection,checked_explanation,EXPLANATION_FAILURES
+        projection=explanation_projection(p['toolResults'])
+        narrative=None;failure=None
+        try:
+            narrative=await model_call(p,'harness_report_narrative',NARRATIVE_SCHEMA,
+                '请用简短中文向银行客户说明本次已核验的工具结果。recommendation是最终结果；不能改变state、产品顺序或缺项。'
+                'NEED_INPUT只说明还需要哪些实际输入，NEED_DATA说明资料仍待核验。不要输出Skill、内部字段名、排名评分或金额单位换算。'
+                '若引用数字，必须与所给结果完全相同；不要从产品编号、摘要或省略信息中推测数字。'
+                '业务结果不是购买或审批通过。引用toolReceipts中的citationId。返回规定JSON。',projection)
+        except WorkerError as error:
+            if error.code not in EXPLANATION_FAILURES:raise
+            failure=error
+        summary,explanation=checked_explanation(p['toolResults'],narrative,failure,[c['id'] for c in citations])
+        p['explanation']=explanation
+        p['narrativeValidation']=explanation.get('numericValidation',{'accepted':False,'reasonCode':explanation.get('reasonCode')})
+        if explanation['degraded']:
+            store.save_evidence(context,'rejected-model-explanation',{'explanation':explanation,'modelRoutes':p['modelRoutes']})
+            store.event(context,'explanation-degraded','respond',{'reasonCode':explanation['reasonCode'],'originalToolResultPreserved':True,'modelRetry':False})
+            limitations.append('模型文字说明未通过检查；当前摘要直接依据已完成的工具结果整理，原模型说明与拒绝原因保留在证据中。')
+        else:limitations.extend(narrative.get('limitations',[]))
+    elif body.get('mode') == 'model':
         citation_allowlist = [{key: item[key] for key in ('id', 'kind', 'capabilityId', 'ruleId', 'status') if key in item}
                               for item in citations if isinstance(item, dict) and isinstance(item.get('id'), str)]
-        data, report = pack(body, [], p['skillResults'], p['budget']['maxTokens'] - p['tokens'])
+        data, report = pack(body, [], model_skills(p['skillResults']), p['budget']['maxTokens'] - p['tokens'])
         data['availableCitations'] = citation_allowlist
         p['contextReports'].append(report)
         protocol2 = body['package'].get('protocolVersion') == '2.0'
@@ -346,6 +381,7 @@ async def respond(state: GraphState) -> GraphState:
         summary = f"确定性业务分析已完成：{len(body.get('objects', []))} 个来源对象，{len(body.get('decisions', []))} 条规则结果。未调用语言模型。"
     result = {'summary': summary, 'facts': facts, 'decisions': body.get('decisions', []), 'citations': citations,
               'limitations': limitations, 'modelUsed': body.get('mode') == 'model', 'skills': p['skillResults']}
+    if p.get('explanation'):result['explanation']={k:v for k,v in p['explanation'].items() if k not in {'rejectedNarrative','rejectedNarrativeDigest'}}
     if claim_validation is not None: result['decisionClaims'] = deepcopy(narrative['decisionClaims'])
     from ..drafting import attach
     attach(result, [t['result'] for t in p['toolResults'] if t.get('capabilityId') == 'document.draft'])
@@ -363,17 +399,19 @@ async def respond(state: GraphState) -> GraphState:
                 'runtime': {'engine': 'langgraph', 'durability': 'sync', 'threadId': store.thread(context),
                             'steps': p['steps'], 'tools': p['tools'], 'budgetTokens': p['tokens'],
                             'activeSeconds': p['elapsedSeconds'], 'budget': p['budget'], 'readOnly': True}}
+    if p.get('explanation'):evidence['explanation']=deepcopy(p['explanation'])
     if claim_validation is not None:
         evidence.update(decisionClaims=deepcopy(narrative['decisionClaims']), decisionClaimsDigest=digest(narrative['decisionClaims']), decisionClaimsValidation=claim_validation)
     report = body['package'].get('report', {})
     evidence.update(validate_result(result, report.get('resultSchema')))
     template = report.get('template') or DEFAULT_TEMPLATE
     evidence['templateDigest'] = digest(template.encode('utf-8'))
-    rendered = render(template, {**result, 'result': result, 'objects': facts, 'inputs': redact(body.get('inputs', {})),
+    rendered = render(template, banking_report_scope({**result, 'result': result, 'objects': facts, 'inputs': redact(body.get('inputs', {})),
                                 'title': report.get('title', body['package'].get('name', '业务分析报告')),
-                                'evidence': evidence, 'evidenceDigest': digest(evidence)}, context,
+                                'evidence': evidence, 'evidenceDigest': digest(evidence)}), context,
                       report.get('resultSchema'), require_result=True)
-    p['output'] = {'status': 'COMPLETED', 'result': result, 'reportHtml': rendered['html'], 'evidence': evidence, 'artifactDigest': rendered['digest']}
+    bank_partial = any(t.get('capabilityId') in {'bank.recommend.evaluate','recommendation.deliver'} and t.get('result',{}).get('state') in {'NEED_DATA','NEED_INPUT'} for t in p['toolResults'])
+    p['output'] = {'status': 'PARTIAL' if bank_partial else 'COMPLETED', 'result': result, 'reportHtml': rendered['html'], 'evidence': evidence, 'artifactDigest': rendered['digest']}
     store.event(context, 'completed', 'respond', {'resultDigest': digest(result), 'artifactDigest': rendered['digest']})
     return {'payload': p}
 

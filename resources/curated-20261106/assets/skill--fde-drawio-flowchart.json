@@ -1,0 +1,76 @@
+{
+  "kind": "skill",
+  "id": "fde-drawio-flowchart",
+  "config": {
+    "assetSchema": "uap-generic-asset/v1",
+    "name": "流程图制作与检查",
+    "description": "中文泳道流程图与可编辑drawio交付",
+    "owner": "platform",
+    "status": "AVAILABLE",
+    "formats": [
+      "DRAWIO",
+      "IMAGE"
+    ],
+    "scope": [
+      "tenant-restricted",
+      "explicit-task-selection"
+    ],
+    "dependencies": [],
+    "source": {
+      "type": "user-selected-fixed-archive",
+      "archiveSha256": "7df9a288d36d9a9cf8bfe47562f62d583475b72286f342d4e8798d8583033820",
+      "entry": "skills/drawio-flowchart/SKILL.md",
+      "sha256": "7a2c5dd58010a0984a276cdbd741eaefb023541d755b2b7855c39d5eb8b8b933",
+      "upstream": null,
+      "commit": null,
+      "license": {
+        "scope": "tenant-internal-authorized-by-user",
+        "evidenceState": "USER_AUTHORED_OR_LOCAL_SNAPSHOT_NO_SEPARATE_LICENSE",
+        "evidence": [],
+        "publicRedistribution": "NOT_GRANTED_BY_THIS_IMPORT"
+      }
+    },
+    "adapter": "controlled-resource-v1",
+    "instructions": "平台适配说明：原文为固定来源的作业指引，不扩大权限，不自动执行安装器、任意Shell、宿主插件或外部发布。只使用任务获准的材料，区分事实、建议、缺口与真实工具证据；对话中的新要求优先。\n输入title、lanes、nodes和edges，工具实际执行Graphviz WASM、离线官方draw.io/libavoid与边标签避让。保留角色、方向、条件及失败路径；按真实metrics报告，不将技术流程图声称为已执行BPMN。",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "runtime": "uap-controlled-resources/v1",
+      "tools": [
+        "diagram.drawio.create"
+      ]
+    },
+    "subworkflow": [
+      {
+        "id": "work",
+        "instructions": "依据输入和固定作业方法完成当前子工作；引用来源并说明未执行检查。",
+        "completionCriteria": "实际输出与来源、缺口和执行证据分别可读"
+      }
+    ],
+    "adoptionState": "CONTROLLED_SUBSET",
+    "trusted": true,
+    "trustEvidence": {
+      "decision": "user-authorized-fixed-resource-adoption",
+      "scope": "instructions and explicitly named platform tools only; no arbitrary script execution",
+      "sourceReview": "SOURCE-LOCK.json"
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T18:10:55.383241+00:00",
+  "localDate": "2026-11-08",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261108-typed-editors-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T174957256691Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T165705537879Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T175852Z",
+  "changes": [
+    "All Studio JSON editor entrances classified by contract",
+    "Page query and binding use existing field selectors and typed filters",
+    "Mappings, rules, test cases, document/PPT/diagram content and ontology files use structured forms",
+    "Custom values require explicit type selection; source-only views are deliberate technical definitions",
+    "Preserve unknown/null/false/zero, ordering, pagination and raw drafts"
+  ],
+  "frontendTests": 157,
+  "liveChecks": {
+    "editorClassification": 28,
+    "structuredContent": 14,
+    "defaults": 33,
+    "sameTypeForms": 63,
+    "applicationCreation": 45,
+    "multilineAndTextLists": 27,
+    "actualReadonly": 14
+  },
+  "totalLiveBrowserAndReadonlyChecks": 224,
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "verificationScope": "Real authentication and actual GETs; browser-only TEST_ONLY fixtures captured/rejected saves. No real business writes or model calls.",
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T174957256691Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "7a0300dfd963abf9b35607674ed5b5bff79c635d5a33e6af85ab220749e38026",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "4f48362bc91f7f54ab12a8ca7b1c2b53be9af36205729e717f4e574e3f7bc8ef",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "8370c7c5dfc756882a4bb84f88887c68b30c07373839459b4752bcbec7009fd9",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineSource": "/opt/yitong-uap/full/releases/20261107T165705537879Z-workspace-focus-v1",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261107T174957256691Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/studio/DESIGN.md",
+      "platform/studio/scripts/form_guidance.test.cjs",
+      "platform/studio/src/Application.tsx",
+      "platform/studio/src/AssetLifecycle.tsx",
+      "platform/studio/src/ChangeRequests.tsx",
+      "platform/studio/src/Connections.tsx",
+      "platform/studio/src/DesignAssets.tsx",
+      "platform/studio/src/DomainAssets.tsx",
+      "platform/studio/src/FlowBuilder.tsx",
+      "platform/studio/src/Governance.tsx",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/JsonLdContextsEditor.tsx",
+      "platform/studio/src/OntologyBundles.tsx",
+      "platform/studio/src/PackageBindings.tsx",
+      "platform/studio/src/PackageWorkbench.tsx",
+      "platform/studio/src/PageBuilder.tsx",
+      "platform/studio/src/ResourceWorkbench.tsx",
+      "platform/studio/src/RuleDetails.tsx",
+      "platform/studio/src/Scheduling.tsx",
+      "platform/studio/src/SopBuilder.tsx",
+      "platform/studio/src/Tasks.tsx",
+      "platform/studio/src/TextListEditor.tsx",
+      "platform/studio/src/experience-system.css",
+      "platform/studio/src/formGuidance.ts",
+      "server/权限与检查专用表单-20261108.md",
+      "AGENTS.md",
+      "SOURCE-REVISION.json"
+    ],
+    "newFiles": [
+      "platform/studio/scripts/typed_editors.test.cjs",
+      "platform/studio/src/ContractForms.tsx",
+      "platform/studio/src/contractGuides.ts",
+      "server/POLICY-FORMS-DELIVERY.json",
+      "server/全部配置编辑器分型-20261108.md",
+      "docs/source-revisions/20261108-policy-forms-v1.json"
+    ],
+    "removedFiles": [],
+    "protectedBackendIdentityAndLockFiles": 302,
+    "backendIdentityAndLocksUnchanged": true,
+    "runtimeChanges": "Whole Studio static mount only; no backend/identity/permission/data mutation"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/typed-editors-20261108",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/typed-editors-20261108/403c6a3b6b008582",
+    "package": "/opt/yitong-uap/full/shared/deliveries/typed-editors-20261108/evidence-403c6a3b6b0085829b37b136afecccff8d86d88a2c9cbb96fee35d6ce89d0f50.zip",
+    "sha256": "403c6a3b6b0085829b37b136afecccff8d86d88a2c9cbb96fee35d6ce89d0f50",
+    "bytes": 19932486,
+    "filesVerified": 268
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型",
+    "packageSha256": "403c6a3b6b0085829b37b136afecccff8d86d88a2c9cbb96fee35d6ce89d0f50",
+    "filesVerifiedInsidePackage": 268,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型\\typed-editors-evidence.zip",
+        "bytes": 19932486,
+        "sha256": "403c6a3b6b0085829b37b136afecccff8d86d88a2c9cbb96fee35d6ce89d0f50",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型\\HANDOFF.md",
+        "bytes": 1997,
+        "sha256": "12031ebd84cd66489190d0ab739c98c2dd165a02d0b41d162ab15f9d538009b3",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型\\EVIDENCE-MANIFEST.json",
+        "bytes": 47774,
+        "sha256": "c54ef8b0c7dade3ef42ed9790683256f4f58cb3dfc357f527fbd892d0b7da8ff",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型\\live-typed-list.png",
+        "bytes": 20626,
+        "sha256": "02c347085397f701795ae13d50cbb1bba53e02d3a3844b0ae3a424e4a06d599b",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全部配置编辑器分型\\live-content.png",
+        "bytes": 22580,
+        "sha256": "6c0b8049dfa8efc870d2f364f0e03445810b424b0485a51333d45902d62905c7",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\全部配置编辑器分型-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\typed-editors-20261108",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 60970420,
+    "localDFreeBytes": 127976075264,
+    "sourceReleaseBytes": 301297798,
+    "cleanup": {
+      "status": "PASS",
+      "activeSource": "/opt/yitong-uap/full/releases/20261107T174957256691Z-workspace-focus-v1",
+      "activeReleaseBytes": 301297798,
+      "retainedBackupSnapshots": [
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T170539Z",
+          "sha256": "486bc04644335c6af6e706128837d450afadd2c4a362adb4a54b0fafadda2ede",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T162822479019Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T17:05:39"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T175852Z",
+          "sha256": "6a24697e69b135c054cb26ddee102148318bb869f622a3f90c0b1b29a9dea78c",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T165705537879Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T17:58:52"
+        }
+      ],
+      "operations": [
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T163233Z",
+          "sha256": "6ce0b5090290219e205a7f6bf31f3882ea5f7b8bfe1139d7d112593b4a0ddca8",
+          "bytes": 1369,
+          "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T161612738806Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+          "sequenceTime": "2026-11-07T16:32:33",
+          "classification": "superseded verified gateway mount snapshot",
+          "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+          "status": "REMOVED"
+        }
+      ],
+      "freeCloudBytes": 93223522304,
+      "sourceAndEvidenceKept": true,
+      "businessDataAndDockerVolumesTouched": false
+    },
+    "previousRelease": "20261107T165705537879Z-workspace-focus-v1"
+  },
+  "failuresPreserved": [
+    "Original “111” generic editor reproduction and accessible-name/ontology-step locator attempts retained",
+    "Initial typed-content and source-message test corrections retained",
+    "No backend or identity service changes"
+  ],
+  "knownWarnings": [
+    "Existing build chunk-size warning",
+    "Existing dependency audit warning; lockfile unchanged"
+  ],
+  "notExecuted": [
+    "Real business database writes or model calls",
+    "Firefox/Safari",
+    "Every historical ref/union Schema branch",
+    "Production business acceptance",
+    "Legacy API-workbench upgrade; only Studio and embedded static configuration were changed"
+  ]
+}

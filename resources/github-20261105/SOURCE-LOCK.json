@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "uap-resource-source-lock/v1",
+  "generatedAt": "2026-11-05T15:19:53.584379+08:00",
+  "files": [
+    {
+      "repositoryPath": "skills/frontend-design/LICENSE.txt",
+      "gitBlob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/frontend-design/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/frontend-design/SKILL.md",
+      "gitBlob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "bytes": 9390,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/frontend-design/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/LICENSE.txt",
+      "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/SKILL.md",
+      "gitBlob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+      "bytes": 3124,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/canvas-design/LICENSE.txt",
+      "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/canvas-design/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/canvas-design/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/canvas-design/SKILL.md",
+      "gitBlob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+      "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+      "bytes": 11939,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/canvas-design/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/canvas-design/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/webapp-testing/LICENSE.txt",
+      "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/webapp-testing/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/webapp-testing/SKILL.md",
+      "gitBlob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+      "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "bytes": 3913,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/webapp-testing/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/web-artifacts-builder/LICENSE.txt",
+      "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/web-artifacts-builder/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/web-artifacts-builder/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/web-artifacts-builder/SKILL.md",
+      "gitBlob": "8b39b19f259b4216ecb07574741dd8eaa9863a07",
+      "sha256": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8",
+      "bytes": 3087,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/web-artifacts-builder/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/web-artifacts-builder/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/mcp-builder/LICENSE.txt",
+      "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder/LICENSE.txt",
+      "role": "license",
+      "path": "upstream/anthropics__skills/skills/mcp-builder/LICENSE.txt",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/mcp-builder/SKILL.md",
+      "gitBlob": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+      "bytes": 11129,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/mcp-builder/SKILL.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+      "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+      "bytes": 10766,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+      "role": "license",
+      "path": "upstream/pbakaus__impeccable/LICENSE",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": "NOTICE.md",
+      "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+      "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+      "bytes": 503,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+      "role": "license",
+      "path": "upstream/pbakaus__impeccable/NOTICE.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/audit.md",
+      "gitBlob": "41033f119b6265176e1fdc34a6c2ad1e004c16ac",
+      "sha256": "a24d86f22f23ac594c87dfffce68b03cb475efbae48a84652ad9023d96295df5",
+      "bytes": 9584,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/audit.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/audit.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/critique.md",
+      "gitBlob": "19feee5d5201ccee8e29e68f401b8bbeedab09d5",
+      "sha256": "7f67463a6417e6df65d4b77a8ac9c79e53324877bca4a96d1fc0985a2a454b7d",
+      "bytes": 45636,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/critique.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/critique.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/polish.md",
+      "gitBlob": "d981459468a485dc3b3e8add112ea0f5e6b9e576",
+      "sha256": "b8d49a3cab3428d9f351502e9c2c5802cef187e0d2af626ef3e1cd1837fd06bf",
+      "bytes": 6646,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/polish.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/polish.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/typeset.md",
+      "gitBlob": "87a33d3e119e001ac04174be0aaed0ed0a5f72ca",
+      "sha256": "c9943e06ca311258d8aa5a5c65f5beb7a46c57c5e9a2075d2a246bf1337f00bb",
+      "bytes": 6263,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/typeset.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/typeset.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/layout.md",
+      "gitBlob": "7f3b30d80964a21776ec9dd7bb2a9d5db0075003",
+      "sha256": "64802d14087fc96b38ef3881fef8098b36068d07f3b942031637b18eef3dd2af",
+      "bytes": 5161,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/layout.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/layout.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/colorize.md",
+      "gitBlob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8",
+      "sha256": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42",
+      "bytes": 4537,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/colorize.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/colorize.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/animate.md",
+      "gitBlob": "4ae4cc5fcd7ae4341f4f130ab67a7d9b03c00562",
+      "sha256": "94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b",
+      "bytes": 5236,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/animate.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/animate.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/harden.md",
+      "gitBlob": "e7183cfab285807bfad71dfbf6409e00b6ce5da1",
+      "sha256": "98244db22d907a134cac0c94ffb829ba480ba61cfac67ae155ac2f46444da7c9",
+      "bytes": 10748,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/harden.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/harden.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/onboard.md",
+      "gitBlob": "464ae5516e2623ef4be8260a33968548b33ae697",
+      "sha256": "eb713f3d6686bac6431dd874f7b02358b4cf08e879e11bf747d75660dedd685a",
+      "bytes": 7688,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/onboard.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/onboard.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/adapt.md",
+      "gitBlob": "cabc0fde53348f032a2fc6e26d526e90fa6c2ed2",
+      "sha256": "5826bb4bca75d7b891bed17ff03bd3b685dff0e4f26d387fa6190d4ba3f065e4",
+      "bytes": 11313,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/adapt.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/adapt.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": ".claude/skills/impeccable/reference/craft-floor.md",
+      "gitBlob": "1f2bb82a2a58c3e90189efcb7884eb3c028bc6cc",
+      "sha256": "ba01bbab98671095b76c2170324abdcceb55fd39fd281bc46daddc2b3c2b0753",
+      "bytes": 4516,
+      "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/craft-floor.md",
+      "role": "source-evidence",
+      "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/craft-floor.md",
+      "repository": "pbakaus/impeccable",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+      "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+      "bytes": 1075,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/LICENSE",
+      "role": "license",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/LICENSE",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "gitBlob": "2b13d3d9c36b9dc34ee474e4473b710f59ec5b34",
+      "sha256": "1bdfb422c97d5e813768af422750882b71ff1554978da0b8a43c95de242765f7",
+      "bytes": 16646,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b",
+      "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+      "bytes": 1065,
+      "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/LICENSE",
+      "role": "license",
+      "path": "upstream/Leonxlnx__taste-skill/LICENSE",
+      "repository": "Leonxlnx/taste-skill",
+      "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+    },
+    {
+      "repositoryPath": "skills/taste-skill/SKILL.md",
+      "gitBlob": "23cee4afe4e05db3522d21c3a84e5882a58678b5",
+      "sha256": "f2fe0fb10f4c7d742866d1869a2ce4b16d14e9819612bf0245738705d806062f",
+      "bytes": 21111,
+      "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
+      "role": "source-evidence",
+      "path": "upstream/Leonxlnx__taste-skill/skills/taste-skill/SKILL.md",
+      "repository": "Leonxlnx/taste-skill",
+      "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/arctic-frost.md",
+      "gitBlob": "e9f1eb0574e377ec8be59a71a1c206958f8b253e",
+      "sha256": "868a75a8fb5b2a61d0f0ab87c437fe632d3cbab6371c418f06aa2816ac109ae0",
+      "bytes": 544,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/arctic-frost.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/arctic-frost.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/botanical-garden.md",
+      "gitBlob": "0c95bf7349c26996c7d43d6c0276a285287a9ffe",
+      "sha256": "222cb8e7496abc9b75b29453c809fb9839e7e4b01fa45deecdd896b38d087765",
+      "bytes": 519,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/botanical-garden.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/botanical-garden.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/desert-rose.md",
+      "gitBlob": "ea7c74eb80794fe15f870e12c5588b2a988f77a1",
+      "sha256": "bd065b8629be3b64655183927e248e3d892a27b8d184b009cfba89c96102744f",
+      "bytes": 496,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/desert-rose.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/desert-rose.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/forest-canopy.md",
+      "gitBlob": "90c2b26518d8d7ff1d58981def5e93e2eca01780",
+      "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
+      "bytes": 506,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/forest-canopy.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/forest-canopy.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/golden-hour.md",
+      "gitBlob": "ed8fc256f4e9b2dfffd46e82fdc451c32f87dbb1",
+      "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139",
+      "bytes": 528,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/golden-hour.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/golden-hour.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/midnight-galaxy.md",
+      "gitBlob": "97e1c5f380eba51cd8956ec96114629c6540b76e",
+      "sha256": "0e134c4c0324df41e34ac314269aa6829cd378cf3c304b31858d0cd158d2f944",
+      "bytes": 513,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/midnight-galaxy.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/midnight-galaxy.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/modern-minimalist.md",
+      "gitBlob": "6bd26a29beb09e663a1c049f5f8ec86189ae2db2",
+      "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614",
+      "bytes": 549,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/modern-minimalist.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/modern-minimalist.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/ocean-depths.md",
+      "gitBlob": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+      "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2",
+      "bytes": 555,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/ocean-depths.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/ocean-depths.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/sunset-boulevard.md",
+      "gitBlob": "df799a0cc0e61c9226e52725afb45a1c6388f242",
+      "sha256": "658af11ab04be4923692571081ffb42a428141ae537703117b9236d9f8ee22a3",
+      "bytes": 558,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/sunset-boulevard.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/sunset-boulevard.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "skills/theme-factory/themes/tech-innovation.md",
+      "gitBlob": "e029a435fb02647e6fd0b440618ae21f326d35e1",
+      "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a",
+      "bytes": 547,
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/tech-innovation.md",
+      "role": "source-evidence",
+      "path": "upstream/anthropics__skills/skills/theme-factory/themes/tech-innovation.md",
+      "repository": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "442ef3f1d10a50c7997e083c20c345be191a8384",
+      "sha256": "d981bc30e0d78b9ffc8f279fcaa274ea0444ff51d983548a609397d5c8a42dc2",
+      "bytes": 1102,
+      "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/LICENSE",
+      "role": "license",
+      "path": "upstream/radix-ui__colors/LICENSE",
+      "repository": "radix-ui/colors",
+      "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+    },
+    {
+      "repositoryPath": "src/light.ts",
+      "gitBlob": "ee3d9d9ba369900bbd66627c818e9469fba1e9d6",
+      "sha256": "1a9725486609d36b469caa3b84b8de4348b7f2f05d45905127637b988329acbd",
+      "bytes": 58664,
+      "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/src/light.ts",
+      "role": "source-evidence",
+      "path": "upstream/radix-ui__colors/src/light.ts",
+      "repository": "radix-ui/colors",
+      "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+    },
+    {
+      "repositoryPath": "LICENSE.md",
+      "gitBlob": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "bytes": 1063,
+      "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/LICENSE.md",
+      "role": "license",
+      "path": "upstream/shadcn-ui__ui/LICENSE.md",
+      "repository": "shadcn-ui/ui",
+      "commit": "8a3536678a528cc012b9e62484290e79d0be410f"
+    },
+    {
+      "repositoryPath": "apps/v4/public/r/colors/slate.json",
+      "gitBlob": "88c6ca0f4a8561dab70b2ff4ee4c0dc9e2f2e3ca",
+      "sha256": "633b8c993eada5ac71febce0ba3e344277ad5714bf01b88d503f84cde2c4941a",
+      "bytes": 8404,
+      "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/apps/v4/public/r/colors/slate.json",
+      "role": "source-evidence",
+      "path": "upstream/shadcn-ui__ui/apps/v4/public/r/colors/slate.json",
+      "repository": "shadcn-ui/ui",
+      "commit": "8a3536678a528cc012b9e62484290e79d0be410f"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "57d11b0b2fc037dad25eff6ac4674f6871e4f973",
+      "sha256": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e",
+      "bytes": 1068,
+      "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/LICENSE",
+      "role": "license",
+      "path": "upstream/argyleink__open-props/LICENSE",
+      "repository": "argyleink/open-props",
+      "commit": "f39ab7c377a0e047f930982e3611bbc95254a260"
+    },
+    {
+      "repositoryPath": "src/props.colors.js",
+      "gitBlob": "0ac73cf19f58d0143f42c103e32a1b5166ade5e3",
+      "sha256": "9197aaccf67264fa1f4acc6c19504f3b79fa7c4c1d684af7e29368dcca4cf39f",
+      "bytes": 8304,
+      "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/src/props.colors.js",
+      "role": "source-evidence",
+      "path": "upstream/argyleink__open-props/src/props.colors.js",
+      "repository": "argyleink/open-props",
+      "commit": "f39ab7c377a0e047f930982e3611bbc95254a260"
+    },
+    {
+      "repositoryPath": "LICENSE",
+      "gitBlob": "9b563deb0073e49fbbba1067fb2cbdd5ad3453a4",
+      "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458",
+      "bytes": 1099,
+      "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/LICENSE",
+      "role": "license",
+      "path": "upstream/ant-design__ant-design/LICENSE",
+      "repository": "ant-design/ant-design",
+      "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01"
+    },
+    {
+      "repositoryPath": "components/theme/themes/seed.ts",
+      "gitBlob": "8f73d1e04726c03516b51cc338564c43d8d80830",
+      "sha256": "a39bd3b0c29f23b22f4a78b68f0af7df46e90bb51e0f129c9da5e568fb0e11f1",
+      "bytes": 1967,
+      "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/components/theme/themes/seed.ts",
+      "role": "source-evidence",
+      "path": "upstream/ant-design__ant-design/components/theme/themes/seed.ts",
+      "repository": "ant-design/ant-design",
+      "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/charts.csv",
+      "gitBlob": "c6f4f875fd5b34379f24dbb541539492366a1058",
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a",
+      "bytes": 23365,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/charts.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/charts.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/colors.csv",
+      "gitBlob": "5d2bf7389105f8a824b504b57cc93c00dc1d7e0a",
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c",
+      "bytes": 37940,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/colors.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/colors.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/landing.csv",
+      "gitBlob": "34858160aa2789c49dca274d48bb116d51dd3f0a",
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+      "bytes": 25449,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/landing.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/landing.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/products.csv",
+      "gitBlob": "f5f747335cdc631359ed6705ede2906e93d41b19",
+      "sha256": "5756125e2b0e0d2360926f175d0975c8cd846c7589e5e2ce02631ff645e66361",
+      "bytes": 76959,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/products.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/products.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/styles.csv",
+      "gitBlob": "26b63ce527245e4106a954037505241f64d42338",
+      "sha256": "a6b37e5925d20b4c4b885a8a24aead64e1fcc779c3f0be91cfbe350de5628953",
+      "bytes": 150036,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/styles.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/styles.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/typography.csv",
+      "gitBlob": "70d107d107de30150863c965767320ec33ef29ad",
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+      "bytes": 49997,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/typography.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/typography.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/ui-reasoning.csv",
+      "gitBlob": "8931d4c809f8e22ddac00ce612ce0c35f34a59b6",
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a",
+      "bytes": 77360,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/ui-reasoning.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ui-reasoning.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    },
+    {
+      "repositoryPath": "src/ui-ux-pro-max/data/ux-guidelines.csv",
+      "gitBlob": "4e7d52b296537a03513b18b2c3f2b946cc802051",
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5",
+      "bytes": 27516,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/src/ui-ux-pro-max/data/ux-guidelines.csv",
+      "role": "source-evidence",
+      "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/src/ui-ux-pro-max/data/ux-guidelines.csv",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+    }
+  ],
+  "restrictedExclusions": [
+    {
+      "repository": "anthropics/skills",
+      "paths": [
+        "skills/docx",
+        "skills/pdf",
+        "skills/pptx",
+        "skills/xlsx"
+      ],
+      "reason": "Per-directory restrictive license; not imported, adapted, or distributed in this pack"
+    },
+    {
+      "repository": "coffeegrind123/claude-design-skill",
+      "reason": "Unofficial; origin and rights not sufficient to treat as Anthropic product source"
+    },
+    {
+      "repository": "bergside/awesome-design-skills",
+      "reason": "Discovery index; listed brand assets need individual source and rights verification"
+    }
+  ]
+}

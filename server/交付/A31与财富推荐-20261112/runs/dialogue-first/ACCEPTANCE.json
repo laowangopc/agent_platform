@@ -1,0 +1,39 @@
+{
+  "status": "PASS_TECHNICAL_EXECUTION",
+  "kind": "dialogue-first",
+  "runId": "9f5cba3f-b008-4f60-a15a-1dd75be1666b",
+  "runStatus": "PARTIAL",
+  "state": "NEED_INPUT",
+  "candidateCount": 0,
+  "confirmedCount": 0,
+  "unknownCount": 0,
+  "A31": {},
+  "D12": {},
+  "D17": {},
+  "products": [],
+  "artifactId": "bf505edd-0ae2-4416-a260-e2ccc2639ca7",
+  "evidencePath": "/artifacts/bf505edd-0ae2-4416-a260-e2ccc2639ca7/evidence",
+  "evidenceSha256": "b805103b7777ab1c58f08c8a609244ce960b0f5cecb4dabeca0355722f8cb476",
+  "evidenceBytes": 64508,
+  "modelRoutes": 2,
+  "tools": [
+    "bank.recommend.prepare",
+    "semantic.shacl.validate",
+    "strategy.rank",
+    "recommendation.deliver"
+  ],
+  "shaclStatus": "NOT_RUN_NEED_INPUT",
+  "shaclFocusCount": 0,
+  "strategy": {
+    "bucket": 89,
+    "cohort": "bank-scenario-stable-subject-v1",
+    "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+    "percent": 0,
+    "selected": "baseline",
+    "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+    "strategyId": "wealth-source-ranking",
+    "strategyVersion": "1.0.0"
+  },
+  "idempotentOriginalReused": true,
+  "businessApproval": false
+}

@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS_OWN_SOURCE_AND_AUTHORIZATION_ARCHIVE_CLOUD_READBACK\", \"root\": \"/opt/yitong-uap/full/releases/20261112T085626056559Z-bank-all-customers-v1\", \"files\": 5, \"totalBytes\": 27532130, \"bankFunctionDeployed\": false}\n",
+  "stderr": ""
+}

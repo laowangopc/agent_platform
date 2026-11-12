@@ -1,5 +1,6 @@
 /** Display-only Chinese labels. Never apply these helpers to API values or stored definitions. */
 import {auditLabels} from './auditLabels';
+import {customerText} from './productLanguage';
 const statuses:Record<string,string>={
  DRAFT:'草稿',REVIEW:'待审核',IN_REVIEW:'审核中',RELEASED:'已发布',PUBLISHED:'已发布',SEALED:'已封存',EVALUATING:'评测中',EVALUATED:'已评测',ACTIVE:'有效',INACTIVE:'未启用',DEPRECATED:'已弃用',RETIRED:'已退役',ARCHIVED:'已归档',DISABLED:'已禁用',ENABLED:'已启用',
  READY:'就绪',NOT_READY:'未就绪',PENDING:'待处理',RUNNING:'运行中',CREATED:'已创建',REGISTERED:'已登记',STARTED:'已开始',FINISHED:'已结束',COMPLETED:'已完成',COMPLETE:'已完成',SUCCEEDED:'成功',SUCCESS:'成功',FAILED:'失败',FAILURE:'失败',ERROR:'错误',INVALID:'校验不通过',VALID:'校验通过',PASS:'通过',PASSED:'通过',FAIL:'未通过',SKIPPED:'已跳过',NOT_RUN:'未执行',
@@ -453,15 +454,15 @@ Object.assign(terms,{
 });
 const fieldAliases=new Map(Object.entries(fields).map(([key,label])=>[key.replace(/[\s_-]/g,'').toLowerCase(),label]));
 const knownField=(key:string)=>fields[key]??fieldAliases.get(key.replace(/[\s_-]/g,'').toLowerCase());
-export function uiLabel(value:unknown):string{const key=String(value??'');return statuses[key]??roles[key]??auditLabels[key]??terms[key]??fields[key]??statuses[key.toUpperCase()]??key;}
+export function uiLabel(value:unknown):string{const key=String(value??''),known=statuses[key]??roles[key]??auditLabels[key]??terms[key]??fields[key]??statuses[key.toUpperCase()];return known===undefined?key:customerText(known);}
 export function statusLabel(value:unknown):string{return value===null||value===undefined||value===''?'未记录':uiLabel(value);}
 export function roleLabel(value:unknown):string{return roles[String(value??'')]??uiLabel(value);}
 export function fieldLabel(name:unknown,configuredLabel?:unknown):string{
  const key=String(name??''),configured=configuredLabel===null||configuredLabel===undefined?'':String(configuredLabel);
  // A domain author's Chinese/custom label takes precedence over a platform fallback.
  if(configured&&/[\u3400-\u9fff]/u.test(configured))return configured;
- if(configured&&configured!==key){const translated=knownField(configured)??terms[configured];if(translated)return translated;if(!knownField(key))return configured;}
- return knownField(key)??terms[key]??(configured||key);
+ if(configured&&configured!==key){const translated=knownField(configured)??terms[configured];if(translated)return customerText(translated);if(!knownField(key))return configured;}
+ const translated=knownField(key)??terms[key];return translated===undefined?(configured||key):customerText(translated);
 }
 const literalFields=new Set(['id','name','title','description','customerId','customerName','personName','enterpriseName','productId','borrowerName','lenderName','email','phone','address','digest','sourceDigest','sourceVersion','sourceAsOf','asOf','createdAt','updatedAt','retrievedAt','validUntil','assessmentValidUntil','draftText','instructions','prompt','content','text']);
 const currencies:Record<string,string>={CNY:'人民币（CNY）',RMB:'人民币（RMB）',USD:'美元（USD）',HKD:'港币（HKD）',EUR:'欧元（EUR）',JPY:'日元（JPY）',GBP:'英镑（GBP）'};

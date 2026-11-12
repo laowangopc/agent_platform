@@ -2,20 +2,6 @@
    Desktop: 228px frame + fluid sheet + 8px inset; sheet padding is 24px.
    Catalog: 3 equal columns + 2 x 16px gaps fill the sheet's content width. */
 :root {
-  --frame: #f5f8fa;
-  --surface: #fff;
-  --raised: #f5f7f8;
-  --active: #e7eaed;
-  --border: #e6eaed;
-  --rule: #edf0f2;
-  --control: #cdd3d8;
-  --text: #202a32;
-  --muted: #626b73;
-  --accent: #245ee7;
-  --positive: #247b50;
-  --warning: #92400e;
-  --negative: #b4232d;
-  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.5;
@@ -30,7 +16,8 @@ body { margin: 0; min-width: 320px; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-label { display: block; font-size: 14px; font-weight: 500; margin: 16px 0 8px; }
+/* Segmented options are component-owned labels, not spaced form fields. */
+label:where(:not(.ant-segmented-item)) { display: block; font-size: 14px; font-weight: 500; margin: 16px 0 8px; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { font-size: 24px; line-height: 1.35; font-weight: 600; }
 h2 { font-size: 18px; line-height: 1.4; font-weight: 600; }
@@ -148,6 +135,67 @@ summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .code-view, .json-view { white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; background: var(--raised); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; line-height: 1.7; }
 .code-view { padding: 20px; max-height: 480px; }
 .json-view { padding: 16px; max-height: 640px; margin: 16px 0 0; }
+.json-editor { min-width: 0; }
+.json-editor-toolbar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: 12px; min-height: 44px; margin-bottom: 18px; }
+.json-editor-toolbar > strong { font-size: 13px; color: var(--muted); font-weight: 500; }
+.editor-field > .json-editor > .json-editor-toolbar > strong { display: none; }
+.editor-field > .json-editor > .json-editor-toolbar { justify-content: flex-end; margin-bottom: 12px; }
+.json-editor-toolbar .ant-segmented { flex: none; margin-inline-start: auto; }
+.json-form-editor { min-width: 0; }
+.json-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
+.json-form-field { min-width: 0; }
+.json-form-field-wide { grid-column: 1 / -1; }
+.json-form-label { display: flex; align-items: center; flex-wrap: wrap; min-height: 28px; gap: 6px; margin-bottom: 6px; }
+.json-form-label label { margin: 0; font-weight: 500; }
+.json-form-label > small { color: var(--muted); overflow-wrap: anywhere; }
+.json-form-type-controls { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.json-form-type-controls .ant-select { min-width: 84px; }
+.json-form-type-controls .ant-select-selector { font-size: 12px; }
+.json-form-type-controls .ant-btn { width: 26px; }
+.json-form-group { border: 1px solid var(--border); border-radius: 8px; margin: 0; overflow: hidden; }
+.json-form-group > summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; list-style: none; color: var(--text); }
+.json-form-group > summary::before { content: '›'; color: var(--muted); font-size: 18px; line-height: 1; transform: rotate(0deg); }
+.json-form-group[open] > summary::before { transform: rotate(90deg); }
+.json-form-group > summary > small { margin-left: auto; color: var(--muted); }
+.json-form-group[open] > summary { border-bottom: 1px solid var(--rule); background: var(--raised); }
+.json-form-group-body { padding: 16px; }
+.json-form-group-body > .json-form-type-controls { justify-content: flex-end; margin-bottom: 12px; }
+.json-form-add-field { margin-top: 16px; }
+.json-form-add-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.json-form-add-controls > .ant-input { flex: 1; min-width: 120px; }
+.json-form-add-controls > .ant-select { min-width: 100px; }
+.json-form-error { color: var(--negative); font-size: 12px; margin: 6px 0 0; }
+.json-form-empty { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.json-form-array-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.package-draft-form .editor-field { margin: 0; }
+.package-draft-contents { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); }
+.package-draft-contents > div { margin-top: 12px; }
+.package-draft-contents p { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+.form-advanced { border-top: 1px solid var(--border); margin: 20px 0 0; padding-top: 14px; }
+.form-advanced > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--text); font-weight: 500; margin-bottom: 14px; }
+.form-advanced > summary::before { content: '›'; display: inline-block; font-size: 18px; color: var(--muted); }
+.form-advanced[open] > summary::before { transform: rotate(90deg); }
+.form-advanced > summary > small { font-weight: 400; color: var(--muted); }
+.field-example { display: block; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
+.guided-introduction { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.guided-introduction p { color: var(--muted); font-size: 13px; margin: 0; flex: 1; }
+.guided-introduction > button { flex: none; }
+.guided-field { min-width: 0; }
+.guided-field-label { display: flex; align-items: center; gap: 8px; min-height: 26px; margin-bottom: 6px; }
+.guided-field-label label { margin: 0; }
+.guided-field-label > span { font-size: 11px; color: var(--muted); }
+.guided-field-label > button { margin-left: auto; color: var(--muted); }
+.guided-field .field-help { margin-bottom: 0; }
+.guided-example { padding: 12px 16px; margin: 0 0 16px; border-radius: 6px; background: var(--raised); color: var(--muted); font-size: 12px; }
+.guided-example pre,.guided-readonly pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; font-size: 12px; }
+.guided-subsection { padding: 12px 14px; margin: 0; border: 1px solid var(--border); border-radius: 6px; }
+.guided-subsection > summary { display: flex; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.guided-subsection > summary > small { color: var(--muted); margin-left: auto; }
+.guided-subsection[open] > summary { margin-bottom: 16px; }
+.guided-readonly { margin-bottom: 0; }
+.form-section-label { margin: 16px 0 6px; font-weight: 600; }
+@media(max-width:620px) { .guided-introduction { flex-direction: column; gap: 4px; } .guided-field-label { flex-wrap: wrap; } }
+.ant-modal-body:has(.json-editor) { max-height: calc(100dvh - 240px); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
 .query-input { font-family: Consolas, monospace; margin: 20px 0; font-size: 14px; }
 .asset-item { border-bottom: 1px solid var(--rule); padding: 16px 0; }
 .asset-item p { font-size: 14px; color: var(--muted); margin: 8px 0; }
@@ -350,6 +398,7 @@ summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 @media (max-width: 850px) {
   .business-app-grid { grid-template-columns: minmax(0, 1fr); }
   .business-fields, .analytics-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .json-form-grid { grid-template-columns: minmax(0, 1fr); }
   .analytics-aggregate { grid-template-columns: minmax(0, 1fr) 110px 34px; }
   .analytics-aggregate > .ant-select:nth-child(3) { grid-row: 2; grid-column: 1 / 3; }
   .analytics-aggregate > .ant-btn:last-child { grid-row: 1; grid-column: 3; }
@@ -387,6 +436,10 @@ summary { cursor: pointer; font-size: 14px; color: var(--muted); }
   .business-page-heading { align-items: flex-start; gap: 12px; }
   .business-app-card .ant-card-body { padding: 18px; }
   .workspace-drawer .workspace-nav button { min-height: 44px; }
+  .json-editor-toolbar { align-items: flex-start; flex-direction: column; }
+  .json-editor-toolbar .ant-segmented { width: 100%; }
+  .json-editor-toolbar .ant-segmented-group { width: 100%; }
+  .json-editor-toolbar .ant-segmented-item { flex: 1; text-align: center; }
 }
 @media (max-width: 620px) {
   .analytics-workspace .ant-card-head-wrapper { flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 12px 0; }

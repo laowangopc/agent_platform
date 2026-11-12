@@ -1,0 +1,176 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVE_PENDING",
+  "recordedAt": "2026-11-08T03:31:03.197814+00:00",
+  "localDate": "2026-11-08",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261108-component-consistency-v2",
+  "source": "/opt/yitong-uap/full/releases/20261108T032623500601Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261108T032005197318Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261108T032739Z",
+  "changes": [
+    "Single shared token owner for Ant Design, native controls and isolated embedded runtime",
+    "Consistent button/form/tab/table/status/card/modal/drawer/pagination states and responsive density",
+    "Fixed affix-input height, selected hover, native select height, focus, Chinese button spacing and duplicate catalog refresh",
+    "Preserved drafts, fixed versions, permissions and execution contracts"
+  ],
+  "frontendTests": 160,
+  "candidateBrowserChecks": 127,
+  "candidateScope": "Initial v1 candidate; final v2 verified by live regression and explicit drawer typography checks",
+  "liveBrowserChecks": 127,
+  "visualStabilityAndDetailChecks": 8,
+  "coveredRoutes": {
+    "studio": 24,
+    "business": 10
+  },
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "businessWrites": 0,
+  "modelCalls": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261108T032623500601Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "strictTls": {
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/platform/",
+        "status": 200,
+        "bytes": 552,
+        "sha256": "ccc5774fe8c32b838a6116248d0255187d35d2089afacd46dd2b12b49ee3aa97",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/config.json",
+        "status": 200,
+        "bytes": 163,
+        "sha256": "5675b638f5dcd2ba35aa9c8f53b01dec89884b6123513d858a34dd7d0b585418",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/form-defaults.json",
+        "status": 200,
+        "bytes": 228,
+        "sha256": "50e8187ab9a4d9f0b56cb87cca4328b8623d92c1fcefb3e4a534644dba095412",
+        "chainAndHostnameVerified": true
+      },
+      {
+        "path": "/platform/api/me",
+        "status": 401,
+        "bytes": 122,
+        "sha256": "f99bea32a3646f280991e66f1d41a01f6b4497d3f1a50c12da1cc698d2f325f5",
+        "chainAndHostnameVerified": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "baselineSource": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1",
+    "candidateSource": "/opt/yitong-uap/full/releases/20261108T032623500601Z-workspace-focus-v1",
+    "changedFiles": [
+      "platform/studio/DESIGN.md",
+      "platform/studio/workbenchPlugin.mjs",
+      "platform/studio/scripts/workbench_mount.test.cjs",
+      "platform/studio/src/DesignAssets.tsx",
+      "platform/studio/src/collaboration.css",
+      "platform/studio/src/experience-system.css",
+      "platform/studio/src/main.tsx",
+      "platform/studio/src/style.css",
+      "platform/worker/integration_mvp/web/experience-system.css",
+      "AGENTS.md",
+      "SOURCE-REVISION.json"
+    ],
+    "newFiles": [
+      "platform/studio/designSystem.d.mts",
+      "platform/studio/designSystem.mjs",
+      "platform/studio/src/component-system.css",
+      "server/SESSION-TABS-DELIVERY.json",
+      "server/全局组件一致性-20261108.md",
+      "docs/source-revisions/20261108-component-consistency-v1.json",
+      "docs/source-revisions/20261108-session-tabs-v2.json"
+    ],
+    "removedFiles": [],
+    "protectedBackendIdentityAndLockFiles": 301,
+    "backendIdentityAndLocksUnchanged": true,
+    "runtimeChanges": "Whole Studio static mount only; no backend/identity/permission/data mutation"
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/component-consistency-20261108",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/component-consistency-20261108/a85e5dbb6ab9d5de",
+    "package": "/opt/yitong-uap/full/shared/deliveries/component-consistency-20261108/evidence-a85e5dbb6ab9d5dec8aad5a1ab1746c7cb95afdb0b7dda670401c29618939c86.zip",
+    "sha256": "a85e5dbb6ab9d5dec8aad5a1ab1746c7cb95afdb0b7dda670401c29618939c86",
+    "bytes": 38528849,
+    "filesVerified": 188
+  },
+  "archive": {
+    "status": "PENDING_TARGET_UNAVAILABLE",
+    "expectedDirectory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261108-全局组件一致性",
+    "reason": "[WinError 3] 系统找不到指定的路径。: '\\\\\\\\192.168.1.10\\\\g\\\\屹通\\\\项目\\\\通用智能体平台\\\\交付\\\\20261108-全局组件一致性'",
+    "initialPreflight": "READ_WRITE_READBACK_PASS",
+    "localPackage": "D:\\CodexRuntime\\yitong-universal-agent-platform\\component-consistency-20261108\\component-consistency-evidence.zip",
+    "localSha256": "a85e5dbb6ab9d5dec8aad5a1ab1746c7cb95afdb0b7dda670401c29618939c86",
+    "cloudPackage": "/opt/yitong-uap/full/shared/deliveries/component-consistency-20261108/evidence-a85e5dbb6ab9d5dec8aad5a1ab1746c7cb95afdb0b7dda670401c29618939c86.zip",
+    "cloudSha256": "a85e5dbb6ab9d5dec8aad5a1ab1746c7cb95afdb0b7dda670401c29618939c86",
+    "archiveClaimed": false
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\全局组件一致性-20261108.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\component-consistency-20261108",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 118095145,
+    "localDFreeBytes": 127726166016,
+    "sourceReleaseBytes": 301805767,
+    "cleanup": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T191202Z",
+        "sha256": "39e607482d3bddb6c0c226c3c00d2a5612e786fd032edd940b612bc3770d3c35",
+        "bytes": 1369,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261107T190600775430Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-07T19:12:02",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "previousRelease": "20261108T032005197318Z-workspace-focus-v1"
+  },
+  "knownLimitations": [
+    "Firefox/Safari, all roles and extreme data combinations not verified",
+    "Existing large bundle warning retained",
+    "npm ci reports one inherited development-dependency high alert; production dependency audit reports zero; dependency lock unchanged"
+  ],
+  "notExecuted": [
+    "Real model calls or business writes",
+    "Third-party DMN/canvas/product artifact restyling",
+    "Formal business acceptance"
+  ]
+}

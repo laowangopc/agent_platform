@@ -1,0 +1,25 @@
+{
+  "packageId": "wealth-loan-strategy-canary-test",
+  "version": "1.1.1",
+  "snapshotId": "e2331e8e-f07a-4bab-9772-e5312e4facc7",
+  "agentId": "wealth-loan-recommender",
+  "mode": "deterministic",
+  "prompt": "TEST_ONLY 固定策略灰度验收，只读不办理。",
+  "inputs": {
+    "mode": "loan",
+    "intent": {
+      "amount": {
+        "amount_minor": 10000000,
+        "currency": "CNY",
+        "scale": 2
+      },
+      "term_months": 36,
+      "purpose": "decoration",
+      "guarantee": "credit",
+      "channel": "mobile",
+      "stage": "consultation",
+      "decoration_house_relation": "self"
+    },
+    "message": ""
+  }
+}

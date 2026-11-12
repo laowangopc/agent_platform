@@ -1,0 +1,150 @@
+{
+  "status": "PREPARED_VERIFIED_NOT_DEPLOYED",
+  "sourceArchive": "D:\\CodexRuntime\\bank-a31-completion-20261112\\cloud-release\\release\\yitong-bank-data-1.2.1-final-r3.zip",
+  "sourceArchiveSha256": "dc72c9f4ae5ba0e6fd0522bbd62845b4cbad75bd2008c092fd4783c87735682b",
+  "archive": "E:\\屹通\\项目\\通用智能体平台\\resources\\bank-all-customers-20261112\\yitong-bank-data-1.2.1-all-customers-20261112.zip",
+  "sha256": "85c79f232e45b8254081d733449a2666b0e4fc96a4634833522cdfab71c42ed8",
+  "bytes": 27495568,
+  "archiveMembersVerified": 890,
+  "onlyChangedMember": "./data/bank.sqlite",
+  "onlyChangedSqlTable": "data_dataset_assignments",
+  "unchangedSqlTablesVerified": 118,
+  "bankBusinessDataTablesUnchanged": true,
+  "applicationCredentialAndFieldsUnchanged": true,
+  "scopeCount": 12,
+  "scopes": [
+    "customers:read",
+    "accounts:read",
+    "products:read",
+    "risk:read",
+    "checks:read",
+    "holdings:read",
+    "loans:read",
+    "labels:read",
+    "events:read",
+    "relationships:read",
+    "schemas:read",
+    "changes:read"
+  ],
+  "authorizedCustomerIds": [
+    "P3401000001",
+    "P3401000002",
+    "P3401000003",
+    "P3401000004",
+    "P3401000005",
+    "P3401000006",
+    "P3401000007",
+    "P3401000008",
+    "P3401000009",
+    "P3401000010",
+    "P3401000011",
+    "P3401000012",
+    "P3401000013",
+    "P3401000014",
+    "P3401000015",
+    "P3401000016",
+    "P3401000017",
+    "P3401000018",
+    "P3401000019",
+    "P3401000020",
+    "cust_27183384b96277b0c23d4d19",
+    "cust_78d625ee17fd35a2bd6f3c87"
+  ],
+  "authorizedCustomerCount": 22,
+  "existingGrantsPreserved": 1,
+  "newDatasetGrants": [
+    {
+      "grantId": "dataset_154e2d05-84b3-4c4b-9abd-ce48a8e76f27",
+      "customerId": "P3401000001"
+    },
+    {
+      "grantId": "dataset_e770aa7a-7b56-4025-bbf7-75b061d5b564",
+      "customerId": "P3401000003"
+    },
+    {
+      "grantId": "dataset_04abd608-0ff9-4056-a902-6f737f00b9ca",
+      "customerId": "P3401000004"
+    },
+    {
+      "grantId": "dataset_a9521f33-4885-4eb6-8a65-fa6de2284cd0",
+      "customerId": "P3401000005"
+    },
+    {
+      "grantId": "dataset_1e3eea1c-645a-476c-ae8d-9031bc2fa17c",
+      "customerId": "P3401000006"
+    },
+    {
+      "grantId": "dataset_710a35b6-4d32-4c80-8774-0d008ca1e4cd",
+      "customerId": "P3401000007"
+    },
+    {
+      "grantId": "dataset_b77eeab8-90d5-4421-9098-1eba0a3a4bd6",
+      "customerId": "P3401000008"
+    },
+    {
+      "grantId": "dataset_b13932d2-48fe-41ae-8673-d96f16bd7fd6",
+      "customerId": "P3401000009"
+    },
+    {
+      "grantId": "dataset_694b9b74-4ee6-4972-bfc2-a262f6e469d4",
+      "customerId": "P3401000010"
+    },
+    {
+      "grantId": "dataset_db52e5a5-abec-4b48-bd0c-541d47d8c180",
+      "customerId": "P3401000011"
+    },
+    {
+      "grantId": "dataset_4328bf8d-1595-483b-9b0d-1e95cd2ef40e",
+      "customerId": "P3401000012"
+    },
+    {
+      "grantId": "dataset_5eb27c1a-6ec1-4467-aff8-d943ef8be945",
+      "customerId": "P3401000013"
+    },
+    {
+      "grantId": "dataset_c5af72a0-eb99-417a-977b-2512be7de7f9",
+      "customerId": "P3401000014"
+    },
+    {
+      "grantId": "dataset_006eb417-9d8b-4cc9-98ae-8b7b2b73ab06",
+      "customerId": "P3401000015"
+    },
+    {
+      "grantId": "dataset_af10db1c-e850-4d5f-b647-c1ac7cedf7bc",
+      "customerId": "P3401000016"
+    },
+    {
+      "grantId": "dataset_a86597bf-5ee4-4c6f-aeee-19ed2b3aadd9",
+      "customerId": "P3401000017"
+    },
+    {
+      "grantId": "dataset_0f121dc7-5acd-4bba-ad03-8176147815c8",
+      "customerId": "P3401000018"
+    },
+    {
+      "grantId": "dataset_03eee0a8-eff0-472b-89e0-7f45eb503ae1",
+      "customerId": "P3401000019"
+    },
+    {
+      "grantId": "dataset_8ac50062-260f-4c28-8e98-eb1a0749a470",
+      "customerId": "P3401000020"
+    },
+    {
+      "grantId": "dataset_197b5052-d856-4fd9-86d6-cba5268508b4",
+      "customerId": "cust_27183384b96277b0c23d4d19"
+    },
+    {
+      "grantId": "dataset_068fb51e-a5b1-4385-9acd-1a3227087d55",
+      "customerId": "cust_78d625ee17fd35a2bd6f3c87"
+    }
+  ],
+  "authorizationExpiresAt": "2026-12-11T00:49:22.641Z",
+  "authorizationBasis": "USER_AUTHORIZATION_20261112_ALL_BANK_DATA_SERVICE_CUSTOMERS: 用户明确要求智能体平台查询统一银行数据服务里的所有客户；仅保留原应用读取权限、字段范围及原到期时间，不授予交易、审批或来源管理权限。",
+  "serviceCodeChanged": false,
+  "platformServerLiveScopeBefore": [
+    "P3401000002"
+  ],
+  "cloudDeployment": "PENDING_EXISTING_ALIYUN_CONTROL_PLANE_ACCESS",
+  "credentialsIncluded": false,
+  "businessApproval": false
+}

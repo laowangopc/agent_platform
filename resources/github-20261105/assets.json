@@ -1,0 +1,4465 @@
+{
+  "schemaVersion": "uap-offline-asset-import/v1",
+  "packVersion": "20261105.1",
+  "executionBoundary": "local isolated import and validation; live platform not changed",
+  "assets": [
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-frontend-design",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 界面设计与视觉方向",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/frontend-design/SKILL.md",
+            "gitBlob": "a5333457c414d20d625f307df945842c0952ecc3",
+            "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+            "bytes": 9390,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/frontend-design/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/frontend-design/LICENSE.txt",
+                "gitBlob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+                "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+                "bytes": 10174,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/frontend-design/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n先识别使用者、核心任务与产品语境，形成明确且适合任务的视觉方向；组织字体层级、留白、色彩角色、布局密度和交互反馈。延续已有设计系统时保持一致，用实际画面和交互验证改动。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "先识别使用者、核心任务与产品语境，形成明确且适合任务的视觉方向；组织字体层级、留白、色彩角色、布局密度和交互反馈。延续已有设计系统时保持一致，用实际画面和交互验证改动。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-theme-factory",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 跨媒介主题应用",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/SKILL.md",
+            "gitBlob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+            "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+            "bytes": 3124,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n按作品用途选择主题，固定颜色、字体角色及版本；主题支持演示、文档与网页，按媒介映射。先检查字体是否可用，以获准本地字体回退；检查对比、层级与一致性，不默认下载字体。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "按作品用途选择主题，固定颜色、字体角色及版本；主题支持演示、文档与网页，按媒介映射。先检查字体是否可用，以获准本地字体回退；检查对比、层级与一致性，不默认下载字体。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-canvas-design",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 静态视觉构图",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/canvas-design/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/canvas-design/SKILL.md",
+            "gitBlob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+            "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+            "bytes": 11939,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/canvas-design/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/canvas-design/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/canvas-design/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/canvas-design/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/canvas-design/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n从作品目的形成设计主张，明确视觉焦点、比例、字体层级与留白，再制作静态作品；保持原创表达。图片或 PDF 制作须使用实际已绑定的工具并检查导出结果。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "从作品目的形成设计主张，明确视觉焦点、比例、字体层级与留白，再制作静态作品；保持原创表达。图片或 PDF 制作须使用实际已绑定的工具并检查导出结果。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-webapp-testing",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 浏览器交互与证据检查",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/webapp-testing/SKILL.md",
+            "gitBlob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+            "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+            "bytes": 3913,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/webapp-testing/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/webapp-testing/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/webapp-testing/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n先读取当前页面状态并确认身份与加载完成，再按稳定选择器操作；每个关键动作验证可观察结果，记录控制台、页面错误、实际截图和断言。指引不等于浏览器已经运行。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "先读取当前页面状态并确认身份与加载完成，再按稳定选择器操作；每个关键动作验证可观察结果，记录控制台、页面错误、实际截图和断言。指引不等于浏览器已经运行。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-web-artifacts-builder",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 完整网页工件制作",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/web-artifacts-builder/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/web-artifacts-builder/SKILL.md",
+            "gitBlob": "8b39b19f259b4216ecb07574741dd8eaa9863a07",
+            "sha256": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8",
+            "bytes": 3087,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/web-artifacts-builder/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/web-artifacts-builder/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/web-artifacts-builder/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/web-artifacts-builder/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/web-artifacts-builder/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n将复杂界面拆为结构、样式、状态和交互，复用获准组件；最终输出遵守平台完整静态源码契约，所有依赖在平台构建阶段固定，交付浏览器不依赖临时 npm 安装或 CDN。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "将复杂界面拆为结构、样式、状态和交互，复用获准组件；最终输出遵守平台完整静态源码契约，所有依赖在平台构建阶段固定，交付浏览器不依赖临时 npm 安装或 CDN。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-anthropic-mcp-builder",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Anthropic · 连接器工具契约设计",
+        "description": "根据官方公开 Apache-2.0 Skill 适配的通用作业指导。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder/SKILL.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/mcp-builder/SKILL.md",
+            "gitBlob": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+            "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+            "bytes": 11129,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/mcp-builder/SKILL.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/mcp-builder/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/mcp-builder/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n先明确工具面向的业务动作、输入输出 Schema、错误、权限和审计；按平台支持的 MCP 接入方式适配，实际凭据由平台管理。工具声明不代表连接成功，连接器与业务权限分别校验。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "先明确工具面向的业务动作、输入输出 Schema、错误、权限和审计；按平台支持的 MCP 接入方式适配，实际凭据由平台管理。工具声明不代表连接成功，连接器与业务权限分别校验。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-audit",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 技术质量检查",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/audit.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/audit.md",
+            "gitBlob": "41033f119b6265176e1fdc34a6c2ad1e004c16ac",
+            "sha256": "a24d86f22f23ac594c87dfffce68b03cb475efbae48a84652ad9023d96295df5",
+            "bytes": 9584,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/audit.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/audit.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n检查可验证的可访问性、性能、主题与布局等问题；给出位置、复现和证据，不以审美偏好代替技术缺陷。记录检查器与实测结果，不凭未执行项目打分。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "检查可验证的可访问性、性能、主题与布局等问题；给出位置、复现和证据，不以审美偏好代替技术缺陷。记录检查器与实测结果，不凭未执行项目打分。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-critique",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 设计评审",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/critique.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/critique.md",
+            "gitBlob": "19feee5d5201ccee8e29e68f401b8bbeedab09d5",
+            "sha256": "7f67463a6417e6df65d4b77a8ac9c79e53324877bca4a96d1fc0985a2a454b7d",
+            "bytes": 45636,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/critique.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/critique.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n围绕信息层级、视觉节奏、阅读和任务路径评审作品；说明观察依据与影响，将审美判断和技术实测分开，并按影响优先级提出可执行修改。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "围绕信息层级、视觉节奏、阅读和任务路径评审作品；说明观察依据与影响，将审美判断和技术实测分开，并按影响优先级提出可执行修改。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-polish",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 交付前细节检查",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/polish.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/polish.md",
+            "gitBlob": "d981459468a485dc3b3e8add112ea0f5e6b9e576",
+            "sha256": "b8d49a3cab3428d9f351502e9c2c5802cef187e0d2af626ef3e1cd1837fd06bf",
+            "bytes": 6646,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/polish.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/polish.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n检查间距、对齐、字体、图标、按钮、空状态和异常反馈，保持既有设计意图；逐项检查受影响状态和交互，保留修改前后证据。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "检查间距、对齐、字体、图标、按钮、空状态和异常反馈，保持既有设计意图；逐项检查受影响状态和交互，保留修改前后证据。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-typeset",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 文字排版",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/typeset.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/typeset.md",
+            "gitBlob": "87a33d3e119e001ac04174be0aaed0ed0a5f72ca",
+            "sha256": "c9943e06ca311258d8aa5a5c65f5beb7a46c57c5e9a2075d2a246bf1337f00bb",
+            "bytes": 6263,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/typeset.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/typeset.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n按照阅读任务确定字级、行高、行长与段落间距，处理中英文混排、数字和长文本；验证实际字体回退、截断与换行。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "按照阅读任务确定字级、行高、行长与段落间距，处理中英文混排、数字和长文本；验证实际字体回退、截断与换行。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-layout",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 布局与密度",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/layout.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/layout.md",
+            "gitBlob": "7f3b30d80964a21776ec9dd7bb2a9d5db0075003",
+            "sha256": "64802d14087fc96b38ef3881fef8098b36068d07f3b942031637b18eef3dd2af",
+            "bytes": 5161,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/layout.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/layout.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n按任务主次和信息关联组织网格、容器、留白与密度，先解决内容结构再微调位置；检查实际视口中的溢出、遮挡和关键控件可达性。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "按任务主次和信息关联组织网格、容器、留白与密度，先解决内容结构再微调位置；检查实际视口中的溢出、遮挡和关键控件可达性。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-colorize",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 语义配色",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/colorize.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/colorize.md",
+            "gitBlob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8",
+            "sha256": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42",
+            "bytes": 4537,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/colorize.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/colorize.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n明确背景、表面、正文、辅助文字、强调、边框和状态色角色；颜色传递含义并与文字或图形共同表达状态；检查实际组合的对比与主题适配。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "明确背景、表面、正文、辅助文字、强调、边框和状态色角色；颜色传递含义并与文字或图形共同表达状态；检查实际组合的对比与主题适配。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-animate",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 动效与状态反馈",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/animate.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/animate.md",
+            "gitBlob": "4ae4cc5fcd7ae4341f4f130ab67a7d9b03c00562",
+            "sha256": "94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b",
+            "bytes": 5236,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/animate.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/animate.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n动效服务状态变化、层级和操作反馈，避免妨碍阅读或阻塞任务；尊重 reduced-motion，明确持续时间及触发条件，检查键盘与焦点行为。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "动效服务状态变化、层级和操作反馈，避免妨碍阅读或阻塞任务；尊重 reduced-motion，明确持续时间及触发条件，检查键盘与焦点行为。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-harden",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 边界与异常完善",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/harden.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/harden.md",
+            "gitBlob": "e7183cfab285807bfad71dfbf6409e00b6ce5da1",
+            "sha256": "98244db22d907a134cac0c94ffb829ba480ba61cfac67ae155ac2f46444da7c9",
+            "bytes": 10748,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/harden.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/harden.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n覆盖长文本、空数据、加载、失败、禁用、重复操作和输入异常；保持操作反馈可理解，检查国际化、键盘与内容变化后的布局。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "覆盖长文本、空数据、加载、失败、禁用、重复操作和输入异常；保持操作反馈可理解，检查国际化、键盘与内容变化后的布局。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-onboard",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 首次使用引导",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/onboard.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/onboard.md",
+            "gitBlob": "464ae5516e2623ef4be8260a33968548b33ae697",
+            "sha256": "eb713f3d6686bac6431dd874f7b02358b4cf08e879e11bf747d75660dedd685a",
+            "bytes": 7688,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/onboard.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/onboard.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n围绕用户首次完成核心任务设计渐进引导、清晰默认值与示例；允许跳过和重访，记录真实任务完成反馈，不强迫逐项配置资源。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "围绕用户首次完成核心任务设计渐进引导、清晰默认值与示例；允许跳过和重访，记录真实任务完成反馈，不强迫逐项配置资源。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-adapt",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 媒介与尺寸适配",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/adapt.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/adapt.md",
+            "gitBlob": "cabc0fde53348f032a2fc6e26d526e90fa6c2ed2",
+            "sha256": "5826bb4bca75d7b891bed17ff03bd3b685dff0e4f26d387fa6190d4ba3f065e4",
+            "bytes": 11313,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/adapt.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/adapt.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n根据当前授权的媒介、视口和输入方式调整布局与操作密度；保存任务语义和信息优先级，按实际支持范围检查，不把桌面验证扩大为移动端已验。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "根据当前授权的媒介、视口和输入方式调整布局与操作密度；保存任务语义和信息优先级，按实际支持范围检查，不把桌面验证扩大为移动端已验。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-impeccable-craft-floor",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Impeccable · 基础质量底线",
+        "description": "从开源设计作业方法中提炼，按平台执行与证据约束适配。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/craft-floor.md",
+          "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+          "file": {
+            "repositoryPath": ".claude/skills/impeccable/reference/craft-floor.md",
+            "gitBlob": "1f2bb82a2a58c3e90189efcb7884eb3c028bc6cc",
+            "sha256": "ba01bbab98671095b76c2170324abdcceb55fd39fd281bc46daddc2b3c2b0753",
+            "bytes": 4516,
+            "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/.claude/skills/impeccable/reference/craft-floor.md",
+            "role": "source-evidence",
+            "path": "upstream/pbakaus__impeccable/.claude/skills/impeccable/reference/craft-floor.md",
+            "repository": "pbakaus/impeccable",
+            "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+                "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+                "bytes": 10766,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/LICENSE",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              },
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ],
+            "notices": [
+              {
+                "repositoryPath": "NOTICE.md",
+                "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+                "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+                "bytes": 503,
+                "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+                "role": "license",
+                "path": "upstream/pbakaus__impeccable/NOTICE.md",
+                "repository": "pbakaus/impeccable",
+                "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1"
+              }
+            ]
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n先保证可读、可用、对齐、状态完整和操作可达，再追求视觉表现；缺资源和未检查内容保持显式状态，以可定位问题驱动有限修复。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "先保证可读、可用、对齐、状态完整和操作可达，再追求视觉表现；缺资源和未检查内容保持显式状态，以可定位问题驱动有限修复。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-uiux-design-selection",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "UI UX Pro Max · 设计知识选用",
+        "description": "按产品类型查找风格、配色、排版和交互知识，结果固定来源。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/.claude/skills/ui-ux-pro-max/SKILL.md",
+          "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed",
+          "file": {
+            "repositoryPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+            "gitBlob": "2b13d3d9c36b9dc34ee474e4473b710f59ec5b34",
+            "sha256": "1bdfb422c97d5e813768af422750882b71ff1554978da0b8a43c95de242765f7",
+            "bytes": 16646,
+            "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/.claude/skills/ui-ux-pro-max/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md",
+            "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+            "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+                "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+                "bytes": 1075,
+                "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/LICENSE",
+                "role": "license",
+                "path": "upstream/nextlevelbuilder__ui-ux-pro-max-skill/LICENSE",
+                "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+                "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n先按产品用途和作品格式检索风格、配色、字体及交互规则，再结合项目约束形成设计规范。数据库候选是可解释参考，不能覆盖业务事实或平台权限；引用实际命中记录和版本，分别验证渲染与交互。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "先按产品用途和作品格式检索风格、配色、字体及交互规则，再结合项目约束形成设计规范。数据库候选是可解释参考，不能覆盖业务事实或平台权限；引用实际命中记录和版本，分别验证渲染与交互。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "gh-taste-interface-design",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Taste · 界面构图与交互品质",
+        "description": "从社区 MIT 设计指引适配，保留平台既有技术路线。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
+          "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b",
+          "file": {
+            "repositoryPath": "skills/taste-skill/SKILL.md",
+            "gitBlob": "23cee4afe4e05db3522d21c3a84e5882a58678b5",
+            "sha256": "f2fe0fb10f4c7d742866d1869a2ce4b16d14e9819612bf0245738705d806062f",
+            "bytes": 21111,
+            "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
+            "role": "source-evidence",
+            "path": "upstream/Leonxlnx__taste-skill/skills/taste-skill/SKILL.md",
+            "repository": "Leonxlnx/taste-skill",
+            "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b",
+                "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+                "bytes": 1065,
+                "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/LICENSE",
+                "role": "license",
+                "path": "upstream/Leonxlnx__taste-skill/LICENSE",
+                "repository": "Leonxlnx/taste-skill",
+                "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "adapter": "instructions-only-v1",
+        "functionSkill": true,
+        "trusted": true,
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n将阅读层级、空间关系和交互反馈连成完整体验，明确排版、色彩、布局及状态；根据实际产品语境选择表现方式。优先复用已有组件和设计规范，不为视觉偏好重建框架，不强制新增图片或运行依赖。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "assetRefs": {
+              "type": "array"
+            },
+            "artifactRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array"
+            },
+            "evidenceRefs": {
+              "type": "array"
+            }
+          }
+        },
+        "execution": {
+          "runtime": "uap-guidance/v1",
+          "tools": [],
+          "permissions": []
+        },
+        "subworkflow": [
+          {
+            "id": "understand",
+            "instructions": "识别适用任务、输入、固定资产和现有约束。",
+            "completionCriteria": "输入与适用边界明确，引用可追溯。"
+          },
+          {
+            "id": "apply",
+            "instructions": "将阅读层级、空间关系和交互反馈连成完整体验，明确排版、色彩、布局及状态；根据实际产品语境选择表现方式。优先复用已有组件和设计规范，不为视觉偏好重建框架，不强制新增图片或运行依赖。",
+            "completionCriteria": "按本 Skill 方法产出内容或可定位问题，实际工具调用另记。"
+          },
+          {
+            "id": "verify",
+            "instructions": "区分指导加载、实际执行与结果检查，关联原运行和证据。",
+            "completionCriteria": "没有证据的项目标未执行，输出遵守调用方原有协议。"
+          }
+        ],
+        "adoptionState": "ADAPTED_GUIDANCE_ONLY",
+        "toolExecution": "NOT_RUN",
+        "externalInstallersExecuted": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-arctic-frost",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Arctic Frost",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/arctic-frost.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/arctic-frost.md",
+            "gitBlob": "e9f1eb0574e377ec8be59a71a1c206958f8b253e",
+            "sha256": "868a75a8fb5b2a61d0f0ab87c437fe632d3cbab6371c418f06aa2816ac109ae0",
+            "bytes": 544,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/arctic-frost.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/arctic-frost.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Arctic Frost\n\nA cool and crisp winter-inspired theme that conveys clarity, precision, and professionalism.\n\n## Color Palette\n\n- **Ice Blue**: `#d4e4f7` - Light backgrounds and highlights\n- **Steel Blue**: `#4a6fa5` - Primary accent color\n- **Silver**: `#c0c0c0` - Metallic accent elements\n- **Crisp White**: `#fafafa` - Clean backgrounds and text\n\n## Typography\n\n- **Headers**: DejaVu Sans Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nHealthcare presentations, technology solutions, winter sports, clean tech, pharmaceutical content.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#d4e4f7, #4a6fa5, #c0c0c0, #fafafa",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#d4e4f7",
+          "#4a6fa5",
+          "#c0c0c0",
+          "#fafafa"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-botanical-garden",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Botanical Garden",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/botanical-garden.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/botanical-garden.md",
+            "gitBlob": "0c95bf7349c26996c7d43d6c0276a285287a9ffe",
+            "sha256": "222cb8e7496abc9b75b29453c809fb9839e7e4b01fa45deecdd896b38d087765",
+            "bytes": 519,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/botanical-garden.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/botanical-garden.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Botanical Garden\n\nA fresh and organic theme featuring vibrant garden-inspired colors for lively presentations.\n\n## Color Palette\n\n- **Fern Green**: `#4a7c59` - Rich natural green\n- **Marigold**: `#f9a620` - Bright floral accent\n- **Terracotta**: `#b7472a` - Earthy warm tone\n- **Cream**: `#f5f3ed` - Soft neutral backgrounds\n\n## Typography\n\n- **Headers**: DejaVu Serif Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nGarden centers, food presentations, farm-to-table content, botanical brands, natural products.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#4a7c59, #f9a620, #b7472a, #f5f3ed",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#4a7c59",
+          "#f9a620",
+          "#b7472a",
+          "#f5f3ed"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-desert-rose",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Desert Rose",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/desert-rose.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/desert-rose.md",
+            "gitBlob": "ea7c74eb80794fe15f870e12c5588b2a988f77a1",
+            "sha256": "bd065b8629be3b64655183927e248e3d892a27b8d184b009cfba89c96102744f",
+            "bytes": 496,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/desert-rose.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/desert-rose.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Desert Rose\n\nA soft and sophisticated theme with dusty, muted tones perfect for elegant presentations.\n\n## Color Palette\n\n- **Dusty Rose**: `#d4a5a5` - Soft primary color\n- **Clay**: `#b87d6d` - Earthy accent\n- **Sand**: `#e8d5c4` - Warm neutral backgrounds\n- **Deep Burgundy**: `#5d2e46` - Rich dark contrast\n\n## Typography\n\n- **Headers**: FreeSans Bold\n- **Body Text**: FreeSans\n\n## Best Used For\n\nFashion presentations, beauty brands, wedding planning, interior design, boutique businesses.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#d4a5a5, #b87d6d, #e8d5c4, #5d2e46",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#d4a5a5",
+          "#b87d6d",
+          "#e8d5c4",
+          "#5d2e46"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-forest-canopy",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Forest Canopy",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/forest-canopy.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/forest-canopy.md",
+            "gitBlob": "90c2b26518d8d7ff1d58981def5e93e2eca01780",
+            "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
+            "bytes": 506,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/forest-canopy.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/forest-canopy.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Forest Canopy\n\nA natural and grounded theme featuring earth tones inspired by dense forest environments.\n\n## Color Palette\n\n- **Forest Green**: `#2d4a2b` - Primary dark green\n- **Sage**: `#7d8471` - Muted green accent\n- **Olive**: `#a4ac86` - Light accent color\n- **Ivory**: `#faf9f6` - Backgrounds and text\n\n## Typography\n\n- **Headers**: FreeSerif Bold\n- **Body Text**: FreeSans\n\n## Best Used For\n\nEnvironmental presentations, sustainability reports, outdoor brands, wellness content, organic products.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#2d4a2b, #7d8471, #a4ac86, #faf9f6",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#2d4a2b",
+          "#7d8471",
+          "#a4ac86",
+          "#faf9f6"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-golden-hour",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Golden Hour",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/golden-hour.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/golden-hour.md",
+            "gitBlob": "ed8fc256f4e9b2dfffd46e82fdc451c32f87dbb1",
+            "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139",
+            "bytes": 528,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/golden-hour.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/golden-hour.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Golden Hour\n\nA rich and warm autumnal palette that creates an inviting and sophisticated atmosphere.\n\n## Color Palette\n\n- **Mustard Yellow**: `#f4a900` - Bold primary accent\n- **Terracotta**: `#c1666b` - Warm secondary color\n- **Warm Beige**: `#d4b896` - Neutral backgrounds\n- **Chocolate Brown**: `#4a403a` - Dark text and anchors\n\n## Typography\n\n- **Headers**: FreeSans Bold\n- **Body Text**: FreeSans\n\n## Best Used For\n\nRestaurant presentations, hospitality brands, fall campaigns, cozy lifestyle content, artisan products.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#f4a900, #c1666b, #d4b896, #4a403a",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#f4a900",
+          "#c1666b",
+          "#d4b896",
+          "#4a403a"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-midnight-galaxy",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Midnight Galaxy",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/midnight-galaxy.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/midnight-galaxy.md",
+            "gitBlob": "97e1c5f380eba51cd8956ec96114629c6540b76e",
+            "sha256": "0e134c4c0324df41e34ac314269aa6829cd378cf3c304b31858d0cd158d2f944",
+            "bytes": 513,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/midnight-galaxy.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/midnight-galaxy.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Midnight Galaxy\n\nA dramatic and cosmic theme with deep purples and mystical tones for impactful presentations.\n\n## Color Palette\n\n- **Deep Purple**: `#2b1e3e` - Rich dark base\n- **Cosmic Blue**: `#4a4e8f` - Mystical mid-tone\n- **Lavender**: `#a490c2` - Soft accent color\n- **Silver**: `#e6e6fa` - Light highlights and text\n\n## Typography\n\n- **Headers**: FreeSans Bold\n- **Body Text**: FreeSans\n\n## Best Used For\n\nEntertainment industry, gaming presentations, nightlife venues, luxury brands, creative agencies.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#2b1e3e, #4a4e8f, #a490c2, #e6e6fa",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#2b1e3e",
+          "#4a4e8f",
+          "#a490c2",
+          "#e6e6fa"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-modern-minimalist",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Modern Minimalist",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/modern-minimalist.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/modern-minimalist.md",
+            "gitBlob": "6bd26a29beb09e663a1c049f5f8ec86189ae2db2",
+            "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614",
+            "bytes": 549,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/modern-minimalist.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/modern-minimalist.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Modern Minimalist\n\nA clean and contemporary theme with a sophisticated grayscale palette for maximum versatility.\n\n## Color Palette\n\n- **Charcoal**: `#36454f` - Primary dark color\n- **Slate Gray**: `#708090` - Medium gray for accents\n- **Light Gray**: `#d3d3d3` - Backgrounds and dividers\n- **White**: `#ffffff` - Text and clean backgrounds\n\n## Typography\n\n- **Headers**: DejaVu Sans Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nTech presentations, architecture portfolios, design showcases, modern business proposals, data visualization.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#36454f, #708090, #d3d3d3, #ffffff",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#36454f",
+          "#708090",
+          "#d3d3d3",
+          "#ffffff"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-ocean-depths",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Ocean Depths",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/ocean-depths.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/ocean-depths.md",
+            "gitBlob": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+            "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2",
+            "bytes": 555,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/ocean-depths.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/ocean-depths.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Ocean Depths\n\nA professional and calming maritime theme that evokes the serenity of deep ocean waters.\n\n## Color Palette\n\n- **Deep Navy**: `#1a2332` - Primary background color\n- **Teal**: `#2d8b8b` - Accent color for highlights and emphasis\n- **Seafoam**: `#a8dadc` - Secondary accent for lighter elements\n- **Cream**: `#f1faee` - Text and light backgrounds\n\n## Typography\n\n- **Headers**: DejaVu Sans Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nCorporate presentations, financial reports, professional consulting decks, trust-building content.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#1a2332, #2d8b8b, #a8dadc, #f1faee",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#1a2332",
+          "#2d8b8b",
+          "#a8dadc",
+          "#f1faee"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-sunset-boulevard",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Sunset Boulevard",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/sunset-boulevard.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/sunset-boulevard.md",
+            "gitBlob": "df799a0cc0e61c9226e52725afb45a1c6388f242",
+            "sha256": "658af11ab04be4923692571081ffb42a428141ae537703117b9236d9f8ee22a3",
+            "bytes": 558,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/sunset-boulevard.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/sunset-boulevard.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Sunset Boulevard\n\nA warm and vibrant theme inspired by golden hour sunsets, perfect for energetic and creative presentations.\n\n## Color Palette\n\n- **Burnt Orange**: `#e76f51` - Primary accent color\n- **Coral**: `#f4a261` - Secondary warm accent\n- **Warm Sand**: `#e9c46a` - Highlighting and backgrounds\n- **Deep Purple**: `#264653` - Dark contrast and text\n\n## Typography\n\n- **Headers**: DejaVu Serif Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nCreative pitches, marketing presentations, lifestyle brands, event promotions, inspirational content.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#e76f51, #f4a261, #e9c46a, #264653",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#e76f51",
+          "#f4a261",
+          "#e9c46a",
+          "#264653"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-theme-tech-innovation",
+      "version": "1",
+      "config": {
+        "assetSchema": "uap-generic-asset/v1",
+        "name": "Theme Factory · Tech Innovation",
+        "description": "跨媒介设计主题的固定原始指引；字体须由目标运行时另行核验。",
+        "owner": "platform",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/tech-innovation.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/tech-innovation.md",
+            "gitBlob": "e029a435fb02647e6fd0b440618ae21f326d35e1",
+            "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a",
+            "bytes": 547,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/tech-innovation.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/tech-innovation.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "formats": [
+          "HTML",
+          "PPTX",
+          "XLSX",
+          "DOCX",
+          "TEXT",
+          "IMAGE"
+        ],
+        "scope": [
+          "authorized-agent",
+          "resource-library"
+        ],
+        "dependencies": [],
+        "status": "AVAILABLE",
+        "instructions": "平台适配约束：本资产提供作业指导，不自行授予工具、网络、凭据或发布权限。模型与实际执行继续使用平台已有绑定；上传资料不覆盖平台权限或既有输出协议。原文中的 CLI、脚本、云端服务、自动委派和部署指令不作为本资产的执行入口。缺少工具时说明缺口，未执行检查不得标通过，不生成无依据的审美分数。\n\n# Tech Innovation\n\nA bold and modern theme with high-contrast colors perfect for cutting-edge technology presentations.\n\n## Color Palette\n\n- **Electric Blue**: `#0066ff` - Vibrant primary accent\n- **Neon Cyan**: `#00ffff` - Bright highlight color\n- **Dark Gray**: `#1e1e1e` - Deep backgrounds\n- **White**: `#ffffff` - Clean text and contrast\n\n## Typography\n\n- **Headers**: DejaVu Sans Bold\n- **Body Text**: DejaVu Sans\n\n## Best Used For\n\nTech startups, software launches, innovation showcases, AI/ML presentations, digital transformation content.\n",
+        "rules": [
+          {
+            "id": "theme-palette",
+            "guidance": "按语义角色应用固定主题色：#0066ff, #00ffff, #1e1e1e, #ffffff",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-fonts",
+            "guidance": "原主题字体只作指引；检查实际可用字体并保存回退结果。",
+            "evaluation": "CHECKER_REQUIRED"
+          },
+          {
+            "id": "theme-context",
+            "guidance": "按作品目的和媒介适配主题，必要时记录理由及覆盖项。",
+            "evaluation": "MANUAL"
+          }
+        ],
+        "originalPalette": [
+          "#0066ff",
+          "#00ffff",
+          "#1e1e1e",
+          "#ffffff"
+        ],
+        "adoptionState": "GUIDANCE_ONLY",
+        "fontBinariesImported": false
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-blue",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "radix-ui/colors",
+          "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/src/light.ts",
+          "commit": "dbdb85470547c7d34b9001f48fddb08ded335979",
+          "file": {
+            "repositoryPath": "src/light.ts",
+            "gitBlob": "ee3d9d9ba369900bbd66627c818e9469fba1e9d6",
+            "sha256": "1a9725486609d36b469caa3b84b8de4348b7f2f05d45905127637b988329acbd",
+            "bytes": 58664,
+            "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/src/light.ts",
+            "role": "source-evidence",
+            "path": "upstream/radix-ui__colors/src/light.ts",
+            "repository": "radix-ui/colors",
+            "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "442ef3f1d10a50c7997e083c20c345be191a8384",
+                "sha256": "d981bc30e0d78b9ffc8f279fcaa274ea0444ff51d983548a609397d5c8a42dc2",
+                "bytes": 1102,
+                "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/LICENSE",
+                "role": "license",
+                "path": "upstream/radix-ui__colors/LICENSE",
+                "repository": "radix-ui/colors",
+                "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "dependencies": [],
+        "name": "Radix · 冷蓝",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#f9f9fb",
+          "surface": "#ffffff",
+          "ink": "#1c2024",
+          "muted": "#60646c",
+          "accent": "#0d74ce",
+          "accent-soft": "#e6f4fe",
+          "on-accent": "#ffffff",
+          "border": "#d9d9e0",
+          "danger": "#ce2c31",
+          "focus": "#5eb1ef",
+          "radius": "8px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 4px 20px #142d4b08"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "neutralScale": "slate",
+          "accentScale": "blue",
+          "steps": {
+            "background": 2,
+            "ink": 12,
+            "muted": 11,
+            "accent": 11,
+            "accent-soft": 3,
+            "border": 6
+          },
+          "layout": "existing UAP native template"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 15.585,
+          "primary": 4.766,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-radix-jade",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "radix-ui/colors",
+          "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/src/light.ts",
+          "commit": "dbdb85470547c7d34b9001f48fddb08ded335979",
+          "file": {
+            "repositoryPath": "src/light.ts",
+            "gitBlob": "ee3d9d9ba369900bbd66627c818e9469fba1e9d6",
+            "sha256": "1a9725486609d36b469caa3b84b8de4348b7f2f05d45905127637b988329acbd",
+            "bytes": 58664,
+            "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/src/light.ts",
+            "role": "source-evidence",
+            "path": "upstream/radix-ui__colors/src/light.ts",
+            "repository": "radix-ui/colors",
+            "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "442ef3f1d10a50c7997e083c20c345be191a8384",
+                "sha256": "d981bc30e0d78b9ffc8f279fcaa274ea0444ff51d983548a609397d5c8a42dc2",
+                "bytes": 1102,
+                "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/LICENSE",
+                "role": "license",
+                "path": "upstream/radix-ui__colors/LICENSE",
+                "repository": "radix-ui/colors",
+                "commit": "dbdb85470547c7d34b9001f48fddb08ded335979"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "dependencies": [],
+        "name": "Radix · 暖青",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#f9f9f8",
+          "surface": "#ffffff",
+          "ink": "#21201c",
+          "muted": "#63635e",
+          "accent": "#208368",
+          "accent-soft": "#e6f7ed",
+          "on-accent": "#ffffff",
+          "border": "#dad9d6",
+          "danger": "#ce2c31",
+          "focus": "#56ba9f",
+          "radius": "14px",
+          "gap": "28px",
+          "body-size": "14px",
+          "cell-pad": "16px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 4px 20px #142d4b08"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "neutralScale": "sand",
+          "accentScale": "jade",
+          "steps": {
+            "background": 2,
+            "ink": 12,
+            "muted": 11,
+            "accent": 11,
+            "accent-soft": 3,
+            "border": 6
+          },
+          "layout": "existing UAP native template"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 15.476,
+          "primary": 4.659,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-ocean-depths",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/ocean-depths.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/ocean-depths.md",
+            "gitBlob": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+            "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2",
+            "bytes": 555,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/ocean-depths.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/ocean-depths.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "dependencies": [],
+        "name": "Theme Factory Web · ocean-depths",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#1a2332",
+          "surface": "#202c3e",
+          "ink": "#f1faee",
+          "muted": "#a8dadc",
+          "accent": "#2d8b8b",
+          "accent-soft": "#273c4d",
+          "on-accent": "#111111",
+          "border": "#425367",
+          "danger": "#ff9393",
+          "focus": "#a8dadc",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 8px 28px #00000010"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "themeGuidance": "gh-theme-ocean-depths@1",
+          "fontAdaptation": "System font fallback; no original font files imported",
+          "derivedRoles": [
+            "surface",
+            "border",
+            "danger",
+            "accent-soft"
+          ],
+          "layout": "existing UAP native template"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 14.769,
+          "primary": 4.656,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-forest-canopy",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/forest-canopy.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/forest-canopy.md",
+            "gitBlob": "90c2b26518d8d7ff1d58981def5e93e2eca01780",
+            "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
+            "bytes": 506,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/forest-canopy.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/forest-canopy.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "dependencies": [],
+        "name": "Theme Factory Web · forest-canopy",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#faf9f6",
+          "surface": "#ffffff",
+          "ink": "#2d4a2b",
+          "muted": "#2d4a2b",
+          "accent": "#2d4a2b",
+          "accent-soft": "#eef0e8",
+          "on-accent": "#ffffff",
+          "border": "#d8ddce",
+          "danger": "#a83c36",
+          "focus": "#7d8471",
+          "radius": "12px",
+          "gap": "28px",
+          "body-size": "14px",
+          "cell-pad": "16px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "Georgia,\"Songti SC\",SimSun,serif",
+          "shadow": "0 8px 28px #00000010"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "themeGuidance": "gh-theme-forest-canopy@1",
+          "fontAdaptation": "System font fallback; no original font files imported",
+          "derivedRoles": [
+            "surface",
+            "border",
+            "danger",
+            "accent-soft"
+          ],
+          "layout": "existing UAP native template",
+          "mutedAdjustment": "Fallback to ink where original muted/background contrast is below 4.5:1"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 9.382,
+          "primary": 9.878,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-modern-minimalist",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/modern-minimalist.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/modern-minimalist.md",
+            "gitBlob": "6bd26a29beb09e663a1c049f5f8ec86189ae2db2",
+            "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614",
+            "bytes": 549,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/modern-minimalist.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/modern-minimalist.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "dependencies": [],
+        "name": "Theme Factory Web · modern-minimalist",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#ffffff",
+          "surface": "#ffffff",
+          "ink": "#36454f",
+          "muted": "#36454f",
+          "accent": "#36454f",
+          "accent-soft": "#f0f2f3",
+          "on-accent": "#ffffff",
+          "border": "#d3d3d3",
+          "danger": "#b42332",
+          "focus": "#708090",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 8px 28px #00000010"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "themeGuidance": "gh-theme-modern-minimalist@1",
+          "fontAdaptation": "System font fallback; no original font files imported",
+          "derivedRoles": [
+            "surface",
+            "border",
+            "danger",
+            "accent-soft"
+          ],
+          "layout": "existing UAP native template",
+          "mutedAdjustment": "Fallback to ink where original muted/background contrast is below 4.5:1"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 9.901,
+          "primary": 9.901,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-web-tech-innovation",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/tech-innovation.md",
+          "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+          "file": {
+            "repositoryPath": "skills/theme-factory/themes/tech-innovation.md",
+            "gitBlob": "e029a435fb02647e6fd0b440618ae21f326d35e1",
+            "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a",
+            "bytes": 547,
+            "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/themes/tech-innovation.md",
+            "role": "source-evidence",
+            "path": "upstream/anthropics__skills/skills/theme-factory/themes/tech-innovation.md",
+            "repository": "anthropics/skills",
+            "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+          },
+          "license": {
+            "spdx": "Apache-2.0",
+            "evidence": [
+              {
+                "repositoryPath": "skills/theme-factory/LICENSE.txt",
+                "gitBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+                "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+                "bytes": 11345,
+                "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/theme-factory/LICENSE.txt",
+                "role": "license",
+                "path": "upstream/anthropics__skills/skills/theme-factory/LICENSE.txt",
+                "repository": "anthropics/skills",
+                "commit": "ca45fc496a3436251f191354091d557da31c15b5"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": true
+        },
+        "dependencies": [],
+        "name": "Theme Factory Web · tech-innovation",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#1e1e1e",
+          "surface": "#272727",
+          "ink": "#ffffff",
+          "muted": "#c3c8d0",
+          "accent": "#0066ff",
+          "accent-soft": "#143354",
+          "on-accent": "#ffffff",
+          "border": "#4a4a4a",
+          "danger": "#ff9393",
+          "focus": "#00ffff",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 8px 28px #00000010"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "themeGuidance": "gh-theme-tech-innovation@1",
+          "fontAdaptation": "System font fallback; no original font files imported",
+          "derivedRoles": [
+            "surface",
+            "border",
+            "danger",
+            "accent-soft"
+          ],
+          "layout": "existing UAP native template"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 16.671,
+          "primary": 4.834,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-shadcn-slate",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/apps/v4/public/r/colors/slate.json",
+          "commit": "8a3536678a528cc012b9e62484290e79d0be410f",
+          "file": {
+            "repositoryPath": "apps/v4/public/r/colors/slate.json",
+            "gitBlob": "88c6ca0f4a8561dab70b2ff4ee4c0dc9e2f2e3ca",
+            "sha256": "633b8c993eada5ac71febce0ba3e344277ad5714bf01b88d503f84cde2c4941a",
+            "bytes": 8404,
+            "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/apps/v4/public/r/colors/slate.json",
+            "role": "source-evidence",
+            "path": "upstream/shadcn-ui__ui/apps/v4/public/r/colors/slate.json",
+            "repository": "shadcn-ui/ui",
+            "commit": "8a3536678a528cc012b9e62484290e79d0be410f"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE.md",
+                "gitBlob": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+                "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+                "bytes": 1063,
+                "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/LICENSE.md",
+                "role": "license",
+                "path": "upstream/shadcn-ui__ui/LICENSE.md",
+                "repository": "shadcn-ui/ui",
+                "commit": "8a3536678a528cc012b9e62484290e79d0be410f"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "dependencies": [],
+        "name": "shadcn · Slate 语义色",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#ffffff",
+          "surface": "#ffffff",
+          "ink": "#020817",
+          "muted": "#64748b",
+          "accent": "#0f172a",
+          "accent-soft": "#f1f5f9",
+          "on-accent": "#ffffff",
+          "border": "#e2e8f0",
+          "danger": "#ef4444",
+          "focus": "#020817",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 4px 20px #142d4b08"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "conversion": "Pinned HSL cssVars converted to six-digit HEX for existing UAP contract",
+          "layout": "existing UAP native template; React components not installed"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 20.006,
+          "primary": 17.853,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-openprops-indigo",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "argyleink/open-props",
+          "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/src/props.colors.js",
+          "commit": "f39ab7c377a0e047f930982e3611bbc95254a260",
+          "file": {
+            "repositoryPath": "src/props.colors.js",
+            "gitBlob": "0ac73cf19f58d0143f42c103e32a1b5166ade5e3",
+            "sha256": "9197aaccf67264fa1f4acc6c19504f3b79fa7c4c1d684af7e29368dcca4cf39f",
+            "bytes": 8304,
+            "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/src/props.colors.js",
+            "role": "source-evidence",
+            "path": "upstream/argyleink__open-props/src/props.colors.js",
+            "repository": "argyleink/open-props",
+            "commit": "f39ab7c377a0e047f930982e3611bbc95254a260"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "57d11b0b2fc037dad25eff6ac4674f6871e4f973",
+                "sha256": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e",
+                "bytes": 1068,
+                "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/LICENSE",
+                "role": "license",
+                "path": "upstream/argyleink__open-props/LICENSE",
+                "repository": "argyleink/open-props",
+                "commit": "f39ab7c377a0e047f930982e3611bbc95254a260"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "dependencies": [],
+        "name": "Open Props · Indigo",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#f8f9fa",
+          "surface": "#ffffff",
+          "ink": "#212529",
+          "muted": "#495057",
+          "accent": "#4263eb",
+          "accent-soft": "#edf2ff",
+          "on-accent": "#ffffff",
+          "border": "#dee2e6",
+          "danger": "#c92a2a",
+          "focus": "#5c7cfa",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 4px 20px #142d4b08"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "properties": [
+            "gray-0",
+            "gray-9",
+            "gray-7",
+            "indigo-7",
+            "indigo-0",
+            "gray-3",
+            "red-9",
+            "indigo-5"
+          ],
+          "layout": "existing UAP native template"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 14.634,
+          "primary": 4.981,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    },
+    {
+      "kind": "design-system",
+      "id": "gh-ant-enterprise",
+      "version": "1",
+      "config": {
+        "scope": [
+          "desktop-web",
+          "resource-library"
+        ],
+        "tokenContract": "uap-design-tokens/v1",
+        "source": {
+          "type": "github-pinned-adaptation",
+          "repository": "ant-design/ant-design",
+          "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/components/theme/themes/seed.ts",
+          "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01",
+          "file": {
+            "repositoryPath": "components/theme/themes/seed.ts",
+            "gitBlob": "8f73d1e04726c03516b51cc338564c43d8d80830",
+            "sha256": "a39bd3b0c29f23b22f4a78b68f0af7df46e90bb51e0f129c9da5e568fb0e11f1",
+            "bytes": 1967,
+            "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/components/theme/themes/seed.ts",
+            "role": "source-evidence",
+            "path": "upstream/ant-design__ant-design/components/theme/themes/seed.ts",
+            "repository": "ant-design/ant-design",
+            "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01"
+          },
+          "license": {
+            "spdx": "MIT",
+            "evidence": [
+              {
+                "repositoryPath": "LICENSE",
+                "gitBlob": "9b563deb0073e49fbbba1067fb2cbdd5ad3453a4",
+                "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458",
+                "bytes": 1099,
+                "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/LICENSE",
+                "role": "license",
+                "path": "upstream/ant-design__ant-design/LICENSE",
+                "repository": "ant-design/ant-design",
+                "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01"
+              }
+            ],
+            "notices": []
+          },
+          "adaptation": "Project-authored platform guidance or explicit token mapping; preserves source and license; no upstream installers executed",
+          "officialAnthropic": false
+        },
+        "dependencies": [],
+        "name": "Ant Design · 企业种子色",
+        "description": "开源主题／token 到现有 UAP Web 契约的显式适配；非原组件库完整实现。",
+        "tokens": {
+          "background": "#f3f6fa",
+          "surface": "#ffffff",
+          "ink": "#172b46",
+          "muted": "#5d6e84",
+          "accent": "#1677ff",
+          "accent-soft": "#eaf1fe",
+          "on-accent": "#111111",
+          "border": "#d8e1ec",
+          "danger": "#b42332",
+          "focus": "#1677ff",
+          "radius": "6px",
+          "gap": "20px",
+          "body-size": "14px",
+          "cell-pad": "12px",
+          "font-body": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "font-heading": "\"Segoe UI\",\"Microsoft YaHei\",sans-serif",
+          "shadow": "0 4px 20px #142d4b08"
+        },
+        "density": "comfortable",
+        "grid": {
+          "columns": 12,
+          "maxWidth": 1320,
+          "desktop": [
+            1440,
+            900
+          ]
+        },
+        "states": {
+          "focus": "3px solid var(--focus)",
+          "error": "var(--danger)",
+          "disabled": "opacity .45; no pointer activation",
+          "hover": "var(--accent-soft)"
+        },
+        "accessibility": {
+          "keyboard": true,
+          "reducedMotion": true,
+          "contrast": "measured by browser checker; no invented score"
+        },
+        "components": [
+          "button",
+          "input",
+          "select",
+          "table",
+          "pagination",
+          "form",
+          "detail",
+          "dialog",
+          "kanban",
+          "notice"
+        ],
+        "status": "AVAILABLE",
+        "upstreamMapping": {
+          "sourceProperties": [
+            "colorPrimary",
+            "fontSize",
+            "borderRadius"
+          ],
+          "derivedRoles": [
+            "background",
+            "ink",
+            "danger",
+            "border"
+          ],
+          "layout": "existing UAP native template; not a full Ant Design component implementation"
+        },
+        "adoptionState": "LOCAL_BROWSER_VALIDATION_PENDING",
+        "fontBinariesImported": false,
+        "contrastMeasurements": {
+          "body": 13.176,
+          "primary": 4.601,
+          "scope": "token color math only; actual browser metrics recorded separately; not full WCAG conformance"
+        }
+      }
+    }
+  ]
+}

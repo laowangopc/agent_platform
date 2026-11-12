@@ -1,3 +1,5 @@
+> 2026-11-04 15:27 CST 当前接入：`https://124.221.210.78:9443/api/open/v1`，发行版 `20261104T071949146496Z-product-r1`。四个产研Agent保持DeepSeek文本能力，Word/PPTX/HTML已有产研真实UI下载验收；新增 `POST /images/generations`、`POST /audio/transcriptions` 通过SiliconFlow两站真实模型和原件下载验收。Token、CA、权限、网络和未完成项见 [最新完整交接](E:/屹通/项目/通用智能体平台/server/产研接入与硅基流动扩展-20261104.md)。76已停用，当前产研工作台在同机9444；下文旧地址、自测和代理待配说明是历史快照，不作为当前入口。
+
 # 服务器 API 与接入方 Token
 
 本文件说明服务器 API、Agent 标识及接入方 Token 的使用方式。部署发行版、服务探针与验收状态以 SERVER-DEPLOYMENT.json 和 GAP-COMPLETION.json 为准；文档存在示例或测试 Agent 不代表对应业务链已通过验收。

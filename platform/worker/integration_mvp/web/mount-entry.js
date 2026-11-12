@@ -5,12 +5,15 @@ listen(shadow,'click',event=>{
  const action=element.dataset.wbAction;
  if(action==='close-dialog')closeDialog();
  else if(action==='go')go(element.dataset.page);
- else if(action==='asset-kind'){assetKind=element.dataset.kind;showAssetHistory=false;headerActions();renderAssets();}
- else if(action==='open-assets')openAssets(element.dataset.kind);
+ else if(action==='asset-kind'){assetKind=element.dataset.kind;assetQuery='';assetStatusFilter='';showAssetHistory=false;headerActions();renderAssets();if(standaloneWorkbench)decorateWorkbenchView(false);}
+ else if(action==='open-assets'){assetQuery='';assetStatusFilter='';openAssets(element.dataset.kind);}
  else if(action==='add-asset'&&workbenchMaintain&&(assetKind!=='skill'||workbenchAdmin))assetDialog({kind:assetKind});
  else if(action==='add-credential'&&workbenchAdmin)credentialDialog();
  else if(action==='add-caller'&&workbenchAdmin)callerDialog();
  else if(action==='reload')reload();
+ else if(action==='show-guide')showWorkbenchGuide();
+ else if(action==='close-menu')toggleMenu(false);
+ else if(action==='dismiss-toast'){$('#toast').hidden=true;clearTimeout(toastTimer);}
  else if(action==='toggle-help')toggleFieldHelp(element,event);
  else if(action==='close-help')closeFieldHelp(true);
 });
@@ -25,7 +28,7 @@ function navigateWorkbench(destination={}){
  clearTimeout(poll);reload();
 }
 navigateWorkbench(bridge.initial||{});
-return {navigate:navigateWorkbench,dispose(){
+return {navigate:navigateWorkbench,openSearch:openWorkbenchSearch,showGuide:showWorkbenchGuide,toggleMenu,dispose(){
  if(destroyed)return;
  destroyed=true;viewSession='';viewRequest++;selectedRun=null;overview={};
  if(typeof mvpRunsView!=='undefined'){mvpRunsView.request++;mvpRunsView.detailRequest++;mvpRunsView.lastRun=null;mvpRunsView.list=[];}
@@ -36,6 +39,7 @@ return {navigate:navigateWorkbench,dispose(){
  for(const url of objectUrls)globalThis.URL.revokeObjectURL(url);objectUrls.clear();
  for(const cleanup of cleanups.splice(0).reverse())cleanup();
  const modal=$('#dialog');if(modal?.open)modal.close();
+ const command=$('#command-dialog');if(command?.open)command.close();
  for(const input of shadow.querySelectorAll('input[type=password]'))input.value='';
  shadow.replaceChildren();
 }};

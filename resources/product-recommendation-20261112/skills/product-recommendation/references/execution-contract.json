@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "skillId": "recommend-products",
+  "creationTool": "E:/屹通/tools/skill-creator",
+  "kind": "PLATFORM_TASK_EXECUTION_SKILL",
+  "sourceOntology": {
+    "bundleId": "wealth-loan",
+    "version": "1.0.2",
+    "digest": "4f4486e58569a00050f62eae5d7fb05743e347a254ead4ce148795128a0ea5f7"
+  },
+  "ruleSource": "Server-resolved fixed ontology bundle and exact rule file SHA256",
+  "requiredTools": [
+    "bank.recommend.prepare",
+    "semantic.shacl.validate",
+    "strategy.rank",
+    "recommendation.deliver"
+  ],
+  "unknownPolicy": {
+    "missingIntent": "NEED_INPUT",
+    "missingOrStaleFact": "UNKNOWN",
+    "conflictingAuthoritativeFact": "UNKNOWN",
+    "unsupportedMapping": "UNKNOWN",
+    "explicitNonCompliance": "FALSE",
+    "permissionFailure": "ERROR"
+  },
+  "executor": {
+    "implementation": "uap_worker.recommendation_runtime",
+    "status": "IMPLEMENTATION_REQUIRES_ACTUAL_ACCEPTANCE",
+    "validationReceipt": null
+  },
+  "output": "Platform response plus original artifact evidence HTTP download",
+  "businessApproval": false
+}

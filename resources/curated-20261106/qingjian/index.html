@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>清鉴 · 通用工作台与设计规范</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23B5232B'/%3E%3Cpath d='M6 14l6-6 6 6M6 19l6-6 6 6' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/qingjian.css" />
+    <link rel="stylesheet" href="examples/gallery.css" />
+  </head>
+  <body class="qj-gallery">
+    <header class="qj-gallerybar">
+      <div class="qj-gallerybrand">
+        <strong>清鉴 · 工作台设计系统</strong
+        ><small>v1.0.0 · 可复用组件与场景模板</small>
+      </div>
+      <div class="qj-gallerycontrols" aria-label="模板预览设置">
+        <label
+          >业务示例<select id="business">
+            <option value="npl">不良资产清收</option>
+            <option value="contract">合同审查</option>
+          </select></label
+        >
+        <label
+          >布局<select id="layout">
+            <option value="auto">自动适配</option>
+            <option value="pc">电脑</option>
+            <option value="tablet">平板</option>
+            <option value="mobile">手机</option>
+          </select></label
+        >
+        <label
+          >信息密度<select id="density">
+            <option value="comfortable">标准</option>
+            <option value="compact">紧凑</option>
+          </select></label
+        >
+        <label
+          >AI状态<select id="ai-state">
+            <option value="review">预置结果</option>
+            <option value="unconfigured">未配置</option>
+            <option value="failed">未完成</option>
+            <option value="needs_input">待补充</option>
+            <option value="stale">需更新</option>
+          </select></label
+        >
+        <button id="show-design" type="button">设计规范</button>
+      </div>
+    </header>
+    <div class="qj-galleryhelp">
+      TEST_ONLY ·
+      全部业务数据与来源均为合成示例。草稿按业务保存在本机；识别、AI与办理均为预置演示，不连接银行或模型服务。
+    </div>
+    <div id="preview"></div>
+    <script src="assets/qingjian.js"></script>
+    <script src="examples/fixtures.js"></script>
+    <script src="examples/gallery.js"></script>
+  </body>
+</html>

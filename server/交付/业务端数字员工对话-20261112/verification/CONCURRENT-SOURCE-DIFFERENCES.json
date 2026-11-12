@@ -1,0 +1,12 @@
+{
+  "differences": [
+    {
+      "path": "platform/docs/BANK-DATA-RECOMMENDATION.md",
+      "expectedSha256": "efa0e517e5a9687520b7ff2adcd269b39732b7639daeb4e170dda59dcc14d554",
+      "cloudSha256": "eb24d53a111bf66f2c689694db661c29de832dcc2a931b196f489c86f6babfa1",
+      "expectedBytes": 12179,
+      "cloudBytes": 12179
+    }
+  ],
+  "fileCount": 996
+}

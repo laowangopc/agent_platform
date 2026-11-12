@@ -1,0 +1,338 @@
+{
+  "status": "DEPLOYED_VERIFIED",
+  "recordedAt": "2026-11-07T11:51:22.303117+00:00",
+  "entry": "https://124.221.210.78:9443/platform/",
+  "source": {
+    "release": "20261107T114205786535Z-workspace-focus-v1",
+    "source": "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1"
+  },
+  "cause": "Workspace title and embedded module each rendered refresh; wrapper action did not reload module data",
+  "behavior": [
+    "One page-title refresh owned by active module",
+    "Loading disables repeated clicks",
+    "Draft/filter/section preserved",
+    "Specific detail refresh remains distinct",
+    "No model or business writes replayed"
+  ],
+  "tests": {
+    "frontend": 116,
+    "stagedBrowser": 78,
+    "liveBrowser": 78,
+    "actualReadonly": 14,
+    "strictTLS": 3
+  },
+  "activation": {
+    "status": "ACTIVATED_REQUIRES_BROWSER_QA",
+    "source": "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1",
+    "previousStaticMount": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1/platform/studio/dist:/srv/platform:ro",
+    "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T114437Z",
+    "changedContainers": [
+      "yitong-uap-gateway"
+    ],
+    "backendAndIdentityRestarted": false,
+    "otherBusinessChanged": false
+  },
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "protectedBackendFiles": 313,
+    "workerCoreCollaborationSemanticUnchanged": true,
+    "dependenciesUnchanged": true,
+    "changedFrontendFiles": [
+      "Analytics.tsx",
+      "App.tsx",
+      "AssetLifecycle.tsx",
+      "BusinessApplication.tsx",
+      "BusinessPortal.tsx",
+      "ChangeRequests.tsx",
+      "Connections.tsx",
+      "DesignAssets.tsx",
+      "DomainAssets.tsx",
+      "Governance.tsx",
+      "HarnessSessions.tsx",
+      "Knowledge.tsx",
+      "OntologyBundles.tsx",
+      "Operations.tsx",
+      "PackageAssemblies.tsx",
+      "ProjectCollaboration.tsx",
+      "ResourceWorkbench.tsx",
+      "Scheduling.tsx",
+      "Semantic.tsx",
+      "System.tsx",
+      "Tasks.tsx",
+      "Users.tsx"
+    ],
+    "newFrontendFiles": [
+      "PageRefresh.tsx"
+    ],
+    "scope": "Page refresh presentation/dispatch only; no runtime backend or data changes"
+  },
+  "canonicalSourceChanges": {
+    "status": "PASS",
+    "baselineSource": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1",
+    "files": [
+      {
+        "file": "Analytics.tsx",
+        "baselineSha256": "dcc59fcf5827de110a9f04662499729e4c4b6371e2edd70ae8bcf638ec04fe6e",
+        "currentSha256": "5347c3a5794e9e374113aba0d7831e6f402426a78f9e31dfa2289c36dfa441e5",
+        "changed": true
+      },
+      {
+        "file": "App.tsx",
+        "baselineSha256": "bb04a58365fad53ed7f440514397320224de5663e413195cc69f3b0eb6c2aaa6",
+        "currentSha256": "0cfe418d638b69f39ab377426b166a99bb92c4eaec42522acb8ee34975f1c578",
+        "changed": true
+      },
+      {
+        "file": "AssetLifecycle.tsx",
+        "baselineSha256": "f5c95203fa5e1910232c5c6860df96240bb4b64a259f15c865d13c882860ea31",
+        "currentSha256": "8aaed35f618c8084bea18eddb5b0326ce1e7b686e5fcb46e15b36e79e266f15e",
+        "changed": true
+      },
+      {
+        "file": "BusinessApplication.tsx",
+        "baselineSha256": "7939fddd377d6d2f6c0419939151bde32992ff1ef4a70467b85d937950440e90",
+        "currentSha256": "787f2fbac9bbc849a90b27a9d2d1218cca0cf00aaa4df6ce5a9fc3c2531d1869",
+        "changed": true
+      },
+      {
+        "file": "BusinessPortal.tsx",
+        "baselineSha256": "a303b198319f33905c2aab20106340b2dd13d7d33a78199a58fae532ee467281",
+        "currentSha256": "127b14b728800dfc8a31ed1e92631e16b347c265ab35324151fbf6d85ba1e552",
+        "changed": true
+      },
+      {
+        "file": "ChangeRequests.tsx",
+        "baselineSha256": "a1df8d7720b60569268444228cf08192fd8ad1677f6c09c4d93966172bd3ef03",
+        "currentSha256": "044460fc8441f34004d251b5a832ba50c391393f06023b3f858d281157439caf",
+        "changed": true
+      },
+      {
+        "file": "Connections.tsx",
+        "baselineSha256": "2568d4a0a3f49333acd50c8698b0eb78a1b33fb134601ac0557a171993a7f9ad",
+        "currentSha256": "2546ee1e9a438e022d79a06a2bd06c77ea2d29417136d083033000581a46c74f",
+        "changed": true
+      },
+      {
+        "file": "DesignAssets.tsx",
+        "baselineSha256": "1c141eb951a1e1f814b4bfff93faf955f7901783d233a9b2d653b4a5c0e7dd06",
+        "currentSha256": "4429c2a9f1986e1bbb793911dbfe376b59b5aec9155c9382d68fede0c5089835",
+        "changed": true
+      },
+      {
+        "file": "DomainAssets.tsx",
+        "baselineSha256": "4c8a06ed93b2461632f08415094e7b4fa419396ac1b13f89a791d847efaa4589",
+        "currentSha256": "a5dca98ee285591699dc85232769de89450af46333b8503ad5db9646db29ad4f",
+        "changed": true
+      },
+      {
+        "file": "Governance.tsx",
+        "baselineSha256": "04d47d44779eb4ec14c47d38c84f3dbac91de2e94994c9bbbf109c19c51386bb",
+        "currentSha256": "cdca711ae24f8f4a69dab7688933d72c957ff960bb384fe5ce69d7bcd9373353",
+        "changed": true
+      },
+      {
+        "file": "HarnessSessions.tsx",
+        "baselineSha256": "ef2b63f7a063ccf3661c43e9dcd60cf2efede8c779f2a690ac0e0799ce9e520c",
+        "currentSha256": "43f9dbf599154ebd2d0bffaaee3da2b068dea591f14a61f8654f7be40c2ff5f9",
+        "changed": true
+      },
+      {
+        "file": "HistoryRetention.tsx",
+        "baselineSha256": "9a52858d98c1e66023c9ed1d8a3b8f513cb89a64baf8bfe6518b8f4f2f0f7f54",
+        "currentSha256": "1414a797f2a5784d04686ddea15aa06b8eb7c8eb8f2c02383703d002d0ffdcb5",
+        "changed": true
+      },
+      {
+        "file": "Knowledge.tsx",
+        "baselineSha256": "cf3adc2c4be165ddfeff937db875bd86756eaa51b373c1db3ea015501b8279c9",
+        "currentSha256": "9757700f3b1d8867b896432c6c336eb5bf2ba50c21ef92b375d95f40d8ee2375",
+        "changed": true
+      },
+      {
+        "file": "OntologyBundles.tsx",
+        "baselineSha256": "b65a01eb33f4a52d33867581009d008dac7f2bf01ed9666ed1f8936d82400d85",
+        "currentSha256": "a043e2f247af33af6a914b82568f18a03803a55efc8d98084eca688a420c4157",
+        "changed": true
+      },
+      {
+        "file": "Operations.tsx",
+        "baselineSha256": "71a806b450f2b6d02b74337153925e7f0c6dcdb0d6b2a7c92193c29e0fa66c5a",
+        "currentSha256": "99b16de80470c1781e751de8c1da2c96fa7fb1e45f92158c0590c6b600dda10e",
+        "changed": true
+      },
+      {
+        "file": "PackageAssemblies.tsx",
+        "baselineSha256": "97ccc449b477ab30f7bae8ef8d7895681a25ebefa57ae4783f3060c14c9649b1",
+        "currentSha256": "a026e79d79e26cbf2adf617fd513285ac77ef69b168fab98b7af81d64b2b7849",
+        "changed": true
+      },
+      {
+        "file": "ProjectCollaboration.tsx",
+        "baselineSha256": "2f9b24c28e9e00019e55c067af8af1462c466931d087f689ce358e0ce527f659",
+        "currentSha256": "3dd8e7eeaef07e81a2d082b902f4a434173043b150db6adc37ada44d2e85c238",
+        "changed": true
+      },
+      {
+        "file": "ResourceWorkbench.tsx",
+        "baselineSha256": "d4916d3f466192ac2125237176f1241c91ba7a3cb16248c8d09519f728f94217",
+        "currentSha256": "10a1b50bee1b6e1a290349762be72274c9bea380e5439fdf357d8bef815a6c68",
+        "changed": true
+      },
+      {
+        "file": "Scheduling.tsx",
+        "baselineSha256": "66008cf0aec3cf2a092ba31eca8bcee663583e3f54cb4f65feae0925fb827e21",
+        "currentSha256": "837ee34e73fb1b1455de6f39f6d780a43dd1590eef060b87e1f86473aae7e64d",
+        "changed": true
+      },
+      {
+        "file": "Semantic.tsx",
+        "baselineSha256": "a88dbad194757f2a457f218dd264a10cc41c50bd6bf887c082aaab71487dc541",
+        "currentSha256": "076c6ae9739dae9139d531761026885af52fdc725c9aa0d1eadf3c917fd4a07a",
+        "changed": true
+      },
+      {
+        "file": "System.tsx",
+        "baselineSha256": "703f9189ce74db060c5872c21286238783729b35a675e1957d19f672f52f0ba7",
+        "currentSha256": "6d9d899eb06685311023b06fd94731605de9873a60e1f71483832ab122bbaa85",
+        "changed": true
+      },
+      {
+        "file": "Tasks.tsx",
+        "baselineSha256": "504095156e97f50ce1429be9ca985cecdc16389e75d1018dae64b68297b33a19",
+        "currentSha256": "3bc7b19ed028122fd4f374fa0499d103880bd5465f81e1c075867dfaadbaad33",
+        "changed": true
+      },
+      {
+        "file": "Users.tsx",
+        "baselineSha256": "e827897a17238c26fd65e1cf29ad6d6eb6b93011982114b291504eb27a9d7000",
+        "currentSha256": "42e35203029483229e54bc641ad981078c01f5f5c7e1e9e151ff752a215f2a58",
+        "changed": true
+      }
+    ],
+    "newFile": "PageRefresh.tsx"
+  },
+  "storage": {
+    "status": "PASS",
+    "localTaskBytes": 60479032,
+    "localDFreeBytes": 128736374784,
+    "cloud": {
+      "status": "PASS",
+      "operations": [
+        {
+          "path": "/opt/yitong-uap/full/releases/20261107T113428617205Z-workspace-focus-v1",
+          "bytes": 300340008,
+          "classification": "unused staged build",
+          "reason": "Source archive and logs verified; no active unit, process, open file or mount; final and previous live release retained",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261105T060210Z",
+          "bytes": 1367,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261105T061209Z",
+          "bytes": 1369,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261105T071911Z",
+          "bytes": 1368,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T021037Z",
+          "bytes": 1374,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T022756Z",
+          "bytes": 1369,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T030527Z",
+          "bytes": 1369,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T040205Z",
+          "bytes": 1369,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        },
+        {
+          "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T041945Z",
+          "bytes": 1369,
+          "classification": "retired static-mount backup",
+          "reason": "Latest two verified gateway configuration backups retained; no active reference",
+          "status": "REMOVED"
+        }
+      ],
+      "retainedLiveRelease": "/opt/yitong-uap/full/releases/20261107T114205786535Z-workspace-focus-v1",
+      "retainedPreviousLiveRelease": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1",
+      "retainedStaticBackups": [
+        "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261106T062851Z",
+        "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T114437Z"
+      ],
+      "activeReleaseBytes": 300340090,
+      "freeCloudBytes": 97393704960,
+      "existingImagesVolumesAndBusinessUntouched": true
+    },
+    "zArchive": "PENDING_UNAVAILABLE",
+    "testProcesses": "All Playwright browsers closed; no dev server or model job created"
+  },
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "doc": "E:\\屹通\\项目\\通用智能体平台\\server\\双工作台刷新入口去重-20261107.md",
+  "formalZArchive": "PENDING_UNAVAILABLE",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browsersClosed": true,
+    "temporaryServicesCreated": false,
+    "sourceArchivesAndResultsSaved": true
+  },
+  "limitations": [
+    "Browser session fixtures for nonempty/error/draft cases are explicitly TEST_ONLY",
+    "Actual cloud GET checks have no fixtures",
+    "No new model generation or business acceptance",
+    "Firefox/Safari not run"
+  ],
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/page-refresh-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/page-refresh-20261107/53e29700573ca9bd",
+    "package": "/opt/yitong-uap/full/shared/deliveries/page-refresh-20261107/evidence-53e29700573ca9bdd193b38271552e18a5d6b1c5643e32150cacdf78e57e563d.zip",
+    "packageSha256": "53e29700573ca9bdd193b38271552e18a5d6b1c5643e32150cacdf78e57e563d",
+    "packageBytes": 798522,
+    "filesVerified": 106
+  }
+}

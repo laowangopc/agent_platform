@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "package": "wealth-loan-recommendation-runtime@1.1.0",
+  "ontologySource": {
+    "bundleId": "wealth-loan",
+    "version": "1.0.2",
+    "digest": "4f4486e58569a00050f62eae5d7fb05743e347a254ead4ce148795128a0ea5f7"
+  },
+  "files": [
+    {
+      "path": "build.py",
+      "sha256": "0522ab201707fc0611c129254782ee3ba48d88d78afe910e58461517c0431008",
+      "bytes": 6873
+    },
+    {
+      "path": "model.json",
+      "sha256": "a939f9fc5ed6d2ee55778e71ffe2b08206a8fc4122f4dce9ed0446cf9561ef8e",
+      "bytes": 359264
+    },
+    {
+      "path": "package-canary.json",
+      "sha256": "2ef59657c46e4bf88bd5a4a0aa931f04cbb145a5ed5df7429bc8abb43975a212",
+      "bytes": 16974
+    },
+    {
+      "path": "package.json",
+      "sha256": "b4933859abed2f6af58ea50a4ed82f229d67c42e58afa47f9f81bed67b4dd857",
+      "bytes": 16928
+    },
+    {
+      "path": "shapes.ttl",
+      "sha256": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944",
+      "bytes": 1898
+    },
+    {
+      "path": "skills/product-recommendation/agents/openai.yaml",
+      "sha256": "29e78648aeeae65e150fb58317a5e619d147715fef5bc6a6c5cd24cf370f4ed2",
+      "bytes": 299
+    },
+    {
+      "path": "skills/product-recommendation/references/execution-contract.json",
+      "sha256": "f1c06996ef78656f038271ae70d56b09e614f6cf8b1cfc323766e19ece8b766a",
+      "bytes": 1101
+    },
+    {
+      "path": "skills/product-recommendation/SKILL.md",
+      "sha256": "9fa235a89c2e5430890e804a06b610a51b74480da40f25a9189ee660c1d62766",
+      "bytes": 2722
+    },
+    {
+      "path": "strategy_config.json",
+      "sha256": "bb9e0613ea537bd07decc6f7a8349185906eab95501211176fdb205d8cae9cdb",
+      "bytes": 2006
+    }
+  ],
+  "credentialsIncluded": false,
+  "runtimeEvidenceReportedSeparately": true
+}

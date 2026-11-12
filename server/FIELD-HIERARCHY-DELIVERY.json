@@ -1,0 +1,160 @@
+{
+  "status": "DEPLOYED_VERIFIED_ARCHIVED",
+  "recordedAt": "2026-11-07T12:50:38.493529+00:00",
+  "url": "https://124.221.210.78:9443/platform/",
+  "revision": "20261107-field-hierarchy-v1",
+  "source": "/opt/yitong-uap/full/releases/20261107T124457445383Z-workspace-focus-v1",
+  "previousStaticMount": "/opt/yitong-uap/full/releases/20261107T120636851345Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro",
+  "rollbackBackup": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T124757Z",
+  "changes": [
+    "Four task-oriented application sections",
+    "Dedicated paginated business-field schema editor",
+    "Preserved schema values and form context across source switching",
+    "Reveal hidden invalid fields without discarding drafts"
+  ],
+  "frontendTests": 122,
+  "localBrowserChecks": 47,
+  "stagedBrowserChecks": 47,
+  "liveBrowserChecks": 47,
+  "actualReadonlyChecks": 14,
+  "verificationScope": "Actual authentication and real read-only APIs with browser-only synthetic unsaved drafts; actual live static bundle; no model calls or business writes",
+  "browser": "Browser plugin not available; existing Playwright/Edge",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    }
+  ],
+  "strictTlsChecks": 3,
+  "modelCalls": 0,
+  "businessWrites": 0,
+  "protection": {
+    "status": "PASS",
+    "businessContainersUnchanged": true,
+    "businessGatewayConfigsUnchanged": true,
+    "backendUnitsUnchanged": true,
+    "identityComposeUnchanged": true,
+    "ownedIdentityAndRuntimeContainersUnchanged": true,
+    "businessContainers": 55,
+    "protectedBackendUnits": 6,
+    "onlyChangedContainer": "yitong-uap-gateway",
+    "newStaticMount": [
+      "/opt/yitong-uap/full/releases/20261107T124457445383Z-workspace-focus-v1/platform/studio/dist:/srv/platform:ro"
+    ],
+    "identityAndBackendRestarted": false
+  },
+  "sourceScope": {
+    "status": "PASS",
+    "changedFiles": [
+      "SOURCE-REVISION.json",
+      "docs/source-revisions/20261107-form-focus-v1.json",
+      "platform/studio/DESIGN.md",
+      "platform/studio/scripts/schema_editor_model.test.cjs",
+      "platform/studio/src/JsonEditor.tsx",
+      "platform/studio/src/PackageDraftForm.tsx",
+      "platform/studio/src/PageSections.tsx",
+      "platform/studio/src/SchemaDefinitionForm.tsx",
+      "platform/studio/src/SchemaFields.tsx",
+      "platform/studio/src/experience-system.css",
+      "platform/studio/src/schemaEditorModel.ts"
+    ],
+    "priorReleaseFinalizationMetadata": [
+      "AGENTS.md",
+      "server/FORM-FOCUS-DELIVERY.json",
+      "server/表单精简与编辑切换修复-20261107.md"
+    ],
+    "protectedBackendIdentityFiles": 325,
+    "backendIdentityUnchanged": true,
+    "refreshBehaviorUnchanged": true,
+    "dependencyLockUnchanged": true,
+    "removedFiles": 0
+  },
+  "cloudEvidence": {
+    "status": "PASS",
+    "directory": "/opt/yitong-uap/full/shared/deliveries/field-hierarchy-20261107",
+    "evidenceDirectory": "/opt/yitong-uap/full/shared/deliveries/field-hierarchy-20261107/868a0dcc7eac1c2f",
+    "package": "/opt/yitong-uap/full/shared/deliveries/field-hierarchy-20261107/evidence-868a0dcc7eac1c2fc4747def4ddbc94fb68be6b424190b332b1709a9ec9229a2.zip",
+    "packageSha256": "868a0dcc7eac1c2fc4747def4ddbc94fb68be6b424190b332b1709a9ec9229a2",
+    "packageBytes": 17710340,
+    "filesVerified": 87
+  },
+  "archive": {
+    "status": "ARCHIVED_READBACK_VERIFIED",
+    "directory": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单分区与填写项编辑",
+    "packageSha256": "868a0dcc7eac1c2fc4747def4ddbc94fb68be6b424190b332b1709a9ec9229a2",
+    "filesVerifiedInsidePackage": 87,
+    "files": [
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单分区与填写项编辑\\field-hierarchy-evidence.zip",
+        "bytes": 17710340,
+        "sha256": "868a0dcc7eac1c2fc4747def4ddbc94fb68be6b424190b332b1709a9ec9229a2",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单分区与填写项编辑\\HANDOFF.md",
+        "bytes": 5808,
+        "sha256": "da293fc55321af9218dfd4a1d733ec8b61a032a1f08a0c55394819ff58d7c9ba",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单分区与填写项编辑\\EVIDENCE-MANIFEST.json",
+        "bytes": 14322,
+        "sha256": "0cc1037d9a040b4b532c5853371076e667b3d60aa5fc45aa486bba16de8bf2ee",
+        "readback": "PASS"
+      },
+      {
+        "path": "\\\\192.168.1.10\\g\\屹通\\项目\\通用智能体平台\\交付\\20261107-表单分区与填写项编辑\\live-field-list.png",
+        "bytes": 38421,
+        "sha256": "1a5c01c036b00bac66e6a9b4da8182502631898183089a96231566703474a881",
+        "readback": "PASS"
+      }
+    ]
+  },
+  "handoff": "E:\\屹通\\项目\\通用智能体平台\\server\\表单分区与填写项编辑-20261107.md",
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\field-hierarchy-20261107",
+  "lifecycle": {
+    "status": "COMPLETE",
+    "browserContextsClosed": true,
+    "activeDevServers": 0,
+    "sourceAndDistArchivesVerified": true,
+    "backupsRetained": 2,
+    "taskBytes": 55435393,
+    "localDFreeBytes": 128538312704,
+    "sourceReleaseBytes": 300534764,
+    "supersededBackupOperations": [
+      {
+        "path": "/opt/yitong-uap/full/shared/private/workspace-focus-before-20261107T114437Z",
+        "sha256": "5df684b4d485a4c5cfeca52640d7fe4564da92ee0727b77e30066ad07be27f44",
+        "bytes": 1371,
+        "priorStaticMount": "/opt/yitong-uap/full/releases/20261106T114630759746Z-curated-resources-v1/platform/studio/dist:/srv/platform:ro",
+        "sequenceTime": "2026-11-07T11:44:37",
+        "classification": "superseded verified gateway mount snapshot",
+        "reason": "Latest two valid rollback snapshots and active/prior static releases retained; configs/processes/open-files/mounts checked",
+        "status": "REMOVED"
+      }
+    ],
+    "cleanup": "Current source, dist, necessary rollback, original failures and screenshots retained; one unreferenced superseded static-mount snapshot removed after verification"
+  },
+  "notExecuted": [
+    "Real successful business save or model execution",
+    "Firefox/Safari",
+    "Full JSON Schema visual coverage",
+    "Custom references beyond the supported required rename",
+    "Production business acceptance"
+  ],
+  "knownWarnings": [
+    "Existing bundle-size warning",
+    "Existing dependency audit warning; lockfile unchanged"
+  ],
+  "failuresPreserved": [
+    "AntD input-overlay, virtual-option, boolean-label and editor-scope locator failures preserved; rerun with actual visible DOM targets"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "classification": "VERIFIED_TEXT_CHAIN_WITH_SEPARATE_UNACCEPTED_STRUCTURED_EXAMPLES",
+  "bankUserSource": "Mobile bank authenticated BFF session; independent of UAP login",
+  "wealth": {
+    "agent": "bank-wealth-agent",
+    "userId": "P3401000002",
+    "question": "我有5万元闲钱，90天以内，首次购买，可以接受本金随市场波动，偏好收益。",
+    "requestId": "mobile-bank-wealth-example-v2"
+  },
+  "loan": {
+    "agent": "bank-loan-agent",
+    "userId": "P3401000002",
+    "question": "我想申请10万元装修贷款，期限36个月，采用信用方式，房屋是本人名下自有住房。",
+    "requestId": "mobile-bank-loan-example-v2"
+  },
+  "continuation": {
+    "agent": "bank-loan-agent",
+    "userId": "P3401000002",
+    "question": "请保持之前的贷款需求，说明目前还缺哪些资料，不要把缺少资料当作审核不通过。",
+    "requestId": "mobile-bank-loan-followup-example-v2",
+    "conversationId": "bankconv_returned_by_platform"
+  },
+  "structuredIntentExamples": {
+    "wealth": {
+      "agent": "bank-wealth-agent",
+      "question": "我有5万元闲钱，90天以内，首次购买，可以接受本金随市场波动，偏好收益。",
+      "requestId": "mb-wealth-example-0001",
+      "inputs": {
+        "amount": {
+          "amount_minor": 5000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "max_term_days": 90,
+        "principal_requirement": "accept_fluctuation",
+        "purchase_stage": "initial",
+        "preference": "yield"
+      },
+      "userId": "P3401000002"
+    },
+    "loan": {
+      "agent": "bank-loan-agent",
+      "question": "我想申请10万元装修贷款，36个月，信用方式，房屋是本人名下自有住房，房龄10年，不是法拍房。",
+      "requestId": "mb-loan-example-0001",
+      "inputs": {
+        "amount": {
+          "amount_minor": 10000000,
+          "currency": "CNY",
+          "scale": 2
+        },
+        "purpose": "decoration",
+        "term_months": 36,
+        "guarantee": "credit",
+        "decoration_house_relation": "self",
+        "house_age_years": 10,
+        "is_auction_house": false
+      },
+      "userId": "P3401000002"
+    }
+  },
+  "structuredIntentExamplesStatus": "Schema-valid examples, but real combined-intent tests encountered CAPABILITY_SCHEMA_INVALID and INTENT_TERM_MISMATCH. Not fully accepted; prefer the text-only primary contract."
+}

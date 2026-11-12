@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "uap-harness-unification-delivery/v1",
+  "recordedAt": "2026-11-05T11:59:06.602363+08:00",
+  "status": "IMPLEMENTED_DEPLOYED_VERIFIED_PENDING_FORMAL_ARCHIVE",
+  "frozenDecision": {
+    "id": "FRZ-UAP-20261105-001",
+    "status": "FROZEN_BY_USER",
+    "version": "1.0",
+    "recordedAt": "2026-11-05T11:05:51.643173+08:00",
+    "file": "E:\\屹通\\项目\\通用智能体平台\\docs\\技术方案冻结-Harness分层执行架构-20261105-v1.0.md",
+    "sha256": "50b92c0a3da0d518a9bf18f743541fd7be18110d7834c6918f4c20703f44b9c1",
+    "implementationStatus": "IN_PROGRESS",
+    "priorSealedRelease": "20261105T010931773876Z-design-v1"
+  },
+  "release": {
+    "release": "20261105T031242382972Z-harness-v1",
+    "source": "/opt/yitong-uap/full/releases/20261105T031242382972Z-harness-v1"
+  },
+  "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+  "fullPlatformEntry": "https://124.221.210.78:9443/platform/",
+  "businessApiBase": "https://124.221.210.78:9443/platform/api/open/v1/design",
+  "capabilityExecution": "POST /capabilities/execute",
+  "workflowExecution": "POST /workflows/execute",
+  "originalRunQuery": "GET /runs/{runId}",
+  "defaultWorkflow": {
+    "id": "uap-web-demo",
+    "version": "2",
+    "adapter": "web-demo-harness-v1"
+  },
+  "legacyWorkflow": {
+    "id": "uap-web-demo",
+    "version": "1",
+    "scope": "Explicit old references preserve original Python fixed-flow compatibility; original runs unchanged"
+  },
+  "model": {
+    "asset": "platform-deepseek-flash@2",
+    "actual": "deepseek-flash",
+    "credentialHandling": "Platform encrypted vault and frozen model transport; supplier key not exposed to Harness"
+  },
+  "sdkLockSha256": "b626cfc8f0246287f7429429c2ebf9acd739f7aed312c7d8aa3e86a1912bdb53",
+  "credential": {
+    "callerId": "product-design",
+    "tokenFile": "D:\\CodexRuntime\\yitong-universal-agent-platform\\private\\design-plugin-20261105\\business-token.txt",
+    "capabilities": [
+      "assets:read",
+      "workflows:execute",
+      "agent:chat/report"
+    ],
+    "expiresAt": "2026-12-05T23:59:00+08:00",
+    "assetGrants": {
+      "design-system": [
+        "uap-enterprise-slate",
+        "uap-editorial-jade"
+      ],
+      "design-template": [
+        "uap-ledger",
+        "uap-form-detail",
+        "uap-kanban"
+      ],
+      "skill": [
+        "design-ia",
+        "design-tokens",
+        "demo-interactions",
+        "demo-static",
+        "demo-browser",
+        "demo-package"
+      ],
+      "plugin-workflow": [
+        "uap-web-demo"
+      ]
+    }
+  },
+  "ca": {
+    "file": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+    "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6",
+    "networkChange": "Existing9443 unchanged; task bridges loopback only"
+  },
+  "assetInventory": [
+    {
+      "kind": "design-system",
+      "id": "uap-editorial-jade",
+      "version": "2",
+      "sha256": "bca52261c033ed7c7ad6f8ed9001b1cf2a38d1548be61dd2121df7736ce81ad1",
+      "status": "DISABLED",
+      "dependencies": []
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-editorial-jade",
+      "version": "1",
+      "sha256": "1deadfeb4f036df5b598779bd7ab76e5f0bbeb9b618c5ffeae92a13e698d0e1f",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-enterprise-slate",
+      "version": "2",
+      "sha256": "9d24bf84edfa0f508a1a627f5d6c36e97c314bb7d59bbb0fd2361ec450cc38d8",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "design-system",
+      "id": "uap-enterprise-slate",
+      "version": "1",
+      "sha256": "87101c7d6c7d49ee63010dc3421c511bc62cc57e80074945e785d5f50143e0f2",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-form-detail",
+      "version": "1",
+      "sha256": "8ae5376e2677595f9a5e4737d56299147631569355b71bf6d2cd1197661b3feb",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-kanban",
+      "version": "1",
+      "sha256": "71a58cea3a91ca7149aa06d25980b9ceeddef11db094b94f341c0e594c7312db",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "design-template",
+      "id": "uap-ledger",
+      "version": "1",
+      "sha256": "5a6f3d73398a23914a98f8fa305f27fa0a13fe316bb546342b33b70d19c41d8e",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "uap-web-demo",
+      "version": "2",
+      "sha256": "24dcdcbb8d97cd5f6ca4a22b85b702e7ef4b8ebe5415e3abd8beea160fd9b343",
+      "status": "AVAILABLE",
+      "dependencies": [
+        {
+          "id": "design-ia",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "design-tokens",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-interactions",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-static",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-browser",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-package",
+          "kind": "skill",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "kind": "plugin-workflow",
+      "id": "uap-web-demo",
+      "version": "1",
+      "sha256": "83bc2b07dcf3f1be95d9fc6741f9440640ccfc38f49122c45348e0e2b5ff2d5c",
+      "status": "AVAILABLE",
+      "dependencies": [
+        {
+          "id": "design-ia",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "design-tokens",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-interactions",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-static",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-browser",
+          "kind": "skill",
+          "version": "1"
+        },
+        {
+          "id": "demo-package",
+          "kind": "skill",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "demo-browser",
+      "version": "1",
+      "sha256": "eb2654763df3ef710e205f866b8df1015887b99e5c650c149a90d98876573fe3",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "skill",
+      "id": "demo-interactions",
+      "version": "1",
+      "sha256": "a288f28193f7c20f490b84701e6e253aafa425fefec77a6b62a994c7fa474f5b",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "skill",
+      "id": "demo-package",
+      "version": "1",
+      "sha256": "6b05695cc2ea140722e57bd61c92a6d1403b64f4f6b777f8d417be90d5551210",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "skill",
+      "id": "demo-static",
+      "version": "1",
+      "sha256": "3a8a445e50e783f838b3f472a9cdd1809596753a05a1875a563689470b988fac",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "skill",
+      "id": "design-ia",
+      "version": "1",
+      "sha256": "72efd991f65b92fb616521f05ca4dc501e023316c79de697c525a2118a7bf020",
+      "status": "AVAILABLE",
+      "dependencies": []
+    },
+    {
+      "kind": "skill",
+      "id": "design-tokens",
+      "version": "1",
+      "sha256": "0fe35937506a2982f4850c9975615b7f4c8a935480bdf94f7aa8a2fab183da1a",
+      "status": "AVAILABLE",
+      "dependencies": []
+    }
+  ],
+  "openapi": "E:\\屹通\\项目\\通用智能体平台\\server\\openapi-design-v1.json",
+  "openapiSha256": "dc046c140ebb19f21b5329d4b1135035638dcde1cb22f4cde1b913322f6758ab",
+  "guide": "E:\\屹通\\项目\\通用智能体平台\\server\\Harness分层改造-上线与接入交接-20261105.md",
+  "acceptance": "D:\\CodexRuntime\\yitong-universal-agent-platform\\harness-unification-20261105\\ACCEPTANCE.json",
+  "successfulRealModelRuns": [
+    {
+      "case": "ledger-slate",
+      "runId": "run_6377833a2a2b41d9b91781282856fcec",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "PASS",
+      "nativeTools": [
+        {
+          "callId": "103fc3a2-1a60-4a25-bb79-7d46b21ec09f",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_6377833a2a2b41d9b91781282856fcec-1",
+          "spanId": "span_dd532dd1d2cd4e5f86910d016551b13e",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "ledger-jade",
+      "runId": "run_77652c4ab7e443c1b0cdeb4e787e21b5",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "PASS",
+      "nativeTools": [
+        {
+          "callId": "4d6bb0fb-af37-421c-9456-d0c6063ce2e5",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_77652c4ab7e443c1b0cdeb4e787e21b5-1",
+          "spanId": "span_51ba68e147e8462e9dfd543b35e89921",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "form",
+      "runId": "run_9d5c329897e640b791c04226754dc687",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "PASS",
+      "nativeTools": [
+        {
+          "callId": "bb011a72-2db3-4173-97d9-99a2ec867c38",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_9d5c329897e640b791c04226754dc687-1",
+          "spanId": "span_df4debff56b840e3ae97cdc26eba0fbc",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "kanban",
+      "runId": "run_ea51aa70e90f4239a24f8bc66c3c4ffc",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "PASS",
+      "nativeTools": [
+        {
+          "callId": "14bd6ca7-6434-4742-a9f0-61cf7f2e518f",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_ea51aa70e90f4239a24f8bc66c3c4ffc-1",
+          "spanId": "span_3be407fdee6449e1b957891d10d396c9",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "direct-ia",
+      "runId": "run_8d3ee3b46ab6469da61965c8b7cf5fed",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "NOT_RUN",
+      "nativeTools": [
+        {
+          "callId": "21322658-d2a3-4b6d-95c6-97ea0db6895b",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_8d3ee3b46ab6469da61965c8b7cf5fed-1",
+          "spanId": "span_20b443f5c9954396a35ca2a28c2e5091",
+          "status": "SUCCEEDED"
+        },
+        {
+          "callId": "0a531063-c073-4f54-9c3b-c1337307aba3",
+          "id": "requirements.parse",
+          "sessionId": "harness-run_8d3ee3b46ab6469da61965c8b7cf5fed-1",
+          "spanId": "span_317cc77570534a5bbb6c5a6d8bbc7a95",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "direct-static",
+      "runId": "run_be3b6665cd0444299c94a9da075d4fcc",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "NOT_RUN",
+      "nativeTools": [
+        {
+          "callId": "90b2f101-2368-4598-9115-724662c45220",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_be3b6665cd0444299c94a9da075d4fcc-1",
+          "spanId": "span_62dc52c9f2b744e4936322305bf258d3",
+          "status": "SUCCEEDED"
+        },
+        {
+          "callId": "a4dfd7b5-377a-4d0d-8ad8-cc7638a520bf",
+          "id": "source.static-check",
+          "sessionId": "harness-run_be3b6665cd0444299c94a9da075d4fcc-1",
+          "spanId": "span_fb981b4be2d44431bd0162ccdda740d0",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "case": "direct-browser",
+      "runId": "run_3c9a3799cd734d85b397cb184f719791",
+      "runtime": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+      "modelCalls": 2,
+      "actualModels": [
+        "deepseek-flash"
+      ],
+      "qualityStatus": "PASS",
+      "nativeTools": [
+        {
+          "callId": "896683f2-a15d-443a-89ab-a29cbecccf39",
+          "id": "design.knowledge.search",
+          "sessionId": "harness-run_3c9a3799cd734d85b397cb184f719791-1",
+          "spanId": "span_4d365a3c56de463288dc00d325c124d8",
+          "status": "SUCCEEDED"
+        },
+        {
+          "callId": "4019ecff-80b0-4d25-82a9-2893826ef074",
+          "id": "browser.check",
+          "sessionId": "harness-run_3c9a3799cd734d85b397cb184f719791-1",
+          "spanId": "span_400f53cb111944639a601ee239f722c7",
+          "status": "SUCCEEDED"
+        }
+      ]
+    }
+  ],
+  "projectCollaboration": {
+    "runId": "4283994a-8006-4f61-b26d-2df233825495",
+    "taskId": "7c8968f8478c2b800e3e84dafe102438089fb814",
+    "teammates": 2,
+    "actualNativeSkillLoads": 1,
+    "actualKnowledgeTools": 1
+  },
+  "regression": {
+    "pythonPassed": 619,
+    "corePassed": 280,
+    "studioPassed": 76,
+    "subtestsPassed": 14,
+    "environmentSkipped": 1,
+    "nativeSDKDirectTestsPassed": 7
+  },
+  "compatibility": {
+    "legacyInput": "agent/question/conversationId",
+    "legacyDemoAnswer": [
+      "summary",
+      "files",
+      "smokeSteps"
+    ],
+    "requirementsAnswer": [
+      "requirement",
+      "summary"
+    ],
+    "oldFourAgents": "Configured assets/protocol/query compatibility; not all migrated or newly generated"
+  },
+  "budget": {
+    "harnessWebModelCallsMaximum": 6,
+    "directModelCallsMaximum": 4,
+    "controlledToolCallsMaximum": 12,
+    "totalContentRepairRounds": 1,
+    "timeoutPolicy": "Query/retrieve original only, no implicit fallback or regeneration"
+  },
+  "serviceProtection": {
+    "status": "PASS",
+    "protectedContainers": 55,
+    "metadataAndGatewayConfigUnchanged": true,
+    "otherBusinessFunctionalRegression": "NOT_RUN; actual container/config comparison",
+    "productStudioSourceOrServiceChanged": false
+  },
+  "sourceVerification": {
+    "status": "PASS",
+    "platformSourceSha256": "77d3103a45cd2472bcf928b85632065a0937144a15c63bf66883e09b96ec2293"
+  },
+  "remaining": [
+    "Non-Web template execution/rendering/format-checker acceptance",
+    "Full legacy Agent migration to Harness",
+    "External embedding knowledge configuration and real-source acceptance",
+    "Product Studio new plugin UI/iteration/evidence wiring by receiving owner; existing Product Studio services untouched",
+    "Formal business acceptance",
+    "Formal Z archive"
+  ],
+  "requiredUserInputs": [],
+  "archive": {
+    "status": "PENDING_Z_UNAVAILABLE",
+    "destination": "Z:/屹通/项目/通用智能体平台/20261105-Harness分层改造"
+  },
+  "sealReceipt": "D:\\CodexRuntime\\yitong-universal-agent-platform\\harness-unification-20261105\\RELEASE-SEAL.json",
+  "finalHandoff": "D:\\CodexRuntime\\yitong-universal-agent-platform\\harness-unification-20261105\\FINAL-HANDOFF.json"
+}

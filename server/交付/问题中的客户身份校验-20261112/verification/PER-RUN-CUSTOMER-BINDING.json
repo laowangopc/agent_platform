@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS_PER_RUN_CUSTOMER_BINDING_AUDIT\", \"records\": [{\"runId\": \"b3716530-6249-4878-b5b2-f49a550f3c2a\", \"customerContext\": {\"authorizationBasis\": \"SERVER_SCOPE_VERIFIED\", \"customerId\": \"P3401000002\", \"explicitInThisQuestion\": true, \"source\": \"QUESTION_EXPLICIT_ID\"}, \"requestDigest\": \"f2e6443c597ab424548f7f4add96a1605b6ba3ae5c1ceed18a244f3cf947c9f9\"}, {\"runId\": \"883e1de5-f625-4826-b32b-d0227c0c242e\", \"customerContext\": {\"authorizationBasis\": \"SERVER_SCOPE_VERIFIED\", \"customerId\": \"P3401000002\", \"explicitInThisQuestion\": false, \"source\": \"PRIOR_CONFIRMED_QUESTION\"}, \"requestDigest\": \"b9229853acc6e8b58048a846eaae1ea47da9268855ae2aaffaa346d1c11a7b87\"}]}\n",
+  "stderr": ""
+}

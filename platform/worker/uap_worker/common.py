@@ -85,7 +85,7 @@ def redact(value: Any) -> Any:
     """Never persist connector secrets in evidence or return them as business facts."""
     if isinstance(value, dict):
         return {k: "[REDACTED]" if str(k).casefold() in _PRIVATE_FIELDS.get() or _SECRET_KEY.search(str(k)) and not
-                (k in _TOKEN_COUNT_KEYS and isinstance(v, (int, float)) and not isinstance(v, bool))
+                ((k in _TOKEN_COUNT_KEYS and isinstance(v, (int, float)) and not isinstance(v, bool)) or (k in {"authorizationRevision", "authorization_revision"} and isinstance(v,str) and re.fullmatch(r"[a-f0-9]{64}",v)))
                 else redact(v) for k, v in value.items()}
     if isinstance(value, list):
         return [redact(v) for v in value]

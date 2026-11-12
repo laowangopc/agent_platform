@@ -1,0 +1,1890 @@
+{
+  "schemaVersion": "uap-github-resource-catalog/v1",
+  "observedAt": "2026-11-05T15:19:53.576870+08:00",
+  "repositories": [
+    {
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "category": "claude-official",
+      "priority": "P0",
+      "description": "Public repository for Agent Skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+      "stars": 187508,
+      "pushedAt": "2026-10-28T19:20:39Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.047264+08:00",
+      "licenseMetadata": null,
+      "licenseEvidenceStatus": "FILE_LEVEL_MIXED",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 48,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-anthropic-frontend-design",
+        "gh-anthropic-theme-factory",
+        "gh-anthropic-canvas-design",
+        "gh-anthropic-webapp-testing",
+        "gh-anthropic-web-artifacts-builder",
+        "gh-anthropic-mcp-builder",
+        "gh-theme-arctic-frost",
+        "gh-theme-botanical-garden",
+        "gh-theme-desert-rose",
+        "gh-theme-forest-canopy",
+        "gh-theme-golden-hour",
+        "gh-theme-midnight-galaxy",
+        "gh-theme-modern-minimalist",
+        "gh-theme-ocean-depths",
+        "gh-theme-sunset-boulevard",
+        "gh-theme-tech-innovation",
+        "gh-web-ocean-depths",
+        "gh-web-forest-canopy",
+        "gh-web-modern-minimalist",
+        "gh-web-tech-innovation"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\anthropics__skills\\record.json"
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "category": "claude-official",
+      "priority": "P1",
+      "description": "Official, Anthropic-managed directory of high quality Claude Code Plugins.",
+      "commit": "fa4eb54397ee2faccb6940512a19c017cb1337f3",
+      "stars": 46162,
+      "pushedAt": "2026-11-05T00:55:23Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.049135+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\anthropics__claude-plugins-official\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/anthropics/claude-plugins-official/blob/fa4eb54397ee2faccb6940512a19c017cb1337f3/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "Root Apache-2.0; external plugins still require per-plugin review",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "agentskills/agentskills",
+      "url": "https://github.com/agentskills/agentskills",
+      "category": "skill-standard",
+      "priority": "P0",
+      "description": "Specification and documentation for Agent Skills",
+      "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "stars": 26953,
+      "pushedAt": "2026-11-04T19:47:27Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.051144+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\agentskills__agentskills\\selected\\LICENSE",
+          "gitBlob": "a20f4476df158a57a68409015ea607c738856f57",
+          "sha256": "993da3f8d330d69108e521636555f7783ef81d46b904394c59ec5ff651331fe5",
+          "bytes": 11344,
+          "url": "https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 3,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\agentskills__agentskills\\record.json"
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "category": "design-skill",
+      "priority": "P0",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "commit": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
+      "stars": 103119,
+      "pushedAt": "2026-11-05T05:59:01Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.051144+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\pbakaus__impeccable\\selected\\LICENSE",
+          "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+          "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+          "bytes": 10766,
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/LICENSE",
+          "role": "license"
+        },
+        {
+          "repositoryPath": "NOTICE.md",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\pbakaus__impeccable\\selected\\NOTICE.md",
+          "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0",
+          "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+          "bytes": 503,
+          "url": "https://github.com/pbakaus/impeccable/blob/c8891a9ae865d6ee311836ae5199bfce0fe115b1/NOTICE.md",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 41,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-impeccable-audit",
+        "gh-impeccable-critique",
+        "gh-impeccable-polish",
+        "gh-impeccable-typeset",
+        "gh-impeccable-layout",
+        "gh-impeccable-colorize",
+        "gh-impeccable-animate",
+        "gh-impeccable-harden",
+        "gh-impeccable-onboard",
+        "gh-impeccable-adapt",
+        "gh-impeccable-craft-floor"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\pbakaus__impeccable\\record.json"
+    },
+    {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "category": "design-skill",
+      "priority": "P0",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "commit": "ccce51cba388476d4f403091ddb91636d5cd9fed",
+      "stars": 145357,
+      "pushedAt": "2026-11-04T13:06:04Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.052495+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\nextlevelbuilder__ui-ux-pro-max-skill\\selected\\LICENSE",
+          "gitBlob": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+          "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+          "bytes": 1075,
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/ccce51cba388476d4f403091ddb91636d5cd9fed/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 40,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-uiux-design-selection"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\nextlevelbuilder__ui-ux-pro-max-skill\\record.json"
+    },
+    {
+      "repository": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "category": "engineering-skill",
+      "priority": "P0",
+      "description": "Vercel's official collection of agent skills",
+      "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "stars": 33559,
+      "pushedAt": "2026-10-28T19:17:28Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:35.052495+08:00",
+      "licenseMetadata": null,
+      "licenseEvidenceStatus": "FILE_DECLARATIONS_ONLY",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 10,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\vercel-labs__agent-skills\\record.json"
+    },
+    {
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "category": "engineering-skill",
+      "priority": "P1",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "stars": 312585,
+      "pushedAt": "2026-11-03T23:24:58Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:39.637264+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\obra__superpowers\\selected\\LICENSE",
+          "gitBlob": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+          "bytes": 1070,
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 17,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\obra__superpowers\\record.json"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "category": "design-skill",
+      "priority": "P1",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b",
+      "stars": 110199,
+      "pushedAt": "2026-11-05T01:12:12Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:40.045598+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\Leonxlnx__taste-skill\\selected\\LICENSE",
+          "gitBlob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b",
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+          "bytes": 1065,
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 3,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-taste-interface-design"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\Leonxlnx__taste-skill\\record.json"
+    },
+    {
+      "repository": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md",
+      "category": "design-knowledge",
+      "priority": "P1",
+      "description": "A format specification for describing a visual identity to coding agents. DESIGN.md gives agents a persistent, structured understanding of a design system.",
+      "commit": "6e5da5382f41edbba9d73b2c62f33f32e9971f15",
+      "stars": 28730,
+      "pushedAt": "2026-11-03T05:53:22Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:40.666640+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\google-labs-code__design.md\\selected\\LICENSE",
+          "gitBlob": "15e431c225cf463f87a61f4e2a76dfb09e2bf849",
+          "sha256": "1bdd03995456d191707e379eb06ceac20cf30d520bec90c97c2b6d220906c66e",
+          "bytes": 11360,
+          "url": "https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 4,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\google-labs-code__design.md\\record.json"
+    },
+    {
+      "repository": "nexu-io/open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "category": "design-workflow",
+      "priority": "P1",
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+      "commit": "f697a2e421214b48ff499736fe970e3f279e8506",
+      "stars": 105997,
+      "pushedAt": "2026-11-05T06:50:42Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:41.226536+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\nexu-io__open-design\\html-extract\\LICENSE",
+          "url": "https://github.com/nexu-io/open-design/blob/f697a2e421214b48ff499736fe970e3f279e8506/LICENSE",
+          "sha256": "9d95806a26532623360eb84bb17d298f394b55ef73fb4c0796d99b4319b2b0da",
+          "bytes": 11296,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "27f8dd6d5b2ac15c321d90ea55aee3ae963d4d694db75d2b4a5f9b5d82202b7f",
+          "observedAt": "2026-11-05T15:14:57.683583+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\nexu-io__open-design\\record.json"
+    },
+    {
+      "repository": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "category": "design-system",
+      "priority": "P0",
+      "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+      "commit": "8a3536678a528cc012b9e62484290e79d0be410f",
+      "stars": 127389,
+      "pushedAt": "2026-11-05T06:35:38Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:41.431061+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE.md",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\shadcn-ui__ui\\selected\\LICENSE.md",
+          "gitBlob": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+          "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+          "bytes": 1063,
+          "url": "https://github.com/shadcn-ui/ui/blob/8a3536678a528cc012b9e62484290e79d0be410f/LICENSE.md",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 3,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-shadcn-slate"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\shadcn-ui__ui\\record.json"
+    },
+    {
+      "repository": "radix-ui/themes",
+      "url": "https://github.com/radix-ui/themes",
+      "category": "design-system",
+      "priority": "P0",
+      "description": "Radix Themes is an open-source component library optimized for fast development, easy maintenance, and accessibility. Maintained by @workos.",
+      "commit": "1faff10ac26ae17f09944d418c6949b93fc6b566",
+      "stars": 8815,
+      "pushedAt": "2026-04-11T18:39:15Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:42.977267+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__themes\\html-extract\\LICENSE",
+          "url": "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/LICENSE",
+          "sha256": "89e4ae7d91c640c6e8a3ca90ba578d799eb2491b766ed65e0725ba36499d56ba",
+          "bytes": 1063,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "b6bdcd1c5e78321a514721db958e8fe09a77a269884cb56902c631fdf79cff62",
+          "observedAt": "2026-11-05T15:14:58.237937+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__themes\\record.json"
+    },
+    {
+      "repository": "radix-ui/colors",
+      "url": "https://github.com/radix-ui/colors",
+      "category": "design-tokens",
+      "priority": "P0",
+      "description": "A gorgeous, accessible color system.",
+      "commit": "dbdb85470547c7d34b9001f48fddb08ded335979",
+      "stars": 1731,
+      "pushedAt": "2025-12-17T20:46:00Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:44.622855+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__colors\\selected\\LICENSE",
+          "gitBlob": "442ef3f1d10a50c7997e083c20c345be191a8384",
+          "sha256": "d981bc30e0d78b9ffc8f279fcaa274ea0444ff51d983548a609397d5c8a42dc2",
+          "bytes": 1102,
+          "url": "https://github.com/radix-ui/colors/blob/dbdb85470547c7d34b9001f48fddb08ded335979/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 5,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-radix-blue",
+        "gh-radix-jade"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__colors\\record.json"
+    },
+    {
+      "repository": "radix-ui/primitives",
+      "url": "https://github.com/radix-ui/primitives",
+      "category": "design-components",
+      "priority": "P1",
+      "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+      "commit": "eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "stars": 19470,
+      "pushedAt": "2026-10-14T21:52:47Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:46.245996+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__primitives\\html-extract\\LICENSE",
+          "url": "https://github.com/radix-ui/primitives/blob/eb3a2b7091293e27df8f9ba906632d8daa3d81a3/LICENSE",
+          "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+          "bytes": 1063,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "035e0a2d737a12600f3ee8a34fa8fd9e345c2124b5d4d44ae278357e5d1eb052",
+          "observedAt": "2026-11-05T15:14:55.223930+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\radix-ui__primitives\\record.json"
+    },
+    {
+      "repository": "ant-design/ant-design",
+      "url": "https://github.com/ant-design/ant-design",
+      "category": "design-system",
+      "priority": "P0",
+      "description": "An enterprise-class UI design language and React UI library",
+      "commit": "bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01",
+      "stars": 100082,
+      "pushedAt": "2026-11-05T05:25:09Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:46.593853+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\ant-design__ant-design\\selected\\LICENSE",
+          "gitBlob": "9b563deb0073e49fbbba1067fb2cbdd5ad3453a4",
+          "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458",
+          "bytes": 1099,
+          "url": "https://github.com/ant-design/ant-design/blob/bf317a2426fa5a8465bb54f6d0f6e7825dcf0d01/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 5,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-ant-enterprise"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\ant-design__ant-design\\record.json"
+    },
+    {
+      "repository": "microsoft/fluentui",
+      "url": "https://github.com/microsoft/fluentui",
+      "category": "design-system",
+      "priority": "P1",
+      "description": "Fluent UI web represents a collection of utilities, React components, and web components for building web applications.",
+      "commit": "8830c10bfb2f4c1bdd540287b09713b9679cd1ad",
+      "stars": 20390,
+      "pushedAt": "2026-11-05T04:19:57Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:46.880189+08:00",
+      "licenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\microsoft__fluentui\\selected\\LICENSE",
+          "gitBlob": "f097324d1b1f16528ae8c3ad32c4702c0d793ee1",
+          "sha256": "1434c6b2a8417d41e4db20ff3b772888e66a0069e20d928f83fa1390f44758c7",
+          "bytes": 1212,
+          "url": "https://github.com/microsoft/fluentui/blob/8830c10bfb2f4c1bdd540287b09713b9679cd1ad/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\microsoft__fluentui\\record.json"
+    },
+    {
+      "repository": "carbon-design-system/carbon",
+      "url": "https://github.com/carbon-design-system/carbon",
+      "category": "design-system",
+      "priority": "P1",
+      "description": "A design system built by IBM",
+      "commit": "593de4deda2d96f47f71cdfc9b30d07bd1302304",
+      "stars": 9603,
+      "pushedAt": "2026-11-05T04:01:53Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:47.099149+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\carbon-design-system__carbon\\html-extract\\LICENSE",
+          "url": "https://github.com/carbon-design-system/carbon/blob/593de4deda2d96f47f71cdfc9b30d07bd1302304/LICENSE",
+          "sha256": "037b3e9eaff51477b270e9082f54b99175e4dd893548654f00995045b68294b8",
+          "bytes": 11339,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "e18ce7b169709753ecded5b60e59d2f6fbe6abf7cbe91c41632af0e0a6f2ed0a",
+          "observedAt": "2026-11-05T15:15:06.511030+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\carbon-design-system__carbon\\record.json"
+    },
+    {
+      "repository": "adobe/react-spectrum",
+      "url": "https://github.com/adobe/react-spectrum",
+      "category": "design-system",
+      "priority": "P1",
+      "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+      "commit": "36f3adde26ccd12f3cc18c9d0293ece0f10e94c7",
+      "stars": 16011,
+      "pushedAt": "2026-11-05T04:59:23Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:57:48.593722+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\adobe__react-spectrum\\html-extract\\LICENSE",
+          "url": "https://github.com/adobe/react-spectrum/blob/36f3adde26ccd12f3cc18c9d0293ece0f10e94c7/LICENSE",
+          "sha256": "7dfe6526888bac51759c99f9a51262ba2711a8c12a067f2181609dd9a4066b84",
+          "bytes": 11335,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "ea0830b002c74bd6b7089bdf021d6c379621a2bbec50189ff39b3d2993783837",
+          "observedAt": "2026-11-05T15:15:12.614956+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\adobe__react-spectrum\\record.json"
+    },
+    {
+      "repository": "mantinedev/mantine",
+      "url": "https://github.com/mantinedev/mantine",
+      "category": "design-system",
+      "priority": "P1",
+      "description": "A fully featured React components library",
+      "commit": "82fb128c43f9927c1370a2732cd5aa9e6663ca11",
+      "stars": 31909,
+      "pushedAt": "2026-11-04T14:39:05Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:07.343736+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\mantinedev__mantine\\html-extract\\LICENSE",
+          "url": "https://github.com/mantinedev/mantine/blob/82fb128c43f9927c1370a2732cd5aa9e6663ca11/LICENSE",
+          "sha256": "61c765e625bc25d55143f14de7554685c52f21d9e671d3d204304691a163d06a",
+          "bytes": 1073,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "2957891ecb9a525800a3cc3065fa8a7bd85639b697868529af77a4a33f9ae42a",
+          "observedAt": "2026-11-05T15:15:01.511692+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\mantinedev__mantine\\record.json"
+    },
+    {
+      "repository": "chakra-ui/chakra-ui",
+      "url": "https://github.com/chakra-ui/chakra-ui",
+      "category": "design-system",
+      "priority": "P1",
+      "description": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+      "commit": "3eda54cae8d4a08b557917a233d1af3728e8d4b4",
+      "stars": 40712,
+      "pushedAt": "2026-11-05T06:43:54Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:11.733830+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\chakra-ui__chakra-ui\\html-extract\\LICENSE",
+          "url": "https://github.com/chakra-ui/chakra-ui/blob/3eda54cae8d4a08b557917a233d1af3728e8d4b4/LICENSE",
+          "sha256": "9763e8439364e3663d1c41ac4c2a2bb44af407e3f28d9a079919d7a574d868f8",
+          "bytes": 1076,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "fd6230cc99c71176346ebb98733e5453ef7ead407efc99a07487af68bfc3012b",
+          "observedAt": "2026-11-05T15:15:08.060779+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\chakra-ui__chakra-ui\\record.json"
+    },
+    {
+      "repository": "argyleink/open-props",
+      "url": "https://github.com/argyleink/open-props",
+      "category": "design-tokens",
+      "priority": "P0",
+      "description": "CSS custom properties to help accelerate adaptive and consistent design.",
+      "commit": "f39ab7c377a0e047f930982e3611bbc95254a260",
+      "stars": 5564,
+      "pushedAt": "2026-10-11T23:53:54Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:17.222218+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\argyleink__open-props\\selected\\LICENSE",
+          "gitBlob": "57d11b0b2fc037dad25eff6ac4674f6871e4f973",
+          "sha256": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e",
+          "bytes": 1068,
+          "url": "https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTED_IN_LOCAL_PACK",
+      "assetIds": [
+        "gh-openprops-indigo"
+      ],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\argyleink__open-props\\record.json"
+    },
+    {
+      "repository": "tabler/tabler",
+      "url": "https://github.com/tabler/tabler",
+      "category": "html-template",
+      "priority": "P0",
+      "description": "Free and open source admin dashboard UI kit built on Bootstrap: 100+ pages, 6,000+ icons, dark mode, RTL.",
+      "commit": "096491dea4886f78891c2e29310351d5aee6c460",
+      "stars": 42003,
+      "pushedAt": "2026-10-29T21:40:49Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:17.934321+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\tabler__tabler\\selected\\LICENSE",
+          "gitBlob": "aa69649cde83c2d6517ec2498a9c10f5bb3bf54c",
+          "sha256": "4f88a82d13be3c5c63a12c5631eae914aa4381b6dc17641bf1ab85f3f8f6c8a5",
+          "bytes": 1090,
+          "url": "https://github.com/tabler/tabler/blob/096491dea4886f78891c2e29310351d5aee6c460/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 3,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\tabler__tabler\\record.json"
+    },
+    {
+      "repository": "themesberg/flowbite",
+      "url": "https://github.com/themesberg/flowbite",
+      "category": "html-template",
+      "priority": "P1",
+      "description": "Open-source UI component library and front-end development framework based on Tailwind CSS",
+      "commit": "232ebdb33a9e37b31b293b9988d89b862ee121e5",
+      "stars": 9378,
+      "pushedAt": "2026-06-27T08:36:12Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:19.391676+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\themesberg__flowbite\\record.json",
+      "licenseReview": {
+        "path": "LICENSE.md",
+        "spdx": "MIT",
+        "url": "https://github.com/themesberg/flowbite/blob/232ebdb33a9e37b31b293b9988d89b862ee121e5/LICENSE.md",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "MIT core; commercial Pro assets outside this license scope",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "slidevjs/slidev",
+      "url": "https://github.com/slidevjs/slidev",
+      "category": "presentation-tool",
+      "priority": "P1",
+      "description": "Presentation Slides for Developers",
+      "commit": "437f139ccd4c8482a193b217922e7800a5b3baec",
+      "stars": 49367,
+      "pushedAt": "2026-11-05T06:29:21Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:22.599385+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\slidevjs__slidev\\html-extract\\LICENSE",
+          "url": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/LICENSE",
+          "sha256": "42ccc89fea49360da73708efaad553c018a4959baa1d7e51e4ff7b721e31b1a2",
+          "bytes": 1075,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "a51c1244b4642ae1c2b2649245c8b5eb1dc5cd307e7153ff34b7e7762ac7b57a",
+          "observedAt": "2026-11-05T15:15:14.855094+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\slidevjs__slidev\\record.json"
+    },
+    {
+      "repository": "marp-team/marp-core",
+      "url": "https://github.com/marp-team/marp-core",
+      "category": "presentation-tool",
+      "priority": "P1",
+      "description": "The core of Marp converter",
+      "commit": "01ef3a4ef0888403097e2c8f7988ea71c460cf97",
+      "stars": 1164,
+      "pushedAt": "2026-10-20T17:51:15Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:23.304527+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\marp-team__marp-core\\selected\\LICENSE",
+          "gitBlob": "8bc6c35b4aabc3dd55933bfce63165a926d073a9",
+          "sha256": "f2b31d0b3aa8ec75832e76b5deb842d8889f7121e9419414b4e32ab37327e64b",
+          "bytes": 1087,
+          "url": "https://github.com/marp-team/marp-core/blob/01ef3a4ef0888403097e2c8f7988ea71c460cf97/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\marp-team__marp-core\\record.json"
+    },
+    {
+      "repository": "gitbrent/PptxGenJS",
+      "url": "https://github.com/gitbrent/PptxGenJS",
+      "category": "office-tool",
+      "priority": "P0",
+      "description": "Build PowerPoint presentations with JavaScript. Works with Node, React, web browsers, and more.",
+      "commit": "3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+      "stars": 6352,
+      "pushedAt": "2025-11-28T20:17:14Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:30.895274+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\gitbrent__PptxGenJS\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "MIT",
+        "url": "https://github.com/gitbrent/PptxGenJS/blob/3c9ec1b687c174952166f6a34b5e87ebf69fa469/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "MIT license in pinned source",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "exceljs/exceljs",
+      "url": "https://github.com/exceljs/exceljs",
+      "category": "office-tool",
+      "priority": "P0",
+      "description": "Excel Workbook Manager",
+      "commit": "5bed18b45e824f409b08456b59b87430ded023ab",
+      "stars": 15511,
+      "pushedAt": "2025-01-21T16:00:46Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:31.384075+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\exceljs__exceljs\\selected\\LICENSE",
+          "gitBlob": "f7a22414387391ad697b9e556be503e39cbf16b0",
+          "sha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0",
+          "bytes": 1084,
+          "url": "https://github.com/exceljs/exceljs/blob/5bed18b45e824f409b08456b59b87430ded023ab/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\exceljs__exceljs\\record.json"
+    },
+    {
+      "repository": "python-openxml/python-docx",
+      "url": "https://github.com/python-openxml/python-docx",
+      "category": "office-tool",
+      "priority": "P1",
+      "description": "Create and modify Word documents with Python",
+      "commit": "e45454602b53e8e572b179ccf1c91093ec9f4ed7",
+      "stars": 5758,
+      "pushedAt": "2026-08-01T14:59:42Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:31.424308+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\python-openxml__python-docx\\html-extract\\LICENSE",
+          "url": "https://github.com/python-openxml/python-docx/blob/e45454602b53e8e572b179ccf1c91093ec9f4ed7/LICENSE",
+          "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132",
+          "bytes": 1104,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "d9574cd5d146c108a85f94f6a1a077cff0a5741a9350b140dd007c24c0203749",
+          "observedAt": "2026-11-05T15:15:18.539330+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\python-openxml__python-docx\\record.json"
+    },
+    {
+      "repository": "scanny/python-pptx",
+      "url": "https://github.com/scanny/python-pptx",
+      "category": "office-tool",
+      "priority": "P1",
+      "description": "Create Open XML PowerPoint documents in Python",
+      "commit": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+      "stars": 3581,
+      "pushedAt": "2024-08-07T17:36:44Z",
+      "archived": false,
+      "observedAt": "2026-11-05T15:03:02.240146+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\scanny__python-pptx\\html-extract\\LICENSE",
+          "url": "https://github.com/scanny/python-pptx/blob/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/LICENSE",
+          "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132",
+          "bytes": 1104,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "d89c2838f54d021378a927138a34482e4837ecd0110e51780b950207693f480b",
+          "observedAt": "2026-11-05T15:15:26.917768+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\scanny__python-pptx\\record.json"
+    },
+    {
+      "repository": "lucide-icons/lucide",
+      "url": "https://github.com/lucide-icons/lucide",
+      "category": "icon-library",
+      "priority": "P0",
+      "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
+      "commit": "1c93e0a4762b39bdcce48ba1f07a20bb45f1da59",
+      "stars": 25579,
+      "pushedAt": "2026-11-05T06:49:45Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:32.343191+08:00",
+      "licenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\lucide-icons__lucide\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "ISC AND MIT",
+        "url": "https://github.com/lucide-icons/lucide/blob/1c93e0a4762b39bdcce48ba1f07a20bb45f1da59/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "Lucide ISC; identified Feather-derived icons MIT; preserve both notices",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "apache/echarts",
+      "url": "https://github.com/apache/echarts",
+      "category": "chart-library",
+      "priority": "P0",
+      "description": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+      "commit": "34f4d927eafe251f26f63afd3aeefa30f2feba30",
+      "stars": 67681,
+      "pushedAt": "2026-10-13T09:27:20Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:34.988228+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\apache__echarts\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/apache/echarts/blob/34f4d927eafe251f26f63afd3aeefa30f2feba30/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "Apache-2.0 plus third-party licenses in repository distribution",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "chartjs/Chart.js",
+      "url": "https://github.com/chartjs/Chart.js",
+      "category": "chart-library",
+      "priority": "P1",
+      "description": "Simple HTML5 Charts using the <canvas> tag",
+      "commit": "71d44219e79e3ac41e6f9dc907022eebf574868d",
+      "stars": 67779,
+      "pushedAt": "2026-10-23T11:47:55Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:36.428387+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE.md",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\chartjs__Chart.js\\selected\\LICENSE.md",
+          "gitBlob": "f216610fd7edadc57a11668b3ca5b7a400e5b96e",
+          "sha256": "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce",
+          "bytes": 1093,
+          "url": "https://github.com/chartjs/Chart.js/blob/71d44219e79e3ac41e6f9dc907022eebf574868d/LICENSE.md",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\chartjs__Chart.js\\record.json"
+    },
+    {
+      "repository": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "category": "motion-library",
+      "priority": "P1",
+      "description": "A modern animation library for React and JavaScript",
+      "commit": "3a1eeca4692d5a01db86f70f6647af60816ec846",
+      "stars": 34917,
+      "pushedAt": "2026-11-05T06:06:03Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:36.558454+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE.md",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\motiondivision__motion\\html-extract\\LICENSE.md",
+          "url": "https://github.com/motiondivision/motion/blob/3a1eeca4692d5a01db86f70f6647af60816ec846/LICENSE.md",
+          "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
+          "bytes": 1100,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "087f9548994a04914e224b87fdc0694b43837d9c71f6ae415c35f6fa3709f6a0",
+          "observedAt": "2026-11-05T15:15:39.853610+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\motiondivision__motion\\record.json"
+    },
+    {
+      "repository": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "category": "connector",
+      "priority": "P0",
+      "description": "Model Context Protocol Reference Servers",
+      "commit": "36380287ed3b15d115b55f546617d723072b1296",
+      "stars": 91803,
+      "pushedAt": "2026-11-05T06:26:00Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:38.993259+08:00",
+      "licenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__servers\\html-extract\\LICENSE",
+          "url": "https://github.com/modelcontextprotocol/servers/blob/36380287ed3b15d115b55f546617d723072b1296/LICENSE",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
+          "bytes": 12227,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "f879535a8689396bb9527a368fc0d2f8da37b2c69aba227badaf11013c0859d7",
+          "observedAt": "2026-11-05T15:15:46.540957+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__servers\\record.json"
+    },
+    {
+      "repository": "modelcontextprotocol/registry",
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "category": "connector",
+      "priority": "P1",
+      "description": "A community driven registry service for Model Context Protocol (MCP) servers.",
+      "commit": "a48b6a733e808366d5e1fda65ab5fbfb5478e9fd",
+      "stars": 7438,
+      "pushedAt": "2026-11-05T00:40:03Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:42.572096+08:00",
+      "licenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__registry\\selected\\LICENSE",
+          "gitBlob": "4a93985763241755401a10678395303de4e720ba",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
+          "bytes": 12227,
+          "url": "https://github.com/modelcontextprotocol/registry/blob/a48b6a733e808366d5e1fda65ab5fbfb5478e9fd/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 6,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__registry\\record.json"
+    },
+    {
+      "repository": "modelcontextprotocol/python-sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "category": "connector-sdk",
+      "priority": "P1",
+      "description": "The official Python SDK for Model Context Protocol servers and clients",
+      "commit": "af4c6f4db2cd207f44374cd324a12cfbee8d2da6",
+      "stars": 24766,
+      "pushedAt": "2026-11-03T13:33:25Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:43.221295+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__python-sdk\\html-extract\\LICENSE",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/blob/af4c6f4db2cd207f44374cd324a12cfbee8d2da6/LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+          "bytes": 1071,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "38c290abe622431f6e07a7303f72761e394713bdbcae0106ca8667e3a4f489e5",
+          "observedAt": "2026-11-05T15:15:45.413746+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__python-sdk\\record.json"
+    },
+    {
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "category": "connector-sdk",
+      "priority": "P1",
+      "description": "The official TypeScript SDK for Model Context Protocol servers and clients",
+      "commit": "1e608caeb5130b2ad0fa067c84b26a038c1c6e36",
+      "stars": 13708,
+      "pushedAt": "2026-10-31T10:56:10Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:46.130800+08:00",
+      "licenseMetadata": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__typescript-sdk\\html-extract\\LICENSE",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/1e608caeb5130b2ad0fa067c84b26a038c1c6e36/LICENSE",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
+          "bytes": 12227,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "72deaefae847bff68b58d14a63a985edb0603abcf1c1f807707f44e6b72a8f0b",
+          "observedAt": "2026-11-05T15:15:53.511475+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\modelcontextprotocol__typescript-sdk\\record.json"
+    },
+    {
+      "repository": "github/github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server",
+      "category": "connector",
+      "priority": "P1",
+      "description": "GitHub's official MCP Server",
+      "commit": "99d6d6503a7b2a133e2f8a595d6d0ba24b4086d3",
+      "stars": 34239,
+      "pushedAt": "2026-11-05T05:52:22Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:47.322785+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\github__github-mcp-server\\selected\\LICENSE",
+          "gitBlob": "9a9cc50d37ea399f7ccc2f14b6c6d4cc4de02efc",
+          "sha256": "9e48ecfa18e2b15169746a3c97beda4d1d6c6796097038498ca434ca7e0ccd44",
+          "bytes": 1063,
+          "url": "https://github.com/github/github-mcp-server/blob/99d6d6503a7b2a133e2f8a595d6d0ba24b4086d3/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\github__github-mcp-server\\record.json"
+    },
+    {
+      "repository": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "category": "connector",
+      "priority": "P1",
+      "description": "Context7 Platform -- Up-to-date docs for AI agents",
+      "commit": "1496b428efb35acb7bd6a1da98e50fd1d3dccdcc",
+      "stars": 64213,
+      "pushedAt": "2026-11-04T17:51:22Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:47.432269+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\upstash__context7\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "MIT",
+        "url": "https://github.com/upstash/context7/blob/1496b428efb35acb7bd6a1da98e50fd1d3dccdcc/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "MIT license in pinned source; hosted service access is separate",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "category": "browser-tool",
+      "priority": "P1",
+      "description": "Playwright MCP server",
+      "commit": "50b004fb3d3ee17f9710f067ed1b6d59fd16e4a1",
+      "stars": 39192,
+      "pushedAt": "2026-11-04T19:07:47Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:48.097489+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "REMOTE_TEXT_VERIFIED_LOCAL_COPY_PENDING",
+      "rootLicenseEvidence": [],
+      "sourceEvidenceFiles": 0,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE_SOURCE_FILES_PENDING",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\microsoft__playwright-mcp\\record.json",
+      "licenseReview": {
+        "path": "LICENSE",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/microsoft/playwright-mcp/blob/50b004fb3d3ee17f9710f067ed1b6d59fd16e4a1/LICENSE",
+        "method": "Primary GitHub pinned source read with web tool; local original byte download not completed",
+        "note": "Apache-2.0 license in pinned source",
+        "localOriginalBytes": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "url": "https://github.com/run-llama/llama_index",
+      "category": "knowledge-runtime",
+      "priority": "P1",
+      "description": "LlamaIndex is the document processing platform for AI",
+      "commit": "444fdf0684707de62ebb447d658dba137dd9cb99",
+      "stars": 52814,
+      "pushedAt": "2026-11-03T22:27:50Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:49.312483+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\run-llama__llama_index\\html-extract\\LICENSE",
+          "url": "https://github.com/run-llama/llama_index/blob/444fdf0684707de62ebb447d658dba137dd9cb99/LICENSE",
+          "sha256": "24f40b5190fdacabc24ddbb5f76364d15e4f030925220ea300d8a2dd4993c8cb",
+          "bytes": 1065,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "2ed3aabbd1bcc9c493f159323ac707b3ee4d21c41491ddeee3144884d11d9030",
+          "observedAt": "2026-11-05T15:16:00.717571+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\run-llama__llama_index\\record.json"
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "category": "knowledge-runtime",
+      "priority": "P1",
+      "description": "The agent engineering platform.",
+      "commit": "b4aa7e7d00c452251720ce30b8bc2c41ca44e1f5",
+      "stars": 149051,
+      "pushedAt": "2026-11-05T04:38:41Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:51.114243+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\langchain-ai__langchain\\html-extract\\LICENSE",
+          "url": "https://github.com/langchain-ai/langchain/blob/b4aa7e7d00c452251720ce30b8bc2c41ca44e1f5/LICENSE",
+          "sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478",
+          "bytes": 1067,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "12ec68d32d4cb58ee64792618216bd6c6a20c0d6dd1473e01fe3725aed2fb4a3",
+          "observedAt": "2026-11-05T15:15:55.832492+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\langchain-ai__langchain\\record.json"
+    },
+    {
+      "repository": "microsoft/graphrag",
+      "url": "https://github.com/microsoft/graphrag",
+      "category": "knowledge-runtime",
+      "priority": "P1",
+      "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+      "commit": "34b2b67ae4601ad0b47bcd179fbe3f2a23aa0857",
+      "stars": 36563,
+      "pushedAt": "2026-11-02T07:24:01Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:51.407557+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\microsoft__graphrag\\selected\\LICENSE",
+          "gitBlob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141,
+          "url": "https://github.com/microsoft/graphrag/blob/34b2b67ae4601ad0b47bcd179fbe3f2a23aa0857/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\microsoft__graphrag\\record.json"
+    },
+    {
+      "repository": "RDFLib/rdflib",
+      "url": "https://github.com/RDFLib/rdflib",
+      "category": "ontology-tool",
+      "priority": "P0",
+      "description": "RDFLib is a Python library for working with RDF, a simple yet powerful language for representing information.",
+      "commit": "114dd59d48fc75aea7fcb3276bd0f13e4f3103b4",
+      "stars": 2547,
+      "pushedAt": "2026-11-04T05:45:57Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:52.253305+08:00",
+      "licenseMetadata": {
+        "key": "bsd-3-clause",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+        "spdx_id": "BSD-3-Clause",
+        "url": "https://api.github.com/licenses/bsd-3-clause",
+        "node_id": "MDc6TGljZW5zZTU="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\RDFLib__rdflib\\html-extract\\LICENSE",
+          "url": "https://github.com/RDFLib/rdflib/blob/114dd59d48fc75aea7fcb3276bd0f13e4f3103b4/LICENSE",
+          "sha256": "53a705e51bfd199e8c97d0442376cb4bbd4ffcf13ba4f2c4c2794211400e4012",
+          "bytes": 1524,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "09de261c0a006b3475f150d748dd9ed248e064f43c014031c099813e57f40d28",
+          "observedAt": "2026-11-05T15:15:59.968569+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\RDFLib__rdflib\\record.json"
+    },
+    {
+      "repository": "RDFLib/pySHACL",
+      "url": "https://github.com/RDFLib/pySHACL",
+      "category": "ontology-tool",
+      "priority": "P0",
+      "description": "A Python validator for SHACL",
+      "commit": "df57bd4390bd397811d7c2d3b7cf0e49cd21c189",
+      "stars": 368,
+      "pushedAt": "2026-10-28T22:07:57Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:53.752185+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE.txt",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\RDFLib__pySHACL\\html-extract\\LICENSE.txt",
+          "url": "https://github.com/RDFLib/pySHACL/blob/df57bd4390bd397811d7c2d3b7cf0e49cd21c189/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "e5fd3cea7c99c4d1c1f65e78411b579d36a4771b49a6e02c7bdca7d770c3932b",
+          "observedAt": "2026-11-05T15:16:24.756940+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\RDFLib__pySHACL\\record.json"
+    },
+    {
+      "repository": "linkml/linkml",
+      "url": "https://github.com/linkml/linkml",
+      "category": "ontology-tool",
+      "priority": "P1",
+      "description": "Linked Open Data Modeling Language",
+      "commit": "fd958677939118052f221df0468ae45dacbfecc0",
+      "stars": 687,
+      "pushedAt": "2026-11-04T18:16:28Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:55.546533+08:00",
+      "licenseMetadata": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\linkml__linkml\\selected\\LICENSE",
+          "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357,
+          "url": "https://github.com/linkml/linkml/blob/fd958677939118052f221df0468ae45dacbfecc0/LICENSE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 27,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "ADAPTER_CANDIDATE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\linkml__linkml\\record.json"
+    },
+    {
+      "repository": "bergside/awesome-design-skills",
+      "url": "https://github.com/bergside/awesome-design-skills",
+      "category": "discovery-only",
+      "priority": "P2",
+      "description": "List of 67 awesome DESIGN.md and SKILL.md design skill files for agentic tools like Claude Design, Google Stitch, Codex, Cursor, and other AI tools",
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "stars": 3509,
+      "pushedAt": "2026-06-28T10:05:22Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:56.260961+08:00",
+      "licenseMetadata": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "LICENSE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\bergside__awesome-design-skills\\html-extract\\LICENSE",
+          "url": "https://github.com/bergside/awesome-design-skills/blob/f631a09b4fcc0166f2e2c1a8c81906ef680c57e8/LICENSE",
+          "sha256": "56e2dc0100744b958d87e5fc790f4e5ed2b5f483d6f2cbade4b6f7a0f5a03862",
+          "bytes": 1065,
+          "role": "license",
+          "transport": "pinned-github-html-rawLines",
+          "byteIdentity": "EXTRACTED_TEXT_NOT_ORIGINAL_GIT_BLOB",
+          "pageSha256": "c99a787202bc4da850267d6f3cb5861eeb371ec05675e6d26d48971c70443f2f",
+          "observedAt": "2026-11-05T15:16:15.937327+08:00"
+        }
+      ],
+      "sourceEvidenceFiles": 1,
+      "sourceEvidenceRetrieved": false,
+      "adoptionDecision": "REFERENCE_ONLY_UNVERIFIED_PROVENANCE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\bergside__awesome-design-skills\\record.json"
+    },
+    {
+      "repository": "coffeegrind123/claude-design-skill",
+      "url": "https://github.com/coffeegrind123/claude-design-skill",
+      "category": "unofficial-claude-reference",
+      "priority": "P2",
+      "description": "Standalone build of the Claude Design skill for stock Claude Code — visual design and prototyping workflows as self-contained HTML artifacts",
+      "commit": "8b03f24ce5be6e45f0fe245b876c5a3de6c3f71e",
+      "stars": 0,
+      "pushedAt": "2026-07-05T18:54:41Z",
+      "archived": false,
+      "observedAt": "2026-11-05T14:58:58.671516+08:00",
+      "licenseMetadata": null,
+      "licenseEvidenceStatus": "TEXT_VERIFIED",
+      "rootLicenseEvidence": [
+        {
+          "repositoryPath": "NOTICE",
+          "localPath": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\coffeegrind123__claude-design-skill\\selected\\NOTICE",
+          "gitBlob": "ef627e35fb998924a159698e3ac1623fe244ad23",
+          "sha256": "66c608a4608cb59a95aec54e56a1307f929180690e57a6347d6b323ac959aa41",
+          "bytes": 7223,
+          "url": "https://github.com/coffeegrind123/claude-design-skill/blob/8b03f24ce5be6e45f0fe245b876c5a3de6c3f71e/NOTICE",
+          "role": "license"
+        }
+      ],
+      "sourceEvidenceFiles": 2,
+      "sourceEvidenceRetrieved": true,
+      "adoptionDecision": "REFERENCE_ONLY_UNVERIFIED_PROVENANCE",
+      "assetIds": [],
+      "runtimeInstalled": false,
+      "livePlatformImported": false,
+      "evidenceRecord": "D:\\CodexRuntime\\yitong-universal-agent-platform\\github-resource-survey-20261105\\sources\\coffeegrind123__claude-design-skill\\record.json"
+    }
+  ]
+}

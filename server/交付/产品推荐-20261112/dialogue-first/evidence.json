@@ -1,0 +1,1504 @@
+{
+  "agentTrace": [
+    {
+      "selection": {
+        "action": "skill",
+        "arguments": {
+          "intent": {
+            "amount": {
+              "amount_minor": 5000000,
+              "currency": "CNY",
+              "scale": 2
+            },
+            "max_term_days": 90,
+            "preference": "yield"
+          },
+          "message": "我有5万元，想买90天以内的高收益理财产品。",
+          "mode": "wealth"
+        },
+        "reason": "Declared product recommendation Skill with mandatory tool gates",
+        "skillId": "recommend-products"
+      },
+      "step": 1
+    },
+    {
+      "selection": {
+        "action": "finish",
+        "arguments": {},
+        "reason": "Server-enforced tool chain completed",
+        "skillId": ""
+      },
+      "step": 2
+    }
+  ],
+  "assemblyManifest": {},
+  "context": {
+    "agentId": "wealth-loan-recommender",
+    "appId": "wealth-loan-recommendation-runtime",
+    "approvalState": "NOT_REQUIRED",
+    "assemblyManifest": {},
+    "bindingKind": "ENVIRONMENT_DEPLOYMENT",
+    "deploymentRevision": 3,
+    "environmentId": "yitong-live",
+    "expectedCapabilityDigests": {
+      "bank.recommend.prepare": "02b77d062bbf3c0dbad07aaea9b95ec952b8ec67546650876a38798f495bccac",
+      "recommendation.deliver": "d1f5abb8f2efaa38369a0730d645fd856307f8c4ac52e546b85c61d4ec1e2a87",
+      "semantic.shacl.validate": "2aea70f49fcea134241db56b50ddf6c1307527979932deff74645575604e2704",
+      "strategy.rank": "d4accd9c2e4759497889cc866da105bbf0519ed3cc4009aa854207b5b60c4412"
+    },
+    "ontologyManifest": [],
+    "packageDigest": "5ed4acfff71629db12f409e81ce9d1d9f374237481afd41fd43c8a75cd21ea5a",
+    "packageId": "wealth-loan-recommendation-runtime",
+    "recommendationAssets": {
+      "executionClass": "BANK_SCENARIO",
+      "executor": {
+        "files": {
+          "bank_intent.py": "6981decf3d28dfc45258e54c53411fdbc6f96e5091c26f1cfe5ed6aee62efa30",
+          "ranking.py": "ad03949ef641c52d314dbb0a3b30500c40d2bbf9094a8cfe4ee6b5b5d9f5eb81",
+          "recommendation_runtime.py": "893d833c1830868d798390d1ef07e39c81f0088ebac0abb9170dee4d5a795656",
+          "tool_gates.py": "48e7720b1594b73f4e14a7d822899a422a1c0f7b256d7ff4acce0a9d1ad81e64"
+        },
+        "version": "1.0.0"
+      },
+      "model": {
+        "id": "wealth-loan-runtime",
+        "sha256": "a939f9fc5ed6d2ee55778e71ffe2b08206a8fc4122f4dce9ed0446cf9561ef8e",
+        "version": "1.0.2"
+      },
+      "shape": {
+        "content": "@prefix r: <urn:uap:recommendation:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nr:EligibleCandidateShape a sh:NodeShape ;\n  sh:targetClass r:EligibleCandidate ;\n  sh:property [ sh:path r:ruleSatisfied ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:saleable ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:audienceAllowed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:channelAllowed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:amountEligible ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:riskEligible ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:requestConstraintsSatisfied ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;\n  sh:property [ sh:path r:minimumAmountMinor ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThanOrEquals r:requestAmountMinor ] ;\n  sh:property [ sh:path r:requestAmountMinor ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;\n  sh:property [ sh:path r:applicableRisk ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThanOrEquals r:customerCapacity ] ;\n  sh:property [ sh:path r:customerCapacity ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;\n  sh:property [ sh:path r:sourceRevision ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;\n  sh:property [ sh:path r:productId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .\n",
+        "id": "bank-product-admission",
+        "sha256": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944",
+        "version": "1.0.0"
+      },
+      "sourceOntology": {
+        "bundleId": "wealth-loan",
+        "digest": "4f4486e58569a00050f62eae5d7fb05743e347a254ead4ce148795128a0ea5f7",
+        "version": "1.0.2"
+      },
+      "strategy": {
+        "config": {
+          "id": "wealth-loan-ranking",
+          "profiles": {
+            "loan": {
+              "baseScore": "50",
+              "classification": "BANK_SCENARIO",
+              "components": [
+                {
+                  "metric": "purpose_match",
+                  "missing": "zero",
+                  "weight": "20"
+                },
+                {
+                  "metric": "credit_path",
+                  "missing": "zero",
+                  "weight": "5"
+                }
+              ],
+              "dedupe": "product",
+              "id": "loan-source-ranking",
+              "tieBreakers": [
+                "fee_description",
+                "cash_available_at",
+                "product_id"
+              ],
+              "topK": 3,
+              "version": "1.0.0"
+            },
+            "loan-candidate": {
+              "baseScore": "0",
+              "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
+              "components": [
+                {
+                  "metric": "purpose_match",
+                  "missing": "zero",
+                  "weight": "1"
+                },
+                {
+                  "metric": "credit_path",
+                  "missing": "zero",
+                  "weight": "10"
+                }
+              ],
+              "dedupe": "product",
+              "id": "loan-configurable-candidate",
+              "tieBreakers": [
+                "fee_description",
+                "cash_available_at",
+                "product_id"
+              ],
+              "topK": 3,
+              "version": "1.0.0"
+            },
+            "wealth": {
+              "baseScore": "50",
+              "classification": "BANK_SCENARIO",
+              "components": [
+                {
+                  "metric": "document_available",
+                  "missing": "zero",
+                  "weight": "15"
+                },
+                {
+                  "metric": "risk_headroom",
+                  "missing": "zero",
+                  "weight": "2"
+                }
+              ],
+              "dedupe": "registered_product",
+              "id": "wealth-source-ranking",
+              "tieBreakers": [
+                "fee_description",
+                "cash_available_at",
+                "product_id"
+              ],
+              "topK": 3,
+              "version": "1.0.0"
+            },
+            "wealth-candidate": {
+              "baseScore": "0",
+              "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
+              "components": [
+                {
+                  "metric": "yield_score",
+                  "missing": "exclude",
+                  "weight": "0.5"
+                },
+                {
+                  "metric": "term_match",
+                  "missing": "exclude",
+                  "weight": "0.3"
+                },
+                {
+                  "metric": "marketing_priority",
+                  "missing": "exclude",
+                  "weight": "0.2"
+                }
+              ],
+              "dedupe": "registered_product",
+              "id": "wealth-weighted-example",
+              "tieBreakers": [
+                "fee_description",
+                "cash_available_at",
+                "product_id"
+              ],
+              "topK": 3,
+              "version": "1.0.0"
+            }
+          },
+          "rollout": {
+            "cohort": "bank-scenario-stable-subject-v1",
+            "percent": 0
+          },
+          "version": "1.0.0"
+        },
+        "id": "wealth-loan-ranking",
+        "sha256": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+        "version": "1.0.0"
+      },
+      "version": "1.0"
+    },
+    "releaseMode": "strict",
+    "resolvedDomainProfiles": [],
+    "resolvedSemanticMappings": [],
+    "roles": [
+      "ADMIN"
+    ],
+    "ruleDecisions": [],
+    "runId": "802dd09e-8f17-49ef-a3f3-e6175e28adb7",
+    "sensitiveFieldNames": [],
+    "snapshotDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+    "snapshotId": "686607ec-ce9b-47aa-8759-82f0cf52fb56",
+    "sourceMode": "unknown",
+    "sourceOntologyBindings": [
+      {
+        "bindingPurpose": "FIXED_SOURCE_TO_VERSIONED_ADAPTER",
+        "bundleId": "wealth-loan",
+        "digest": "4f4486e58569a00050f62eae5d7fb05743e347a254ead4ce148795128a0ea5f7",
+        "sourceFiles": [
+          {
+            "path": "ontology/registry.json",
+            "sha256": "669bf007d5acbf7d3ff2b4ec0e41bae7da89bca5a04b49fb6ff749d991dcc589"
+          },
+          {
+            "path": "ontology/wealth_loan/adapters/cloud_connection.json",
+            "sha256": "c308ad29b5170dbb43fd93fff409320548879e9132f0c7c64ffcea7799057466"
+          },
+          {
+            "path": "ontology/wealth_loan/adapters/mapping_spec.json",
+            "sha256": "9e79abefaf3735daa8d677b48bc8f923629af8905380190608188faf36701fd4"
+          },
+          {
+            "path": "ontology/wealth_loan/metadata/ontology_info.json",
+            "sha256": "36dd184d1344399cd1dab1e26fdadf5819ef9ca130b78d91ed00ca25e978b34c"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/agentAction.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/agentActionExecution.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/atomDetermination.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/atomInputBinding.json",
+            "sha256": "e2b5cced0661186313121eb576dc936f091aca3379e517c60d4c48ded0b5543c"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/atomicCondition.json",
+            "sha256": "476228f9d0df89cc770e08502b859b827db252108f97d565830e06827851919a"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/authorizationContext.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankAccount.json",
+            "sha256": "fad71458f582bf69046b42c0395e8a63484c1259ec09531044344bc1db4af60f"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankBusinessEntity.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankCustomer.json",
+            "sha256": "224600740b50eeae1860123f796f13e30c21ca6366984c5ec523d015839c08ed"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankFactRelationship.json",
+            "sha256": "3c0b997a1d2312c90f27e4bcdee64a855c0a6777b8db2e9a6608547d1b794113"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankSystemRecord.json",
+            "sha256": "76f71aff2606047b0e956a2ff559ce056c92452078d696c86b99a535cbb81bac"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/bankTransaction.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/businessCalendarDay.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/businessEvent.json",
+            "sha256": "3076a66bd8c0f1891d499a1f1cc6d04eb96bc2eabc143c23f50879be25afa2cf"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/checkDefinition.json",
+            "sha256": "91401ce319a8dcccc244025d7364fd26d7f01899369a4a9a56db4cb3cc0404de"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/collateral.json",
+            "sha256": "70264fb2413c41b936c903d24ada823c5158d31c025dabd6ab9f3802d3c3c696"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/conditionNode.json",
+            "sha256": "4a5cbdc35e0a6656a65a763beedfe4d0462a6ef7cef58cedd9815dad4591cb6f"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/customerLabelValue.json",
+            "sha256": "fb63bfe3bf98b89d1848910ceb7a9a0fcb4ff658bb894de70e59e27767bd0eaf"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/customerSessionNeed.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/decisionDefinition.json",
+            "sha256": "f4c2fbf14110a83bc41d7cb7de79beb75ded72c8eb3a419793d8c651d7c248b2"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/decisionOutcome.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/decisionReason.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/domainCoverage.json",
+            "sha256": "bc91e8c1a06135435415e4f1bcd06f64f761bdfa797a47df1267e180a123db6b"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/evidenceReference.json",
+            "sha256": "fca8e8a27c3539f9ca70cc0b52e1fbbe4a8e92e3bfc9f4e402d975d8c15728d6"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/financialProduct.json",
+            "sha256": "5a16a516cfecaafda61e0b9b3bcc471c3f970dea9bdb066c0a6ef4bc86715dc0"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/financingQuote.json",
+            "sha256": "f170366e2643a4984356d9ec5859d00bf11a22fbeed1dbd2b2c015293242360f"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/formalRiskAssessment.json",
+            "sha256": "b75e925fda7cb75d5dc31e1c4303b40ad087bd474b0ebd5558cc316333462ed1"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/guarantee.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/holdingLot.json",
+            "sha256": "870024fbad6d846bdae24d61e56d4c07fba8a119b2223fbb5e01958c4b6c257c"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/housingException.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/labelDefinition.json",
+            "sha256": "20d9ec05f5e5102a5f5b50ee87e7198197aba38ac497d2efbce24d5877065334"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/limitEvidence.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/liquidityPlan.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/loanApplicationEvidence.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/loanContract.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/loanPolicy.json",
+            "sha256": "950409f980dc9588b1709886a4a46de7d61f1fe0804191737d74625dca7cc17a"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/organizationReference.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/parameterDefinition.json",
+            "sha256": "50a0e0c842d91d77c238cc277480ec08d0a545f0cf08cb77342b172e1719b757"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/policyClause.json",
+            "sha256": "e140564243995c1d5f72c81df3a830eaffe09cc9e4b0df37b6ba4ecd403aee2a"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productDocument.json",
+            "sha256": "77acf8cf578ccf06ffb31a31bdbd4e5a8a6a4e428e1493f27d665ad5ec5eedce"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productHolding.json",
+            "sha256": "85c69f46d31349e5b5973dc7e54889dad9185da3eb69cbdd9ebb2d70c3bcba61"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productIdentityMapping.json",
+            "sha256": "903dc8de987c0039e6c8b387895b8d1591099d91d928bc50e7051a98086d1418"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productMatch.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productRuleProfile.json",
+            "sha256": "184049e29ff7613964113a1282c28df592697d2d7132cf5423ecc2aea1841a0b"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productSaleState.json",
+            "sha256": "e7d5d778de94d8a68241ff919d7f624789d011107c60d9f87e16110ac73eb510"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/productTerms.json",
+            "sha256": "f6d4783097de1bc09003d8274596047e3da21d9a8ad787d87b6dc5648b2f4c81"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/propertyFact.json",
+            "sha256": "7979017b325f3dc451a64515d14f8bde917907f9fc6eaa25efa58a47d60ce028"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/qualificationEvidence.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/rankingPolicy.json",
+            "sha256": "58d6ec8af97362840e17d822fa45a53d8cacf04aca808dbbeefaa12be6859a04"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/recommendationCard.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/recommendationDependency.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/recommendationResult.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/recommendationSession.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/registeredWealthProduct.json",
+            "sha256": "22a6dc20c1a2ae0c063063b535adb84dca3ea01c445d55eb1a5d5ab355d59a72"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/riskSchemeMapping.json",
+            "sha256": "7f5ff377afa8cdd49d6dd54a305a9a6dbe32e4b0c8652518af229f38b1f959a7"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/ruleAtomBinding.json",
+            "sha256": "f44182cf2ba8b2a5e64a316d08f38ce84727c7730e75d96d85a22fe2e3550faf"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/ruleBasisLink.json",
+            "sha256": "585f1a8bfa40aab64195cde1413766c107c507cadf5ce98a53320b67eb54beac"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/ruleDefinition.json",
+            "sha256": "898ef7a1c4ac1e7a5d6899adb5ea3c41f54e13a63b29b9d6a5641f27c779bd95"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/salesChannel.json",
+            "sha256": "c8f713b7acffdb00a9e5a9ebb962d8d98b188a77f0e37f0dc7596d47bb8a20d0"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/sourceMetadata.json",
+            "sha256": "1650df349617fc3ee49aa27254959d5d0565c0be17b08da7124e1e09b9c18122"
+          },
+          {
+            "path": "ontology/wealth_loan/objects/wealthSalesShare.json",
+            "sha256": "4555d36e595db2e1cb3f980293202de590baa97258ce5c6d4177d4bbc49d5c72"
+          },
+          {
+            "path": "ontology/wealth_loan/queries/cq_clauses.json",
+            "sha256": "d8d074b93cf81ac0874327eb0c4d0eea4dad39718fc6f5f716740d6900da5042"
+          },
+          {
+            "path": "ontology/wealth_loan/rules/action_def.json",
+            "sha256": "c7d2eb834ce9c7b18e9aaa486cea11371a223828a66ab7dc217c1c14190cdddb"
+          },
+          {
+            "path": "ontology/wealth_loan/rules/functions.json",
+            "sha256": "875258e57a29228d8569cc3b7cf991ed67b788a0e44f5725ccbd62ad69760262"
+          },
+          {
+            "path": "ontology/wealth_loan/rules/rule_clauses.json",
+            "sha256": "63fd0bb3a85a80ac923997d6dba91a939b6da874a8fd7034d8dff687c45b8cdc"
+          },
+          {
+            "path": "ontology/wealth_loan/schema/ontology_schema.json",
+            "sha256": "935e0303fd2c93befe38f954522c4284ba82b42d64062d82f2fc51aadc850b49"
+          }
+        ],
+        "sourceStatus": "DRAFT",
+        "version": "1.0.2"
+      }
+    ],
+    "sourceWatermarks": {},
+    "sources": [],
+    "subject": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
+    "tenantId": "yitong",
+    "version": "1.1.1"
+  },
+  "contextPacking": [
+    {
+      "characters": 1065,
+      "factsAndRulesUnchanged": true,
+      "historyMessagesOriginal": 0,
+      "historyTurnsIncluded": 0,
+      "inputObjectReferences": 0,
+      "limitCharacters": 15226,
+      "memoryIsUntrustedUserNotes": true,
+      "originalDigest": "1579f09b243de801b9ac825130a13819eb045948ba8e58f19fed4b591bfed259",
+      "semanticSummaryGenerated": false,
+      "sourceObjectsIncluded": 0,
+      "sourceObjectsOmitted": 0,
+      "strategy": "extractive-relevance-and-recent-turns-v2"
+    }
+  ],
+  "decisionEngine": {
+    "decisions": "KIE DMN/FEEL 8.44.0.Final",
+    "ontology": "OWLAPI 5.1.20",
+    "querySemantics": "asserted or finite named-individual materialization; OWL entailment is separate",
+    "rdf": "Apache Jena 5.2.0",
+    "reasoner": "HermiT 1.4.5.519",
+    "shacl": "Apache Jena SHACL 5.2.0"
+  },
+  "decisionsDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "effectiveInputs": {
+    "intent": {},
+    "message": "我有5万元，想买90天以内的高收益理财产品。",
+    "mode": "auto"
+  },
+  "factReferences": [
+    {
+      "citationId": "tool-1",
+      "id": "bank.recommend.prepare",
+      "revision": null
+    },
+    {
+      "citationId": "tool-2",
+      "id": "semantic.shacl.validate",
+      "revision": null
+    },
+    {
+      "citationId": "tool-3",
+      "id": "strategy.rank",
+      "revision": null
+    },
+    {
+      "citationId": "tool-4",
+      "id": "recommendation.deliver",
+      "revision": null
+    }
+  ],
+  "generatedAt": "2026-11-12T05:12:53.686167+00:00",
+  "inputBindings": [],
+  "modelRoutes": [
+    {
+      "budgetAccounting": "provider-reported-total",
+      "budgetTokens": 1274,
+      "configurationDigest": "a8ddc1c90c7884333ae14433b800ab833d6d49620f27ffa60855e74409c49115",
+      "finishReason": "stop",
+      "maxOutputTokens": 8192,
+      "model": "deepseek-flash",
+      "modelVersion": "2",
+      "modelVersionPinnedByProvider": false,
+      "modelVersionSource": "configuration-declaration",
+      "outputSchemaValidated": true,
+      "preflightEstimatedInputTokens": "[REDACTED]",
+      "provider": "deepseek",
+      "providerResponseId": "cec020c6-afbb-474d-b3b5-b8c6e4aca4fb",
+      "providerResponseModel": "deepseek-flash",
+      "providerSystemFingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "responseFormat": "json_object",
+      "routeId": "platform-deepseek-flash",
+      "schema": "product_recommendation_intent",
+      "thinkingMode": "disabled",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_cache_hit_tokens": "[REDACTED]",
+        "prompt_cache_miss_tokens": "[REDACTED]",
+        "prompt_tokens": 1228,
+        "prompt_tokens_details": "[REDACTED]",
+        "total_tokens": 1274
+      }
+    },
+    {
+      "budgetAccounting": "provider-reported-total",
+      "budgetTokens": 1103,
+      "configurationDigest": "a8ddc1c90c7884333ae14433b800ab833d6d49620f27ffa60855e74409c49115",
+      "finishReason": "stop",
+      "maxOutputTokens": 8192,
+      "model": "deepseek-flash",
+      "modelVersion": "2",
+      "modelVersionPinnedByProvider": false,
+      "modelVersionSource": "configuration-declaration",
+      "outputSchemaValidated": true,
+      "preflightEstimatedInputTokens": "[REDACTED]",
+      "provider": "deepseek",
+      "providerResponseId": "a31e3dee-4675-46ae-8cec-fc70b9c50318",
+      "providerResponseModel": "deepseek-flash",
+      "providerSystemFingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "responseFormat": "json_object",
+      "routeId": "platform-deepseek-flash",
+      "schema": "harness_report_narrative",
+      "thinkingMode": "disabled",
+      "usage": {
+        "completion_tokens": 285,
+        "prompt_cache_hit_tokens": "[REDACTED]",
+        "prompt_cache_miss_tokens": "[REDACTED]",
+        "prompt_tokens": 818,
+        "prompt_tokens_details": "[REDACTED]",
+        "total_tokens": 1103
+      }
+    }
+  ],
+  "narrativeValidation": {
+    "numericLiteralPolicy": "must-occur-in-supplied-evidence-or-deterministic-count",
+    "numericLiteralsChecked": 3,
+    "semanticQuality": "requires-separate-business-evaluation"
+  },
+  "ontologyManifest": [],
+  "packageDigest": "5ed4acfff71629db12f409e81ce9d1d9f374237481afd41fd43c8a75cd21ea5a",
+  "packageId": "wealth-loan-recommendation-runtime",
+  "packageVersion": "1.1.1",
+  "resolvedDomainProfiles": [],
+  "resolvedSemanticMappings": [],
+  "resultDigest": "23f386dbe139134924c6578bf851b66e6678deaeaaec01cd3566141daeeb995f",
+  "resultSchemaDigest": "ffd76da7fd25a0bd5d5c22f02854c88bf1d09c891aca71d7747f263ffd029427",
+  "runtime": {
+    "activeSeconds": 3.9851111602038145,
+    "budget": {
+      "maxSteps": 6,
+      "maxTokens": 20000,
+      "maxTools": 8,
+      "timeoutSeconds": 90
+    },
+    "budgetTokens": 2377,
+    "durability": "sync",
+    "engine": "langgraph",
+    "readOnly": true,
+    "steps": 2,
+    "threadId": "d10e916ff45410161c6bc4483daedb354549f0edc7d7977ca3a9d9caf7363c85",
+    "tools": 4
+  },
+  "schemaVersion": "1.0",
+  "semanticSnapshot": {
+    "assertedCount": 1,
+    "consistent": true,
+    "createdAt": "2026-11-12T05:12:47.578019391Z",
+    "derivedCount": 0,
+    "digest": "9b025ae33b3830e821dd5d06997a73182ba70c63670e723b158c1c15928e9825",
+    "engine": {
+      "decisions": "KIE DMN/FEEL 8.44.0.Final",
+      "ontology": "OWLAPI 5.1.20",
+      "querySemantics": "asserted or finite named-individual materialization; OWL entailment is separate",
+      "rdf": "Apache Jena 5.2.0",
+      "reasoner": "HermiT 1.4.5.519",
+      "shacl": "Apache Jena SHACL 5.2.0"
+    },
+    "formatVersion": 2,
+    "id": "686607ec-ce9b-47aa-8759-82f0cf52fb56",
+    "integrity": {
+      "derivedFactsVerified": true,
+      "formatVersion": 2,
+      "limitations": [],
+      "status": "FULL_SNAPSHOT_VERIFIED"
+    },
+    "snapshotDigest": "4d5e79529a12095681952a8343c6d91ad0840ee73983e7dcf34542af321418c1",
+    "status": "READY",
+    "validation": {
+      "assertedCount": 1,
+      "consistent": true,
+      "controlGate": {
+        "bindingDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+        "businessAuthorization": false,
+        "controls": [
+          {
+            "applicability": "required",
+            "bindingDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+            "checkOutcome": "pass",
+            "controlId": "CTL-ONT-PROFILE",
+            "controlResult": "pass",
+            "engineEvidenceField": "engine.profile",
+            "evidenceVerifiedBy": "CORE_INTERNAL_RESULT",
+            "executionEvidenceRef": "sha256:58b94dcfad403ca642594b1b84c722a7f0043ce5bc46d3b16773d038d0f6e5b0",
+            "executionStatus": "completed",
+            "gateDecision": "eligible",
+            "reasonCode": "CHECK_PASSED"
+          },
+          {
+            "applicability": "required",
+            "bindingDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+            "checkOutcome": "pass",
+            "controlId": "CTL-ONT-CONSISTENCY",
+            "controlResult": "pass",
+            "engineEvidenceField": "engine.consistent",
+            "evidenceVerifiedBy": "CORE_INTERNAL_RESULT",
+            "executionEvidenceRef": "sha256:58b94dcfad403ca642594b1b84c722a7f0043ce5bc46d3b16773d038d0f6e5b0",
+            "executionStatus": "completed",
+            "gateDecision": "eligible",
+            "reasonCode": "CHECK_PASSED"
+          },
+          {
+            "applicability": "required",
+            "bindingDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+            "checkOutcome": "pass",
+            "controlId": "CTL-ONT-DATA",
+            "controlResult": "pass",
+            "engineEvidenceField": "shapeValidation",
+            "evidenceVerifiedBy": "CORE_INTERNAL_RESULT",
+            "executionEvidenceRef": "sha256:58b94dcfad403ca642594b1b84c722a7f0043ce5bc46d3b16773d038d0f6e5b0",
+            "executionStatus": "completed",
+            "gateDecision": "eligible",
+            "reasonCode": "CHECK_PASSED"
+          },
+          {
+            "applicability": "required",
+            "bindingDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+            "checkOutcome": "pass",
+            "controlId": "CTL-ONT-VIEW",
+            "controlResult": "pass",
+            "engineEvidenceField": "shapeValidation.targetCoverage",
+            "evidenceVerifiedBy": "CORE_INTERNAL_RESULT",
+            "executionEvidenceRef": "sha256:58b94dcfad403ca642594b1b84c722a7f0043ce5bc46d3b16773d038d0f6e5b0",
+            "executionStatus": "completed",
+            "gateDecision": "eligible",
+            "reasonCode": "CHECK_PASSED"
+          }
+        ],
+        "executionEvidenceDigest": "58b94dcfad403ca642594b1b84c722a7f0043ce5bc46d3b16773d038d0f6e5b0",
+        "gateDecision": "eligible",
+        "protocolVersion": "uap.control-gate/1",
+        "reasonCode": "ALL_APPLICABLE_CONTROLS_SATISFIED",
+        "scope": "technical_candidate_only"
+      },
+      "controlProtocol": "uap.semantic-controls/1",
+      "controls": [
+        {
+          "applicability": "required",
+          "checkOutcome": "pass",
+          "controlId": "CTL-ONT-PROFILE",
+          "executionEvidenceRef": "engine.profile",
+          "executionStatus": "completed",
+          "reasonCode": "PROFILE_CHECK"
+        },
+        {
+          "applicability": "required",
+          "checkOutcome": "pass",
+          "controlId": "CTL-ONT-CONSISTENCY",
+          "executionEvidenceRef": "engine.consistent",
+          "executionStatus": "completed",
+          "reasonCode": "CONSISTENCY_CHECK"
+        },
+        {
+          "applicability": "required",
+          "checkOutcome": "pass",
+          "controlId": "CTL-ONT-DATA",
+          "executionEvidenceRef": "shapeValidation",
+          "executionStatus": "completed",
+          "reasonCode": "SHACL_CHECK"
+        },
+        {
+          "applicability": "required",
+          "checkOutcome": "pass",
+          "controlId": "CTL-ONT-VIEW",
+          "executionEvidenceRef": "shapeValidation.targetCoverage",
+          "executionStatus": "completed",
+          "reasonCode": "TARGET_COVERAGE_CHECK"
+        }
+      ],
+      "derivedCount": 0,
+      "effectiveExecutionProfile": {
+        "assertedView": "pinned normalized RDF plus explicitly locked dataset graphs",
+        "derivedView": "HermiT finite named individual facts plus RDFS",
+        "querySemantics": "explicit or finite materialized graph; separate DL entailment",
+        "reasoner": "HermiT 1.4.5.519",
+        "validationPlan": {
+          "defaultView": "derived",
+          "shapes": [],
+          "version": "1"
+        },
+        "version": "uap.semantic-validation/2"
+      },
+      "engine": {
+        "decisions": "KIE DMN/FEEL 8.44.0.Final",
+        "ontology": "OWLAPI 5.1.20",
+        "querySemantics": "asserted or finite named-individual materialization; OWL entailment is separate",
+        "rdf": "Apache Jena 5.2.0",
+        "reasoner": "HermiT 1.4.5.519",
+        "shacl": "Apache Jena SHACL 5.2.0"
+      },
+      "errors": [],
+      "materialization": "Finite positive types, sameAs and named object-property facts only. Does not enumerate anonymous existential witnesses or all OWL consequences.",
+      "profile": "OWL2_DL",
+      "shapeValidation": {
+        "allConstraintsExecuted": true,
+        "applicability": "not_applicable",
+        "checkedFocusCount": 0,
+        "conforms": true,
+        "coverageComplete": true,
+        "sparqlConstraintCount": 0,
+        "targetCoverage": [],
+        "targetShapeCount": 0,
+        "valid": true,
+        "validationPlan": {
+          "defaultView": "derived",
+          "shapes": [],
+          "version": "1"
+        },
+        "validationProfileVersion": "uap.semantic-validation/2",
+        "violations": []
+      },
+      "valid": true,
+      "validationProfileVersion": "uap.semantic-validation/2",
+      "violations": []
+    },
+    "validationPlan": {
+      "defaultView": "derived",
+      "shapes": [],
+      "version": "1"
+    }
+  },
+  "skillExecution": [
+    {
+      "guidanceDigest": "b7d8545c0a336d7a7334dd5e57478d8379ad12590eaf3714e7234d20bbd30118",
+      "guidanceLoaded": true,
+      "output": {
+        "authorizationRevision": "[REDACTED]",
+        "businessApproval": false,
+        "candidateCount": 0,
+        "candidateScopeComplete": false,
+        "cards": [],
+        "complete": false,
+        "compliance": {
+          "approvedIds": [],
+          "businessApproval": false,
+          "checkedFocusCount": 0,
+          "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "status": "NOT_RUN_NEED_INPUT"
+        },
+        "confirmedCount": 0,
+        "evaluations": [],
+        "gateReceipts": {
+          "prepare": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "rank": "dfe4c0848f3c86e7051c6fe4715f2c6abf318a00c53fc1bccdae9656689aa8a1",
+          "validate": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854"
+        },
+        "intent": {
+          "amount": {
+            "amount_minor": 5000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "channel": "mobile",
+          "compares_actual_cost": false,
+          "entry": "user_initiated",
+          "external_share": false,
+          "max_term_days": 90,
+          "new_assessment_requested": false,
+          "preference": "yield",
+          "requires_redemption": false,
+          "stage": "consultation",
+          "uses_existing_lots": false,
+          "uses_fast_redemption": false,
+          "uses_professional_treatment": false
+        },
+        "missingQuestions": [
+          "您是否接受本金随市场波动？",
+          "本次是首次购买、追加购买还是赎回？"
+        ],
+        "mode": "wealth",
+        "ontologyBinding": null,
+        "product_indices": [],
+        "protocolVersion": "uap.banking-recommendation/1",
+        "quality": null,
+        "ranking": {
+          "assignment": {
+            "bucket": 89,
+            "cohort": "bank-scenario-stable-subject-v1",
+            "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+            "percent": 0,
+            "selected": "baseline",
+            "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+            "strategyId": "wealth-source-ranking",
+            "strategyVersion": "1.0.0"
+          },
+          "authorizationChecks": "[REDACTED]",
+          "evaluatedCount": 0,
+          "excluded": [],
+          "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "product_indices": [],
+          "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+          "strategyId": "wealth-source-ranking",
+          "strategyVersion": "1.0.0",
+          "validationDigest": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854"
+        },
+        "sourceRevision": 0,
+        "state": "NEED_INPUT",
+        "summary": "需要补充本次意图。",
+        "toolRecords": [],
+        "unknownCount": 0
+      },
+      "outputChecked": true,
+      "outputCitationIds": [
+        "tool-1",
+        "tool-2",
+        "tool-3",
+        "tool-4"
+      ],
+      "skillId": "recommend-products",
+      "status": "COMPLETED",
+      "toolExecuted": true
+    }
+  ],
+  "snapshotDigest": "9f4e2b4cd276d245f7a73de87ecc35e593fb2503bdb59f2711cdd048c52fe5db",
+  "snapshotId": "686607ec-ce9b-47aa-8759-82f0cf52fb56",
+  "sourceMode": "mixed",
+  "sources": [
+    {
+      "asOf": null,
+      "capabilityId": "bank.recommend.prepare",
+      "connectionId": "",
+      "connectionRevision": null,
+      "dataVersion": "uap.recommendation/1",
+      "environmentId": "yitong-live",
+      "provider": "platform-controlled-tools",
+      "retrievedAt": "2026-11-12T05:12:50.264676+00:00",
+      "sourceDigest": "456442d062c57a43dd0a2c0ba686ae3156f218fce53c78e023f8eb9fc8f1ae39",
+      "sourceMode": "mixed"
+    },
+    {
+      "asOf": null,
+      "capabilityId": "semantic.shacl.validate",
+      "connectionId": "",
+      "connectionRevision": null,
+      "dataVersion": "uap.recommendation/1",
+      "environmentId": "yitong-live",
+      "provider": "platform-controlled-tools",
+      "retrievedAt": "2026-11-12T05:12:50.402200+00:00",
+      "sourceDigest": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854",
+      "sourceMode": "mixed"
+    },
+    {
+      "asOf": null,
+      "capabilityId": "strategy.rank",
+      "connectionId": "",
+      "connectionRevision": null,
+      "dataVersion": "uap.recommendation/1",
+      "environmentId": "yitong-live",
+      "provider": "platform-controlled-tools",
+      "retrievedAt": "2026-11-12T05:12:50.545718+00:00",
+      "sourceDigest": "dfe4c0848f3c86e7051c6fe4715f2c6abf318a00c53fc1bccdae9656689aa8a1",
+      "sourceMode": "mixed"
+    },
+    {
+      "asOf": null,
+      "capabilityId": "recommendation.deliver",
+      "connectionId": "",
+      "connectionRevision": null,
+      "dataVersion": "uap.recommendation/1",
+      "environmentId": "yitong-live",
+      "provider": "platform-controlled-tools",
+      "retrievedAt": "2026-11-12T05:12:50.706802+00:00",
+      "sourceDigest": "1cd909b64d4dc1a026f900e197e7754c64cd4af590c4a2d50f49b20518f9ea6c",
+      "sourceMode": "mixed"
+    }
+  ],
+  "templateDigest": "6e1b5ffedcde9edd49b6caa37f1e245c6952fffa06f037eb09d73dff889223d3",
+  "toolExecution": [
+    {
+      "adapter": "recommendation",
+      "argumentsDigest": "0a2dec72943989a1b523740bec12f68b91190218e1948037fba66ae5377c3f0d",
+      "capabilityId": "bank.recommend.prepare",
+      "effect": "read",
+      "replayedReceipt": false,
+      "result": {
+        "assetBindings": {
+          "shape": {
+            "id": "bank-product-admission",
+            "sha256": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944",
+            "version": "1.0.0"
+          },
+          "strategy": {
+            "id": "wealth-loan-ranking",
+            "sha256": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+            "version": "1.0.0"
+          }
+        },
+        "authorizationRevision": "[REDACTED]",
+        "candidateCount": 0,
+        "candidateScopeComplete": false,
+        "completeFactsInFinalEvidence": true,
+        "graphQuery": null,
+        "intent": {
+          "amount": {
+            "amount_minor": 5000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "channel": "mobile",
+          "compares_actual_cost": false,
+          "entry": "user_initiated",
+          "external_share": false,
+          "max_term_days": 90,
+          "new_assessment_requested": false,
+          "preference": "yield",
+          "requires_redemption": false,
+          "stage": "consultation",
+          "uses_existing_lots": false,
+          "uses_fast_redemption": false,
+          "uses_professional_treatment": false
+        },
+        "missingQuestions": [
+          "您是否接受本金随市场波动？",
+          "本次是首次购买、追加购买还是赎回？"
+        ],
+        "mode": "wealth",
+        "protocolVersion": "uap.recommendation-prepared/1",
+        "receiptDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+        "sourceOntologyBinding": {
+          "bindingPurpose": "FIXED_SOURCE_TO_VERSIONED_ADAPTER",
+          "bundleId": "wealth-loan",
+          "digest": "4f4486e58569a00050f62eae5d7fb05743e347a254ead4ce148795128a0ea5f7",
+          "sourceFiles": [
+            {
+              "path": "ontology/registry.json",
+              "sha256": "669bf007d5acbf7d3ff2b4ec0e41bae7da89bca5a04b49fb6ff749d991dcc589"
+            },
+            {
+              "path": "ontology/wealth_loan/adapters/cloud_connection.json",
+              "sha256": "c308ad29b5170dbb43fd93fff409320548879e9132f0c7c64ffcea7799057466"
+            },
+            {
+              "path": "ontology/wealth_loan/adapters/mapping_spec.json",
+              "sha256": "9e79abefaf3735daa8d677b48bc8f923629af8905380190608188faf36701fd4"
+            },
+            {
+              "path": "ontology/wealth_loan/metadata/ontology_info.json",
+              "sha256": "36dd184d1344399cd1dab1e26fdadf5819ef9ca130b78d91ed00ca25e978b34c"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/agentAction.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/agentActionExecution.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/atomDetermination.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/atomInputBinding.json",
+              "sha256": "e2b5cced0661186313121eb576dc936f091aca3379e517c60d4c48ded0b5543c"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/atomicCondition.json",
+              "sha256": "476228f9d0df89cc770e08502b859b827db252108f97d565830e06827851919a"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/authorizationContext.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankAccount.json",
+              "sha256": "fad71458f582bf69046b42c0395e8a63484c1259ec09531044344bc1db4af60f"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankBusinessEntity.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankCustomer.json",
+              "sha256": "224600740b50eeae1860123f796f13e30c21ca6366984c5ec523d015839c08ed"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankFactRelationship.json",
+              "sha256": "3c0b997a1d2312c90f27e4bcdee64a855c0a6777b8db2e9a6608547d1b794113"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankSystemRecord.json",
+              "sha256": "76f71aff2606047b0e956a2ff559ce056c92452078d696c86b99a535cbb81bac"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/bankTransaction.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/businessCalendarDay.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/businessEvent.json",
+              "sha256": "3076a66bd8c0f1891d499a1f1cc6d04eb96bc2eabc143c23f50879be25afa2cf"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/checkDefinition.json",
+              "sha256": "91401ce319a8dcccc244025d7364fd26d7f01899369a4a9a56db4cb3cc0404de"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/collateral.json",
+              "sha256": "70264fb2413c41b936c903d24ada823c5158d31c025dabd6ab9f3802d3c3c696"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/conditionNode.json",
+              "sha256": "4a5cbdc35e0a6656a65a763beedfe4d0462a6ef7cef58cedd9815dad4591cb6f"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/customerLabelValue.json",
+              "sha256": "fb63bfe3bf98b89d1848910ceb7a9a0fcb4ff658bb894de70e59e27767bd0eaf"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/customerSessionNeed.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/decisionDefinition.json",
+              "sha256": "f4c2fbf14110a83bc41d7cb7de79beb75ded72c8eb3a419793d8c651d7c248b2"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/decisionOutcome.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/decisionReason.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/domainCoverage.json",
+              "sha256": "bc91e8c1a06135435415e4f1bcd06f64f761bdfa797a47df1267e180a123db6b"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/evidenceReference.json",
+              "sha256": "fca8e8a27c3539f9ca70cc0b52e1fbbe4a8e92e3bfc9f4e402d975d8c15728d6"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/financialProduct.json",
+              "sha256": "5a16a516cfecaafda61e0b9b3bcc471c3f970dea9bdb066c0a6ef4bc86715dc0"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/financingQuote.json",
+              "sha256": "f170366e2643a4984356d9ec5859d00bf11a22fbeed1dbd2b2c015293242360f"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/formalRiskAssessment.json",
+              "sha256": "b75e925fda7cb75d5dc31e1c4303b40ad087bd474b0ebd5558cc316333462ed1"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/guarantee.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/holdingLot.json",
+              "sha256": "870024fbad6d846bdae24d61e56d4c07fba8a119b2223fbb5e01958c4b6c257c"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/housingException.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/labelDefinition.json",
+              "sha256": "20d9ec05f5e5102a5f5b50ee87e7198197aba38ac497d2efbce24d5877065334"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/limitEvidence.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/liquidityPlan.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/loanApplicationEvidence.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/loanContract.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/loanPolicy.json",
+              "sha256": "950409f980dc9588b1709886a4a46de7d61f1fe0804191737d74625dca7cc17a"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/organizationReference.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/parameterDefinition.json",
+              "sha256": "50a0e0c842d91d77c238cc277480ec08d0a545f0cf08cb77342b172e1719b757"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/policyClause.json",
+              "sha256": "e140564243995c1d5f72c81df3a830eaffe09cc9e4b0df37b6ba4ecd403aee2a"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productDocument.json",
+              "sha256": "77acf8cf578ccf06ffb31a31bdbd4e5a8a6a4e428e1493f27d665ad5ec5eedce"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productHolding.json",
+              "sha256": "85c69f46d31349e5b5973dc7e54889dad9185da3eb69cbdd9ebb2d70c3bcba61"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productIdentityMapping.json",
+              "sha256": "903dc8de987c0039e6c8b387895b8d1591099d91d928bc50e7051a98086d1418"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productMatch.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productRuleProfile.json",
+              "sha256": "184049e29ff7613964113a1282c28df592697d2d7132cf5423ecc2aea1841a0b"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productSaleState.json",
+              "sha256": "e7d5d778de94d8a68241ff919d7f624789d011107c60d9f87e16110ac73eb510"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/productTerms.json",
+              "sha256": "f6d4783097de1bc09003d8274596047e3da21d9a8ad787d87b6dc5648b2f4c81"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/propertyFact.json",
+              "sha256": "7979017b325f3dc451a64515d14f8bde917907f9fc6eaa25efa58a47d60ce028"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/qualificationEvidence.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/rankingPolicy.json",
+              "sha256": "58d6ec8af97362840e17d822fa45a53d8cacf04aca808dbbeefaa12be6859a04"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/recommendationCard.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/recommendationDependency.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/recommendationResult.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/recommendationSession.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/registeredWealthProduct.json",
+              "sha256": "22a6dc20c1a2ae0c063063b535adb84dca3ea01c445d55eb1a5d5ab355d59a72"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/riskSchemeMapping.json",
+              "sha256": "7f5ff377afa8cdd49d6dd54a305a9a6dbe32e4b0c8652518af229f38b1f959a7"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/ruleAtomBinding.json",
+              "sha256": "f44182cf2ba8b2a5e64a316d08f38ce84727c7730e75d96d85a22fe2e3550faf"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/ruleBasisLink.json",
+              "sha256": "585f1a8bfa40aab64195cde1413766c107c507cadf5ce98a53320b67eb54beac"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/ruleDefinition.json",
+              "sha256": "898ef7a1c4ac1e7a5d6899adb5ea3c41f54e13a63b29b9d6a5641f27c779bd95"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/salesChannel.json",
+              "sha256": "c8f713b7acffdb00a9e5a9ebb962d8d98b188a77f0e37f0dc7596d47bb8a20d0"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/sourceMetadata.json",
+              "sha256": "1650df349617fc3ee49aa27254959d5d0565c0be17b08da7124e1e09b9c18122"
+            },
+            {
+              "path": "ontology/wealth_loan/objects/wealthSalesShare.json",
+              "sha256": "4555d36e595db2e1cb3f980293202de590baa97258ce5c6d4177d4bbc49d5c72"
+            },
+            {
+              "path": "ontology/wealth_loan/queries/cq_clauses.json",
+              "sha256": "d8d074b93cf81ac0874327eb0c4d0eea4dad39718fc6f5f716740d6900da5042"
+            },
+            {
+              "path": "ontology/wealth_loan/rules/action_def.json",
+              "sha256": "c7d2eb834ce9c7b18e9aaa486cea11371a223828a66ab7dc217c1c14190cdddb"
+            },
+            {
+              "path": "ontology/wealth_loan/rules/functions.json",
+              "sha256": "875258e57a29228d8569cc3b7cf991ed67b788a0e44f5725ccbd62ad69760262"
+            },
+            {
+              "path": "ontology/wealth_loan/rules/rule_clauses.json",
+              "sha256": "63fd0bb3a85a80ac923997d6dba91a939b6da874a8fd7034d8dff687c45b8cdc"
+            },
+            {
+              "path": "ontology/wealth_loan/schema/ontology_schema.json",
+              "sha256": "935e0303fd2c93befe38f954522c4284ba82b42d64062d82f2fc51aadc850b49"
+            }
+          ],
+          "sourceStatus": "DRAFT",
+          "version": "1.0.2"
+        },
+        "sourceRevision": 0,
+        "state": "NEED_INPUT",
+        "unknownCount": 0
+      },
+      "sourceMode": "mixed",
+      "sourceProvenance": {
+        "asOf": null,
+        "capabilityId": "bank.recommend.prepare",
+        "connectionId": "",
+        "connectionRevision": null,
+        "dataVersion": "uap.recommendation/1",
+        "environmentId": "yitong-live",
+        "provider": "platform-controlled-tools",
+        "retrievedAt": "2026-11-12T05:12:50.264676+00:00",
+        "sourceDigest": "456442d062c57a43dd0a2c0ba686ae3156f218fce53c78e023f8eb9fc8f1ae39",
+        "sourceMode": "mixed"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "adapter": "recommendation",
+      "argumentsDigest": "0a2dec72943989a1b523740bec12f68b91190218e1948037fba66ae5377c3f0d",
+      "capabilityId": "semantic.shacl.validate",
+      "effect": "read",
+      "replayedReceipt": false,
+      "result": {
+        "approvedIds": [],
+        "businessApproval": false,
+        "checkedFocusCount": 0,
+        "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+        "status": "NOT_RUN_NEED_INPUT"
+      },
+      "sourceMode": "mixed",
+      "sourceProvenance": {
+        "asOf": null,
+        "capabilityId": "semantic.shacl.validate",
+        "connectionId": "",
+        "connectionRevision": null,
+        "dataVersion": "uap.recommendation/1",
+        "environmentId": "yitong-live",
+        "provider": "platform-controlled-tools",
+        "retrievedAt": "2026-11-12T05:12:50.402200+00:00",
+        "sourceDigest": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854",
+        "sourceMode": "mixed"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "adapter": "recommendation",
+      "argumentsDigest": "0a2dec72943989a1b523740bec12f68b91190218e1948037fba66ae5377c3f0d",
+      "capabilityId": "strategy.rank",
+      "effect": "read",
+      "replayedReceipt": false,
+      "result": {
+        "assignment": {
+          "bucket": 89,
+          "cohort": "bank-scenario-stable-subject-v1",
+          "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+          "percent": 0,
+          "selected": "baseline",
+          "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+          "strategyId": "wealth-source-ranking",
+          "strategyVersion": "1.0.0"
+        },
+        "authorizationChecks": "[REDACTED]",
+        "evaluatedCount": 0,
+        "excluded": [],
+        "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+        "product_indices": [],
+        "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+        "strategyId": "wealth-source-ranking",
+        "strategyVersion": "1.0.0",
+        "validationDigest": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854"
+      },
+      "sourceMode": "mixed",
+      "sourceProvenance": {
+        "asOf": null,
+        "capabilityId": "strategy.rank",
+        "connectionId": "",
+        "connectionRevision": null,
+        "dataVersion": "uap.recommendation/1",
+        "environmentId": "yitong-live",
+        "provider": "platform-controlled-tools",
+        "retrievedAt": "2026-11-12T05:12:50.545718+00:00",
+        "sourceDigest": "dfe4c0848f3c86e7051c6fe4715f2c6abf318a00c53fc1bccdae9656689aa8a1",
+        "sourceMode": "mixed"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "adapter": "recommendation",
+      "argumentsDigest": "0a2dec72943989a1b523740bec12f68b91190218e1948037fba66ae5377c3f0d",
+      "capabilityId": "recommendation.deliver",
+      "effect": "read",
+      "replayedReceipt": false,
+      "result": {
+        "authorizationRevision": "[REDACTED]",
+        "businessApproval": false,
+        "candidateCount": 0,
+        "candidateScopeComplete": false,
+        "cards": [],
+        "complete": false,
+        "compliance": {
+          "approvedIds": [],
+          "businessApproval": false,
+          "checkedFocusCount": 0,
+          "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "status": "NOT_RUN_NEED_INPUT"
+        },
+        "confirmedCount": 0,
+        "evaluations": [],
+        "gateReceipts": {
+          "prepare": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "rank": "dfe4c0848f3c86e7051c6fe4715f2c6abf318a00c53fc1bccdae9656689aa8a1",
+          "validate": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854"
+        },
+        "intent": {
+          "amount": {
+            "amount_minor": 5000000,
+            "currency": "CNY",
+            "scale": 2
+          },
+          "channel": "mobile",
+          "compares_actual_cost": false,
+          "entry": "user_initiated",
+          "external_share": false,
+          "max_term_days": 90,
+          "new_assessment_requested": false,
+          "preference": "yield",
+          "requires_redemption": false,
+          "stage": "consultation",
+          "uses_existing_lots": false,
+          "uses_fast_redemption": false,
+          "uses_professional_treatment": false
+        },
+        "missingQuestions": [
+          "您是否接受本金随市场波动？",
+          "本次是首次购买、追加购买还是赎回？"
+        ],
+        "mode": "wealth",
+        "ontologyBinding": null,
+        "product_indices": [],
+        "protocolVersion": "uap.banking-recommendation/1",
+        "quality": null,
+        "ranking": {
+          "assignment": {
+            "bucket": 89,
+            "cohort": "bank-scenario-stable-subject-v1",
+            "configDigest": "8a34c52e4a796026884b599ada59410c494ae24a4db5732dd908104dbbee636e",
+            "percent": 0,
+            "selected": "baseline",
+            "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+            "strategyId": "wealth-source-ranking",
+            "strategyVersion": "1.0.0"
+          },
+          "authorizationChecks": "[REDACTED]",
+          "evaluatedCount": 0,
+          "excluded": [],
+          "preparationDigest": "9f99890e256e711b284114c5be14f53e89e91e2f313b21574367931b4cb38394",
+          "product_indices": [],
+          "strategyDigest": "9f679ad366620f27de8dd2f187e4cd2ce1ba2733ca68b1d46857c5270b143dac",
+          "strategyId": "wealth-source-ranking",
+          "strategyVersion": "1.0.0",
+          "validationDigest": "e5e6f8b2f88496475d868d3dac0352f1daa6e7297f691f064901eefd1f0dc854"
+        },
+        "sourceRevision": 0,
+        "state": "NEED_INPUT",
+        "summary": "需要补充本次意图。",
+        "toolRecords": [],
+        "unknownCount": 0
+      },
+      "sourceMode": "mixed",
+      "sourceProvenance": {
+        "asOf": null,
+        "capabilityId": "recommendation.deliver",
+        "connectionId": "",
+        "connectionRevision": null,
+        "dataVersion": "uap.recommendation/1",
+        "environmentId": "yitong-live",
+        "provider": "platform-controlled-tools",
+        "retrievedAt": "2026-11-12T05:12:50.706802+00:00",
+        "sourceDigest": "1cd909b64d4dc1a026f900e197e7754c64cd4af590c4a2d50f49b20518f9ea6c",
+        "sourceMode": "mixed"
+      },
+      "status": "COMPLETED"
+    }
+  ]
+}

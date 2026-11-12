@@ -1,0 +1,310 @@
+{
+  "reviewId": "UAP-NORM-REVIEW-20261110",
+  "date": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "status": "ASSESSMENT_COMPLETE_NO_PRODUCT_IMPLEMENTATION",
+  "mode": "Review",
+  "modules": [
+    "ontology engineering",
+    "process/status governance",
+    "tool contracts",
+    "manual applicability"
+  ],
+  "normVersion": "1.14.1",
+  "normPath": "E:/屹通/docs/业务本体与数字员工工程化交付方案_v1.12.md",
+  "inputs": [
+    {
+      "path": "E:/屹通/docs/工具评估/20261110-交付方案v1.14.1-局部修订后复评.md",
+      "sha256": "01ebecd4bb58a07212c6a176519bf9d5f9e7848027da3d57115236b864c6cd95",
+      "bytes": 8498
+    },
+    {
+      "path": "E:/屹通/docs/业务本体与数字员工工程化交付方案_v1.12.md",
+      "sha256": "678dc5c335ac993de72af72831a12cdb5e96aa764513457c610652b5825aac81",
+      "bytes": 354846
+    },
+    {
+      "path": "E:/屹通/docs/参考示例/本体工程_TEST_ONLY_v1.14.1.zip",
+      "sha256": "3c6e2888a0961ffeee71b68a461ac9896cedb6c74f626b16adf188114ddc011d",
+      "bytes": 19784
+    },
+    {
+      "path": "E:/屹通/项目/通用智能体平台/platform/docs/操作手册-业务人员与平台管理员.md",
+      "sha256": "d4a0459870bff58214e99ab4dd7c81c743e8de8b7a9bfc87745e81332fa03a49",
+      "bytes": 49708
+    }
+  ],
+  "currentManual": {
+    "version": "1.4",
+    "updated": "2026-11-09",
+    "images": 37,
+    "strictTlsReadback": true,
+    "updateNeeded": "Engineering/admin guidance; existing feature steps already updated; no unsupported UI features to be documented as implemented"
+  },
+  "controls": [
+    {
+      "controlId": "CTL-ONT-SEM",
+      "status": "PARTIAL",
+      "normLine": 521,
+      "implemented": [
+        "actual OWL reasoning",
+        "bounded expressions and named concepts",
+        "source-bound sufficient justifications"
+      ],
+      "remaining": [
+        "asset-specific definition direction and scope traceability",
+        "independent positive and non-entailment cases"
+      ],
+      "findingIds": [],
+      "applicability": "When semantic classification or relationship reasoning is claimed"
+    },
+    {
+      "controlId": "CTL-ONT-VIEW",
+      "status": "PARTIAL_WITH_REPRODUCED_GAP",
+      "normLine": 337,
+      "implemented": [
+        "asserted/materialized read queries",
+        "RDFS-assisted SHACL",
+        "HermiT materialization"
+      ],
+      "remaining": [
+        "per-shape asserted/derived validation choice",
+        "expected versus actual target coverage",
+        "coverage gate"
+      ],
+      "findingIds": [
+        "UAP-NORM-01"
+      ],
+      "applicability": "When inference-dependent classification selects validation targets"
+    },
+    {
+      "controlId": "CTL-ONT-ID",
+      "status": "PARTIAL_DOMAIN_VALIDATION_REQUIRED",
+      "normLine": 1314,
+      "implemented": [
+        "tenant/object namespace and authorization",
+        "versioned mappings and sources"
+      ],
+      "remaining": [
+        "actual cross-source identity criteria",
+        "contract/time scoped roles and n-ary relations acceptance"
+      ],
+      "findingIds": [],
+      "applicability": "When multiple sources, institutions, roles or relation allocations are in scope"
+    },
+    {
+      "controlId": "CTL-ONT-COMP",
+      "status": "PARTIAL",
+      "normLine": 716,
+      "implemented": [
+        "pinned ontology/profile/mapping references",
+        "merged model consistency checks",
+        "remote imports rejected explicitly"
+      ],
+      "remaining": [
+        "complete allowed composition declaration",
+        "critical-class and joint-CQ receipts",
+        "consumer-specific composition acceptance"
+      ],
+      "findingIds": [],
+      "applicability": "When several semantic dependencies or mappings are actually loaded"
+    },
+    {
+      "controlId": "CTL-ONT-CQ",
+      "status": "PARTIAL_WITH_REPRODUCED_GAP",
+      "normLine": 394,
+      "implemented": [
+        "pinned query files",
+        "row constraints and contains assertions",
+        "run and evidence records"
+      ],
+      "remaining": [
+        "public query contract alignment",
+        "declared-to-executed CQ count validation",
+        "typed exact set/multiset/ordered comparisons"
+      ],
+      "findingIds": [
+        "UAP-NORM-02"
+      ],
+      "applicability": "When an asset claims to answer business competency questions"
+    },
+    {
+      "controlId": "CTL-ONT-COV",
+      "status": "NOT_ENFORCED_AS_NORMATIVE_CHAIN",
+      "normLine": 596,
+      "implemented": [
+        "file/source manifests",
+        "package and run references"
+      ],
+      "remaining": [
+        "requirement-CQ-definition-source-assertion-evidence chain",
+        "predeclared coverage denominators and unresolved items"
+      ],
+      "findingIds": [],
+      "applicability": "When ontology construction or business coverage is being accepted"
+    },
+    {
+      "controlId": "CTL-ONT-TIME",
+      "status": "CONDITIONAL_PARTIAL",
+      "normLine": 1421,
+      "implemented": [
+        "immutable historical run snapshots",
+        "some domain asOf projections",
+        "fresh-snapshot recomputation"
+      ],
+      "remaining": [
+        "general valid-time/known-time consumer contract acceptance",
+        "correction/retraction propagation for claimed historical/current views"
+      ],
+      "findingIds": [],
+      "applicability": "When history re-evaluation or reusable derived results are claimed; no blanket bitemporal database requirement"
+    },
+    {
+      "controlId": "CTL-ONT-CHANGE",
+      "status": "PARTIAL",
+      "normLine": 1931,
+      "implemented": [
+        "draft-review-release-deprecate-retire lifecycle",
+        "fixed digest bindings",
+        "prior runs retained"
+      ],
+      "remaining": [
+        "semantic and CQ protection comparison",
+        "consumer compatibility and actual migration/rollback combinations"
+      ],
+      "findingIds": [],
+      "applicability": "When semantic definitions, mappings, runtimes or consumer dependencies change"
+    }
+  ],
+  "findings": [
+    {
+      "id": "UAP-NORM-01",
+      "priorityForNormAdoption": "P1",
+      "evidenceLevel": "REPRODUCED_WITH_ACTIVE_ARTIFACT",
+      "probes": [
+        "inferred_target_not_checked",
+        "explicit_target_is_checked"
+      ],
+      "code": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java:112",
+      "evidence": "PLATFORM-PROBES.json",
+      "productionIncidentClaimed": false
+    },
+    {
+      "id": "UAP-NORM-02",
+      "priorityForNormAdoption": "P1",
+      "evidenceLevel": "REPRODUCED_WITH_ACTIVE_ARTIFACT",
+      "probes": [
+        "required_value_prefix_is_accepted",
+        "schema_advertised_queries_not_executed"
+      ],
+      "code": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java:56",
+      "evidence": [
+        "PLATFORM-PROBES.json",
+        "PLATFORM-PROBES-CQ-PUBLIC.json"
+      ],
+      "productionIncidentClaimed": false
+    },
+    {
+      "id": "UAP-NORM-03",
+      "priorityForNormAdoption": "P1",
+      "evidenceLevel": "SOURCE_AND_CONTRACT_REVIEW",
+      "code": "platform/core/src/main/java/io/uap/core/ReasoningService.java:44",
+      "missingContract": "Versioned purpose-aware control receipts, applicability evidence and aggregate stage gates",
+      "existingGuardsPreserved": [
+        "current execution authorization",
+        "reviewed assets",
+        "READY snapshots for business runs"
+      ],
+      "productionAuthorizationBypassClaimed": false
+    },
+    {
+      "id": "UAP-NORM-04",
+      "priorityForNormAdoption": "P1",
+      "evidenceLevel": "SOURCE_AND_CONTRACT_REVIEW",
+      "code": "platform/core/src/main/java/io/uap/core/ReasoningService.java:16",
+      "missingContract": "Sealed diagnostic purpose and input-quality metadata for INVALID snapshot reads",
+      "businessRunGuard": "platform/core/src/main/java/io/uap/core/RunService.java:98",
+      "productionAuthorizationBypassClaimed": false
+    }
+  ],
+  "verification": {
+    "referenceNamedTests": 26,
+    "referenceFailures": 0,
+    "referenceErrors": 0,
+    "referenceSkipped": 0,
+    "finiteGate3840Probe": "Prior evidence read, not rerun here",
+    "platformPureEngineProbes": 5,
+    "counterexampleCases": 3,
+    "positiveControlCases": 2,
+    "activeSemanticSha256": "6db8af6bc068b31f757b8e3e183852450834a9ec90d2052a1f38be6bb62d128d",
+    "wholePlatformSuite": "NOT_RUN_THIS_REVIEW",
+    "independentThirdParty": "NOT_PERFORMED",
+    "regulatoryCurrency": "NOT_REASSESSED",
+    "paidModelCalls": 0,
+    "businessWrites": 0,
+    "serviceRestarts": 0
+  },
+  "maturityGranted": null,
+  "gateDecision": null,
+  "codeSnapshot": [
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "sha256": "d8e31e9ce0cbc55f5eaed532ffea7a41915931a62a9a4b8c6637aff8e3035008",
+      "bytes": 15861
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "sha256": "b3b843ce073e5a43fff4b657794590bc08ab7c1c465c47030fa55e4364bb7812",
+      "bytes": 23448
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ReasoningEngine.java",
+      "sha256": "d321d634c79b67aef5efb26ee718ccaf44532e0eff31f9828428b1383acd7003",
+      "bytes": 27195
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ReasoningService.java",
+      "sha256": "7913f845c1ada30c2bc74fee0693f96c5a736f574961ebc4ed454925a0e0c11e",
+      "bytes": 13182
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OntologyBundleService.java",
+      "sha256": "cdc3d2fa06c4f51a1b1d8ee1fc718e6ab75b902f7b1a6602e9a38c77f813d5bf",
+      "bytes": 19928
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "sha256": "400edba1248594e99d766a7bfed41d7c8a76a86a536bc5c34f091d63c2aa531b",
+      "bytes": 44824
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "sha256": "0615d2df61c32d58dd5a78a5e742463ec8090fe3028e3277ca0c9941ec6a33f4",
+      "bytes": 52348
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "sha256": "c4e80aefe16dd021fc90c0077f7450578bdf5553a1d120ea447efe56dad98b8b",
+      "bytes": 14145
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/DomainAssetService.java",
+      "sha256": "ae3e7bacd42ec2a03c948605139b49cb91b647f4736c09feee7ce51a8dd20d3d",
+      "bytes": 16151
+    },
+    {
+      "path": "platform/contracts/OntologyBundle.schema.json",
+      "sha256": "a63b27a72c6545b58f5656e937ce7e2b994f8831f46637496c1b0f6aadc5d835",
+      "bytes": 3014
+    },
+    {
+      "path": "platform/docs/ONTOLOGY-REASONING.md",
+      "sha256": "f22d999250e6b79550bcb2547ed42e7bd828fc68137622b71adbe41523059bde",
+      "bytes": 7511
+    }
+  ],
+  "platformChangesMade": false,
+  "normSourceChangesMade": false,
+  "manualSourceChangesMade": false,
+  "evidenceRoot": "D:\\CodexRuntime\\yitong-universal-agent-platform\\norm-review-20261110"
+}

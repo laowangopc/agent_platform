@@ -1,0 +1,58 @@
+{
+  "id": "wealth-loan-cloud-source-assets",
+  "version": "1.0.0",
+  "state": "CLOUD_SOURCE_ASSETS_PUBLISHED_EXECUTION_PENDING",
+  "recordedAt": "2026-11-10T10:42:11.377308+00:00",
+  "files": [
+    {
+      "path": "resources/wealth-loan-cloud-20261110/README.md",
+      "sha256": "eaa712279eb8dc397937a9053ce5171500547f9ab057b7f404a10e3e5e50e789",
+      "bytes": 7538
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/publish.py",
+      "sha256": "70492530ec016a4713c10f090e9e478e71ab60f27ebee91a68b7fbbd462f45c2",
+      "bytes": 19108
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/source-audit.json",
+      "sha256": "ff56d7f4950f60cc46ab4b97d774052fc930020819bc109a8ac6fa81541215db",
+      "bytes": 44610
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/ontology-source.json",
+      "sha256": "d75210f05837365e918a5bfd63fa47beeede3fb186358dee950a1d6d68f81295",
+      "bytes": 1167861
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/tool-source.json",
+      "sha256": "d10b88339552a1082e9ffbbe61b13a5a000524036a69ff3bfd661570f98cfba2",
+      "bytes": 594358
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/registry-requests.json",
+      "sha256": "d916ffc7ee11da69e44589f84f4b61367e669299e4cc50da57219fb9e037c25d",
+      "bytes": 279327
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/cloud-receipt.json",
+      "sha256": "54525cedb93d1a7e81a639c023195b89fb479481db288d3245d3d77faad5c4a4",
+      "bytes": 2625
+    },
+    {
+      "path": "server/理财贷款本体与取数工具-云端资产发布-20261110.md",
+      "sha256": "26284ee2aed2b83cb10808f1ce95febe2d4db9a39e617b98850bfd523c8fc14e",
+      "bytes": 2688
+    },
+    {
+      "path": "resources/wealth-loan-cloud-20261110/originals/wealth_loan-ontology-package-v1.0.0-20261110.zip",
+      "sha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+      "bytes": 987655
+    }
+  ],
+  "cloudRoot": "/opt/yitong-uap/full/resources/wealth-loan-1.0.0-20261110",
+  "sourceZipSha256": "3a2cbb10403a70039e024cd17d971ed836ac1245ae9cfdde0338d6d626cfb466",
+  "executionEnabled": false,
+  "bankDataSource": "PENDING_CONNECTION",
+  "sourceOnly": true
+}

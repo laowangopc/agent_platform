@@ -1,0 +1,50 @@
+{
+  "guides": [
+    {
+      "id": "interview-script",
+      "path": "interview-script.md",
+      "sha256": "bb3944b5ce0a863fe1f4f5475e2d2008efa46fa7ea547c08e2c0aca4b99af97b",
+      "source": "D:/codex-home/skills/interview-script/SKILL.md",
+      "sourceSha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+      "adaptation": "Scoped instruction extract for user product-studio contract; no referenced executors installed or claimed",
+      "overrides": "Native static desktop files; no npm, imagegen, extra approval gates, browser/deploy/version duplication"
+    },
+    {
+      "id": "synthesize-research",
+      "path": "synthesize-research.md",
+      "sha256": "40832647edbee5d7a36b22cbeeab1f55d6d651e0d326c07b4e15de5699921a96",
+      "source": "D:/codex-home/skills/synthesize-research/SKILL.md",
+      "sourceSha256": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c",
+      "adaptation": "Scoped instruction extract for user product-studio contract; no referenced executors installed or claimed",
+      "overrides": "Native static desktop files; no npm, imagegen, extra approval gates, browser/deploy/version duplication"
+    },
+    {
+      "id": "ai-docs",
+      "path": "ai-docs.md",
+      "sha256": "d4500300cab762444e68ca6c7dafcbb07403018255578ff230e4447cb89c6760",
+      "source": "D:/codex-home/skills/ai-docs/SKILL.md",
+      "sourceSha256": "3da9858bd2e116273e2df4bc295389b45709dd1af88583e922dddac4a7485757",
+      "adaptation": "Scoped instruction extract for user product-studio contract; no referenced executors installed or claimed",
+      "overrides": "Native static desktop files; no npm, imagegen, extra approval gates, browser/deploy/version duplication"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "path": "ui-ux-pro-max.md",
+      "sha256": "66dd4db21287d3417f5a4cc8a80ac5652ed8474384ffcf8e3a390b96745cd98b",
+      "source": "C:/Users/Xiaoniba/.agents/skills/ui-ux-pro-max/SKILL.md",
+      "sourceSha256": "d459d0509f44b1aefaad2e7f758dc9c1a3ea4538adc5b1b519e44150c7e9ee9e",
+      "adaptation": "Scoped instruction extract for user product-studio contract; no referenced executors installed or claimed",
+      "overrides": "Native static desktop files; no npm, imagegen, extra approval gates, browser/deploy/version duplication"
+    },
+    {
+      "id": "frontend-app-builder",
+      "path": "frontend-app-builder.md",
+      "sha256": "61eb2e31de282fc6782a3a5522ad440ce4ac5111f6a4f3385099678e7029651f",
+      "source": "D:/codex-home/skills/frontend-app-builder/SKILL.md",
+      "sourceSha256": "9273de02827b29534be28fb2b37154c1571ac38b4e20d3ef5482b7e22af67394",
+      "adaptation": "Scoped instruction extract for user product-studio contract; no referenced executors installed or claimed",
+      "overrides": "Native static desktop files; no npm, imagegen, extra approval gates, browser/deploy/version duplication"
+    }
+  ],
+  "boundary": "REGISTERED_GUIDANCE_ONLY; execution requires independent runtime evidence"
+}

@@ -6,6 +6,7 @@ import os
 import sqlite3
 import re
 import time
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -27,6 +28,15 @@ def safe_spec(capability_id: str, config: dict) -> dict:
     return {'id': capability_id, **{field: config[field] for field in ('effect', 'adapter', 'inputSchema', 'outputSchema', 'tenants', 'subjects', 'version', 'sourceMode', 'provider', 'dataVersion', 'writeGuarantees', 'requiresChangeControl') if field in config and config[field] is not None}, 'approvalPolicy': config.get('approvalPolicy', 'human' if config.get('effect') == 'write' else 'none'), 'configDigest': configuration_digest(config)}
 
 
+@lru_cache(maxsize=1)
+def _reasoning_schema() -> dict:
+    contract = json.loads((Path(__file__).resolve().parents[2] / 'contracts' / 'ReasoningRequest.schema.json').read_text(encoding='utf-8'))
+    contract.pop('$id', None)  # Embedded tool schemas keep local fragment resolution; the public contract retains its identity.
+    contract['properties'].pop('snapshotId', None)
+    contract['properties'].pop('clientRequestId', None)
+    return contract
+
+
 def registry() -> dict:
     builtins = {
         'knowledge.search': {'adapter': 'knowledge', 'effect': 'read', 'inputSchema': {'type': 'object', 'required': ['query'], 'properties': {'query': {'type': 'string', 'minLength': 1, 'maxLength': 16000}, 'datasetIds': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 100}, 'topK': {'type': 'integer', 'minimum': 1, 'maximum': 50}, 'minScore': {'type': 'number', 'minimum': -1, 'maximum': 1}}, 'additionalProperties': False}, 'outputSchema': {'type': 'object', 'required': ['results']}},
@@ -34,9 +44,12 @@ def registry() -> dict:
         'semantic.entails': {'adapter': 'semantic', 'operation': 'entails', 'effect': 'read', 'inputSchema': {'type': 'object', 'required': ['kind', 'subject', 'predicate', 'object'], 'properties': {'kind': {'enum': ['type', 'objectProperty']}, 'subject': {'type': 'string', 'maxLength': 2000}, 'predicate': {'type': 'string', 'maxLength': 2000}, 'object': {'type': 'string', 'maxLength': 2000}}, 'additionalProperties': False}},
     }
     builtins['ontology.query'] = {'adapter': 'ontology', 'effect': 'read', 'inputSchema': {'type': 'object', 'required': ['queryId'], 'properties': {'queryId': {'type': 'string', 'minLength': 1, 'maxLength': 120}, 'parameters': {'type': 'object'}}, 'additionalProperties': False}}
+    builtins['semantic.reason'] = {'adapter': 'reasoning', 'effect': 'read', 'version': '1.0.0', 'inputSchema': _reasoning_schema(), 'outputSchema': {'type': 'object', 'required': ['runId', 'status', 'snapshotId', 'result', 'artifact']}}
     builtins['document.draft'] = {'adapter': 'document', 'effect': 'read', 'inputSchema': {'type': 'object', 'required': ['templateId', 'templateVersion'], 'properties': {'templateId': {'type': 'string', 'pattern': '^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$'}, 'templateVersion': {'type': 'string', 'pattern': r'^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'}}, 'additionalProperties': False}, 'outputSchema': {'type': 'object', 'required': ['draftText', 'draftHtml', 'draftDigest', 'complete', 'missingFields', 'signable']}}
     for capability in ('decision.results', 'decision.issues'):
         builtins[capability] = {'adapter':'decision', 'operation':capability.split('.')[1], 'effect':'read', 'inputSchema':{'type':'object'}, 'outputSchema':{'type':'object','required':['decisions','snapshotId']}}
+    from .bank_data import specifications as bank_specifications
+    builtins.update(bank_specifications())
     path = os.getenv("UAP_CAPABILITY_REGISTRY_FILE")
     if not path:
         return builtins
@@ -80,6 +93,22 @@ async def resolve(capability_id: str, context: dict) -> dict:
 
 def _schema(schema: dict, value: object, label: str) -> None:
     validate_value(schema, value, label)
+
+async def query_projection(turtle: str, query: str, context: dict) -> dict:
+    """Internal bounded projection owned by an authorized run, using snapshot/query."""
+    await reauthorize(context)
+    if len(turtle.encode())>2_000_000 or re.search(r'\b(SERVICE|LOAD|INSERT|DELETE|CLEAR|DROP|CREATE|COPY|MOVE|ADD)\b',query,re.I):raise WorkerError('SEMANTIC_QUERY_DENIED','投影查询超限或含非只读语句',403)
+    base=os.getenv('UAP_SEMANTIC_BASE_URL','').rstrip('/');token=os.getenv('UAP_SERVICE_TOKEN')
+    if not base or not token:raise WorkerError('SEMANTIC_NOT_CONFIGURED','语义服务未配置',503)
+    source_digest=digest(turtle.encode());ident='projection-'+digest([context['tenantId'],context['subject'],context['runId'],source_digest])
+    request={'id':ident,'turtle':turtle,'shapes':'','sourceDocuments':[{'sourceId':'bank-projection-'+source_digest,'kind':'RUN_BOUND_TOOL_FACT_PROJECTION','path':'tool-projection.ttl','content':turtle,'sha256':source_digest}]}
+    async with httpx.AsyncClient(timeout=55,trust_env=False,follow_redirects=False) as client:
+        response=await client.post(base+'/snapshot',headers={'X-UAP-Service-Token':token},json=request)
+        if response.status_code!=200 or response.json().get('status')!='READY':raise WorkerError('SEMANTIC_PROJECTION_REJECTED','运行投影未形成有效固定语义快照',502)
+        snapshot=response.json();response=await client.post(base+'/query',headers={'X-UAP-Service-Token':token},json={'id':ident,'query':query,'mode':'asserted'})
+        if response.status_code!=200:raise WorkerError('SEMANTIC_QUERY_FAILED','固定运行投影查询失败',502)
+        if len(response.content)>1_000_000:raise WorkerError('SEMANTIC_QUERY_LIMIT','图谱查询结果超限',413)
+        return {**response.json(),'projectionSnapshotId':ident,'projectionSnapshotDigest':snapshot.get('snapshotDigest',snapshot.get('digest')),'sourceGraphSha256':source_digest}
 
 
 def _file(config: dict, key: str) -> Path:
@@ -167,7 +196,25 @@ async def validate_reuse(outcome: dict, args: dict, context: dict, idempotency_k
 
 async def _adapter(config: dict, args: dict, context: dict, idempotency_key: str | None) -> dict | list:
     adapter = config.get("adapter")
+    if adapter == 'recommendation':
+        from .recommendation_runtime import execute as execute_recommendation
+        return await execute_recommendation(config['operation'], args, context)
+    if adapter == 'banking':
+        from .bank_data import execute as execute_bank
+        return await execute_bank(config, args, context)
     parameters = {**args, "_tenant": context["tenantId"], "_subject": context["subject"]}
+    if adapter == 'reasoning':
+        base, token = os.getenv('UAP_CORE_BASE_URL', '').rstrip('/'), os.getenv('UAP_SERVICE_TOKEN', '')
+        if not base or not token or not context.get('runId') or not context.get('snapshotId'):
+            raise WorkerError('REASONING_NOT_CONFIGURED', 'Reasoning requires Core authorization and a pinned execution snapshot', 503)
+        from urllib.parse import quote
+        async with httpx.AsyncClient(timeout=95, trust_env=False, follow_redirects=False) as client:
+            response = await client.post(base + '/api/internal/executions/' + quote(context['runId'], safe='') + '/reasoning', headers={'X-UAP-Service-Token': token}, json={'tenantId': context['tenantId'], 'subject': context['subject'], 'query': args})
+            if response.status_code >= 400:
+                raise WorkerError('REASONING_EXECUTION_REJECTED', 'Server-bound reasoning authorization or execution was rejected', response.status_code)
+            if len(response.content) > 2_000_000:
+                raise WorkerError('REASONING_RESULT_LIMIT', 'Reasoning result exceeds the response budget', 413)
+            return response.json()
     if adapter == 'document':
         from .drafting import generate
         return await generate(args, context)

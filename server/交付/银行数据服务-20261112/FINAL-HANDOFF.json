@@ -1,0 +1,156 @@
+{
+  "status": "COMPLETE_PLATFORM_SCOPE_BUSINESS_DATA_PARTIAL",
+  "completedAt": "2026-11-12T03:40:04.409257+00:00",
+  "platformBaseUrl": "https://124.221.210.78:9443/platform/api",
+  "platformEntry": "https://124.221.210.78:9443/platform/",
+  "openapi": "https://124.221.210.78:9443/platform/api/openapi",
+  "caFile": "E:\\屹通\\项目\\通用智能体平台\\server\\certs\\124.221.210.78-product-ca.pem",
+  "release": {
+    "release": "20261112T032515448462Z-bank-data-v7",
+    "source": "/opt/yitong-uap/full/releases/20261112T032515448462Z-bank-data-v7"
+  },
+  "bankBaseUrl": "https://bank-acdata-api-angxthygbv.cn-hangzhou.fcapp.run/api/data/v1",
+  "initialBankContract": "1.1.0",
+  "finalVerifiedBankContract": "1.2.0",
+  "bankSourceScope": "Only P3401000002; source-labelled scenario/public data retained",
+  "authorizationExpiresAt": "2026-12-11T00:49:22.641Z",
+  "credentialFile": "/opt/yitong-uap/full/shared/bank-data-private-20261112/credential.json",
+  "profileFile": "/opt/yitong-uap/full/shared/bank-data-private-20261112/profile.json",
+  "credentialPermissions": {
+    "bank-data-private-20261112": {
+      "mode": "0o700",
+      "owner": "yitong-uap-full"
+    },
+    "profile.json": {
+      "mode": "0o600",
+      "owner": "yitong-uap-full"
+    },
+    "credential.json": {
+      "mode": "0o600",
+      "owner": "yitong-uap-full"
+    }
+  },
+  "bankTokenProtocol": "Custom application token, 3600 seconds, explicit 401 refresh at most once for a read",
+  "bffPlatformIdentityIssued": false,
+  "secretsIncluded": false,
+  "assetIds": {
+    "currentToolPackage": "bank-data-read-tools@1.2.0",
+    "registryToolPackage": "bank-data-tools-source-1.2.0",
+    "readOperations": 79,
+    "recommendationPackage": "wealth-loan-recommendation-runtime@1.0.0",
+    "agentId": "wealth-loan-recommender",
+    "skillId": "recommend-products",
+    "recommendationTool": "bank.recommend.evaluate@1.0.0",
+    "originalOntology": "wealth-loan@1.0.0",
+    "originalOntologyStatus": "DRAFT",
+    "runtime": "wealth-loan-runtime@1.0.0"
+  },
+  "executedOperationsEvidence": "CLOUD-BOUNDARY-SUMMARY-1.2.0.json",
+  "runEvidence": "RUN-ACCEPTANCE.json",
+  "runs": [
+    {
+      "mode": "loan",
+      "realModel": false,
+      "runId": "b9b1d04f-e462-49ba-84ed-8f52a479bd5f",
+      "artifactId": "e181ccdf-16ce-4253-a280-f339d0a7cf80",
+      "runStatus": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "candidateCount": 5,
+      "confirmedCount": 0,
+      "unknownCount": 2,
+      "sourceRevision": 6616,
+      "toolRecords": 35,
+      "savedEvidenceFileSha256": "19e0008aa298a170e8aca433df0e814cf5b0de8d657abf553901aa95aeef62ef",
+      "bytes": 1778360
+    },
+    {
+      "mode": "wealth",
+      "realModel": false,
+      "runId": "38c1a047-2807-4423-a7d8-d200bdab6f69",
+      "artifactId": "fbf5da71-fff0-435f-9f6b-d656bcbac167",
+      "runStatus": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "candidateCount": 50,
+      "confirmedCount": 0,
+      "unknownCount": 33,
+      "sourceRevision": 7416,
+      "toolRecords": 128,
+      "savedEvidenceFileSha256": "307c9cb0b1462cbd61e0d4475dfd530715d6916d93ed83368dbc47183abb15e7",
+      "bytes": 10058681
+    },
+    {
+      "mode": "loan",
+      "realModel": true,
+      "runId": "d5de0fcf-0fed-408d-8d84-de7d7e5c2b7f",
+      "artifactId": "ae720d71-d725-4f1d-8899-bf60a55f0460",
+      "runStatus": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "candidateCount": 5,
+      "confirmedCount": 0,
+      "unknownCount": 2,
+      "sourceRevision": 7416,
+      "toolRecords": 38,
+      "savedEvidenceFileSha256": "f0d12201aac68f2ded888be93f0b07b67e043816d67cec09b90c697724757aab",
+      "bytes": 1806212
+    },
+    {
+      "mode": "wealth",
+      "realModel": true,
+      "runId": "fa862749-6412-4aba-ab27-3d7f2a543fa1",
+      "artifactId": "8c92288c-8539-408b-96d7-819b00f3b4c1",
+      "runStatus": "PARTIAL",
+      "businessState": "NEED_DATA",
+      "candidateCount": 50,
+      "confirmedCount": 0,
+      "unknownCount": 33,
+      "sourceRevision": 7416,
+      "toolRecords": 128,
+      "savedEvidenceFileSha256": "3d5b32dfe32250c5270aa036b49c64e91bd658fd911e80403ae154b5ba294310",
+      "bytes": 10064295
+    }
+  ],
+  "tests": {
+    "corePassed": 318,
+    "coreFailed": 0,
+    "workerPassed": 686,
+    "workerSkipped": 1,
+    "subtestsPassed": 14,
+    "skipReason": "Original designated Windows physical input root not present on cloud server",
+    "standaloneSchemasChecked": 158,
+    "liveBoundaryReadCases": 16,
+    "liveNegativeCases": 4,
+    "browserChecks": 6
+  },
+  "serviceProtection": {
+    "nonUapContainersUnchanged": 55,
+    "businessGatewayConfigsUnchanged": 5,
+    "bankServiceChanged": false,
+    "mobileSourceOrServiceChanged": false,
+    "productStudioChanged": false,
+    "publicPortsAdded": []
+  },
+  "lifecycle": {
+    "reclaimedTrialReleaseCopies": 5,
+    "logicalNetBytesReclaimed": 719084511,
+    "wholeFilesystemAvailableDelta": 624357376,
+    "currentAndRollbackRetained": true,
+    "backupSequenceCount": 2,
+    "fullSourceArchivesVerified": true
+  },
+  "localDelivery": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\银行数据服务-20261112",
+  "cloudDelivery": "/opt/yitong-uap/full/evidence/bank-data-integration-20261112/delivery",
+  "formalArchive": "PENDING_Z_UNAVAILABLE",
+  "remaining": [
+    "Mobile bank BFF dedicated platform identity and trusted login-customer binding/wiring",
+    "Actual production facts, suitable approved mappings and bank business acceptance",
+    "Original DRAFT ontology review/full native semantic conversion is not claimed",
+    "79 supported bank operations were not all independently live exercised",
+    "One original physical-input verification skipped on cloud server",
+    "Formal Z archive pending"
+  ],
+  "noNewRequiredInputForCompletedPlatformScope": true,
+  "criticalInputsForBankBff": [
+    "Trusted bank login-subject/customer identity contract and dedicated BFF principal",
+    "Bank-side extension only if customers beyond P3401000002 are required"
+  ]
+}

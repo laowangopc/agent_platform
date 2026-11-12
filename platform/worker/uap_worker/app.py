@@ -32,6 +32,8 @@ app = FastAPI(title="Universal Agent Platform Worker", version="1.0.0")
 
 from .workbench import install_workbench
 install_workbench(app)
+from .collaboration_gateway import install as install_collaboration_gateway
+install_collaboration_gateway(app)
 
 
 async def service_auth(x_uap_service_token: str | None = Header(default=None)) -> None:
