@@ -14,7 +14,7 @@ class BusinessAgentChatTest {
  Identity who=new Identity("chat-test","u1",Set.of("ADMIN"));
  BankingService bank;HarnessService harness;BusinessApplicationService business;RunService runs;EnvironmentBindingService env;BusinessAgentChatService service;
  @BeforeEach void setup(){
-  p.db.update("DELETE FROM platform_assets WHERE tenant_id='chat-test'");bank=mock(BankingService.class);harness=mock(HarnessService.class);business=mock(BusinessApplicationService.class);runs=mock(RunService.class);env=mock(EnvironmentBindingService.class);
+  p.db.update("DELETE FROM platform_assets WHERE tenant_id='chat-test'");p.db.update("DELETE FROM agent_turns WHERE tenant_id='chat-test'");p.db.update("DELETE FROM agent_sessions WHERE tenant_id='chat-test'");bank=mock(BankingService.class);harness=mock(HarnessService.class);business=mock(BusinessApplicationService.class);runs=mock(RunService.class);env=mock(EnvironmentBindingService.class);
   when(env.environmentId()).thenReturn("test-live");when(business.apps(any())).thenReturn(List.of());when(bank.customer(any())).thenReturn("C1");when(bank.config()).thenReturn(Map.of("packageId","test-bank","packageVersion","1.2.0"));
   when(env.released(any(),eq("test-bank"))).thenReturn(Map.of("id","test-bank","version","1.2.0","metadata",Map.of("taskContract","product-recommendation/1"),"agents",List.of(Map.of("id","wealth-loan-recommender","name","产品助手","skillIds",List.of("recommend"))),"skills",List.of(Map.of("id","recommend","name","产品推荐"))));
   when(bank.create(any(),any())).thenReturn(Map.of("id","bank-source","revision",1));when(bank.session(any(),eq("bank-source"))).thenReturn(Map.of("id","bank-source","revision",1));

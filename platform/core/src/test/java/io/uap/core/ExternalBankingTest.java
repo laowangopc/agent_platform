@@ -53,13 +53,13 @@ class ExternalBankingTest {
   var s=create("bank-user-A");for(String key:List.of("userId","customer_id","customerId","businessSubject","context","facts","overrides")){var request=Map.<String,Object>of("userId","bank-user-A","clientRequestId","m1","expectedRevision",1,"message","我想买理财","intent",Map.of(key,"C2"));assertEquals(400,assertThrows(ApiException.class,()->service.message(app,str(s,"id"),request)).status);}assertEquals(1,((Number)service.session(app,"bank-user-A",str(s,"id")).get("revision")).intValue());verifyNoInteractions(remote);
  }
  @Test void everyToolAuthorizationIsBoundToThePersistedBankUserAndCurrentGrant(){
-  var previous=authorization.bankSubjects;
-  @SuppressWarnings("unchecked") org.springframework.beans.factory.ObjectProvider<BankBusinessSubject> provider=mock(org.springframework.beans.factory.ObjectProvider.class);
-  when(provider.getObject()).thenReturn(subjects);authorization.bankSubjects=provider;
+  var previous=authorization.endUsers;
+  @SuppressWarnings("unchecked") org.springframework.beans.factory.ObjectProvider<EndUserBindings> provider=mock(org.springframework.beans.factory.ObjectProvider.class);
+  when(provider.getObject()).thenReturn(new EndUserBindings(List.of(subjects)));authorization.endUsers=provider;
   try{
    String id=PlatformService.uuid(),now=PlatformService.now();var bankUser=subjects.resolve(app,"bank-user-A");var request=Map.of("kind","agent","roles",app.roles(),"_businessSubject",bankUser);p.db.update("INSERT INTO agent_runs(id,tenant_id,subject_id,package_id,package_version,snapshot_id,status,revision,request_payload,result_payload,created_at,updated_at) VALUES (?,?,?,'_platform','0.0.0','','RUNNING',1,?,'{}',?,?)",id,app.tenantId(),app.subject(),json.write(request),now,now);
    var call=new LinkedHashMap<String,Object>(Map.of("tenantId",app.tenantId(),"subject",app.subject(),"businessSubject",bankUser));assertEquals(true,authorization.authorize(id,call).get("allowed"));
    call.put("businessSubject",subjects.resolve(app,"bank-user-B"));assertEquals(false,authorization.authorize(id,call).get("allowed"));call.remove("businessSubject");assertEquals(false,authorization.authorize(id,call).get("allowed"));call.put("businessSubject",bankUser);grant.put("enabled",false);assertEquals(false,authorization.authorize(id,call).get("allowed"));verifyNoInteractions(remote);
-  }finally{authorization.bankSubjects=previous;}
+  }finally{authorization.endUsers=previous;}
  }
 }
