@@ -19,7 +19,7 @@
       "healthcheck": {
         "test": [
           "CMD-SHELL",
-          "pg_isready -U uap_admin -d uap"
+          "pg_isready -h 127.0.0.1 -U uap_admin -d uap"
         ],
         "interval": "5s",
         "timeout": "3s",
@@ -52,7 +52,10 @@
       "image": "uap/semantic:1.0.0",
       "build": {
         "context": "..",
-        "dockerfile": "deploy/Dockerfile.semantic"
+        "dockerfile": "deploy/Dockerfile.semantic",
+        "secrets": [
+          "uap_build_ca"
+        ]
       },
       "environment": {
         "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
@@ -89,7 +92,10 @@
       "image": "uap/worker:1.0.0",
       "build": {
         "context": "..",
-        "dockerfile": "deploy/Dockerfile.worker"
+        "dockerfile": "deploy/Dockerfile.worker",
+        "secrets": [
+          "uap_build_ca"
+        ]
       },
       "command": [
         "uvicorn",
@@ -140,7 +146,13 @@
         "UAP_MODEL_VERSION": "${UAP_MODEL_VERSION:-unknown}",
         "UAP_MODEL_ROUTE_ID": "${UAP_MODEL_ROUTE_ID:-default}",
         "LANGSMITH_TRACING": "false",
-        "LANGCHAIN_TRACING_V2": "false"
+        "LANGCHAIN_TRACING_V2": "false",
+        "UAP_WORKBENCH_ENABLED": "true",
+        "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
+        "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
+        "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
+        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -226,7 +238,13 @@
         "UAP_MODEL_VERSION": "${UAP_MODEL_VERSION:-unknown}",
         "UAP_MODEL_ROUTE_ID": "${UAP_MODEL_ROUTE_ID:-default}",
         "LANGSMITH_TRACING": "false",
-        "LANGCHAIN_TRACING_V2": "false"
+        "LANGCHAIN_TRACING_V2": "false",
+        "UAP_WORKBENCH_ENABLED": "true",
+        "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
+        "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
+        "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
+        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -253,6 +271,56 @@
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
       }
     },
+    "dsh-host": {
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=256m"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped",
+      "networks": [
+        "backend"
+      ],
+      "image": "uap/dsh-host:1.0.0",
+      "build": {
+        "context": "..",
+        "dockerfile": "deploy/Dockerfile.dsh",
+        "secrets": [
+          "uap_build_ca"
+        ]
+      },
+      "environment": {
+        "UAP_CORE_BASE_URL": "http://core:8088",
+        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
+        "UAP_DSH_GATEWAY_URL": "http://worker:8092/collaboration/llm/v1",
+        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}",
+        "UAP_COLLABORATION_DATA": "/var/lib/uap/dsh",
+        "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
+        "UAP_DATA_MODE": "${UAP_DATA_MODE:?required}"
+      },
+      "volumes": [
+        "dsh-data:/var/lib/uap/dsh"
+      ],
+      "mem_limit": "1100m",
+      "pids_limit": 192,
+      "depends_on": {
+        "core": {
+          "condition": "service_healthy"
+        },
+        "worker": {
+          "condition": "service_started"
+        }
+      },
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
+    },
     "core": {
       "read_only": true,
       "tmpfs": [
@@ -271,7 +339,10 @@
       "image": "uap/core:1.0.0",
       "build": {
         "context": "..",
-        "dockerfile": "deploy/Dockerfile.core"
+        "dockerfile": "deploy/Dockerfile.core",
+        "secrets": [
+          "uap_build_ca"
+        ]
       },
       "environment": {
         "SPRING_PROFILES_ACTIVE": "production",
@@ -293,7 +364,12 @@
         "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
         "UAP_DATA_MODE": "${UAP_DATA_MODE:?required}",
         "UAP_RELEASE_MODE": "strict",
-        "UAP_EXTERNAL_WRITES_FROZEN": "${UAP_EXTERNAL_WRITES_FROZEN:?required}"
+        "UAP_EXTERNAL_WRITES_FROZEN": "${UAP_EXTERNAL_WRITES_FROZEN:?required}",
+        "UAP_ASYNC_ENABLED": "${UAP_ASYNC_ENABLED:-true}",
+        "UAP_MAX_ACTIVE_TASKS": "${UAP_MAX_ACTIVE_TASKS:-5}",
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
+        "UAP_BOOTSTRAP_ADMIN_ISSUER": "${UAP_BOOTSTRAP_ADMIN_ISSUER:-}",
+        "UAP_BOOTSTRAP_ADMIN_SUBJECT": "${UAP_BOOTSTRAP_ADMIN_SUBJECT:-}"
       },
       "depends_on": {
         "postgres": {
@@ -317,14 +393,26 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "bash",
+          "-ec",
+          "exec 3<>/dev/tcp/127.0.0.1/8088; printf 'GET /api/health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; IFS= read -r line <&3; [[ \"$$line\" == *\"200\"* ]]"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 30,
+        "start_period": "30s"
       }
     },
     "studio": {
       "read_only": true,
       "tmpfs": [
-        "/tmp:size=64m",
-        "/var/cache/nginx:size=64m",
-        "/var/run:size=8m"
+        "/tmp:size=64m,uid=101,gid=101,mode=0700",
+        "/var/cache/nginx:size=64m,uid=101,gid=101,mode=0700",
+        "/var/run:size=8m,uid=101,gid=101,mode=0755"
       ],
       "cap_drop": [
         "ALL"
@@ -334,12 +422,16 @@
       ],
       "restart": "unless-stopped",
       "networks": [
-        "backend"
+        "backend",
+        "ingress"
       ],
       "image": "uap/studio:1.0.0",
       "build": {
         "context": "..",
-        "dockerfile": "deploy/Dockerfile.studio"
+        "dockerfile": "deploy/Dockerfile.studio",
+        "secrets": [
+          "uap_build_ca"
+        ]
       },
       "ports": [
         "${UAP_BIND_IP:-127.0.0.1}:${UAP_STUDIO_PORT:-8080}:8080"
@@ -401,7 +493,8 @@
       ],
       "restart": "unless-stopped",
       "networks": [
-        "backend"
+        "backend",
+        "ingress"
       ],
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
@@ -452,7 +545,8 @@
       "mem_limit": "1200m",
       "restart": "unless-stopped",
       "networks": [
-        "backend"
+        "backend",
+        "ingress"
       ],
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
@@ -511,7 +605,8 @@
       "mem_limit": "1000m",
       "restart": "unless-stopped",
       "networks": [
-        "backend"
+        "backend",
+        "ingress"
       ],
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
@@ -594,6 +689,12 @@
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
       }
+    },
+    "dsh-data": {
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
     }
   },
   "networks": {
@@ -603,6 +704,20 @@
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
       }
+    },
+    "ingress": {
+      "driver_opts": {
+        "com.docker.network.bridge.enable_ip_masquerade": "false"
+      },
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
+    }
+  },
+  "secrets": {
+    "uap_build_ca": {
+      "file": "${UAP_BUILD_CA_FILE:-./no-build-ca.pem}"
     }
   }
 }

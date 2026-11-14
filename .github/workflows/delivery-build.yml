@@ -1,0 +1,82 @@
+name: delivery-build
+
+# Builds every platform image from the Compose delivery package and starts the stack once.
+# Build and local start only: this workflow never connects to or deploys on a server.
+on:
+  pull_request:
+    paths:
+      - 'platform/deploy/**'
+      - 'platform/scripts/**'
+      - 'platform/uapctl'
+      - 'platform/collaboration/**'
+      - 'platform/core/**'
+      - 'platform/semantic/**'
+      - 'platform/worker/**'
+      - 'platform/studio/**'
+      - 'platform/contracts/**'
+      - '.github/workflows/delivery-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Operations tooling tests (static guards for the delivery package included)
+        run: |
+          python -m pip install --quiet pytest
+          cd platform/scripts && python -m pytest -q tests
+
+  build-and-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ENV_FILE: ${{ runner.temp }}/uap.env
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate environment and validate configuration
+        working-directory: platform
+        run: |
+          ./uapctl init --output "$ENV_FILE" --project uap-live --environment-id ci-live --data-mode live
+          ./uapctl check --env-file "$ENV_FILE"
+      - name: Build platform images
+        working-directory: platform
+        run: ./uapctl build --env-file "$ENV_FILE"
+      - name: Pull infrastructure images
+        working-directory: platform
+        # Fails here when a pinned infrastructure image is no longer published (see the operator manual, section 10).
+        run: ./uapctl pull --env-file "$ENV_FILE"
+      - name: Start and wait for health
+        working-directory: platform
+        run: |
+          ./uapctl up --env-file "$ENV_FILE"
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8080/api/health | grep -q '"status":"UP"'; then break; fi
+            sleep 5
+          done
+          curl -fsS http://127.0.0.1:8080/api/health
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+          curl -fsS -o /dev/null http://127.0.0.1:8180/realms/uap/.well-known/openid-configuration
+          ./uapctl status --env-file "$ENV_FILE"
+      - name: DSH host is ready and reaches Core
+        run: |
+          docker logs uap-live-dsh-host-1 2>&1 | grep -q UAP_SUPERAGENT_HOST_READY
+          sleep 10
+          test "$(docker logs --since 8s uap-live-dsh-host-1 2>&1 | grep -c PLATFORM_SOURCE_UNAVAILABLE)" = "0"
+      - name: First administrator can be created
+        working-directory: platform
+        run: ./uapctl create-admin --env-file "$ENV_FILE" --username ci-admin --tenant ci --first-name CI --last-name Admin
+      - name: Logs on failure
+        if: failure()
+        working-directory: platform
+        run: ./uapctl logs --env-file "$ENV_FILE" || true

@@ -1,5 +1,31 @@
 # Deployment and operations
 
+## 2026-11-14 delivery update
+
+`./uapctl` (in `platform/`) is the single entry point; it only calls the tooling described below under consistent names
+(`init`, `check`, `build`, `pull`, `up`, `down`, `status`, `create-admin`, `backup`, `restore`, `recovery-check`, `upgrade`, `rollback`,
+`offline-export`, `offline-import`). The Chinese operator manual is `docs/私有化交付手册-20261113.md`.
+
+What changed, all found by actually building and starting the stack:
+
+* **Images match the running system.** The Worker image now contains `integration_mvp`, `collaboration`, `contracts`, Node and the pinned
+  Harness SDK, in the repository's own layout under `/opt/uap/platform`; the Studio image copies the manual and design-system plugins. The
+  new `dsh-host` service (`Dockerfile.dsh`) runs Super-agent coordination and the Harness Agent Team; its build runs the adapter contract tests.
+* **Published ports work.** Port-publishing services join the `ingress` network in addition to the internal `backend` network. Masquerading is
+  disabled on `ingress`, so it grants no outbound access. Previously no port was published at all.
+* **Unprivileged nginx can start.** Its tmpfs mounts carry `uid=101,gid=101`.
+* **Health checks wait for the real PostgreSQL server** (TCP, not the initialization phase's temporary socket server); Core has a health
+  check and `dsh-host` waits for it. `restore` uses the same readiness check and now reports the database error text when it fails.
+* **Tenant claim.** The realm's user profile declares `tenant_id` (administrators only). Keycloak 24+ silently drops undeclared attributes,
+  so users created after the first import had no tenant claim. Email is optional.
+* **First administrator.** `./uapctl create-admin --env-file ENV --username NAME --tenant TENANT` creates the user and sets
+  `UAP_BOOTSTRAP_ADMIN_ISSUER` / `UAP_BOOTSTRAP_ADMIN_SUBJECT`; the paragraph below about creating users manually still applies to later users.
+* **Extra build CA.** Every Dockerfile accepts the optional BuildKit secret `uap_build_ca` (`UAP_BUILD_CA_FILE`, a PEM file inside `deploy/`)
+  for builds behind a TLS-inspecting proxy. It is used during the build only. No Dockerfile needs a remote `# syntax=` frontend.
+* **Backups** include the new `dsh-data` volume; bundles made before it existed still restore with their own archived Compose files.
+
+Known gap: the pinned `minio/minio` and `minio/mc` images could not be pulled from Docker Hub or mirrors on 2026-11-13; see the operator manual, section 10.
+
 ## Banking 1.0 deployment and qualification additions
 
 Centralized verification is in progress. Guard tests and local synthetic business chains are recorded separately from container qualification. No real model evaluation, declared capacity exercise, Linux installation, offline restore or distribution-rights clearance is claimed to have passed.

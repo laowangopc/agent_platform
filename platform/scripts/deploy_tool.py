@@ -19,12 +19,14 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'semantic', 'keycloak', 'temporal-ui', 'temporal', 'storage-init', 'minio', 'banking-mock']
-DATA_VOLUMES = ['semantic-data', 'worker-data', 'minio-data']
-SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
+WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'dsh-host', 'semantic', 'keycloak', 'temporal-ui', 'temporal', 'storage-init', 'minio', 'banking-mock']
+DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
+# Volumes added after the first releases. A bundle archived before a volume existed restores with its own archived Compose files.
+LATER_VOLUMES = {'dsh-data'}
+SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 
 def fail(message):
@@ -484,6 +486,8 @@ def restore(docker, args):
     if data.get('dataMode') != docker.values.get('UAP_DATA_MODE') or data.get('environmentId') != docker.values.get('UAP_ENVIRONMENT_ID') or data.get('externalWritesFrozen') is not True:
         fail('Restore must retain the exact environment identity, source mode and frozen backup boundary')
     data_volumes = docker.data_volumes()
+    if data.get('dataVolumes') == [volume for volume in data_volumes if volume not in LATER_VOLUMES]:
+        data_volumes = data['dataVolumes']
     if data.get('dataVolumes') != data_volumes:
         fail('Backup persistent volumes differ from this environment; Mock SQLite/WAL must not be omitted')
     if docker.compose(['ps', '--all', '--quiet'], output=True):
@@ -519,7 +523,8 @@ def restore(docker, args):
     import time
     ready = False
     for _ in range(60):
-        test = subprocess.run(['docker', 'exec', temporary, 'pg_isready', '-U', bootstrap_role, '-d', bootstrap_db], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # TCP only: the image's initialization phase runs a temporary server on the Unix socket and then restarts.
+        test = subprocess.run(['docker', 'exec', temporary, 'pg_isready', '-h', '127.0.0.1', '-U', bootstrap_role, '-d', bootstrap_db], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if test.returncode == 0:
             ready = True
             break
@@ -531,7 +536,8 @@ def restore(docker, args):
         result = subprocess.run(['docker', 'exec', '-i', temporary, 'psql', '-U', bootstrap_role, '-d', bootstrap_db, '-v', 'ON_ERROR_STOP=1'], stdin=stream, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         if result.returncode:
             subprocess.run(['docker', 'stop', temporary], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            fail('Database restore failed; target remains stopped for diagnosis')
+            detail = (result.stderr.decode('utf-8', 'replace').strip().splitlines() or ['no error output'])[-1][:300]
+            fail('Database restore failed; target remains stopped for diagnosis: ' + detail)
     sql = ('ALTER DATABASE template0 OWNER TO uap_admin; ALTER DATABASE template1 OWNER TO uap_admin; ALTER ROLE ' + bootstrap_role + ' NOLOGIN PASSWORD NULL;').encode('ascii')
     try:
         run(['docker', 'exec', '-i', temporary, 'psql', '-U', 'uap_admin', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'], stdin=sql)
