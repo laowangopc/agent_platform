@@ -1,5 +1,22 @@
 # Deployment and operations
 
+## 2026-11-18 object storage and delivery drill
+
+* **Object storage is built, not pulled.** `Dockerfile.objectstore` compiles MinIO `RELEASE.2025-04-22T22-12-26Z` and mc
+  `RELEASE.2025-04-16T18-13-26Z` from their pinned Go module sources (Go 1.24.2, no CGO) into one image, `uap/objectstore:2025-04-22`,
+  used by both `minio` and `storage-init`. The build fails unless the recorded module pseudo-versions match the pinned tags and `--version`
+  reports the pinned release; the image carries the build manifest, SHA256 sums and an AGPL notice under `/usr/share/uap/objectstore/`.
+  `UAP_GOPROXY` selects the Go module proxy. MinIO and mc are AGPL-3.0: review the obligations before delivering to a customer.
+* **Offline bundles are self-contained.** Bundles (and backups) now include `uapctl` and `scripts/create-admin.py`, so an offline host runs
+  `./uapctl init / offline-import --candidate / up / create-admin` from the bundle directory without a source checkout. Keep the environment
+  file outside the bundle: import verifies that the bundle contains exactly the files in its manifest.
+* **`recovery-check` covers the agent invocation tables** (`agent_channels`, `agent_sessions`, `agent_turns`). Backups taken before this
+  change have no baseline for them and are checked on the original ten items.
+* **Exercised in a sandbox** on an empty Docker daemon whose registry pulls all fail: candidate offline install, sign-in, `/api/v1`,
+  `upgrade-check`, rejection of a candidate bundle by `upgrade`, and backup → change → `rollback` → `recovery-check`.
+  A qualified `upgrade`/`offline-export` was not run: the release gate still requires banking 1.0 evidence (real model evaluation,
+  capacity, banking mock) that does not exist, and no gate report was fabricated. Details: operator manual, sections 10 and 11.
+
 ## 2026-11-14 delivery update
 
 `./uapctl` (in `platform/`) is the single entry point; it only calls the tooling described below under consistent names
@@ -24,7 +41,7 @@ What changed, all found by actually building and starting the stack:
   for builds behind a TLS-inspecting proxy. It is used during the build only. No Dockerfile needs a remote `# syntax=` frontend.
 * **Backups** include the new `dsh-data` volume; bundles made before it existed still restore with their own archived Compose files.
 
-Known gap: the pinned `minio/minio` and `minio/mc` images could not be pulled from Docker Hub or mirrors on 2026-11-13; see the operator manual, section 10.
+Known gap (resolved 2026-11-18, see above): the pinned `minio/minio` and `minio/mc` images could not be pulled from Docker Hub or mirrors on 2026-11-13.
 
 ## Banking 1.0 deployment and qualification additions
 

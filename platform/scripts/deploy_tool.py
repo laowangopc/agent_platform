@@ -23,11 +23,14 @@ WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'dsh-host',
 DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
 # Volumes added after the first releases. A bundle archived before a volume existed restores with its own archived Compose files.
 LATER_VOLUMES = {'dsh-data'}
+LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest')
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'banking-mock') for suffix in ('', '.dockerignore')}
-CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+# Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
+CONFIG_ROOT_FILES = {'uapctl'}
 
 def fail(message):
     raise RuntimeError(message)
@@ -243,9 +246,9 @@ def check_arch(images):
             fail('Image architecture differs from Docker host: ' + info['reference'])
 
 def copy_configs(output, source=ROOT):
-    for folder in ('deploy', 'scripts'):
-        base = source / folder
-        names = CONFIG_DEPLOY_FILES if folder == 'deploy' else CONFIG_SCRIPT_FILES
+    for folder in ('deploy', 'scripts', ''):
+        base = source / folder if folder else source
+        names = {'deploy': CONFIG_DEPLOY_FILES, 'scripts': CONFIG_SCRIPT_FILES, '': CONFIG_ROOT_FILES}[folder]
         for relative in sorted(names):
             item = safe_path(base, relative)
             if not item.exists():
@@ -431,6 +434,11 @@ def database_inventory(docker):
       'artifactCount',(SELECT count(*) FROM report_artifacts),
       'artifactDigest',(SELECT md5(coalesce(string_agg(id||':'||digest,',' ORDER BY id),'')) FROM report_artifacts),
       'harnessSessionCount',(SELECT count(*) FROM harness_sessions),
+      'channelDigest',(SELECT md5(coalesce(string_agg(tenant_id||'/'||id||':'||revision||':'||status,',' ORDER BY tenant_id,id),'')) FROM agent_channels),
+      'agentSessionCount',(SELECT count(*) FROM agent_sessions),
+      'agentSessionDigest',(SELECT md5(coalesce(string_agg(id||':'||revision,',' ORDER BY id),'')) FROM agent_sessions),
+      'agentTurnCount',(SELECT count(*) FROM agent_turns),
+      'agentTurnDigest',(SELECT md5(coalesce(string_agg(session_id||'/'||client_turn_id||':'||digest||':'||status,',' ORDER BY session_id,client_turn_id),'')) FROM agent_turns),
       'allRuns',(SELECT count(*) FROM agent_runs));"""
     result = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-v', 'ON_ERROR_STOP=1'], stdin=sql.encode('utf-8'), output=True)
     return json.loads(result)
@@ -559,6 +567,8 @@ def recovery_check(docker, args):
     actual = database_inventory(docker)
     baseline = json.loads((root / 'recovery-state.json').read_text(encoding='utf-8'))
     checks = {key:actual.get(key) == baseline.get(key) for key in ('packageCount', 'objectCount', 'snapshotCount', 'snapshotDigest', 'artifactCount', 'artifactDigest', 'harnessSessionCount')}
+    # Agent invocation tables (Core V28); backups taken before these checks existed carry no baseline for them.
+    checks.update({key:actual.get(key) == baseline[key] for key in LATER_RECOVERY_CHECKS if key in baseline})
     checks['noUnknownEffects'] = actual['unknownEffects'] == 0
     checks['noActiveJobs'] = actual['activeJobs'] == 0
     checks['noUncertainChanges'] = actual['uncertainChanges'] == 0

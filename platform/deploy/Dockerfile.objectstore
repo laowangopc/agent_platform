@@ -1,0 +1,64 @@
+# Object storage (MinIO server and client) built from pinned upstream source.
+# The upstream minio/minio and minio/mc images for these releases are no longer pullable (2026-11-13), so the delivery
+# builds them itself, the same way the production host did (server/build-owned-object-store.sh). One image serves both
+# the `minio` service and the one-shot `storage-init` service.
+#
+# License: MinIO and mc are GNU AGPL v3.0. Review the obligations before delivering to a customer; a customer that already
+# runs S3-compatible storage can point UAP_S3_ENDPOINT at it instead (see the operator manual).
+#
+# Optional build inputs:
+#   --secret id=uap_build_ca,src=<pem>   extra CA bundle trusted during the build only
+#   --build-arg UAP_GOPROXY=<url>        Go module proxy (default: https://proxy.golang.org,direct)
+ARG UAP_MINIO_RELEASE=RELEASE.2025-04-22T22-12-26Z
+ARG UAP_MC_RELEASE=RELEASE.2025-04-16T18-13-26Z
+
+FROM golang:1.24.2-bookworm AS build
+ARG UAP_MINIO_RELEASE
+ARG UAP_MC_RELEASE
+ARG UAP_GOPROXY=https://proxy.golang.org,direct
+# Bounded parallelism keeps the MinIO compile within a few GiB of memory (as on the production build host).
+ENV CGO_ENABLED=0 GOFLAGS="-trimpath -p=2" GOMAXPROCS=2 GOBIN=/out GOTOOLCHAIN=local GOPROXY=${UAP_GOPROXY}
+# Release metadata is injected the way upstream release builds do it, so `--version` reports the pinned release instead of
+# DEVELOPMENT.GOGET. The Go toolchain records the RELEASE tags as pseudo-versions (v0.0.0-<UTC timestamp>-<commit>); the
+# manifest step checks that those timestamps match the pinned tags.
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then cat /etc/ssl/certs/ca-certificates.crt /run/secrets/uap_build_ca > /tmp/build-ca.pem && export SSL_CERT_FILE=/tmp/build-ca.pem; fi; \
+    set -e; \
+    stamp() { echo "$1" | sed -e 's/^RELEASE\.//' -e 's/T\([0-9][0-9]\)-\([0-9][0-9]\)-\([0-9][0-9]\)Z$/T\1:\2:\3Z/'; }; \
+    MINIO_TIME="$(stamp "${UAP_MINIO_RELEASE}")"; MC_TIME="$(stamp "${UAP_MC_RELEASE}")"; \
+    commit() { go list -m -f '{{.Version}}' "$1" | sed 's/.*-//'; }; \
+    MINIO_COMMIT="$(commit "github.com/minio/minio@${UAP_MINIO_RELEASE}")"; MC_COMMIT="$(commit "github.com/minio/mc@${UAP_MC_RELEASE}")"; \
+    go install -ldflags "-s -w -X github.com/minio/minio/cmd.Version=${MINIO_TIME} -X github.com/minio/minio/cmd.ReleaseTag=${UAP_MINIO_RELEASE} -X github.com/minio/minio/cmd.CommitID=${MINIO_COMMIT} -X github.com/minio/minio/cmd.CopyrightYear=${MINIO_TIME%%-*}" \
+        "github.com/minio/minio@${UAP_MINIO_RELEASE}"; \
+    go install -ldflags "-s -w -X github.com/minio/mc/cmd.Version=${MC_TIME} -X github.com/minio/mc/cmd.ReleaseTag=${UAP_MC_RELEASE} -X github.com/minio/mc/cmd.CommitID=${MC_COMMIT} -X github.com/minio/mc/cmd.CopyrightYear=${MC_TIME%%-*}" \
+        "github.com/minio/mc@${UAP_MC_RELEASE}"; \
+    rm -rf /root/go/pkg /root/.cache /tmp/build-ca.pem
+RUN set -e; mkdir -p /out/manifest; \
+    pseudo() { echo "$1" | sed -e 's/^RELEASE\.//' -e 's/[-TZ]//g'; }; \
+    go version -m /out/minio > /out/manifest/minio-build.txt; \
+    go version -m /out/mc > /out/manifest/mc-build.txt; \
+    grep -E "^[[:space:]]+mod[[:space:]]+github.com/minio/minio[[:space:]]+v0\.0\.0-$(pseudo "${UAP_MINIO_RELEASE}")-[0-9a-f]{12}[[:space:]]" /out/manifest/minio-build.txt; \
+    grep -E "^[[:space:]]+mod[[:space:]]+github.com/minio/mc[[:space:]]+v0\.0\.0-$(pseudo "${UAP_MC_RELEASE}")-[0-9a-f]{12}[[:space:]]" /out/manifest/mc-build.txt; \
+    /out/minio --version | grep -F "${UAP_MINIO_RELEASE}" | grep -vF DEVELOPMENT; \
+    /out/mc --version | grep -F "${UAP_MC_RELEASE}" | grep -vF DEVELOPMENT; \
+    (cd /out && sha256sum minio mc > manifest/SHA256SUMS)
+
+FROM debian:bookworm-slim
+ARG UAP_MINIO_RELEASE
+ARG UAP_MC_RELEASE
+LABEL org.opencontainers.image.title="UAP object storage (MinIO ${UAP_MINIO_RELEASE}, mc ${UAP_MC_RELEASE})" \
+      org.opencontainers.image.licenses="AGPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/minio/minio" \
+      io.uap.minio.release="${UAP_MINIO_RELEASE}" \
+      io.uap.mc.release="${UAP_MC_RELEASE}"
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
+ && useradd --uid 10001 --create-home uap && mkdir -p /data && chown 10001:10001 /data
+COPY --from=build /out/minio /out/mc /usr/local/bin/
+COPY --from=build /out/manifest /usr/share/uap/objectstore/
+RUN printf '%s\n' "MinIO ${UAP_MINIO_RELEASE} and mc ${UAP_MC_RELEASE}, built from https://github.com/minio/minio and https://github.com/minio/mc." \
+      "Licensed under the GNU Affero General Public License v3.0. Corresponding source: the module versions in minio-build.txt and mc-build.txt." \
+      > /usr/share/uap/objectstore/NOTICE \
+ && minio --version | grep -qF "${UAP_MINIO_RELEASE}" && mc --version | grep -qF "${UAP_MC_RELEASE}"
+USER 10001:10001
+EXPOSE 9000 9001
+ENTRYPOINT ["minio"]

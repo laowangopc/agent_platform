@@ -48,13 +48,13 @@ def test_studio_image_copies_the_vite_plugins_and_manual_sources():
 
 
 def test_images_do_not_need_a_remote_dockerfile_frontend_and_accept_an_extra_build_ca():
-    for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'banking-mock'):
+    for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock'):
         text = dockerfile(kind)
         assert '# syntax=' not in text, kind  # would pull docker/dockerfile from Docker Hub at build time
         assert 'id=uap_build_ca,required=false' in text, kind
     assert compose['secrets']['uap_build_ca']['file'] == '${UAP_BUILD_CA_FILE:-./no-build-ca.pem}'
     assert (DEPLOY / 'no-build-ca.pem').read_bytes() == b''  # default must be an empty file inside the project directory
-    for name in ('core', 'semantic', 'worker', 'studio', 'dsh-host'):
+    for name in ('core', 'semantic', 'worker', 'studio', 'dsh-host', 'minio'):
         assert services[name]['build']['secrets'] == ['uap_build_ca'], name
 
 
@@ -132,3 +132,79 @@ def test_uapctl_only_maps_names_onto_existing_tools():
     assert uapctl.COMPOSE['up'] == ['up', '-d', '--no-build', '--pull', 'never']  # never builds or pulls implicitly
     assert uapctl.COMPOSE['down'] == ['down']  # never removes data volumes
     assert uapctl.main(['no-such-command']) == 2
+
+
+def test_object_storage_is_built_from_pinned_sources_not_pulled():
+    # The upstream minio/minio and minio/mc images for the pinned releases are no longer published (2026-11-13).
+    text = (DEPLOY / 'compose.yaml').read_text(encoding='utf-8')
+    assert 'minio/minio:' not in text and 'minio/mc:' not in text
+    image = services['minio']['image']
+    assert image.startswith('uap/objectstore:') and services['storage-init']['image'] == image
+    assert services['minio']['build']['dockerfile'] == 'deploy/Dockerfile.objectstore'
+    assert services['storage-init']['entrypoint'] == ['/bin/sh', '/scripts/init.sh']  # uses the mc client inside the same image
+    text = dockerfile('objectstore')
+    for needed in ('ARG UAP_MINIO_RELEASE=RELEASE.2025-04-22T22-12-26Z', 'ARG UAP_MC_RELEASE=RELEASE.2025-04-16T18-13-26Z',
+                   'FROM golang:1.24.2-bookworm', 'GOTOOLCHAIN=local', 'CGO_ENABLED=0', '-trimpath',
+                   'cmd.ReleaseTag=${UAP_MINIO_RELEASE}', 'cmd.ReleaseTag=${UAP_MC_RELEASE}',  # --version reports the pinned release
+                   'go version -m /out/minio', 'v0\\.0\\.0-$(pseudo "${UAP_MINIO_RELEASE}")',  # module pseudo-version matches the tag
+                   'SHA256SUMS', 'org.opencontainers.image.licenses="AGPL-3.0-only"', 'USER 10001:10001'):
+        assert needed in text, needed
+    assert image.split(':', 1)[1] == '2025-04-22'  # image tag follows the pinned server release date
+    for name in ('Dockerfile.objectstore', 'Dockerfile.objectstore.dockerignore'):
+        assert name in deploy_tool.CONFIG_DEPLOY_FILES and (DEPLOY / name).is_file(), name
+    inventory = (SCRIPTS / 'license-inventory.py').read_text(encoding='utf-8')
+    assert 'uap/objectstore image are AGPL-3.0' in inventory
+
+
+def test_offline_bundle_is_operable_without_a_source_checkout(tmp_path):
+    # Found in the 2026-11-18 offline drill: the bundle had no uapctl and no create-admin.py.
+    deploy_tool.copy_configs(tmp_path, PLATFORM)
+    assert (tmp_path / 'uapctl').is_file() and (tmp_path / 'uapctl').stat().st_mode & 0o100
+    for name in ('deploy_tool.py', 'generate-env.py', 'create-admin.py'):
+        assert (tmp_path / 'scripts' / name).is_file(), name
+    for name in ('compose.yaml', '.env.example', 'minio/init.sh', 'Dockerfile.objectstore', 'no-build-ca.pem'):
+        assert (tmp_path / 'deploy' / name).is_file(), name
+
+
+class _Docker:
+    project = 'uap-restore-live'
+    values = {'UAP_ENVIRONMENT_ID': 'acme-live', 'UAP_DATA_MODE': 'live'}
+
+    def require_frozen(self):
+        pass
+
+
+def _recovery_check(tmp_path, monkeypatch, baseline, actual):
+    import argparse
+    case = tmp_path / ('case-%d' % len(list(tmp_path.iterdir())))
+    bundle = case / 'backup'
+    bundle.mkdir(parents=True)
+    (bundle / 'manifest.json').write_text('{}', encoding='utf-8')
+    (bundle / 'recovery-state.json').write_text(json.dumps(baseline), encoding='utf-8')
+    data = {'environmentId': 'acme-live', 'dataMode': 'live', 'project': 'uap-live'}
+    monkeypatch.setattr(deploy_tool, 'verify_bundle', lambda value, expected=None: (bundle, data))
+    monkeypatch.setattr(deploy_tool, 'database_inventory', lambda docker: actual)
+    output = case / 'check'
+    args = argparse.Namespace(bundle=str(bundle), output=str(output))
+    try:
+        deploy_tool.recovery_check(_Docker(), args)
+    except RuntimeError:
+        pass  # a failed check is reported in the evidence file as well as raised
+    return json.loads((output / 'recovery-check.json').read_text(encoding='utf-8'))
+
+
+def test_recovery_check_covers_agent_invocation_tables_and_accepts_older_backups(tmp_path, monkeypatch):
+    sql = deploy_tool.database_inventory.__code__.co_consts
+    text = ' '.join(c for c in sql if isinstance(c, str))
+    for table in ('agent_channels', 'agent_sessions', 'agent_turns'):
+        assert 'FROM ' + table in text, table
+    old = {'packageCount': 1, 'objectCount': 0, 'snapshotCount': 0, 'snapshotDigest': 'a', 'artifactCount': 0, 'artifactDigest': 'b',
+           'harnessSessionCount': 0, 'unknownEffects': 0, 'activeJobs': 0, 'uncertainChanges': 0}
+    new = dict(old, channelDigest='c1', agentSessionCount=2, agentSessionDigest='s', agentTurnCount=3, agentTurnDigest='t')
+    assert all(key in text for key in deploy_tool.LATER_RECOVERY_CHECKS)
+    report = _recovery_check(tmp_path, monkeypatch, new, dict(new))
+    assert report['passed'] is True and set(deploy_tool.LATER_RECOVERY_CHECKS) <= set(report['checks'])
+    report = _recovery_check(tmp_path, monkeypatch, new, dict(new, channelDigest='changed'))
+    assert report['passed'] is False and [k for k, v in report['checks'].items() if not v] == ['channelDigest']
+    report = _recovery_check(tmp_path, monkeypatch, old, dict(new))  # backup taken before these checks existed
+    assert report['passed'] is True and not set(deploy_tool.LATER_RECOVERY_CHECKS) & set(report['checks'])

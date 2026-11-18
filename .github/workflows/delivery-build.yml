@@ -49,12 +49,12 @@ jobs:
         run: |
           ./uapctl init --output "$ENV_FILE" --project uap-live --environment-id ci-live --data-mode live
           ./uapctl check --env-file "$ENV_FILE"
-      - name: Build platform images
+      - name: Build platform images (includes the object storage image compiled from pinned MinIO sources)
         working-directory: platform
         run: ./uapctl build --env-file "$ENV_FILE"
       - name: Pull infrastructure images
         working-directory: platform
-        # Fails here when a pinned infrastructure image is no longer published (see the operator manual, section 10).
+        # Fails here when a pinned infrastructure image is no longer published (see the operator manual, section 11).
         run: ./uapctl pull --env-file "$ENV_FILE"
       - name: Start and wait for health
         working-directory: platform

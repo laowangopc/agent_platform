@@ -1,0 +1,76 @@
+{
+  "revisionId": "20261118-objectstore-drill-v1",
+  "recordedAt": "2026-11-18T11:00:01.444681+00:00",
+  "baseCommit": "cb5f1490432ec2afbe19b556b20753a71f94ecf8",
+  "scope": "Refactor phase 2b, first step: object storage image built from pinned MinIO/mc sources, and a sandbox delivery drill (candidate offline install on an empty Docker daemon with registry pulls blocked, upgrade path checks, backup/rollback/recovery-check). Source, tooling and docs only; no production server touched; no model called.",
+  "defectsFoundByRunning": [
+    "Offline bundles lacked uapctl and scripts/create-admin.py, so an offline host could not install without a source checkout",
+    "recovery-check did not cover the phase 1 agent_channels/agent_sessions/agent_turns tables"
+  ],
+  "notRun": [
+    "Qualified upgrade and offline-export: the release gate still requires banking 1.0 evidence (real model evaluation, capacity, banking mock); no gate report was fabricated",
+    "Physically disconnected host; production/egress/pdf overlays; mock data mode; GitHub Actions workflow"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 3167,
+      "sha256": "6ae4fb562f69512ef239748a088a478f12730dd535494cd248c13cc82746f3ab",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 16286,
+      "sha256": "4d4db09fac99090d982d8db4bf7f499b0dbfa794887ab2a185679fb2f8d25dc3",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 11170,
+      "sha256": "2b2e6f724ebb276ec7011a4c49658abd89d274b76be2c38a9927d6ac2712d2b0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.objectstore",
+      "bytes": 4927,
+      "sha256": "18fa7545cc0899b5e865625642a3866a3fdbbdc7b392faefde8fa97510c14241",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.objectstore.dockerignore",
+      "bytes": 103,
+      "sha256": "4c3f79c43618bc7cb7d517c5df458b38ea26baaf005b6c15d8f6896c952c742a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 33844,
+      "sha256": "30cf5a29a218bbfb06030fa7d50cb77982ce4f097e29c1b08bdeec6bf83180af",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 23905,
+      "sha256": "5a1fc9732a07b07818e3e26aca69b2b5a2e93153b4c1530808f7bb3357c86ec9",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 49856,
+      "sha256": "855a9df681b98fbe8aaa983c2ca876441eeaa39a5a8691e40cea5d9d27bbef2e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/license-inventory.py",
+      "bytes": 21732,
+      "sha256": "92a9412c9a9754cc0fc2ee3a51c65565adebc4f0083c1a6528d4d0cef54011ea",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 12132,
+      "sha256": "a0f268d56e0583a32a48e595f801f3e247c60d8ae986cdf0d38bb7e0de98ee38",
+      "operation": "modify"
+    }
+  ]
+}
