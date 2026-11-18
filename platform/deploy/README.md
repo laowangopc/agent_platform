@@ -12,6 +12,8 @@
   file outside the bundle: import verifies that the bundle contains exactly the files in its manifest.
 * **`recovery-check` covers the agent invocation tables** (`agent_channels`, `agent_sessions`, `agent_turns`). Backups taken before this
   change have no baseline for them and are checked on the original ten items.
+* **The Semantic image now ships `/app/lib`** (`owlexplanation`, `telemetry`), which the shaded jar's manifest Class-Path names.
+  Without it every OWL reasoning or explanation request failed with `NoClassDefFoundError`; the health check did not show it.
 * **Exercised in a sandbox** on an empty Docker daemon whose registry pulls all fail: candidate offline install, sign-in, `/api/v1`,
   `upgrade-check`, rejection of a candidate bundle by `upgrade`, and backup → change → `rollback` → `recovery-check`.
   A qualified `upgrade`/`offline-export` was not run: the release gate still requires banking 1.0 evidence (real model evaluation,

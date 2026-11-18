@@ -15,6 +15,9 @@ FROM eclipse-temurin:21.0.9_10-jre-jammy
 RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/semantic && chown -R 10001:10001 /var/lib/uap
 WORKDIR /app
 COPY --from=build /build/target/semantic-service-1.0.0.jar /app/semantic.jar
+# The explanation libraries are kept outside the shaded jar (replaceable LGPL components) and loaded through its
+# manifest Class-Path lib/...; without them every reasoning or explanation request fails with NoClassDefFoundError.
+COPY --from=build /build/target/lib /app/lib
 USER 10001:10001
 ENV UAP_SEMANTIC_HOST=0.0.0.0 UAP_SEMANTIC_DATA=/var/lib/uap/semantic
 EXPOSE 8091

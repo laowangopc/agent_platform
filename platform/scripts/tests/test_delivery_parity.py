@@ -208,3 +208,12 @@ def test_recovery_check_covers_agent_invocation_tables_and_accepts_older_backups
     assert report['passed'] is False and [k for k, v in report['checks'].items() if not v] == ['channelDigest']
     report = _recovery_check(tmp_path, monkeypatch, old, dict(new))  # backup taken before these checks existed
     assert report['passed'] is True and not set(deploy_tool.LATER_RECOVERY_CHECKS) & set(report['checks'])
+
+
+def test_semantic_image_ships_the_libraries_its_manifest_class_path_names():
+    # Found 2026-11-18: the image held only semantic.jar, so every reasoning/explanation request failed with
+    # NoClassDefFoundError (owlexplanation is deliberately kept outside the shaded jar).
+    pom = (PLATFORM / 'semantic' / 'pom.xml').read_text(encoding='utf-8')
+    assert '<Class-Path>lib/owlexplanation-5.0.1.jar lib/telemetry-5.0.0.jar</Class-Path>' in pom
+    assert '<outputDirectory>${project.build.directory}/lib</outputDirectory>' in pom
+    assert 'COPY --from=build /build/target/lib /app/lib' in dockerfile('semantic')
