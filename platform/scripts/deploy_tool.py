@@ -28,7 +28,7 @@ SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYC
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
 CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
-CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl'}
 
@@ -294,8 +294,9 @@ def qualification(path, images):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     report = module.verify_report(path)
-    if report.get('readyForMockRelease') is not True:
-        fail('Mandatory centralized, model, capacity and recovery evidence has not passed')
+    ready = module.READY_KEY[report['kind']]  # platform (ADR 0006) or banking-mock profile
+    if report.get(ready) is not True:
+        fail('Mandatory release gate evidence has not passed (' + ready + ' is false)')
     actual = {record['id'] for record in images}
     if set(report.get('imageIds', [])) != actual:
         fail('Qualification report does not cover the exact exported image IDs')
@@ -329,7 +330,7 @@ def export_images(docker, args):
         if digest(output/'inventory/SHA256.json') != digest(Path(args.qualification).parent/'inventory/SHA256.json'):
             fail('Export inventory differs from the exact qualified inventory')
     run(['docker', 'image', 'save', '--output', output / 'images.tar'] + [r['reference'] for r in images])
-    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
+    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_PLATFORM_RELEASE' if report.get('kind') == 'PLATFORM_RELEASE_QUALIFICATION' else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseGateProfile': None if candidate else report.get('profile', 'banking-mock'), 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
     print('Offline candidate created for deferred installation exercises; releaseEligible=false.' if candidate else 'Qualified Mock offline image bundle created. Credentials are excluded; preserve manifest authenticity through the trusted distribution channel.')
 
 def import_images(docker, args):
@@ -598,9 +599,20 @@ def upgrade_check(docker, args):
     states = docker.compose(['ps', '--all', '--format', 'json'], output=True)
     print(json.dumps({'preflight': 'PASSED_LOCAL_CHECKS_ONLY', 'project': docker.project, 'backupId': backup_data['backupId'], 'freeBytes': free, 'containerStates': states, 'requires': 'Business capability regression and migration compatibility review; this command does not apply an upgrade'}, indent=2))
 
+def is_drill(docker):
+    """Drill deployments carry a complete `drill` segment in both the Compose project and the environment ID."""
+    segment = r'(?:^|[-_])drill(?:$|[-_])'
+    return bool(re.search(segment, docker.project or '')) and bool(re.search(segment, docker.values.get('UAP_ENVIRONMENT_ID', '')))
+
 def upgrade(docker, args):
+    drill = bool(getattr(args, 'drill', False))
+    if drill and not is_drill(docker):
+        fail('--drill is only accepted for deployments whose project and UAP_ENVIRONMENT_ID both contain a drill segment')
     backup_root, backup_data = verify_bundle(args.backup, 'uap-backup')
-    release_root, release_data = verify_bundle(args.release, 'uap-offline-images')
+    # A drill exercises the real upgrade path with a candidate bundle, so drills need no release qualification.
+    release_root, release_data = verify_bundle(args.release, 'uap-offline-candidate-images' if drill else 'uap-offline-images')
+    if drill and release_data.get('releaseEligible') is not False:
+        fail('Drill upgrades accept only candidate bundles that remain ineligible for release')
     if not args.schema_compatibility_reviewed:
         fail('Review schema and rollback compatibility first')
     if backup_data.get('externalWritesFrozen') is not True or backup_data.get('reconciliationRequired') is not False:
@@ -631,7 +643,7 @@ def upgrade(docker, args):
     if running.intersection(WRITERS):
         fail('Writers are running; create a fresh quiesced backup before upgrade')
     output = new_output(args.output)
-    record = {'type': 'uap-upgrade-checkpoint', 'project': docker.project, 'backupPath': str(backup_root), 'backupManifestSha256': digest(backup_root / 'manifest.json'), 'releasePath': str(release_root), 'releaseManifestSha256': digest(release_root / 'manifest.json'), 'state': 'PREPARED', 'rollback': 'Restore backup into a new project; validate before switching traffic'}
+    record = {'type': 'uap-upgrade-checkpoint', 'classification': 'DRILL_NOT_A_RELEASE' if drill else 'RELEASE_UPGRADE', 'project': docker.project, 'backupPath': str(backup_root), 'backupManifestSha256': digest(backup_root / 'manifest.json'), 'releasePath': str(release_root), 'releaseManifestSha256': digest(release_root / 'manifest.json'), 'state': 'PREPARED', 'rollback': 'Restore backup into a new project; validate before switching traffic'}
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')
     write_manifest(output, {'type': 'uap-upgrade-checkpoint', 'project': docker.project})
     recovery_base = docker.compose_base(release_root, release_files + ['deploy/compose.recovery.yaml'])
@@ -639,7 +651,7 @@ def upgrade(docker, args):
     record['state'] = 'STARTED_PENDING_ACCEPTANCE'
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')
     write_manifest(output, {'type': 'uap-upgrade-checkpoint', 'project': docker.project})
-    print('Release started under the mandatory recovery hard-freeze; acceptance and source reconciliation pending. Retain compose.recovery.yaml until recovery is accepted. Backup and original volumes preserved.')
+    print(('DRILL_NOT_A_RELEASE: ' if drill else '') + 'Release started under the mandatory recovery hard-freeze; acceptance and source reconciliation pending. Retain compose.recovery.yaml until recovery is accepted. Backup and original volumes preserved.')
 
 def rollback(docker, args):
     restore(docker, args)
@@ -666,7 +678,7 @@ def main():
     recover = sub.add_parser('restore'); recover.add_argument('--bundle', required=True); recover.add_argument('--confirm-backup', required=True)
     recover_check = sub.add_parser('recovery-check'); recover_check.add_argument('--bundle', required=True); recover_check.add_argument('--output',required=True)
     upgrade_parser = sub.add_parser('upgrade-check'); upgrade_parser.add_argument('--bundle', required=True); upgrade_parser.add_argument('--schema-compatibility-reviewed', action='store_true')
-    apply_upgrade = sub.add_parser('upgrade'); apply_upgrade.add_argument('--backup', required=True); apply_upgrade.add_argument('--release', required=True); apply_upgrade.add_argument('--output', required=True); apply_upgrade.add_argument('--confirm-release', required=True); apply_upgrade.add_argument('--schema-compatibility-reviewed', action='store_true')
+    apply_upgrade = sub.add_parser('upgrade'); apply_upgrade.add_argument('--backup', required=True); apply_upgrade.add_argument('--release', required=True); apply_upgrade.add_argument('--output', required=True); apply_upgrade.add_argument('--confirm-release', required=True); apply_upgrade.add_argument('--schema-compatibility-reviewed', action='store_true'); apply_upgrade.add_argument('--drill', action='store_true', help='Drill deployments only: accept a candidate bundle; the checkpoint is marked DRILL_NOT_A_RELEASE')
     revert = sub.add_parser('rollback'); revert.add_argument('--bundle', required=True); revert.add_argument('--confirm-backup', required=True); revert.add_argument('--start-restored', action='store_true')
     args = parser.parse_args()
     if args.command == 'verify':
