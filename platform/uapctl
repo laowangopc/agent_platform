@@ -28,6 +28,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+# A bundle is verified file by file against its manifest, so nothing run from it may write __pycache__ into it.
+sys.dont_write_bytecode = True
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / 'scripts'
 MODE_FLAGS = ('--pdf', '--production', '--egress', '--recovery')

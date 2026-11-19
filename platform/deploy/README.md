@@ -1,5 +1,26 @@
 # Deployment and operations
 
+## 2026-11-19 platform release gate and delivery drill
+
+* **Two release gate profiles** (`scripts/release-gate.py --profile`, ADR 0006).
+  * `platform`, the default: exact images, `local/central_verify.py --profile platform` (contracts, core, semantic, worker,
+    scripts, studio), the delivery drill record, a frozen recovery check, the dependency inventory, measured capacity, and a
+    human distribution-rights review of the source and every image.
+  * Real-model evaluation and business application acceptance are application acceptance, per domain package; they no
+    longer block the platform release.
+  * `banking-mock` is the unchanged banking 1.0 gate described below.
+  * `offline-export` accepts either report kind and records the profile in the bundle manifest.
+* **`uapctl drill`** (`scripts/delivery-drill.py`, shipped in bundles) runs the bundle's own `uapctl` on a deployment whose
+  project and `UAP_ENVIRONMENT_ID` both contain a `drill` segment. It covers offline install, PKCE sign-in, `/api/v1`, object
+  storage least privilege, backup/restore, `upgrade --drill` and rollback. It writes a `DEPLOYMENT_ACCEPTANCE` record with
+  observed and expected values and hashed evidence, which is the gate's `--operations` input. Backups stay in `--work`.
+* **`upgrade --drill`** accepts a candidate bundle on drill deployments only. Its checkpoint is marked `DRILL_NOT_A_RELEASE`.
+* **Nothing run from a bundle writes `__pycache__`** (it would make the bundle differ from its manifest).
+* **Exercised in a sandbox:** the platform central verification passed and all 7 drill steps passed on an empty Docker
+  daemon with registry pulls blocked. The gate on that evidence reports `readyForPlatformRelease=false`: capacity is NOT_RUN
+  (no platform baseline before phase 3) and distribution rights are BLOCKED (no human review). Formal export refuses that
+  report. No capacity or rights evidence was fabricated.
+
 ## 2026-11-18 object storage and delivery drill
 
 * **Object storage is built, not pulled.** `Dockerfile.objectstore` compiles MinIO `RELEASE.2025-04-22T22-12-26Z` and mc

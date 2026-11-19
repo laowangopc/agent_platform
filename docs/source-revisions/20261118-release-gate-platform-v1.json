@@ -1,0 +1,95 @@
+{
+  "revisionId": "20261118-release-gate-platform-v1",
+  "recordedAt": "2026-11-19T00:19:55.125264+00:00",
+  "baseCommit": "e9484928ee64e2b32c66599193c3cffe855647fa",
+  "scope": "ADR 0006 (target model and external references) and phase 2b: platform release gate profile, central verification platform profile, upgrade --drill, and the delivery drill tool (uapctl drill). Source, tooling and docs only; no production server touched; no model called.",
+  "defectsFoundByRunning": [
+    "Python run from inside an offline bundle wrote scripts/__pycache__, so the bundle no longer matched its manifest and offline-import refused it",
+    "The drill kept waiting for health after offline-import/up had already failed"
+  ],
+  "actuallyRun": [
+    "central_verify.py --profile platform: 6/6 PASS (Core 368, Semantic 80, Worker 503, scripts 295; Maven via proxy, not offline)",
+    "uapctl drill on an empty Docker daemon with registry pulls blocked: 7/7 steps PASS (same-version upgrade)",
+    "release-gate.py --profile platform on that evidence: readyForPlatformRelease=false; capacity NOT_RUN, distribution rights BLOCKED, all other gates PASSED",
+    "Formal offline-export with that report: refused"
+  ],
+  "notRun": [
+    "Capacity baseline (phase 3) and human distribution-rights review: not produced and not fabricated",
+    "Upgrade to a different version; production/egress/pdf overlays; mock mode; physically disconnected host; GitHub Actions"
+  ],
+  "verificationNote": "platform/deploy/README.md was edited after the central verification run (documentation only).",
+  "changes": [
+    {
+      "path": "docs/adr/0006-目标模型与外部参考.md",
+      "bytes": 2687,
+      "sha256": "dddcc0d6891b7b048f6c000465cb9e59eed785f19377f8df7e732be4d1e2ddb7",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "bytes": 1140,
+      "sha256": "03d322b91644c1719741b095012ec738ef8247f19cbfbad58bcd43fec9dd580d",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 22002,
+      "sha256": "85446ac600fc774f426cd4cd69a9fd0cc7e4b8d16293986bee01eaf07139f1bf",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 15105,
+      "sha256": "8439c5d50f60a63c9b37e8f710059d7a0715d147b60bedd06829281cf949d152",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 36025,
+      "sha256": "1ffc6715a910150742192bde9c91fd97e6ca9fb02203a4b817fa0fe490355eca",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/local/central_verify.py",
+      "bytes": 16415,
+      "sha256": "5d6c5b499a24e6ae30d4197fc19faa53f1a9f23c993c0fd4cf9bde7bb193634d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 29388,
+      "sha256": "682883cb257fcdab226186f5e3a55bd3bba89bf4ade14eead3732393df5d9d71",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 51248,
+      "sha256": "0b7a948d1c77409984faf60e5b46d3b73ca17c954f0fe0bf1da54f1f1a630f6e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/release-gate.py",
+      "bytes": 28336,
+      "sha256": "d7d9d9f3b87e0b000ebfb787f0b0bf388abf3da72e6278dcba6c1b436e365c31",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 13331,
+      "sha256": "f415924628d0acdb6077ea994296c763a4ed8772bc616137ae3f3c1ccd4235f7",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_platform_release.py",
+      "bytes": 11608,
+      "sha256": "97c07babda06414a4957cd7ce7e758865ab03863f49bd6ced2a3e8d01e14fee2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 5503,
+      "sha256": "7119dc586905a5dafbb022859545e45ac2bf68b69979b847c9f2988d820be382",
+      "operation": "modify"
+    }
+  ]
+}

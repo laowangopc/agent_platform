@@ -164,6 +164,15 @@ def test_offline_bundle_is_operable_without_a_source_checkout(tmp_path):
         assert (tmp_path / 'scripts' / name).is_file(), name
     for name in ('compose.yaml', '.env.example', 'minio/init.sh', 'Dockerfile.objectstore', 'no-build-ca.pem'):
         assert (tmp_path / 'deploy' / name).is_file(), name
+    # Found in the 2026-11-19 drill: importing a module from the bundle wrote scripts/__pycache__, after which the
+    # bundle no longer matched its manifest and offline-import refused it.
+    import os
+    import subprocess
+    import sys
+    env = {k: v for k, v in os.environ.items() if k != 'PYTHONDONTWRITEBYTECODE'}
+    for argv in ([tmp_path / 'uapctl', 'drill', '--help'], [tmp_path / 'scripts' / 'delivery-drill.py', '--help']):
+        subprocess.run([sys.executable, *argv], check=True, capture_output=True, env=env)
+    assert not list(tmp_path.rglob('__pycache__'))
 
 
 class _Docker:

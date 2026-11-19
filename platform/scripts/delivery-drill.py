@@ -27,6 +27,7 @@ import hashlib
 import html
 import importlib.util
 import json
+import os
 import re
 import secrets
 import subprocess
@@ -37,6 +38,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+# The drill runs from inside a bundle that is verified file by file: never write __pycache__ into it.
+sys.dont_write_bytecode = True
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 from release_common import file_sha, new_output, save, utc  # noqa: E402
@@ -287,9 +291,14 @@ class Drill:
         return self.token_value
 
     # ---- steps -----------------------------------------------------------------------------------------------
+    def need(self, name, actual, expected):
+        """Observe, and end the step at once when a prerequisite failed (no pointless waiting on a dead stack)."""
+        if not self.observe(name, actual, expected):
+            raise RuntimeError(name + ' failed; see the step logs')
+
     def offline_install(self):
-        self.observe('offlineImportExit', self.uapctl('offline-import', 'offline-import', '--bundle', self.bundle, '--candidate').returncode, 0)
-        self.observe('upExit', self.uapctl('up', 'up').returncode, 0)
+        self.need('offlineImportExit', self.uapctl('offline-import', 'offline-import', '--bundle', self.bundle, '--candidate').returncode, 0)
+        self.need('upExit', self.uapctl('up', 'up').returncode, 0)
         self.observe('platformHealth', self.wait_healthy('install'), 'UP')
         docker = self.docker()
         bad, states = self.not_running(docker)
@@ -302,7 +311,7 @@ class Drill:
 
     def admin_login(self):
         result = self.uapctl('create-admin', 'create-admin', '--username', 'drill-admin', '--tenant', 'drill', '--first-name', 'Drill', '--last-name', 'Admin')
-        self.observe('createAdminExit', result.returncode, 0)
+        self.need('createAdminExit', result.returncode, 0)
         temporary = self.env.with_name(self.env.name + '.admin-password').read_text(encoding='utf-8').strip()
         self.observe('temporaryPasswordNotPrinted', temporary in result.stdout or temporary in result.stderr, False)
         self.observe('healthAfterCoreRecreate', self.wait_healthy('admin'), 'UP')
@@ -339,18 +348,18 @@ class Drill:
 
     def backup_restore(self):
         backup = self.work / 'backup-1'
-        self.observe('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
+        self.need('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
         self.observe('backupVerifyExit', self.uapctl('verify', 'verify', '--bundle', backup).returncode, 0)
-        self.observe('restartExit', self.uapctl('restart', 'up').returncode, 0)
+        self.need('restartExit', self.uapctl('restart', 'up').returncode, 0)
         self.observe('healthAfterBackup', self.wait_healthy('after-backup'), 'UP')
         self.sign_in('drill-admin', self.password)
         change = {'name': '备份后新增', 'principal': 'service-drill-after', 'agents': ['*'], 'endUserBinding': 'none'}
         self.observe('changeAfterBackup', self.http('PUT', '/api/v1/channels/drill-after-backup', change)[0], 200)
         self.observe('objectAfterBackup', self.storage(self.docker(), 'put', 'drill/after-backup.txt').get('put'), True)
-        self.observe('downExit', self.uapctl('down', 'down').returncode, 0)
+        self.need('downExit', self.uapctl('down', 'down').returncode, 0)
         restored = self.project + '-restore'
-        self.observe('restoreExit', self.uapctl('restore', 'restore', '--bundle', backup, '--confirm-backup', backup.name, project=restored).returncode, 0)
-        self.observe('restoredUpExit', self.uapctl('restored-up', 'up', project=restored, root=backup, recovery=True).returncode, 0)
+        self.need('restoreExit', self.uapctl('restore', 'restore', '--bundle', backup, '--confirm-backup', backup.name, project=restored).returncode, 0)
+        self.need('restoredUpExit', self.uapctl('restored-up', 'up', project=restored, root=backup, recovery=True).returncode, 0)
         self.observe('restoredHealth', self.wait_healthy('restored'), 'UP')
         check = self.out / self.current['id'] / 'recovery-check'
         self.observe('recoveryCheckExit', self.uapctl('recovery-check', 'recovery-check', '--bundle', backup, '--output', check, project=restored, root=backup, recovery=True).returncode, 0)
@@ -364,12 +373,12 @@ class Drill:
         self.observe('changeAfterBackupAbsent', 'drill-after-backup' in channels, False)
         self.observe('objectAfterBackupAbsent', self.storage(docker, 'list', 'drill/after-backup.txt').get('present'), False)
         self.observe('restoredDownExit', self.uapctl('restored-down', 'down', project=restored, root=backup, recovery=True).returncode, 0)
-        self.observe('originalUpExit', self.uapctl('original-up', 'up').returncode, 0)
+        self.need('originalUpExit', self.uapctl('original-up', 'up').returncode, 0)
         self.observe('originalHealth', self.wait_healthy('original'), 'UP')
 
     def upgrade(self):
         backup = self.work / 'backup-2'
-        self.observe('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
+        self.need('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
         self.observe('upgradeCheckExit', self.uapctl('upgrade-check', 'upgrade-check', '--bundle', backup, '--schema-compatibility-reviewed').returncode, 0)
         if not self.same_version:
             self.observe('releaseImportExit', self.uapctl('release-import', 'offline-import', '--bundle', self.upgrade_bundle, '--candidate', bundle=self.upgrade_bundle).returncode, 0)
@@ -377,7 +386,7 @@ class Drill:
         confirm = hashlib.sha256((self.upgrade_bundle / 'manifest.json').read_bytes()).hexdigest()
         result = self.uapctl('upgrade', 'upgrade', '--backup', backup, '--release', self.upgrade_bundle, '--output', checkpoint,
                              '--confirm-release', confirm, '--schema-compatibility-reviewed', '--drill', bundle=self.upgrade_bundle)
-        self.observe('upgradeExit', result.returncode, 0)
+        self.need('upgradeExit', result.returncode, 0)
         record = json.loads((checkpoint / 'checkpoint.json').read_text(encoding='utf-8')) if (checkpoint / 'checkpoint.json').is_file() else {}
         self.evidence('checkpoint.json', json.dumps(record, ensure_ascii=False, indent=2))
         self.observe('checkpointClassification', record.get('classification'), 'DRILL_NOT_A_RELEASE')
@@ -389,9 +398,9 @@ class Drill:
 
     def rollback(self):
         backup = self.upgrade_backup
-        self.observe('upgradedDownExit', self.uapctl('upgraded-down', 'down', bundle=self.upgrade_bundle, recovery=True).returncode, 0)
+        self.need('upgradedDownExit', self.uapctl('upgraded-down', 'down', bundle=self.upgrade_bundle, recovery=True).returncode, 0)
         target = self.project + '-rollback'
-        self.observe('rollbackExit', self.uapctl('rollback', 'rollback', '--bundle', backup, '--confirm-backup', backup.name, '--start-restored',
+        self.need('rollbackExit', self.uapctl('rollback', 'rollback', '--bundle', backup, '--confirm-backup', backup.name, '--start-restored',
                                                  project=target, root=backup, recovery=True).returncode, 0)
         self.observe('rollbackHealth', self.wait_healthy('rollback'), 'UP')
         check = self.out / self.current['id'] / 'recovery-check'
