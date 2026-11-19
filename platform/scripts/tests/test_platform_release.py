@@ -29,6 +29,7 @@ gate = module('platform_release_gate', SCRIPTS / 'release-gate.py')
 deploy = module('platform_release_deploy_tool', SCRIPTS / 'deploy_tool.py')
 drill = module('platform_release_drill', SCRIPTS / 'delivery-drill.py')
 central = module('platform_release_central', PLATFORM / 'local' / 'central_verify.py')
+rights_template = module('platform_rights_template', SCRIPTS / 'rights-review-template.py')
 IMAGES = sorted('sha256:' + hashlib.sha256(name.encode()).hexdigest() for name in ('core', 'worker'))
 
 
@@ -199,3 +200,26 @@ def test_delivery_drill_records_match_what_the_platform_gate_verifies(tmp_path):
     assert gate.operation_records(report, tmp_path, IMAGES, gate.PLATFORM_OPERATIONS, ('live', 'mock')) is False
     assert set(drill.STEPS) == gate.PLATFORM_OPERATIONS
     assert 'delivery-drill.py' in deploy.CONFIG_SCRIPT_FILES  # bundles carry the drill
+
+
+def test_rights_review_draft_lists_every_asset_and_keeps_the_gate_blocked(tmp_path):
+    bundle = tmp_path / 'bundle'
+    write(bundle / 'manifest.json', {'images': [{'reference': 'uap/objectstore:2025-04-22', 'id': IMAGES[0]}, {'reference': 'uap/core:1.0.0', 'id': IMAGES[1]}]})
+    write(tmp_path / 'summary.json', {'profile': 'platform', 'sourceAfter': {'sha256': 'a' * 64}})
+    rights_template.main(['--bundle', str(bundle), '--central', str(tmp_path / 'summary.json'), '--output', str(tmp_path / 'draft')])
+    review = json.loads((tmp_path / 'draft' / 'distribution-rights-review.json').read_text(encoding='utf-8'))
+    assert review['imageIds'] == IMAGES and review['sourceDigest'] == 'a' * 64 and review['reviewer'] == ''
+    assert {d['decision'] for d in review['assetDecisions']} == {'pending'} and len(review['pending']) == 3
+    assert 'AGPL' in next(d['note'] for d in review['assetDecisions'] if d['asset'].startswith('uap/objectstore'))
+    assert gate.platform_rights_review(review, tmp_path / 'draft', IMAGES, 'a' * 64) is False
+    with pytest.raises(SystemExit, match='profile platform'):
+        write(tmp_path / 'full.json', {'profile': 'full', 'sourceAfter': {'sha256': 'a' * 64}})
+        rights_template.main(['--bundle', str(bundle), '--central', str(tmp_path / 'full.json'), '--output', str(tmp_path / 'draft-2')])
+
+
+def test_objectstore_source_target_does_not_change_the_default_runtime_stage():
+    text = (PLATFORM / 'deploy' / 'Dockerfile.objectstore').read_text(encoding='utf-8')
+    stages = [line.split() for line in text.splitlines() if line.startswith('FROM ')]
+    assert stages[-1][1] == 'debian:bookworm-slim'  # the default build target stays the runtime image
+    assert ['FROM', 'scratch', 'AS', 'source'] in stages
+    assert 'rights-review-template.py' in deploy.CONFIG_SCRIPT_FILES

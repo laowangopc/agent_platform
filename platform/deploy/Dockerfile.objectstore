@@ -43,6 +43,30 @@ RUN set -e; mkdir -p /out/manifest; \
     /out/mc --version | grep -F "${UAP_MC_RELEASE}" | grep -vF DEVELOPMENT; \
     (cd /out && sha256sum minio mc > manifest/SHA256SUMS)
 
+# Corresponding source for the AGPL components, on request (not part of the runtime image):
+#   docker buildx build --target source --output type=local,dest=<dir> -f deploy/Dockerfile.objectstore ..
+# It holds the exact module archives the build compiles (MinIO, mc and every dependency), from the Go module proxy.
+FROM golang:1.24.2-bookworm AS source-build
+ARG UAP_MINIO_RELEASE
+ARG UAP_MC_RELEASE
+ARG UAP_GOPROXY=https://proxy.golang.org,direct
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=${UAP_GOPROXY} GOMODCACHE=/work/modules GOFLAGS=-modcacherw
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then cat /etc/ssl/certs/ca-certificates.crt /run/secrets/uap_build_ca > /tmp/build-ca.pem && export SSL_CERT_FILE=/tmp/build-ca.pem; fi; \
+    set -e; mkdir -p /work/probe /out; cd /work/probe; \
+    for module in "github.com/minio/minio@${UAP_MINIO_RELEASE}" "github.com/minio/mc@${UAP_MC_RELEASE}"; do \
+      GOBIN=/work/probe go install -p=2 "$module"; \
+    done; \
+    cd /work/modules/cache/download; \
+    find . -name '*.zip' -o -name '*.mod' -o -name '*.info' | sort > /out/MODULES.txt; \
+    tar --sort=name --mtime='2025-04-22 00:00Z' --owner=0 --group=0 --numeric-owner -czf "/out/objectstore-source-${UAP_MINIO_RELEASE}-mc-${UAP_MC_RELEASE}.tar.gz" -T /out/MODULES.txt; \
+    cd /out && sha256sum *.tar.gz MODULES.txt > SHA256SUMS; \
+    printf '%s\n' "Go module archives used to build MinIO ${UAP_MINIO_RELEASE} and mc ${UAP_MC_RELEASE} (GNU AGPL v3.0)." \
+      "Each archive is the module proxy's zip for the version recorded in /usr/share/uap/objectstore/*-build.txt of the image." > README.txt; \
+    rm -rf /tmp/build-ca.pem
+FROM scratch AS source
+COPY --from=source-build /out/ /
+
 FROM debian:bookworm-slim
 ARG UAP_MINIO_RELEASE
 ARG UAP_MC_RELEASE
