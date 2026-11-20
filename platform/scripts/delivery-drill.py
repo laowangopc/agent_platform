@@ -452,6 +452,10 @@ class Drill:
     def rollback(self):
         backup = self.upgrade_backup
         self.need('upgradedDownExit', self.uapctl('upgraded-down', 'down', bundle=self.upgrade_bundle, recovery=True).returncode, 0)
+        if not self.same_version:
+            # Both releases tag their images the same way (uap/<name>:1.0.0), so going back to the previous version
+            # means importing its bundle again, exactly as the restore refusal asks.
+            self.need('previousReleaseReimportExit', self.uapctl('previous-import', 'offline-import', '--bundle', self.bundle, '--candidate').returncode, 0)
         target = self.project + '-rollback'
         self.need('rollbackExit', self.uapctl('rollback', 'rollback', '--bundle', backup, '--confirm-backup', backup.name, '--start-restored',
                                                  project=target, root=backup, recovery=True).returncode, 0)

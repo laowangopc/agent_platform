@@ -1,5 +1,29 @@
 # Deployment and operations
 
+## 2026-11-20 Docker secrets and Worker state on PostgreSQL
+
+* **Credentials reach containers only as read-only secret files.**
+  * `uapctl` derives `<env file>.secrets/<NAME>` (directory 0700) from the environment file on every run, and Compose
+    mounts each service's own secrets at `/run/secrets/<NAME>` (`file:` sources).
+  * Environment-sourced secrets do not work because Compose cannot inject them into read-only containers.
+  * No container environment holds a credential; the delivery drill checks this with `docker inspect`.
+  * Keycloak and Temporal run their own entrypoints through `secret-env.sh`.
+* **Worker state lives in the PostgreSQL database `uap_worker`** (role `worker_app`, secret `UAP_WORKER_DB_PASSWORD`).
+  * Covers the harness journal, Skill plans, action receipts, MCP snapshots, collaboration budget, model bindings and
+    LangGraph checkpoints.
+  * Each store's tables are created at Worker start, and an existing SQLite file is imported once.
+  * The one-shot `db-bootstrap` service re-runs the idempotent role script on every `up`.
+  * Before upgrading an existing install, run `./uapctl init --add-missing --output ENV`, then take the pre-upgrade backup.
+  * Still on SQLite: the workbench data (phase 2, single Worker instance until then) and the bank recommendation tool
+    gates (their file digest is pinned by a published domain package).
+* **Rolling back across versions:** every release tags its images `:1.0.0`, so import the previous bundle again before
+  `rollback`. The restore refusal says so. Per-release image tags are a 2b item.
+* **Exercised in a sandbox, on an empty Docker daemon with pulls blocked:**
+  * previous version → this version → rollback: 7/7 steps, with a harness journal entry surviving the move from SQLite
+    to PostgreSQL;
+  * fresh install of this version: 7/7 steps;
+  * Worker tests: 510 on SQLite and on PostgreSQL 16.
+
 ## 2026-11-20 external storage, legal review package, protocol errors
 
 * **`--external-s3`** (`compose.external-s3.yaml`) uses the customer's S3-compatible storage instead of the built-in MinIO.
