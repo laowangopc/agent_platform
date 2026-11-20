@@ -1,5 +1,24 @@
 # Deployment and operations
 
+## Workbench data on PostgreSQL
+
+* The workbench (`integration_mvp`: assets, credentials, runs, spans, events, artifact records, audit, conversations)
+  now lives in the `uap_worker` database, one schema per tenant root (`wb_` + 32 hex).
+  * The schema name is created when the tenant root is first opened and kept in `<root>/private/state-schema`, next to
+    the tenant's credential key. Back up and restore the Worker volume and the database together (`uapctl backup` does).
+  * Credentials keep their ciphertext, nonce, tag and version; they are still decrypted with the tenant's key file.
+  * A tenant's `state.sqlite3` is imported once, on first open (`worker_state_imports`: `workbench:<schema>`); the file
+    stays in place and asset paging cursors stay valid.
+  * Writers of one tenant are serialized across Worker processes (advisory lock), so versions and event sequence
+    numbers never collide or skip.
+* **Runs are recovered by lease** (`UAP_WORKBENCH_RUN_LEASE_SECONDS`, default 45; heartbeat every 15 s). When a Worker
+  stops, its unfinished runs become UNKNOWN once the lease expires (about 45 s), and are never re-run. Runs of other
+  live Workers are untouched. Earlier releases marked every unfinished run UNKNOWN as soon as a Worker started.
+* The recovery check gains `workbenchTenantSchemas`; the delivery drill writes a workbench asset and an encrypted
+  credential before the upgrade and reads both back afterwards.
+* Not done yet for running several Worker replicas: cancel requests reach only the process executing the run, span
+  durations use an in-process clock, and Compose replicas / Core-to-Worker routing are not configured.
+
 ## Per-release image tags
 
 * `offline-export` and `offline-export-candidate` retag every platform-built image (`uap/*`) with the release tag and
@@ -27,8 +46,8 @@
   * Each store's tables are created at Worker start, and an existing SQLite file is imported once.
   * The one-shot `db-bootstrap` service re-runs the idempotent role script on every `up`.
   * Before upgrading an existing install, run `./uapctl init --add-missing --output ENV`, then take the pre-upgrade backup.
-  * Still on SQLite: the workbench data (phase 2, single Worker instance until then) and the bank recommendation tool
-    gates (their file digest is pinned by a published domain package).
+  * Still on SQLite: the bank recommendation tool gates (their file digest is pinned by a published domain package).
+    The workbench data moved in phase 2 (see the top of this file).
 * **Rolling back across versions** with bundles exported before per-release tags (no `releaseTag` in the manifest): import
   the previous bundle again before `rollback`. Later bundles do not need this (see below).
 * **Exercised in a sandbox, on an empty Docker daemon with pulls blocked:**

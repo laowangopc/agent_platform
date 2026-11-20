@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 from integration_mvp.store import MVPError, Store
 
+from state_faults import rejected_writes
+
 
 class GatewayStoreTests(unittest.TestCase):
     def setUp(self):
@@ -152,14 +154,10 @@ class GatewayStoreTests(unittest.TestCase):
     def test_turn_write_failure_rolls_back_without_partial_history(self):
         conversation = self.store.get_or_create_conversation("caller-a", "agent-a")["conversationId"]
         run = self.run_record()
-        with self.store._lock:
-            self.store._db.execute("CREATE TRIGGER reject_turn BEFORE INSERT ON open_conversation_turns "
-                                   "BEGIN SELECT RAISE(ABORT, 'TEST_ONLY persistence failure'); END")
-        self.assert_code("PERSISTENCE_FAILED", self.store.complete_conversation,
-                         conversation, "caller-a", "agent-a", run["runId"], "Q", "A")
-        self.assertEqual(self.store.conversation_history(conversation, "caller-a", "agent-a"), [])
-        with self.store._lock:
-            self.store._db.execute("DROP TRIGGER reject_turn")
+        with rejected_writes(self.store, "open_conversation_turns"):
+            self.assert_code("PERSISTENCE_FAILED", self.store.complete_conversation,
+                             conversation, "caller-a", "agent-a", run["runId"], "Q", "A")
+            self.assertEqual(self.store.conversation_history(conversation, "caller-a", "agent-a"), [])
         self.store.complete_conversation(conversation, "caller-a", "agent-a", run["runId"], "Q", "A")
         self.assertEqual(len(self.store.conversation_history(conversation, "caller-a", "agent-a")), 2)
 
@@ -196,13 +194,8 @@ class GatewayStoreTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=8) as executor:
             list(executor.map(lambda index: self.store.add_open_audit({"auditId": str(index)}), range(32)))
         self.assertEqual({item["auditId"] for item in self.store.list_open_audit()}, {str(i) for i in range(32)})
-        with self.store._lock:
-            self.store._db.execute("PRAGMA query_only=ON")
-        try:
+        with rejected_writes(self.store, "audit"):
             self.assert_code("PERSISTENCE_FAILED", self.store.add_open_audit, {"auditId": "failed"})
-        finally:
-            with self.store._lock:
-                self.store._db.execute("PRAGMA query_only=OFF")
         self.assertEqual(len(self.store.list_open_audit()), 32)
 
     def test_audit_read_view_prefers_final_without_mutating_started_evidence(self):

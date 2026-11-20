@@ -152,6 +152,7 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
+        "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"
@@ -253,6 +254,7 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
+        "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"

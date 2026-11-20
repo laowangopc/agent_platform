@@ -9,6 +9,7 @@ import sys
 
 import pytest
 
+from integration_mvp import postgres_state
 from integration_mvp.model_catalog import ModelCatalog
 from integration_mvp.store import MVPError, Store
 from uap_worker import workbench
@@ -52,7 +53,7 @@ def test_reader_cannot_write_or_initialize_a_missing_key(catalog_workspace):
     with pytest.raises(MVPError, match='只允许读取') as error:
         catalog.put_asset('model', 'forbidden', {'status': 'AVAILABLE'})
     assert error.value.code == 'MODEL_CATALOG_READ_ONLY'
-    with pytest.raises(sqlite3.OperationalError):
+    with pytest.raises((sqlite3.OperationalError, *postgres_state.database_errors())):  # read-only file / READ ONLY transaction
         catalog._db.execute('UPDATE assets SET status=status')
     manager.close_catalogs()
     key = store.root / 'private' / 'credential-key.bin'
@@ -125,7 +126,8 @@ else:
 workbench.close_model_catalogs()
 print(json.dumps({'ok':True,'apiCreated':False,'resolverInitiallyAbsent':True}))
 '''
-    allowed = {'SYSTEMROOT', 'WINDIR', 'PATH', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA'}
+    allowed = {'SYSTEMROOT', 'WINDIR', 'PATH', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA',
+               'UAP_WORKER_STATE_DSN', 'UAP_WORKER_DB_PASSWORD', 'UAP_WORKBENCH_RUN_LEASE_SECONDS'}
     environment = {name: value for name, value in os.environ.items() if name.upper() in allowed}
     environment.update(PYTHONPATH=str(Path(__file__).resolve().parents[1]), PYTHONUTF8='1',
         PYTHONDONTWRITEBYTECODE='1', UAP_WORKBENCH_ENABLED='true', UAP_WORKBENCH_LEGACY_TENANT='local',

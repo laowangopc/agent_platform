@@ -91,7 +91,7 @@ class HarnessExecutor:
 
         def reserve_budget(kind):
             key='harness-budget:'+run['runId'];maximum=actual['budget']['modelCalls' if kind=='model' else 'toolCalls']
-            with self.store._lock:
+            with self.store._transaction():  # one transaction (tenant-locked on PostgreSQL): no lost increments
                 value=self.store.protocol_get('workspace_policy',key,run['owner']) or {'model':0,'tool':0}
                 if value[kind]>=maximum:raise MVPError('HARNESS_TOTAL_BUDGET','本主运行累计模型或工具次数已达到固定上限',429)
                 value[kind]+=1;self.store.protocol_put('workspace_policy',key,run['owner'],value)

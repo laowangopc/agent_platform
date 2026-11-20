@@ -210,7 +210,7 @@ def test_recovery_check_covers_agent_invocation_tables_and_accepts_older_backups
     old = {'packageCount': 1, 'objectCount': 0, 'snapshotCount': 0, 'snapshotDigest': 'a', 'artifactCount': 0, 'artifactDigest': 'b',
            'harnessSessionCount': 0, 'unknownEffects': 0, 'activeJobs': 0, 'uncertainChanges': 0}
     new = dict(old, channelDigest='c1', agentSessionCount=2, agentSessionDigest='s', agentTurnCount=3, agentTurnDigest='t',
-               harnessRunCount=1, harnessEventDigest='e', skillInvocationCount=1, skillStepDigest='k', actionReceiptDigest='a')
+               harnessRunCount=1, harnessEventDigest='e', skillInvocationCount=1, skillStepDigest='k', actionReceiptDigest='a', workbenchTenantSchemas=1)
     assert all(key in text for key in deploy_tool.LATER_RECOVERY_CHECKS)
     report = _recovery_check(tmp_path, monkeypatch, new, dict(new))
     assert report['passed'] is True and set(deploy_tool.LATER_RECOVERY_CHECKS) <= set(report['checks'])
@@ -336,6 +336,7 @@ def test_worker_state_lives_in_postgresql_and_existing_installs_gain_the_role():
         env = services[name]['environment']
         assert env['UAP_WORKER_STATE_DSN'] == env['UAP_HARNESS_POSTGRES_DSN'] == 'postgresql://worker_app@postgres:5432/uap_worker'
         assert 'UAP_WORKER_DB_PASSWORD' in services[name]['secrets']
+        assert env['UAP_WORKBENCH_RUN_LEASE_SECONDS'] == '45'  # workbench runs are leased, not reset by other Workers
         assert services[name]['depends_on']['db-bootstrap'] == {'condition': 'service_completed_successfully'}
     bootstrap = services['db-bootstrap']
     assert bootstrap['entrypoint'] == ['bash', '/scripts/10-init.sh'] and bootstrap['restart'] == 'no' and bootstrap['read_only'] is True
@@ -350,6 +351,8 @@ def test_worker_state_lives_in_postgresql_and_existing_installs_gain_the_role():
     drill = load('parity_drill', SCRIPTS / 'delivery-drill.py')
     assert stores.count('STORE') + stores.count('ACTIONS') == drill.WORKER_STATE_STORES
     assert 'db-bootstrap' in drill.ONE_SHOT
+    assert 'from integration_mvp.store import Store' in drill.WORKBENCH_PROBE and drill.has_workbench_postgres(PLATFORM)
+    assert "NOT LIKE 'workbench:%'" in deploy_tool.WORKER_STATE_SQL and 'workbenchTenantSchemas' in deploy_tool.LATER_RECOVERY_CHECKS
 
 
 def test_add_missing_appends_new_template_keys_without_touching_existing_values(tmp_path):

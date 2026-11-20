@@ -88,8 +88,8 @@ class TenantRuntimes:
         primary, legacy, root, _ = self.settings()
         key = tenant_key(tenant)
         directory = _safe_directory(legacy if tenant == primary else root / key)
-        database = directory / 'state.sqlite3'
-        if database.exists() and tenant != primary:
+        from integration_mvp.postgres_state import state_exists
+        if state_exists(directory) and tenant != primary:
             marker = directory / 'platform-tenant.json'
             _safe_directory(marker)
             if (not marker.is_file() or marker.stat().st_size > 4096
@@ -101,7 +101,11 @@ class TenantRuntimes:
         """Independent readers must never enter the API runtime/Store recovery factory."""
         with self.lock:
             directory = self.model_root(tenant)
+            from integration_mvp import postgres_state
             database = _safe_directory(directory / 'state.sqlite3')
+            if postgres_state.enabled():
+                # PostgreSQL: the schema marker identifies the tenant's state (the SQLite file may remain after import).
+                database = _safe_directory(directory / 'private' / postgres_state.SCHEMA_FILE)
             if not database.is_file():
                 previous = self.catalogs.pop(tenant, None)
                 self.catalog_files.pop(tenant, None)
@@ -154,7 +158,8 @@ class TenantRuntimes:
                 from integration_mvp.store import _protect_runtime_root
                 root.mkdir(parents=True, exist_ok=True)
                 _protect_runtime_root(root)
-            if not create and (not directory.is_dir() or not (directory / 'state.sqlite3').is_file()):
+            from integration_mvp.postgres_state import state_exists
+            if not create and (not directory.is_dir() or not state_exists(directory)):
                 raise KeyError('Unknown tenant')
             from integration_mvp.app import create_app
             runtime = create_app(directory, integrated=True)

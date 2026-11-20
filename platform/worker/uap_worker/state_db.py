@@ -115,8 +115,11 @@ class Store:
     postgres_schema: list[str]
     tables: list[str]
     identity_columns: dict[str, str] = field(default_factory=dict)  # table -> column with a generated sequence
+    rowid_columns: dict[str, str] = field(default_factory=dict)  # table -> column that receives the SQLite rowid on import
+    schema: str | None = None  # PostgreSQL schema of this store (one per workbench tenant); None: the public schema
     sqlite_path: Callable[..., Path] | None = None
     import_sources: Callable[[], list[Path]] | None = None  # existing SQLite files to import (default: the one file)
+    after_import: Callable[[object], None] | None = None  # runs on the raw connection after rows were imported
 
     def path(self, *args) -> Path:
         return self.sqlite_path(*args) if self.sqlite_path else Path(state_path(self.sqlite_file))
@@ -141,27 +144,65 @@ _ready: set[tuple] = set()
 _ready_lock = threading.Lock()
 
 
+def _conninfo() -> str:
+    from psycopg.conninfo import make_conninfo
+    return make_conninfo(os.environ['UAP_WORKER_STATE_DSN'], password=os.getenv('UAP_WORKER_DB_PASSWORD') or None, connect_timeout=10)
+
+
 def _postgres_connect():
+    """A dedicated connection (maintenance, import, tests). Autocommit: transactions are explicit blocks."""
     import psycopg
-    # Autocommit: every transaction() below is an explicit BEGIN/COMMIT block.
-    return psycopg.connect(os.environ['UAP_WORKER_STATE_DSN'], password=os.getenv('UAP_WORKER_DB_PASSWORD') or None,
-                           connect_timeout=10, autocommit=True)
+    return psycopg.connect(_conninfo(), autocommit=True)
+
+
+_pools: dict[str, object] = {}
+_pool_lock = threading.Lock()
+
+
+def pool():
+    """The process's PostgreSQL connection pool (autocommit connections; size UAP_WORKER_DB_POOL_SIZE, default 10)."""
+    info = _conninfo()
+    with _pool_lock:
+        current = _pools.get(info)
+        if current is None:
+            from psycopg_pool import ConnectionPool
+            current = ConnectionPool(info, kwargs={'autocommit': True}, min_size=1,
+                                     max_size=int(os.getenv('UAP_WORKER_DB_POOL_SIZE', '10')), open=True, name='uap-worker-state')
+            _pools[info] = current
+        return current
+
+
+def quoted_schema(name: str) -> str:
+    if not name.replace('_', '').isalnum() or not name[0].isalpha() or len(name) > 60:
+        raise ValueError('invalid state schema name')
+    return '"' + name + '"'
+
+
+def use_schema(raw, store: Store) -> None:
+    """Inside a transaction: resolve the store's tables in its own schema (then public, for shared bookkeeping)."""
+    if store.schema:
+        raw.execute('SET LOCAL search_path TO ' + quoted_schema(store.schema) + ', public')
 
 
 @contextmanager
-def transaction(store: Store, lock: str | None = None, path_args: tuple = ()) -> Iterator[Connection]:
-    """Run one transaction. With `lock`, writers of that key are serialized (see module docstring)."""
+def transaction(store: Store, lock: str | None = None, path_args: tuple = (), readonly: bool = False) -> Iterator[Connection]:
+    """Run one transaction. With `lock`, writers of that key are serialized (see module docstring).
+
+    `readonly` (PostgreSQL): a READ ONLY transaction that also skips table creation and import, for readers that must
+    never write (the workbench model catalog); the store's tables have to exist already.
+    """
     if backend() == 'postgres':
-        raw = _postgres_connect()
-        try:
-            _ensure_postgres(store, raw)
+        with pool().connection() as raw:
+            if not readonly:
+                _ensure_postgres(store, raw)
             with raw.transaction():
+                if readonly:
+                    raw.execute('SET TRANSACTION READ ONLY')
+                use_schema(raw, store)
                 connection = Connection(raw, 'postgres')
                 if lock is not None:
                     connection.lock(store.name + ':' + lock)
                 yield connection
-        finally:
-            raw.close()
         return
     path = store.path(*path_args)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -193,7 +234,10 @@ def _ensure_postgres(store: Store, raw) -> None:
             return
         with raw.transaction():
             raw.execute('SELECT pg_advisory_xact_lock(%s)', (advisory_key(SCHEMA_LOCK),))
-            raw.execute('CREATE TABLE IF NOT EXISTS worker_state_imports (store TEXT PRIMARY KEY, source TEXT NOT NULL, rows BIGINT NOT NULL, imported_at TIMESTAMPTZ NOT NULL DEFAULT now())')
+            raw.execute('CREATE TABLE IF NOT EXISTS public.worker_state_imports (store TEXT PRIMARY KEY, source TEXT NOT NULL, rows BIGINT NOT NULL, imported_at TIMESTAMPTZ NOT NULL DEFAULT now())')
+            if store.schema:
+                raw.execute('CREATE SCHEMA IF NOT EXISTS ' + quoted_schema(store.schema))
+                use_schema(raw, store)
             for statement in store.postgres_schema:
                 raw.execute(statement)
             from . import state_import

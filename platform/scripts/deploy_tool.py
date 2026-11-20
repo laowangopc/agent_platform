@@ -24,7 +24,8 @@ DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
 # Volumes added after the first releases. A bundle archived before a volume existed restores with its own archived Compose files.
 LATER_VOLUMES = {'dsh-data'}
 LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest',
-                         'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest')
+                         'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
+                         'workbenchTenantSchemas')
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
@@ -540,7 +541,8 @@ def database_inventory(docker):
     return result
 
 WORKER_STATE_SQL = """SELECT json_build_object(
-      'workerStateStores',(SELECT count(*) FROM worker_state_imports),
+      'workerStateStores',(SELECT count(*) FROM worker_state_imports WHERE store NOT LIKE 'workbench:%'),
+      'workbenchTenantSchemas',(SELECT count(*) FROM worker_state_imports WHERE store LIKE 'workbench:%'),
       'harnessRunCount',(SELECT count(*) FROM harness_runs),
       'harnessEventDigest',(SELECT md5(coalesce(string_agg(sequence::text||':'||thread_id||':'||md5(payload),',' ORDER BY sequence),'')) FROM harness_events),
       'skillInvocationCount',(SELECT count(*) FROM skill_invocations),

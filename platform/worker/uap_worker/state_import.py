@@ -13,15 +13,15 @@ import sys
 
 
 def import_store(store, raw) -> dict:
-    done = raw.execute('SELECT source, rows FROM worker_state_imports WHERE store=%s', (store.name,)).fetchone()
+    done = raw.execute('SELECT source, rows FROM public.worker_state_imports WHERE store=%s', (store.name,)).fetchone()
     if done is not None:
         return {'store': store.name, 'status': 'ALREADY_RECORDED', 'source': done[0], 'rows': done[1]}
     sources = store.sources()
     if not sources:
-        raw.execute('INSERT INTO worker_state_imports (store, source, rows) VALUES (%s, %s, 0)', (store.name, 'none'))
+        raw.execute('INSERT INTO public.worker_state_imports (store, source, rows) VALUES (%s, %s, 0)', (store.name, 'none'))
         return {'store': store.name, 'status': 'NO_SQLITE_SOURCE', 'rows': 0}
     if any(raw.execute('SELECT EXISTS (SELECT 1 FROM ' + table + ')').fetchone()[0] for table in store.tables):
-        raw.execute('INSERT INTO worker_state_imports (store, source, rows) VALUES (%s, %s, 0)', (store.name, 'skipped: PostgreSQL already has rows'))
+        raw.execute('INSERT INTO public.worker_state_imports (store, source, rows) VALUES (%s, %s, 0)', (store.name, 'skipped: PostgreSQL already has rows'))
         return {'store': store.name, 'status': 'SKIPPED_NOT_EMPTY', 'rows': 0}
     total = 0
     for path in sources:
@@ -36,16 +36,25 @@ def import_store(store, raw) -> dict:
                 columns = [row[1] for row in source.execute('PRAGMA table_info(' + table + ')') if row[1] in target]
                 if not columns:
                     continue
-                quoted = ', '.join('"' + column + '"' for column in columns)
-                insert = 'INSERT INTO ' + table + ' (' + quoted + ') VALUES (' + ', '.join(['%s'] * len(columns)) + ') ON CONFLICT DO NOTHING'
-                for row in source.execute('SELECT ' + quoted + ' FROM ' + table):
+                selected = ', '.join('"' + column + '"' for column in columns)
+                inserted = list(columns)
+                order = store.rowid_columns.get(table)
+                if order and order in target and order not in columns:
+                    selected += ', rowid'  # keep insertion order (and paging cursors) across the move
+                    inserted.append(order)
+                insert = ('INSERT INTO ' + table + ' (' + ', '.join('"' + column + '"' for column in inserted) + ') VALUES ('
+                          + ', '.join(['%s'] * len(inserted)) + ') ON CONFLICT DO NOTHING')
+                for row in source.execute('SELECT ' + selected + ' FROM ' + table + ' ORDER BY rowid'):
                     total += raw.execute(insert, tuple(row)).rowcount
         finally:
             source.close()
     for table, column in store.identity_columns.items():
+        qualified = (store.schema + '.' + table) if store.schema else table
         raw.execute("SELECT setval(pg_get_serial_sequence(%s, %s), GREATEST((SELECT COALESCE(MAX(" + column + "), 0) FROM " + table + "), 1))",
-                    (table, column))
-    raw.execute('INSERT INTO worker_state_imports (store, source, rows) VALUES (%s, %s, %s)',
+                    (qualified, column))
+    if total and store.after_import is not None:
+        store.after_import(raw)
+    raw.execute('INSERT INTO public.worker_state_imports (store, source, rows) VALUES (%s, %s, %s)',
                 (store.name, ', '.join(str(path) for path in sources), total))
     return {'store': store.name, 'status': 'IMPORTED', 'rows': total, 'sources': [str(path) for path in sources]}
 
@@ -68,7 +77,7 @@ def prepare() -> list:
         raw = state_db._postgres_connect()
         try:
             state_db._ensure_postgres(store, raw)
-            recorded.append(raw.execute('SELECT store, source, rows FROM worker_state_imports WHERE store=%s', (store.name,)).fetchone())
+            recorded.append(raw.execute('SELECT store, source, rows FROM public.worker_state_imports WHERE store=%s', (store.name,)).fetchone())
         finally:
             raw.close()
     return [{'store': r[0], 'source': r[1], 'rows': r[2]} for r in recorded if r]

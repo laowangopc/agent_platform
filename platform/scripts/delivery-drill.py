@@ -104,8 +104,32 @@ print(json.dumps([event['data'] for event in store.events(context)['events']]))
 '''
 
 
+# A workbench tenant (assets and an encrypted credential) written by the installed Worker must be readable after the
+# upgrade; from this release on it moves from the tenant's SQLite file into its PostgreSQL schema on first open.
+WORKBENCH_PROBE = r'''
+import uap_worker  # loads the Docker secret files, exactly as the Worker process does
+import json, os, sys
+from pathlib import Path
+from integration_mvp.store import Store
+root = Path(os.environ['UAP_WORKBENCH_DATA_ROOT']) / 'drill-probe'  # not a tenant key: never routed to a caller
+target, secret = 'https://drill.invalid', 'drill-probe-' + 'synthetic-value'
+with Store(root) as store:
+    if sys.argv[1] == 'write':
+        store.put_asset('model', 'drill-probe', {'status': 'DRAFT', 'written': 'before-upgrade'})
+        store.put_credential('drill-probe', {'purpose': 'business', 'allowedTarget': target, 'expiryKnown': False}, secret)
+    asset = store.get_asset('model', 'drill-probe', '1')
+    readable = store.resolve_credential({'id': 'drill-probe', 'version': '1'}, target, 'business') == secret
+    print(json.dumps({'written': asset['config']['written'], 'credentialReadable': readable,
+                      'backend': 'postgres' if getattr(store, '_pg', False) else 'sqlite'}))
+'''
+
+
 def has_worker_state_db(bundle):
     return 'UAP_WORKER_STATE_DSN' in (bundle / 'deploy' / 'compose.yaml').read_text(encoding='utf-8')
+
+
+def has_workbench_postgres(bundle):
+    return 'UAP_WORKBENCH_RUN_LEASE_SECONDS' in (bundle / 'deploy' / 'compose.yaml').read_text(encoding='utf-8')
 
 
 class Drill:
@@ -346,7 +370,11 @@ class Drill:
     def worker_state_stores(self, docker):
         # Every registered Worker store created its tables (and ran its one-time import) at Worker start.
         return deploy_tool.run(['docker', 'exec', '-i', docker.container('postgres'), 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker',
-                                '-c', 'SELECT count(*) FROM worker_state_imports'], output=True).strip()
+                                '-c', "SELECT count(*) FROM worker_state_imports WHERE store NOT LIKE 'workbench:%'"], output=True).strip()
+
+    def workbench(self, docker, mode):
+        result = deploy_tool.run(['docker', 'exec', '-i', docker.container('worker'), 'python', '-', mode], stdin=WORKBENCH_PROBE.encode('utf-8'), output=True)
+        return json.loads(result.splitlines()[-1])
 
     def journal(self, docker, mode):
         result = deploy_tool.run(['docker', 'exec', '-i', docker.container('worker'), 'python', '-', mode], stdin=JOURNAL_PROBE.encode('utf-8'), output=True)
@@ -427,6 +455,9 @@ class Drill:
     def upgrade(self):
         # A harness journal entry written by the installed Worker must survive the upgrade (and the storage move).
         self.observe('journalProbeWritten', self.journal(self.docker(), 'write'), [{'written': 'before-upgrade'}])
+        before = 'postgres' if has_workbench_postgres(self.bundle) else 'sqlite'
+        self.observe('workbenchProbeWritten', self.workbench(self.docker(), 'write'),
+                     {'written': 'before-upgrade', 'credentialReadable': True, 'backend': before})
         backup = self.work / 'backup-2'
         self.need('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
         self.observe('upgradeCheckExit', self.uapctl('upgrade-check', 'upgrade-check', '--bundle', backup, '--schema-compatibility-reviewed').returncode, 0)
@@ -445,6 +476,9 @@ class Drill:
         docker = self.docker(root=self.upgrade_bundle, recovery=True)
         self.observe('dataPreserved', {'drill-app', 'drill-after-backup'} <= set(self.channels(docker)), True)
         self.observe('journalPreservedAcrossUpgrade', self.journal(docker, 'read'), [{'written': 'before-upgrade'}])
+        after = 'postgres' if has_workbench_postgres(self.upgrade_bundle) else 'sqlite'
+        self.observe('workbenchPreservedAcrossUpgrade', self.workbench(docker, 'read'),
+                     {'written': 'before-upgrade', 'credentialReadable': True, 'backend': after})
         if has_worker_state_db(self.upgrade_bundle):
             self.observe('workerStateStoresInPostgres', self.worker_state_stores(docker), str(WORKER_STATE_STORES))
         self.upgrade_backup = backup
