@@ -1,0 +1,57 @@
+{
+  "revisionId": "20261120-release-tags-v1",
+  "recordedAt": "2026-11-20T07:17:06.700512+00:00",
+  "baseCommit": "688f25eab92054c1a7ac9ab3aee17b62162f7923",
+  "scope": "Per-release image tags: bundles retag platform images with their release tag and carry matching Compose files, so releases coexist and rollbacks need no re-import. Source, tooling and docs only; no production server touched; no model called.",
+  "actuallyRun": [
+    "ops tests 307 pass",
+    "two candidate bundles with different tags and Worker images; X -> Y -> rollback drill 7/7 on an empty Docker daemon with pulls blocked, no re-import, previous images present"
+  ],
+  "notRun": [
+    "a qualified release bundle (gate still needs capacity and the rights review), so the source-digest tag form was exercised only in unit tests"
+  ],
+  "changes": [
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 32209,
+      "sha256": "948c1bb752e3fc1f90f748b31802ca1ad5b9786bd3f2b87b5143165b42b26e7f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 17365,
+      "sha256": "822724b4568314e8fb7a4d89294d5489691320298daebe1ec5d5aeaff62c2211",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/VERSION",
+      "bytes": 6,
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 40272,
+      "sha256": "71d4bde1f050859e79a3c3757f110e70342016efa2972632cdc9146f734168b8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 34003,
+      "sha256": "41b0b299109291d65d80f7fe4b2d72aefcdf7b1e2f3547eab70c13362f0e296d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 61055,
+      "sha256": "59a27c763c3e4992e1fa541179d21646860ada5e7f72b612e6c73aafff6cb884",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_platform_release.py",
+      "bytes": 15785,
+      "sha256": "31f4b256e80eb1810c891c1172e529d58395aac8e0c5c6a2e7bfa49b67a52b61",
+      "operation": "modify"
+    }
+  ]
+}

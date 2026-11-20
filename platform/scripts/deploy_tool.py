@@ -31,7 +31,7 @@ TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY
 CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
-CONFIG_ROOT_FILES = {'uapctl'}
+CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
 
 def fail(message):
     raise RuntimeError(message)
@@ -364,6 +364,39 @@ def copy_qualification(value, output):
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(item,target)
 
+# Platform-built images get a tag of their own release when a bundle is exported, so the images of two releases can
+# coexist on one host and a rollback finds the previous release's images without importing them again.
+PLATFORM_IMAGE = re.compile(r'uap/[a-z0-9][a-z0-9._-]*:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}')
+RELEASE_TAG = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}')
+
+def platform_version(root=ROOT):
+    path = Path(root) / 'VERSION'
+    value = path.read_text(encoding='utf-8').strip() if path.is_file() else ''
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:[.-][0-9A-Za-z.-]+)?', value):
+        fail('platform/VERSION must hold a release version such as 1.0.0')
+    return value
+
+def release_tag(args, report, root=ROOT):
+    """Explicit --release-tag, else <VERSION>-<tested source digest> (release) or <VERSION>-candidate-<UTC time>."""
+    if getattr(args, 'release_tag', None):
+        tag = args.release_tag
+    elif report:
+        source = str(report.get('sourceDigest') or '')
+        if not re.fullmatch(r'[0-9a-f]{12,64}', source):
+            fail('The qualification report carries no source digest to name the release; pass --release-tag')
+        tag = platform_version(root) + '-' + source[:12]
+    else:
+        tag = platform_version(root) + '-candidate-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    if not RELEASE_TAG.fullmatch(tag):
+        fail('Release tag may use letters, digits, underscore, period and hyphen (at most 128 characters)')
+    return tag
+
+def retag_compose(text, mapping):
+    """Replace exact platform image references (JSON or YAML Compose text); nothing else changes."""
+    for old, new in mapping.items():
+        text = re.sub(r'(?<![\w/.:-])' + re.escape(old) + r'(?![\w.:-])', new, text)
+    return text
+
 def export_images(docker, args):
     images = docker.inspect_images()  # Fail before creating output if any image is absent.
     check_arch(images)
@@ -373,15 +406,25 @@ def export_images(docker, args):
     report = None if candidate else qualification(args.qualification, images)
     if report and report.get('dataMode') != docker.values.get('UAP_DATA_MODE'):
         fail('Qualification data mode differs from this release')
+    tag = release_tag(args, report, docker.root)
+    mapping = {r['reference']: r['reference'].rsplit(':', 1)[0] + ':' + tag for r in images if PLATFORM_IMAGE.fullmatch(r['reference'])}
     output = new_output(args.output)
     copy_configs(output, docker.root)
+    for old, new in mapping.items():
+        run(['docker', 'tag', old, new])
+    for compose_file in sorted((output / 'deploy').glob('compose*.yaml')):
+        compose_file.write_text(retag_compose(compose_file.read_text(encoding='utf-8'), mapping), encoding='utf-8')
+    images = [dict(record, reference=mapping.get(record['reference'], record['reference'])) for record in images]
+    bundled = set(run(docker.compose_base(output, docker.compose_files) + ['--profile', 'maintenance', 'config', '--images'], output=True).splitlines())
+    if bundled != {record['reference'] for record in images}:
+        fail('Bundle Compose images differ from the exported release images')
     copy_inventory(args.inventory, output)
     if report:
         copy_qualification(args.qualification,output)
         if digest(output/'inventory/SHA256.json') != digest(Path(args.qualification).parent/'inventory/SHA256.json'):
             fail('Export inventory differs from the exact qualified inventory')
     run(['docker', 'image', 'save', '--output', output / 'images.tar'] + [r['reference'] for r in images])
-    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_PLATFORM_RELEASE' if report.get('kind') == 'PLATFORM_RELEASE_QUALIFICATION' else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseGateProfile': None if candidate else report.get('profile', 'banking-mock'), 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
+    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'version': platform_version(docker.root), 'releaseTag': tag, 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_PLATFORM_RELEASE' if report.get('kind') == 'PLATFORM_RELEASE_QUALIFICATION' else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseGateProfile': None if candidate else report.get('profile', 'banking-mock'), 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
     print('Offline candidate created for deferred installation exercises; releaseEligible=false.' if candidate else 'Qualified Mock offline image bundle created. Credentials are excluded; preserve manifest authenticity through the trusted distribution channel.')
 
 def import_images(docker, args):
@@ -761,6 +804,8 @@ def main():
     sub.add_parser('config-check', help='Validate selected environment and Compose configuration without starting services')
     export = sub.add_parser('images-export'); export.add_argument('--output', required=True); export.add_argument('--inventory',required=True); export.add_argument('--qualification',required=True,help='Verified release-gate.json from the exact image qualification')
     candidate_export = sub.add_parser('images-export-candidate'); candidate_export.add_argument('--output',required=True); candidate_export.add_argument('--inventory',required=True)
+    for exporter in (export, candidate_export):
+        exporter.add_argument('--release-tag', help='Tag for the platform images in this bundle (default: <VERSION>-<source digest> or <VERSION>-candidate-<UTC time>)')
     verify = sub.add_parser('verify'); verify.add_argument('--bundle', required=True)
     load = sub.add_parser('images-import'); load.add_argument('--bundle', required=True); load.add_argument('--candidate',action='store_true',help='Explicitly load an unqualified candidate only for isolated deferred installation exercises')
     save = sub.add_parser('backup'); save.add_argument('--output', required=True)

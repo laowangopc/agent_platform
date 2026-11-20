@@ -453,9 +453,14 @@ class Drill:
         backup = self.upgrade_backup
         self.need('upgradedDownExit', self.uapctl('upgraded-down', 'down', bundle=self.upgrade_bundle, recovery=True).returncode, 0)
         if not self.same_version:
-            # Both releases tag their images the same way (uap/<name>:1.0.0), so going back to the previous version
-            # means importing its bundle again, exactly as the restore refusal asks.
-            self.need('previousReleaseReimportExit', self.uapctl('previous-import', 'offline-import', '--bundle', self.bundle, '--candidate').returncode, 0)
+            if 'releaseTag' in self.manifest:
+                # Each release tags its platform images itself, so the previous release's images are still here.
+                missing = [record['reference'] for record in self.manifest['images']
+                           if subprocess.run(['docker', 'image', 'inspect', '--format', '{{.Id}}', record['reference']], capture_output=True, text=True).stdout.strip() != record['id']]
+                self.observe('previousReleaseImagesStillPresent', missing, [])
+            else:
+                # Bundles exported before per-release tags share one tag per image: import the previous bundle again.
+                self.need('previousReleaseReimportExit', self.uapctl('previous-import', 'offline-import', '--bundle', self.bundle, '--candidate').returncode, 0)
         target = self.project + '-rollback'
         self.need('rollbackExit', self.uapctl('rollback', 'rollback', '--bundle', backup, '--confirm-backup', backup.name, '--start-restored',
                                                  project=target, root=backup, recovery=True).returncode, 0)

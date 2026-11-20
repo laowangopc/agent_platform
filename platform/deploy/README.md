@@ -1,5 +1,18 @@
 # Deployment and operations
 
+## Per-release image tags
+
+* `offline-export` and `offline-export-candidate` retag every platform-built image (`uap/*`) with the release tag and
+  rewrite the bundle's Compose files to match. Third-party images keep their pinned upstream tags; the source tree's
+  Compose files and local builds are unchanged.
+  * Release bundles: `<VERSION>-<first 12 hex of the tested source digest>` (from the qualification report).
+  * Candidates: `<VERSION>-candidate-<UTC time>`.
+  * Override with `--release-tag`; `platform/VERSION` holds the version, the manifest records `version` and `releaseTag`.
+* Two releases' images coexist on one host, and backups archive the bundle's Compose files. A rollback therefore runs the
+  previous release's images again without importing them.
+* Exercised in a sandbox: bundle X (`1.0.0-drill-x`) → bundle Y (`1.0.0-drill-y`, a different Worker image) → rollback,
+  7/7 steps on an empty Docker daemon with pulls blocked, with no re-import; both Worker images were present afterwards.
+
 ## 2026-11-20 Docker secrets and Worker state on PostgreSQL
 
 * **Credentials reach containers only as read-only secret files.**
@@ -16,8 +29,8 @@
   * Before upgrading an existing install, run `./uapctl init --add-missing --output ENV`, then take the pre-upgrade backup.
   * Still on SQLite: the workbench data (phase 2, single Worker instance until then) and the bank recommendation tool
     gates (their file digest is pinned by a published domain package).
-* **Rolling back across versions:** every release tags its images `:1.0.0`, so import the previous bundle again before
-  `rollback`. The restore refusal says so. Per-release image tags are a 2b item.
+* **Rolling back across versions** with bundles exported before per-release tags (no `releaseTag` in the manifest): import
+  the previous bundle again before `rollback`. Later bundles do not need this (see below).
 * **Exercised in a sandbox, on an empty Docker daemon with pulls blocked:**
   * previous version → this version → rollback: 7/7 steps, with a harness journal entry surviving the move from SQLite
     to PostgreSQL;

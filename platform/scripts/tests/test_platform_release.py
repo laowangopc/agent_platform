@@ -231,3 +231,28 @@ def test_site_overlays_do_not_block_an_upgrade_but_image_selecting_modes_do():
     assert deploy.same_release_modes([base], [base, 'deploy/compose.egress.yaml', external])
     assert not deploy.same_release_modes([base], [base, pdf])
     assert not deploy.same_release_modes([base, pdf], [base])
+
+
+def test_platform_images_are_retagged_per_release_and_nothing_else_changes():
+    mapping = {'uap/worker:1.0.0': 'uap/worker:1.0.0-abc', 'uap/objectstore:2025-04-22': 'uap/objectstore:1.0.0-abc'}
+    text = ('{"image": "uap/worker:1.0.0", "x": "uap/worker:1.0.0-old", "y": "myuap/worker:1.0.0",\n'
+            ' "o": "uap/objectstore:2025-04-22", "p": "pgvector/pgvector:0.8.0-pg16"}\nimage: uap/worker:1.0.0\n')
+    out = deploy.retag_compose(text, mapping)
+    assert out.count('uap/worker:1.0.0-abc') == 2 and 'uap/worker:1.0.0-old' in out and 'myuap/worker:1.0.0"' in out
+    assert 'uap/objectstore:1.0.0-abc' in out and 'pgvector/pgvector:0.8.0-pg16' in out
+    assert deploy.PLATFORM_IMAGE.fullmatch('uap/core:1.0.0') and not deploy.PLATFORM_IMAGE.fullmatch('quay.io/keycloak/keycloak:26.3.4')
+
+
+def test_release_tags_follow_the_version_and_the_tested_source(tmp_path):
+    (tmp_path / 'VERSION').write_text('1.2.3\n', encoding='utf-8')
+    plain = argparse.Namespace(release_tag=None)
+    assert deploy.release_tag(plain, {'sourceDigest': 'ab' * 32}, tmp_path) == '1.2.3-' + 'ab' * 6
+    assert deploy.release_tag(plain, None, tmp_path).startswith('1.2.3-candidate-')
+    assert deploy.release_tag(argparse.Namespace(release_tag='custom_1.0'), None, tmp_path) == 'custom_1.0'
+    for bad in ('-starts-with-dash', 'has space', 'x' * 129):
+        with pytest.raises(RuntimeError):
+            deploy.release_tag(argparse.Namespace(release_tag=bad), None, tmp_path)
+    with pytest.raises(RuntimeError):
+        deploy.release_tag(plain, {'sourceDigest': ''}, tmp_path)
+    assert deploy.platform_version(PLATFORM) == (PLATFORM / 'VERSION').read_text(encoding='utf-8').strip()
+    assert 'VERSION' in deploy.CONFIG_ROOT_FILES
