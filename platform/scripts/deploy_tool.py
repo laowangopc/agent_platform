@@ -625,6 +625,14 @@ def upgrade_check(docker, args):
     states = docker.compose(['ps', '--all', '--format', 'json'], output=True)
     print(json.dumps({'preflight': 'PASSED_LOCAL_CHECKS_ONLY', 'project': docker.project, 'backupId': backup_data['backupId'], 'freeBytes': free, 'containerStates': states, 'requires': 'Business capability regression and migration compatibility review; this command does not apply an upgrade'}, indent=2))
 
+# Site overlays describe the customer's environment (network, storage), not the release: a release exported without them
+# can upgrade a deployment that uses them. --pdf and --production select different images and must match.
+SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml'}
+
+def same_release_modes(release_files, deployment_files):
+    strip = lambda files: [name for name in files if name not in SITE_OVERLAYS]
+    return strip(release_files) == strip(deployment_files)
+
 def is_drill(docker):
     """Drill deployments carry a complete `drill` segment in both the Compose project and the environment ID."""
     segment = r'(?:^|[-_])drill(?:$|[-_])'
@@ -651,8 +659,11 @@ def upgrade(docker, args):
         fail('Use --confirm-release with the exact release manifest SHA256')
     check_arch(release_data['images'])
     release_files = release_data.get('composeFiles', ['deploy/compose.yaml'])
-    if release_files != docker.compose_files:
-        fail('Release deployment modes differ; select matching --pdf/--production/--egress options explicitly')
+    if not same_release_modes(release_files, docker.compose_files):
+        fail('Release deployment modes differ; select matching --pdf/--production options explicitly')
+    for name in docker.compose_files:  # the deployment's own site overlays must ship with the release
+        if not safe_path(release_root, name).is_file():
+            fail('Release lacks the deployment overlay ' + name)
     if release_data.get('dataMode') != docker.values.get('UAP_DATA_MODE'):
         fail('Release mode differs from current deployment')
     validate_deployment(docker.values, release_files, release_root)
@@ -672,7 +683,8 @@ def upgrade(docker, args):
     record = {'type': 'uap-upgrade-checkpoint', 'classification': 'DRILL_NOT_A_RELEASE' if drill else 'RELEASE_UPGRADE', 'project': docker.project, 'backupPath': str(backup_root), 'backupManifestSha256': digest(backup_root / 'manifest.json'), 'releasePath': str(release_root), 'releaseManifestSha256': digest(release_root / 'manifest.json'), 'state': 'PREPARED', 'rollback': 'Restore backup into a new project; validate before switching traffic'}
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')
     write_manifest(output, {'type': 'uap-upgrade-checkpoint', 'project': docker.project})
-    recovery_base = docker.compose_base(release_root, release_files + ['deploy/compose.recovery.yaml'])
+    # Images are checked against the release's own selection above; the deployment keeps its site overlays.
+    recovery_base = docker.compose_base(release_root, docker.compose_files + ['deploy/compose.recovery.yaml'])
     run(recovery_base + ['up', '-d', '--no-build', '--pull', 'never'])
     record['state'] = 'STARTED_PENDING_ACCEPTANCE'
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')

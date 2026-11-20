@@ -223,3 +223,11 @@ def test_objectstore_source_target_does_not_change_the_default_runtime_stage():
     assert stages[-1][1] == 'debian:bookworm-slim'  # the default build target stays the runtime image
     assert ['FROM', 'scratch', 'AS', 'source'] in stages
     assert 'rights-review-template.py' in deploy.CONFIG_SCRIPT_FILES
+
+
+def test_site_overlays_do_not_block_an_upgrade_but_image_selecting_modes_do():
+    base, external, pdf = 'deploy/compose.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.pdf.yaml'
+    assert deploy.same_release_modes([base], [base, external])  # found in the 2026-11-20 external-storage drill
+    assert deploy.same_release_modes([base], [base, 'deploy/compose.egress.yaml', external])
+    assert not deploy.same_release_modes([base], [base, pdf])
+    assert not deploy.same_release_modes([base, pdf], [base])
