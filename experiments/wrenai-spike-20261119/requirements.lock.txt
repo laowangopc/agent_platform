@@ -1,0 +1,7 @@
+duckdb==2.0.0
+psycopg==3.3.9
+psycopg-binary==3.3.9
+pyarrow==26.0.1
+sqlglot==30.33.0
+wren-core-py==0.8.2
+wrenai==0.18.0
