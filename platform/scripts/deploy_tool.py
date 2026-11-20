@@ -25,9 +25,9 @@ DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
 LATER_VOLUMES = {'dsh-data'}
 LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest')
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
-COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.recovery.yaml']
+COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl'}
@@ -99,6 +99,24 @@ def env_file(path):
         fail('UAP_SECRET_KEY must be a Base64 encoded 32-byte key')
     return resolved, values
 
+def validate_external_storage(values):
+    """The customer's S3-compatible storage (compose.external-s3.yaml)."""
+    endpoint = values.get('UAP_S3_ENDPOINT', '')
+    match = re.fullmatch(r'(https?)://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::(\d{1,5}))?/?', endpoint)
+    if not match:
+        fail('External storage requires UAP_S3_ENDPOINT as scheme://host[:port], without path, credentials or query')
+    if match.group(1) != 'https' and values.get('UAP_S3_ALLOW_HTTP') != 'true':
+        fail('External storage must use https://; set UAP_S3_ALLOW_HTTP=true only for an isolated, administrator-approved network')
+    if match.group(2) in ('minio', 'localhost', '127.0.0.1'):
+        fail('External storage cannot point at the built-in or a loopback endpoint')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]', values.get('UAP_S3_BUCKET', 'uap-assets')):
+        fail('UAP_S3_BUCKET must be a valid S3 bucket name')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', values.get('UAP_STORAGE_NETWORK', '')):
+        fail('External storage requires an administrator-provisioned UAP_STORAGE_NETWORK that reaches the endpoint')
+    ca = values.get('UAP_S3_CA_FILE', '')
+    if ca and not Path(ca).is_absolute():
+        fail('UAP_S3_CA_FILE must be an absolute path to a PEM file')
+
 def validate_deployment(values, files, root):
     if not files or files[0] != COMPOSE_FILES[0] or len(files) != len(set(files)) or any(f not in COMPOSE_FILES for f in files):
         fail('Unsupported or duplicate Compose manifest selection')
@@ -118,6 +136,8 @@ def validate_deployment(values, files, root):
         fail('Live environments must not allow the banking-mock host')
     if 'deploy/compose.egress.yaml' in files and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', values.get('UAP_EGRESS_NETWORK', '')):
         fail('Explicit egress requires an administrator-provisioned UAP_EGRESS_NETWORK')
+    if 'deploy/compose.external-s3.yaml' in files:
+        validate_external_storage(values)
     if 'deploy/compose.production.yaml' not in files:
         return
     port_text = values.get('UAP_HTTPS_PORT', '443')
@@ -155,7 +175,7 @@ class Docker:
         if not re.search(r'(?:^|[-_])' + self.values.get('UAP_DATA_MODE', 'INVALID') + r'(?:$|[-_])', self.project):
             fail('Compose project must contain its mock/live mode as a complete segment; separate projects, volumes, identity and secrets are mandatory')
         self.root = Path(args.deployment_root).resolve(strict=True) if getattr(args, 'deployment_root', None) else ROOT
-        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
         validate_deployment(self.values, self.compose_files, self.root)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
@@ -190,8 +210,12 @@ class Docker:
     def tool_image(self):
         info = json.loads(self.compose(['--profile', 'maintenance', 'config', '--format', 'json'], output=True))
         return info['services']['volume-tools']['image']
+    def external_storage(self):
+        return 'deploy/compose.external-s3.yaml' in self.compose_files
     def data_volumes(self):
-        return DATA_VOLUMES + (['banking-mock-data'] if self.values.get('UAP_DATA_MODE') == 'mock' else [])
+        # With external storage the objects live in the customer's S3; it is backed up and versioned by the customer.
+        volumes = [v for v in DATA_VOLUMES if not (v == 'minio-data' and self.external_storage())]
+        return volumes + (['banking-mock-data'] if self.values.get('UAP_DATA_MODE') == 'mock' else [])
     def require_frozen(self):
         for service in ('core', 'worker', 'temporal-worker'):
             info = json.loads(run(['docker', 'inspect', self.container(service)], output=True))[0]
@@ -467,7 +491,9 @@ def backup(docker, args):
         validate_tar(output / (key + '.tgz'))
     worker_sqlite = worker_sqlite_inventory(output / 'worker-data.tgz')
     copy_configs(output, docker.root)
-    write_manifest(output, {'type': 'uap-backup', 'backupId': output.name, 'project': docker.project, 'images': images, 'composeFiles': docker.compose_files, 'dataVolumes':docker.data_volumes(), 'workerSqlite':worker_sqlite, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'envSha256': digest(docker.env_path), 'previouslyRunningServices': running, 'writersStopped': True, 'externalWritesFrozen':True, 'reconciliationRequired':bool(inventory['unknownEffects'] or inventory['activeJobs'] or inventory['uncertainChanges']), 'sensitive': 'Database dump includes password hashes and business data. Encrypt and copy off-host.'})
+    write_manifest(output, {'type': 'uap-backup', 'backupId': output.name, 'project': docker.project, 'images': images, 'composeFiles': docker.compose_files, 'dataVolumes':docker.data_volumes(), 'objectStorage': {'mode': 'external', 'endpoint': docker.values.get('UAP_S3_ENDPOINT'), 'bucket': docker.values.get('UAP_S3_BUCKET', 'uap-assets'), 'included': False, 'note': "Objects are not in this backup. Restore the customer's bucket (versioning) to the same point in time as this database dump."} if docker.external_storage() else {'mode': 'built-in', 'included': True}, 'workerSqlite':worker_sqlite, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'envSha256': digest(docker.env_path), 'previouslyRunningServices': running, 'writersStopped': True, 'externalWritesFrozen':True, 'reconciliationRequired':bool(inventory['unknownEffects'] or inventory['activeJobs'] or inventory['uncertainChanges']), 'sensitive': 'Database dump includes password hashes and business data. Encrypt and copy off-host.'})
+    if docker.external_storage():
+        print("External object storage: objects are NOT in this backup. Snapshot or version the customer's bucket at the same point in time.")
     print('Backup completed and writers remain stopped. Encrypt/copy off-host, then explicitly restart the recorded services.')
 
 def validate_tar(path):
@@ -666,6 +692,7 @@ def main():
     parser.add_argument('--deployment-root', help='Existing source or verified offline release root')
     parser.add_argument('--pdf', action='store_true', help='Include the optional browser-enabled PDF Worker overlay')
     parser.add_argument('--production', action='store_true', help='Include HTTPS gateway and production Keycloak overlay; requires external TLS files')
+    parser.add_argument('--external-s3', action='store_true', help="Use the customer's S3-compatible storage (compose.external-s3.yaml) instead of the built-in MinIO")
     parser.add_argument('--egress', action='store_true', help='Explicitly attach execution workers to outbound bridge; requires administrator firewall rules')
     parser.add_argument('--recovery', action='store_true', help='Force Core and Workers to reject external writes during restored/upgrade acceptance')
     sub = parser.add_subparsers(dest='command', required=True)

@@ -1,0 +1,31 @@
+# Use the customer's existing S3-compatible storage instead of the built-in MinIO (deploy_tool/uapctl --external-s3).
+# The bucket, its versioning and the application identity are provisioned by the customer beforehand; the identity
+# needs the same least-privilege policy as minio/init.sh. Workers join an administrator-provisioned network that
+# reaches the storage endpoint; that network is not a firewall, so restrict it to the storage host.
+services:
+  minio:
+    profiles: [builtin-object-storage]
+  storage-init:
+    profiles: [builtin-object-storage]
+  worker:
+    depends_on:
+      storage-init: !reset null
+    environment:
+      UAP_S3_ENDPOINT: ${UAP_S3_ENDPOINT:?required}
+      UAP_S3_CA_FILE: /etc/uap/s3-ca.pem
+    volumes:
+      - ${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro
+    networks: [backend, storage]
+  temporal-worker:
+    depends_on:
+      storage-init: !reset null
+    environment:
+      UAP_S3_ENDPOINT: ${UAP_S3_ENDPOINT:?required}
+      UAP_S3_CA_FILE: /etc/uap/s3-ca.pem
+    volumes:
+      - ${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro
+    networks: [backend, storage]
+networks:
+  storage:
+    external: true
+    name: ${UAP_STORAGE_NETWORK:?required}

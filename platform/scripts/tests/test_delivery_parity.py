@@ -226,3 +226,42 @@ def test_semantic_image_ships_the_libraries_its_manifest_class_path_names():
     assert '<Class-Path>lib/owlexplanation-5.0.1.jar lib/telemetry-5.0.0.jar</Class-Path>' in pom
     assert '<outputDirectory>${project.build.directory}/lib</outputDirectory>' in pom
     assert 'COPY --from=build /build/target/lib /app/lib' in dockerfile('semantic')
+
+
+def external_values(**overrides):
+    values = {'UAP_S3_ENDPOINT': 'https://s3.customer.example', 'UAP_STORAGE_NETWORK': 'uap-storage', 'UAP_S3_BUCKET': 'uap-assets'}
+    values.update(overrides)
+    return values
+
+
+def test_external_storage_settings_are_validated():
+    import pytest
+    deploy_tool.validate_external_storage(external_values())
+    deploy_tool.validate_external_storage(external_values(UAP_S3_ENDPOINT='http://10.0.0.5:9000', UAP_S3_ALLOW_HTTP='true'))
+    for bad in (external_values(UAP_S3_ENDPOINT='http://s3.customer.example'),           # plain HTTP needs an explicit opt-in
+                external_values(UAP_S3_ENDPOINT='https://user:pw@s3.customer.example'),  # no credentials in the URL
+                external_values(UAP_S3_ENDPOINT='https://s3.customer.example/bucket'),   # no path
+                external_values(UAP_S3_ENDPOINT='https://minio:9000'),                   # not the built-in service
+                external_values(UAP_STORAGE_NETWORK=''), external_values(UAP_S3_BUCKET='Bad_Bucket'),
+                external_values(UAP_S3_CA_FILE='relative/ca.pem')):
+        with pytest.raises(RuntimeError):
+            deploy_tool.validate_external_storage(bad)
+
+
+def test_external_storage_overlay_drops_minio_and_its_backup_volume():
+    text = (DEPLOY / 'compose.external-s3.yaml').read_text(encoding='utf-8')
+    for needed in ('profiles: [builtin-object-storage]', 'storage-init: !reset null', '${UAP_S3_ENDPOINT:?required}',
+                   'name: ${UAP_STORAGE_NETWORK:?required}', '/etc/uap/s3-ca.pem:ro'):
+        assert needed in text, needed
+    assert 'deploy/compose.external-s3.yaml' in deploy_tool.COMPOSE_FILES and 'compose.external-s3.yaml' in deploy_tool.CONFIG_DEPLOY_FILES
+    assert '--external-s3' in uapctl.MODE_FLAGS
+
+    class Selection:
+        values = {'UAP_DATA_MODE': 'live'}
+        compose_files = ['deploy/compose.yaml', 'deploy/compose.external-s3.yaml']
+        external_storage = deploy_tool.Docker.external_storage
+    selection = Selection()
+    assert 'minio-data' not in deploy_tool.Docker.data_volumes(selection)
+    selection.compose_files = ['deploy/compose.yaml']
+    assert 'minio-data' in deploy_tool.Docker.data_volumes(selection)
+    assert "verify=object_store_ca()" in (PLATFORM / 'worker' / 'uap_worker' / 'knowledge.py').read_text(encoding='utf-8')

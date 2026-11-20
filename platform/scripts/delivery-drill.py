@@ -62,7 +62,9 @@ deploy_tool = load_deploy_tool()
 STORAGE_PROBE = r'''
 import json, os, boto3
 from botocore.config import Config
-c = boto3.client('s3', endpoint_url=os.environ['UAP_S3_ENDPOINT'], aws_access_key_id=os.environ['UAP_S3_ACCESS_KEY'],
+ca = os.environ.get('UAP_S3_CA_FILE', '')
+verify = ca if ca and os.path.isfile(ca) and os.path.getsize(ca) > 0 else None
+c = boto3.client('s3', endpoint_url=os.environ['UAP_S3_ENDPOINT'], verify=verify, aws_access_key_id=os.environ['UAP_S3_ACCESS_KEY'],
                  aws_secret_access_key=os.environ['UAP_S3_SECRET_KEY'], region_name=os.environ.get('UAP_S3_REGION', 'us-east-1'),
                  config=Config(s3={'addressing_style': 'path'}))
 bucket, mode, key = os.environ['UAP_S3_BUCKET'], os.environ['DRILL_MODE'], os.environ['DRILL_KEY']
@@ -168,11 +170,13 @@ class Drill:
             argv += ['--deployment-root', root]
         if recovery:
             argv.append('--recovery')
+        if self.args.external_s3:
+            argv.append('--external-s3')
         return self.run(label, argv + list(extra))
 
     def docker(self, project=None, root=None, recovery=False):
         namespace = argparse.Namespace(env_file=str(self.env), project=project or self.project, deployment_root=str(root or self.bundle),
-                                       pdf=False, production=False, egress=False, recovery=recovery)
+                                       pdf=False, production=False, egress=False, recovery=recovery, external_s3=self.args.external_s3)
         return deploy_tool.Docker(namespace)
 
     def sql(self, docker, statement):
@@ -371,7 +375,12 @@ class Drill:
         self.evidence('restored-channels.txt', '\n'.join(channels) + '\n')
         self.observe('channelBeforeBackupRestored', 'drill-app' in channels, True)
         self.observe('changeAfterBackupAbsent', 'drill-after-backup' in channels, False)
-        self.observe('objectAfterBackupAbsent', self.storage(docker, 'list', 'drill/after-backup.txt').get('present'), False)
+        present = self.storage(docker, 'list', 'drill/after-backup.txt').get('present')
+        if self.args.external_s3:
+            # The platform does not roll back the customer's bucket; that is the customer's point-in-time restore.
+            self.observe('externalObjectsNotRolledBackByPlatform', present, True)
+        else:
+            self.observe('objectAfterBackupAbsent', present, False)
         self.observe('restoredDownExit', self.uapctl('restored-down', 'down', project=restored, root=backup, recovery=True).returncode, 0)
         self.need('originalUpExit', self.uapctl('original-up', 'up').returncode, 0)
         self.observe('originalHealth', self.wait_healthy('original'), 'UP')
@@ -421,7 +430,7 @@ class Drill:
         report = {'kind': 'DEPLOYMENT_ACCEPTANCE', 'profile': 'platform', 'createdAt': utc(), 'dataMode': self.values.get('UAP_DATA_MODE'),
                   'environmentId': self.values.get('UAP_ENVIRONMENT_ID'), 'project': self.project, 'imageIds': self.image_ids,
                   'bundleManifestSha256': file_sha(self.bundle / 'manifest.json'), 'upgradeBundleManifestSha256': file_sha(self.upgrade_bundle / 'manifest.json'),
-                  'sameVersionUpgrade': self.same_version, 'checks': self.checks,
+                  'sameVersionUpgrade': self.same_version, 'objectStorage': 'external' if self.args.external_s3 else 'built-in', 'checks': self.checks,
                   'recoveryCheck': 'backup-restore/recovery-check/recovery-check.json',
                   'scope': 'Candidate bundle on a drill deployment. Exercises the delivered tooling; no model call, no business application, no traffic switch.'
                            + (' The upgrade re-applied the same images (same-version upgrade path).' if self.same_version else '')}
@@ -440,6 +449,7 @@ def main(argv=None):
     parser.add_argument('--schema-compatibility-reviewed', action='store_true', help='Required when the upgrade bundle has different images')
     parser.add_argument('--work', required=True, help='New directory for backups and checkpoints (sensitive; kept out of the evidence)')
     parser.add_argument('--output', required=True, help='New evidence directory')
+    parser.add_argument('--external-s3', action='store_true', help="Drill a deployment that uses the customer's S3 storage (compose.external-s3.yaml)")
     parser.add_argument('--host', default='localhost', help='Host name used for Studio and Keycloak; must match the realm redirect URIs')
     return Drill(parser.parse_args(argv)).execute()
 
