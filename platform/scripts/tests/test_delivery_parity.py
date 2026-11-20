@@ -73,7 +73,7 @@ def test_dsh_host_is_part_of_the_delivery_and_of_backup_scope():
 def test_workers_and_core_receive_the_settings_the_running_platform_uses():
     for name in ('worker', 'temporal-worker'):
         env = services[name]['environment']
-        assert env['UAP_WORKBENCH_ENABLED'] == 'true' and env['UAP_DSH_GATEWAY_SECRET'] == '${UAP_DSH_GATEWAY_SECRET:?required}'
+        assert env['UAP_WORKBENCH_ENABLED'] == 'true' and 'UAP_DSH_GATEWAY_SECRET' in services[name]['secrets']
         for key in ('UAP_WORKBENCH_LEGACY_TENANT', 'UAP_WORKBENCH_LEGACY_ROOT', 'UAP_WORKBENCH_DATA_ROOT', 'UAP_WORKBENCH_PUBLIC_ORIGIN'):
             assert env[key], (name, key)
     core = services['core']['environment']
@@ -265,3 +265,65 @@ def test_external_storage_overlay_drops_minio_and_its_backup_volume():
     selection.compose_files = ['deploy/compose.yaml']
     assert 'minio-data' in deploy_tool.Docker.data_volumes(selection)
     assert "verify=object_store_ca()" in (PLATFORM / 'worker' / 'uap_worker' / 'knowledge.py').read_text(encoding='utf-8')
+
+
+SECRET_NAMES = set(deploy_tool.SECRET_KEYS) | {'UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY'}
+
+
+def test_credentials_reach_containers_only_as_secret_files():
+    # No credential in any service environment (`docker inspect` would show it); every secret comes from the env file.
+    for name, service in services.items():
+        for key, value in service.get('environment', {}).items():
+            assert key not in SECRET_NAMES and not any('${' + secret in str(value) for secret in SECRET_NAMES), (name, key)
+        assert set(service.get('secrets', [])) <= set(compose['secrets']), name
+    for secret in SECRET_NAMES:
+        # Compose cannot inject environment-sourced secrets into read-only containers (found 2026-11-20): file sources.
+        assert compose['secrets'][secret] == {'file': '${UAP_SECRETS_DIR:?required}/' + secret}, secret
+    mock = (DEPLOY / 'compose.mock.yaml').read_text(encoding='utf-8')
+    assert 'BANKING_MOCK_TOKEN: ${' not in mock and 'file: ${UAP_SECRETS_DIR:?required}/BANKING_MOCK_TOKEN' in mock
+    # Each service receives only what it consumes.
+    assert services['semantic']['secrets'] == ['UAP_SERVICE_TOKEN']
+    assert 'UAP_MINIO_PASSWORD' not in services['worker']['secrets'] and 'UAP_DATABASE_PASSWORD' not in services['worker']['secrets']
+    assert services['studio'].get('secrets') is None
+    # File-native consumers and the wrapper for images that cannot read files.
+    assert services['postgres']['environment']['POSTGRES_PASSWORD_FILE'] == '/run/secrets/UAP_POSTGRES_ADMIN_PASSWORD'
+    assert services['minio']['environment']['MINIO_ROOT_PASSWORD_FILE'] == '/run/secrets/UAP_MINIO_PASSWORD'
+    assert services['core']['environment']['SPRING_CONFIG_IMPORT'] == 'optional:configtree:/run/secrets/'
+    assert services['keycloak']['entrypoint'][:2] == ['/bin/sh', '/uap/secret-env.sh'] and services['keycloak']['entrypoint'][-1] == '/opt/keycloak/bin/kc.sh'
+    assert services['temporal']['entrypoint'][-1] == '/etc/temporal/entrypoint.sh' and services['temporal']['command'] == ['autosetup']
+    assert services['worker']['environment']['UAP_KNOWLEDGE_DSN'] == 'postgresql://knowledge_app@postgres:5432/uap_knowledge'
+    assert 'secret-env.sh' in deploy_tool.CONFIG_DEPLOY_FILES and (DEPLOY / 'secret-env.sh').is_file()
+
+
+def test_secret_env_wrapper_exports_only_named_files_and_runs_the_original_entrypoint(tmp_path):
+    import subprocess
+    secrets = tmp_path / 'run' / 'secrets'
+    secrets.mkdir(parents=True)
+    (secrets / 'UAP_TEMPORAL_DB_PASSWORD').write_text('s3cret-value\n', encoding='utf-8')
+    script = (DEPLOY / 'secret-env.sh').read_text(encoding='utf-8').replace('/run/secrets/', str(secrets) + '/')
+    wrapper = tmp_path / 'secret-env.sh'
+    wrapper.write_text(script, encoding='utf-8')
+    done = subprocess.run(['sh', str(wrapper), 'POSTGRES_PWD=UAP_TEMPORAL_DB_PASSWORD', '--', 'sh', '-c', 'printf "%s|%s" "$POSTGRES_PWD" "$0"', 'arg0'],
+                          capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert done.returncode == 0 and done.stdout == 's3cret-value|arg0'
+    missing = subprocess.run(['sh', str(wrapper), 'X=NOT_THERE', '--', 'true'], capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert missing.returncode == 65
+    bad = subprocess.run(['sh', str(wrapper), 'X=../etc', '--', 'true'], capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert bad.returncode == 64
+
+
+def test_secret_files_are_derived_from_the_environment_file(tmp_path, monkeypatch):
+    import os
+    env = tmp_path / 'uap.env'
+    env.write_text('x', encoding='utf-8')
+    values = {key: 'v-' + key for key in deploy_tool.SECRET_KEYS}
+    monkeypatch.delenv('UAP_SECRETS_DIR', raising=False)
+    directory = deploy_tool.materialize_secrets(env, values)
+    assert directory == tmp_path / 'uap.env.secrets' and os.environ['UAP_SECRETS_DIR'] == str(directory)
+    assert oct(directory.stat().st_mode & 0o777) == '0o700'
+    assert (directory / 'UAP_SERVICE_TOKEN').read_text(encoding='utf-8') == 'v-UAP_SERVICE_TOKEN'
+    assert (directory / 'UAP_MODEL_API_KEY').read_text(encoding='utf-8') == ''  # optional keys exist, empty
+    values['UAP_SERVICE_TOKEN'] = 'rotated'
+    deploy_tool.materialize_secrets(env, values)
+    assert (directory / 'UAP_SERVICE_TOKEN').read_text(encoding='utf-8') == 'rotated'
+    assert not list(directory.glob('.*.tmp'))

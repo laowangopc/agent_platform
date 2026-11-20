@@ -60,6 +60,7 @@ def load_deploy_tool():
 deploy_tool = load_deploy_tool()
 
 STORAGE_PROBE = r'''
+import uap_worker  # loads the Docker secret files, exactly as the Worker process does
 import json, os, boto3
 from botocore.config import Config
 ca = os.environ.get('UAP_S3_CA_FILE', '')
@@ -80,7 +81,7 @@ if mode == 'probe':
     result['createBucketDenied'] = denied(lambda: c.create_bucket(Bucket='uap-drill-not-allowed'))
     result['deleteBucketDenied'] = denied(lambda: c.delete_bucket(Bucket=bucket))
     result['deleteObjectDenied'] = denied(lambda: c.delete_object(Bucket=bucket, Key=key))
-    result['rootCredentialAbsent'] = not any(name.startswith('MINIO_ROOT') for name in os.environ)
+    result['rootCredentialAbsent'] = not any(name.startswith('MINIO_ROOT') for name in os.environ) and not os.path.exists('/run/secrets/UAP_MINIO_PASSWORD')
 elif mode == 'put':
     c.put_object(Bucket=bucket, Key=key, Body=b'x'); result['put'] = True
 else:
@@ -312,6 +313,16 @@ class Drill:
             info = json.loads(deploy_tool.run(['docker', 'inspect', state['ID']], output=True))[0]
             used.add(info['Image'])
         self.observe('containersOnlyOnBundleImages', sorted(used - set(self.image_ids)), [])
+        # Credentials are delivered as Docker secret files: no container's environment may carry a secret value.
+        values = {self.values[key] for key in deploy_tool.SECRET_KEYS + ['UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY', 'BANKING_MOCK_TOKEN']
+                  if len(self.values.get(key, '')) >= 8}
+        exposed = []
+        for state in states:
+            info = json.loads(deploy_tool.run(['docker', 'inspect', state['ID']], output=True))[0]
+            environment = info.get('Config', {}).get('Env') or []
+            if any(value in entry for entry in environment for value in values):
+                exposed.append(state.get('Service'))
+        self.observe('secretsNotInContainerEnvironment', sorted(exposed), [])
 
     def admin_login(self):
         result = self.uapctl('create-admin', 'create-admin', '--username', 'drill-admin', '--tenant', 'drill', '--first-name', 'Drill', '--last-name', 'Admin')

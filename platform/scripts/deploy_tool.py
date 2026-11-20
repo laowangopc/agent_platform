@@ -27,7 +27,7 @@ LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDige
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl'}
@@ -77,6 +77,31 @@ def new_output(value):
         fail('Output must be a new directory')
     raw.mkdir(parents=True, mode=0o700)
     return raw.resolve()
+
+# Credentials reach containers as Docker secret files (bind-mounted, read-only), never as container environment.
+# The environment file stays the single source of truth; the files are derived from it on every invocation.
+SECRET_FILE_KEYS = SECRET_KEYS + ['UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY', 'BANKING_MOCK_TOKEN']
+
+def materialize_secrets(env_path, values):
+    """Write <env>.secrets/<NAME> for every credential; the directory (0700) keeps other host users out."""
+    directory = Path(str(env_path) + '.secrets')
+    if is_link(directory) or (directory.exists() and not directory.is_dir()):
+        fail('The secrets directory next to the environment file must be a plain directory')
+    directory.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(directory, 0o700)
+    for key in SECRET_FILE_KEYS:
+        value = values.get(key, '')
+        target = directory / key
+        if is_link(target):
+            fail('Secret files must not be links')
+        if target.is_file() and target.read_text(encoding='utf-8') == value:
+            continue
+        temporary = directory / ('.' + key + '.tmp')
+        temporary.write_text(value, encoding='utf-8')
+        os.chmod(temporary, 0o644)  # readable by the container's own user; the directory protects it on the host
+        os.replace(temporary, target)
+    os.environ['UAP_SECRETS_DIR'] = str(directory)
+    return directory
 
 def env_file(path):
     resolved = Path(path).expanduser().resolve(strict=True)
@@ -169,6 +194,7 @@ def validate_deployment(values, files, root):
 class Docker:
     def __init__(self, args):
         self.env_path, self.values = env_file(args.env_file)
+        self.secrets_dir = materialize_secrets(self.env_path, self.values)
         self.project = args.project or self.values.get('COMPOSE_PROJECT_NAME', 'uap')
         if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{1,62}', self.project):
             fail('Invalid Compose project name')

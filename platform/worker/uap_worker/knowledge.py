@@ -69,7 +69,7 @@ async def embed(texts: list[str]) -> tuple[list[list[float]], str]:
 async def database():
     config = configuration()
     try:
-        return await psycopg.AsyncConnection.connect(config['UAP_KNOWLEDGE_DSN'], connect_timeout=5, row_factory=dict_row)
+        return await psycopg.AsyncConnection.connect(config['UAP_KNOWLEDGE_DSN'], password=os.getenv('UAP_KNOWLEDGE_DB_PASSWORD') or None, connect_timeout=5, row_factory=dict_row)
     except psycopg.Error as exc:
         raise WorkerError('KNOWLEDGE_DATABASE_UNAVAILABLE', 'Knowledge database is unavailable', 503) from exc
 

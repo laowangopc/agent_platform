@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {runTeam} from './team-runtime.mjs';
 import {coordinationAdapter} from './orchestration.mjs';
+// Docker secret files (/run/secrets/<NAME>) are the credential source in the Compose delivery; an existing variable wins.
+for(const name of ['UAP_SERVICE_TOKEN','UAP_DSH_GATEWAY_SECRET']){const file='/run/secrets/'+name;if(!process.env[name]&&fs.existsSync(file))process.env[name]=fs.readFileSync(file,'utf8').replace(/\r?\n$/,'');}
 const data=process.env.UAP_COLLABORATION_DATA;fs.mkdirSync(data,{recursive:true,mode:0o700});
 const tasks=new Map(),active=new Map(),queued=[];
 const api=async(route,body)=>{

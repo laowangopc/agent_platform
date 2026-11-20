@@ -63,6 +63,8 @@ def main(argv=None) -> int:
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', args.tenant):
         fail('Tenant may contain letters, digits, dot, underscore and hyphen')
     env_path = args.env_file.expanduser().resolve(strict=True)
+    # Compose resolves the credential files from <env>.secrets (written by deploy_tool / uapctl from the same file).
+    os.environ.setdefault('UAP_SECRETS_DIR', str(env_path) + '.secrets')
     values = env_values(env_path)
     if values.get('UAP_BOOTSTRAP_ADMIN_SUBJECT'):
         fail('A bootstrap administrator is already configured; assign further administrators in the platform')

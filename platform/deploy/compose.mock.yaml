@@ -9,10 +9,10 @@ services:
     command: [python, -m, uvicorn, banking.mock.app:app, --host, 0.0.0.0, --port, '8094']
     environment:
       BANKING_MOCK_DATA: /data/banking-mock.sqlite
-      BANKING_MOCK_TOKEN: ${BANKING_MOCK_TOKEN:?required}
       BANKING_MOCK_FAULT_DELAY: ${BANKING_MOCK_FAULT_DELAY:-5}
       UAP_DATA_MODE: mock
       UAP_ENVIRONMENT_ID: ${UAP_ENVIRONMENT_ID:?required}
+    secrets: [BANKING_MOCK_TOKEN]
     volumes: [banking-mock-data:/data]
     read_only: true
     tmpfs: [/tmp:size=32m]
@@ -41,3 +41,6 @@ volumes:
     labels:
       io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
       io.uap.data-mode: mock
+secrets:
+  BANKING_MOCK_TOKEN:
+    file: ${UAP_SECRETS_DIR:?required}/BANKING_MOCK_TOKEN

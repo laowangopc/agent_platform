@@ -6,11 +6,7 @@
       "environment": {
         "POSTGRES_DB": "uap",
         "POSTGRES_USER": "uap_admin",
-        "POSTGRES_PASSWORD": "${UAP_POSTGRES_ADMIN_PASSWORD:?required}",
-        "UAP_DATABASE_PASSWORD": "${UAP_DATABASE_PASSWORD:?required}",
-        "UAP_KEYCLOAK_DB_PASSWORD": "${UAP_KEYCLOAK_DB_PASSWORD:?required}",
-        "UAP_TEMPORAL_DB_PASSWORD": "${UAP_TEMPORAL_DB_PASSWORD:?required}",
-        "UAP_KNOWLEDGE_DB_PASSWORD": "${UAP_KNOWLEDGE_DB_PASSWORD:?required}"
+        "POSTGRES_PASSWORD_FILE": "/run/secrets/UAP_POSTGRES_ADMIN_PASSWORD"
       },
       "volumes": [
         "postgres-data:/var/lib/postgresql/data",
@@ -32,7 +28,14 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_POSTGRES_ADMIN_PASSWORD",
+        "UAP_DATABASE_PASSWORD",
+        "UAP_KEYCLOAK_DB_PASSWORD",
+        "UAP_TEMPORAL_DB_PASSWORD",
+        "UAP_KNOWLEDGE_DB_PASSWORD"
+      ]
     },
     "semantic": {
       "read_only": true,
@@ -58,7 +61,6 @@
         ]
       },
       "environment": {
-        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
         "UAP_SEMANTIC_HOST": "0.0.0.0",
         "UAP_SEMANTIC_PORT": "8091",
         "UAP_SEMANTIC_DATA": "/var/lib/uap/semantic",
@@ -72,7 +74,10 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_SERVICE_TOKEN"
+      ]
     },
     "worker": {
       "read_only": true,
@@ -106,30 +111,25 @@
         "8092"
       ],
       "environment": {
-        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
         "UAP_WORKER_DATA": "/var/lib/uap/worker",
-        "UAP_SECRET_KEY": "${UAP_SECRET_KEY:?required}",
         "UAP_TEMPORAL_ADDRESS": "temporal:7233",
         "UAP_TEMPORAL_NAMESPACE": "default",
         "UAP_TEMPORAL_TASK_QUEUE": "uap-execution",
         "UAP_MODEL_BASE_URL": "${UAP_MODEL_BASE_URL:-}",
-        "UAP_MODEL_API_KEY": "${UAP_MODEL_API_KEY:-}",
         "UAP_MODEL_NAME": "${UAP_MODEL_NAME:-}",
         "UAP_MODEL_MAX_OUTPUT_TOKENS": "${UAP_MODEL_MAX_OUTPUT_TOKENS:-2048}",
         "UAP_MODEL_RESPONSE_FORMAT": "${UAP_MODEL_RESPONSE_FORMAT:-json_schema}",
         "UAP_MODEL_THINKING": "${UAP_MODEL_THINKING:-default}",
         "UAP_CAPABILITY_REGISTRY_FILE": "/etc/uap/capabilities.json",
         "UAP_OPA_DECISION_URL": "http://opa:8181/v1/data/uap/allow",
-        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app:${UAP_KNOWLEDGE_DB_PASSWORD:?required}@postgres:5432/uap_knowledge",
+        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@postgres:5432/uap_knowledge",
         "UAP_EMBEDDING_BASE_URL": "${UAP_EMBEDDING_BASE_URL:-}",
-        "UAP_EMBEDDING_API_KEY": "${UAP_EMBEDDING_API_KEY:-}",
         "UAP_EMBEDDING_MODEL": "${UAP_EMBEDDING_MODEL:-}",
         "UAP_EMBEDDING_DIMENSIONS": "${UAP_EMBEDDING_DIMENSIONS:-1536}",
         "UAP_S3_ENDPOINT": "http://minio:9000",
         "UAP_S3_BUCKET": "${UAP_S3_BUCKET:-uap-assets}",
         "UAP_S3_REGION": "${UAP_S3_REGION:-us-east-1}",
         "UAP_S3_ACCESS_KEY": "${UAP_S3_ACCESS_KEY:-uap-app}",
-        "UAP_S3_SECRET_KEY": "${UAP_S3_SECRET_KEY:?required}",
         "UAP_MCP_ALLOWED_HOSTS": "${UAP_MCP_ALLOWED_HOSTS:-}",
         "UAP_MCP_ALLOW_PRIVATE": "${UAP_MCP_ALLOW_PRIVATE:-false}",
         "UAP_MCP_READ_TOOLS": "${UAP_MCP_READ_TOOLS:-}",
@@ -151,8 +151,7 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
-        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
-        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}"
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -174,7 +173,16 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_SERVICE_TOKEN",
+        "UAP_SECRET_KEY",
+        "UAP_MODEL_API_KEY",
+        "UAP_KNOWLEDGE_DB_PASSWORD",
+        "UAP_EMBEDDING_API_KEY",
+        "UAP_S3_SECRET_KEY",
+        "UAP_DSH_GATEWAY_SECRET"
+      ]
     },
     "temporal-worker": {
       "read_only": true,
@@ -198,30 +206,25 @@
         "uap_worker.temporal"
       ],
       "environment": {
-        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
         "UAP_WORKER_DATA": "/var/lib/uap/worker",
-        "UAP_SECRET_KEY": "${UAP_SECRET_KEY:?required}",
         "UAP_TEMPORAL_ADDRESS": "temporal:7233",
         "UAP_TEMPORAL_NAMESPACE": "default",
         "UAP_TEMPORAL_TASK_QUEUE": "uap-execution",
         "UAP_MODEL_BASE_URL": "${UAP_MODEL_BASE_URL:-}",
-        "UAP_MODEL_API_KEY": "${UAP_MODEL_API_KEY:-}",
         "UAP_MODEL_NAME": "${UAP_MODEL_NAME:-}",
         "UAP_MODEL_MAX_OUTPUT_TOKENS": "${UAP_MODEL_MAX_OUTPUT_TOKENS:-2048}",
         "UAP_MODEL_RESPONSE_FORMAT": "${UAP_MODEL_RESPONSE_FORMAT:-json_schema}",
         "UAP_MODEL_THINKING": "${UAP_MODEL_THINKING:-default}",
         "UAP_CAPABILITY_REGISTRY_FILE": "/etc/uap/capabilities.json",
         "UAP_OPA_DECISION_URL": "http://opa:8181/v1/data/uap/allow",
-        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app:${UAP_KNOWLEDGE_DB_PASSWORD:?required}@postgres:5432/uap_knowledge",
+        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@postgres:5432/uap_knowledge",
         "UAP_EMBEDDING_BASE_URL": "${UAP_EMBEDDING_BASE_URL:-}",
-        "UAP_EMBEDDING_API_KEY": "${UAP_EMBEDDING_API_KEY:-}",
         "UAP_EMBEDDING_MODEL": "${UAP_EMBEDDING_MODEL:-}",
         "UAP_EMBEDDING_DIMENSIONS": "${UAP_EMBEDDING_DIMENSIONS:-1536}",
         "UAP_S3_ENDPOINT": "http://minio:9000",
         "UAP_S3_BUCKET": "${UAP_S3_BUCKET:-uap-assets}",
         "UAP_S3_REGION": "${UAP_S3_REGION:-us-east-1}",
         "UAP_S3_ACCESS_KEY": "${UAP_S3_ACCESS_KEY:-uap-app}",
-        "UAP_S3_SECRET_KEY": "${UAP_S3_SECRET_KEY:?required}",
         "UAP_MCP_ALLOWED_HOSTS": "${UAP_MCP_ALLOWED_HOSTS:-}",
         "UAP_MCP_ALLOW_PRIVATE": "${UAP_MCP_ALLOW_PRIVATE:-false}",
         "UAP_MCP_READ_TOOLS": "${UAP_MCP_READ_TOOLS:-}",
@@ -243,8 +246,7 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
-        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
-        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}"
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -269,7 +271,16 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_SERVICE_TOKEN",
+        "UAP_SECRET_KEY",
+        "UAP_MODEL_API_KEY",
+        "UAP_KNOWLEDGE_DB_PASSWORD",
+        "UAP_EMBEDDING_API_KEY",
+        "UAP_S3_SECRET_KEY",
+        "UAP_DSH_GATEWAY_SECRET"
+      ]
     },
     "dsh-host": {
       "read_only": true,
@@ -296,9 +307,7 @@
       },
       "environment": {
         "UAP_CORE_BASE_URL": "http://core:8088",
-        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
         "UAP_DSH_GATEWAY_URL": "http://worker:8092/collaboration/llm/v1",
-        "UAP_DSH_GATEWAY_SECRET": "${UAP_DSH_GATEWAY_SECRET:?required}",
         "UAP_COLLABORATION_DATA": "/var/lib/uap/dsh",
         "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
         "UAP_DATA_MODE": "${UAP_DATA_MODE:?required}"
@@ -319,7 +328,11 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_SERVICE_TOKEN",
+        "UAP_DSH_GATEWAY_SECRET"
+      ]
     },
     "core": {
       "read_only": true,
@@ -349,8 +362,6 @@
         "UAP_CORE_PORT": "8088",
         "UAP_DATABASE_URL": "jdbc:postgresql://postgres:5432/uap",
         "UAP_DATABASE_USER": "uap_app",
-        "UAP_DATABASE_PASSWORD": "${UAP_DATABASE_PASSWORD:?required}",
-        "UAP_SERVICE_TOKEN": "${UAP_SERVICE_TOKEN:?required}",
         "UAP_SEMANTIC_URL": "http://semantic:8091",
         "UAP_WORKER_URL": "http://worker:8092",
         "UAP_JWT_ISSUER": "${UAP_PUBLIC_IDENTITY_URL:-http://localhost:8180}/realms/uap",
@@ -358,7 +369,6 @@
         "UAP_ALLOWED_ORIGINS": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_OUTBOX_ENABLED": "true",
         "UAP_CORE_HOST": "0.0.0.0",
-        "UAP_SECRET_KEY": "${UAP_SECRET_KEY:?required}",
         "UAP_JWT_AUDIENCE": "uap-core",
         "UAP_OPA_DECISION_URL": "http://opa:8181/v1/data/uap/allow",
         "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
@@ -369,7 +379,8 @@
         "UAP_MAX_ACTIVE_TASKS": "${UAP_MAX_ACTIVE_TASKS:-5}",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_BOOTSTRAP_ADMIN_ISSUER": "${UAP_BOOTSTRAP_ADMIN_ISSUER:-}",
-        "UAP_BOOTSTRAP_ADMIN_SUBJECT": "${UAP_BOOTSTRAP_ADMIN_SUBJECT:-}"
+        "UAP_BOOTSTRAP_ADMIN_SUBJECT": "${UAP_BOOTSTRAP_ADMIN_SUBJECT:-}",
+        "SPRING_CONFIG_IMPORT": "optional:configtree:/run/secrets/"
       },
       "depends_on": {
         "postgres": {
@@ -405,7 +416,12 @@
         "timeout": "5s",
         "retries": 30,
         "start_period": "30s"
-      }
+      },
+      "secrets": [
+        "UAP_DATABASE_PASSWORD",
+        "UAP_SERVICE_TOKEN",
+        "UAP_SECRET_KEY"
+      ]
     },
     "studio": {
       "read_only": true,
@@ -458,7 +474,6 @@
         "DB_PORT": "5432",
         "POSTGRES_SEEDS": "postgres",
         "POSTGRES_USER": "temporal_app",
-        "POSTGRES_PWD": "${UAP_TEMPORAL_DB_PASSWORD:?required}",
         "DBNAME": "temporal",
         "VISIBILITY_DBNAME": "temporal_visibility",
         "SKIP_DB_CREATE": "true",
@@ -477,7 +492,23 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_TEMPORAL_DB_PASSWORD"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "/uap/secret-env.sh",
+        "POSTGRES_PWD=UAP_TEMPORAL_DB_PASSWORD",
+        "--",
+        "/etc/temporal/entrypoint.sh"
+      ],
+      "command": [
+        "autosetup"
+      ],
+      "volumes": [
+        "./secret-env.sh:/uap/secret-env.sh:ro"
+      ]
     },
     "temporal-ui": {
       "image": "temporalio/ui:2.36.0",
@@ -511,16 +542,15 @@
         "KC_DB": "postgres",
         "KC_DB_URL": "jdbc:postgresql://postgres:5432/keycloak",
         "KC_DB_USERNAME": "keycloak_app",
-        "KC_DB_PASSWORD": "${UAP_KEYCLOAK_DB_PASSWORD:?required}",
         "KC_BOOTSTRAP_ADMIN_USERNAME": "${UAP_KEYCLOAK_ADMIN:-uap-admin}",
-        "KC_BOOTSTRAP_ADMIN_PASSWORD": "${UAP_KEYCLOAK_ADMIN_PASSWORD:?required}",
         "KC_HOSTNAME": "${UAP_PUBLIC_IDENTITY_URL:-http://localhost:8180}",
         "KC_HEALTH_ENABLED": "true",
         "KC_HTTP_ENABLED": "true",
         "UAP_PUBLIC_STUDIO_URL": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}"
       },
       "volumes": [
-        "./keycloak/uap-realm.json:/opt/keycloak/data/import/uap-realm.json:ro"
+        "./keycloak/uap-realm.json:/opt/keycloak/data/import/uap-realm.json:ro",
+        "./secret-env.sh:/uap/secret-env.sh:ro"
       ],
       "ports": [
         "${UAP_BIND_IP:-127.0.0.1}:${UAP_KEYCLOAK_PORT:-8180}:8080"
@@ -551,7 +581,19 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_KEYCLOAK_DB_PASSWORD",
+        "UAP_KEYCLOAK_ADMIN_PASSWORD"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "/uap/secret-env.sh",
+        "KC_DB_PASSWORD=UAP_KEYCLOAK_DB_PASSWORD",
+        "KC_BOOTSTRAP_ADMIN_PASSWORD=UAP_KEYCLOAK_ADMIN_PASSWORD",
+        "--",
+        "/opt/keycloak/bin/kc.sh"
+      ]
     },
     "opa": {
       "read_only": true,
@@ -594,7 +636,7 @@
       ],
       "environment": {
         "MINIO_ROOT_USER": "${UAP_MINIO_USER:-uap_storage_admin}",
-        "MINIO_ROOT_PASSWORD": "${UAP_MINIO_PASSWORD:?required}"
+        "MINIO_ROOT_PASSWORD_FILE": "/run/secrets/UAP_MINIO_PASSWORD"
       },
       "volumes": [
         "minio-data:/data"
@@ -621,7 +663,10 @@
         "secrets": [
           "uap_build_ca"
         ]
-      }
+      },
+      "secrets": [
+        "UAP_MINIO_PASSWORD"
+      ]
     },
     "volume-tools": {
       "image": "alpine:3.21.3",
@@ -648,10 +693,8 @@
       "environment": {
         "UAP_S3_ENDPOINT": "http://minio:9000",
         "MINIO_ROOT_USER": "${UAP_MINIO_USER:-uap_storage_admin}",
-        "MINIO_ROOT_PASSWORD": "${UAP_MINIO_PASSWORD:?required}",
         "UAP_S3_BUCKET": "${UAP_S3_BUCKET:-uap-assets}",
-        "UAP_S3_ACCESS_KEY": "${UAP_S3_ACCESS_KEY:-uap-app}",
-        "UAP_S3_SECRET_KEY": "${UAP_S3_SECRET_KEY:?required}"
+        "UAP_S3_ACCESS_KEY": "${UAP_S3_ACCESS_KEY:-uap-app}"
       },
       "volumes": [
         "./minio/init.sh:/scripts/init.sh:ro"
@@ -672,7 +715,11 @@
       "labels": {
         "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
         "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
-      }
+      },
+      "secrets": [
+        "UAP_MINIO_PASSWORD",
+        "UAP_S3_SECRET_KEY"
+      ]
     }
   },
   "volumes": {
@@ -728,6 +775,45 @@
   "secrets": {
     "uap_build_ca": {
       "file": "${UAP_BUILD_CA_FILE:-./no-build-ca.pem}"
+    },
+    "UAP_POSTGRES_ADMIN_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_POSTGRES_ADMIN_PASSWORD"
+    },
+    "UAP_DATABASE_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_DATABASE_PASSWORD"
+    },
+    "UAP_KEYCLOAK_DB_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_KEYCLOAK_DB_PASSWORD"
+    },
+    "UAP_TEMPORAL_DB_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_TEMPORAL_DB_PASSWORD"
+    },
+    "UAP_KNOWLEDGE_DB_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_KNOWLEDGE_DB_PASSWORD"
+    },
+    "UAP_SERVICE_TOKEN": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_SERVICE_TOKEN"
+    },
+    "UAP_DSH_GATEWAY_SECRET": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_DSH_GATEWAY_SECRET"
+    },
+    "UAP_SECRET_KEY": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_SECRET_KEY"
+    },
+    "UAP_KEYCLOAK_ADMIN_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_KEYCLOAK_ADMIN_PASSWORD"
+    },
+    "UAP_MINIO_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_MINIO_PASSWORD"
+    },
+    "UAP_S3_SECRET_KEY": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_S3_SECRET_KEY"
+    },
+    "UAP_MODEL_API_KEY": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_MODEL_API_KEY"
+    },
+    "UAP_EMBEDDING_API_KEY": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_EMBEDDING_API_KEY"
     }
   }
 }
