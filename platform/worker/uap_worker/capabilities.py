@@ -18,6 +18,11 @@ from .mcp import _pin_endpoint
 from .authorization import reauthorize
 from .schemas import validate_value
 from . import provenance
+from . import state_db
+
+_ACTIONS = "CREATE TABLE IF NOT EXISTS actions(k TEXT PRIMARY KEY,args_digest TEXT,status TEXT,result TEXT)"
+# Idempotency receipts of registered write actions (platform state; the sqlite *adapter* below is a customer data source).
+ACTIONS = state_db.Store("actions", "actions.sqlite", [_ACTIONS], [_ACTIONS], ["actions"])
 
 
 def configuration_digest(config: dict) -> str:
@@ -445,9 +450,7 @@ async def call(capability_id: str, args: dict, context: dict, idempotency_key: s
         if not idempotency_key:
             raise WorkerError("IDEMPOTENCY_KEY_REQUIRED", "Write actions require a stable idempotency key", 422)
         key = digest([context["tenantId"], capability_id, idempotency_key] if not context.get("environmentId") or context.get("legacyRuntimeIdentity") else [context["environmentId"], context["tenantId"], capability_id, idempotency_key])
-        with sqlite3.connect(state_path("actions.sqlite")) as db:
-            db.execute("CREATE TABLE IF NOT EXISTS actions(k TEXT PRIMARY KEY,args_digest TEXT,status TEXT,result TEXT)")
-            db.execute("BEGIN IMMEDIATE")
+        with state_db.transaction(ACTIONS, lock=key) as db:
             prior = db.execute("SELECT args_digest,status,result FROM actions WHERE k=?", (key,)).fetchone()
             if prior:
                 if prior[0] != args_digest:
@@ -457,7 +460,7 @@ async def call(capability_id: str, args: dict, context: dict, idempotency_key: s
                     _domain_output(context.get('_domainOperation'), cached, cached.get('result'))
                     return cached
                 raise WorkerError("UNKNOWN_EFFECT", "Prior execution is unfinished or has unknown effects; reconcile source system before any new action", 409)
-            db.execute("INSERT INTO actions VALUES(?,?,?,?)", (key, args_digest, "RUNNING", "{}"))
+            db.execute("INSERT INTO actions (k,args_digest,status,result) VALUES(?,?,?,?)", (key, args_digest, "RUNNING", "{}"))
     try:
         result = await _adapter(config, args, context, idempotency_key)
         _schema(config.get("outputSchema", {}), result, "Capability output")
@@ -469,12 +472,12 @@ async def call(capability_id: str, args: dict, context: dict, idempotency_key: s
             output['domainOperation'] = {key: operation[key] for key in ('id', 'serviceDomainId', 'capabilityId', 'effect', 'profileId', 'profileDigest') if key in operation}
             output['domainOperation']['contractDigest'] = digest(operation)
         if action:
-            with sqlite3.connect(state_path("actions.sqlite")) as db:
+            with state_db.transaction(ACTIONS) as db:
                 db.execute("UPDATE actions SET status='COMPLETED',result=? WHERE k=?", (canonical(output), key))
         return output
     except BaseException as exc:
         if action:
-            with sqlite3.connect(state_path("actions.sqlite")) as db:
+            with state_db.transaction(ACTIONS) as db:
                 db.execute("UPDATE actions SET status='UNKNOWN_EFFECT' WHERE k=?", (key,))
             if not isinstance(exc, Exception):
                 raise

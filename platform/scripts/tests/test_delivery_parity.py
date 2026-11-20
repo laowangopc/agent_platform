@@ -204,12 +204,13 @@ def _recovery_check(tmp_path, monkeypatch, baseline, actual):
 
 def test_recovery_check_covers_agent_invocation_tables_and_accepts_older_backups(tmp_path, monkeypatch):
     sql = deploy_tool.database_inventory.__code__.co_consts
-    text = ' '.join(c for c in sql if isinstance(c, str))
+    text = ' '.join(c for c in sql if isinstance(c, str)) + deploy_tool.WORKER_STATE_SQL
     for table in ('agent_channels', 'agent_sessions', 'agent_turns'):
         assert 'FROM ' + table in text, table
     old = {'packageCount': 1, 'objectCount': 0, 'snapshotCount': 0, 'snapshotDigest': 'a', 'artifactCount': 0, 'artifactDigest': 'b',
            'harnessSessionCount': 0, 'unknownEffects': 0, 'activeJobs': 0, 'uncertainChanges': 0}
-    new = dict(old, channelDigest='c1', agentSessionCount=2, agentSessionDigest='s', agentTurnCount=3, agentTurnDigest='t')
+    new = dict(old, channelDigest='c1', agentSessionCount=2, agentSessionDigest='s', agentTurnCount=3, agentTurnDigest='t',
+               harnessRunCount=1, harnessEventDigest='e', skillInvocationCount=1, skillStepDigest='k', actionReceiptDigest='a')
     assert all(key in text for key in deploy_tool.LATER_RECOVERY_CHECKS)
     report = _recovery_check(tmp_path, monkeypatch, new, dict(new))
     assert report['passed'] is True and set(deploy_tool.LATER_RECOVERY_CHECKS) <= set(report['checks'])
@@ -327,3 +328,40 @@ def test_secret_files_are_derived_from_the_environment_file(tmp_path, monkeypatc
     deploy_tool.materialize_secrets(env, values)
     assert (directory / 'UAP_SERVICE_TOKEN').read_text(encoding='utf-8') == 'rotated'
     assert not list(directory.glob('.*.tmp'))
+
+
+def test_worker_state_lives_in_postgresql_and_existing_installs_gain_the_role():
+    import re
+    for name in ('worker', 'temporal-worker'):
+        env = services[name]['environment']
+        assert env['UAP_WORKER_STATE_DSN'] == env['UAP_HARNESS_POSTGRES_DSN'] == 'postgresql://worker_app@postgres:5432/uap_worker'
+        assert 'UAP_WORKER_DB_PASSWORD' in services[name]['secrets']
+        assert services[name]['depends_on']['db-bootstrap'] == {'condition': 'service_completed_successfully'}
+    bootstrap = services['db-bootstrap']
+    assert bootstrap['entrypoint'] == ['bash', '/scripts/10-init.sh'] and bootstrap['restart'] == 'no' and bootstrap['read_only'] is True
+    assert bootstrap['depends_on'] == {'postgres': {'condition': 'service_healthy'}} and 'UAP_POSTGRES_ADMIN_PASSWORD' in bootstrap['secrets']
+    script = (DEPLOY / 'postgres' / '10-init.sh').read_text(encoding='utf-8')
+    assert "CREATE ROLE worker_app" in script and "CREATE DATABASE uap_worker OWNER worker_app" in script
+    assert 'CREATE DATABASE keycloak OWNER' not in script.replace("SELECT 'CREATE DATABASE keycloak OWNER", '')  # every create is guarded
+    assert 'UAP_WORKER_DB_PASSWORD' in deploy_tool.SECRET_KEYS
+    assert 'UAP_WORKER_DB_PASSWORD=GENERATE_A_UNIQUE_SECRET' in (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    registered = (PLATFORM / 'worker' / 'uap_worker' / 'state_import.py').read_text(encoding='utf-8')
+    stores = re.search(r'return \[(.*?)\]\n', registered.split('def registered_stores')[1], re.S).group(1)
+    drill = load('parity_drill', SCRIPTS / 'delivery-drill.py')
+    assert stores.count('STORE') + stores.count('ACTIONS') == drill.WORKER_STATE_STORES
+    assert 'db-bootstrap' in drill.ONE_SHOT
+
+
+def test_add_missing_appends_new_template_keys_without_touching_existing_values(tmp_path):
+    import subprocess
+    import sys
+    env = tmp_path / 'old.env'
+    env.write_text('COMPOSE_PROJECT_NAME=uap-live\nUAP_SERVICE_TOKEN=keep-me\n', encoding='utf-8')
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    text = env.read_text(encoding='utf-8')
+    assert text.startswith('COMPOSE_PROJECT_NAME=uap-live\nUAP_SERVICE_TOKEN=keep-me\n')
+    values = dict(line.split('=', 1) for line in text.splitlines() if '=' in line and not line.startswith('#'))
+    assert len(values['UAP_WORKER_DB_PASSWORD']) == 64 and values['UAP_SERVICE_TOKEN'] == 'keep-me'
+    before = text
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    assert env.read_text(encoding='utf-8') == before  # repeating adds nothing

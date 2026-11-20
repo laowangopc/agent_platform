@@ -47,7 +47,8 @@ from release_common import file_sha, new_output, save, utc  # noqa: E402
 
 STEPS = ('offline-install', 'admin-login', 'api-v1', 'object-storage-least-privilege', 'backup-restore', 'upgrade', 'rollback')
 DRILL_SEGMENT = re.compile(r'(?:^|[-_])drill(?:$|[-_])')
-ONE_SHOT = {'storage-init'}
+ONE_SHOT = {'storage-init', 'db-bootstrap'}
+WORKER_STATE_STORES = 6  # uap_worker.state_import.registered_stores()
 
 
 def load_deploy_tool():
@@ -89,6 +90,22 @@ else:
     result['present'] = key in keys
 print(json.dumps(result))
 '''
+
+
+JOURNAL_PROBE = r'''
+import uap_worker  # loads the Docker secret files, exactly as the Worker process does
+import json, sys
+from uap_worker.harness import store
+context = {'tenantId': 'drill', 'subject': 'drill-admin', 'runId': 'drill-upgrade-probe', 'snapshotId': 'drill', 'snapshotDigest': 'd' * 64}
+if sys.argv[1] == 'write':
+    store.register({'context': context, 'package': {'id': 'drill', 'version': '1'}, 'objects': []})
+    store.event(context, 'probe', 'drill', {'written': 'before-upgrade'})
+print(json.dumps([event['data'] for event in store.events(context)['events']]))
+'''
+
+
+def has_worker_state_db(bundle):
+    return 'UAP_WORKER_STATE_DSN' in (bundle / 'deploy' / 'compose.yaml').read_text(encoding='utf-8')
 
 
 class Drill:
@@ -323,6 +340,17 @@ class Drill:
             if any(value in entry for entry in environment for value in values):
                 exposed.append(state.get('Service'))
         self.observe('secretsNotInContainerEnvironment', sorted(exposed), [])
+        if has_worker_state_db(self.bundle):
+            self.observe('workerStateStoresInPostgres', self.worker_state_stores(docker), str(WORKER_STATE_STORES))
+
+    def worker_state_stores(self, docker):
+        # Every registered Worker store created its tables (and ran its one-time import) at Worker start.
+        return deploy_tool.run(['docker', 'exec', '-i', docker.container('postgres'), 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker',
+                                '-c', 'SELECT count(*) FROM worker_state_imports'], output=True).strip()
+
+    def journal(self, docker, mode):
+        result = deploy_tool.run(['docker', 'exec', '-i', docker.container('worker'), 'python', '-', mode], stdin=JOURNAL_PROBE.encode('utf-8'), output=True)
+        return json.loads(result.splitlines()[-1])
 
     def admin_login(self):
         result = self.uapctl('create-admin', 'create-admin', '--username', 'drill-admin', '--tenant', 'drill', '--first-name', 'Drill', '--last-name', 'Admin')
@@ -397,6 +425,8 @@ class Drill:
         self.observe('originalHealth', self.wait_healthy('original'), 'UP')
 
     def upgrade(self):
+        # A harness journal entry written by the installed Worker must survive the upgrade (and the storage move).
+        self.observe('journalProbeWritten', self.journal(self.docker(), 'write'), [{'written': 'before-upgrade'}])
         backup = self.work / 'backup-2'
         self.need('backupExit', self.uapctl('backup', 'backup', '--output', backup).returncode, 0)
         self.observe('upgradeCheckExit', self.uapctl('upgrade-check', 'upgrade-check', '--bundle', backup, '--schema-compatibility-reviewed').returncode, 0)
@@ -414,6 +444,9 @@ class Drill:
         self.observe('upgradedHealth', self.wait_healthy('upgraded'), 'UP')
         docker = self.docker(root=self.upgrade_bundle, recovery=True)
         self.observe('dataPreserved', {'drill-app', 'drill-after-backup'} <= set(self.channels(docker)), True)
+        self.observe('journalPreservedAcrossUpgrade', self.journal(docker, 'read'), [{'written': 'before-upgrade'}])
+        if has_worker_state_db(self.upgrade_bundle):
+            self.observe('workerStateStoresInPostgres', self.worker_state_stores(docker), str(WORKER_STATE_STORES))
         self.upgrade_backup = backup
 
     def rollback(self):

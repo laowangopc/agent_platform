@@ -23,8 +23,9 @@ WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'dsh-host',
 DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
 # Volumes added after the first releases. A bundle archived before a volume existed restores with its own archived Compose files.
 LATER_VOLUMES = {'dsh-data'}
-LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest')
-SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
+LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest',
+                         'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest')
+SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
 CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
@@ -491,8 +492,31 @@ def database_inventory(docker):
       'agentTurnCount',(SELECT count(*) FROM agent_turns),
       'agentTurnDigest',(SELECT md5(coalesce(string_agg(session_id||'/'||client_turn_id||':'||digest||':'||status,',' ORDER BY session_id,client_turn_id),'')) FROM agent_turns),
       'allRuns',(SELECT count(*) FROM agent_runs));"""
-    result = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-v', 'ON_ERROR_STOP=1'], stdin=sql.encode('utf-8'), output=True)
-    return json.loads(result)
+    result = json.loads(run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-v', 'ON_ERROR_STOP=1'], stdin=sql.encode('utf-8'), output=True))
+    result.update(worker_state_inventory(postgres))
+    return result
+
+WORKER_STATE_SQL = """SELECT json_build_object(
+      'workerStateStores',(SELECT count(*) FROM worker_state_imports),
+      'harnessRunCount',(SELECT count(*) FROM harness_runs),
+      'harnessEventDigest',(SELECT md5(coalesce(string_agg(sequence::text||':'||thread_id||':'||md5(payload),',' ORDER BY sequence),'')) FROM harness_events),
+      'skillInvocationCount',(SELECT count(*) FROM skill_invocations),
+      'skillStepDigest',(SELECT md5(coalesce(string_agg(invocation_id||'/'||step_id||':'||output_digest,',' ORDER BY invocation_id,step_id),'')) FROM skill_steps),
+      'actionReceiptDigest',(SELECT md5(coalesce(string_agg(k||':'||status,',' ORDER BY k),'')) FROM actions));"""
+
+def worker_state_inventory(postgres):
+    """Worker state in PostgreSQL (uap_worker); empty for deployments from before it existed."""
+    exists = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-c',
+                  "SELECT count(*) FROM pg_database WHERE datname='uap_worker'"], output=True).strip()
+    if exists != '1':
+        return {}
+    tables = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker', '-c',
+                  "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tablename IN ('worker_state_imports','harness_runs','harness_events','skill_invocations','skill_steps','actions')"],
+                 output=True).strip()
+    if tables != '6':
+        return {}
+    return json.loads(run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker', '-v', 'ON_ERROR_STOP=1'],
+                          stdin=WORKER_STATE_SQL.encode('utf-8'), output=True))
 
 def backup(docker, args):
     images = docker.inspect_images()

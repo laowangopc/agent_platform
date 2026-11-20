@@ -86,6 +86,8 @@ async def run_worker() -> None:
     address = os.getenv("UAP_TEMPORAL_ADDRESS")
     if not address:
         raise RuntimeError("UAP_TEMPORAL_ADDRESS is required; no in-memory Temporal fallback is provided")
+    from . import state_import
+    state_import.prepare()  # state tables and the one-time SQLite import before any activity runs
     from .storage_crypto import temporal_data_converter
     client = await Client.connect(address, namespace=os.getenv("UAP_TEMPORAL_NAMESPACE", "default"), data_converter=temporal_data_converter())
     from .workflow_engine import DomainWorkflow, prepare_domain, authorize_node, execute_node, finish_domain

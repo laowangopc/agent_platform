@@ -4,14 +4,14 @@ import ipaddress
 import json
 import os
 import socket
-import sqlite3
 from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 from .schemas import check_schema, validate_value
 from .common import scrub_values
 
-from .common import WorkerError, canonical, digest, state_path
+from .common import WorkerError, canonical, digest
+from . import state_db
 
 
 def validate_endpoint(url: str, requested_hosts: list[str]) -> str:
@@ -103,14 +103,18 @@ async def _rpc(client: httpx.AsyncClient, url: str, headers: dict, method: str, 
         raise WorkerError("MCP_PROTOCOL_INVALID", "MCP response was not valid JSON", 502) from exc
 
 
+_SNAPSHOTS = "CREATE TABLE IF NOT EXISTS snapshots(url TEXT PRIMARY KEY,digest TEXT NOT NULL,tools TEXT NOT NULL)"
+STORE = state_db.Store("mcp-snapshots", "mcp.sqlite", [_SNAPSHOTS], [_SNAPSHOTS], ["snapshots"])
+
+
 def _store_schema(url: str, tools: list[dict], accept: bool = False) -> str:
     current = digest(tools)
-    with sqlite3.connect(state_path("mcp.sqlite")) as db:
-        db.execute("CREATE TABLE IF NOT EXISTS snapshots(url TEXT PRIMARY KEY,digest TEXT NOT NULL,tools TEXT NOT NULL)")
+    with state_db.transaction(STORE, lock=url) as db:  # the lock closes the earlier check-then-write race
         prior = db.execute("SELECT digest FROM snapshots WHERE url=?", (url,)).fetchone()
         if prior and prior[0] != current and not accept:
             raise WorkerError("MCP_SCHEMA_DRIFT", "MCP tool schemas changed; administrator must review and accept the new snapshot", 409)
-        db.execute("INSERT OR REPLACE INTO snapshots VALUES(?,?,?)", (url, current, canonical(tools)))
+        db.execute("INSERT INTO snapshots (url,digest,tools) VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET digest=excluded.digest, tools=excluded.tools",
+                   (url, current, canonical(tools)))
     return current
 
 

@@ -1,13 +1,28 @@
 """Tenant model bridge. Secrets stay in the Worker's vault, never in Core or snapshots."""
 from contextvars import ContextVar
-from contextlib import closing
 from functools import wraps
 import hashlib
 import json
 import os
-import sqlite3
 from urllib.parse import urlsplit
 from .common import WorkerError, digest
+from . import state_db
+from pathlib import Path
+
+
+def _binding_files():
+    """Per-tenant SQLite files of earlier releases, imported once when PostgreSQL is in use."""
+    roots = [Path(value) for value in (os.getenv('UAP_WORKBENCH_LEGACY_ROOT'),) if value]
+    data = os.getenv('UAP_WORKBENCH_DATA_ROOT')
+    if data and Path(data).is_dir():
+        roots += [child for child in Path(data).iterdir() if child.is_dir()]
+    return [root / 'private' / 'core-model-bindings.sqlite3' for root in roots]
+
+
+_BINDINGS = 'CREATE TABLE IF NOT EXISTS bindings (id TEXT PRIMARY KEY, policy TEXT NOT NULL)'
+# SQLite: one file per tenant root. PostgreSQL: one table; the binding id already hashes the tenant and run.
+STORE = state_db.Store('model-bindings', 'core-model-bindings.sqlite3', [_BINDINGS], [_BINDINGS], ['bindings'],
+                       sqlite_path=lambda path: path, import_sources=_binding_files)
 
 _store_resolver = None
 _binding = ContextVar('workbench_model_binding', default=None)
@@ -55,9 +70,7 @@ def _pin(context):
     if path.is_symlink() or path.resolve().parent != private.resolve():
         raise WorkerError('MODEL_BINDING_INVALID', 'Unsafe shared model binding storage', 503)
     identity = hashlib.sha256(json.dumps([context['tenantId'], run_id]).encode()).hexdigest()
-    with closing(sqlite3.connect(path, timeout=30)) as db, db:
-        db.execute('CREATE TABLE IF NOT EXISTS bindings (id TEXT PRIMARY KEY, policy TEXT NOT NULL)')
-        db.execute('BEGIN IMMEDIATE')
+    with state_db.transaction(STORE, lock=identity, path_args=(path,)) as db:  # first pin wins
         row = db.execute('SELECT policy FROM bindings WHERE id=?', (identity,)).fetchone()
         if row:
             policy = json.loads(row[0])
@@ -68,7 +81,7 @@ def _pin(context):
                 asset = store.get_asset('model', ref['id'], ref['version'])
                 policy['modelDigest'] = asset['digest']
                 policy['credentialRef'] = asset['config'].get('credentialRef')
-            db.execute('INSERT INTO bindings VALUES (?,?)', (identity, json.dumps(policy, sort_keys=True)))
+            db.execute('INSERT INTO bindings (id,policy) VALUES (?,?)', (identity, json.dumps(policy, sort_keys=True)))
     return {'tenant': context['tenantId'], 'runId': run_id, 'policy': policy}
 
 

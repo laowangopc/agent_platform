@@ -3,6 +3,7 @@ import asyncio
 import base64
 from copy import deepcopy
 import time
+from uap_worker import state_db
 from unittest.mock import AsyncMock
 
 import pytest
@@ -179,6 +180,7 @@ def test_runtime_lease_excludes_concurrent_executors(body):
 def test_runtime_lease_renewal_excludes_competitor_past_original_expiry(body, monkeypatch):
     clock = [1000.0]
     monkeypatch.setattr(time, 'time', lambda: clock[0])
+    monkeypatch.setattr(state_db.Connection, 'now', lambda self: clock[0])  # leases use the database clock
     context = body['context']
     store.register(body)
     lease = store.acquire(context, 240)
@@ -196,6 +198,7 @@ def test_runtime_lease_renewal_excludes_competitor_past_original_expiry(body, mo
 def test_expired_or_wrong_owner_cannot_renew_or_release_successor(body, monkeypatch):
     clock = [1000.0]
     monkeypatch.setattr(time, 'time', lambda: clock[0])
+    monkeypatch.setattr(state_db.Connection, 'now', lambda self: clock[0])  # leases use the database clock
     context = body['context']
     store.register(body)
     expired = store.acquire(context, 240)
@@ -225,6 +228,7 @@ def test_runtime_lease_preserves_existing_checkpoint_thread_identity(body):
 async def test_runtime_heartbeat_renews_during_blocked_read_and_releases(body, monkeypatch):
     clock = [1000.0]
     monkeypatch.setattr(time, 'time', lambda: clock[0])
+    monkeypatch.setattr(state_db.Connection, 'now', lambda self: clock[0])  # leases use the database clock
     monkeypatch.setattr(graph, 'LEASE_RENEW_INTERVAL_SECONDS', 0)
     renewed = asyncio.Event()
     original = store.renew

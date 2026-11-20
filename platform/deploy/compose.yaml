@@ -34,7 +34,8 @@
         "UAP_DATABASE_PASSWORD",
         "UAP_KEYCLOAK_DB_PASSWORD",
         "UAP_TEMPORAL_DB_PASSWORD",
-        "UAP_KNOWLEDGE_DB_PASSWORD"
+        "UAP_KNOWLEDGE_DB_PASSWORD",
+        "UAP_WORKER_DB_PASSWORD"
       ]
     },
     "semantic": {
@@ -151,7 +152,9 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
-        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}"
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
+        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -168,6 +171,9 @@
         },
         "storage-init": {
           "condition": "service_completed_successfully"
+        },
+        "db-bootstrap": {
+          "condition": "service_completed_successfully"
         }
       },
       "labels": {
@@ -181,7 +187,8 @@
         "UAP_KNOWLEDGE_DB_PASSWORD",
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
-        "UAP_DSH_GATEWAY_SECRET"
+        "UAP_DSH_GATEWAY_SECRET",
+        "UAP_WORKER_DB_PASSWORD"
       ]
     },
     "temporal-worker": {
@@ -246,7 +253,9 @@
         "UAP_WORKBENCH_LEGACY_TENANT": "_no-legacy-tenant",
         "UAP_WORKBENCH_LEGACY_ROOT": "/var/lib/uap/worker/workbench-primary",
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
-        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}"
+        "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
+        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -264,6 +273,9 @@
         },
         "storage-init": {
           "condition": "service_completed_successfully"
+        },
+        "db-bootstrap": {
+          "condition": "service_completed_successfully"
         }
       },
       "mem_limit": "1500m",
@@ -279,7 +291,8 @@
         "UAP_KNOWLEDGE_DB_PASSWORD",
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
-        "UAP_DSH_GATEWAY_SECRET"
+        "UAP_DSH_GATEWAY_SECRET",
+        "UAP_WORKER_DB_PASSWORD"
       ]
     },
     "dsh-host": {
@@ -720,6 +733,47 @@
         "UAP_MINIO_PASSWORD",
         "UAP_S3_SECRET_KEY"
       ]
+    },
+    "db-bootstrap": {
+      "image": "pgvector/pgvector:0.8.0-pg16",
+      "entrypoint": [
+        "bash",
+        "/scripts/10-init.sh"
+      ],
+      "environment": {
+        "PGHOST": "postgres",
+        "PGPORT": "5432",
+        "POSTGRES_USER": "uap_admin",
+        "POSTGRES_DB": "uap"
+      },
+      "secrets": [
+        "UAP_POSTGRES_ADMIN_PASSWORD",
+        "UAP_DATABASE_PASSWORD",
+        "UAP_KEYCLOAK_DB_PASSWORD",
+        "UAP_TEMPORAL_DB_PASSWORD",
+        "UAP_KNOWLEDGE_DB_PASSWORD",
+        "UAP_WORKER_DB_PASSWORD"
+      ],
+      "volumes": [
+        "./postgres/10-init.sh:/scripts/10-init.sh:ro"
+      ],
+      "depends_on": {
+        "postgres": {
+          "condition": "service_healthy"
+        }
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=16m"
+      ],
+      "networks": [
+        "backend"
+      ],
+      "restart": "no",
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
     }
   },
   "volumes": {
@@ -814,6 +868,9 @@
     },
     "UAP_EMBEDDING_API_KEY": {
       "file": "${UAP_SECRETS_DIR:?required}/UAP_EMBEDDING_API_KEY"
+    },
+    "UAP_WORKER_DB_PASSWORD": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_WORKER_DB_PASSWORD"
     }
   }
 }

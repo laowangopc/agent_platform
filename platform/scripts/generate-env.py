@@ -16,7 +16,27 @@ parser.add_argument("--production", action="store_true", help="Generate HTTPS pu
 parser.add_argument("--studio-hostname")
 parser.add_argument("--identity-hostname")
 parser.add_argument("--https-port", type=int, default=443)
+parser.add_argument("--add-missing", action="store_true",
+                    help="Append keys that later releases added to the template (new credentials are generated); existing values stay")
 args = parser.parse_args()
+if args.add_missing:
+    target = Path(args.output).expanduser().absolute()
+    if target.is_symlink() or not target.is_file():
+        raise SystemExit("--add-missing needs the existing credential file as --output")
+    existing = {line.split("=", 1)[0].strip() for line in target.read_text(encoding="utf-8").splitlines() if "=" in line and not line.lstrip().startswith("#")}
+    template = Path(__file__).resolve().parents[1] / "deploy" / ".env.example"
+    added = []
+    for line in template.read_text(encoding="utf-8").splitlines():
+        if "=" not in line or line.lstrip().startswith("#") or line.split("=", 1)[0].strip() in existing:
+            continue
+        key, value = line.split("=", 1)
+        value = value.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32)).replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii"))
+        added.append(key.strip() + "=" + value)
+    if added:
+        with target.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write("\n# Added by generate-env.py --add-missing\n" + "\n".join(added) + "\n")
+    print("Added keys: " + (", ".join(item.split("=", 1)[0] for item in added) or "none") + ". No values printed.")
+    raise SystemExit(0)
 if not args.project or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789_-" for c in args.project):
     raise SystemExit("Project must contain lowercase letters, numbers, underscore or hyphen")
 if not re.fullmatch(r'[a-z][a-z0-9_-]{1,95}', args.environment_id) or not all(re.search(r'(?:^|[-_])'+args.data_mode+r'(?:$|[-_])', value) for value in (args.environment_id, args.project)):
