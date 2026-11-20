@@ -1,5 +1,23 @@
 # Deployment and operations
 
+## 2026-11-20 external storage, legal review package, protocol errors
+
+* **`--external-s3`** (`compose.external-s3.yaml`) uses the customer's S3-compatible storage instead of the built-in MinIO.
+  * The customer provisions the bucket (with versioning) and the application identity with the same least-privilege
+    policy as `minio/init.sh`.
+  * The workers join `UAP_STORAGE_NETWORK` and trust an optional private CA (`UAP_S3_CA_FILE`).
+  * Validation: https only (unless `UAP_S3_ALLOW_HTTP=true`), no path or credentials in the endpoint.
+  * Backups leave `minio-data` out and say so; restoring the bucket to the same point in time is the customer's job.
+  * Every command, including `uapctl drill`, takes the same flag.
+* **Upgrades keep the deployment's site overlays** (egress, external storage). Only `--pdf`/`--production`, which select
+  images, must match the release.
+* **Distribution rights:**
+  * `scripts/rights-review-template.py` drafts the review for legal; every decision stays `pending`, so the gate stays
+    BLOCKED until legal decides.
+  * `docker buildx build --target source --output type=local,dest=DIR -f deploy/Dockerfile.objectstore ..` exports the
+    exact MinIO/mc module sources for AGPL requests.
+* **Core returns 405** (with `Allow`), 415 and 404 for protocol errors instead of 500.
+
 ## 2026-11-19 platform release gate and delivery drill
 
 * **Two release gate profiles** (`scripts/release-gate.py --profile`, ADR 0006).
