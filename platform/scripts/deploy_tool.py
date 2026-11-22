@@ -19,13 +19,20 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'semantic', 'keycloak', 'temporal-ui', 'temporal', 'storage-init', 'minio', 'banking-mock']
-DATA_VOLUMES = ['semantic-data', 'worker-data', 'minio-data']
-SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
-COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.recovery.yaml']
+WRITERS = ['gateway', 'studio', 'core', 'worker', 'temporal-worker', 'dsh-host', 'semantic', 'keycloak', 'temporal-ui', 'temporal', 'storage-init', 'minio', 'banking-mock']
+DATA_VOLUMES = ['semantic-data', 'worker-data', 'dsh-data', 'minio-data']
+# Volumes added after the first releases. A bundle archived before a volume existed restores with its own archived Compose files.
+LATER_VOLUMES = {'dsh-data'}
+LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest',
+                         'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
+                         'workbenchTenantSchemas')
+SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
+COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'banking-mock') for suffix in ('', '.dockerignore')}
-CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+# Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
+CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
 
 def fail(message):
     raise RuntimeError(message)
@@ -73,6 +80,31 @@ def new_output(value):
     raw.mkdir(parents=True, mode=0o700)
     return raw.resolve()
 
+# Credentials reach containers as Docker secret files (bind-mounted, read-only), never as container environment.
+# The environment file stays the single source of truth; the files are derived from it on every invocation.
+SECRET_FILE_KEYS = SECRET_KEYS + ['UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY', 'BANKING_MOCK_TOKEN']
+
+def materialize_secrets(env_path, values):
+    """Write <env>.secrets/<NAME> for every credential; the directory (0700) keeps other host users out."""
+    directory = Path(str(env_path) + '.secrets')
+    if is_link(directory) or (directory.exists() and not directory.is_dir()):
+        fail('The secrets directory next to the environment file must be a plain directory')
+    directory.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(directory, 0o700)
+    for key in SECRET_FILE_KEYS:
+        value = values.get(key, '')
+        target = directory / key
+        if is_link(target):
+            fail('Secret files must not be links')
+        if target.is_file() and target.read_text(encoding='utf-8') == value:
+            continue
+        temporary = directory / ('.' + key + '.tmp')
+        temporary.write_text(value, encoding='utf-8')
+        os.chmod(temporary, 0o644)  # readable by the container's own user; the directory protects it on the host
+        os.replace(temporary, target)
+    os.environ['UAP_SECRETS_DIR'] = str(directory)
+    return directory
+
 def env_file(path):
     resolved = Path(path).expanduser().resolve(strict=True)
     values = {}
@@ -94,6 +126,24 @@ def env_file(path):
         fail('UAP_SECRET_KEY must be a Base64 encoded 32-byte key')
     return resolved, values
 
+def validate_external_storage(values):
+    """The customer's S3-compatible storage (compose.external-s3.yaml)."""
+    endpoint = values.get('UAP_S3_ENDPOINT', '')
+    match = re.fullmatch(r'(https?)://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::(\d{1,5}))?/?', endpoint)
+    if not match:
+        fail('External storage requires UAP_S3_ENDPOINT as scheme://host[:port], without path, credentials or query')
+    if match.group(1) != 'https' and values.get('UAP_S3_ALLOW_HTTP') != 'true':
+        fail('External storage must use https://; set UAP_S3_ALLOW_HTTP=true only for an isolated, administrator-approved network')
+    if match.group(2) in ('minio', 'localhost', '127.0.0.1'):
+        fail('External storage cannot point at the built-in or a loopback endpoint')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]', values.get('UAP_S3_BUCKET', 'uap-assets')):
+        fail('UAP_S3_BUCKET must be a valid S3 bucket name')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', values.get('UAP_STORAGE_NETWORK', '')):
+        fail('External storage requires an administrator-provisioned UAP_STORAGE_NETWORK that reaches the endpoint')
+    ca = values.get('UAP_S3_CA_FILE', '')
+    if ca and not Path(ca).is_absolute():
+        fail('UAP_S3_CA_FILE must be an absolute path to a PEM file')
+
 def validate_deployment(values, files, root):
     if not files or files[0] != COMPOSE_FILES[0] or len(files) != len(set(files)) or any(f not in COMPOSE_FILES for f in files):
         fail('Unsupported or duplicate Compose manifest selection')
@@ -113,6 +163,8 @@ def validate_deployment(values, files, root):
         fail('Live environments must not allow the banking-mock host')
     if 'deploy/compose.egress.yaml' in files and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', values.get('UAP_EGRESS_NETWORK', '')):
         fail('Explicit egress requires an administrator-provisioned UAP_EGRESS_NETWORK')
+    if 'deploy/compose.external-s3.yaml' in files:
+        validate_external_storage(values)
     if 'deploy/compose.production.yaml' not in files:
         return
     port_text = values.get('UAP_HTTPS_PORT', '443')
@@ -144,13 +196,14 @@ def validate_deployment(values, files, root):
 class Docker:
     def __init__(self, args):
         self.env_path, self.values = env_file(args.env_file)
+        self.secrets_dir = materialize_secrets(self.env_path, self.values)
         self.project = args.project or self.values.get('COMPOSE_PROJECT_NAME', 'uap')
         if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{1,62}', self.project):
             fail('Invalid Compose project name')
         if not re.search(r'(?:^|[-_])' + self.values.get('UAP_DATA_MODE', 'INVALID') + r'(?:$|[-_])', self.project):
             fail('Compose project must contain its mock/live mode as a complete segment; separate projects, volumes, identity and secrets are mandatory')
         self.root = Path(args.deployment_root).resolve(strict=True) if getattr(args, 'deployment_root', None) else ROOT
-        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
         validate_deployment(self.values, self.compose_files, self.root)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
@@ -185,8 +238,12 @@ class Docker:
     def tool_image(self):
         info = json.loads(self.compose(['--profile', 'maintenance', 'config', '--format', 'json'], output=True))
         return info['services']['volume-tools']['image']
+    def external_storage(self):
+        return 'deploy/compose.external-s3.yaml' in self.compose_files
     def data_volumes(self):
-        return DATA_VOLUMES + (['banking-mock-data'] if self.values.get('UAP_DATA_MODE') == 'mock' else [])
+        # With external storage the objects live in the customer's S3; it is backed up and versioned by the customer.
+        volumes = [v for v in DATA_VOLUMES if not (v == 'minio-data' and self.external_storage())]
+        return volumes + (['banking-mock-data'] if self.values.get('UAP_DATA_MODE') == 'mock' else [])
     def require_frozen(self):
         for service in ('core', 'worker', 'temporal-worker'):
             info = json.loads(run(['docker', 'inspect', self.container(service)], output=True))[0]
@@ -241,9 +298,9 @@ def check_arch(images):
             fail('Image architecture differs from Docker host: ' + info['reference'])
 
 def copy_configs(output, source=ROOT):
-    for folder in ('deploy', 'scripts'):
-        base = source / folder
-        names = CONFIG_DEPLOY_FILES if folder == 'deploy' else CONFIG_SCRIPT_FILES
+    for folder in ('deploy', 'scripts', ''):
+        base = source / folder if folder else source
+        names = {'deploy': CONFIG_DEPLOY_FILES, 'scripts': CONFIG_SCRIPT_FILES, '': CONFIG_ROOT_FILES}[folder]
         for relative in sorted(names):
             item = safe_path(base, relative)
             if not item.exists():
@@ -289,8 +346,9 @@ def qualification(path, images):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     report = module.verify_report(path)
-    if report.get('readyForMockRelease') is not True:
-        fail('Mandatory centralized, model, capacity and recovery evidence has not passed')
+    ready = module.READY_KEY[report['kind']]  # platform (ADR 0006) or banking-mock profile
+    if report.get(ready) is not True:
+        fail('Mandatory release gate evidence has not passed (' + ready + ' is false)')
     actual = {record['id'] for record in images}
     if set(report.get('imageIds', [])) != actual:
         fail('Qualification report does not cover the exact exported image IDs')
@@ -307,6 +365,39 @@ def copy_qualification(value, output):
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(item,target)
 
+# Platform-built images get a tag of their own release when a bundle is exported, so the images of two releases can
+# coexist on one host and a rollback finds the previous release's images without importing them again.
+PLATFORM_IMAGE = re.compile(r'uap/[a-z0-9][a-z0-9._-]*:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}')
+RELEASE_TAG = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}')
+
+def platform_version(root=ROOT):
+    path = Path(root) / 'VERSION'
+    value = path.read_text(encoding='utf-8').strip() if path.is_file() else ''
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:[.-][0-9A-Za-z.-]+)?', value):
+        fail('platform/VERSION must hold a release version such as 1.0.0')
+    return value
+
+def release_tag(args, report, root=ROOT):
+    """Explicit --release-tag, else <VERSION>-<tested source digest> (release) or <VERSION>-candidate-<UTC time>."""
+    if getattr(args, 'release_tag', None):
+        tag = args.release_tag
+    elif report:
+        source = str(report.get('sourceDigest') or '')
+        if not re.fullmatch(r'[0-9a-f]{12,64}', source):
+            fail('The qualification report carries no source digest to name the release; pass --release-tag')
+        tag = platform_version(root) + '-' + source[:12]
+    else:
+        tag = platform_version(root) + '-candidate-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    if not RELEASE_TAG.fullmatch(tag):
+        fail('Release tag may use letters, digits, underscore, period and hyphen (at most 128 characters)')
+    return tag
+
+def retag_compose(text, mapping):
+    """Replace exact platform image references (JSON or YAML Compose text); nothing else changes."""
+    for old, new in mapping.items():
+        text = re.sub(r'(?<![\w/.:-])' + re.escape(old) + r'(?![\w.:-])', new, text)
+    return text
+
 def export_images(docker, args):
     images = docker.inspect_images()  # Fail before creating output if any image is absent.
     check_arch(images)
@@ -316,15 +407,25 @@ def export_images(docker, args):
     report = None if candidate else qualification(args.qualification, images)
     if report and report.get('dataMode') != docker.values.get('UAP_DATA_MODE'):
         fail('Qualification data mode differs from this release')
+    tag = release_tag(args, report, docker.root)
+    mapping = {r['reference']: r['reference'].rsplit(':', 1)[0] + ':' + tag for r in images if PLATFORM_IMAGE.fullmatch(r['reference'])}
     output = new_output(args.output)
     copy_configs(output, docker.root)
+    for old, new in mapping.items():
+        run(['docker', 'tag', old, new])
+    for compose_file in sorted((output / 'deploy').glob('compose*.yaml')):
+        compose_file.write_text(retag_compose(compose_file.read_text(encoding='utf-8'), mapping), encoding='utf-8')
+    images = [dict(record, reference=mapping.get(record['reference'], record['reference'])) for record in images]
+    bundled = set(run(docker.compose_base(output, docker.compose_files) + ['--profile', 'maintenance', 'config', '--images'], output=True).splitlines())
+    if bundled != {record['reference'] for record in images}:
+        fail('Bundle Compose images differ from the exported release images')
     copy_inventory(args.inventory, output)
     if report:
         copy_qualification(args.qualification,output)
         if digest(output/'inventory/SHA256.json') != digest(Path(args.qualification).parent/'inventory/SHA256.json'):
             fail('Export inventory differs from the exact qualified inventory')
     run(['docker', 'image', 'save', '--output', output / 'images.tar'] + [r['reference'] for r in images])
-    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
+    write_manifest(output, {'type': 'uap-offline-candidate-images' if candidate else 'uap-offline-images', 'version': platform_version(docker.root), 'releaseTag': tag, 'classification':'NOT_QUALIFIED_FOR_RELEASE' if candidate else 'QUALIFIED_PLATFORM_RELEASE' if report.get('kind') == 'PLATFORM_RELEASE_QUALIFICATION' else 'QUALIFIED_SYNTHETIC_MOCK_SCOPE', 'releaseGateProfile': None if candidate else report.get('profile', 'banking-mock'), 'releaseEligible':not candidate, 'images': images, 'composeFiles': docker.compose_files, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'qualificationPath':None if candidate else 'qualification/'+Path(args.qualification).name, 'qualificationSha256':None if candidate else digest(output / 'qualification' / Path(args.qualification).name), 'inventorySha256':digest(output/'inventory/SHA256.json'), 'secretsIncluded': False, 'authenticity': 'Checksums detect corruption only; distribute manifest through a trusted channel'})
     print('Offline candidate created for deferred installation exercises; releaseEligible=false.' if candidate else 'Qualified Mock offline image bundle created. Credentials are excluded; preserve manifest authenticity through the trusted distribution channel.')
 
 def import_images(docker, args):
@@ -429,9 +530,38 @@ def database_inventory(docker):
       'artifactCount',(SELECT count(*) FROM report_artifacts),
       'artifactDigest',(SELECT md5(coalesce(string_agg(id||':'||digest,',' ORDER BY id),'')) FROM report_artifacts),
       'harnessSessionCount',(SELECT count(*) FROM harness_sessions),
+      'channelDigest',(SELECT md5(coalesce(string_agg(tenant_id||'/'||id||':'||revision||':'||status,',' ORDER BY tenant_id,id),'')) FROM agent_channels),
+      'agentSessionCount',(SELECT count(*) FROM agent_sessions),
+      'agentSessionDigest',(SELECT md5(coalesce(string_agg(id||':'||revision,',' ORDER BY id),'')) FROM agent_sessions),
+      'agentTurnCount',(SELECT count(*) FROM agent_turns),
+      'agentTurnDigest',(SELECT md5(coalesce(string_agg(session_id||'/'||client_turn_id||':'||digest||':'||status,',' ORDER BY session_id,client_turn_id),'')) FROM agent_turns),
       'allRuns',(SELECT count(*) FROM agent_runs));"""
-    result = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-v', 'ON_ERROR_STOP=1'], stdin=sql.encode('utf-8'), output=True)
-    return json.loads(result)
+    result = json.loads(run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-v', 'ON_ERROR_STOP=1'], stdin=sql.encode('utf-8'), output=True))
+    result.update(worker_state_inventory(postgres))
+    return result
+
+WORKER_STATE_SQL = """SELECT json_build_object(
+      'workerStateStores',(SELECT count(*) FROM worker_state_imports WHERE store NOT LIKE 'workbench:%'),
+      'workbenchTenantSchemas',(SELECT count(*) FROM worker_state_imports WHERE store LIKE 'workbench:%'),
+      'harnessRunCount',(SELECT count(*) FROM harness_runs),
+      'harnessEventDigest',(SELECT md5(coalesce(string_agg(sequence::text||':'||thread_id||':'||md5(payload),',' ORDER BY sequence),'')) FROM harness_events),
+      'skillInvocationCount',(SELECT count(*) FROM skill_invocations),
+      'skillStepDigest',(SELECT md5(coalesce(string_agg(invocation_id||'/'||step_id||':'||output_digest,',' ORDER BY invocation_id,step_id),'')) FROM skill_steps),
+      'actionReceiptDigest',(SELECT md5(coalesce(string_agg(k||':'||status,',' ORDER BY k),'')) FROM actions));"""
+
+def worker_state_inventory(postgres):
+    """Worker state in PostgreSQL (uap_worker); empty for deployments from before it existed."""
+    exists = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-c',
+                  "SELECT count(*) FROM pg_database WHERE datname='uap_worker'"], output=True).strip()
+    if exists != '1':
+        return {}
+    tables = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker', '-c',
+                  "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tablename IN ('worker_state_imports','harness_runs','harness_events','skill_invocations','skill_steps','actions')"],
+                 output=True).strip()
+    if tables != '6':
+        return {}
+    return json.loads(run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker', '-v', 'ON_ERROR_STOP=1'],
+                          stdin=WORKER_STATE_SQL.encode('utf-8'), output=True))
 
 def backup(docker, args):
     images = docker.inspect_images()
@@ -456,7 +586,9 @@ def backup(docker, args):
         validate_tar(output / (key + '.tgz'))
     worker_sqlite = worker_sqlite_inventory(output / 'worker-data.tgz')
     copy_configs(output, docker.root)
-    write_manifest(output, {'type': 'uap-backup', 'backupId': output.name, 'project': docker.project, 'images': images, 'composeFiles': docker.compose_files, 'dataVolumes':docker.data_volumes(), 'workerSqlite':worker_sqlite, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'envSha256': digest(docker.env_path), 'previouslyRunningServices': running, 'writersStopped': True, 'externalWritesFrozen':True, 'reconciliationRequired':bool(inventory['unknownEffects'] or inventory['activeJobs'] or inventory['uncertainChanges']), 'sensitive': 'Database dump includes password hashes and business data. Encrypt and copy off-host.'})
+    write_manifest(output, {'type': 'uap-backup', 'backupId': output.name, 'project': docker.project, 'images': images, 'composeFiles': docker.compose_files, 'dataVolumes':docker.data_volumes(), 'objectStorage': {'mode': 'external', 'endpoint': docker.values.get('UAP_S3_ENDPOINT'), 'bucket': docker.values.get('UAP_S3_BUCKET', 'uap-assets'), 'included': False, 'note': "Objects are not in this backup. Restore the customer's bucket (versioning) to the same point in time as this database dump."} if docker.external_storage() else {'mode': 'built-in', 'included': True}, 'workerSqlite':worker_sqlite, 'dataMode':docker.values['UAP_DATA_MODE'], 'environmentId':docker.values['UAP_ENVIRONMENT_ID'], 'envSha256': digest(docker.env_path), 'previouslyRunningServices': running, 'writersStopped': True, 'externalWritesFrozen':True, 'reconciliationRequired':bool(inventory['unknownEffects'] or inventory['activeJobs'] or inventory['uncertainChanges']), 'sensitive': 'Database dump includes password hashes and business data. Encrypt and copy off-host.'})
+    if docker.external_storage():
+        print("External object storage: objects are NOT in this backup. Snapshot or version the customer's bucket at the same point in time.")
     print('Backup completed and writers remain stopped. Encrypt/copy off-host, then explicitly restart the recorded services.')
 
 def validate_tar(path):
@@ -484,6 +616,8 @@ def restore(docker, args):
     if data.get('dataMode') != docker.values.get('UAP_DATA_MODE') or data.get('environmentId') != docker.values.get('UAP_ENVIRONMENT_ID') or data.get('externalWritesFrozen') is not True:
         fail('Restore must retain the exact environment identity, source mode and frozen backup boundary')
     data_volumes = docker.data_volumes()
+    if data.get('dataVolumes') == [volume for volume in data_volumes if volume not in LATER_VOLUMES]:
+        data_volumes = data['dataVolumes']
     if data.get('dataVolumes') != data_volumes:
         fail('Backup persistent volumes differ from this environment; Mock SQLite/WAL must not be omitted')
     if docker.compose(['ps', '--all', '--quiet'], output=True):
@@ -519,7 +653,8 @@ def restore(docker, args):
     import time
     ready = False
     for _ in range(60):
-        test = subprocess.run(['docker', 'exec', temporary, 'pg_isready', '-U', bootstrap_role, '-d', bootstrap_db], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # TCP only: the image's initialization phase runs a temporary server on the Unix socket and then restarts.
+        test = subprocess.run(['docker', 'exec', temporary, 'pg_isready', '-h', '127.0.0.1', '-U', bootstrap_role, '-d', bootstrap_db], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if test.returncode == 0:
             ready = True
             break
@@ -531,7 +666,8 @@ def restore(docker, args):
         result = subprocess.run(['docker', 'exec', '-i', temporary, 'psql', '-U', bootstrap_role, '-d', bootstrap_db, '-v', 'ON_ERROR_STOP=1'], stdin=stream, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         if result.returncode:
             subprocess.run(['docker', 'stop', temporary], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            fail('Database restore failed; target remains stopped for diagnosis')
+            detail = (result.stderr.decode('utf-8', 'replace').strip().splitlines() or ['no error output'])[-1][:300]
+            fail('Database restore failed; target remains stopped for diagnosis: ' + detail)
     sql = ('ALTER DATABASE template0 OWNER TO uap_admin; ALTER DATABASE template1 OWNER TO uap_admin; ALTER ROLE ' + bootstrap_role + ' NOLOGIN PASSWORD NULL;').encode('ascii')
     try:
         run(['docker', 'exec', '-i', temporary, 'psql', '-U', 'uap_admin', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'], stdin=sql)
@@ -553,6 +689,8 @@ def recovery_check(docker, args):
     actual = database_inventory(docker)
     baseline = json.loads((root / 'recovery-state.json').read_text(encoding='utf-8'))
     checks = {key:actual.get(key) == baseline.get(key) for key in ('packageCount', 'objectCount', 'snapshotCount', 'snapshotDigest', 'artifactCount', 'artifactDigest', 'harnessSessionCount')}
+    # Agent invocation tables (Core V28); backups taken before these checks existed carry no baseline for them.
+    checks.update({key:actual.get(key) == baseline[key] for key in LATER_RECOVERY_CHECKS if key in baseline})
     checks['noUnknownEffects'] = actual['unknownEffects'] == 0
     checks['noActiveJobs'] = actual['activeJobs'] == 0
     checks['noUncertainChanges'] = actual['uncertainChanges'] == 0
@@ -568,7 +706,7 @@ def upgrade_check(docker, args):
     _, backup_data = verify_bundle(args.bundle, 'uap-backup')
     if backup_data.get('project') != docker.project:
         fail('Backup belongs to another project')
-    if backup_data.get('composeFiles', ['deploy/compose.yaml']) != docker.compose_files:
+    if not same_selection(backup_data.get('composeFiles', ['deploy/compose.yaml']), docker.compose_files):
         fail('Select the same deployment modes as the verified backup')
     if not args.schema_compatibility_reviewed:
         fail('Review migration and rollback compatibility, then provide --schema-compatibility-reviewed')
@@ -582,23 +720,56 @@ def upgrade_check(docker, args):
     states = docker.compose(['ps', '--all', '--format', 'json'], output=True)
     print(json.dumps({'preflight': 'PASSED_LOCAL_CHECKS_ONLY', 'project': docker.project, 'backupId': backup_data['backupId'], 'freeBytes': free, 'containerStates': states, 'requires': 'Business capability regression and migration compatibility review; this command does not apply an upgrade'}, indent=2))
 
+# Site overlays describe the customer's environment (network, storage), not the release: a release exported without them
+# can upgrade a deployment that uses them. --pdf and --production select different images and must match.
+SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml'}
+
+BANKING_OVERLAY = 'deploy/compose.banking.yaml'
+
+def same_selection(recorded, current):
+    """The current command selects the recorded deployment modes; it may add the banking extension, which deployments
+    recorded before the extension became a separate module (and mock deployments) ran inside the Core image."""
+    return [name for name in current if name != BANKING_OVERLAY or name in recorded] == list(recorded)
+
+def same_release_modes(release_files, deployment_files):
+    """The release selects the same images as the deployment. The banking extension may be added at an upgrade:
+    deployments from before it became a separate module ran banking inside the standard Core image."""
+    strip = lambda files: [name for name in files if name not in SITE_OVERLAYS and name != BANKING_OVERLAY]
+    if BANKING_OVERLAY in deployment_files and BANKING_OVERLAY not in release_files:
+        return False  # never drop an installed extension silently
+    return strip(release_files) == strip(deployment_files)
+
+def is_drill(docker):
+    """Drill deployments carry a complete `drill` segment in both the Compose project and the environment ID."""
+    segment = r'(?:^|[-_])drill(?:$|[-_])'
+    return bool(re.search(segment, docker.project or '')) and bool(re.search(segment, docker.values.get('UAP_ENVIRONMENT_ID', '')))
+
 def upgrade(docker, args):
+    drill = bool(getattr(args, 'drill', False))
+    if drill and not is_drill(docker):
+        fail('--drill is only accepted for deployments whose project and UAP_ENVIRONMENT_ID both contain a drill segment')
     backup_root, backup_data = verify_bundle(args.backup, 'uap-backup')
-    release_root, release_data = verify_bundle(args.release, 'uap-offline-images')
+    # A drill exercises the real upgrade path with a candidate bundle, so drills need no release qualification.
+    release_root, release_data = verify_bundle(args.release, 'uap-offline-candidate-images' if drill else 'uap-offline-images')
+    if drill and release_data.get('releaseEligible') is not False:
+        fail('Drill upgrades accept only candidate bundles that remain ineligible for release')
     if not args.schema_compatibility_reviewed:
         fail('Review schema and rollback compatibility first')
     if backup_data.get('externalWritesFrozen') is not True or backup_data.get('reconciliationRequired') is not False:
         fail('Upgrade requires a frozen backup without active or uncertain external effects')
     if backup_data['project'] != docker.project or digest(docker.env_path) != backup_data['envSha256']:
         fail('Backup project or credential identity differs from deployment')
-    if backup_data.get('composeFiles', ['deploy/compose.yaml']) != docker.compose_files:
+    if not same_selection(backup_data.get('composeFiles', ['deploy/compose.yaml']), docker.compose_files):
         fail('Select the same deployment modes as the verified backup')
     if args.confirm_release != digest(release_root / 'manifest.json'):
         fail('Use --confirm-release with the exact release manifest SHA256')
     check_arch(release_data['images'])
     release_files = release_data.get('composeFiles', ['deploy/compose.yaml'])
-    if release_files != docker.compose_files:
-        fail('Release deployment modes differ; select matching --pdf/--production/--egress options explicitly')
+    if not same_release_modes(release_files, docker.compose_files):
+        fail('Release deployment modes differ; select matching --pdf/--production options explicitly')
+    for name in docker.compose_files:  # the deployment's own site overlays must ship with the release
+        if not safe_path(release_root, name).is_file():
+            fail('Release lacks the deployment overlay ' + name)
     if release_data.get('dataMode') != docker.values.get('UAP_DATA_MODE'):
         fail('Release mode differs from current deployment')
     validate_deployment(docker.values, release_files, release_root)
@@ -615,15 +786,16 @@ def upgrade(docker, args):
     if running.intersection(WRITERS):
         fail('Writers are running; create a fresh quiesced backup before upgrade')
     output = new_output(args.output)
-    record = {'type': 'uap-upgrade-checkpoint', 'project': docker.project, 'backupPath': str(backup_root), 'backupManifestSha256': digest(backup_root / 'manifest.json'), 'releasePath': str(release_root), 'releaseManifestSha256': digest(release_root / 'manifest.json'), 'state': 'PREPARED', 'rollback': 'Restore backup into a new project; validate before switching traffic'}
+    record = {'type': 'uap-upgrade-checkpoint', 'classification': 'DRILL_NOT_A_RELEASE' if drill else 'RELEASE_UPGRADE', 'project': docker.project, 'backupPath': str(backup_root), 'backupManifestSha256': digest(backup_root / 'manifest.json'), 'releasePath': str(release_root), 'releaseManifestSha256': digest(release_root / 'manifest.json'), 'state': 'PREPARED', 'rollback': 'Restore backup into a new project; validate before switching traffic'}
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')
     write_manifest(output, {'type': 'uap-upgrade-checkpoint', 'project': docker.project})
-    recovery_base = docker.compose_base(release_root, release_files + ['deploy/compose.recovery.yaml'])
+    # Images are checked against the release's own selection above; the deployment keeps its site overlays.
+    recovery_base = docker.compose_base(release_root, docker.compose_files + ['deploy/compose.recovery.yaml'])
     run(recovery_base + ['up', '-d', '--no-build', '--pull', 'never'])
     record['state'] = 'STARTED_PENDING_ACCEPTANCE'
     (output / 'checkpoint.json').write_text(json.dumps(record, indent=2) + chr(10), encoding='utf-8')
     write_manifest(output, {'type': 'uap-upgrade-checkpoint', 'project': docker.project})
-    print('Release started under the mandatory recovery hard-freeze; acceptance and source reconciliation pending. Retain compose.recovery.yaml until recovery is accepted. Backup and original volumes preserved.')
+    print(('DRILL_NOT_A_RELEASE: ' if drill else '') + 'Release started under the mandatory recovery hard-freeze; acceptance and source reconciliation pending. Retain compose.recovery.yaml until recovery is accepted. Backup and original volumes preserved.')
 
 def rollback(docker, args):
     restore(docker, args)
@@ -638,19 +810,23 @@ def main():
     parser.add_argument('--deployment-root', help='Existing source or verified offline release root')
     parser.add_argument('--pdf', action='store_true', help='Include the optional browser-enabled PDF Worker overlay')
     parser.add_argument('--production', action='store_true', help='Include HTTPS gateway and production Keycloak overlay; requires external TLS files')
+    parser.add_argument('--external-s3', action='store_true', help="Use the customer's S3-compatible storage (compose.external-s3.yaml) instead of the built-in MinIO")
+    parser.add_argument('--banking', action='store_true', help='Include the banking extension (compose.banking.yaml: the core-banking image); always on for mock deployments')
     parser.add_argument('--egress', action='store_true', help='Explicitly attach execution workers to outbound bridge; requires administrator firewall rules')
     parser.add_argument('--recovery', action='store_true', help='Force Core and Workers to reject external writes during restored/upgrade acceptance')
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('config-check', help='Validate selected environment and Compose configuration without starting services')
     export = sub.add_parser('images-export'); export.add_argument('--output', required=True); export.add_argument('--inventory',required=True); export.add_argument('--qualification',required=True,help='Verified release-gate.json from the exact image qualification')
     candidate_export = sub.add_parser('images-export-candidate'); candidate_export.add_argument('--output',required=True); candidate_export.add_argument('--inventory',required=True)
+    for exporter in (export, candidate_export):
+        exporter.add_argument('--release-tag', help='Tag for the platform images in this bundle (default: <VERSION>-<source digest> or <VERSION>-candidate-<UTC time>)')
     verify = sub.add_parser('verify'); verify.add_argument('--bundle', required=True)
     load = sub.add_parser('images-import'); load.add_argument('--bundle', required=True); load.add_argument('--candidate',action='store_true',help='Explicitly load an unqualified candidate only for isolated deferred installation exercises')
     save = sub.add_parser('backup'); save.add_argument('--output', required=True)
     recover = sub.add_parser('restore'); recover.add_argument('--bundle', required=True); recover.add_argument('--confirm-backup', required=True)
     recover_check = sub.add_parser('recovery-check'); recover_check.add_argument('--bundle', required=True); recover_check.add_argument('--output',required=True)
     upgrade_parser = sub.add_parser('upgrade-check'); upgrade_parser.add_argument('--bundle', required=True); upgrade_parser.add_argument('--schema-compatibility-reviewed', action='store_true')
-    apply_upgrade = sub.add_parser('upgrade'); apply_upgrade.add_argument('--backup', required=True); apply_upgrade.add_argument('--release', required=True); apply_upgrade.add_argument('--output', required=True); apply_upgrade.add_argument('--confirm-release', required=True); apply_upgrade.add_argument('--schema-compatibility-reviewed', action='store_true')
+    apply_upgrade = sub.add_parser('upgrade'); apply_upgrade.add_argument('--backup', required=True); apply_upgrade.add_argument('--release', required=True); apply_upgrade.add_argument('--output', required=True); apply_upgrade.add_argument('--confirm-release', required=True); apply_upgrade.add_argument('--schema-compatibility-reviewed', action='store_true'); apply_upgrade.add_argument('--drill', action='store_true', help='Drill deployments only: accept a candidate bundle; the checkpoint is marked DRILL_NOT_A_RELEASE')
     revert = sub.add_parser('rollback'); revert.add_argument('--bundle', required=True); revert.add_argument('--confirm-backup', required=True); revert.add_argument('--start-restored', action='store_true')
     args = parser.parse_args()
     if args.command == 'verify':

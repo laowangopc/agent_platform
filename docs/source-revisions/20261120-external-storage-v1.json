@@ -1,0 +1,175 @@
+{
+  "revisionId": "20261120-external-storage-v1",
+  "recordedAt": "2026-11-20T01:09:33.906554+00:00",
+  "baseCommit": "7cf8edf640111f99832238edaab58a30ca635580",
+  "scope": "User decisions 1A, 2B, 3A, 4A of 2026-11-19: legal review package and MinIO corresponding source, SLO record, external S3 storage, protocol errors (405/415/404), WrenAI spike. Source, tooling and docs only; no production server touched; no model called.",
+  "defectsFoundByRunning": [
+    "upgrade required a release's site overlays to equal the deployment's, so a release exported without compose.external-s3.yaml could not upgrade an external-storage deployment"
+  ],
+  "actuallyRun": [
+    "Core 371 tests (3 new) pass",
+    "ops tests 300 pass",
+    "uapctl drill --external-s3 on an empty Docker daemon with pulls blocked, against a TLS customer S3 with a private CA: 7/7 PASS (second run, after the fix; first run 5/7 with the defect and a sandbox disk-space refusal)",
+    "rights review draft (13 assets, all pending) keeps the platform gate distributionRights BLOCKED",
+    "objectstore source target exported 243 module archives, about 237 MiB",
+    "WrenAI spike 19/19 checks (TEST_ONLY data, hand-written SQL, no model)"
+  ],
+  "notRun": [
+    "Docker secrets (deferred to the next round with the Worker PostgreSQL change)",
+    "Upgrade to a different version",
+    "Real MySQL/Oracle execution for WrenAI",
+    "Model-generated SQL quality"
+  ],
+  "changes": [
+    {
+      "path": "docs/WrenAI受控问数试接-20261119.md",
+      "bytes": 5305,
+      "sha256": "3af3fa8aabdc348a10b8c641cc5ec0a83589bba63b5bdb887eba2315f212644e",
+      "operation": "add"
+    },
+    {
+      "path": "docs/法务审查材料-镜像与组件许可证-20261119.md",
+      "bytes": 5126,
+      "sha256": "716d170125b4e5a482e8cff6f8c49ada6965202edf597b72f9e13aa4fa88174e",
+      "operation": "add"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 25701,
+      "sha256": "eb624056478685b7008441db5b872ae6d7599529c43a26949d1b23912e554e63",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 16171,
+      "sha256": "b44d6e68e69a8b33cf151f5aeceea41d2c3e6b5783fc89483bff2ff5bd2119d0",
+      "operation": "modify"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/README.md",
+      "bytes": 741,
+      "sha256": "0187d1279a03afdfbab2e97048f1893d5bc2008d08ced1fcbcced02ca563f8fe",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/domain-package.json",
+      "bytes": 937,
+      "sha256": "5ebeb4b37232f093c19c625145645256fa47cfbf6f08f8733713316294f067f3",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/mdl.py",
+      "bytes": 2246,
+      "sha256": "d57bc8f3c8e7f148e5c983b85f373c7ec61dae7affaf0c6611d65d1c73b670ed",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/probe_rlac.py",
+      "bytes": 752,
+      "sha256": "9b3f4d910605bf99ef798f9b56be919f5385d155f6618c1e6f894cc88110a054",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/requirements.lock.txt",
+      "bytes": 119,
+      "sha256": "3c0064f1ada7c714208b503e9d512c58b6d54c0de1e6ed6ef133e05a1969f265",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/results-20261120.json",
+      "bytes": 6279,
+      "sha256": "a357b4fdeaaebaaf4da52170f5949c5d2ada32e2666666e3d61623600284fb8f",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/setup.sql",
+      "bytes": 1326,
+      "sha256": "110cf6f15a11117c1f73b1ae7ee83aea22d43125442d6b4f667514926bf412b3",
+      "operation": "add"
+    },
+    {
+      "path": "experiments/wrenai-spike-20261119/spike.py",
+      "bytes": 5642,
+      "sha256": "e6d8b5a825a50590ed39fadf1b6efea34bf58b1b9bd0fe60a37d269a0559645a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/Errors.java",
+      "bytes": 2833,
+      "sha256": "215bfa267881ed236b5a10e62657da7d1b03127d3660d89a902025f89400700f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/HttpErrorMappingTest.java",
+      "bytes": 2154,
+      "sha256": "8b8b8b374f509b229190f02fd58a10a6c0f5e6cd6723473e3d256e55b8df6b69",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 4170,
+      "sha256": "75f1cc354243e20df3064af8768f7d82f3528647417232d0201484ce6c76bfac",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.objectstore",
+      "bytes": 6679,
+      "sha256": "fedb998aa332ee36ab21b5fb690d5a99fca8843374db83d4b350135636e75ab8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 37342,
+      "sha256": "f193645854ae56a98ffdb1a88cf2e5ae16486bdbf94f22c8f66f81743c556f5f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.external-s3.yaml",
+      "bytes": 1213,
+      "sha256": "e371b78140e42d1c19751515285e8950dcc3905c2efb76e28122e4684393aa47",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 30131,
+      "sha256": "350980b8971b2d9d46e839b568301000f0b9eb495153c8c230c96d1573deb639",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 54714,
+      "sha256": "ed86f424243e64fee70cdf19758e3d62d26d5c162e4397e7ea504d14fd86d139",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/rights-review-template.py",
+      "bytes": 5815,
+      "sha256": "e233b8e05466e1b1ca0d5ba6212841d66ab96e1a8e4f4f01162f3cfd0be9bb30",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 15672,
+      "sha256": "6fdf238a3ba5fc324ad4926488dd21924bdf488a41d0b3f4aa7e26c657060b5b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_platform_release.py",
+      "bytes": 14051,
+      "sha256": "e0d233fa271edd5c7ec12d3cd46177a397eaec82d97a6267f3844a16b4c66881",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 5534,
+      "sha256": "98fffb2f3c59c3912a9b4fb7f080bfbd345ade0ab12e84800912fabfa12e4ee8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/knowledge.py",
+      "bytes": 15410,
+      "sha256": "88ca9ae1218e16f80deb59f7ccbb279ef5b99f315ee5913ef916b7fc5e66738c",
+      "operation": "modify"
+    }
+  ]
+}

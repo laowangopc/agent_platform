@@ -2,6 +2,10 @@
 set -eu
 umask 077
 export MC_CONFIG_DIR=/tmp/mc
+# Credentials come from Docker secret files; existing environment variables remain a local fallback.
+if [ -r /run/secrets/UAP_MINIO_PASSWORD ]; then MINIO_ROOT_PASSWORD="$(cat /run/secrets/UAP_MINIO_PASSWORD)"; fi
+if [ -r /run/secrets/UAP_S3_SECRET_KEY ]; then UAP_S3_SECRET_KEY="$(cat /run/secrets/UAP_S3_SECRET_KEY)"; fi
+: "${MINIO_ROOT_PASSWORD:?missing MinIO root password}" "${UAP_S3_SECRET_KEY:?missing application secret key}"
 attempt=0
 until mc alias set local "$UAP_S3_ENDPOINT" "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null 2>&1 && mc ready local >/dev/null 2>&1; do
   attempt=$((attempt + 1))

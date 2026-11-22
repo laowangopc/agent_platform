@@ -1,12 +1,12 @@
 """Assignment-bound DSH inference; vendor credentials never leave the platform vault."""
 from __future__ import annotations
-import asyncio, base64, hashlib, hmac, json, os, sqlite3, time, uuid
-from contextlib import closing
+import asyncio, base64, hashlib, hmac, json, os, time, uuid
 from pathlib import Path
 import httpx
 from fastapi import Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from .common import WorkerError
+from . import state_db
 from . import workbench_models as models
 
 def decode_grant(token):
@@ -26,11 +26,14 @@ async def core(path,body):
   if r.status_code!=200:raise WorkerError('ASSIGNMENT_INACTIVE','Current project authorization or activation is unavailable',409)
   return r.json()
 
+STORE=state_db.Store('collaboration-budget','collaboration-budget.sqlite3',
+ ['CREATE TABLE IF NOT EXISTS calls (run_id TEXT PRIMARY KEY, calls INTEGER NOT NULL)'],
+ ['CREATE TABLE IF NOT EXISTS calls (run_id TEXT PRIMARY KEY, calls INTEGER NOT NULL)'],['calls'],
+ sqlite_path=lambda:Path(os.environ['UAP_WORKER_DATA'])/'collaboration-budget.sqlite3')
+
 def reserve(grant):
- path=Path(os.environ['UAP_WORKER_DATA'])/'collaboration-budget.sqlite3';path.parent.mkdir(parents=True,exist_ok=True)
- with closing(sqlite3.connect(path,timeout=20)) as db,db:
-  db.execute('CREATE TABLE IF NOT EXISTS calls (run_id TEXT PRIMARY KEY, calls INTEGER NOT NULL)')
-  db.execute('BEGIN IMMEDIATE');db.execute('INSERT OR IGNORE INTO calls VALUES (?,0)',(grant['runId'],))
+ with state_db.transaction(STORE,lock=grant['runId']) as db:
+  db.execute('INSERT INTO calls (run_id,calls) VALUES (?,0) ON CONFLICT DO NOTHING',(grant['runId'],))
   if db.execute('UPDATE calls SET calls=calls+1 WHERE run_id=? AND calls<60',(grant['runId'],)).rowcount!=1:raise WorkerError('MODEL_BUDGET_EXCEEDED','This activation reached its fixed 60-call limit',429)
 
 def install(app):

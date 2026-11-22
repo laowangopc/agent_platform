@@ -37,7 +37,7 @@ def main():
             upload(ssh, transfer, Path(manifest['releaseArchive']), '/opt/yitong-uap/incoming/gap-r3.1-release.tar.gz', manifest['releaseSha256'])
             upload(ssh, transfer, Path(manifest['privateArchive']), '/opt/yitong-uap/incoming/gap-r3.1-private.tar.gz', manifest['privateSha256'])
         result['serviceActivationAttempted'] = True
-        installed = execute(ssh, (PROJECT/'server/upgrade-r3.1.sh').read_text(), timeout=240)
+        installed = execute(ssh, (PROJECT/'legacy/upgrade-r3.1.sh').read_text(), timeout=240)
         result['installer'] = installed
         result['status'] = 'STARTED_REQUIRES_HTTP_VERIFICATION' if installed['exitCode'] == 0 else 'UPGRADE_FAILED'
     except Exception as exc:

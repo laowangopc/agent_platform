@@ -199,7 +199,7 @@ value={'status':'ACTIVATED_PENDING_REAL_MODEL_VERIFICATION','stage':stage,'units
 def client():
  import importlib.util
  spec=importlib.util.spec_from_file_location('bank_bff_client',PROJECT/'resources/bank-external-api-20261112/client.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
- return module.AgentClient('https://124.221.210.78:9443/api/open/v1',Path('D:/CodexRuntime/yitong-universal-agent-platform/private/external-bank-api-side-20261112/business-token.txt'),PROJECT/'server/certs/124.221.210.78-product-ca.pem')
+ return module.AgentClient('https://124.221.210.78:9443/api/open/v1',Path('D:/CodexRuntime/yitong-universal-agent-platform/private/external-bank-api-side-20261112/business-token.txt'),PROJECT/'legacy/certs/124.221.210.78-product-ca.pem')
 
 def verify_start():
  assert (WORK/'ACTIVATION.json').exists()

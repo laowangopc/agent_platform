@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "runtimeId": "deepseek-harness@0.2.2-alpha.3/uap-v1",
+  "node": "24.11.1",
+  "harness": {
+    "adapter": "dsh-0.2",
+    "protocol": "uap-harness-protocol/v1",
+    "packages": {
+      "@deepseek-ai/dsh-sdk-minimal": "0.2.2-alpha.3",
+      "@deepseek-ai/dsh-experimental-agent-team-profile": "0.2.2-alpha.3",
+      "@deepseek-ai/dsh-llm-pi-ai": "0.2.2-alpha.3",
+      "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.2-alpha.3",
+      "@deepseek-ai/dsh-subagent-fork-in-process": "0.2.2-alpha.3",
+      "tsx": "4.20.6",
+      "zod": "4.4.3"
+    },
+    "referenceSource": {
+      "repo": "deepseek-ai/deepseek-harness",
+      "commit": "8bd073392eef6f54e921a093b95076248eb08cbb"
+    }
+  },
+  "superagent": {
+    "adapter": "superagent-8c32a9d",
+    "protocol": "uap-coordination-protocol/v1",
+    "repo": "deepseek-ai/dsh-superagent-prototype",
+    "commit": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4"
+  }
+}

@@ -12,15 +12,14 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, Inexact, ROUND_HALF_EVEN, ROUND_HALF_UP, localcontext
 import json
 import re
-import sqlite3
 import time
 import uuid
-from contextlib import contextmanager
 from typing import Awaitable, Callable
 
 from . import capabilities
 from .authorization import reauthorize
-from .common import WorkerError, canonical, digest, state_path
+from .common import WorkerError, canonical, digest
+from . import state_db
 from .schemas import check_schema, validate_value
 from .storage_crypto import StorageCipher
 
@@ -386,27 +385,29 @@ def reference_lineage(ref: dict, step_lineage: dict, input_lineage: dict | None 
     return result
 
 
-@contextmanager
-def journal():
-    with sqlite3.connect(state_path('skill-plans.sqlite3'), timeout=20) as db:
-        db.row_factory = sqlite3.Row
-        db.execute('PRAGMA journal_mode=WAL')
-        db.execute('PRAGMA busy_timeout=20000')
-        db.executescript('''
-        CREATE TABLE IF NOT EXISTS skill_invocations (
-          id TEXT PRIMARY KEY, binding TEXT NOT NULL, owner TEXT, lease_until REAL NOT NULL DEFAULT 0,
-          attempts INTEGER NOT NULL DEFAULT 0, tool_attempts INTEGER NOT NULL DEFAULT 0,
-          active_seconds REAL NOT NULL DEFAULT 0);
-        CREATE TABLE IF NOT EXISTS skill_steps (
-          invocation_id TEXT NOT NULL, step_id TEXT NOT NULL, input_digest TEXT NOT NULL,
-          output_digest TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(invocation_id,step_id));
-        CREATE TABLE IF NOT EXISTS skill_usage (
-          scope_id TEXT PRIMARY KEY, tool_attempts INTEGER NOT NULL DEFAULT 0,
-          active_seconds REAL NOT NULL DEFAULT 0);
-        CREATE TABLE IF NOT EXISTS skill_invocation_bindings (
-          invocation_scope TEXT PRIMARY KEY, binding TEXT NOT NULL);
-        ''')
-        yield db
+_SQLITE = [
+    'PRAGMA journal_mode=WAL',
+    """CREATE TABLE IF NOT EXISTS skill_invocations (
+      id TEXT PRIMARY KEY, binding TEXT NOT NULL, owner TEXT, lease_until REAL NOT NULL DEFAULT 0,
+      attempts INTEGER NOT NULL DEFAULT 0, tool_attempts INTEGER NOT NULL DEFAULT 0,
+      active_seconds REAL NOT NULL DEFAULT 0)""",
+    """CREATE TABLE IF NOT EXISTS skill_steps (
+      invocation_id TEXT NOT NULL, step_id TEXT NOT NULL, input_digest TEXT NOT NULL,
+      output_digest TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(invocation_id,step_id))""",
+    """CREATE TABLE IF NOT EXISTS skill_usage (
+      scope_id TEXT PRIMARY KEY, tool_attempts INTEGER NOT NULL DEFAULT 0,
+      active_seconds REAL NOT NULL DEFAULT 0)""",
+    """CREATE TABLE IF NOT EXISTS skill_invocation_bindings (
+      invocation_scope TEXT PRIMARY KEY, binding TEXT NOT NULL)""",
+]
+_POSTGRES = [statement.replace('REAL', 'DOUBLE PRECISION').replace('INTEGER', 'BIGINT') for statement in _SQLITE[1:]]
+STORE = state_db.Store('skill-plans', 'skill-plans.sqlite3', _SQLITE, _POSTGRES,
+                       ['skill_invocations', 'skill_steps', 'skill_usage', 'skill_invocation_bindings'])
+
+
+def journal(lock: str | None = None):
+    """One Skill journal transaction; `lock` serializes writers of that key (see uap_worker.state_db)."""
+    return state_db.transaction(STORE, lock=lock)
 
 
 def seal(value: object) -> str:
@@ -483,19 +484,20 @@ async def run_plan(skill: dict, arguments: dict, body: dict, invocation_id: str,
                                'runId': context['runId'], 'workflowInvocationId': context.get('workflowInvocationId'),
                                'invocation': invocation_id})
     owner = uuid.uuid4().hex
-    with journal() as db:
-        db.execute('INSERT OR IGNORE INTO skill_invocation_bindings(invocation_scope,binding) VALUES (?,?)',
+    with journal(lock=key) as db:
+        db.execute('INSERT INTO skill_invocation_bindings(invocation_scope,binding) VALUES (?,?) ON CONFLICT DO NOTHING',
                    (invocation_scope, bound))
         original = db.execute('SELECT binding FROM skill_invocation_bindings WHERE invocation_scope=?',
                               (invocation_scope,)).fetchone()
         if original['binding'] != bound:
             fail('SKILL_BINDING_CHANGED', 'Skill resume identity, definition, snapshot or inputs changed', 409)
-        db.execute('INSERT OR IGNORE INTO skill_usage(scope_id) VALUES (?)', (scope,))
-        db.execute('INSERT OR IGNORE INTO skill_invocations(id,binding) VALUES (?,?)', (key, bound))
+        db.execute('INSERT INTO skill_usage(scope_id) VALUES (?) ON CONFLICT DO NOTHING', (scope,))
+        db.execute('INSERT INTO skill_invocations(id,binding) VALUES (?,?) ON CONFLICT DO NOTHING', (key, bound))
         row = db.execute('SELECT * FROM skill_invocations WHERE id=?', (key,)).fetchone()
         if row['binding'] != bound: fail('SKILL_BINDING_CHANGED', 'Skill resume identity, definition, snapshot or inputs changed', 409)
+        now = db.now()
         if db.execute('UPDATE skill_invocations SET owner=?,lease_until=? WHERE id=? AND (owner IS NULL OR lease_until<=?)',
-                      (owner, time.time() + 240, key, time.time())).rowcount != 1:
+                      (owner, now + 240, key, now)).rowcount != 1:
             fail('SKILL_BUSY', 'The same Skill invocation is already running', 409)
     outputs, step_evidence, outcomes, step_lineage, tool_calls = {}, [], [], {}, []
     index = {x['id']: x for x in plan['steps']}
@@ -517,11 +519,12 @@ async def run_plan(skill: dict, arguments: dict, body: dict, invocation_id: str,
         await reauthorize(context)
         with journal() as db:
             row = db.execute('SELECT * FROM skill_invocations WHERE id=?', (key,)).fetchone()
-            if row['owner'] != owner or row['lease_until'] <= time.time(): fail('SKILL_LEASE_LOST', 'Skill invocation ownership expired', 409)
+            now = db.now()
+            if row['owner'] != owner or row['lease_until'] <= now: fail('SKILL_LEASE_LOST', 'Skill invocation ownership expired', 409)
             elapsed = db.execute('SELECT active_seconds FROM skill_usage WHERE scope_id=?', (scope,)).fetchone()['active_seconds']
             if elapsed + time.monotonic() - clock['chargedAt'] >= timeout_seconds:
                 fail('AGENT_TIME_BUDGET', 'Persisted Skill active-time budget exhausted', 504)
-            if db.execute('UPDATE skill_invocations SET lease_until=? WHERE id=? AND owner=?', (time.time() + 240, key, owner)).rowcount != 1:
+            if db.execute('UPDATE skill_invocations SET lease_until=? WHERE id=? AND owner=?', (now + 240, key, owner)).rowcount != 1:
                 fail('SKILL_LEASE_LOST', 'Skill invocation ownership changed during a boundary', 409)
     try:
         while current:
@@ -557,8 +560,7 @@ async def run_plan(skill: dict, arguments: dict, body: dict, invocation_id: str,
                 if kind == 'tool':
                     config = await capabilities.resolve(step['toolId'], context)
                     if config.get('effect') != 'read': fail('SKILL_WRITE_DENIED', 'Skill plans may invoke only read capabilities', 403)
-                    with journal() as db:
-                        db.execute('BEGIN IMMEDIATE')
+                    with journal(lock='usage:' + scope) as db:
                         row = db.execute('SELECT tool_attempts FROM skill_invocations WHERE id=?', (key,)).fetchone()
                         total = db.execute('SELECT tool_attempts,active_seconds FROM skill_usage WHERE scope_id=?', (scope,)).fetchone()
                         if total['tool_attempts'] >= max_tools: fail('AGENT_TOOL_BUDGET', 'Persisted Skill tool attempt budget exhausted')
@@ -632,11 +634,11 @@ async def run_plan(skill: dict, arguments: dict, body: dict, invocation_id: str,
                 if nested_execution is not None: payload['skillExecution'] = nested_execution
                 if conversion_records: payload['conversions'] = conversion_records
                 await check_boundary()
-                with journal() as db:
-                    db.execute('BEGIN IMMEDIATE')
-                    if db.execute('SELECT 1 FROM skill_invocations WHERE id=? AND owner=? AND lease_until>?', (key, owner, time.time())).fetchone() is None:
+                with journal(lock=key) as db:
+                    if db.execute('SELECT 1 FROM skill_invocations WHERE id=? AND owner=? AND lease_until>?', (key, owner, db.now())).fetchone() is None:
                         fail('SKILL_LEASE_LOST', 'Skill ownership changed before result checkpoint', 409)
-                    db.execute('INSERT INTO skill_steps VALUES (?,?,?,?,?)', (key, current, read_binding, digest(output), seal(payload)))
+                    db.execute('INSERT INTO skill_steps(invocation_id,step_id,input_digest,output_digest,payload) VALUES (?,?,?,?,?)',
+                               (key, current, read_binding, digest(output), seal(payload)))
                     charge_time(db)
             outputs[current] = payload['output']; step_lineage[current] = payload.get('lineage', {})
             outcomes.extend(payload['toolResults'])

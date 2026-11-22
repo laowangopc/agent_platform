@@ -1,0 +1,244 @@
+{
+  "revisionId": "20261122-banking-spi-v1",
+  "recordedAt": "2026-11-22T04:11:37.111570+00:00",
+  "baseCommit": "4573346d68bf286d39c2f0b9ca23e3794c87c6d0",
+  "scope": "Banking extension moved to its own package io.uap.banking behind a public extension SPI (io.uap.core.spi.ExtensionStore/ExtensionRuns, implemented by PlatformAccess) and registered by Spring Boot auto-configuration; kernel code no longer contains banking words: _bankClarification -> _endUserContext (legacy key still read, never accepted from clients; Worker accepts both), END_USER_CONTEXT_* reason codes, neutral verificationKind. No production server touched; no model called.",
+  "actuallyRun": [
+    "Core 325 (incl. legacy-key compatibility and no-banking-words kernel checks) + core-banking 54 (incl. extension import allowlist)",
+    "Worker 509 on SQLite, 510 on PostgreSQL 16 (incl. endUserContext/bankClarification compatibility)",
+    "packaged Core: banking routes 404 with an empty extension directory, present with the extension jar (auto-configuration)",
+    "uap/core and uap/core-banking rebuilt; --banking drill 7/7 on an empty Docker daemon with pulls blocked; no secret values in evidence",
+    "ops tests 309; central_verify --profile full local 9/9"
+  ],
+  "notRun": [
+    "stored runs and change evidence keep their old values (_bankClarification, the old verificationKind); only new records use the neutral names",
+    "a run created by an old Core and executed by a new Worker (or the reverse) relies on the Worker reading both keys; it was unit-tested, not drilled across versions"
+  ],
+  "changes": [
+    {
+      "path": "docs/adr/0004-扩展点与内核边界.md",
+      "bytes": 3587,
+      "sha256": "433dc05674f5ce3a8b03ca921415dd8ff882c080627ef81eecf92fe47726ec8f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 41033,
+      "sha256": "84272175f39c6c266f1c73261673430a8fbeeccaff4e93d55e862aeca85b7628",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankBusinessSubject.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankBusinessSubject.java",
+      "bytes": 3489,
+      "sha256": "9aafa58d762ae34dfaa866c90ac8d90c6683d3704abe2772f0d1c952ea49d74b",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankCustomerScope.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankCustomerScope.java",
+      "bytes": 2699,
+      "sha256": "88fdd0b2e6f0300760f0aab816623d0dab59efa45fa916d485f487aa4d5819e3",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankQuestionIdentity.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankQuestionIdentity.java",
+      "bytes": 2953,
+      "sha256": "14681d79ff1ea74c7d9e4004275548880506a0bc5bae7320cf9ca53ac7216c93",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankingAgentAdapter.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankingAgentAdapter.java",
+      "bytes": 13227,
+      "sha256": "b1fdde97f157638688305e757f99286baeaba90dc2f169bed51226b815a592df",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankingAutoConfiguration.java",
+      "bytes": 475,
+      "sha256": "4444b90418ed98e3a1e73544498daf5196e699b333c5f40ebe425edf75ba605d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankingController.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankingController.java",
+      "bytes": 1156,
+      "sha256": "81bdb0e2678b3a1ee905cf44be607e646e72e1f386d14087f553d00cd110ac30",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankingService.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/BankingService.java",
+      "bytes": 11728,
+      "sha256": "82fd7926b0a1929316bc6baab29c801b0b99b120f4bab5edd62644e270e30c5d",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/ExternalBankingController.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/ExternalBankingController.java",
+      "bytes": 1456,
+      "sha256": "5147efad7e7efe021cb4f5b22ff71490a41aa5d409622df0000faedd6a524586",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/ExternalBankingService.java",
+      "from": "platform/core-banking/src/main/java/io/uap/core/ExternalBankingService.java",
+      "bytes": 9569,
+      "sha256": "5f2e693768ba75fd6c7d29f453f53cd4d1afb7a2fe0a4ac835d92324b5b7e5af",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+      "bytes": 40,
+      "sha256": "f7c1023fc423f9057907019f7c0df27f5f263844e5e60ed44b81fcd1f74779c9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/AgentInvocationTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/AgentInvocationTest.java",
+      "bytes": 14637,
+      "sha256": "8c74d61e697f024557b585eb321fca7ac7a7d94a4bb39cf10230d72373fdcac1",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/BankCustomerScopeTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/BankCustomerScopeTest.java",
+      "bytes": 3712,
+      "sha256": "b9aad80fd02eac73c8ca94fc9d2832e0a07502aac64314f8b7787912aca5e045",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/BankQuestionIdentityTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+      "bytes": 2580,
+      "sha256": "aab9d2a4ecfe62713030075518b33da5d9292ab7440e62445cc343531c3b1324",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/BankingServiceTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/BankingServiceTest.java",
+      "bytes": 4715,
+      "sha256": "9ff6c3b18d044213a6e6a9f08913e860f14ffedab66999d8cec3ea8e69cc4dff",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/BusinessAgentChatTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+      "bytes": 11260,
+      "sha256": "187f19f8af8e1d37a06878146c86522094d5d7e8e9678cbeacec1e76f98b1a84",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/ExtensionBoundaryTest.java",
+      "bytes": 1966,
+      "sha256": "46aed6909ec826f8cf0dcce2112c3c46554df64d267d4494387518321a3a3117",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/ExternalBankingTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "bytes": 8846,
+      "sha256": "916c4258c8e4b608fc5050624f1557b4268a7b8718082b7b7050e005627e7d92",
+      "operation": "move"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationService.java",
+      "bytes": 25008,
+      "sha256": "b0a9823b5227200e138e12eaf7300e5eda2012cbbdd651b65bd8d12111f47fba",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+      "bytes": 1770,
+      "sha256": "85fa74b091a8d0b4df4031a5041a0aecdddb43d70bc084ea9ad0097ed64c0f8b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessApplicationService.java",
+      "bytes": 29686,
+      "sha256": "5a06ece9bb0e020cb62bea1bc62a80658abc59fe1caecc51efda3e0d889a8ea5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/CustomerChangeService.java",
+      "bytes": 54840,
+      "sha256": "66f748ea11bd30930f06ba6694e9b9e67829af717a6ae8d46c2c4807c51bf1b5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 14624,
+      "sha256": "d42524c061cbe229dea6de6669e946173d019254b3d4c756befc1d05366561c5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/HarnessAgentAdapter.java",
+      "bytes": 5582,
+      "sha256": "74817c941e8dc947560ce06fdedb849c9b02dc818517d95762859abb6bb558cf",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformAccess.java",
+      "bytes": 2920,
+      "sha256": "e0b2c15561cf7471b90fe944318692287aa82b229eeb1dbfa67904af6950a567",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 55882,
+      "sha256": "dfc5d8274322e0afd1c2d7b0dfe02d5b8dfac1bd6821a8db551332f953f1d0f3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/spi/ExtensionRuns.java",
+      "bytes": 948,
+      "sha256": "fd8e8935e5a5403b96f11115fa7f6623e7e055ca89d148e8d6a7bd849ed65593",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/spi/ExtensionStore.java",
+      "bytes": 2408,
+      "sha256": "1600199a9eabbf7d6fd6cce6dfbb0169fc494b5f0b023e48a04164a5d22e7f63",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/CoreExtensionsIntegrationTest.java",
+      "bytes": 47156,
+      "sha256": "c3c1f2ac9bd30b34260994c066b480a8e2cbd7694a6bb2029024278817aeb6b2",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/KernelBoundaryTest.java",
+      "bytes": 3301,
+      "sha256": "b2e930ce9f44cdb140a55828aa47a5dddf218fb375325252cd614da06371f0e4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/RunSourceBindingTest.java",
+      "from": "platform/core-banking/src/test/java/io/uap/core/BankSourceBindingTest.java",
+      "bytes": 5289,
+      "sha256": "94f50c841e0b91f49780ed215c44d91c88d40471124e29758e83c28091fa078e",
+      "operation": "move"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 25828,
+      "sha256": "d892f81c53ae57d7e4d415943f5a4f72fd4b64e312f125bcb2ffbbb6d051d33d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/test_dialogue_intent.py",
+      "bytes": 2574,
+      "sha256": "afbc926cbecac7e7b6878fb32c878aabb8fb49a640b8e17f59121b8ec2097792",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/dialogue_intent.py",
+      "bytes": 1488,
+      "sha256": "55d2997900ae902262f1c28d7e175963c88ddc7eb678fbc988693533c53229e9",
+      "operation": "modify"
+    }
+  ]
+}

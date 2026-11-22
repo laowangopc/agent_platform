@@ -4,7 +4,7 @@ import sys
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from server.workbench import install_workbench_routes, module_source
+from legacy.workbench import install_workbench_routes, module_source
 from integration_mvp.app import create_app
 
 

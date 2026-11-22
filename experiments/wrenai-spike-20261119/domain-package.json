@@ -1,0 +1,18 @@
+{
+  "id": "wren-spike-lending",
+  "version": "1.0.0",
+  "name": "TEST_ONLY 贷款余额（WrenAI 试接）",
+  "objectTypes": [
+    {"id": "Branch", "label": "支行", "table": "branches", "fields": [
+      {"name": "tenant_id", "type": "string", "required": true},
+      {"name": "branch_id", "type": "string", "required": true, "label": "支行编号"},
+      {"name": "name", "type": "string", "label": "支行名称"},
+      {"name": "region", "type": "string", "label": "区域"}]},
+    {"id": "Loan", "label": "贷款", "table": "loans", "primaryKey": "loan_id", "fields": [
+      {"name": "tenant_id", "type": "string", "required": true},
+      {"name": "loan_id", "type": "string", "required": true},
+      {"name": "branch_id", "type": "string", "refType": "Branch", "label": "所属支行"},
+      {"name": "quarter", "type": "string", "label": "季度"},
+      {"name": "balance", "type": "number", "label": "余额"}]}
+  ]
+}

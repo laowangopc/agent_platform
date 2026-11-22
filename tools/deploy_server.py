@@ -105,7 +105,7 @@ def main():
                 upload(ssh, sftp, source, REMOTE + '/incoming/' + name, manifest[key])
         receipt['artifactsVerified'] = True
         receipt['activationAttempted'] = True
-        result = execute(ssh, (PROJECT / 'server/install-offline.sh').read_text(encoding='utf-8'), 120)
+        result = execute(ssh, (PROJECT / 'legacy/install-offline.sh').read_text(encoding='utf-8'), 120)
         receipt['installer'] = result
         receipt['status'] = 'SERVICE_STARTED_VERIFY_API_NEXT' if result['exitCode'] == 0 else 'INSTALLER_FAILED'
     except Exception as exc:

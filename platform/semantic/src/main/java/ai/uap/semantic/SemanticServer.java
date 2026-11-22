@@ -170,8 +170,14 @@ public final class SemanticServer implements AutoCloseable {
         exchange.sendResponseHeaders(status, bytes.length);
         exchange.getResponseBody().write(bytes);
     }
+    /** A Docker secret file (/run/secrets/NAME) when present, otherwise the environment variable of the same name. */
+    static String secret(String name) throws IOException {
+        Path file = Path.of("/run/secrets", name);
+        if (Files.isReadable(file)) return Files.readString(file, StandardCharsets.UTF_8).replaceFirst("\\r?\\n$", "");
+        return System.getenv(name);
+    }
     public static void main(String[] args) throws Exception {
-        String token = System.getenv("UAP_SERVICE_TOKEN");
+        String token = secret("UAP_SERVICE_TOKEN");
         Path data = Path.of(System.getenv().getOrDefault("UAP_SEMANTIC_DATA", "D:/CodexRuntime/universal-agent-platform/data/semantic"));
         long timeout = Long.parseLong(System.getenv().getOrDefault("UAP_ENGINE_TIMEOUT_MS", "30000"));
         SemanticServer service = new SemanticServer(Integer.parseInt(System.getenv().getOrDefault("UAP_SEMANTIC_PORT", "8091")), data, token, timeout);

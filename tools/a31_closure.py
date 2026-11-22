@@ -406,7 +406,7 @@ def execute(kind, attempt=1):
     write(directory / 'ACCEPTANCE.json', result); print(json.dumps(result, ensure_ascii=False), flush=True)
 
 def seal():
-    delivery = PROJECT / 'server/交付/A31与财富推荐-20261112'; delivery.mkdir(parents=True, exist_ok=True)
+    delivery = PROJECT / 'legacy/交付/A31与财富推荐-20261112'; delivery.mkdir(parents=True, exist_ok=True)
     def put(source, relative):
         assert source.is_file() and not source.is_symlink()
         target = delivery / relative; target.parent.mkdir(parents=True, exist_ok=True)
@@ -419,7 +419,7 @@ def seal():
     assert '60 passed' in (WORK / 'targeted-regression.log').read_text('utf-8-sig')
     a31 = read(WORK / 'cloud-evidence/evidence-v2/A31-ACCEPTANCE.json'); assert a31['status'] == 'PASS_PLATFORM_SERVER_A31'
     protection = read(WORK / 'SERVICE-PROTECTION.json'); assert protection['status'] == 'PASS_PROTECTED_SCOPE'
-    put(PROJECT / 'server/A31与财富推荐-闭环交付-20261112.md', 'README.md')
+    put(PROJECT / 'legacy/A31与财富推荐-闭环交付-20261112.md', 'README.md')
     put(Path(__file__), 'implementation/a31_closure.py')
     for name in ['source-audit.json', 'bank-data-tools-1.2.1/sources/bank-data.openapi.json', 'bank-data-tools-1.2.1/operations.json', 'bank-data-tools-1.2.1/tool-definitions.json', 'bank-data-tools-1.2.1/manifest.json', 'runtime/model.json', 'runtime/package.json', 'runtime/manifest.json', 'runtime/skills/product-recommendation/SKILL.md', 'runtime/skills/product-recommendation/references/execution-contract.json', 'verification/a31_cloud.py', 'verification/a31_cloud_v2.py']:
         put(OUT / name, 'assets/' + name)

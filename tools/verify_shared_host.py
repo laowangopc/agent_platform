@@ -36,7 +36,7 @@ def main():
         result['checks'].append({'name':name,'passed':bool(condition)})
         if not condition: raise AssertionError(name)
     ssh=connect();before=audit(ssh)
-    context=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-ca.pem'))
+    context=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-ca.pem'))
     admin=(PRIVATE/'admin-token.txt').read_text().strip()
     known=[admin,(Path('D:/CodexRuntime/yitong-universal-agent-platform/private/model-api-key.txt')).read_text().strip()]
     try:

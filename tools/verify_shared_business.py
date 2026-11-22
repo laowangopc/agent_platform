@@ -14,7 +14,7 @@ def main():
         result['checks'].append({'name':name,'passed':bool(value)})
         if not value:raise AssertionError(name)
     ssh=connect();before=audit(ssh)
-    context=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-ca.pem'))
+    context=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-ca.pem'))
     try:
         with resolver(19443),httpx.Client(base_url='https://acceptance.yitong.test:9443',verify=context,trust_env=False,timeout=40) as bank:
             bank.post('/api/auth/login',json={'username':'admin','password':(PRIVATE/'bank-acceptance-admin-password.txt').read_text()}).raise_for_status()

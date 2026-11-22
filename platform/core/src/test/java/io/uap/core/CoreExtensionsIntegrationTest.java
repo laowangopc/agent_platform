@@ -444,7 +444,7 @@ class CoreExtensionsIntegrationTest {
         var pending = cancellableRun(false, "RUNNING"); String run = str(pending, "id");
         var interleaved = new RunService(p, remote, json, governance, authorization) {
             boolean interleave = true;
-            @Override Map<String, Object> row(Identity who, String id) {
+            @Override public Map<String, Object> row(Identity who, String id) {
                 var observed = super.row(who, id);
                 if (interleave) { interleave = false; p.db.update("UPDATE agent_runs SET status='COMPLETED',revision=revision+1,result_payload=? WHERE id=?", json.write(Map.of("result", Map.of("summary", "Completed concurrently"))), id); }
                 return observed;

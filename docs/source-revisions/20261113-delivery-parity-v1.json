@@ -1,0 +1,181 @@
+{
+  "revisionId": "20261113-delivery-parity-v1",
+  "recordedAt": "2026-11-14T01:36:47.145907+00:00",
+  "baseCommit": "1c2651c953b7b18fc0069bc7ef7f7f52c744d9e6",
+  "scope": "Refactor phase 2a: the Docker Compose delivery package builds and runs the current system. Source, tooling and docs only; no production server touched.",
+  "defectsFoundByRunning": [
+    "Studio (unprivileged nginx) crash-looped on root-owned tmpfs mounts",
+    "No host port was published: every service was attached only to an internal network",
+    "Users created after the realm import had no tenant_id claim (Keycloak 24+ drops attributes the user profile does not declare)",
+    "restore started loading the database during the PostgreSQL image initialization phase (readiness check passed on the temporary socket server)"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 3096,
+      "sha256": "b8c44cb8aeef9505568f7c4e6ecf790ed09df0f7643d258e9c436f2cb7211f2f",
+      "operation": "add"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 10009,
+      "sha256": "4f7dd6da7a426e1488ae10ae6645cf7f014cbc53c6796f52f9997dcc1c83bd97",
+      "operation": "add"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 9138,
+      "sha256": "4b8ce4a099de706a2bd3859adbcbd6c2065ced60d0543d07c458add1eebbb8fa",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 3788,
+      "sha256": "75eb9a548c35692b552dbebd1fea9a52040304642d2eb54d2b89fd73f286bad5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.banking-mock",
+      "bytes": 1175,
+      "sha256": "7a50ed2375cc3fe456af7645344060270b5e23fe206388e9971315ec41818ebe",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.core",
+      "bytes": 1167,
+      "sha256": "9ccd64b5f1451aa926d123e64b1931ab9e0079175dd7390d58b3b6e28f74ac1e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.dsh",
+      "bytes": 2096,
+      "sha256": "6b4617633c64ef125a9046465b4c3be1ad33359dec319fd5933bb1f2380ffdd0",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.dsh.dockerignore",
+      "bytes": 84,
+      "sha256": "009722bde000932218875ae50a6ea7b83b7bfdece70ba249788a088e85fc0f00",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.semantic",
+      "bytes": 1336,
+      "sha256": "2761c38e95a2a22aeb00e9806f06828c199acf984d49f3e4ad96c34b8d2b8e7b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.studio",
+      "bytes": 1776,
+      "sha256": "87f6aae9585a46bf3d3ee37154ab2ef4403cd233126770871d06c99586cd7b3d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.worker",
+      "bytes": 3207,
+      "sha256": "fea951ac6be0bbc74bbbc8e746371edc7352f6dcc5c4cd864e95778b741764f9",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.worker.pdf",
+      "bytes": 3502,
+      "sha256": "43297e6dc6f79ba77b8278ef3d9389c2f60f26b4a423d6c6327b1ad10936d0ed",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 32208,
+      "sha256": "7f8b772448bb2118a6f3e51c03c55f53dc689f384def93fa4c5b0331da5c5d10",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.mock.yaml",
+      "bytes": 1434,
+      "sha256": "798eaca2c1215e8dab43da40323f63b021c78fc76c632a5530720bb25ca6c79b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.production.yaml",
+      "bytes": 2573,
+      "sha256": "f9dad95b6a230a8758a7d107bd8efca05f972b76f5122e146d93ee8f9a08be33",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 23664,
+      "sha256": "0bb24d029e263180d1b6c36a853bee03fa6ef96563ea8cdf11dc3e1243ccb1ae",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/fetch-superagent.mjs",
+      "bytes": 2012,
+      "sha256": "06521d6a1daccad481c0614958245213bfac5c6b6df66578b794c9095f851eeb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/keycloak/uap-realm.json",
+      "bytes": 3912,
+      "sha256": "7ad544540be2b72982db801888a211495dc6ec25f6049eb18ebd51a5fe38845c",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/no-build-ca.pem",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/create-admin.py",
+      "bytes": 6987,
+      "sha256": "b53bcdcd18bcd7cf5787126fa181315b1174286a2886ca5688d9aea33f8b011c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 48700,
+      "sha256": "0f0c934b765d8976cc77c099e001afded35c00df46ca24f166fa351ab0a0c198",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 7222,
+      "sha256": "56804c22de0888c581bb88a5ff9bb64756986e51f1cc2927a4a292cdafb99006",
+      "operation": "add"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 4988,
+      "sha256": "846bd7d1b9ea9ab17bc62c90d66095517f542161045024f3473ab2c6bb321a8c",
+      "operation": "add"
+    }
+  ],
+  "verification": {
+    "sandbox": "Docker 29.9.2 started inside the session sandbox; base images from mirrors; builds used the optional extra build CA because sandbox egress is TLS-inspected",
+    "built": [
+      "uap/core",
+      "uap/semantic",
+      "uap/worker",
+      "uap/studio",
+      "uap/dsh-host"
+    ],
+    "freshInstall": "uapctl init/check/build/up: 13 services started; Core migrated V1-V29 on PostgreSQL in the stack",
+    "signIn": "uapctl create-admin, then real Authorization Code + PKCE sign-in; token carried tenant_id; /api/v1/agents, /api/v1/channels, channel registration and the legacy agent-chat facade answered as expected",
+    "backupRestore": "uapctl backup, restore into a new project, start with archived Compose files and the recovery overlay, recovery-check 10/10",
+    "tests": {
+      "scripts": "282 passed (11 new delivery guards)",
+      "core": "368 passed",
+      "worker": "745 passed, 1 skipped, 14 subtests"
+    },
+    "substitution": "MinIO: the pinned minio/minio and minio/mc images could not be pulled from Docker Hub or mirrors; Chainguard MinIO images were tagged locally under the pinned names for the sandbox run only. The pinned versions in the package are unchanged.",
+    "notRun": [
+      "production/egress/pdf overlays",
+      "mock data mode",
+      "upgrade-check/upgrade/rollback",
+      "offline-export/offline-import",
+      "real model calls and business applications",
+      "performance and multi-host",
+      ".github/workflows/delivery-build.yml (cannot run in this sandbox)"
+    ],
+    "modelCalls": 0
+  }
+}

@@ -34,7 +34,7 @@ def main():
     token = (private / 'api-business-token.txt').read_text(encoding='utf-8').strip()
     admin = (private / 'api-admin-token.txt').read_text(encoding='utf-8').strip()
     model_key = (private / 'model-api-key.txt').read_text(encoding='utf-8').strip()
-    context = ssl.create_default_context(cafile=str(PROJECT / 'server/certs/192.168.0.76-ca.pem'))
+    context = ssl.create_default_context(cafile=str(PROJECT / 'legacy/certs/192.168.0.76-ca.pem'))
     result = {'recordedAt': datetime.now(timezone.utc).isoformat(), 'status': 'FAIL',
               'scope': 'SERVER_HTTPS_API_WITH_SYNTHETIC_MODEL', 'realModelInvoked': False, 'checks': []}
 

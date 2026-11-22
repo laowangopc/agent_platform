@@ -8,7 +8,13 @@ from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse,StreamingResponse
 from .store import MVPError,_digest,_dump
 
-RUNTIME_ID='deepseek-harness@0.2.2-alpha.3/uap-v1'
+COLLABORATION=Path(__file__).resolve().parents[2]/'collaboration'
+# Pinned upstream versions and adapter choice have one source: collaboration/orchestration.lock.json.
+ORCHESTRATION_LOCK=COLLABORATION/'orchestration.lock.json'
+_LOCK=json.loads(ORCHESTRATION_LOCK.read_bytes())
+RUNTIME_ID=_LOCK['runtimeId']
+HARNESS_ADAPTER=_LOCK['harness']['adapter']
+HARNESS_PACKAGES=dict(_LOCK['harness']['packages'])
 
 class TaskHTTPServer(uvicorn.Server):
     # The parent Worker owns process signals. A task-local bridge must never
@@ -16,11 +22,13 @@ class TaskHTTPServer(uvicorn.Server):
     def capture_signals(self):return nullcontext()
 
 def runtime_binding():
-    folder=Path(__file__).resolve().parents[2]/'collaboration'
+    folder=COLLABORATION;sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
     return {'id':RUNTIME_ID,'version':'1','nativeSkillRegistry':True,'agentLoop':'@deepseek-ai/dsh-agent-loop',
-        'adapterSha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'runnerSha256':hashlib.sha256((folder/'capability-runner.mjs').read_bytes()).hexdigest(),
-        'skillToolAdapterSha256':hashlib.sha256((folder/'controlled-capabilities.mjs').read_bytes()).hexdigest(),
+        'adapterSha256':sha(Path(__file__)),
+        'runnerSha256':sha(folder/'capability-runner.mjs'),
+        'skillToolAdapterSha256':sha(folder/'controlled-capabilities.mjs'),
+        'orchestrationLockSha256':sha(ORCHESTRATION_LOCK),'harnessAdapter':HARNESS_ADAPTER,
+        'harnessAdapterSha256':sha(folder/'adapters'/HARNESS_ADAPTER/'index.mjs'),'orchestrationModuleSha256':sha(folder/'orchestration.mjs'),
         'providerCredentialsExposed':False,'implicitFallback':False,'budget':{'modelCalls':6,'toolCalls':12,'contentRepairRounds':1}}
 
 def tool_definition(ident,name,description,schema):
@@ -83,7 +91,7 @@ class HarnessExecutor:
 
         def reserve_budget(kind):
             key='harness-budget:'+run['runId'];maximum=actual['budget']['modelCalls' if kind=='model' else 'toolCalls']
-            with self.store._lock:
+            with self.store._transaction():  # one transaction (tenant-locked on PostgreSQL): no lost increments
                 value=self.store.protocol_get('workspace_policy',key,run['owner']) or {'model':0,'tool':0}
                 if value[kind]>=maximum:raise MVPError('HARNESS_TOTAL_BUDGET','本主运行累计模型或工具次数已达到固定上限',429)
                 value[kind]+=1;self.store.protocol_put('workspace_policy',key,run['owner'],value)

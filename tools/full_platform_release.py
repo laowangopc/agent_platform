@@ -21,13 +21,13 @@ def stage():
     rows=[]
     with tarfile.open(output,'w:gz') as archive:
         for root in ('platform','server','tools'):
-            for folder,dirs,files in os.walk(PROJECT/root,followlinks=False):
+            for folder,dirs,files in os.walk(PROJECT/('legacy' if root=='server' else root),followlinks=False):
                 dirs[:]=sorted(d for d in dirs if d not in {'.git','node_modules','target','dist','__pycache__','.pytest_cache','.venv'})
                 for name in sorted(files):
                     p=pathlib.Path(folder)/name
                     if p.suffix in {'.pyc','.log'}:continue
                     if p.is_symlink() or getattr(p.lstat(),'st_file_attributes',0)&0x400:raise RuntimeError('Linked source input')
-                    rel=p.relative_to(PROJECT).as_posix();raw=p.read_bytes()
+                    rel=p.relative_to(PROJECT).as_posix();rel='server/'+rel[7:] if rel.startswith('legacy/') else rel;raw=p.read_bytes()
                     info=tarfile.TarInfo(rel);info.size=len(raw);info.mode=0o644;info.mtime=int(p.stat().st_mtime);archive.addfile(info,io.BytesIO(raw))
                     rows.append(dict(path=rel,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
     manifest=dict(release=release,sha256=hashlib.sha256(output.read_bytes()).hexdigest(),files=rows,scope='Complete Core/Studio/Worker/Semantic plus controlled collaboration runtime')
@@ -53,10 +53,10 @@ def sync():
     hashes={r['path']:r['sha256'] for r in old['files']};rows=[];archive=WORK/'development-delta.tar.gz'
     with tarfile.open(archive,'w:gz') as out:
         for root in ('platform','server','tools'):
-            for folder,dirs,files in os.walk(PROJECT/root,followlinks=False):
+            for folder,dirs,files in os.walk(PROJECT/('legacy' if root=='server' else root),followlinks=False):
                 dirs[:]=sorted(d for d in dirs if d not in {'.git','node_modules','target','dist','__pycache__','.pytest_cache','.venv'})
                 for name in files:
-                    p=pathlib.Path(folder)/name;rel=p.relative_to(PROJECT).as_posix()
+                    p=pathlib.Path(folder)/name;rel=p.relative_to(PROJECT).as_posix();rel='server/'+rel[7:] if rel.startswith('legacy/') else rel
                     if p.suffix in {'.pyc','.log'}:continue
                     raw=p.read_bytes();digest=hashlib.sha256(raw).hexdigest()
                     if hashes.get(rel)==digest:continue

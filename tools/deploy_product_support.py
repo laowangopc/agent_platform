@@ -20,7 +20,7 @@ def prepare():
     if verification['status']!='PASS':raise ValueError('Product source manifest mismatch')
     release=stamp()+'-product-r1';folder=WORK/release;folder.mkdir()
     secret_dir=RUNTIME/'private/product-studio';secret_dir.mkdir(exist_ok=True)
-    original_ca=x509.load_pem_x509_certificate((PROJECT/'server/certs/124.221.210.78-ca.pem').read_bytes())
+    original_ca=x509.load_pem_x509_certificate((PROJECT/'legacy/certs/124.221.210.78-ca.pem').read_bytes())
     ca_key=serialization.load_pem_private_key((PRIVATE/'tls-ca-key.pem').read_bytes(),password=None)
     old_manifest=json.loads((RUNTIME/'shared-host-12422121078'/(RUNTIME/'shared-host-12422121078/current-release.txt').read_text().strip()/'DEPLOYMENT.json').read_text())
     old_archive=Path(old_manifest['privateArchive'])
@@ -46,7 +46,7 @@ def prepare():
             key_agreement=False,key_cert_sign=False,crl_sign=False,encipher_only=None,decipher_only=None),True)
         .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]),False).sign(ca_key,hashes.SHA256()))
     ca_raw=ca.public_bytes(serialization.Encoding.PEM)
-    ca_path=PROJECT/'server/certs/124.221.210.78-product-ca.pem'
+    ca_path=PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'
     existing_private=None
     if ca_path.exists():
         current=(WORK/'current-release.txt').read_text().strip()

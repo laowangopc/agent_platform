@@ -39,7 +39,7 @@ def test_server_tool_schemas_keep_nested_bounds_and_explicit_summary_selection()
 
 def test_literal_long_cells_increase_spreadsheet_row_height_without_dropping_text():
  import importlib.util
- path=Path(__file__).resolve().parents[4]/'server/resource_spreadsheet_layout.py';spec=importlib.util.spec_from_file_location('resource_spreadsheet_layout',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ path=Path(__file__).resolve().parents[4]/'legacy/resource_spreadsheet_layout.py';spec=importlib.util.spec_from_file_location('resource_spreadsheet_layout',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
  assert m.row_height(['A001'],[32])==26
  assert m.row_height(['=HYPERLINK("https://example.invalid","TEST_ONLY")'],[32])>=42
  assert m.row_height(['中文内容'*10],[32])>=58

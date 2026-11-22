@@ -39,8 +39,8 @@ def contracts():
         unknown.append({'runId':job['runId'],'status':value['status'],'modelCallCount':sum(n['stage']=='model' for n in value['nodes'])})
     save('CONTRACT-CHECKS.json',{'status':'PASS','checks':rows,'otherCallerRunHttp':404,'defaultWorkflow':'uap-web-demo@2','oldSuccessfulRunsPreserved':original,'unknownOriginalsUnchanged':unknown,'newModelCalls':0})
     code,schema=request('/openapi.json');assert code==200 and '/api/open/v1/design/capabilities/execute' in schema['paths']
-    save('openapi-design-v1.json',schema);(PROJECT/'server/openapi-design-v1.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    code,catalog=request('/assets');save('ASSET-CATALOG.json',catalog);(PROJECT/'server/DESIGN-ASSET-INVENTORY.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    save('openapi-design-v1.json',schema);(PROJECT/'legacy/openapi-design-v1.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    code,catalog=request('/assets');save('ASSET-CATALOG.json',catalog);(PROJECT/'legacy/DESIGN-ASSET-INVENTORY.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'status':'PASS','sameOriginalRequests':7,'changedRequestsRejected':7,'default':'uap-web-demo@2','unknownOriginals':len(unknown),'newModelCalls':0}))
 
 def checks():

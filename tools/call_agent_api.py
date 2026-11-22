@@ -10,7 +10,7 @@ from issue_token import local_tunnel_resolution
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url',default='https://124.221.210.78:9443')
-    parser.add_argument('--ca',type=Path,default=Path(__file__).resolve().parents[1]/'server/certs/124.221.210.78-ca.pem')
+    parser.add_argument('--ca',type=Path,default=Path(__file__).resolve().parents[1]/'legacy/certs/124.221.210.78-ca.pem')
     parser.add_argument('--token-file',type=Path,required=True)
     parser.add_argument('--local-tunnel-port',type=int,default=0)
     parser.add_argument('--agent',default='generic-self-test')

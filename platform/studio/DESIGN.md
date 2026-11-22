@@ -118,7 +118,7 @@
 
 运行预算只显示经过核验的缺省数值。整套Studio云端构建读取运行Worker的非秘密白名单，激活前再次比对；运行服务改变后须重新生成对应快照。原生执行配置区分执行器缺省与新建资源预设，已有值始终优先。
 
-实现与证据入口：server/表单默认值回显-20261108.md，以及 D:/CodexRuntime/yitong-universal-agent-platform/form-defaults-20261107/FINAL-HANDOFF.json。
+实现与证据入口：legacy/表单默认值回显-20261108.md，以及 D:/CodexRuntime/yitong-universal-agent-platform/form-defaults-20261107/FINAL-HANDOFF.json。
 
 ## 定义表单与配置值
 
@@ -128,7 +128,7 @@
 
 策略的未配置、空列表明确禁止、指定角色三种含义不可混用。基础区先呈现操作权限；填写限制和状态流转按需展开，长规则列表分页。模式切换继续位于编辑区统一位置；表达式文本域独占一行，示例只放在帮助中。
 
-本批依据：server/权限与检查专用表单-20261108.md；实际发布与测试以 D:/CodexRuntime/yitong-universal-agent-platform/policy-forms-20261108/FINAL-HANDOFF.json 为准。
+本批依据：legacy/权限与检查专用表单-20261108.md；实际发布与测试以 D:/CodexRuntime/yitong-universal-agent-platform/policy-forms-20261108/FINAL-HANDOFF.json 为准。
 
 ## 配置编辑器分型
 
@@ -136,7 +136,7 @@
 
 新增配置项的默认类型不再是文本，避免出现“编号后面跟着一个不知道用途的文本框”。未识别的历史键保持原样并提示核对；切换表单与源码不能删除、扩权、重排或改变 null、否、零等值。长内容独占一行，复杂对象按子结构展开。
 
-本轮完整覆盖清单与实际证据见 `server/全部配置编辑器分型-20261108.md` 和 `D:/CodexRuntime/yitong-universal-agent-platform/typed-editors-20261108/FINAL-HANDOFF.json`。
+本轮完整覆盖清单与实际证据见 `legacy/全部配置编辑器分型-20261108.md` 和 `D:/CodexRuntime/yitong-universal-agent-platform/typed-editors-20261108/FINAL-HANDOFF.json`。
 
 ## 验证依据
 
@@ -162,7 +162,7 @@
 
 不同工作层级允许有明确的尺寸差异，禁止各页面临时拼接新的主色、按钮高度、状态色或圆角。项目协作卡片也读取公共参数。DMN、流程画布、业务成果预览及第三方原件内容有各自的编辑或作品规范，不用工作台样式覆盖其业务内容。
 
-本轮真实验证范围、未执行项和部署回执见`server/全局组件一致性-20261108.md`及`D:/CodexRuntime/yitong-universal-agent-platform/component-consistency-20261108/FINAL-HANDOFF.json`；界面检查不代表模型或业务执行验收。
+本轮真实验证范围、未执行项和部署回执见`legacy/全局组件一致性-20261108.md`及`D:/CodexRuntime/yitong-universal-agent-platform/component-consistency-20261108/FINAL-HANDOFF.json`；界面检查不代表模型或业务执行验收。
 
 
 ## 图文操作手册

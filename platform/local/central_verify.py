@@ -34,7 +34,10 @@ SOURCE = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {'.git', 'target', 'node_modules', 'dist', '.venv', 'venv',
                  '__pycache__', '.pytest_cache', '.mypy_cache', '.playwright-cli',
                  'data', 'evidence', 'cache', 'output'}
-LOCAL_STEPS = ('contracts', 'core', 'semantic', 'worker', 'banking', 'scripts', 'studio', 'sdk')
+LOCAL_STEPS = ('contracts', 'core', 'core-banking', 'semantic', 'worker', 'banking', 'scripts', 'studio', 'sdk')
+# The platform release gate (release-gate.py --profile platform) requires exactly these steps; the banking
+# extension (core-banking Maven module, banking/ tests) and the TypeScript SDK check belong to the banking-mock profile.
+PROFILE_STEPS = {'full': LOCAL_STEPS, 'platform': ('contracts', 'core', 'semantic', 'worker', 'scripts', 'studio')}
 
 
 def utc():
@@ -143,6 +146,7 @@ def main(argv=None):
     parser.add_argument('--allow-dependency-downloads', action='store_true', help='Allow Maven repository access; never installs npm/Python packages or pulls images')
     parser.add_argument('--command', action='append', default=[], metavar='STEP=JSON_ARGV')
     parser.add_argument('--skip', action='append', choices=LOCAL_STEPS, default=[])
+    parser.add_argument('--profile', choices=sorted(PROFILE_STEPS), default='full', help='platform: only the steps the platform release gate requires')
     parser.add_argument('--live', action='store_true', help='Check currently running real services, then execute local/verify.py all')
     parser.add_argument('--start-services', action='store_true', help='With --live, explicitly start services using local/dev.py; no build/download')
     parser.add_argument('--state-file', default=os.getenv('UAP_VERIFY_STATE_FILE'))
@@ -150,6 +154,8 @@ def main(argv=None):
     parser.add_argument('--semantic-base', default=os.getenv('UAP_VERIFY_SEMANTIC_BASE', 'http://127.0.0.1:8091'))
     parser.add_argument('--worker-base', default=os.getenv('UAP_VERIFY_WORKER_BASE', 'http://127.0.0.1:8092'))
     args = parser.parse_args(argv)
+    if args.profile == 'platform' and args.live:
+        parser.error('--profile platform verifies local scope; deployment behaviour is evidenced by delivery-drill.py')
     if args.start_services and not args.live:
         parser.error('--start-services requires --live')
     if args.timeout <= 0:
@@ -185,6 +191,7 @@ def main(argv=None):
     steps = [
         ('contracts', [worker_python, str(root / 'contracts/verify_schemas.py')], root),
         ('core', maven(core_cache) + ['verify'], root / 'core'),
+        ('core-banking', maven(core_cache) + ['-pl', 'core-banking', '-am', 'verify'], root),
         ('semantic', maven(semantic_cache) + ['verify'], root / 'semantic'),
         ('worker', [worker_python, '-m', 'pytest', '-q', '--basetemp=' + str(output / 'pytest-temp'), '--junitxml=' + str(output / 'worker-junit.xml')], root / 'worker'),
         ('banking', [worker_python, '-m', 'pytest', '-q', 'banking/tests', '--basetemp=' + str(output / 'banking-pytest-temp'), '--junitxml=' + str(output / 'banking-junit.xml')], root),
@@ -192,7 +199,8 @@ def main(argv=None):
         ('studio', [executable(args.npm), 'run', 'build'], root / 'studio'),
         ('sdk', [node, tsc, '--noEmit', '--strict', '--target', 'ES2022', '--module', 'ESNext', '--lib', 'ES2022,DOM', str(root / 'worker/sdk/typescript/uap.ts')], root),
     ]
-    report = {'formatVersion': 1, 'classification': 'CENTRAL_VERIFICATION_REQUESTED_SCOPE',
+    steps = [step for step in steps if step[0] in PROFILE_STEPS[args.profile]]
+    report = {'formatVersion': 1, 'classification': 'CENTRAL_VERIFICATION_REQUESTED_SCOPE', 'profile': args.profile,
               'startedAt': utc(), 'sourceBefore': source_state(root), 'steps': [],
               'configuration': {'javaHome': env.get('JAVA_HOME'), 'coreMavenCache': str(core_cache), 'semanticMavenCache': str(semantic_cache),
                                 'mavenOffline': not args.allow_dependency_downloads,
@@ -232,7 +240,7 @@ def main(argv=None):
     counts = {status: sum(item['status'] == status for item in report['steps']) for status in ('PASS', 'FAIL', 'SKIP')}
     required_skips = any(item['status'] == 'SKIP' and (item['name'] != 'live' or args.live) for item in report['steps'])
     report['counts'] = counts
-    report['status'] = ('FAILED' if counts['FAIL'] else 'INCOMPLETE' if required_skips or report['sourceChangedDuringVerification'] else 'PASSED_REQUESTED_LOCAL_AND_LIVE_SCOPE' if args.live else 'LOCAL_PASSED_LIVE_NOT_RUN')
+    report['status'] = ('FAILED' if counts['FAIL'] else 'INCOMPLETE' if required_skips or report['sourceChangedDuringVerification'] else 'PASSED_REQUESTED_LOCAL_AND_LIVE_SCOPE' if args.live else 'PASSED_REQUESTED_LOCAL_SCOPE' if args.profile == 'platform' else 'LOCAL_PASSED_LIVE_NOT_RUN')
     report.update(endedAt=utc(), servicesLeftRunning=bool(args.start_services))
     write_summary(output, report)
     print(json.dumps({'status': report['status'], 'counts': counts, 'summary': str(output / 'summary.json')}, ensure_ascii=False))

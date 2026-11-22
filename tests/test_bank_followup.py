@@ -1,5 +1,5 @@
 import pytest
-from server.bank_followup import followup_fields, customer_question
+from legacy.bank_followup import followup_fields, customer_question
 
 
 def test_three_way_purchase_question_is_a_choice_not_yes_no_or_free_text():

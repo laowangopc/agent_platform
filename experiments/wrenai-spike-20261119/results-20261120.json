@@ -1,0 +1,187 @@
+{
+  "kind": "WRENAI_SPIKE",
+  "classification": "TEST_ONLY",
+  "modelCalled": false,
+  "versions": {
+    "wrenai": "0.18.0",
+    "wren-core-py": "0.8.2",
+    "python": "3.13.18"
+  },
+  "plannedSqlExample": "WITH loans AS (SELECT \"wren_src_loans\".branch_id AS branch_id, \"wren_src_loans\".balance AS balance FROM (SELECT loans.balance, loans.branch_id, loans.tenant_id FROM (SELECT loans.balance, loans.branch_id, loans.tenant_id FROM (SELECT __source.balance AS balance, __source.branch_id AS branch_id, __source.tenant_id AS tenant_id FROM \"public\".loans AS __source) AS loans) AS loans WHERE loans.tenant_id = 'tenant-a') AS \"wren_src_loans\") SELECT branch_id, SUM(balance) AS total FROM loans GROUP BY branch_id ORDER BY branch_id",
+  "checks": [
+    {
+      "check": "aggregate for tenant-a only",
+      "passed": true,
+      "actual": [
+        {
+          "branch_id": "b'b1'",
+          "total": "350.50"
+        },
+        {
+          "branch_id": "b'b2'",
+          "total": "120.00"
+        }
+      ],
+      "expected": [
+        {
+          "branch_id": "b'b1'",
+          "total": "350.50"
+        },
+        {
+          "branch_id": "b'b2'",
+          "total": "120.00"
+        }
+      ]
+    },
+    {
+      "check": "aggregate for tenant-b only",
+      "passed": true,
+      "actual": [
+        {
+          "branch_id": "b'b1'",
+          "total": "9999.00"
+        }
+      ],
+      "expected": [
+        {
+          "branch_id": "b'b1'",
+          "total": "9999.00"
+        }
+      ]
+    },
+    {
+      "check": "tenant property is mandatory",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] ModelAnalyzeRule caused by Error during planning: session property session_tenant is required for `platform_tenant` rule but not found in headers phase=SQL_PLANNING",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "tenant property injection is rejected by the engine",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] ModelAnalyzeRule caused by Error during planning: The session property session_tenant is required for `platform_tenant` rule but not valid: Error during planning: The session property 'tenant-a' OR 1 = 1 allow only literal val",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "join through the relationship keeps both sides tenant-scoped",
+      "passed": true,
+      "actual": [
+        {
+          "region": "b'east'",
+          "total": "350.50"
+        },
+        {
+          "region": "b'west'",
+          "total": "120.00"
+        }
+      ],
+      "expected": [
+        {
+          "region": "b'east'",
+          "total": "350.50"
+        },
+        {
+          "region": "b'west'",
+          "total": "120.00"
+        }
+      ]
+    },
+    {
+      "check": "row limit is applied",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "check": "unknown column is rejected",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [GENERIC_USER_ERROR] column \"interest_rate\" does not exist LINE 2: ...nant_id = 'tenant-a') AS \"wren_src_loans\") SELECT interest_r... ^ phase=SQL_EXECUTION",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "database column absent from the MDL is unreachable",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [GENERIC_USER_ERROR] column \"internal_score\" does not exist LINE 2: ...nant_id = 'tenant-a') AS \"wren_src_loans\") SELECT internal_s... ^ phase=SQL_EXECUTION",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "SELECT * returns only MDL columns",
+      "passed": true,
+      "actual": [
+        "tenant_id",
+        "loan_id",
+        "branch_id",
+        "quarter",
+        "balance"
+      ],
+      "expected": [
+        "tenant_id",
+        "loan_id",
+        "branch_id",
+        "quarter",
+        "balance"
+      ]
+    },
+    {
+      "check": "table outside the MDL is rejected",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [MODEL_NOT_FOUND] Table 'platform_secrets' is not defined in the MDL manifest. In strict mode, all table references must correspond to MDL models. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "schema-qualified physical table is rejected",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [MODEL_NOT_FOUND] Query only unqualified bound models. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "write statement rejected: DELETE",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] SQL is not supported by the read-only analytical query policy. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "write statement rejected: UPDATE",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] SQL is not supported by the read-only analytical query policy. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "write statement rejected: INSERT",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] SQL is not supported by the read-only analytical query policy. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "write statement rejected: DROP",
+      "passed": true,
+      "actual": "REJECTED: WrenError: [INVALID_SQL] SQL is not supported by the read-only analytical query policy. phase=SQL_POLICY_CHECK",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "read-only database role refuses writes even outside the engine",
+      "passed": true,
+      "actual": "REJECTED: CalledProcessError: Command '['/usr/lib/postgresql/16/bin/psql', '-h', '127.0.0.1', '-p', '55433', '-U', 'spike_reader', '-d', 'wren_spike', '-v', 'ON_ERROR_STOP=1', '-c', 'DELETE FROM loans']' returned non-zero exit status 1.",
+      "expected": "REJECTED"
+    },
+    {
+      "check": "planned SQL carries the tenant predicate",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "transpile to mysql without a connection",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "transpile to oracle without a connection",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

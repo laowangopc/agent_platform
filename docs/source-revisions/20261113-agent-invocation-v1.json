@@ -1,0 +1,202 @@
+{
+  "revisionId": "20261113-agent-invocation-v1",
+  "recordedAt": "2026-11-13T02:43:59.914017+00:00",
+  "baseCommit": "cd724526e1efecf5d60ea51bd06e1b9fe691193e",
+  "scope": "Refactor phase 1: channel-neutral /api/v1 agent invocation with typed tables, AgentAdapter and EndUserBinding extension points, kernel no longer depends on banking classes, legacy agent-chat facade, ADRs and refactor plan. Source and tests only; not deployed.",
+  "changes": [
+    {
+      "path": "docs/adr/0001-私有化交付形态.md",
+      "bytes": 1321,
+      "sha256": "3e17d5c893cfbb79e7e54827f919c089d0017ab20f3b716513206c102b592780",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/0002-单一运行栈.md",
+      "bytes": 1681,
+      "sha256": "66080385d67eb5f9b5e46603b352f08406997ce44ef0e84568f2f6e546d4d006",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/0003-渠道无关的智能体调用接口.md",
+      "bytes": 2536,
+      "sha256": "a3d8cb6b5a73ea182b10f169ada3910d7d5046389be1aa000614d9aa19572727",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/0004-扩展点与内核边界.md",
+      "bytes": 1834,
+      "sha256": "c1178d9e468432069e931d399404a1192f0a425059da64f5480ffeec122f2f8b",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/0005-外部编排组件随上游升级.md",
+      "bytes": 932,
+      "sha256": "4876f3a3def588deb2c88a35c0089353501791e4aed9dc2018ead2da4d2c83e0",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "bytes": 949,
+      "sha256": "fbcbaf82f7779298e8ff520db645dac7d0f664876372e276555cc6d61d507eb1",
+      "operation": "add"
+    },
+    {
+      "path": "docs/智能体统一调用接口与渠道迁移-20261113.md",
+      "bytes": 6674,
+      "sha256": "0a467657bdbd4f17228e6204e9b9777fbed3e8b9ba39f8b662f1cec367d40e1c",
+      "operation": "add"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 7021,
+      "sha256": "fba91c74aa55d20f802799a8b98702a6230e1bb9001997e0f6379085e70b309a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/db/migration/V29__copy_workbench_agent_chat.java",
+      "bytes": 5014,
+      "sha256": "36a172047152e81a8fbb2b0f3b83f4646a5415b2961f7de94e4a08cef21a9ba6",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentAdapter.java",
+      "bytes": 3160,
+      "sha256": "05dd14ec6f9031b08627f9da3a1ff543c90629559aef3de713a4b7c3e007c039",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentCaller.java",
+      "bytes": 1164,
+      "sha256": "a424505e0b60c802177c94ba8fe2d1f5aada6ce48667e12ead7604d0aed59ebf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentChannelService.java",
+      "bytes": 6961,
+      "sha256": "406204c1de7a97d14e9c9d5ec1b9b68c59254b32c2b4721a8775badbcf063e8f",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationController.java",
+      "bytes": 6047,
+      "sha256": "7d7f66ffad1bc8943caa0245c2d83dbb28be5f489bcfb9d31401b653a0d9694c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationService.java",
+      "bytes": 24904,
+      "sha256": "8fa0bf47dc6426a67f378809d081cb3c3eda80123b35f7cc4a9ccf24135fe12e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankBusinessSubject.java",
+      "bytes": 3338,
+      "sha256": "46ab796d58e3b6f9f1182d1cd62ce4f0d7b5a7e47c12dbbc57451258be8d46bc",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingAgentAdapter.java",
+      "bytes": 12902,
+      "sha256": "94d4f2d22ca9981f5461bc7646ac33a48b6bfb286ee93e01a90ad5c6b6c92b30",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BankingService.java",
+      "bytes": 11557,
+      "sha256": "c77ec91102ea4d22e5773cef9485dc12eb02e5595fc78953400993dd94fc1787",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+      "bytes": 3183,
+      "sha256": "84fef71beb7bbe134feba04cdf05d84b41dd2e1b37e4f100da7ff95ec9d42042",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/EndUserBinding.java",
+      "bytes": 1289,
+      "sha256": "e5b1e625f47ba50973b2dd7b34c27fbfd66b5675ff21af3a7219cf023bb8adbe",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/EndUserBindings.java",
+      "bytes": 1669,
+      "sha256": "88eae8391366ceefc2f7fc808ad730d218150a0f5587f0a71cb0237398412839",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 14618,
+      "sha256": "5935eef73b4783286eb3e0a6806a97921678644e64b9933b59a2a01bc47bff2f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExternalBankingService.java",
+      "bytes": 9383,
+      "sha256": "9f4173dfc4879712e31b4afce2087d505ab57a62fbac7072e0f1cf3f11cb84c0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/HarnessAgentAdapter.java",
+      "bytes": 5488,
+      "sha256": "4cc63cecaf0276169d501087dc191607a6bf129e60e5cf3946b079474fc28d8d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 55496,
+      "sha256": "befabf43aa3fe6736c77f46972c2aa7d7032141a5953384817ea7bff8db21ed0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/resources/db/migration/V28__agent_invocation.sql",
+      "bytes": 2686,
+      "sha256": "6825b25430e2c3c3578d2e3070f60ec46806d2d93e1e3e3cb6a6700508d2bfdb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/AgentInvocationTest.java",
+      "bytes": 14422,
+      "sha256": "90b3aea724650d5d34158c480efdf95b4ef4d981c103b3cbf76c13b6b26a61fb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+      "bytes": 10033,
+      "sha256": "d4b8e57da01e8993d22da3aeadce9dd4573820d580f0ecf62b3f9461f1fed256",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ExternalBankingTest.java",
+      "bytes": 8707,
+      "sha256": "6bd3635691d8d7a142503786ea33dd938b7c9f2cb10aaa1840f8ade89e2295e0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/KernelBoundaryTest.java",
+      "bytes": 1885,
+      "sha256": "864000d12354f00544f9ad1aa09499c1a559e585346c4129ca9a9889ac3031d8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PostgresMigrationIT.java",
+      "bytes": 2902,
+      "sha256": "4e6bd1d41fa592df951f768c1d7087dd93b554af7a814e75295350a3f1398f23",
+      "operation": "add"
+    },
+    {
+      "path": "server/LEGACY.md",
+      "bytes": 1239,
+      "sha256": "13dc531c76d4246c5a15c62c479f5fbd6e6a3dbb4d9bd3e88e7b2e06a62a8924",
+      "operation": "add"
+    }
+  ],
+  "verification": {
+    "coreTests": "368 passed, 0 failed (baseline 359)",
+    "unchangedAssertions": "BusinessAgentChatTest 12, ExternalBankingTest 11, BankingServiceTest 7; only fixture setup changed",
+    "newTests": "AgentInvocationTest 8, KernelBoundaryTest 1",
+    "postgres": "PostgresMigrationIT passed on local PostgreSQL 16 (V1-V29 and V29 copy)",
+    "deployed": false,
+    "modelCalls": 0
+  }
+}

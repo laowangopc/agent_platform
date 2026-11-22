@@ -5,7 +5,7 @@ import pytest
 from integration_mvp.store import Store,MVPError
 from integration_mvp.runtime import Engine
 from integration_mvp.reusable_assets import AssetRegistry
-from integration_mvp.harness_runtime import HarnessExecutor,KNOWLEDGE_TOOL,runtime_binding,search_frozen_knowledge
+from integration_mvp.harness_runtime import HarnessExecutor,KNOWLEDGE_TOOL,HARNESS_PACKAGES,runtime_binding,search_frozen_knowledge
 
 @pytest.fixture
 def execution(tmp_path):
@@ -60,7 +60,7 @@ async def test_actual_native_registry_agent_loop_and_controlled_tool(execution,m
         assert ident=='design.knowledge.search'
         return search_frozen_knowledge(run['binding']['reusableAssets'],args['query'])
     result=await HarnessExecutor(store,engine).execute(run,parent_span=span,system_prompt='TEST_ONLY native runtime verification',question='Search fixed design knowledge then reply.',tools=[KNOWLEDGE_TOOL],invoke=invoke)
-    assert result['status']=='COMPLETED' and result['runtimeVersion']=='0.2.2-alpha.3'
+    assert result['status']=='COMPLETED' and result['runtimeVersion']==HARNESS_PACKAGES['@deepseek-ai/dsh-sdk-minimal']
     assert result['nativeSkills'][0]['id']=='design-ia' and result['toolReceipts'][0]['id']=='design.knowledge.search'
     assert len(calls)==2 and any(m['role']=='tool' for m in calls[1])
     again=await HarnessExecutor(store,engine).execute(run,parent_span=span,system_prompt='TEST_ONLY',question='same',tools=[KNOWLEDGE_TOOL],invoke=invoke)

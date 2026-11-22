@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from server.gateway import application
+from legacy.gateway import application
 
 
 def test_unregistered_host_and_cross_origin_are_rejected_before_upstream():

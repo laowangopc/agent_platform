@@ -49,6 +49,9 @@ async def checkpointer():
         dsn = os.getenv('UAP_HARNESS_POSTGRES_DSN')
         if dsn:
             from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+            from psycopg.conninfo import make_conninfo
+            # The checkpoints share the Worker state database; its password comes from the secret file, not the DSN.
+            dsn = make_conninfo(dsn, password=os.getenv('UAP_WORKER_DB_PASSWORD') or None)
             async with AsyncPostgresSaver.from_conn_string(dsn, serde=serde) as saver:
                 await saver.setup()
                 yield saver

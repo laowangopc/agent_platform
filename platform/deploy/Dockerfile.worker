@@ -1,13 +1,42 @@
+# Worker and Temporal worker. The image mirrors the repository layout (/opt/uap/platform/{worker,collaboration,contracts})
+# because the code locates the Harness runner and the public contracts relative to its own files.
+#
+# Optional build inputs:
+#   --secret id=uap_build_ca,src=<pem>   extra CA bundle trusted during the build only (TLS-inspecting proxies)
+#   --build-arg UAP_PYPI_INDEX=<url>     Python package index (default: Tsinghua mirror)
+ARG UAP_NODE_VERSION=24.11.1
+
 FROM ghcr.io/astral-sh/uv:0.8.22 AS uv
+
+# Pinned Harness SDK (platform/collaboration/dsh-runtime, generated from orchestration.lock.json).
+FROM node:${UAP_NODE_VERSION}-bookworm-slim AS dsh
+WORKDIR /opt/uap/runtime/dsh
+COPY collaboration/dsh-runtime/package.json collaboration/dsh-runtime/package-lock.json ./
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/uap_build_ca; fi; \
+    npm ci --ignore-scripts --no-audit --no-fund && npm cache clean --force
+
 FROM python:3.12.12-slim-bookworm
+ARG UAP_PYPI_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
 COPY --from=uv /uv /usr/local/bin/uv
+COPY --from=dsh /usr/local/bin/node /usr/local/bin/node
+COPY --from=dsh /opt/uap/runtime/dsh /opt/uap/runtime/dsh
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false
 RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/worker && chown -R 10001:10001 /var/lib/uap
-WORKDIR /app
+WORKDIR /opt/uap/platform/worker
 COPY worker/pyproject.toml worker/uv.lock ./
 COPY worker/uap_worker ./uap_worker
-RUN uv sync --locked --extra postgres-checkpoints --no-dev --index-url https://pypi.tuna.tsinghua.edu.cn/simple && rm -rf /root/.cache/uv
-ENV PATH=/app/.venv/bin:$PATH UAP_WORKER_DATA=/var/lib/uap/worker
+COPY worker/integration_mvp ./integration_mvp
+COPY collaboration /opt/uap/platform/collaboration
+COPY contracts /opt/uap/platform/contracts
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then cat /etc/ssl/certs/ca-certificates.crt /run/secrets/uap_build_ca > /tmp/build-ca.pem && export SSL_CERT_FILE=/tmp/build-ca.pem; fi; \
+    uv sync --locked --extra postgres-checkpoints --no-dev --index-url "$UAP_PYPI_INDEX" && rm -rf /root/.cache/uv /tmp/build-ca.pem
+ENV PATH=/opt/uap/platform/worker/.venv/bin:$PATH UAP_WORKER_DATA=/var/lib/uap/worker \
+    UAP_HARNESS_NODE=/usr/local/bin/node UAP_DSH_ROOT=/opt/uap/runtime/dsh
+# Fail the build when the installed Harness SDK does not satisfy the adapter pinned in orchestration.lock.json.
+RUN node --input-type=module -e "import fs from 'node:fs';const lock=JSON.parse(fs.readFileSync('/opt/uap/platform/collaboration/orchestration.lock.json','utf8'));const adapter=await import('/opt/uap/platform/collaboration/adapters/'+lock.harness.adapter+'/index.mjs');const result=await adapter.probe({root:process.env.UAP_DSH_ROOT,lock,profile:'capability'});if(!result.ok){console.error(JSON.stringify(result.problems));process.exit(1);}console.log('harness adapter '+adapter.id+' ok, modules mounted: '+result.mounted);" \
+ && python -c "import uap_worker.app, integration_mvp.harness_runtime, uap_worker.capabilities as c; c._reasoning_schema()"
 USER 10001:10001
 EXPOSE 8092
 CMD ["uvicorn", "uap_worker.app:app", "--host", "0.0.0.0", "--port", "8092"]

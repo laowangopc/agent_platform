@@ -60,7 +60,7 @@ def main():
     parser.add_argument('stage',choices=['chat1','chat2','requirements','demo','iterate','repair'])
     args=parser.parse_args();folder=WORK/args.stage;folder.mkdir(parents=True,exist_ok=True)
     token=TOKEN.read_text().strip();admin=(PRIVATE/'admin-token.txt').read_text().strip()
-    tls=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-product-ca.pem'))
+    tls=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'))
     result={'stage':args.stage,'status':'FAIL','providerNature':'REAL_DEEPSEEK','realModelRequested':True,'startedAt':stamp()}
     try:
         with local_tunnel_resolution(ORIGIN,19443),httpx.Client(base_url=ORIGIN,verify=tls,trust_env=False,timeout=45) as client:

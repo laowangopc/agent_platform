@@ -69,7 +69,7 @@ async def embed(texts: list[str]) -> tuple[list[list[float]], str]:
 async def database():
     config = configuration()
     try:
-        return await psycopg.AsyncConnection.connect(config['UAP_KNOWLEDGE_DSN'], connect_timeout=5, row_factory=dict_row)
+        return await psycopg.AsyncConnection.connect(config['UAP_KNOWLEDGE_DSN'], password=os.getenv('UAP_KNOWLEDGE_DB_PASSWORD') or None, connect_timeout=5, row_factory=dict_row)
     except psycopg.Error as exc:
         raise WorkerError('KNOWLEDGE_DATABASE_UNAVAILABLE', 'Knowledge database is unavailable', 503) from exc
 
@@ -103,11 +103,17 @@ def chunks(text: str) -> list[dict]:
     return output
 
 
+def object_store_ca():
+    """A customer's private CA for external S3 (compose.external-s3.yaml); an empty or missing file means the default trust."""
+    path = os.getenv('UAP_S3_CA_FILE', '')
+    return path if path and os.path.isfile(path) and os.path.getsize(path) > 0 else None
+
+
 def object_store():
     import boto3
     from botocore.config import Config
     configuration()
-    return boto3.client('s3', endpoint_url=os.getenv('UAP_S3_ENDPOINT') or None, aws_access_key_id=os.environ['UAP_S3_ACCESS_KEY'], aws_secret_access_key=os.environ['UAP_S3_SECRET_KEY'], region_name=os.getenv('UAP_S3_REGION', 'us-east-1'), config=Config(connect_timeout=5, read_timeout=30, retries={'max_attempts': 2}, s3={'addressing_style': 'path'}))
+    return boto3.client('s3', endpoint_url=os.getenv('UAP_S3_ENDPOINT') or None, verify=object_store_ca(), aws_access_key_id=os.environ['UAP_S3_ACCESS_KEY'], aws_secret_access_key=os.environ['UAP_S3_SECRET_KEY'], region_name=os.getenv('UAP_S3_REGION', 'us-east-1'), config=Config(connect_timeout=5, read_timeout=30, retries={'max_attempts': 2}, s3={'addressing_style': 'path'}))
 
 
 async def ingest(body: dict, original: bytes | None = None, extracted: dict | None = None) -> dict:

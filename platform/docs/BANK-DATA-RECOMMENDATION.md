@@ -1,6 +1,6 @@
 # 银行事实读取与理财贷款推荐接入
 
-2026-11-12产品推荐改造增加固定工具链：`bank.recommend.prepare → semantic.shacl.validate → strategy.rank → recommendation.deliver`。运行资产来自`wealth-loan-recommendation-runtime@1.1.1`，来源本体绑定`wealth-loan@1.0.2`的固定摘要。实际发行与验收以本次`server/产品推荐-神经符号改造-20261112.md`为准；下文1.0.0为兼容历史，不代表新版仍使用旧原件。
+2026-11-12产品推荐改造增加固定工具链：`bank.recommend.prepare → semantic.shacl.validate → strategy.rank → recommendation.deliver`。运行资产来自`wealth-loan-recommendation-runtime@1.1.1`，来源本体绑定`wealth-loan@1.0.2`的固定摘要。实际发行与验收以本次`legacy/产品推荐-神经符号改造-20261112.md`为准；下文1.0.0为兼容历史，不代表新版仍使用旧原件。
 
 新会话允许省略mode或填auto；消息可仅传自然语言。平台管理的模型提取金额整数分、天数上限、偏好等本次意图，独立校验明确数字与原文；未确认本金波动或购买阶段时返回PARTIAL/NEED_INPUT及问题，不补银行事实。GET会话会投影最近原运行的解析意图，后续消息按其revision合并；原请求编号保持幂等，未知提交不换号盲目重做。
 

@@ -23,7 +23,7 @@ def remote(code,label,timeout=50):
 
 def client():
  spec=importlib.util.spec_from_file_location('mobile_bank_client',PROJECT/'resources/bank-external-api-20261112/client.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
- return module.AgentClient('https://124.221.210.78:9443/api/open/v1',PRIVATE/'business-token.txt',PROJECT/'server/certs/124.221.210.78-product-ca.pem')
+ return module.AgentClient('https://124.221.210.78:9443/api/open/v1',PRIVATE/'business-token.txt',PROJECT/'legacy/certs/124.221.210.78-product-ca.pem')
 
 def sync():
  if (WORK/'SCOPE-SYNC.json').exists():print('Existing synchronization receipt retained; verify current scope instead');return

@@ -1,12 +1,23 @@
+# Optional build input:  --secret id=uap_build_ca,src=<pem>   extra CA bundle trusted during the build only
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY semantic/pom.xml ./pom.xml
 COPY semantic/src ./src
-RUN mvn -B -ntp package -DskipTests
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then \
+      cp "$JAVA_HOME/lib/security/cacerts" /tmp/build-cacerts && chmod 600 /tmp/build-cacerts && \
+      awk '/BEGIN CERTIFICATE/{n++} n{print > ("/tmp/build-ca-" n ".pem")}' /run/secrets/uap_build_ca && \
+      for f in /tmp/build-ca-*.pem; do keytool -importcert -noprompt -alias "uap-build-$(basename "$f" .pem)" -file "$f" -keystore /tmp/build-cacerts -storepass changeit >/dev/null; done && \
+      export MAVEN_OPTS="-Djavax.net.ssl.trustStore=/tmp/build-cacerts -Djavax.net.ssl.trustStorePassword=changeit"; \
+    fi; \
+    mvn -B -ntp package -DskipTests
 FROM eclipse-temurin:21.0.9_10-jre-jammy
 RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/semantic && chown -R 10001:10001 /var/lib/uap
 WORKDIR /app
 COPY --from=build /build/target/semantic-service-1.0.0.jar /app/semantic.jar
+# The explanation libraries are kept outside the shaded jar (replaceable LGPL components) and loaded through its
+# manifest Class-Path lib/...; without them every reasoning or explanation request fails with NoClassDefFoundError.
+COPY --from=build /build/target/lib /app/lib
 USER 10001:10001
 ENV UAP_SEMANTIC_HOST=0.0.0.0 UAP_SEMANTIC_DATA=/var/lib/uap/semantic
 EXPOSE 8091

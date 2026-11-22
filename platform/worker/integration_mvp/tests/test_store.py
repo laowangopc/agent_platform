@@ -1,14 +1,14 @@
 """TEST_ONLY contract/fault tests; no real model or business service is contacted."""
 import hashlib
-from contextlib import closing
 import json
-import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from integration_mvp.store import MVPError, Store
+
+from state_faults import rejected_writes
 
 
 class StoreContractTests(unittest.TestCase):
@@ -60,9 +60,8 @@ class StoreContractTests(unittest.TestCase):
         self.assertEqual(clean["usage"]["max_tokens"], 100)
         self.assertNotIn(secret, json.dumps(clean))
         self.assertNotIn("TEST_ONLY-package-value", json.dumps(clean))
-        # sqlite3's own context manager commits/rolls back but does not close.
-        with closing(sqlite3.connect(self.root / "state.sqlite3")) as db:
-            row = db.execute("SELECT metadata,ciphertext FROM credentials").fetchone()
+        with self.store._lock:  # the stored row itself (SQLite file or PostgreSQL schema)
+            row = self.store._db.execute("SELECT metadata,ciphertext FROM credentials").fetchone()
         self.assertNotIn(secret, row[0])
         self.assertNotIn(secret.encode(), row[1])
 
@@ -227,12 +226,9 @@ class StoreContractTests(unittest.TestCase):
 
     def test_failed_trace_write_raises_without_pretending_execution_started(self):
         run = self.new_run()
-        with self.store._lock:
-            self.store._db.execute("PRAGMA query_only=ON")
-        self.assert_code("PERSISTENCE_FAILED", self.store.start_span,
-                         run["runId"], "model", {"question": "TEST_ONLY"})
-        with self.store._lock:
-            self.store._db.execute("PRAGMA query_only=OFF")
+        with rejected_writes(self.store, "spans"):
+            self.assert_code("PERSISTENCE_FAILED", self.store.start_span,
+                             run["runId"], "model", {"question": "TEST_ONLY"})
         self.assertFalse(any(event["stage"] == "model" for event in self.store.events(run["runId"])))
 
 

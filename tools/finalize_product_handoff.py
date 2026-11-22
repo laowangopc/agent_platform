@@ -15,7 +15,7 @@ def main():
     source=Path('E:/屹通/项目/产研平台/docs/智能体平台-产研接入任务提示词.md')
     runs=json.loads((WORK/'REAL-RUNS.json').read_text(encoding='utf-8'))
     caller=json.loads((WORK/'PRODUCT-CALLER.json').read_text(encoding='utf-8'))
-    ca=PROJECT/'server/certs/124.221.210.78-product-ca.pem'
+    ca=PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'
     ca_sha=hashlib.sha256(ca.read_bytes()).hexdigest()
     now=datetime.now(timezone(timedelta(hours=8))).isoformat()
     product_probe=json.loads((WORK/'product-runtime-tls-final.json').read_text(encoding='utf-8'))
@@ -58,7 +58,7 @@ def main():
           'overloadBehavior':'Engine limit rejects; created run interrupted before execution can become UNKNOWN. Do not assume durable queuing.',
           'artifactBytesPerRun':8388608,'artifactCountPerRun':4,'staticFilesPerDemo':40,'retention':'RETAIN_ALL; no automatic expiry/delete or SLA claim'},
       'transcription':'NOT_AVAILABLE','acceptanceEvidence':str(WORK/'ACCEPTANCE.json').replace('\\','/'),
-      'remaining':remaining,'apiGuide':str(PROJECT/'server/产研平台-接入交接.md').replace('\\','/'),
+      'remaining':remaining,'apiGuide':str(PROJECT/'legacy/产研平台-接入交接.md').replace('\\','/'),
       'release':release,'sourcePromptSha256':hashlib.sha256(source.read_bytes()).hexdigest()}
     acceptance={'status':status,'verifiedAt':now,'scope':'Platform-side real-model and artifact/browser acceptance; product UI integration separate',
       'scenarios':[{'id':i,'status':s,'result':r,'evidence':str(WORK/e)} for i,s,r,e in scenarios],
@@ -68,7 +68,7 @@ def main():
       'originalFailuresRetained':True,'formalArchive':'PENDING_Z_NOT_MOUNTED'}
     for name,data in [('HANDOFF.json',handoff),('ACCEPTANCE.json',acceptance)]:
         (WORK/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (PROJECT/'server/product_studio/OUTPUT-SCHEMAS.json').write_text(json.dumps(SCHEMAS,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (PROJECT/'legacy/product_studio/OUTPUT-SCHEMAS.json').write_text(json.dumps(SCHEMAS,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     table='\n'.join('| '+i+' | '+s+' | '+r+' | `'+str(WORK/e).replace('\\','/')+'` |' for i,s,r,e in scenarios)
     run_table='\n'.join('| '+stage+' | `'+r['runId']+'` | `'+r['taskId']+'` | '+r['status']+' |' for stage,r in runs.items())
     demo=next(a for a in runs['repair']['artifacts'] if a['kind']=='zip')
@@ -218,7 +218,7 @@ HTTP实际流式请求体上限8000000字节；产研question上限170000字符�
 
 最终源文件与证据保存在E:/屹通/项目/通用智能体平台及D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration。Z盘未挂载，正式归档待完成；秘密资料单独保存在private，不进入公开交付包。
 '''
-    target=PROJECT/'server/产研平台-接入交接.md';target.write_text(doc,encoding='utf-8')
+    target=PROJECT/'legacy/产研平台-接入交接.md';target.write_text(doc,encoding='utf-8')
     target.read_text(encoding='utf-8',errors='strict')
     print(json.dumps({'status':status,'guide':str(target),'handoff':str(WORK/'HANDOFF.json'),'caSha256':ca_sha,'verifiedAt':now},ensure_ascii=False))
 

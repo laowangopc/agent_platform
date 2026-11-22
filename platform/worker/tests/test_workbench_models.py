@@ -46,7 +46,7 @@ async def test_concurrent_tenant_binding_isolation_and_no_secret_in_receipt(stor
     assert [r[1] for r in result] == ['tenant-a-synthetic-secret', 'tenant-b-synthetic-secret']
     assert bridge._binding.get() is None
     for tenant, store in stores.items():
-        receipt = (store.root / 'private/core-model-bindings.sqlite3').read_bytes()
+        receipt = binding_receipt(store.root)
         assert (tenant + '-synthetic-secret').encode() not in receipt
         assert b'credentialRef' in receipt
 
@@ -151,7 +151,7 @@ async def test_absent_catalog_records_null_without_creating_an_engine(stores, tm
     body = {'context': {'tenantId': 'new-tenant', 'runId': 'first-run'}}
     assert not await run(body)
     assert not (root / 'state.sqlite3').exists()
-    assert (root / 'private/core-model-bindings.sqlite3').exists()
+    assert binding_receipt(root)  # the binding was recorded (SQLite file per tenant, or the PostgreSQL table)
     with Store(root) as configured:
         credential = configured.put_credential('model-key', {'purpose': 'model', 'allowedTarget': 'https://synthetic.invalid',
             'businessSystemId': 'TEST_ONLY', 'environment': 'TEST_ONLY', 'scope': ['model:invoke'], 'expiryKnown': False}, 'TEST_ONLY-new-tenant-key')
@@ -190,3 +190,13 @@ async def test_provider_reflected_vault_key_is_redacted_from_result_and_route(st
     result = await run({'context': {'tenantId': 'tenant-a', 'runId': 'redaction'}})
     serialized = json.dumps(result)
     assert key not in serialized and '[REDACTED]' in serialized
+
+
+def binding_receipt(tenant_root):
+    """Stored model bindings as bytes: the tenant's SQLite file, or the PostgreSQL table when that backend is in use."""
+    from uap_worker import state_db
+    if state_db.backend() == 'postgres':
+        with state_db.transaction(bridge.STORE) as db:
+            return ''.join(row[0] for row in db.execute('SELECT policy FROM bindings').fetchall()).encode()
+    path = tenant_root / 'private/core-model-bindings.sqlite3'
+    return path.read_bytes() if path.exists() else b''

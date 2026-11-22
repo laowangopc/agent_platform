@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- Build-only aggregator for Core and its optional extensions; it adds no configuration of its own.
+       Core alone:          mvn -f core/pom.xml verify
+       Banking extension:   mvn -pl core-banking -am verify   (builds core in the same reactor, no install needed) -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.uap</groupId><artifactId>platform-core-reactor</artifactId><version>1.0.0</version><packaging>pom</packaging>
+  <modules><module>core</module><module>core-banking</module></modules>
+</project>

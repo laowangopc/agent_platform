@@ -127,7 +127,7 @@ def grant_revision():
         print('Verified scope revision retained')
         return
     import urllib.request, urllib.error, ssl
-    ca=PROJECT/'server/certs/124.221.210.78-product-ca.pem'
+    ca=PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'
     opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=str(ca))))
     session=json.loads((PRIVATE/'admin-session.json').read_text(encoding='utf-8'))
     def api(path,body=None):

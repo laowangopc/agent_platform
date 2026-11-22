@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Derive Mock release readiness from exact centralized/runtime evidence.
+"""Derive release readiness from exact centralized/runtime evidence.
+
+Two profiles (ADR 0006):
+  platform      (default) what the platform vendor controls and can evidence itself: exact images, the platform
+                central verification, delivery drills recorded by delivery-drill.py, a frozen recovery check, the
+                dependency inventory, measured capacity and a human distribution-rights review of source and images.
+                Real-model evaluation and business application acceptance belong to application acceptance.
+  banking-mock  the banking 1.0 synthetic Mock release gate, unchanged.
 
 A successful build or a caller-supplied `passed` flag cannot satisfy this gate.
 Missing evidence remains a failing gate; this command never runs deferred tests.
@@ -15,10 +22,14 @@ import re
 import shutil
 from release_common import file_sha, image_ids, new_output, save, utc
 
-REQUIRED_STEPS = {'contracts','core','semantic','worker','banking','scripts','studio','sdk','live-check','live'}
+REQUIRED_STEPS = {'contracts','core','core-banking','semantic','worker','banking','scripts','studio','sdk','live-check','live'}
 REQUIRED_OPERATIONS = {'offline-install','backup-restore','pause-restart-resume','unknown-effect-reconcile',
     'permission-denial','artifact-download','credentials-decrypt','mock-live-versioned-binding','source-schema-drift','context-boundary',
     'keycloak-multi-role-organization','https','upgrade-failure-rollback','queue-resource-limits','capacity-cancellation-recovery'}
+PLATFORM_STEPS = {'contracts','core','semantic','worker','scripts','studio'}
+PLATFORM_OPERATIONS = {'offline-install','admin-login','api-v1','object-storage-least-privilege','backup-restore','upgrade','rollback'}
+PROFILES = {'platform':'PLATFORM_RELEASE_QUALIFICATION', 'banking-mock':'MOCK_RELEASE_QUALIFICATION'}
+READY_KEY = {'PLATFORM_RELEASE_QUALIFICATION':'readyForPlatformRelease', 'MOCK_RELEASE_QUALIFICATION':'readyForMockRelease'}
 BANK_APPLICATIONS = {'bank-knowledge','bank-corporate-account','bank-credit-materials',
     'bank-credit-exposure','bank-wealth-suitability','bank-sme-presign'}
 BANK_CHECKS = {'completed','modelNotUsed','businessDecisions','reportGenerated','environmentBound','mockResult',
@@ -42,6 +53,15 @@ def central(report):
         and bool(report.get('sourceAfter',{}).get('sha256'))
         and REQUIRED_STEPS.issubset(steps)
         and all(steps[k].get('status') == 'PASS' and steps[k].get('exitCode') == 0 and steps[k].get('timedOut') is not True for k in REQUIRED_STEPS))
+
+
+def central_platform(report):
+    steps = {s['name']:s for s in report.get('steps',[])}
+    return (report.get('status') == 'PASSED_REQUESTED_LOCAL_SCOPE' and report.get('profile') == 'platform'
+        and report.get('sourceChangedDuringVerification') is False
+        and bool(report.get('sourceAfter',{}).get('sha256'))
+        and PLATFORM_STEPS.issubset(steps)
+        and all(steps[k].get('status') == 'PASS' and steps[k].get('exitCode') == 0 and steps[k].get('timedOut') is not True for k in PLATFORM_STEPS))
 
 
 def models(report, suite, images):
@@ -202,13 +222,13 @@ def safe_relative(root, value):
     return target
 
 
-def operation_records(report, root, images):
-    if report.get('kind') != 'DEPLOYMENT_ACCEPTANCE' or report.get('dataMode') != 'mock' or not exact_images(report,images):
+def operation_records(report, root, images, required=REQUIRED_OPERATIONS, data_modes=('mock',)):
+    if report.get('kind') != 'DEPLOYMENT_ACCEPTANCE' or report.get('dataMode') not in data_modes or not exact_images(report,images):
         return False
     checks = {row['id']:row for row in report.get('checks',[])}
-    if not REQUIRED_OPERATIONS.issubset(checks):
+    if not required.issubset(checks):
         return False
-    for name in REQUIRED_OPERATIONS:
+    for name in required:
         row = checks[name]
         if not row.get('observations') or not row.get('evidenceFiles') or row.get('simulated') is not False:
             return False
@@ -245,6 +265,10 @@ def rights_review(report, root, images, source_digest, model_report):
     expected_ontologies = {value for route in model_report.get('routes',[]) for case in route.get('cases',[]) for value in case.get('ontologyBundleDigests',[])}
     if source_digest not in by_kind['source'] or not {value.removeprefix('sha256:') for value in images}.issubset(by_kind['image']) or len(expected_models) != 2 or None in expected_models or not expected_models.issubset(by_kind['model']) or not expected_ontologies or not expected_ontologies.issubset(by_kind['ontology']):
         return False
+    return decisions_allowed(decisions, root)
+
+
+def decisions_allowed(decisions, root):
     for row in decisions:
         if row.get('decision') != 'allowed' or not row.get('asset') or not row.get('use') or not row.get('version') or not re.fullmatch(r'[0-9a-f]{64}',row.get('sha256','')) or not row.get('evidenceFiles'):
             return False
@@ -253,6 +277,17 @@ def rights_review(report, root, images, source_digest, model_report):
             if not source.is_file() or file_sha(source) != item['sha256']:
                 return False
     return True
+
+
+def platform_rights_review(report, root, images, source_digest):
+    """Platform distribution: the exact source and every image need a recorded, human allowed decision."""
+    if report.get('kind') != 'DISTRIBUTION_RIGHTS_REVIEW' or not exact_images(report,images) or not source_digest or report.get('sourceDigest') != source_digest or not report.get('reviewer') or report.get('pending') != []:
+        return False
+    decisions = report.get('assetDecisions',[])
+    by_kind = {kind:{r.get('sha256') for r in decisions if r.get('kind') == kind} for kind in ('source','image')}
+    if not images or source_digest not in by_kind['source'] or not {value.removeprefix('sha256:') for value in images}.issubset(by_kind['image']):
+        return False
+    return decisions_allowed(decisions, root)
 
 
 def evaluate_gates(paths, images, inventory):
@@ -270,10 +305,38 @@ def evaluate_gates(paths, images, inventory):
         'distributionRights':'rights' in paths and rights_review(reports['rights'],paths['rights'].parent,images,central_data.get('sourceAfter',{}).get('sha256'),reports.get('models',{}))}
 
 
+def evaluate_platform_gates(paths, images, inventory):
+    reports = {key:read(path) for key,path in paths.items()}
+    recovery = reports.get('recovery',{})
+    central_data = reports.get('central',{})
+    return {'imageIdentity':bool(images),'centralizedTests':central_platform(central_data),
+        'measuredCapacity':'capacity' in paths and capacity(reports['capacity'],read(paths['capacity'].parent/'requests.json'),images),
+        'frozenRecoveryDatabase':recovery.get('kind') == 'RECOVERY_DATABASE_CHECK' and recovery.get('externalWritesFrozen') is True and bool(recovery.get('checks')) and all(v is True for v in recovery['checks'].values()),
+        'deploymentDrills':'operations' in paths and operation_records(reports['operations'],paths['operations'].parent,images,PLATFORM_OPERATIONS,('live','mock')),
+        'dependencyInventory':inventory is not None and verify_inventory(inventory),
+        'distributionRights':'rights' in paths and platform_rights_review(reports['rights'],paths['rights'].parent,images,central_data.get('sourceAfter',{}).get('sha256'))}
+
+
+GATE_EVIDENCE = {'imageIdentity':'images','centralizedTests':'central','sixBankingApplications':'banking','twoRealModels':'models',
+    'modelAnswerQuality':'model_review','measuredCapacity':'capacity','frozenRecoveryDatabase':'recovery','deploymentDrills':'operations',
+    'dependencyInventory':'inventory','distributionRights':'rights'}
+
+
+def gate_states(gates, paths, inventory):
+    def state(gate, value):
+        key = GATE_EVIDENCE[gate]
+        if value:
+            return 'PASSED'
+        if gate == 'distributionRights':
+            return 'BLOCKED'
+        return 'NOT_RUN' if key not in paths and not (key == 'inventory' and inventory) else 'FAILED'
+    return {gate:state(gate, value) for gate, value in gates.items()}
+
+
 def verify_report(value):
     path = Path(value).resolve(strict=True)
     report = read(path)
-    if report.get('kind') != 'MOCK_RELEASE_QUALIFICATION' or not isinstance(report.get('files'),dict):
+    if report.get('kind') not in READY_KEY or not isinstance(report.get('files'),dict):
         raise ValueError('Invalid release qualification report')
     actual = {p.relative_to(path.parent).as_posix() for p in path.parent.rglob('*') if p.is_file() and p != path}
     if actual != set(report['files']):
@@ -284,11 +347,12 @@ def verify_report(value):
     # Recompute from bundled measurements and assertions; do not trust gate booleans.
     paths = {key:safe_relative(path.parent,relative) for key,relative in report['evidencePaths'].items()}
     images = report['imageIds']
-    computed = evaluate_gates(paths,images,path.parent/'inventory' if (path.parent/'inventory').is_dir() else None)
+    evaluate = evaluate_platform_gates if report['kind'] == 'PLATFORM_RELEASE_QUALIFICATION' else evaluate_gates
+    computed = evaluate(paths,images,path.parent/'inventory' if (path.parent/'inventory').is_dir() else None)
     if computed != report.get('gates'):
         raise ValueError('Claimed gates differ from bundled observed evidence')
     derived = all(value is True for value in computed.values())
-    if report.get('readyForMockRelease') is not derived:
+    if report.get(READY_KEY[report['kind']]) is not derived:
         raise ValueError('Readiness differs from the mandatory gate results')
     if report.get('releaseEligible') is not derived:
         raise ValueError('Release eligibility differs from its actual gate results')
@@ -300,14 +364,17 @@ def main():
     for name in ('central','banking','models','capacity','recovery','operations','rights','inventory','model_review'):
         parser.add_argument('--'+name)
     parser.add_argument('--images')
+    parser.add_argument('--profile',choices=sorted(PROFILES),default='platform')
     parser.add_argument('--output',required=True)
     args = parser.parse_args()
+    if args.profile == 'platform' and any(getattr(args,name) for name in ('banking','models','model_review')):
+        parser.error('Banking and model evidence belong to --profile banking-mock or to application acceptance, not to the platform release')
     images = image_ids(args.images) if args.images else []
     output = new_output(args.output)
     paths = {name:Path(getattr(args,name)).expanduser().resolve(strict=True) for name in ('central','banking','models','capacity','recovery','operations','rights','model_review') if getattr(args,name)}
     inventory = Path(args.inventory).expanduser().resolve(strict=True) if args.inventory else None
     evidence = {name:read(path) for name,path in paths.items()}
-    gates = evaluate_gates(paths,images,inventory)
+    gates = (evaluate_platform_gates if args.profile == 'platform' else evaluate_gates)(paths,images,inventory)
     for name,path in paths.items():
         destination = output/'evidence'/name
         destination.mkdir(parents=True)
@@ -332,17 +399,27 @@ def main():
         target = safe_relative(output/'inventory',relative)
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,target)
-    report = {'kind':'MOCK_RELEASE_QUALIFICATION','createdAt':utc(),'dataMode':'mock','imageIds':images,'gates':gates,
-              'readyForMockRelease':all(gates.values()),'releaseEligible':all(gates.values()),'readyForLiveBankRelease':False,
-              'gateStates':{gate:('PASSED' if value else 'BLOCKED' if gate == 'distributionRights' else 'NOT_RUN' if key not in paths and not (key == 'inventory' and inventory) else 'FAILED') for gate,key in [('imageIdentity','images'),('centralizedTests','central'),('sixBankingApplications','banking'),('twoRealModels','models'),('modelAnswerQuality','model_review'),('measuredCapacity','capacity'),('frozenRecoveryDatabase','recovery'),('deploymentDrills','operations'),('dependencyInventory','inventory'),('distributionRights','rights')] for value in [gates[gate]]},
-              'sourceDigest':evidence.get('central',{}).get('sourceAfter',{}).get('sha256'),
-              'evidencePaths':{key:'evidence/'+key+'/'+path.name for key,path in paths.items()},
-              'scope':'Exact tested images and synthetic banking configuration only; real bank rules, rights, identities, interfaces and capacity need customer acceptance. Inventory collection does not grant distribution rights.',
-              'files':{p.relative_to(output).as_posix():file_sha(p) for p in sorted(output.rglob('*')) if p.is_file()}}
+    if args.profile == 'platform':
+        ready = all(gates.values())
+        report = {'kind':'PLATFORM_RELEASE_QUALIFICATION','profile':'platform','createdAt':utc(),'imageIds':images,'gates':gates,
+                  'readyForPlatformRelease':ready,'releaseEligible':ready,'gateStates':gate_states(gates,paths,inventory),
+                  'sourceDigest':evidence.get('central',{}).get('sourceAfter',{}).get('sha256'),
+                  'evidencePaths':{key:'evidence/'+key+'/'+path.name for key,path in paths.items()},
+                  'scope':'Exact tested platform images and delivery drills only. Real-model evaluation and business application acceptance are separate, per domain package, at the customer. Inventory collection does not grant distribution rights.',
+                  'files':{p.relative_to(output).as_posix():file_sha(p) for p in sorted(output.rglob('*')) if p.is_file()}}
+    else:
+        report = {'kind':'MOCK_RELEASE_QUALIFICATION','createdAt':utc(),'dataMode':'mock','imageIds':images,'gates':gates,
+                  'readyForMockRelease':all(gates.values()),'releaseEligible':all(gates.values()),'readyForLiveBankRelease':False,
+                  'gateStates':{gate:('PASSED' if value else 'BLOCKED' if gate == 'distributionRights' else 'NOT_RUN' if key not in paths and not (key == 'inventory' and inventory) else 'FAILED') for gate,key in [('imageIdentity','images'),('centralizedTests','central'),('sixBankingApplications','banking'),('twoRealModels','models'),('modelAnswerQuality','model_review'),('measuredCapacity','capacity'),('frozenRecoveryDatabase','recovery'),('deploymentDrills','operations'),('dependencyInventory','inventory'),('distributionRights','rights')] for value in [gates[gate]]},
+                  'sourceDigest':evidence.get('central',{}).get('sourceAfter',{}).get('sha256'),
+                  'evidencePaths':{key:'evidence/'+key+'/'+path.name for key,path in paths.items()},
+                  'scope':'Exact tested images and synthetic banking configuration only; real bank rules, rights, identities, interfaces and capacity need customer acceptance. Inventory collection does not grant distribution rights.',
+                  'files':{p.relative_to(output).as_posix():file_sha(p) for p in sorted(output.rglob('*')) if p.is_file()}}
     save(output/'release-gate.json',report)
     verify_report(output/'release-gate.json')
-    print(json.dumps({'report':str(output/'release-gate.json'),'readyForMockRelease':report['readyForMockRelease'],'failedGates':[k for k,v in gates.items() if not v]}))
-    if not report['readyForMockRelease']:
+    ready_key = READY_KEY[report['kind']]
+    print(json.dumps({'report':str(output/'release-gate.json'),'profile':args.profile,ready_key:report[ready_key],'gateStates':report.get('gateStates'),'failedGates':[k for k,v in gates.items() if not v]}))
+    if not report[ready_key]:
         raise SystemExit(1)
 
 

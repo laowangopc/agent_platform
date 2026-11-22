@@ -9,7 +9,7 @@ from shared_host_deploy import PROJECT,RUNTIME,PRIVATE,write,stamp
 def main():
     folder=RUNTIME/'product-studio-integration/capacity';folder.mkdir(exist_ok=True)
     token=(RUNTIME/'private/product-studio/business-token.txt').read_text().strip();admin=(PRIVATE/'admin-token.txt').read_text().strip()
-    tls=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-product-ca.pem'))
+    tls=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'))
     result={'status':'FAIL','scope':'One real 160000-character input sample, not maximum-window or maximum-output proof'}
     try:
         with local_tunnel_resolution('https://124.221.210.78:9443',19443),httpx.Client(base_url='https://124.221.210.78:9443',verify=tls,trust_env=False,timeout=30) as c:

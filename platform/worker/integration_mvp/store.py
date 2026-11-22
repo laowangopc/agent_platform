@@ -18,6 +18,10 @@ from urllib.parse import urlsplit
 
 from Crypto.Cipher import AES
 
+from . import postgres_state
+
+_ACTIVE = {"CREATED", "RUNNING"}
+
 
 class MVPError(Exception):
     def __init__(self, code: str, message: str, status: int = 422):
@@ -41,6 +45,12 @@ def _digest(value):
 
 def _id(prefix):
     return f"{prefix}_{uuid.uuid4().hex}"
+
+
+def _version_arg(value):
+    """A stored version number to compare with; text that is not a version matches nothing (on either database)."""
+    text = str(value)
+    return int(text) if text.isascii() and text.isdigit() and len(text) < 19 else -1
 
 
 def _identifier(value, name="identifier"):
@@ -163,6 +173,11 @@ class Store:
                 raise MVPError("UNSAFE_RUNTIME_ROOT", "运行目录不能链接到受控根之外")
             _private(location)
         self._key = self._load_key()
+        self._tx_depth = 0
+        self._pg = postgres_state.enabled()
+        if self._pg:
+            self._open_postgres()
+            return
         self._db = sqlite3.connect(str(self.root / "state.sqlite3"), timeout=30, check_same_thread=False)
         self._closed = False
         self._db.row_factory = sqlite3.Row
@@ -218,6 +233,71 @@ class Store:
             self._known_secrets.add(self._decrypt(row))
         self._recover()
 
+    def _open_postgres(self):
+        """Delivery mode: this tenant's schema on the Worker PostgreSQL (see postgres_state)."""
+        try:
+            self._db = postgres_state.Database(self.root)
+            self._owner = _id("worker")  # this Store's lease identity; a restarted process gets a new one
+            self._lease_seconds = postgres_state.lease_seconds()
+            self._secrets_checked, self._secret_count = 0.0, -1
+            self._closed = False
+            with self._transaction():
+                pass  # creates the schema and tables, imports the tenant's SQLite rows once
+            self._refresh_secrets(force=True)
+            self._recover()
+        except MVPError:
+            raise
+        except (LookupError, ValueError, OSError) as exc:
+            raise MVPError("PERSISTENCE_FAILED", "工作台记录库不可用", 500) from exc
+        self._heartbeat_stop = threading.Event()
+        if self._lease_seconds > 0:
+            self._heartbeat_thread = threading.Thread(target=self._heartbeat, name="workbench-run-lease", daemon=True)
+            self._heartbeat_thread.start()
+
+    def _refresh_secrets(self, force=False):
+        """Another Worker may have saved a credential: reload the redaction set when the credential count changes."""
+        if not getattr(self, "_pg", False):
+            return
+        now = time.monotonic()
+        if not force and now - self._secrets_checked < 2:
+            return
+        self._secrets_checked = now
+        count = self._db.execute("SELECT count(*) FROM credentials").fetchone()[0]
+        if count != self._secret_count:
+            for row in self._db.execute("SELECT * FROM credentials").fetchall():
+                self._known_secrets.add(self._decrypt(row))
+            self._secret_count = count
+
+    def _heartbeat(self):
+        """Keep this Store's runs leased; take over (mark UNKNOWN) runs whose owner stopped renewing."""
+        interval = max(1.0, self._lease_seconds / 3)
+        while not self._heartbeat_stop.wait(interval):
+            try:
+                with self._transaction() as db:
+                    db.execute("UPDATE runs SET lease_until=? WHERE owner_instance=?",
+                               (db.now() + self._lease_seconds, self._owner))
+                self._recover()
+            except Exception:  # noqa: BLE001 - the next beat retries; a failed beat only shortens the lease
+                import logging
+                logging.getLogger(__name__).warning("workbench run lease renewal failed", exc_info=True)
+
+    def _lease(self, db, run_id):
+        """PostgreSQL: this Store owns the run while it has live work, unless a live owner already holds it."""
+        if self._pg:
+            now = db.now()
+            db.execute("UPDATE runs SET owner_instance=?,lease_until=? WHERE id=? AND "
+                       "(owner_instance IS NULL OR owner_instance=? OR lease_until IS NULL OR lease_until<?)",
+                       (self._owner, now + self._lease_seconds, run_id, self._owner, now))
+
+    def _settle(self, db, run):
+        """PostgreSQL: release the lease once the run has ended and no call node is still open."""
+        if not self._pg or run["status"] in _ACTIVE:
+            return
+        for row in db.execute("SELECT data FROM spans WHERE run_id=?", (run["runId"],)).fetchall():
+            if json.loads(row["data"])["status"] == "STARTED":
+                return
+        db.execute("UPDATE runs SET owner_instance=NULL,lease_until=NULL WHERE id=?", (run["runId"],))
+
     def _load_key(self):
         path = self.root / "private" / "credential-key.bin"
         if path.exists():
@@ -247,7 +327,20 @@ class Store:
 
     @contextmanager
     def _transaction(self):
+        """One write transaction; a nested call joins the outer one. PostgreSQL also serializes the tenant's
+        writers across Worker processes (advisory lock), as the single SQLite file did."""
         with self._lock:
+            if self._pg:
+                try:
+                    with self._db.transaction():
+                        yield self._db
+                except postgres_state.database_errors() as exc:
+                    raise MVPError("PERSISTENCE_FAILED", "记录未能保存，执行已停止", 500) from exc
+                return
+            if self._tx_depth:
+                yield self._db
+                return
+            self._tx_depth = 1
             try:
                 self._db.execute("BEGIN IMMEDIATE")
                 yield self._db
@@ -258,8 +351,16 @@ class Store:
             except BaseException:
                 self._db.rollback()
                 raise
+            finally:
+                self._tx_depth = 0
 
     def close(self):
+        stop = getattr(self, "_heartbeat_stop", None)
+        if stop is not None:
+            stop.set()
+            thread = getattr(self, "_heartbeat_thread", None)
+            if thread is not None and thread is not threading.current_thread():
+                thread.join(timeout=5)
         with self._lock:
             if not self._closed:
                 self._db.close()
@@ -320,6 +421,7 @@ class Store:
 
     def safe(self, value):
         with self._lock:
+            self._refresh_secrets()
             return self._redact(value)[0]
 
     def register_secret(self, secret):
@@ -409,9 +511,12 @@ class Store:
             self._save_run(db, run)
             self._append_event(db, run, 'run', 'UPDATED', {'fields': {'status': run['status'], 'error': error},
                                                          'sourceType': 'platform-observed'})
+            self._settle(db, run)
             return run
 
     def _capture(self, value):
+        with self._lock:
+            self._refresh_secrets()
         clean, changed = self._redact(value)
         return clean, {"version": self.REDACTION_VERSION, "changedFields": changed,
                        "hasRedactions": bool(changed), "truncated": False}
@@ -484,8 +589,8 @@ class Store:
                 return
             # The terminal run status is immutable; only successful, nonempty pairs enter this table.
             question, answer = self.safe(question), self.safe(answer)
-            db.execute("INSERT OR IGNORE INTO open_conversation_turns "
-                       "(conversation_id,run_id,question,answer,created_at) VALUES (?,?,?,?,?)",
+            db.execute("INSERT INTO open_conversation_turns "
+                       "(conversation_id,run_id,question,answer,created_at) VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING",
                        (conversation_id, run_id, question, answer, _now()))
 
     def add_open_audit(self, data: dict) -> None:
@@ -555,7 +660,7 @@ class Store:
                                        (kind, id)).fetchone()
             else:
                 row = self._db.execute("SELECT * FROM assets WHERE kind=? AND id=? AND version=?",
-                                       (kind, id, str(version))).fetchone()
+                                       (kind, id, _version_arg(version))).fetchone()
             if row is None:
                 raise MVPError("ASSET_NOT_FOUND", "指定资产版本不存在", 404)
             return self._asset(row)
@@ -586,11 +691,11 @@ class Store:
             raise MVPError("INVALID_STATUS", "不支持此资产状态")
         with self._transaction() as db:
             row = db.execute("SELECT status FROM assets WHERE kind=? AND id=? AND version=?",
-                             (kind, id, str(version))).fetchone()
+                             (kind, id, _version_arg(version))).fetchone()
             if row is None:
                 raise MVPError("ASSET_NOT_FOUND", "指定资产版本不存在", 404)
             db.execute("UPDATE assets SET status=? WHERE kind=? AND id=? AND version=?",
-                       (status, kind, id, str(version)))
+                       (status, kind, id, _version_arg(version)))
             self._audit(db, "asset.status", {"kind": kind, "id": id, "version": str(version),
                                           "before": row["status"], "after": status})
         return self.get_asset(kind, id, version)
@@ -643,6 +748,8 @@ class Store:
             db.execute("INSERT INTO credentials VALUES (?,?,?,?,?,?,?,?)",
                        (credential_id, version, _dump(clean), cipher.nonce, ciphertext, tag, status, timestamp))
             self._known_secrets.add(secret)
+            if self._pg:
+                self._secret_count = -1  # re-count on the next redaction
             self._audit(db, "credential.created", {"id": credential_id, "version": str(version),
                                                 "purpose": purpose})
         return self.get_credential({"id": credential_id, "version": str(version)})
@@ -657,7 +764,7 @@ class Store:
                                    (str(ref["id"]),)).fetchone()
         else:
             row = self._db.execute("SELECT * FROM credentials WHERE id=? AND version=?",
-                                   (str(ref["id"]), str(ref["version"]))).fetchone()
+                                   (str(ref["id"]), _version_arg(ref["version"]))).fetchone()
         if row is None:
             raise MVPError("CREDENTIAL_NOT_FOUND", "指定凭据版本不存在", 404)
         return row
@@ -782,6 +889,7 @@ class Store:
             if replay_of is not None:
                 self._run(db, replay_of)
             db.execute("INSERT INTO runs VALUES (?,?)", (run_id, _dump(run)))
+            self._lease(db, run_id)
             if idempotency is not None:
                 db.execute("INSERT INTO protocol_records VALUES ('plugin_request',?,?,?,?)",(str(owner),request_id,_dump({'runId':run_id,'requestDigest':request_digest}),_now()))
             self._append_event(db, run, "run", "CREATED", {"mode": mode, "replayOf": replay_of})
@@ -861,6 +969,8 @@ class Store:
             self._save_run(db, run)
             self._append_event(db, run, "run", "UPDATED",
                                {"fields": clean, "captureRedaction": redaction})
+            if "status" in clean:
+                self._settle(db, run)
         return run
 
     def _resource_counts(self, db, run_id):
@@ -871,7 +981,7 @@ class Store:
             artifacts = [json.loads(item['data']) for item in db.execute(
                 'SELECT data FROM artifacts WHERE run_id=?', (run_id,)).fetchall()]
             db.execute('INSERT INTO resource_counters VALUES (?,?,?,?,?)',
-                       (run_id, events[0], events[1], len(artifacts), sum(int(item.get('bytes',0)) for item in artifacts)))
+                       (run_id, int(events[0]), int(events[1]), len(artifacts), sum(int(item.get('bytes',0)) for item in artifacts)))
             row = db.execute('SELECT * FROM resource_counters WHERE run_id=?', (run_id,)).fetchone()
         return dict(row)
 
@@ -929,7 +1039,7 @@ class Store:
         maintenance = (stage in {'download', 'export', 'archive', 'diagnosis'} or
                        stage == 'artifact' and event_type in {'INTEGRITY_FAILED','INTEGRITY_RESTORED'}) and run['status'] not in {'CREATED','RUNNING'}
         if maintenance:
-            db.execute('INSERT OR IGNORE INTO maintenance_counters VALUES (?,0,0)', (run['runId'],))
+            db.execute('INSERT INTO maintenance_counters VALUES (?,0,0) ON CONFLICT DO NOTHING', (run['runId'],))
             current = db.execute('SELECT record_count,record_bytes FROM maintenance_counters WHERE run_id=?', (run['runId'],)).fetchone()
             budget = record_budget({'maxEventCount':2000,'maxEventBytes':8*1024*1024}, 'event', current[0], current[1], len(serialized.encode('utf-8')))
             if not budget['allowed']:
@@ -1008,6 +1118,7 @@ class Store:
                     "input": clean, "inputDigest": _digest(clean), "redaction": redaction,
                     "implementationRef": self.safe(implementation)}
             db.execute("INSERT INTO spans VALUES (?,?,?)", (span_id, run_id, _dump(span)))
+            self._lease(db, run_id)
             self._append_event(db, run, stage, "STARTED", span, span_id,
                                parent_span_id, call_id, caller_type)
             self._span_clocks[span_id] = time.monotonic()
@@ -1040,11 +1151,19 @@ class Store:
                 self._save_run(db, run)
             self._append_event(db, run, span["stage"], status, span, span_id,
                                span["parentSpanId"], span["callId"], span["callerType"])
+            self._settle(db, run)
         return span
 
     def _recover(self):
+        """Mark runs whose process ended as UNKNOWN (never re-run them). SQLite: every unfinished run, when the file
+        is opened. PostgreSQL: only runs whose owner's lease expired, so other live Workers keep their runs."""
         with self._transaction() as db:
-            rows = db.execute("SELECT id,data FROM runs").fetchall()
+            if self._pg:
+                rows = db.execute("SELECT id,data FROM runs WHERE lease_until IS NOT NULL AND lease_until<? "
+                                  "AND owner_instance IS DISTINCT FROM ? ORDER BY row_order",
+                                  (db.now(), self._owner)).fetchall()
+            else:
+                rows = db.execute("SELECT id,data FROM runs").fetchall()
             for row in rows:
                 run = json.loads(row["data"])
                 unfinished = []
@@ -1053,6 +1172,7 @@ class Store:
                     if span["status"] == "STARTED":
                         unfinished.append(span)
                 if run["status"] not in {"CREATED", "RUNNING"} and not unfinished:
+                    self._settle(db, run)
                     continue
                 if run["status"] in {"CREATED", "RUNNING"}:
                     run["status"] = "UNKNOWN"
@@ -1069,6 +1189,7 @@ class Store:
                                        span["spanId"], span["parentSpanId"], span["callId"], span["callerType"])
                 self._append_event(db, run, "run", "RECOVERED_UNKNOWN",
                                    {"unfinishedSpans": len(unfinished), "automaticRetry": False})
+                self._settle(db, run)
 
     def _file_evidence(self, run, path):
         output = _long_path(run["outputDir"])

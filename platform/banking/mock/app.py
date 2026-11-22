@@ -982,7 +982,8 @@ def source_catalog() -> list[dict]:
 def create_app(data_path: str | Path | None = None, token: str | None = None, fault_delay: float | None = None) -> FastAPI:
     api = FastAPI(title='Banking Mock Contract', version=SCENARIO_VERSION)
     location = Path(data_path or os.getenv('BANKING_MOCK_DATA', 'D:/CodexRuntime/universal-agent-platform/data/banking-mock.sqlite'))
-    configured_token = token if token is not None else os.getenv('BANKING_MOCK_TOKEN', '')
+    secret_file = Path('/run/secrets/BANKING_MOCK_TOKEN')  # Docker secret file in the Compose delivery
+    configured_token = token if token is not None else (secret_file.read_text(encoding='utf-8').rstrip('\r\n') if secret_file.is_file() else os.getenv('BANKING_MOCK_TOKEN', ''))
     delay = min(max(float(fault_delay if fault_delay is not None else os.getenv('BANKING_MOCK_FAULT_DELAY', '5')), .01), 120)
     store: Store | None = None
 

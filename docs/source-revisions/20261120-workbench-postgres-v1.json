@@ -1,0 +1,159 @@
+{
+  "revisionId": "20261120-workbench-postgres-v1",
+  "recordedAt": "2026-11-20T23:59:23.541595+00:00",
+  "baseCommit": "2d7e1d13c981b7e0636f4606bf8bf19c60f39f75",
+  "scope": "Worker state phase 2: the workbench (integration_mvp) store on PostgreSQL, one schema per tenant root, tenant-serialized writers, lease-based run recovery, read-only model catalog, one-time SQLite import; drill probe and recovery check for workbench data. Source, tooling and docs only; no production server touched; no model called.",
+  "actuallyRun": [
+    "workbench tests: 242 on SQLite, 246 on PostgreSQL 16; Worker tests: 509 on SQLite, 510 on PostgreSQL 16; lease tests 5 consecutive runs pass",
+    "ops tests 307 pass",
+    "previous release (commit 2d7e1d1, workbench on SQLite) -> this release -> rollback drill 7/7 on an empty Docker daemon with pulls blocked; workbench asset and encrypted credential written before the upgrade read back from PostgreSQL",
+    "fresh install drill 7/7; recovery check includes workbenchTenantSchemas",
+    "evidence directories contain none of the 13 environment secret values or the probe credential",
+    "central_verify.py --profile platform: 6/6 (Core 371, Semantic 80, Worker 510, scripts 307, contracts, Studio)"
+  ],
+  "notRun": [
+    "running several Worker replicas: cancel propagation across processes, cross-process span clocks, Compose replicas and Core-to-Worker routing are not done",
+    "a qualified release bundle (gate still needs capacity and the rights review)",
+    "first attempt of the cross-version drill failed in the sandbox because the earlier previous-release bundle had its images.tar deleted; the bundle was re-exported from commit 2d7e1d1"
+  ],
+  "changes": [
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 36260,
+      "sha256": "e47f0ba542308358201f21a087abddadd257b369cf1d25d5d90a8ba5498a5866",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 17970,
+      "sha256": "587ef36d961201143d9c904e1807b87d8a9611585abd975f682de6dde144ea8e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 41931,
+      "sha256": "c276fe6129e32f62826f78b089c6508a0a581c1c43ffaa72e20194de8518b478",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 27219,
+      "sha256": "d98d2a69ab6225fc099a724c9a7f6975af8ee9e755a2a274721a5aba3d8292ee",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 36234,
+      "sha256": "8058088afa8638751bde610e1f7cbe3edfe8fec71d1b7ac959a8af60ab960bc4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 61248,
+      "sha256": "3efe9d073897ef83fd545a3a4a9b9995040bbee74a52907dc2d7a8076eca72f2",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 23292,
+      "sha256": "7fea3e11b68eead37a74d5c81fd3ae3389052ebb534951877c197300950ee2fc",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/harness_runtime.py",
+      "bytes": 19757,
+      "sha256": "4b945febe83ddd189171acb0da576628506b17b5d16b65a71c7ad848e7429d4a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/model_catalog.py",
+      "bytes": 5304,
+      "sha256": "368e6b937883f65601ccaf422cbff1e3eca7409ef1c4403afe9390b21ef6730c",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/store.py",
+      "bytes": 78908,
+      "sha256": "5cdde3b586fe767591da0e7bebf0545399d4bab9b4f7fa59be2f4ed57b50ebe0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_gateway_store.py",
+      "bytes": 18830,
+      "sha256": "1486b01db0540c26b8456da9e8c38da6650d93739ace834ec9957b5c3df3138f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_store.py",
+      "bytes": 13971,
+      "sha256": "b5b32afdbd2fdc5e9e460aa9a0c8359c402cfb68a843c053e6cf615ede5b2771",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/pyproject.toml",
+      "bytes": 1267,
+      "sha256": "6029db22b2a17b420abe5e48f4b7cefeed2d406fb49be14d055bbe6e99ad0eac",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/conftest.py",
+      "bytes": 1416,
+      "sha256": "9fc2f073fac5cf8b7abb6ac3dd9de04acc32c11f592309adf4d373425f51ea69",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/test_model_catalog.py",
+      "bytes": 7745,
+      "sha256": "4bb363b584e55194a416371fc5c5bdd80785d676cd32bbee339ed5ebbeb5adbe",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/state_db.py",
+      "bytes": 9658,
+      "sha256": "3d4d936a8ae5ae5525bbbb15cac11284370eb7819e32fa71b70dc9639bd3ecd4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/state_import.py",
+      "bytes": 5260,
+      "sha256": "82b8c32822b9265ee2204e55dc48f9bbba4efa12d0774f099d6483f8a9a60459",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/workbench.py",
+      "bytes": 18034,
+      "sha256": "6197c1d32b73bae9f4c0678c403055aeea0b70792c4ec919f2d71be726ae15d6",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uv.lock",
+      "bytes": 165209,
+      "sha256": "091e5b0bec51690830c767ee160105a4683ff2714def0fb80cc31dbda0032df2",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/postgres_state.py",
+      "bytes": 10566,
+      "sha256": "77e4a1b14a85a10d1f4a7c09f7e3849d11b473b8e280edc1587d0cf77c65575a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/conftest.py",
+      "bytes": 1416,
+      "sha256": "9fc2f073fac5cf8b7abb6ac3dd9de04acc32c11f592309adf4d373425f51ea69",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/state_faults.py",
+      "bytes": 1437,
+      "sha256": "49d9f849631ad3c888d56705a6e4c9bac9159b633e7daa3cc08f089fa1688a0e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_postgres_state.py",
+      "bytes": 9061,
+      "sha256": "84ddbe6ef9c01f532a53763842899769c3b82b259f9a555da339ba8ee97e2274",
+      "operation": "add"
+    }
+  ]
+}

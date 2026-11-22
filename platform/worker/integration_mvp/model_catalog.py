@@ -5,6 +5,7 @@ SQLite reads its live WAL normally; immutable mode would hide recent API updates
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import sqlite3
 import stat
 import threading
 
+from . import postgres_state
 from .store import MVPError, Store, _dpapi
 
 
@@ -49,6 +51,14 @@ class ModelCatalog:
         self._known_secrets = set()
         self._closed = True
         self._key = self._existing_key()
+        if postgres_state.enabled():
+            # Delivery mode: the tenant's existing schema, read in READ ONLY transactions (no table creation/import).
+            try:
+                self._db = postgres_state.Database(self.root, readonly=True)
+            except (LookupError, ValueError, OSError) as exc:
+                raise MVPError('MODEL_CATALOG_UNAVAILABLE', '模型目录暂时无法读取。', 503) from exc
+            self._closed = False
+            return
         database = self.root / 'state.sqlite3'
         _unlinked(database)
         if not stat.S_ISREG(database.stat().st_mode) or database.resolve(strict=True).parent != self.root:
@@ -86,13 +96,21 @@ class ModelCatalog:
 
     def get_workspace_policy(self, name):
         Store._protocol_identity('workspace_policy', name, 'administrator')
-        with self._lock:
+        with self._lock, self._read_errors():
             row = self._db.execute('SELECT data FROM protocol_records WHERE namespace=? AND owner=? AND id=?',
                 ('workspace_policy', 'administrator', name)).fetchone()
             return json.loads(row['data']) if row else None
 
+    @staticmethod
+    @contextmanager
+    def _read_errors():
+        try:
+            yield
+        except postgres_state.database_errors() as exc:
+            raise MVPError('MODEL_CATALOG_UNAVAILABLE', '模型目录暂时无法读取。', 503) from exc
+
     def resolve_credential(self, ref, target, purpose):
-        with self._lock:
+        with self._lock, self._read_errors():
             _, secret = Store._resolve_credential_row(self, ref, target, purpose)
             return secret
 

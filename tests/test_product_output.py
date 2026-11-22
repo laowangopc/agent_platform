@@ -11,7 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from integration_mvp.store import Store,MVPError
 from integration_mvp.runtime import Engine
 from integration_mvp.product_output import SCHEMAS,validate_answer
-from server.product_studio_bootstrap import install_product_assets
+from legacy.product_studio_bootstrap import install_product_assets
 
 def demo():
     return {'summary':'TEST_ONLY 回访演示','files':[{'path':'index.html','encoding':'utf8',

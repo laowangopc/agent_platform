@@ -68,7 +68,7 @@ verb 3
                 with sftp.open('/opt/yitong-uap/shared/product-vpn/'+name,'wx') as out:out.write(value)
                 sftp.chmod('/opt/yitong-uap/shared/product-vpn/'+name,0o600)
             for name in ['vpn-init.sh','vpn-connect-proxy.cjs']:
-                with sftp.open('/opt/yitong-uap/shared/product-vpn/'+name,'wx') as out:out.write((PROJECT/'server/product_studio'/name).read_bytes())
+                with sftp.open('/opt/yitong-uap/shared/product-vpn/'+name,'wx') as out:out.write((PROJECT/'legacy/product_studio'/name).read_bytes())
                 sftp.chmod('/opt/yitong-uap/shared/product-vpn/'+name,0o644)
         script=f'''set -e
 chown -R root:root /opt/yitong-uap/shared/product-vpn

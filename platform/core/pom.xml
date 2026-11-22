@@ -16,5 +16,8 @@
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
   </dependencies>
-  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>
+  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
+    <!-- core-1.0.0-exec.jar is the runnable application; PropertiesLauncher (ZIP layout) adds LOADER_PATH jars, which is
+         how optional extensions such as core-banking are mounted. The plain core-1.0.0.jar is what extensions compile against. -->
+    <configuration><classifier>exec</classifier><layout>ZIP</layout></configuration></plugin></plugins></build>
 </project>

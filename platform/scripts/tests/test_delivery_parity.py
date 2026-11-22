@@ -1,0 +1,401 @@
+"""Static guards for the Compose delivery package.
+
+Each test pins a defect that only showed up when the stack was actually built and started (2026-11-13/14), so the
+package cannot silently drift from the running system again. These are file checks, not a live qualification.
+"""
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+
+import yaml
+
+PLATFORM = Path(__file__).resolve().parents[2]
+DEPLOY = PLATFORM / 'deploy'
+SCRIPTS = PLATFORM / 'scripts'
+
+
+def load(name, path):
+    loader = importlib.machinery.SourceFileLoader(name, str(path))
+    spec = importlib.util.spec_from_loader(name, loader)
+    value = importlib.util.module_from_spec(spec)
+    loader.exec_module(value)
+    return value
+
+
+deploy_tool = load('delivery_deploy_tool', SCRIPTS / 'deploy_tool.py')
+uapctl = load('delivery_uapctl', PLATFORM / 'uapctl')
+compose = json.loads((DEPLOY / 'compose.yaml').read_text(encoding='utf-8'))
+services = compose['services']
+
+
+def dockerfile(kind):
+    return (DEPLOY / f'Dockerfile.{kind}').read_text(encoding='utf-8')
+
+
+def test_worker_image_contains_everything_the_worker_imports_at_start():
+    for kind in ('worker', 'worker.pdf'):
+        text = dockerfile(kind)
+        for needed in ('COPY worker/uap_worker', 'COPY worker/integration_mvp', 'COPY collaboration /opt/uap/platform/collaboration',
+                       'COPY contracts /opt/uap/platform/contracts', 'WORKDIR /opt/uap/platform/worker',
+                       'UAP_HARNESS_NODE=/usr/local/bin/node', 'UAP_DSH_ROOT=/opt/uap/runtime/dsh', 'adapter.probe'):
+            assert needed in text, (kind, needed)
+
+
+def test_studio_image_copies_the_vite_plugins_and_manual_sources():
+    text = dockerfile('studio')
+    for needed in ('manualPlugin.mjs', 'manualSections.mjs', 'designSystem.mjs', 'docs/manual-images', 'docs/manual-downloads',
+                   'worker/integration_mvp/web'):
+        assert needed in text, needed
+
+
+def test_images_do_not_need_a_remote_dockerfile_frontend_and_accept_an_extra_build_ca():
+    for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock'):
+        text = dockerfile(kind)
+        assert '# syntax=' not in text, kind  # would pull docker/dockerfile from Docker Hub at build time
+        assert 'id=uap_build_ca,required=false' in text, kind
+    assert compose['secrets']['uap_build_ca']['file'] == '${UAP_BUILD_CA_FILE:-./no-build-ca.pem}'
+    assert (DEPLOY / 'no-build-ca.pem').read_bytes() == b''  # default must be an empty file inside the project directory
+    for name in ('core', 'semantic', 'worker', 'studio', 'dsh-host', 'minio'):
+        assert services[name]['build']['secrets'] == ['uap_build_ca'], name
+
+
+def test_dsh_host_is_part_of_the_delivery_and_of_backup_scope():
+    host = services['dsh-host']
+    assert host['networks'] == ['backend'] and host['read_only'] is True
+    assert host['volumes'] == ['dsh-data:/var/lib/uap/dsh'] and 'dsh-data' in compose['volumes']
+    assert host['depends_on']['core'] == {'condition': 'service_healthy'}
+    assert host['environment']['UAP_DSH_GATEWAY_URL'] == 'http://worker:8092/collaboration/llm/v1'
+    assert 'dsh-host' in deploy_tool.WRITERS and 'dsh-data' in deploy_tool.DATA_VOLUMES
+    assert 'UAP_DSH_GATEWAY_SECRET' in deploy_tool.SECRET_KEYS
+    for name in ('Dockerfile.dsh', 'Dockerfile.dsh.dockerignore', 'fetch-superagent.mjs', 'no-build-ca.pem'):
+        assert name in deploy_tool.CONFIG_DEPLOY_FILES and (DEPLOY / name).is_file(), name
+
+
+def test_workers_and_core_receive_the_settings_the_running_platform_uses():
+    for name in ('worker', 'temporal-worker'):
+        env = services[name]['environment']
+        assert env['UAP_WORKBENCH_ENABLED'] == 'true' and 'UAP_DSH_GATEWAY_SECRET' in services[name]['secrets']
+        for key in ('UAP_WORKBENCH_LEGACY_TENANT', 'UAP_WORKBENCH_LEGACY_ROOT', 'UAP_WORKBENCH_DATA_ROOT', 'UAP_WORKBENCH_PUBLIC_ORIGIN'):
+            assert env[key], (name, key)
+    core = services['core']['environment']
+    for key in ('UAP_ASYNC_ENABLED', 'UAP_MAX_ACTIVE_TASKS', 'UAP_WORKBENCH_PUBLIC_ORIGIN', 'UAP_BOOTSTRAP_ADMIN_ISSUER', 'UAP_BOOTSTRAP_ADMIN_SUBJECT'):
+        assert key in core, key
+    template = (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    assert 'UAP_DSH_GATEWAY_SECRET=GENERATE_A_UNIQUE_SECRET' in template
+
+
+def test_published_ports_are_reachable_but_grant_no_outbound_access():
+    # Docker does not publish ports for services attached only to an internal network.
+    assert compose['networks']['backend']['internal'] is True
+    ingress = compose['networks']['ingress']
+    assert ingress['driver_opts']['com.docker.network.bridge.enable_ip_masquerade'] == 'false'
+    for name, service in services.items():
+        if service.get('ports'):
+            assert service['networks'] == ['backend', 'ingress'], name
+        else:
+            assert 'ingress' not in service.get('networks', []), name
+
+
+def test_unprivileged_nginx_can_write_its_tmpfs_directories():
+    for mount in services['studio']['tmpfs']:
+        assert 'uid=101,gid=101' in mount, mount
+    production = (DEPLOY / 'compose.production.yaml').read_text(encoding='utf-8')
+    assert production.count('uid=101,gid=101') == 3
+
+
+def test_health_checks_do_not_pass_during_postgres_initialisation():
+    # The image's init phase runs a temporary server on the Unix socket only, then restarts.
+    assert '-h 127.0.0.1' in services['postgres']['healthcheck']['test'][1]
+    assert "'pg_isready', '-h', '127.0.0.1'" in (SCRIPTS / 'deploy_tool.py').read_text(encoding='utf-8')
+    assert '/api/health' in services['core']['healthcheck']['test'][3]
+
+
+def test_realm_declares_the_tenant_claim_attribute_as_admin_only():
+    realm = json.loads((DEPLOY / 'keycloak' / 'uap-realm.json').read_text(encoding='utf-8'))
+    component = realm['components']['org.keycloak.userprofile.UserProfileProvider'][0]
+    profile = json.loads(component['config']['kc.user.profile.config'][0])
+    attributes = {a['name']: a for a in profile['attributes']}
+    assert attributes['tenant_id']['permissions'] == {'view': ['admin'], 'edit': ['admin']}
+    assert 'required' not in attributes['email']  # username based accounts; do not force an email address
+    assert {'username', 'email', 'firstName', 'lastName'} <= set(attributes)
+
+
+def test_older_backups_without_later_volumes_remain_restorable():
+    current = deploy_tool.DATA_VOLUMES
+    older = [volume for volume in current if volume not in deploy_tool.LATER_VOLUMES]
+    assert older == ['semantic-data', 'worker-data', 'minio-data'] and older != current
+
+
+def test_uapctl_only_maps_names_onto_existing_tools():
+    head, rest = uapctl.split(['--env-file', 'e.env', '--production', 'backup-dir', '--project=p', '--output', 'out'])
+    assert head == ['--env-file', 'e.env', '--production', '--project=p'] and rest == ['backup-dir', '--output', 'out']
+    assert uapctl.DEPLOY_TOOL['offline-export'] == 'images-export' and uapctl.DEPLOY_TOOL['check'] == 'config-check'
+    assert uapctl.COMPOSE['up'] == ['up', '-d', '--no-build', '--pull', 'never']  # never builds or pulls implicitly
+    assert uapctl.COMPOSE['down'] == ['down']  # never removes data volumes
+    assert uapctl.main(['no-such-command']) == 2
+
+
+def test_object_storage_is_built_from_pinned_sources_not_pulled():
+    # The upstream minio/minio and minio/mc images for the pinned releases are no longer published (2026-11-13).
+    text = (DEPLOY / 'compose.yaml').read_text(encoding='utf-8')
+    assert 'minio/minio:' not in text and 'minio/mc:' not in text
+    image = services['minio']['image']
+    assert image.startswith('uap/objectstore:') and services['storage-init']['image'] == image
+    assert services['minio']['build']['dockerfile'] == 'deploy/Dockerfile.objectstore'
+    assert services['storage-init']['entrypoint'] == ['/bin/sh', '/scripts/init.sh']  # uses the mc client inside the same image
+    text = dockerfile('objectstore')
+    for needed in ('ARG UAP_MINIO_RELEASE=RELEASE.2025-04-22T22-12-26Z', 'ARG UAP_MC_RELEASE=RELEASE.2025-04-16T18-13-26Z',
+                   'FROM golang:1.24.2-bookworm', 'GOTOOLCHAIN=local', 'CGO_ENABLED=0', '-trimpath',
+                   'cmd.ReleaseTag=${UAP_MINIO_RELEASE}', 'cmd.ReleaseTag=${UAP_MC_RELEASE}',  # --version reports the pinned release
+                   'go version -m /out/minio', 'v0\\.0\\.0-$(pseudo "${UAP_MINIO_RELEASE}")',  # module pseudo-version matches the tag
+                   'SHA256SUMS', 'org.opencontainers.image.licenses="AGPL-3.0-only"', 'USER 10001:10001'):
+        assert needed in text, needed
+    assert image.split(':', 1)[1] == '2025-04-22'  # image tag follows the pinned server release date
+    for name in ('Dockerfile.objectstore', 'Dockerfile.objectstore.dockerignore'):
+        assert name in deploy_tool.CONFIG_DEPLOY_FILES and (DEPLOY / name).is_file(), name
+    inventory = (SCRIPTS / 'license-inventory.py').read_text(encoding='utf-8')
+    assert 'uap/objectstore image are AGPL-3.0' in inventory
+
+
+def test_offline_bundle_is_operable_without_a_source_checkout(tmp_path):
+    # Found in the 2026-11-18 offline drill: the bundle had no uapctl and no create-admin.py.
+    deploy_tool.copy_configs(tmp_path, PLATFORM)
+    assert (tmp_path / 'uapctl').is_file() and (tmp_path / 'uapctl').stat().st_mode & 0o100
+    for name in ('deploy_tool.py', 'generate-env.py', 'create-admin.py'):
+        assert (tmp_path / 'scripts' / name).is_file(), name
+    for name in ('compose.yaml', '.env.example', 'minio/init.sh', 'Dockerfile.objectstore', 'no-build-ca.pem'):
+        assert (tmp_path / 'deploy' / name).is_file(), name
+    # Found in the 2026-11-19 drill: importing a module from the bundle wrote scripts/__pycache__, after which the
+    # bundle no longer matched its manifest and offline-import refused it.
+    import os
+    import subprocess
+    import sys
+    env = {k: v for k, v in os.environ.items() if k != 'PYTHONDONTWRITEBYTECODE'}
+    for argv in ([tmp_path / 'uapctl', 'drill', '--help'], [tmp_path / 'scripts' / 'delivery-drill.py', '--help']):
+        subprocess.run([sys.executable, *argv], check=True, capture_output=True, env=env)
+    assert not list(tmp_path.rglob('__pycache__'))
+
+
+class _Docker:
+    project = 'uap-restore-live'
+    values = {'UAP_ENVIRONMENT_ID': 'acme-live', 'UAP_DATA_MODE': 'live'}
+
+    def require_frozen(self):
+        pass
+
+
+def _recovery_check(tmp_path, monkeypatch, baseline, actual):
+    import argparse
+    case = tmp_path / ('case-%d' % len(list(tmp_path.iterdir())))
+    bundle = case / 'backup'
+    bundle.mkdir(parents=True)
+    (bundle / 'manifest.json').write_text('{}', encoding='utf-8')
+    (bundle / 'recovery-state.json').write_text(json.dumps(baseline), encoding='utf-8')
+    data = {'environmentId': 'acme-live', 'dataMode': 'live', 'project': 'uap-live'}
+    monkeypatch.setattr(deploy_tool, 'verify_bundle', lambda value, expected=None: (bundle, data))
+    monkeypatch.setattr(deploy_tool, 'database_inventory', lambda docker: actual)
+    output = case / 'check'
+    args = argparse.Namespace(bundle=str(bundle), output=str(output))
+    try:
+        deploy_tool.recovery_check(_Docker(), args)
+    except RuntimeError:
+        pass  # a failed check is reported in the evidence file as well as raised
+    return json.loads((output / 'recovery-check.json').read_text(encoding='utf-8'))
+
+
+def test_recovery_check_covers_agent_invocation_tables_and_accepts_older_backups(tmp_path, monkeypatch):
+    sql = deploy_tool.database_inventory.__code__.co_consts
+    text = ' '.join(c for c in sql if isinstance(c, str)) + deploy_tool.WORKER_STATE_SQL
+    for table in ('agent_channels', 'agent_sessions', 'agent_turns'):
+        assert 'FROM ' + table in text, table
+    old = {'packageCount': 1, 'objectCount': 0, 'snapshotCount': 0, 'snapshotDigest': 'a', 'artifactCount': 0, 'artifactDigest': 'b',
+           'harnessSessionCount': 0, 'unknownEffects': 0, 'activeJobs': 0, 'uncertainChanges': 0}
+    new = dict(old, channelDigest='c1', agentSessionCount=2, agentSessionDigest='s', agentTurnCount=3, agentTurnDigest='t',
+               harnessRunCount=1, harnessEventDigest='e', skillInvocationCount=1, skillStepDigest='k', actionReceiptDigest='a', workbenchTenantSchemas=1)
+    assert all(key in text for key in deploy_tool.LATER_RECOVERY_CHECKS)
+    report = _recovery_check(tmp_path, monkeypatch, new, dict(new))
+    assert report['passed'] is True and set(deploy_tool.LATER_RECOVERY_CHECKS) <= set(report['checks'])
+    report = _recovery_check(tmp_path, monkeypatch, new, dict(new, channelDigest='changed'))
+    assert report['passed'] is False and [k for k, v in report['checks'].items() if not v] == ['channelDigest']
+    report = _recovery_check(tmp_path, monkeypatch, old, dict(new))  # backup taken before these checks existed
+    assert report['passed'] is True and not set(deploy_tool.LATER_RECOVERY_CHECKS) & set(report['checks'])
+
+
+def test_semantic_image_ships_the_libraries_its_manifest_class_path_names():
+    # Found 2026-11-18: the image held only semantic.jar, so every reasoning/explanation request failed with
+    # NoClassDefFoundError (owlexplanation is deliberately kept outside the shaded jar).
+    pom = (PLATFORM / 'semantic' / 'pom.xml').read_text(encoding='utf-8')
+    assert '<Class-Path>lib/owlexplanation-5.0.1.jar lib/telemetry-5.0.0.jar</Class-Path>' in pom
+    assert '<outputDirectory>${project.build.directory}/lib</outputDirectory>' in pom
+    assert 'COPY --from=build /build/target/lib /app/lib' in dockerfile('semantic')
+
+
+def external_values(**overrides):
+    values = {'UAP_S3_ENDPOINT': 'https://s3.customer.example', 'UAP_STORAGE_NETWORK': 'uap-storage', 'UAP_S3_BUCKET': 'uap-assets'}
+    values.update(overrides)
+    return values
+
+
+def test_external_storage_settings_are_validated():
+    import pytest
+    deploy_tool.validate_external_storage(external_values())
+    deploy_tool.validate_external_storage(external_values(UAP_S3_ENDPOINT='http://10.0.0.5:9000', UAP_S3_ALLOW_HTTP='true'))
+    for bad in (external_values(UAP_S3_ENDPOINT='http://s3.customer.example'),           # plain HTTP needs an explicit opt-in
+                external_values(UAP_S3_ENDPOINT='https://user:pw@s3.customer.example'),  # no credentials in the URL
+                external_values(UAP_S3_ENDPOINT='https://s3.customer.example/bucket'),   # no path
+                external_values(UAP_S3_ENDPOINT='https://minio:9000'),                   # not the built-in service
+                external_values(UAP_STORAGE_NETWORK=''), external_values(UAP_S3_BUCKET='Bad_Bucket'),
+                external_values(UAP_S3_CA_FILE='relative/ca.pem')):
+        with pytest.raises(RuntimeError):
+            deploy_tool.validate_external_storage(bad)
+
+
+def test_external_storage_overlay_drops_minio_and_its_backup_volume():
+    text = (DEPLOY / 'compose.external-s3.yaml').read_text(encoding='utf-8')
+    for needed in ('profiles: [builtin-object-storage]', 'storage-init: !reset null', '${UAP_S3_ENDPOINT:?required}',
+                   'name: ${UAP_STORAGE_NETWORK:?required}', '/etc/uap/s3-ca.pem:ro'):
+        assert needed in text, needed
+    assert 'deploy/compose.external-s3.yaml' in deploy_tool.COMPOSE_FILES and 'compose.external-s3.yaml' in deploy_tool.CONFIG_DEPLOY_FILES
+    assert '--external-s3' in uapctl.MODE_FLAGS
+
+    class Selection:
+        values = {'UAP_DATA_MODE': 'live'}
+        compose_files = ['deploy/compose.yaml', 'deploy/compose.external-s3.yaml']
+        external_storage = deploy_tool.Docker.external_storage
+    selection = Selection()
+    assert 'minio-data' not in deploy_tool.Docker.data_volumes(selection)
+    selection.compose_files = ['deploy/compose.yaml']
+    assert 'minio-data' in deploy_tool.Docker.data_volumes(selection)
+    assert "verify=object_store_ca()" in (PLATFORM / 'worker' / 'uap_worker' / 'knowledge.py').read_text(encoding='utf-8')
+
+
+SECRET_NAMES = set(deploy_tool.SECRET_KEYS) | {'UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY'}
+
+
+def test_credentials_reach_containers_only_as_secret_files():
+    # No credential in any service environment (`docker inspect` would show it); every secret comes from the env file.
+    for name, service in services.items():
+        for key, value in service.get('environment', {}).items():
+            assert key not in SECRET_NAMES and not any('${' + secret in str(value) for secret in SECRET_NAMES), (name, key)
+        assert set(service.get('secrets', [])) <= set(compose['secrets']), name
+    for secret in SECRET_NAMES:
+        # Compose cannot inject environment-sourced secrets into read-only containers (found 2026-11-20): file sources.
+        assert compose['secrets'][secret] == {'file': '${UAP_SECRETS_DIR:?required}/' + secret}, secret
+    mock = (DEPLOY / 'compose.mock.yaml').read_text(encoding='utf-8')
+    assert 'BANKING_MOCK_TOKEN: ${' not in mock and 'file: ${UAP_SECRETS_DIR:?required}/BANKING_MOCK_TOKEN' in mock
+    # Each service receives only what it consumes.
+    assert services['semantic']['secrets'] == ['UAP_SERVICE_TOKEN']
+    assert 'UAP_MINIO_PASSWORD' not in services['worker']['secrets'] and 'UAP_DATABASE_PASSWORD' not in services['worker']['secrets']
+    assert services['studio'].get('secrets') is None
+    # File-native consumers and the wrapper for images that cannot read files.
+    assert services['postgres']['environment']['POSTGRES_PASSWORD_FILE'] == '/run/secrets/UAP_POSTGRES_ADMIN_PASSWORD'
+    assert services['minio']['environment']['MINIO_ROOT_PASSWORD_FILE'] == '/run/secrets/UAP_MINIO_PASSWORD'
+    assert services['core']['environment']['SPRING_CONFIG_IMPORT'] == 'optional:configtree:/run/secrets/'
+    assert services['keycloak']['entrypoint'][:2] == ['/bin/sh', '/uap/secret-env.sh'] and services['keycloak']['entrypoint'][-1] == '/opt/keycloak/bin/kc.sh'
+    assert services['temporal']['entrypoint'][-1] == '/etc/temporal/entrypoint.sh' and services['temporal']['command'] == ['autosetup']
+    assert services['worker']['environment']['UAP_KNOWLEDGE_DSN'] == 'postgresql://knowledge_app@postgres:5432/uap_knowledge'
+    assert 'secret-env.sh' in deploy_tool.CONFIG_DEPLOY_FILES and (DEPLOY / 'secret-env.sh').is_file()
+
+
+def test_secret_env_wrapper_exports_only_named_files_and_runs_the_original_entrypoint(tmp_path):
+    import subprocess
+    secrets = tmp_path / 'run' / 'secrets'
+    secrets.mkdir(parents=True)
+    (secrets / 'UAP_TEMPORAL_DB_PASSWORD').write_text('s3cret-value\n', encoding='utf-8')
+    script = (DEPLOY / 'secret-env.sh').read_text(encoding='utf-8').replace('/run/secrets/', str(secrets) + '/')
+    wrapper = tmp_path / 'secret-env.sh'
+    wrapper.write_text(script, encoding='utf-8')
+    done = subprocess.run(['sh', str(wrapper), 'POSTGRES_PWD=UAP_TEMPORAL_DB_PASSWORD', '--', 'sh', '-c', 'printf "%s|%s" "$POSTGRES_PWD" "$0"', 'arg0'],
+                          capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert done.returncode == 0 and done.stdout == 's3cret-value|arg0'
+    missing = subprocess.run(['sh', str(wrapper), 'X=NOT_THERE', '--', 'true'], capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert missing.returncode == 65
+    bad = subprocess.run(['sh', str(wrapper), 'X=../etc', '--', 'true'], capture_output=True, text=True, env={'PATH': '/usr/bin:/bin'})
+    assert bad.returncode == 64
+
+
+def test_secret_files_are_derived_from_the_environment_file(tmp_path, monkeypatch):
+    import os
+    env = tmp_path / 'uap.env'
+    env.write_text('x', encoding='utf-8')
+    values = {key: 'v-' + key for key in deploy_tool.SECRET_KEYS}
+    monkeypatch.delenv('UAP_SECRETS_DIR', raising=False)
+    directory = deploy_tool.materialize_secrets(env, values)
+    assert directory == tmp_path / 'uap.env.secrets' and os.environ['UAP_SECRETS_DIR'] == str(directory)
+    assert oct(directory.stat().st_mode & 0o777) == '0o700'
+    assert (directory / 'UAP_SERVICE_TOKEN').read_text(encoding='utf-8') == 'v-UAP_SERVICE_TOKEN'
+    assert (directory / 'UAP_MODEL_API_KEY').read_text(encoding='utf-8') == ''  # optional keys exist, empty
+    values['UAP_SERVICE_TOKEN'] = 'rotated'
+    deploy_tool.materialize_secrets(env, values)
+    assert (directory / 'UAP_SERVICE_TOKEN').read_text(encoding='utf-8') == 'rotated'
+    assert not list(directory.glob('.*.tmp'))
+
+
+def test_worker_state_lives_in_postgresql_and_existing_installs_gain_the_role():
+    import re
+    for name in ('worker', 'temporal-worker'):
+        env = services[name]['environment']
+        assert env['UAP_WORKER_STATE_DSN'] == env['UAP_HARNESS_POSTGRES_DSN'] == 'postgresql://worker_app@postgres:5432/uap_worker'
+        assert 'UAP_WORKER_DB_PASSWORD' in services[name]['secrets']
+        assert env['UAP_WORKBENCH_RUN_LEASE_SECONDS'] == '45'  # workbench runs are leased, not reset by other Workers
+        assert services[name]['depends_on']['db-bootstrap'] == {'condition': 'service_completed_successfully'}
+    bootstrap = services['db-bootstrap']
+    assert bootstrap['entrypoint'] == ['bash', '/scripts/10-init.sh'] and bootstrap['restart'] == 'no' and bootstrap['read_only'] is True
+    assert bootstrap['depends_on'] == {'postgres': {'condition': 'service_healthy'}} and 'UAP_POSTGRES_ADMIN_PASSWORD' in bootstrap['secrets']
+    script = (DEPLOY / 'postgres' / '10-init.sh').read_text(encoding='utf-8')
+    assert "CREATE ROLE worker_app" in script and "CREATE DATABASE uap_worker OWNER worker_app" in script
+    assert 'CREATE DATABASE keycloak OWNER' not in script.replace("SELECT 'CREATE DATABASE keycloak OWNER", '')  # every create is guarded
+    assert 'UAP_WORKER_DB_PASSWORD' in deploy_tool.SECRET_KEYS
+    assert 'UAP_WORKER_DB_PASSWORD=GENERATE_A_UNIQUE_SECRET' in (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    registered = (PLATFORM / 'worker' / 'uap_worker' / 'state_import.py').read_text(encoding='utf-8')
+    stores = re.search(r'return \[(.*?)\]\n', registered.split('def registered_stores')[1], re.S).group(1)
+    drill = load('parity_drill', SCRIPTS / 'delivery-drill.py')
+    assert stores.count('STORE') + stores.count('ACTIONS') == drill.WORKER_STATE_STORES
+    assert 'db-bootstrap' in drill.ONE_SHOT
+    assert 'from integration_mvp.store import Store' in drill.WORKBENCH_PROBE and drill.has_workbench_postgres(PLATFORM)
+    assert "NOT LIKE 'workbench:%'" in deploy_tool.WORKER_STATE_SQL and 'workbenchTenantSchemas' in deploy_tool.LATER_RECOVERY_CHECKS
+
+
+def test_add_missing_appends_new_template_keys_without_touching_existing_values(tmp_path):
+    import subprocess
+    import sys
+    env = tmp_path / 'old.env'
+    env.write_text('COMPOSE_PROJECT_NAME=uap-live\nUAP_SERVICE_TOKEN=keep-me\n', encoding='utf-8')
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    text = env.read_text(encoding='utf-8')
+    assert text.startswith('COMPOSE_PROJECT_NAME=uap-live\nUAP_SERVICE_TOKEN=keep-me\n')
+    values = dict(line.split('=', 1) for line in text.splitlines() if '=' in line and not line.startswith('#'))
+    assert len(values['UAP_WORKER_DB_PASSWORD']) == 64 and values['UAP_SERVICE_TOKEN'] == 'keep-me'
+    before = text
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    assert env.read_text(encoding='utf-8') == before  # repeating adds nothing
+
+
+def test_banking_extension_is_a_separate_image_selected_only_by_its_overlay():
+    # 2026-11-22: the banking extension moved to platform/core-banking and is not in the standard Core image.
+    text = dockerfile('core')
+    assert 'FROM eclipse-temurin:21.0.9_10-jre-jammy AS core' in text and 'FROM core AS core-banking' in text
+    assert text.rstrip().splitlines()[-1] == 'FROM core'  # the default target is the standard image
+    assert 'ENV LOADER_PATH=/app/extensions' in text and 'core-1.0.0-exec.jar' in text
+    banking = yaml.safe_load((DEPLOY / 'compose.banking.yaml').read_text(encoding='utf-8'))['services']['core']
+    assert banking['image'] == 'uap/core-banking:1.0.0' and banking['build']['target'] == 'core-banking'
+    assert 'deploy/compose.banking.yaml' in deploy_tool.COMPOSE_FILES and 'compose.banking.yaml' in deploy_tool.CONFIG_DEPLOY_FILES
+    pom = (PLATFORM / 'core' / 'pom.xml').read_text(encoding='utf-8')
+    assert '<classifier>exec</classifier><layout>ZIP</layout>' in pom
+    kernel = {p.name for p in (PLATFORM / 'core' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'core').glob('*.java')}
+    extension = {p.name for p in (PLATFORM / 'core-banking' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'banking').glob('*.java')}
+    assert not any(name.startswith(('Bank', 'ExternalBanking')) for name in kernel) and len(extension) == 9
+    # 2026-11-22: own package, found through Spring Boot auto-configuration; the kernel never names it.
+    imports = PLATFORM / 'core-banking' / 'src' / 'main' / 'resources' / 'META-INF' / 'spring' / 'org.springframework.boot.autoconfigure.AutoConfiguration.imports'
+    assert imports.read_text(encoding='utf-8').strip() == 'io.uap.banking.BankingAutoConfiguration'
+
+
+def test_an_upgrade_may_add_the_banking_extension_but_never_drop_it():
+    base, mock, banking, pdf = 'deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml'
+    # Backups recorded before the split ran banking inside Core: selecting the extension now is the same deployment.
+    assert deploy_tool.same_selection([base, mock], [base, mock, banking])
+    assert deploy_tool.same_selection([base], [base, banking]) and deploy_tool.same_selection([base, banking], [base, banking])
+    assert not deploy_tool.same_selection([base, banking], [base]) and not deploy_tool.same_selection([base], [base, pdf])
+    assert deploy_tool.same_release_modes([base, banking], [base])
+    assert not deploy_tool.same_release_modes([base], [base, banking])

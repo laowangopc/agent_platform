@@ -1,12 +1,33 @@
+# Optional build input:  --secret id=uap_build_ca,src=<pem>   extra CA bundle trusted during the build only
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /build
-COPY core/pom.xml ./pom.xml
-COPY core/src ./src
-RUN mvn -B -ntp package -DskipTests
-FROM eclipse-temurin:21.0.9_10-jre-jammy
-RUN useradd --uid 10001 --create-home uap
+# The reactor pom builds Core and the optional banking extension together (no local install step).
+COPY pom.xml ./pom.xml
+COPY core/pom.xml ./core/pom.xml
+COPY core/src ./core/src
+COPY core-banking/pom.xml ./core-banking/pom.xml
+COPY core-banking/src ./core-banking/src
+RUN --mount=type=secret,id=uap_build_ca,required=false \
+    if [ -s /run/secrets/uap_build_ca ]; then \
+      cp "$JAVA_HOME/lib/security/cacerts" /tmp/build-cacerts && chmod 600 /tmp/build-cacerts && \
+      awk '/BEGIN CERTIFICATE/{n++} n{print > ("/tmp/build-ca-" n ".pem")}' /run/secrets/uap_build_ca && \
+      for f in /tmp/build-ca-*.pem; do keytool -importcert -noprompt -alias "uap-build-$(basename "$f" .pem)" -file "$f" -keystore /tmp/build-cacerts -storepass changeit >/dev/null; done && \
+      export MAVEN_OPTS="-Djavax.net.ssl.trustStore=/tmp/build-cacerts -Djavax.net.ssl.trustStorePassword=changeit"; \
+    fi; \
+    mvn -B -ntp package -DskipTests
+# Standard Core: the kernel only. Extension jars on LOADER_PATH (/app/extensions, empty here) join the classpath.
+FROM eclipse-temurin:21.0.9_10-jre-jammy AS core
+RUN useradd --uid 10001 --create-home uap && mkdir -p /app/extensions
 WORKDIR /app
-COPY --from=build /build/target/core-1.0.0.jar /app/core.jar
+COPY --from=build /build/core/target/core-1.0.0-exec.jar /app/core.jar
+ENV LOADER_PATH=/app/extensions
 USER 10001:10001
 EXPOSE 8088
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]
+
+# Banking deployments (uap/core-banking, compose.banking.yaml): the same Core plus the banking extension.
+FROM core AS core-banking
+COPY --from=build /build/core-banking/target/core-banking-1.0.0.jar /app/extensions/core-banking-1.0.0.jar
+
+# Default target: the standard image.
+FROM core

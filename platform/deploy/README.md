@@ -1,5 +1,159 @@
 # Deployment and operations
 
+## Banking extension is a separate module and image
+
+* `platform/core-banking` holds the banking agent adapter, the bank-customer end-user binding and the `/api/banking`,
+  `/api/external/banking` routes. The standard `uap/core` image has none of it (those routes return 404).
+* Core starts through Spring Boot's PropertiesLauncher; jars in `LOADER_PATH=/app/extensions` (empty in `uap/core`) join
+  the classpath and Core's component scan. The `core-banking` target of `Dockerfile.core` (`uap/core-banking`) adds the
+  extension jar there.
+* `--banking` selects `compose.banking.yaml` (Core from `uap/core-banking`) for every `uapctl` command, and
+  `offline-export --banking` bundles that image. Mock deployments always include it.
+* Upgrading a deployment from before the split (whose Core contained banking): add `--banking` and use a bundle exported
+  with `--banking`. An upgrade may add the extension; it refuses to drop an installed one.
+* Build and test both: `mvn -pl core-banking -am verify` from `platform/` (reactor `platform/pom.xml`; no install step).
+* `server/` moved to `legacy/` (read-only archive, Python package `legacy`); it is not part of this delivery.
+
+## Workbench data on PostgreSQL
+
+* The workbench (`integration_mvp`: assets, credentials, runs, spans, events, artifact records, audit, conversations)
+  now lives in the `uap_worker` database, one schema per tenant root (`wb_` + 32 hex).
+  * The schema name is created when the tenant root is first opened and kept in `<root>/private/state-schema`, next to
+    the tenant's credential key. Back up and restore the Worker volume and the database together (`uapctl backup` does).
+  * Credentials keep their ciphertext, nonce, tag and version; they are still decrypted with the tenant's key file.
+  * A tenant's `state.sqlite3` is imported once, on first open (`worker_state_imports`: `workbench:<schema>`); the file
+    stays in place and asset paging cursors stay valid.
+  * Writers of one tenant are serialized across Worker processes (advisory lock), so versions and event sequence
+    numbers never collide or skip.
+* **Runs are recovered by lease** (`UAP_WORKBENCH_RUN_LEASE_SECONDS`, default 45; heartbeat every 15 s). When a Worker
+  stops, its unfinished runs become UNKNOWN once the lease expires (about 45 s), and are never re-run. Runs of other
+  live Workers are untouched. Earlier releases marked every unfinished run UNKNOWN as soon as a Worker started.
+* The recovery check gains `workbenchTenantSchemas`; the delivery drill writes a workbench asset and an encrypted
+  credential before the upgrade and reads both back afterwards.
+* Not done yet for running several Worker replicas: cancel requests reach only the process executing the run, span
+  durations use an in-process clock, and Compose replicas / Core-to-Worker routing are not configured.
+
+## Per-release image tags
+
+* `offline-export` and `offline-export-candidate` retag every platform-built image (`uap/*`) with the release tag and
+  rewrite the bundle's Compose files to match. Third-party images keep their pinned upstream tags; the source tree's
+  Compose files and local builds are unchanged.
+  * Release bundles: `<VERSION>-<first 12 hex of the tested source digest>` (from the qualification report).
+  * Candidates: `<VERSION>-candidate-<UTC time>`.
+  * Override with `--release-tag`; `platform/VERSION` holds the version, the manifest records `version` and `releaseTag`.
+* Two releases' images coexist on one host, and backups archive the bundle's Compose files. A rollback therefore runs the
+  previous release's images again without importing them.
+* Exercised in a sandbox: bundle X (`1.0.0-drill-x`) → bundle Y (`1.0.0-drill-y`, a different Worker image) → rollback,
+  7/7 steps on an empty Docker daemon with pulls blocked, with no re-import; both Worker images were present afterwards.
+
+## 2026-11-20 Docker secrets and Worker state on PostgreSQL
+
+* **Credentials reach containers only as read-only secret files.**
+  * `uapctl` derives `<env file>.secrets/<NAME>` (directory 0700) from the environment file on every run, and Compose
+    mounts each service's own secrets at `/run/secrets/<NAME>` (`file:` sources).
+  * Environment-sourced secrets do not work because Compose cannot inject them into read-only containers.
+  * No container environment holds a credential; the delivery drill checks this with `docker inspect`.
+  * Keycloak and Temporal run their own entrypoints through `secret-env.sh`.
+* **Worker state lives in the PostgreSQL database `uap_worker`** (role `worker_app`, secret `UAP_WORKER_DB_PASSWORD`).
+  * Covers the harness journal, Skill plans, action receipts, MCP snapshots, collaboration budget, model bindings and
+    LangGraph checkpoints.
+  * Each store's tables are created at Worker start, and an existing SQLite file is imported once.
+  * The one-shot `db-bootstrap` service re-runs the idempotent role script on every `up`.
+  * Before upgrading an existing install, run `./uapctl init --add-missing --output ENV`, then take the pre-upgrade backup.
+  * Still on SQLite: the bank recommendation tool gates (their file digest is pinned by a published domain package).
+    The workbench data moved in phase 2 (see the top of this file).
+* **Rolling back across versions** with bundles exported before per-release tags (no `releaseTag` in the manifest): import
+  the previous bundle again before `rollback`. Later bundles do not need this (see below).
+* **Exercised in a sandbox, on an empty Docker daemon with pulls blocked:**
+  * previous version → this version → rollback: 7/7 steps, with a harness journal entry surviving the move from SQLite
+    to PostgreSQL;
+  * fresh install of this version: 7/7 steps;
+  * Worker tests: 510 on SQLite and on PostgreSQL 16.
+
+## 2026-11-20 external storage, legal review package, protocol errors
+
+* **`--external-s3`** (`compose.external-s3.yaml`) uses the customer's S3-compatible storage instead of the built-in MinIO.
+  * The customer provisions the bucket (with versioning) and the application identity with the same least-privilege
+    policy as `minio/init.sh`.
+  * The workers join `UAP_STORAGE_NETWORK` and trust an optional private CA (`UAP_S3_CA_FILE`).
+  * Validation: https only (unless `UAP_S3_ALLOW_HTTP=true`), no path or credentials in the endpoint.
+  * Backups leave `minio-data` out and say so; restoring the bucket to the same point in time is the customer's job.
+  * Every command, including `uapctl drill`, takes the same flag.
+* **Upgrades keep the deployment's site overlays** (egress, external storage). Only `--pdf`/`--production`, which select
+  images, must match the release.
+* **Distribution rights:**
+  * `scripts/rights-review-template.py` drafts the review for legal; every decision stays `pending`, so the gate stays
+    BLOCKED until legal decides.
+  * `docker buildx build --target source --output type=local,dest=DIR -f deploy/Dockerfile.objectstore ..` exports the
+    exact MinIO/mc module sources for AGPL requests.
+* **Core returns 405** (with `Allow`), 415 and 404 for protocol errors instead of 500.
+
+## 2026-11-19 platform release gate and delivery drill
+
+* **Two release gate profiles** (`scripts/release-gate.py --profile`, ADR 0006).
+  * `platform`, the default: exact images, `local/central_verify.py --profile platform` (contracts, core, semantic, worker,
+    scripts, studio), the delivery drill record, a frozen recovery check, the dependency inventory, measured capacity, and a
+    human distribution-rights review of the source and every image.
+  * Real-model evaluation and business application acceptance are application acceptance, per domain package; they no
+    longer block the platform release.
+  * `banking-mock` is the unchanged banking 1.0 gate described below.
+  * `offline-export` accepts either report kind and records the profile in the bundle manifest.
+* **`uapctl drill`** (`scripts/delivery-drill.py`, shipped in bundles) runs the bundle's own `uapctl` on a deployment whose
+  project and `UAP_ENVIRONMENT_ID` both contain a `drill` segment. It covers offline install, PKCE sign-in, `/api/v1`, object
+  storage least privilege, backup/restore, `upgrade --drill` and rollback. It writes a `DEPLOYMENT_ACCEPTANCE` record with
+  observed and expected values and hashed evidence, which is the gate's `--operations` input. Backups stay in `--work`.
+* **`upgrade --drill`** accepts a candidate bundle on drill deployments only. Its checkpoint is marked `DRILL_NOT_A_RELEASE`.
+* **Nothing run from a bundle writes `__pycache__`** (it would make the bundle differ from its manifest).
+* **Exercised in a sandbox:** the platform central verification passed and all 7 drill steps passed on an empty Docker
+  daemon with registry pulls blocked. The gate on that evidence reports `readyForPlatformRelease=false`: capacity is NOT_RUN
+  (no platform baseline before phase 3) and distribution rights are BLOCKED (no human review). Formal export refuses that
+  report. No capacity or rights evidence was fabricated.
+
+## 2026-11-18 object storage and delivery drill
+
+* **Object storage is built, not pulled.** `Dockerfile.objectstore` compiles MinIO `RELEASE.2025-04-22T22-12-26Z` and mc
+  `RELEASE.2025-04-16T18-13-26Z` from their pinned Go module sources (Go 1.24.2, no CGO) into one image, `uap/objectstore:2025-04-22`,
+  used by both `minio` and `storage-init`. The build fails unless the recorded module pseudo-versions match the pinned tags and `--version`
+  reports the pinned release; the image carries the build manifest, SHA256 sums and an AGPL notice under `/usr/share/uap/objectstore/`.
+  `UAP_GOPROXY` selects the Go module proxy. MinIO and mc are AGPL-3.0: review the obligations before delivering to a customer.
+* **Offline bundles are self-contained.** Bundles (and backups) now include `uapctl` and `scripts/create-admin.py`, so an offline host runs
+  `./uapctl init / offline-import --candidate / up / create-admin` from the bundle directory without a source checkout. Keep the environment
+  file outside the bundle: import verifies that the bundle contains exactly the files in its manifest.
+* **`recovery-check` covers the agent invocation tables** (`agent_channels`, `agent_sessions`, `agent_turns`). Backups taken before this
+  change have no baseline for them and are checked on the original ten items.
+* **The Semantic image now ships `/app/lib`** (`owlexplanation`, `telemetry`), which the shaded jar's manifest Class-Path names.
+  Without it every OWL reasoning or explanation request failed with `NoClassDefFoundError`; the health check did not show it.
+* **Exercised in a sandbox** on an empty Docker daemon whose registry pulls all fail: candidate offline install, sign-in, `/api/v1`,
+  `upgrade-check`, rejection of a candidate bundle by `upgrade`, and backup → change → `rollback` → `recovery-check`.
+  A qualified `upgrade`/`offline-export` was not run: the release gate still requires banking 1.0 evidence (real model evaluation,
+  capacity, banking mock) that does not exist, and no gate report was fabricated. Details: operator manual, sections 10 and 11.
+
+## 2026-11-14 delivery update
+
+`./uapctl` (in `platform/`) is the single entry point; it only calls the tooling described below under consistent names
+(`init`, `check`, `build`, `pull`, `up`, `down`, `status`, `create-admin`, `backup`, `restore`, `recovery-check`, `upgrade`, `rollback`,
+`offline-export`, `offline-import`). The Chinese operator manual is `docs/私有化交付手册-20261113.md`.
+
+What changed, all found by actually building and starting the stack:
+
+* **Images match the running system.** The Worker image now contains `integration_mvp`, `collaboration`, `contracts`, Node and the pinned
+  Harness SDK, in the repository's own layout under `/opt/uap/platform`; the Studio image copies the manual and design-system plugins. The
+  new `dsh-host` service (`Dockerfile.dsh`) runs Super-agent coordination and the Harness Agent Team; its build runs the adapter contract tests.
+* **Published ports work.** Port-publishing services join the `ingress` network in addition to the internal `backend` network. Masquerading is
+  disabled on `ingress`, so it grants no outbound access. Previously no port was published at all.
+* **Unprivileged nginx can start.** Its tmpfs mounts carry `uid=101,gid=101`.
+* **Health checks wait for the real PostgreSQL server** (TCP, not the initialization phase's temporary socket server); Core has a health
+  check and `dsh-host` waits for it. `restore` uses the same readiness check and now reports the database error text when it fails.
+* **Tenant claim.** The realm's user profile declares `tenant_id` (administrators only). Keycloak 24+ silently drops undeclared attributes,
+  so users created after the first import had no tenant claim. Email is optional.
+* **First administrator.** `./uapctl create-admin --env-file ENV --username NAME --tenant TENANT` creates the user and sets
+  `UAP_BOOTSTRAP_ADMIN_ISSUER` / `UAP_BOOTSTRAP_ADMIN_SUBJECT`; the paragraph below about creating users manually still applies to later users.
+* **Extra build CA.** Every Dockerfile accepts the optional BuildKit secret `uap_build_ca` (`UAP_BUILD_CA_FILE`, a PEM file inside `deploy/`)
+  for builds behind a TLS-inspecting proxy. It is used during the build only. No Dockerfile needs a remote `# syntax=` frontend.
+* **Backups** include the new `dsh-data` volume; bundles made before it existed still restore with their own archived Compose files.
+
+Known gap (resolved 2026-11-18, see above): the pinned `minio/minio` and `minio/mc` images could not be pulled from Docker Hub or mirrors on 2026-11-13.
+
 ## Banking 1.0 deployment and qualification additions
 
 Centralized verification is in progress. Guard tests and local synthetic business chains are recorded separately from container qualification. No real model evaluation, declared capacity exercise, Linux installation, offline restore or distribution-rights clearance is claimed to have passed.

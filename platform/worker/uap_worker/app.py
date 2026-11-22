@@ -30,6 +30,13 @@ from . import schedules
 
 app = FastAPI(title="Universal Agent Platform Worker", version="1.0.0")
 
+
+@app.on_event("startup")
+def _prepare_state() -> None:
+    """Worker state tables (and the one-time SQLite import) exist before the first request."""
+    from . import state_import
+    state_import.prepare()
+
 from .workbench import install_workbench
 install_workbench(app)
 from .collaboration_gateway import install as install_collaboration_gateway
