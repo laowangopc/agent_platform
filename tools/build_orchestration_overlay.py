@@ -1,4 +1,4 @@
-"""Write server/orchestration-overlay-20261112.json: the exact files deploy_orchestration.py overlays on the live release.
+"""Write legacy/orchestration-overlay-20261112.json: the exact files deploy_orchestration.py overlays on the live release.
 
 For each file: new SHA256 (this checkout) and, for modified files, the SHA256 at the baseline commit, which the live
 release must still have. Regenerate after changing any listed file:  python tools/build_orchestration_overlay.py
@@ -7,8 +7,11 @@ from __future__ import annotations
 import hashlib, json, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from deploy_orchestration import local  # noqa: E402
+
 PROJECT = Path(__file__).resolve().parents[1]
-OUTPUT = PROJECT / 'server' / 'orchestration-overlay-20261112.json'
+OUTPUT = PROJECT / 'legacy' / 'orchestration-overlay-20261112.json'  # paths inside it keep the live release layout (server/)
 BASELINE = 'b3cb280'  # last commit before the orchestration adapters
 FILES = [
     'platform/collaboration/orchestration.lock.json',
@@ -38,7 +41,7 @@ def git_blob(rev: str, path: str) -> bytes | None:
 def main() -> int:
     rows = []
     for path in FILES:
-        raw = (PROJECT / path).read_bytes()
+        raw = local(PROJECT, path).read_bytes()
         base = git_blob(BASELINE, path)
         row = {'path': path, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
                'operation': 'modify' if base is not None else 'add'}

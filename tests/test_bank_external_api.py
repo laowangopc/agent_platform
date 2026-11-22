@@ -12,7 +12,7 @@ import pytest
 from fastapi import FastAPI
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from server.bank_external import BankGateway, BankExternalMiddleware, canonical
+from legacy.bank_external import BankGateway, BankExternalMiddleware, canonical
 
 TOKEN = 'mbf_test_only_caller_credential_1234567890'
 OTHER_TOKEN = 'mbf_test_only_other_credential_1234567890'
@@ -406,7 +406,7 @@ async def test_running_sse_poll_preserves_bank_user_without_resubmission(tmp_pat
 
 def test_legacy_receipt_migration_preserves_original_tables_and_scopes_bank_user(tmp_path):
     import sqlite3
-    from server.bank_external import Journal,ApiError
+    from legacy.bank_external import Journal,ApiError
     path=tmp_path/'old.sqlite'
     with sqlite3.connect(path) as db:
         db.execute('CREATE TABLE conversations(id TEXT PRIMARY KEY,caller TEXT,agent TEXT,source_id TEXT,client_key TEXT)')

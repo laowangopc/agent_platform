@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from integration_mvp.app import create_app
 from integration_mvp.store import MVPError
-from server.product_studio_bootstrap import install_product_assets
+from legacy.product_studio_bootstrap import install_product_assets
 
 WORK=Path('D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/isolated-failures')
 ADMIN='TEST_ONLY_admin_'+('a'*40)

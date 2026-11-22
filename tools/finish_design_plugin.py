@@ -30,7 +30,7 @@ def collect():
     catalog=public('/assets');capabilities=public('/capabilities');schema=public('/openapi.json')
     save('ASSET-CATALOG-DELIVERED.json',catalog);save('CAPABILITIES-DELIVERED.json',capabilities);save('openapi-design-v1.json',schema)
     for name,value in [('DESIGN-ASSET-INVENTORY.json',catalog),('openapi-design-v1.json',schema)]:
-        (PROJECT/'server'/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        (PROJECT/'legacy'/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     assert capabilities['browserExecutor']['status']=='UP'
     assert 'PPTX' in capabilities['assetSchemas']['formats']
     bindings=[]

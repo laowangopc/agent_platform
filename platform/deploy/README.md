@@ -1,5 +1,19 @@
 # Deployment and operations
 
+## Banking extension is a separate module and image
+
+* `platform/core-banking` holds the banking agent adapter, the bank-customer end-user binding and the `/api/banking`,
+  `/api/external/banking` routes. The standard `uap/core` image has none of it (those routes return 404).
+* Core starts through Spring Boot's PropertiesLauncher; jars in `LOADER_PATH=/app/extensions` (empty in `uap/core`) join
+  the classpath and Core's component scan. The `core-banking` target of `Dockerfile.core` (`uap/core-banking`) adds the
+  extension jar there.
+* `--banking` selects `compose.banking.yaml` (Core from `uap/core-banking`) for every `uapctl` command, and
+  `offline-export --banking` bundles that image. Mock deployments always include it.
+* Upgrading a deployment from before the split (whose Core contained banking): add `--banking` and use a bundle exported
+  with `--banking`. An upgrade may add the extension; it refuses to drop an installed one.
+* Build and test both: `mvn -pl core-banking -am verify` from `platform/` (reactor `platform/pom.xml`; no install step).
+* `server/` moved to `legacy/` (read-only archive, Python package `legacy`); it is not part of this delivery.
+
 ## Workbench data on PostgreSQL
 
 * The workbench (`integration_mvp`: assets, credentials, runs, spans, events, artifact records, audit, conversations)

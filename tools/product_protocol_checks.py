@@ -14,7 +14,7 @@ def main():
     token=(RUNTIME/'private/product-studio/business-token.txt').read_text().strip()
     admin=(PRIVATE/'admin-token.txt').read_text().strip()
     other=(PRIVATE/'integration-token.txt').read_text().strip()
-    tls=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-product-ca.pem'))
+    tls=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'))
     result={'status':'FAIL','checks':[],'timestamp':stamp()}
     def check(name,condition):
         result['checks'].append({'name':name,'passed':bool(condition)})

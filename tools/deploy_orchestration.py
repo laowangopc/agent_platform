@@ -18,17 +18,23 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
-MANIFEST = PROJECT / 'server' / 'orchestration-overlay-20261112.json'
+MANIFEST = PROJECT / 'legacy' / 'orchestration-overlay-20261112.json'
 REMOTE_ROOT = '/opt/yitong-uap/full'
 REMOTE_DIR = REMOTE_ROOT + '/incoming/orchestration'
 REMOTE_FILES = ['server/orchestration_deploy_remote.py', 'server/orchestration-runtime.py']
+
+
+def local(project: Path, release_path: str) -> Path:
+    """Manifest paths name files in the live release layout, where these tools still live under server/; in this
+    repository that directory moved to legacy/ (2026-11-22)."""
+    return project / ('legacy/' + release_path[len('server/'):] if release_path.startswith('server/') else release_path)
 
 
 def load_manifest(project: Path = PROJECT, manifest: Path = MANIFEST) -> dict:
     value = json.loads(manifest.read_text(encoding='utf-8'))
     bad = []
     for item in value['files']:
-        path = project / item['path']
+        path = local(project, item['path'])
         actual = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
         if actual != item['sha256']:
             bad.append({'path': item['path'], 'expected': item['sha256'], 'local': actual})
@@ -42,7 +48,7 @@ def build_overlay(manifest: dict, project: Path, output: Path) -> Path:
     """Deterministic tar of exactly the manifest files (fixed mode/mtime), verified against the manifest."""
     with tarfile.open(output, 'w:gz') as package:
         for item in sorted(manifest['files'], key=lambda i: i['path']):
-            raw = (project / item['path']).read_bytes()
+            raw = local(project, item['path']).read_bytes()
             info = tarfile.TarInfo(item['path']); info.size = len(raw); info.mode = 0o644; info.mtime = 0
             package.addfile(info, io.BytesIO(raw))
     return output
@@ -86,7 +92,7 @@ def main(argv=None) -> int:
             raise SystemExit(prepared['stderr'])
         with ssh.open_sftp() as sftp:
             for rel in REMOTE_FILES:  # server module and runtime tool, from the reviewed checkout
-                sftp.put(str(PROJECT / rel), f'/tmp/{Path(rel).name}')
+                sftp.put(str(local(PROJECT, rel)), f'/tmp/{Path(rel).name}')
             sftp.put(str(MANIFEST), '/tmp/orchestration-overlay.json')
             if args.command == 'stage':
                 overlay = build_overlay(manifest, PROJECT, work / 'overlay.tar.gz')

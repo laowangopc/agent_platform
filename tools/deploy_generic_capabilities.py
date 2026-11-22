@@ -22,7 +22,7 @@ def stage():
      p=Path(folder)/name
      if p.suffix=='.pyc':continue
      assert not p.is_symlink() and not getattr(p.lstat(),'st_file_attributes',0)&0x400
-     raw=p.read_bytes();rel=p.relative_to(PROJECT).as_posix();member=tarfile.TarInfo(rel);member.size=len(raw);member.mode=0o644;target.addfile(member,io.BytesIO(raw));extra.append({'path':rel,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
+     raw=p.read_bytes();rel=p.relative_to(PROJECT).as_posix();rel='server/'+rel[7:] if rel.startswith('legacy/') else rel;member=tarfile.TarInfo(rel);member.size=len(raw);member.mode=0o644;target.addfile(member,io.BytesIO(raw));extra.append({'path':rel,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
   with ssh.open_sftp() as channel:channel.put(str(archive),ROOT+'/incoming/generic-resources.tar.gz')
   result=run(ssh,'tar -xzf '+ROOT+'/incoming/generic-resources.tar.gz -C '+shlex.quote(value['source'])+'\n',sudo=True);assert result['exitCode']==0
   source['files'].extend(extra);source['resourceArchiveSha256']=hashlib.sha256(archive.read_bytes()).hexdigest();write(WORK/'SOURCE-FILES.json',source)

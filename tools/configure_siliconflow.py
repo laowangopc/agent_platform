@@ -15,7 +15,7 @@ ORIGIN = 'https://124.221.210.78:9443'
 
 def main():
     token = (RUNTIME / 'private/shared-host-12422121078/admin-token.txt').read_text(encoding='utf-8').strip()
-    context = ssl.create_default_context(cafile=str(PROJECT / 'server/certs/124.221.210.78-product-ca.pem'))
+    context = ssl.create_default_context(cafile=str(PROJECT / 'legacy/certs/124.221.210.78-product-ca.pem'))
 
     def call(path, method='GET', body=None):
         request = Request(ORIGIN + path, method=method,

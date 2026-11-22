@@ -11,7 +11,7 @@ from shared_host_deploy import RUNTIME,PROJECT,PRIVATE,write
 def main():
     root=RUNTIME/'gap-closure-20261104/materials';root.mkdir(parents=True,exist_ok=True)
     token=(RUNTIME/'private/product-studio/business-token.txt').read_text().strip();admin=(PRIVATE/'admin-token.txt').read_text().strip()
-    tls=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-product-ca.pem'))
+    tls=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'))
     outcomes=[]
     with httpx.Client(base_url='https://124.221.210.78:9443',verify=tls,trust_env=False,timeout=40) as client:
         auth={'Authorization':'Bearer '+token};mgmt={'Authorization':'Bearer '+admin}

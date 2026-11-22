@@ -20,7 +20,7 @@ WORK = ROOT / 'siliconflow/platform-real-20261104'
 
 async def main():
     WORK.mkdir(parents=True, exist_ok=True)
-    context = ssl.create_default_context(cafile=str(PROJECT / 'server/certs/124.221.210.78-product-ca.pem'))
+    context = ssl.create_default_context(cafile=str(PROJECT / 'legacy/certs/124.221.210.78-product-ca.pem'))
     business = (ROOT / 'private/product-studio/business-token.txt').read_text().strip()
     admin = (ROOT / 'private/shared-host-12422121078/admin-token.txt').read_text().strip()
     result = {'verifiedAt': datetime.now(timezone.utc).isoformat(), 'status': 'PARTIAL',

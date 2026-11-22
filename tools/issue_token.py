@@ -86,7 +86,7 @@ def issue(client, admin_token, caller_id, agents, days=30, capabilities=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url', default='https://192.168.0.76:8443')
-    parser.add_argument('--ca', type=Path, default=Path(__file__).resolve().parents[1] / 'server/certs/192.168.0.76-ca.pem')
+    parser.add_argument('--ca', type=Path, default=Path(__file__).resolve().parents[1] / 'legacy/certs/192.168.0.76-ca.pem')
     parser.add_argument('--admin-token-file', type=Path, default=Path('D:/CodexRuntime/yitong-universal-agent-platform/private/api-admin-token.txt'))
     parser.add_argument('--caller', required=True)
     parser.add_argument('--agent', action='append', required=True)

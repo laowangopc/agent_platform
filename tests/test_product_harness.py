@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx,pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from test_product_output import setup,demo
-from server.product_studio_bootstrap import install_product_assets
+from legacy.product_studio_bootstrap import install_product_assets
 from integration_mvp.network import Route
 
 @pytest.mark.asyncio

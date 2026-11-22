@@ -3,7 +3,7 @@
   python tools/rehearse_orchestration_deploy.py --work <empty dir> --superagent-src <checkout of the pinned commit>
          --worker-python <python with the Worker dependencies and pytest> [--state-db <superagent.sqlite>]
 
-Runs the real server/orchestration_deploy_remote.py (and orchestration-runtime.py) against a scratch root whose
+Runs the real legacy/orchestration_deploy_remote.py (and orchestration-runtime.py) against a scratch root whose
 "live" release is the baseline commit, with systemctl/journalctl/docker shims and stub health endpoints, through:
 inspect, refused stage on a tampered live file, stage, install, switch refused while runs are active, switch whose
 health check fails (must restore), switch, rollback. Prints a table and exits non-zero on any unexpected result.
@@ -80,7 +80,7 @@ def main(argv=None) -> int:
     parser.add_argument('--superagent-src', type=Path, required=True)
     parser.add_argument('--worker-python', required=True)
     parser.add_argument('--state-db', type=Path)
-    parser.add_argument('--baseline', default=json.loads((PROJECT / 'server/orchestration-overlay-20261112.json').read_text())['baselineCommit'])
+    parser.add_argument('--baseline', default=json.loads((PROJECT / 'legacy/orchestration-overlay-20261112.json').read_text())['baselineCommit'])
     args = parser.parse_args(argv)
     if args.work.exists() and any(args.work.iterdir()):
         raise SystemExit('--work must be empty')
@@ -89,12 +89,12 @@ def main(argv=None) -> int:
     servers = [http.server.ThreadingHTTPServer(('127.0.0.1', 0), Ok) for _ in range(2)]
     for server in servers:
         threading.Thread(target=server.serve_forever, daemon=True).start()
-    manifest_path = PROJECT / 'server/orchestration-overlay-20261112.json'
+    manifest_path = PROJECT / 'legacy/orchestration-overlay-20261112.json'
     overlay = build_overlay(load_manifest(), PROJECT, args.work / 'overlay.tar.gz')
     base_env = dict(os.environ, PATH=f'{paths["bin"]}{os.pathsep}{os.environ["PATH"]}', UAP_ORCHESTRATION_NODE=shutil.which('node'),
                     REHEARSE_LOG=str(args.work / 'systemctl.log'))
     name = '20261112T200000000000Z-orchestration-v1'
-    remote = [sys.executable, str(PROJECT / 'server/orchestration_deploy_remote.py'), '--root', str(root), '--units', str(units),
+    remote = [sys.executable, str(PROJECT / 'legacy/orchestration_deploy_remote.py'), '--root', str(root), '--units', str(units),
               '--unit-source', 'files', '--health-seconds', '6',
               *sum((['--health-url', f'http://127.0.0.1:{s.server_address[1]}/h'] for s in servers), [])]
     results, failures = [], []
@@ -140,7 +140,7 @@ def main(argv=None) -> int:
          and not (root / 'runtime/orchestration/current').is_symlink() else 'state not restored')
 
     def switched(b, p):
-        status = json.loads(subprocess.run([sys.executable, str(PROJECT / 'server/orchestration-runtime.py'), '--root', str(root), '--units', str(units),
+        status = json.loads(subprocess.run([sys.executable, str(PROJECT / 'legacy/orchestration-runtime.py'), '--root', str(root), '--units', str(units),
                                             '--unit-source', 'files', '--no-systemctl', 'status'], capture_output=True, text=True, env=base_env).stdout)
         rel = {u: v['release'] for u, v in status['consumers']['full'].items()}
         if b.get('status') != 'SWITCHED' or not all(r.endswith(name) for r in rel.values()):

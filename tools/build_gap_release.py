@@ -37,7 +37,7 @@ def main():
     release = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-r3.1'
     work = RUNTIME / 'gap-completion-r3' / release
     work.mkdir()
-    template = PROJECT / 'server/business_template'
+    template = PROJECT / 'legacy/business_template'
     imported = json.loads((template / 'TEMPLATE-IMPORT.json').read_text(encoding='utf-8'))
     changed = []
     baseline = {item['path']: item['sha256'] for item in imported['files']}
@@ -73,7 +73,7 @@ def main():
     if admin_passwords['bank-acceptance'] == admin_passwords['small-loan']:
         raise ValueError('Business administrator passwords must be distinct')
     ca_key = serialization.load_pem_private_key((PRIVATE / 'tls-ca-key.pem').read_bytes(), password=None)
-    ca = x509.load_pem_x509_certificate((PROJECT / 'server/certs/192.168.0.76-ca.pem').read_bytes())
+    ca = x509.load_pem_x509_certificate((PROJECT / 'legacy/certs/192.168.0.76-ca.pem').read_bytes())
     server_key = serialization.load_pem_private_key((PRIVATE / 'tls-server-key.pem').read_bytes(), password=None)
     now = datetime.now(timezone.utc)
     names = ['server02.dev.ares.ai.yitong', 'agent.yitong.test', 'acceptance.yitong.test', 'loan.yitong.test']

@@ -1,5 +1,7 @@
 # 通用智能体平台项目约定
 
+- 2026-11-22 目录调整：`server/` 已整体移到 `legacy/`（只读归档，Python 包名 `legacy`）；下文历史条目中的 `server/...` 路径按此对应到 `legacy/...`，线上主机发行目录布局不变。银行扩展已拆为 `platform/core-banking`，标准 Core 镜像不带，部署用 `--banking` 选用。
+
 - 2026-11-08 图文操作手册：操作手册不得只交付纯文字或缺少相对图片的Markdown。1.3版固定35张当前云端界面，图注区分真实空目录和未保存示例；PDF与离线HTML内嵌图片，ZIP包含原文及图片。手册、图片、PDF摘要不匹配时前端构建拒绝；维护指南按原实际步骤同步。实际发布、浏览器、PDF及微信发送以`D:/CodexRuntime/yitong-universal-agent-platform/manual-illustrated-20261108/FINAL-HANDOFF.json`为准；截图不是模型或业务执行证明。
 
 

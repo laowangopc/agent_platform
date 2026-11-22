@@ -1,7 +1,7 @@
 """Actual authenticated full-platform checks; credentials remain restricted runtime files."""
 import argparse,base64,hashlib,json,pathlib,ssl,time,urllib.request,urllib.error,urllib.parse
 ROOT=pathlib.Path('D:/CodexRuntime/yitong-universal-agent-platform');WORK=ROOT/'full-platform-20261104';PRIVATE=ROOT/'private/full-platform-12422121078'
-CA=pathlib.Path(__file__).resolve().parents[1]/'server/certs/124.221.210.78-product-ca.pem'
+CA=pathlib.Path(__file__).resolve().parents[1]/'legacy/certs/124.221.210.78-product-ca.pem'
 BASE='https://124.221.210.78:9443/platform/api'
 opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=str(CA))))
 def api(path,body=None,method=None):

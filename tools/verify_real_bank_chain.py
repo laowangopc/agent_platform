@@ -10,7 +10,7 @@ from shared_host_deploy import RUNTIME,PROJECT,PRIVATE,write,stamp,connect,run
 def main():
     work=RUNTIME/'gap-closure-20261104/real-bank';work.mkdir(parents=True,exist_ok=True)
     secret=(PRIVATE/'api-business-token.txt').read_text().strip();admin=(PRIVATE/'admin-token.txt').read_text().strip()
-    tls=ssl.create_default_context(cafile=str(PROJECT/'server/certs/124.221.210.78-product-ca.pem'))
+    tls=ssl.create_default_context(cafile=str(PROJECT/'legacy/certs/124.221.210.78-product-ca.pem'))
     ssh=connect()
     try:
         identity=run(ssh,"""/opt/yitong-uap/runtime/venv/bin/python - <<'PY'

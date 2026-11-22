@@ -5,8 +5,8 @@ from fastapi.testclient import TestClient
 from integration_mvp.app import create_app
 from integration_mvp.media_api import install_media_routes
 from integration_mvp.network import validate_profile
-from server.siliconflow_bootstrap import install_siliconflow_assets
-from server.product_app import install_media_management
+from legacy.siliconflow_bootstrap import install_siliconflow_assets
+from legacy.product_app import install_media_management
 
 
 ADMIN = 'TEST_ONLY_admin_' + ('a' * 36)

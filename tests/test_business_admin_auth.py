@@ -6,8 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / 'server/business_template'))
-from server.business_template.bank_core.app import create_app
+sys.path.insert(0, str(PROJECT / 'legacy/business_template'))
+from legacy.business_template.bank_core.app import create_app
 
 
 def make_instance(tmp_path, ident, domain):

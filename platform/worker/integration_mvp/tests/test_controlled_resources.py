@@ -46,7 +46,7 @@ console.log(JSON.stringify(definitions.map(d=>d.parameters)));dispose();
 
 def test_ppt_layout_preserves_long_content_with_bounded_continuation_pages():
  import importlib.util
- path=Path(__file__).resolve().parents[4]/'server/resource_layouts.py';spec=importlib.util.spec_from_file_location('resource_layouts',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ path=Path(__file__).resolve().parents[4]/'legacy/resource_layouts.py';spec=importlib.util.spec_from_file_location('resource_layouts',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  slide={'title':'较长的中文标题'*12,'bullets':['第'+str(i)+'项正文内容'*40 for i in range(5)]};pages=module.presentation_pages({'slides':[slide]})
  assert len(pages)>1 and ''.join(row for page in pages for row in page['rows'])==''.join(slide['bullets'])
  assert all(page['bodyTop']+(len(page['rows'])-1)*44<=638 for page in pages)
@@ -54,7 +54,7 @@ def test_ppt_layout_preserves_long_content_with_bounded_continuation_pages():
 
 def test_template_fill_preserves_source_zip_metadata_and_every_unchanged_part(tmp_path):
  import importlib.util,zipfile
- path=Path(__file__).resolve().parents[4]/'server/resource_templates.py';spec=importlib.util.spec_from_file_location('resource_templates',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ path=Path(__file__).resolve().parents[4]/'legacy/resource_templates.py';spec=importlib.util.spec_from_file_location('resource_templates',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  original=tmp_path/'source.pptx';target=tmp_path/'filled.pptx'
  files={'[Content_Types].xml':b'<Types/>','ppt/slides/slide1.xml':b'<root xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:t>TEST_ONLY</a:t></root>','ppt/media/image.bin':b'unchanged binary input'}
  with zipfile.ZipFile(original,'w') as archive:

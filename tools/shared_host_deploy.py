@@ -156,7 +156,7 @@ def prepare():
     (PRIVATE/'tls-ca-key.pem').write_bytes(pem(ca_key))
     ca_raw=ca.public_bytes(serialization.Encoding.PEM)
     (PRIVATE/'ca.pem').write_bytes(ca_raw)
-    public_ca=PROJECT/'server/certs/124.221.210.78-ca.pem'; public_ca.write_bytes(ca_raw)
+    public_ca=PROJECT/'legacy/certs/124.221.210.78-ca.pem'; public_ca.write_bytes(ca_raw)
     stage['gateway/tls-server-key.pem']=pem(server_key)
     stage['gateway/tls-server-cert.pem']=cert.public_bytes(serialization.Encoding.PEM)+ca_raw
     secret_values=[]
@@ -284,7 +284,7 @@ def deploy():
                 upload(ssh,sftp,path,REMOTE+'/incoming/'+name,expected)
             with sftp.open(REMOTE+'/incoming/DEPLOYMENT.json','wx') as stream: stream.write(json.dumps(manifest))
             sftp.chmod(REMOTE+'/incoming/DEPLOYMENT.json',0o600)
-        receipt['installation']=run(ssh,(PROJECT/'server/shared-host-install.sh').read_text(encoding='utf-8'),sudo=True,timeout=240)
+        receipt['installation']=run(ssh,(PROJECT/'legacy/shared-host-install.sh').read_text(encoding='utf-8'),sudo=True,timeout=240)
         receipt['status']='STARTED_REQUIRES_VERIFICATION' if receipt['installation']['exitCode']==0 else 'INSTALL_FAILED'
     except Exception as exc:
         receipt.update(status='FAILED',failureType=type(exc).__name__,message=str(exc))

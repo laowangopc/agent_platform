@@ -8,13 +8,13 @@ def sync(ssh,source):
     files=[];archive=WORK/'source.tar.gz'
     with tarfile.open(archive,'w:gz') as package:
         for root in ['platform','server','tools','docs','tests','examples']:
-            for folder,dirs,names in os.walk(PROJECT/root,followlinks=False):
+            for folder,dirs,names in os.walk(PROJECT/('legacy' if root=='server' else root),followlinks=False):
                 dirs[:]=[n for n in dirs if n not in {'node_modules','target','dist','.venv','.git','__pycache__','.pytest_cache'}]
                 for name in sorted(names):
                     p=pathlib.Path(folder)/name
                     if p.suffix in {'.pyc','.tsbuildinfo','.log'}:continue
                     if p.is_symlink() or getattr(p.lstat(),'st_file_attributes',0)&0x400:raise RuntimeError('Linked release source')
-                    rel=p.relative_to(PROJECT).as_posix();raw=p.read_bytes();entry=tarfile.TarInfo(rel);entry.size=len(raw);entry.mtime=int(p.stat().st_mtime);entry.mode=0o644;package.addfile(entry,io.BytesIO(raw));files.append({'path':rel,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
+                    rel=p.relative_to(PROJECT).as_posix();rel='server/'+rel[7:] if rel.startswith('legacy/') else rel;raw=p.read_bytes();entry=tarfile.TarInfo(rel);entry.size=len(raw);entry.mtime=int(p.stat().st_mtime);entry.mode=0o644;package.addfile(entry,io.BytesIO(raw));files.append({'path':rel,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
         for name in ['README.md','AGENTS.md','SOURCE-MANIFEST.json','SOURCE-REVISION.json','SOURCE-DELIVERY.md']:
             p=PROJECT/name
             if not p.exists():continue
