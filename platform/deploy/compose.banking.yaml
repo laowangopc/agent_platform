@@ -1,0 +1,10 @@
+# Banking extension (platform/core-banking): Core runs from the core-banking image, which adds the extension jar on
+# Core's LOADER_PATH. Selected with --banking; mock (banking-mock) deployments always include it.
+services:
+  core:
+    image: uap/core-banking:1.0.0
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.core
+      target: core-banking
+      secrets: [uap_build_ca]

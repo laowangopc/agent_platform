@@ -8,6 +8,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import yaml
+
 PLATFORM = Path(__file__).resolve().parents[2]
 DEPLOY = PLATFORM / 'deploy'
 SCRIPTS = PLATFORM / 'scripts'
@@ -368,3 +370,29 @@ def test_add_missing_appends_new_template_keys_without_touching_existing_values(
     before = text
     subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
     assert env.read_text(encoding='utf-8') == before  # repeating adds nothing
+
+
+def test_banking_extension_is_a_separate_image_selected_only_by_its_overlay():
+    # 2026-11-22: the banking extension moved to platform/core-banking and is not in the standard Core image.
+    text = dockerfile('core')
+    assert 'FROM eclipse-temurin:21.0.9_10-jre-jammy AS core' in text and 'FROM core AS core-banking' in text
+    assert text.rstrip().splitlines()[-1] == 'FROM core'  # the default target is the standard image
+    assert 'ENV LOADER_PATH=/app/extensions' in text and 'core-1.0.0-exec.jar' in text
+    banking = yaml.safe_load((DEPLOY / 'compose.banking.yaml').read_text(encoding='utf-8'))['services']['core']
+    assert banking['image'] == 'uap/core-banking:1.0.0' and banking['build']['target'] == 'core-banking'
+    assert 'deploy/compose.banking.yaml' in deploy_tool.COMPOSE_FILES and 'compose.banking.yaml' in deploy_tool.CONFIG_DEPLOY_FILES
+    pom = (PLATFORM / 'core' / 'pom.xml').read_text(encoding='utf-8')
+    assert '<classifier>exec</classifier><layout>ZIP</layout>' in pom
+    kernel = {p.name for p in (PLATFORM / 'core' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'core').glob('*.java')}
+    extension = {p.name for p in (PLATFORM / 'core-banking' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'core').glob('*.java')}
+    assert not any(name.startswith(('Bank', 'ExternalBanking')) for name in kernel) and len(extension) == 8
+
+
+def test_an_upgrade_may_add_the_banking_extension_but_never_drop_it():
+    base, mock, banking, pdf = 'deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml'
+    # Backups recorded before the split ran banking inside Core: selecting the extension now is the same deployment.
+    assert deploy_tool.same_selection([base, mock], [base, mock, banking])
+    assert deploy_tool.same_selection([base], [base, banking]) and deploy_tool.same_selection([base, banking], [base, banking])
+    assert not deploy_tool.same_selection([base, banking], [base]) and not deploy_tool.same_selection([base], [base, pdf])
+    assert deploy_tool.same_release_modes([base, banking], [base])
+    assert not deploy_tool.same_release_modes([base], [base, banking])

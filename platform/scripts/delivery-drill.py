@@ -214,11 +214,14 @@ class Drill:
             argv.append('--recovery')
         if self.args.external_s3:
             argv.append('--external-s3')
+        if self.args.banking:
+            argv.append('--banking')
         return self.run(label, argv + list(extra))
 
     def docker(self, project=None, root=None, recovery=False):
         namespace = argparse.Namespace(env_file=str(self.env), project=project or self.project, deployment_root=str(root or self.bundle),
-                                       pdf=False, production=False, egress=False, recovery=recovery, external_s3=self.args.external_s3)
+                                       pdf=False, production=False, egress=False, recovery=recovery, external_s3=self.args.external_s3,
+                                       banking=self.args.banking)
         return deploy_tool.Docker(namespace)
 
     def sql(self, docker, statement):
@@ -408,6 +411,10 @@ class Drill:
         self.observe('unauthenticatedDenied', call('anonymous', 'GET', '/api/v1/agents', token=False)[0], 401)
         status, text = call('wrong-principal', 'GET', '/api/v1/agents', headers={'X-UAP-Channel': 'drill-app'})
         self.observe('wrongPrincipalDenied', [status, 'CHANNEL_PRINCIPAL_MISMATCH' in text], [403, True])
+        # The banking extension is a separate image (compose.banking.yaml): its routes exist only where it is selected.
+        # Bundles from before the split ran it inside the standard Core image.
+        expected = self.args.banking or self.values.get('UAP_DATA_MODE') == 'mock' or not (self.bundle / 'deploy' / 'compose.banking.yaml').is_file()
+        self.observe('bankingRoutesPresent', call('banking-route', 'GET', '/api/banking/capabilities')[0] != 404, expected)
         self.evidence('calls.json', json.dumps(calls, ensure_ascii=False, indent=2))
 
     def object_storage(self):
@@ -536,6 +543,7 @@ def main(argv=None):
     parser.add_argument('--schema-compatibility-reviewed', action='store_true', help='Required when the upgrade bundle has different images')
     parser.add_argument('--work', required=True, help='New directory for backups and checkpoints (sensitive; kept out of the evidence)')
     parser.add_argument('--output', required=True, help='New evidence directory')
+    parser.add_argument('--banking', action='store_true', help='Drill a deployment with the banking extension (compose.banking.yaml)')
     parser.add_argument('--external-s3', action='store_true', help="Drill a deployment that uses the customer's S3 storage (compose.external-s3.yaml)")
     parser.add_argument('--host', default='localhost', help='Host name used for Studio and Keycloak; must match the realm redirect URIs')
     return Drill(parser.parse_args(argv)).execute()

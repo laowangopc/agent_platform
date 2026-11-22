@@ -34,9 +34,9 @@ SOURCE = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {'.git', 'target', 'node_modules', 'dist', '.venv', 'venv',
                  '__pycache__', '.pytest_cache', '.mypy_cache', '.playwright-cli',
                  'data', 'evidence', 'cache', 'output'}
-LOCAL_STEPS = ('contracts', 'core', 'semantic', 'worker', 'banking', 'scripts', 'studio', 'sdk')
+LOCAL_STEPS = ('contracts', 'core', 'core-banking', 'semantic', 'worker', 'banking', 'scripts', 'studio', 'sdk')
 # The platform release gate (release-gate.py --profile platform) requires exactly these steps; the banking
-# extension and the TypeScript SDK check belong to the banking-mock profile.
+# extension (core-banking Maven module, banking/ tests) and the TypeScript SDK check belong to the banking-mock profile.
 PROFILE_STEPS = {'full': LOCAL_STEPS, 'platform': ('contracts', 'core', 'semantic', 'worker', 'scripts', 'studio')}
 
 
@@ -191,6 +191,7 @@ def main(argv=None):
     steps = [
         ('contracts', [worker_python, str(root / 'contracts/verify_schemas.py')], root),
         ('core', maven(core_cache) + ['verify'], root / 'core'),
+        ('core-banking', maven(core_cache) + ['-pl', 'core-banking', '-am', 'verify'], root),
         ('semantic', maven(semantic_cache) + ['verify'], root / 'semantic'),
         ('worker', [worker_python, '-m', 'pytest', '-q', '--basetemp=' + str(output / 'pytest-temp'), '--junitxml=' + str(output / 'worker-junit.xml')], root / 'worker'),
         ('banking', [worker_python, '-m', 'pytest', '-q', 'banking/tests', '--basetemp=' + str(output / 'banking-pytest-temp'), '--junitxml=' + str(output / 'banking-junit.xml')], root),

@@ -22,7 +22,7 @@ import re
 import shutil
 from release_common import file_sha, image_ids, new_output, save, utc
 
-REQUIRED_STEPS = {'contracts','core','semantic','worker','banking','scripts','studio','sdk','live-check','live'}
+REQUIRED_STEPS = {'contracts','core','core-banking','semantic','worker','banking','scripts','studio','sdk','live-check','live'}
 REQUIRED_OPERATIONS = {'offline-install','backup-restore','pause-restart-resume','unknown-effect-reconcile',
     'permission-denial','artifact-download','credentials-decrypt','mock-live-versioned-binding','source-schema-drift','context-boundary',
     'keycloak-multi-role-organization','https','upgrade-failure-rollback','queue-resource-limits','capacity-cancellation-recovery'}

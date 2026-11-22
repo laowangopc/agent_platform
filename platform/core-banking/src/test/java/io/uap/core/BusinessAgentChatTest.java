@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import java.util.*;
 import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -18,7 +19,7 @@ class BusinessAgentChatTest {
   when(env.environmentId()).thenReturn("test-live");when(business.apps(any())).thenReturn(List.of());when(bank.customer(any())).thenReturn("C1");when(bank.config()).thenReturn(Map.of("packageId","test-bank","packageVersion","1.2.0"));
   when(env.released(any(),eq("test-bank"))).thenReturn(Map.of("id","test-bank","version","1.2.0","metadata",Map.of("taskContract","product-recommendation/1"),"agents",List.of(Map.of("id","wealth-loan-recommender","name","产品助手","skillIds",List.of("recommend"))),"skills",List.of(Map.of("id","recommend","name","产品推荐"))));
   when(bank.create(any(),any())).thenReturn(Map.of("id","bank-source","revision",1));when(bank.session(any(),eq("bank-source"))).thenReturn(Map.of("id","bank-source","revision",1));
-  service=new BusinessAgentChatService(p,runs,business,harness,bank,env,json);
+  var bindings=new EndUserBindings(List.of());var adapters=List.<AgentAdapter>of(new HarnessAgentAdapter(p,business,harness),new BankingAgentAdapter(p,json,bank,env,unavailable(),unavailable()));service=new BusinessAgentChatService(new AgentInvocationService(p,runs,env,json,new AgentChannelService(p,json,bindings),bindings,adapters));
  }
  Map<String,Object> create(){return service.create(who,Map.of("agentKey","bank:recommendation","clientSessionId","s1"));}
  void stubRun(String rid){
@@ -37,4 +38,28 @@ class BusinessAgentChatTest {
  @Test void processRequiresRunMembershipAndProjectsOnlyAuditableEventMetadata(){var s=create();assertThrows(ApiException.class,()->service.process(who,str(s,"id"),"unrelated-run",0));var event=Map.<String,Object>of("seq",1,"type","tool-completed","data",Map.of("capabilityId","bank.facts.query","argumentsDigest","h1","preview","customer secret raw values","reasoning_content","private analysis","client_secret","credential"));var safe=BusinessAgentChatService.safeEvent(event);assertEquals(Map.of("capabilityId","bank.facts.query","argumentsDigest","h1"),safe.get("data"));}
  @Test void missingIdentityIsAVisiblePreflightQuestionNotAFakeModelRun(){var s=create();when(bank.message(any(),any(),any())).thenThrow(new ApiException(422,"CUSTOMER_ID_REQUIRED","请提供客户ID"));var result=service.turn(who,str(s,"id"),Map.of("clientTurnId","identity-1","expectedRevision",1,"prompt","我有5万元"));assertEquals(false,result.get("busy"));assertEquals("",result.get("lastRunId"));var last=list(result.get("messages")).getLast();assertEquals(true,last.get("preflightOnly"));assertEquals(false,last.get("modelUsed"));assertEquals("NEED_INPUT",map(last.get("decision")).get("state"));assertEquals(false,map(result.get("customerContext")).get("confirmed"));verify(runs,never()).get(any(),any());}
  @Test void laterIdentityConfirmationPreservesTheUnexecutedBusinessQuestion(){var s=create();when(bank.message(any(),any(),any())).thenThrow(new ApiException(422,"CUSTOMER_ID_REQUIRED","请提供客户ID"));service.turn(who,str(s,"id"),Map.of("clientTurnId","identity-1","expectedRevision",1,"prompt","5万元，首次购买，接受波动"));stubRun("confirmed-run");doReturn(Map.of("runId","confirmed-run")).when(bank).message(any(),any(),any());service.turn(who,str(s,"id"),Map.of("clientTurnId","identity-2","expectedRevision",1,"prompt","客户ID：C1"));verify(bank).message(eq(who),eq("bank-source"),argThat(body->str(body,"message").contains("5万元，首次购买，接受波动")&&str(body,"message").contains("客户ID：C1")));}
+ /** The workbench has no end-user channel: these providers are never available. */
+ static <T> ObjectProvider<T> unavailable() {
+        return new ObjectProvider<>() {
+            @Override
+            public T getObject() {
+                throw new ApiException(503, "END_USER_CHANNEL_UNAVAILABLE", "工作台会话不经过终端用户渠道");
+            }
+
+            @Override
+            public T getObject(Object... args) {
+                return getObject();
+            }
+
+            @Override
+            public T getIfAvailable() {
+                return null;
+            }
+
+            @Override
+            public T getIfUnique() {
+                return null;
+            }
+        };
+    }
 }

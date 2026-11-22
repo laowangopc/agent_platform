@@ -27,9 +27,9 @@ LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDige
                          'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
                          'workbenchTenantSchemas')
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY']
-COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
+COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
@@ -203,7 +203,7 @@ class Docker:
         if not re.search(r'(?:^|[-_])' + self.values.get('UAP_DATA_MODE', 'INVALID') + r'(?:$|[-_])', self.project):
             fail('Compose project must contain its mock/live mode as a complete segment; separate projects, volumes, identity and secrets are mandatory')
         self.root = Path(args.deployment_root).resolve(strict=True) if getattr(args, 'deployment_root', None) else ROOT
-        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
         validate_deployment(self.values, self.compose_files, self.root)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
@@ -706,7 +706,7 @@ def upgrade_check(docker, args):
     _, backup_data = verify_bundle(args.bundle, 'uap-backup')
     if backup_data.get('project') != docker.project:
         fail('Backup belongs to another project')
-    if backup_data.get('composeFiles', ['deploy/compose.yaml']) != docker.compose_files:
+    if not same_selection(backup_data.get('composeFiles', ['deploy/compose.yaml']), docker.compose_files):
         fail('Select the same deployment modes as the verified backup')
     if not args.schema_compatibility_reviewed:
         fail('Review migration and rollback compatibility, then provide --schema-compatibility-reviewed')
@@ -724,8 +724,19 @@ def upgrade_check(docker, args):
 # can upgrade a deployment that uses them. --pdf and --production select different images and must match.
 SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml'}
 
+BANKING_OVERLAY = 'deploy/compose.banking.yaml'
+
+def same_selection(recorded, current):
+    """The current command selects the recorded deployment modes; it may add the banking extension, which deployments
+    recorded before the extension became a separate module (and mock deployments) ran inside the Core image."""
+    return [name for name in current if name != BANKING_OVERLAY or name in recorded] == list(recorded)
+
 def same_release_modes(release_files, deployment_files):
-    strip = lambda files: [name for name in files if name not in SITE_OVERLAYS]
+    """The release selects the same images as the deployment. The banking extension may be added at an upgrade:
+    deployments from before it became a separate module ran banking inside the standard Core image."""
+    strip = lambda files: [name for name in files if name not in SITE_OVERLAYS and name != BANKING_OVERLAY]
+    if BANKING_OVERLAY in deployment_files and BANKING_OVERLAY not in release_files:
+        return False  # never drop an installed extension silently
     return strip(release_files) == strip(deployment_files)
 
 def is_drill(docker):
@@ -748,7 +759,7 @@ def upgrade(docker, args):
         fail('Upgrade requires a frozen backup without active or uncertain external effects')
     if backup_data['project'] != docker.project or digest(docker.env_path) != backup_data['envSha256']:
         fail('Backup project or credential identity differs from deployment')
-    if backup_data.get('composeFiles', ['deploy/compose.yaml']) != docker.compose_files:
+    if not same_selection(backup_data.get('composeFiles', ['deploy/compose.yaml']), docker.compose_files):
         fail('Select the same deployment modes as the verified backup')
     if args.confirm_release != digest(release_root / 'manifest.json'):
         fail('Use --confirm-release with the exact release manifest SHA256')
@@ -800,6 +811,7 @@ def main():
     parser.add_argument('--pdf', action='store_true', help='Include the optional browser-enabled PDF Worker overlay')
     parser.add_argument('--production', action='store_true', help='Include HTTPS gateway and production Keycloak overlay; requires external TLS files')
     parser.add_argument('--external-s3', action='store_true', help="Use the customer's S3-compatible storage (compose.external-s3.yaml) instead of the built-in MinIO")
+    parser.add_argument('--banking', action='store_true', help='Include the banking extension (compose.banking.yaml: the core-banking image); always on for mock deployments')
     parser.add_argument('--egress', action='store_true', help='Explicitly attach execution workers to outbound bridge; requires administrator firewall rules')
     parser.add_argument('--recovery', action='store_true', help='Force Core and Workers to reject external writes during restored/upgrade acceptance')
     sub = parser.add_subparsers(dest='command', required=True)

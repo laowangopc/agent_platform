@@ -2,7 +2,6 @@ package io.uap.core;
 
 import java.util.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
 /**
@@ -18,39 +17,6 @@ public class BusinessAgentChatService {
     @Autowired
     public BusinessAgentChatService(AgentInvocationService invocation) {
         this.invocation = invocation;
-    }
-
-    /** Wiring without Spring (tests): the workbench adapters over the given engines. */
-    public BusinessAgentChatService(PlatformService p, RunService runs, BusinessApplicationService business, HarnessService harness,
-                                    BankingService bank, EnvironmentBindingService environment, Json json) {
-        var bindings = new EndUserBindings(List.of());
-        var adapters = List.<AgentAdapter>of(new HarnessAgentAdapter(p, business, harness),
-                new BankingAgentAdapter(p, json, bank, environment, unavailable(), unavailable()));
-        this.invocation = new AgentInvocationService(p, runs, environment, json, new AgentChannelService(p, json, bindings), bindings, adapters);
-    }
-
-    static <T> ObjectProvider<T> unavailable() {
-        return new ObjectProvider<>() {
-            @Override
-            public T getObject() {
-                throw new ApiException(503, "END_USER_CHANNEL_UNAVAILABLE", "工作台会话不经过终端用户渠道");
-            }
-
-            @Override
-            public T getObject(Object... args) {
-                return getObject();
-            }
-
-            @Override
-            public T getIfAvailable() {
-                return null;
-            }
-
-            @Override
-            public T getIfUnique() {
-                return null;
-            }
-        };
     }
 
     public Map<String, Object> agents(Identity who, String query, int offset) {
