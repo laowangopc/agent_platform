@@ -157,8 +157,8 @@
     },
     {
       "path": "platform/core/src/main/java/io/uap/core/BusinessApplicationService.java",
-      "bytes": 29474,
-      "sha256": "d2b7e8174dd8471d19c1699ebb38e9b9f93bf26ba35ea44c3019a7a3ebecb695",
+      "bytes": 29686,
+      "sha256": "5a06ece9bb0e020cb62bea1bc62a80658abc59fe1caecc51efda3e0d889a8ea5",
       "operation": "modify"
     },
     {
