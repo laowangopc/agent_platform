@@ -15,7 +15,7 @@ public class BusinessApplicationService {
     final ObjectProvider<HarnessService> harness;
     public BusinessApplicationService(PlatformService p,RunService runs,GovernanceService governance,AgentAssetService assets,ObjectProvider<HarnessService> harness){this.p=p;this.runs=runs;this.governance=governance;this.assets=assets;this.harness=harness;}
 
-    Map<String,Object> latestPackage(Identity who,String appId){return environmentBinding.released(who,appId);}
+    public Map<String,Object> latestPackage(Identity who,String appId){return environmentBinding.released(who,appId);}
     public List<Map<String,Object>> apps(Identity who){
         governance.check(who,"business.read",null,null);var seen=new HashSet<String>();var out=new ArrayList<Map<String,Object>>();
         for(var row:p.packages(who))if(str(row,"status").equals("PUBLISHED")&&seen.add(str(row,"id")))try{var app=app(who,str(row,"id"));if(!Boolean.TRUE.equals(app.get("hidden")))out.add(app);}catch(ApiException e){if(e.status!=403&&e.status!=404&&!(environmentBinding.strict()&&e.code.equals("APPLICATION_NOT_DEPLOYED")))throw e;}

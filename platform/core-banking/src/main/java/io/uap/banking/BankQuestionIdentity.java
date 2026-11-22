@@ -1,4 +1,5 @@
-package io.uap.core;
+package io.uap.banking;
+import io.uap.core.ApiException;
 
 import java.util.*;
 import java.util.regex.Pattern;

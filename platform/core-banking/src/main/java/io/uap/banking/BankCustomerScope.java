@@ -1,6 +1,9 @@
-package io.uap.core;
+package io.uap.banking;
 
 import static io.uap.core.Json.*;
+import io.uap.core.ApiException;
+import io.uap.core.Identity;
+import io.uap.core.spi.ExtensionStore;
 import java.time.Instant;
 import java.util.*;
 
@@ -29,7 +32,7 @@ final class BankCustomerScope {
  static boolean trustedExecution(Map<String,Object> config,Identity who,String customer){return !application(config,who.subject()).isEmpty()&&allowed(config,who).contains(customer);}
  static Set<String> sourceConfirmed(Map<String,Object> config,Identity who){
   var app=application(config,who.subject());if(app.isEmpty())return allowed(config,who);
-  var values=new LinkedHashSet<String>();for(Object id:PlatformService.array(app.get("sourceConfirmedCustomerIds")))if(id instanceof String cid&&allowed(config,who).contains(cid))values.add(cid);return Collections.unmodifiableSet(values);
+  var values=new LinkedHashSet<String>();for(Object id:ExtensionStore.array(app.get("sourceConfirmedCustomerIds")))if(id instanceof String cid&&allowed(config,who).contains(cid))values.add(cid);return Collections.unmodifiableSet(values);
  }
  static void assertSourceReady(Map<String,Object> config,Identity who,String customer){if(!sourceConfirmed(config,who).contains(customer))throw new ApiException(409,"BANK_SOURCE_AUTHORIZATION_PENDING","平台已允许查询该客户，但银行数据服务的客户读取授权尚未同步；本轮未调用模型或执行推荐");}
  static ApiException denied(){return new ApiException(403,"BANK_CUSTOMER_DENIED","当前调用方没有有效的银行客户查询范围");}

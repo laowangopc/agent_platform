@@ -384,8 +384,11 @@ def test_banking_extension_is_a_separate_image_selected_only_by_its_overlay():
     pom = (PLATFORM / 'core' / 'pom.xml').read_text(encoding='utf-8')
     assert '<classifier>exec</classifier><layout>ZIP</layout>' in pom
     kernel = {p.name for p in (PLATFORM / 'core' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'core').glob('*.java')}
-    extension = {p.name for p in (PLATFORM / 'core-banking' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'core').glob('*.java')}
-    assert not any(name.startswith(('Bank', 'ExternalBanking')) for name in kernel) and len(extension) == 8
+    extension = {p.name for p in (PLATFORM / 'core-banking' / 'src' / 'main' / 'java' / 'io' / 'uap' / 'banking').glob('*.java')}
+    assert not any(name.startswith(('Bank', 'ExternalBanking')) for name in kernel) and len(extension) == 9
+    # 2026-11-22: own package, found through Spring Boot auto-configuration; the kernel never names it.
+    imports = PLATFORM / 'core-banking' / 'src' / 'main' / 'resources' / 'META-INF' / 'spring' / 'org.springframework.boot.autoconfigure.AutoConfiguration.imports'
+    assert imports.read_text(encoding='utf-8').strip() == 'io.uap.banking.BankingAutoConfiguration'
 
 
 def test_an_upgrade_may_add_the_banking_extension_but_never_drop_it():

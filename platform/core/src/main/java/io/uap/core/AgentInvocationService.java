@@ -17,7 +17,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class AgentInvocationService {
 
-    static final String SUBMITTING = "SUBMITTING", SUBMITTED = "SUBMITTED", AWAITING_INPUT = "AWAITING_INPUT",
+    /** Turn statuses; public because adapters (AgentAdapter#awaitingInput) report into them. */
+    public static final String SUBMITTING = "SUBMITTING", SUBMITTED = "SUBMITTED", AWAITING_INPUT = "AWAITING_INPUT",
             REJECTED = "REJECTED", UNKNOWN = "SUBMISSION_UNKNOWN";
     static final Set<String> RUNNING = Set.of("CREATED", "RUNNING", "APPROVED", "WAITING_APPROVAL", "CANCEL_REQUESTED");
     static final int PAGE = 12, MESSAGES = 100, MAX_PROMPT = 16000;

@@ -30,7 +30,8 @@ public class HarnessAgentAdapter implements AgentAdapter {
         return !Collections.disjoint(p.governance.effective(who).roles(), Set.of("ADMIN", "BUILDER", "OPERATOR"));
     }
 
-    static List<String> skillNames(Map<String, Object> pkg, Map<String, Object> agent) {
+    /** The skill names an agent of {@code pkg} declares; shared by agent adapters. */
+    public static List<String> skillNames(Map<String, Object> pkg, Map<String, Object> agent) {
         var ids = PlatformService.array(agent.get("skillIds"));
         return list(pkg.get("skills")).stream().filter(s -> ids.contains(s.get("id")))
                 .map(s -> str(s, "name").isBlank() ? str(s, "id") : str(s, "name")).limit(8).toList();

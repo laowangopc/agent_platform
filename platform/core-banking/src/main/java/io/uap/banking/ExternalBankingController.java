@@ -1,4 +1,5 @@
-package io.uap.core;
+package io.uap.banking;
+import io.uap.core.Identity;
 import java.util.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

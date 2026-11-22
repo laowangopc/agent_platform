@@ -43,7 +43,7 @@ public class BusinessAgentChatService {
         return invocation.process(invocation.workbench(who), sid, runId, after);
     }
 
-    static Map<String, Object> safeEvent(Map<String, Object> event) {
+    public static Map<String, Object> safeEvent(Map<String, Object> event) {
         return AgentInvocationService.safeEvent(event);
     }
 }

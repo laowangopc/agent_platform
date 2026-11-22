@@ -1,4 +1,7 @@
-package io.uap.core;
+package io.uap.banking;
+import io.uap.core.*;
+import io.uap.core.spi.ExtensionRuns;
+import io.uap.core.spi.ExtensionStore;
 
 import static io.uap.core.Json.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,13 +16,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /** Channel-neutral invocation: channels, end-user binding, isolation, idempotency, channel admin and V29 data copy. */
-@SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:agent-invocation;DB_CLOSE_DELAY=-1", "uap.dev-token=invocation-test-only",
+@SpringBootTest(classes=CoreApplication.class,properties = {"spring.datasource.url=jdbc:h2:mem:agent-invocation;DB_CLOSE_DELAY=-1", "uap.dev-token=invocation-test-only",
         "uap.service-token=invocation-test-internal", "uap.outbox-enabled=false"})
 class AgentInvocationTest {
 
     static final String TENANT = "invocation-test";
 
-    @Autowired PlatformService p;
+    @Autowired PlatformService platform;@Autowired ExtensionStore p;
     @Autowired Json json;
     @MockitoBean RemoteServices remote;
 
@@ -48,7 +51,7 @@ class AgentInvocationTest {
     @BeforeEach
     void setup() {
         for (String table : List.of("agent_turns", "agent_sessions", "agent_channels", "platform_assets")) {
-            p.db.update("DELETE FROM " + table + " WHERE tenant_id=?", TENANT);
+            p.jdbc().update("DELETE FROM " + table + " WHERE tenant_id=?", TENANT);
         }
         grant = new LinkedHashMap<>(Map.of("applicationId", "mobile-bank", "enabled", true, "revision", "1", "expiresAt", "2099-01-01T00:00:00Z",
                 "userCustomers", new LinkedHashMap<>(Map.of("user-A", "C1", "user-B", "C2"))));
@@ -74,10 +77,10 @@ class AgentInvocationTest {
         when(external.create(any(), any())).thenAnswer(call -> Map.of("id", "ext-" + str(call.getArgument(1), "userId")));
         when(external.session(any(), any(), any())).thenReturn(Map.of("revision", 1));
         var bindings = new EndUserBindings(List.of(subjects));
-        channels = new AgentChannelService(p, json, bindings);
-        var adapters = List.<AgentAdapter>of(new HarnessAgentAdapter(p, business, harness),
+        channels = new AgentChannelService(platform, json, bindings);
+        var adapters = List.<AgentAdapter>of(new HarnessAgentAdapter(platform, business, harness),
                 new BankingAgentAdapter(p, json, bank, env, provider(external), provider(subjects)));
-        service = new AgentInvocationService(p, runs, env, json, channels, bindings, adapters);
+        service = new AgentInvocationService(platform, runs, env, json, channels, bindings, adapters);
     }
 
     Map<String, Object> register(String binding, List<String> agents) {
@@ -195,16 +198,16 @@ class AgentInvocationTest {
 
     @Test
     void existingWorkbenchConversationsAreCopiedWithTheirIds() throws Exception {
-        String now = PlatformService.now(), sid = "chat-legacy-session";
+        String now = ExtensionStore.now(), sid = "chat-legacy-session";
         var session = new LinkedHashMap<String, Object>(Map.of("id", sid, "owner", admin.subject(), "environmentId", "test-live", "agentKey", "bank:recommendation",
                 "adapter", "banking", "packageId", "_platform", "version", "0.0.0", "agentId", "wealth-loan-recommender"));
         session.putAll(Map.of("sourceId", "wb-source", "name", "产品助手", "title", "旧对话"));
-        p.db.update("INSERT INTO platform_assets VALUES (?,?,?,?,1,?,?)", TENANT, "business-agent-session", sid, json.write(session), now, now);
-        p.db.update("INSERT INTO platform_assets VALUES (?,?,?,?,1,?,?)", TENANT, "business-agent-turn", sid + ":m1",
+        p.jdbc().update("INSERT INTO platform_assets VALUES (?,?,?,?,1,?,?)", TENANT, "business-agent-session", sid, json.write(session), now, now);
+        p.jdbc().update("INSERT INTO platform_assets VALUES (?,?,?,?,1,?,?)", TENANT, "business-agent-turn", sid + ":m1",
                 json.write(Map.of("clientTurnId", "m1", "prompt", "我有5万元", "digest", "d", "status", "AWAITING_CUSTOMER", "runId", "")), now, now);
-        try (var connection = p.db.getDataSource().getConnection()) {
-            p.db.update("DELETE FROM agent_turns WHERE tenant_id=?", TENANT);
-            p.db.update("DELETE FROM agent_sessions WHERE tenant_id=?", TENANT);
+        try (var connection = p.jdbc().getDataSource().getConnection()) {
+            p.jdbc().update("DELETE FROM agent_turns WHERE tenant_id=?", TENANT);
+            p.jdbc().update("DELETE FROM agent_sessions WHERE tenant_id=?", TENANT);
             db.migration.V29__copy_workbench_agent_chat.copy(connection);
         }
         var read = service.get(service.caller(admin, null, null), sid);
@@ -212,7 +215,7 @@ class AgentInvocationTest {
         var messages = list(read.get("messages"));
         assertEquals("我有5万元", messages.getFirst().get("content"));
         assertEquals("NEED_INPUT", messages.getLast().get("status"), "legacy AWAITING_CUSTOMER turns keep their preflight question");
-        assertEquals(1, p.db.queryForObject("SELECT count(*) FROM platform_assets WHERE tenant_id=? AND kind='business-agent-session'", Integer.class, TENANT),
+        assertEquals(1, p.jdbc().queryForObject("SELECT count(*) FROM platform_assets WHERE tenant_id=? AND kind='business-agent-session'", Integer.class, TENANT),
                 "original rows are kept");
     }
 }

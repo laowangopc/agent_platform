@@ -1,6 +1,15 @@
-package io.uap.core;
+package io.uap.banking;
 
 import static io.uap.core.Json.*;
+import io.uap.core.Json;
+import io.uap.core.AgentAdapter;
+import io.uap.core.AgentCaller;
+import io.uap.core.AgentInvocationService;
+import io.uap.core.ApiException;
+import io.uap.core.EnvironmentBindingService;
+import io.uap.core.HarnessAgentAdapter;
+import io.uap.core.Identity;
+import io.uap.core.spi.ExtensionStore;
 
 import java.util.*;
 import org.springframework.beans.factory.ObjectProvider;
@@ -20,14 +29,14 @@ public class BankingAgentAdapter implements AgentAdapter {
     static final String KEY = "bank:recommendation";
     static final String AGENT = "wealth-loan-recommender";
 
-    final PlatformService p;
+    final ExtensionStore p;
     final Json json;
     final BankingService bank;
     final EnvironmentBindingService environment;
     final ObjectProvider<ExternalBankingService> external;
     final ObjectProvider<BankBusinessSubject> subjects;
 
-    public BankingAgentAdapter(PlatformService p, Json json, BankingService bank, EnvironmentBindingService environment,
+    public BankingAgentAdapter(ExtensionStore p, Json json, BankingService bank, EnvironmentBindingService environment,
                                ObjectProvider<ExternalBankingService> external, ObjectProvider<BankBusinessSubject> subjects) {
         this.p = p;
         this.json = json;
@@ -166,7 +175,7 @@ public class BankingAgentAdapter implements AgentAdapter {
             kind = "bank-request";
             requestId = "breq-" + json.hash(who.subject() + "\u0000" + sourceId + "\u0000" + clientTurnId).substring(0, 36);
         }
-        var rows = p.db.queryForList("SELECT payload FROM platform_assets WHERE tenant_id=? AND kind=? AND id=?", who.tenantId(), kind, requestId);
+        var rows = p.jdbc().queryForList("SELECT payload FROM platform_assets WHERE tenant_id=? AND kind=? AND id=?", who.tenantId(), kind, requestId);
         return rows.isEmpty() ? "" : str(json.read(p.text(rows.getFirst(), "payload")), "runId");
     }
 

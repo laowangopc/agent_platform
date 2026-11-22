@@ -41,4 +41,28 @@ class KernelBoundaryTest {
         }
         assertEquals(List.of(), offenders);
     }
+
+    /** Stored run key from before 2026-11-22, still read for old rows (RunService); not a banking dependency. */
+    static final Set<String> LEGACY_STORED_KEYS = Set.of("\"_bankClarification\"");
+
+    @Test
+    void kernelCodeHasNoBankingWordsAndNeverImportsAnExtension() throws Exception {
+        var offenders = new ArrayList<String>();
+        try (var files = Files.walk(Path.of("src/main/java/io/uap/core"))) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".java")).sorted().toList()) {
+                String code = Files.readString(file).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\n]*", "");
+                for (String allowed : LEGACY_STORED_KEYS) {
+                    code = code.replace(allowed, "");
+                }
+                var word = Pattern.compile("(?i)bank").matcher(code);
+                if (word.find()) {
+                    offenders.add(file.getFileName() + ": ..." + code.substring(Math.max(0, word.start() - 30), Math.min(code.length(), word.end() + 30)));
+                }
+                if (code.contains("io.uap.banking")) {
+                    offenders.add(file.getFileName() + " names the banking extension package");
+                }
+            }
+        }
+        assertEquals(List.of(), offenders);
+    }
 }

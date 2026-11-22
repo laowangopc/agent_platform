@@ -1,4 +1,7 @@
-package io.uap.core;
+package io.uap.banking;
+import io.uap.core.*;
+import io.uap.core.spi.ExtensionRuns;
+import io.uap.core.spi.ExtensionStore;
 import static io.uap.core.Json.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -9,17 +12,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:business-agent-chat;DB_CLOSE_DELAY=-1","uap.dev-token=chat-test-only","uap.service-token=chat-test-internal","uap.outbox-enabled=false"})
+@SpringBootTest(classes=CoreApplication.class,properties={"spring.datasource.url=jdbc:h2:mem:business-agent-chat;DB_CLOSE_DELAY=-1","uap.dev-token=chat-test-only","uap.service-token=chat-test-internal","uap.outbox-enabled=false"})
 class BusinessAgentChatTest {
- @Autowired PlatformService p;@Autowired Json json;@MockitoBean RemoteServices remote;
+ @Autowired PlatformService platform;@Autowired ExtensionStore p;@Autowired Json json;@MockitoBean RemoteServices remote;
  Identity who=new Identity("chat-test","u1",Set.of("ADMIN"));
  BankingService bank;HarnessService harness;BusinessApplicationService business;RunService runs;EnvironmentBindingService env;BusinessAgentChatService service;
  @BeforeEach void setup(){
-  p.db.update("DELETE FROM platform_assets WHERE tenant_id='chat-test'");p.db.update("DELETE FROM agent_turns WHERE tenant_id='chat-test'");p.db.update("DELETE FROM agent_sessions WHERE tenant_id='chat-test'");bank=mock(BankingService.class);harness=mock(HarnessService.class);business=mock(BusinessApplicationService.class);runs=mock(RunService.class);env=mock(EnvironmentBindingService.class);
+  p.jdbc().update("DELETE FROM platform_assets WHERE tenant_id='chat-test'");p.jdbc().update("DELETE FROM agent_turns WHERE tenant_id='chat-test'");p.jdbc().update("DELETE FROM agent_sessions WHERE tenant_id='chat-test'");bank=mock(BankingService.class);harness=mock(HarnessService.class);business=mock(BusinessApplicationService.class);runs=mock(RunService.class);env=mock(EnvironmentBindingService.class);
   when(env.environmentId()).thenReturn("test-live");when(business.apps(any())).thenReturn(List.of());when(bank.customer(any())).thenReturn("C1");when(bank.config()).thenReturn(Map.of("packageId","test-bank","packageVersion","1.2.0"));
   when(env.released(any(),eq("test-bank"))).thenReturn(Map.of("id","test-bank","version","1.2.0","metadata",Map.of("taskContract","product-recommendation/1"),"agents",List.of(Map.of("id","wealth-loan-recommender","name","产品助手","skillIds",List.of("recommend"))),"skills",List.of(Map.of("id","recommend","name","产品推荐"))));
   when(bank.create(any(),any())).thenReturn(Map.of("id","bank-source","revision",1));when(bank.session(any(),eq("bank-source"))).thenReturn(Map.of("id","bank-source","revision",1));
-  var bindings=new EndUserBindings(List.of());var adapters=List.<AgentAdapter>of(new HarnessAgentAdapter(p,business,harness),new BankingAgentAdapter(p,json,bank,env,unavailable(),unavailable()));service=new BusinessAgentChatService(new AgentInvocationService(p,runs,env,json,new AgentChannelService(p,json,bindings),bindings,adapters));
+  var bindings=new EndUserBindings(List.of());var adapters=List.<AgentAdapter>of(new HarnessAgentAdapter(platform,business,harness),new BankingAgentAdapter(p,json,bank,env,unavailable(),unavailable()));service=new BusinessAgentChatService(new AgentInvocationService(platform,runs,env,json,new AgentChannelService(platform,json,bindings),bindings,adapters));
  }
  Map<String,Object> create(){return service.create(who,Map.of("agentKey","bank:recommendation","clientSessionId","s1"));}
  void stubRun(String rid){

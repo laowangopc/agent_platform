@@ -22,8 +22,11 @@ def test_bare_yes_does_not_answer_several_different_questions_at_once():
 
 
 def test_pending_questions_are_bounded_and_not_derived_from_model_output():
-    assert clarification_context({'bankClarification':{'questions':['您是否接受本金随市场波动？']}})=={'questions':['您是否接受本金随市场波动？']}
-    assert clarification_context({'bankClarification':{'questions':'fake','customerId':'other'}})=={'questions':[]}
+    assert clarification_context({'endUserContext':{'questions':['您是否接受本金随市场波动？']}})=={'questions':['您是否接受本金随市场波动？']}
+    assert clarification_context({'endUserContext':{'questions':'fake','customerId':'other'}})=={'questions':[]}
+    # Runs started by a Core from before 2026-11-22 still send the old key; the new key wins when both are present.
+    assert clarification_context({'bankClarification':{'questions':['旧问题']}})=={'questions':['旧问题']}
+    assert clarification_context({'endUserContext':{'questions':['新问题']},'bankClarification':{'questions':['旧问题']}})=={'questions':['新问题']}
 
 
 def test_explicit_categorical_answer_merges_without_reasking_confirmed_amount():
