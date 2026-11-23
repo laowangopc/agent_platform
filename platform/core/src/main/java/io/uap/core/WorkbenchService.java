@@ -68,7 +68,7 @@ public class WorkbenchService {
   else{String authorization=request.getHeader("Authorization");if(authorization!=null)builder.header("Authorization",authorization);}
   builder.method(request.getMethod(),body.length==0?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body));
   HttpResponse<InputStream> upstream;
-  try{upstream=client.send(builder.build(),HttpResponse.BodyHandlers.ofInputStream());}
+  try{upstream=OutboundTracing.send(client,builder,"uap-worker",path,HttpResponse.BodyHandlers.ofInputStream());}
   catch(InterruptedException error){Thread.currentThread().interrupt();throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Workspace request was interrupted");}
   catch(IOException error){throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Workspace runtime is temporarily unavailable");}
   var deadline=DEADLINES.schedule(()->{try{upstream.body().close();}catch(IOException ignored){}},600,TimeUnit.SECONDS);

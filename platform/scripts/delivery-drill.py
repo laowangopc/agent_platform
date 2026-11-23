@@ -128,6 +128,24 @@ def has_worker_state_db(bundle):
     return 'UAP_WORKER_STATE_DSN' in (bundle / 'deploy' / 'compose.yaml').read_text(encoding='utf-8')
 
 
+def has_observability(bundle):
+    return (bundle / 'deploy' / 'compose.observability.yaml').is_file()
+
+
+# Inside the Worker container: the internal metrics endpoints answer (Core's management port, both Worker processes).
+METRICS_PROBE = r'''
+import json, urllib.request
+def ok(url):
+    try:
+        with urllib.request.urlopen(url, timeout=5) as response:
+            return response.status == 200 and b'# TYPE' in response.read()
+    except Exception:
+        return False
+print(json.dumps({'core': ok('http://core:9464/actuator/prometheus'), 'worker': ok('http://127.0.0.1:9464/metrics'),
+                  'temporal-worker': ok('http://temporal-worker:9464/metrics')}))
+'''
+
+
 def has_workbench_postgres(bundle):
     return 'UAP_WORKBENCH_RUN_LEASE_SECONDS' in (bundle / 'deploy' / 'compose.yaml').read_text(encoding='utf-8')
 
@@ -216,12 +234,14 @@ class Drill:
             argv.append('--external-s3')
         if self.args.banking:
             argv.append('--banking')
+        if self.args.observability:
+            argv.append('--observability')
         return self.run(label, argv + list(extra))
 
     def docker(self, project=None, root=None, recovery=False):
         namespace = argparse.Namespace(env_file=str(self.env), project=project or self.project, deployment_root=str(root or self.bundle),
                                        pdf=False, production=False, egress=False, recovery=recovery, external_s3=self.args.external_s3,
-                                       banking=self.args.banking)
+                                       banking=self.args.banking, observability=self.args.observability)
         return deploy_tool.Docker(namespace)
 
     def sql(self, docker, statement):
@@ -369,6 +389,59 @@ class Drill:
         self.observe('secretsNotInContainerEnvironment', sorted(exposed), [])
         if has_worker_state_db(self.bundle):
             self.observe('workerStateStoresInPostgres', self.worker_state_stores(docker), str(WORKER_STATE_STORES))
+        if has_observability(self.bundle):
+            # Metrics are served on the internal network in every deployment; traces are exported only with the overlay.
+            self.observe('metricsEndpointsServing', self.metrics_endpoints(docker), {'core': True, 'worker': True, 'temporal-worker': True})
+            exporting = sorted(state.get('Service') for state in states if any(
+                entry.startswith(('OTEL_EXPORTER_OTLP_ENDPOINT=', 'MANAGEMENT_OTLP_TRACING_ENDPOINT='))
+                for entry in json.loads(deploy_tool.run(['docker', 'inspect', state['ID']], output=True))[0].get('Config', {}).get('Env') or []))
+            self.observe('servicesExportingTraces', exporting, ['core', 'semantic', 'temporal-worker', 'worker'] if self.args.observability else [])
+
+    def metrics_endpoints(self, docker):
+        result = deploy_tool.run(['docker', 'exec', '-i', docker.container('worker'), 'python', '-'], stdin=METRICS_PROBE.encode('utf-8'), output=True)
+        return json.loads(result.splitlines()[-1])
+
+    def observability(self):
+        # /api/system makes Core probe the Worker and Semantic: that one request's trace must reach Jaeger whole.
+        self.observe('systemProbeStatus', self.http('GET', '/api/system')[0], 200)
+        docker = self.docker()
+        prometheus = docker.container('prometheus')
+
+        def fetch(url):
+            return deploy_tool.run(['docker', 'exec', prometheus, 'wget', '-qO-', url], output=True)
+        services, deadline = [], time.time() + 90
+        while time.time() < deadline:
+            traces = json.loads(fetch('http://jaeger:16686/api/traces?service=uap-core&limit=20&lookback=1h') or '{}').get('data') or []
+            for trace in traces:
+                names = sorted({process['serviceName'] for process in trace.get('processes', {}).values()})
+                if {'uap-core', 'uap-worker', 'uap-semantic'} <= set(names):
+                    services = names
+                    break
+            if services:
+                break
+            time.sleep(5)
+        self.observe('oneTraceAcrossCoreWorkerSemantic', {'uap-core', 'uap-worker', 'uap-semantic'} <= set(services), True)
+        self.evidence('trace-services.json', json.dumps(services))
+        exported = fetch('http://jaeger:16686/api/traces?service=uap-core&limit=50&lookback=1h') + fetch('http://jaeger:16686/api/traces?service=uap-worker&limit=50&lookback=1h')
+        secrets_found = [key for key in deploy_tool.SECRET_KEYS if len(self.values.get(key, '')) >= 8 and self.values[key] in exported]
+        self.observe('noSecretValuesInExportedSpans', secrets_found, [])
+        down, deadline = None, time.time() + 120
+        while time.time() < deadline:
+            targets = json.loads(fetch('http://localhost:9090/api/v1/targets?state=active')).get('data', {}).get('activeTargets', [])
+            down = sorted(t['labels']['job'] for t in targets if t.get('health') != 'up')
+            if targets and not down:
+                break
+            time.sleep(5)
+        self.observe('prometheusTargetsDown', down, [])
+        rules = json.loads(fetch('http://localhost:9090/api/v1/rules')).get('data', {}).get('groups', [])
+        self.observe('alertRulesLoaded', sum(len(group.get('rules', [])) for group in rules), 10)
+        deploy_tool.run(['docker', 'exec', prometheus, 'wget', '-qO-', '--header=Content-Type: application/json',
+                         '--post-data=[{"labels":{"alertname":"UapDrillTestAlert","severity":"info"}}]', 'http://alertmanager:9093/api/v2/alerts'], output=True)
+        alerts = json.loads(fetch('http://alertmanager:9093/api/v2/alerts'))
+        self.observe('testAlertVisibleInAlertmanager', any(a.get('labels', {}).get('alertname') == 'UapDrillTestAlert' for a in alerts), True)
+        dashboards = deploy_tool.run(['docker', 'exec', docker.container('grafana'), 'sh', '-c',
+                                      'curl -fsS -u "admin:$(cat /run/secrets/UAP_GRAFANA_ADMIN_PASSWORD)" "http://localhost:3000/api/search?tag=uap"'], output=True)
+        self.observe('grafanaDashboards', sorted(d.get('uid') for d in json.loads(dashboards)), ['uap-overview', 'uap-runs-models', 'uap-tools'])
 
     def worker_state_stores(self, docker):
         # Every registered Worker store created its tables (and ran its one-time import) at Worker start.
@@ -416,6 +489,8 @@ class Drill:
         expected = self.args.banking or self.values.get('UAP_DATA_MODE') == 'mock' or not (self.bundle / 'deploy' / 'compose.banking.yaml').is_file()
         self.observe('bankingRoutesPresent', call('banking-route', 'GET', '/api/banking/capabilities')[0] != 404, expected)
         self.evidence('calls.json', json.dumps(calls, ensure_ascii=False, indent=2))
+        if self.args.observability:
+            self.observability()
 
     def object_storage(self):
         result = self.storage(self.docker(), 'probe', 'drill/least-privilege.txt')
@@ -543,6 +618,7 @@ def main(argv=None):
     parser.add_argument('--schema-compatibility-reviewed', action='store_true', help='Required when the upgrade bundle has different images')
     parser.add_argument('--work', required=True, help='New directory for backups and checkpoints (sensitive; kept out of the evidence)')
     parser.add_argument('--output', required=True, help='New evidence directory')
+    parser.add_argument('--observability', action='store_true', help='Drill a deployment with traces, metrics, alerts and dashboards (compose.observability.yaml)')
     parser.add_argument('--banking', action='store_true', help='Drill a deployment with the banking extension (compose.banking.yaml)')
     parser.add_argument('--external-s3', action='store_true', help="Drill a deployment that uses the customer's S3 storage (compose.external-s3.yaml)")
     parser.add_argument('--host', default='localhost', help='Host name used for Studio and Keycloak; must match the realm redirect URIs')

@@ -310,6 +310,7 @@ public class AgentInvocationService {
         } finally {
             p.db.update("UPDATE agent_turns SET status=?,run_id=?,error_code=?,updated_at=? WHERE session_id=? AND client_turn_id=?",
                     status.equals(SUBMITTING) ? UNKNOWN : status, runId, errorCode, PlatformService.now(), sid, key);
+            PlatformMetrics.agentTurn(adapter.id(), status.equals(SUBMITTING) ? UNKNOWN : status);
             touch(sid, str(session, "title").isBlank() ? prompt.substring(0, Math.min(prompt.length(), 60)) : str(session, "title"));
         }
         return get(caller, sid);

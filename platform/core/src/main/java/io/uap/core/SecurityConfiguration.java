@@ -34,7 +34,7 @@ public class SecurityConfiguration {
   if(strict&&!production)throw new IllegalStateException("Strict release mode requires production JWT identity; developer tokens are disabled");
   if(strict&&!Set.of("mock","live").contains(env.getProperty("UAP_DATA_MODE",System.getenv().getOrDefault("UAP_DATA_MODE","unknown"))))throw new IllegalStateException("Strict release mode requires an explicit mock or live data mode");
   if(production&&!token.isBlank())throw new IllegalStateException("Production must not configure a developer bearer token");
-  var cors=new CorsConfiguration();cors.setAllowedOrigins(Arrays.asList(origins.split(",")));cors.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));cors.setAllowedHeaders(List.of("Authorization","Content-Type"));cors.setExposedHeaders(List.of("X-Request-Id"));
+  var cors=new CorsConfiguration();cors.setAllowedOrigins(Arrays.asList(origins.split(",")));cors.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));cors.setAllowedHeaders(List.of("Authorization","Content-Type","X-Request-Id","traceparent","tracestate"));cors.setExposedHeaders(List.of("X-Request-Id"));
   var source=new UrlBasedCorsConfigurationSource();source.registerCorsConfiguration("/**",cors);
   // Keep authentication for this request's ASYNC continuation without creating a session.
   var requestContexts=new org.springframework.security.web.context.RequestAttributeSecurityContextRepository();
@@ -45,7 +45,7 @@ public class SecurityConfiguration {
    @Override public <O extends org.springframework.security.web.header.HeaderWriterFilter> O postProcess(O filter){filter.setShouldWriteHeadersEagerly(true);return filter;}
   }));
   http.csrf(c->c.disable()).cors(c->c.configurationSource(source)).sessionManagement(c->c.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
-   .authorizeHttpRequests(a->a.requestMatchers("/health","/api/health").permitAll().requestMatchers(WorkbenchPaths::isPublicRequest).permitAll().requestMatchers("/api/internal/**").hasRole("SERVICE").anyRequest().authenticated())
+   .authorizeHttpRequests(a->a.requestMatchers("/health","/api/health").permitAll().requestMatchers(req->ManagementPort.isManagementRequest(req,env)).permitAll().requestMatchers(WorkbenchPaths::isPublicRequest).permitAll().requestMatchers("/api/internal/**").hasRole("SERVICE").anyRequest().authenticated())
    .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->error(res,401,"UNAUTHENTICATED","A valid bearer token is required"))
     .accessDeniedHandler((req,res,ex)->error(res,403,"FORBIDDEN","Access denied")));
   // Directory/database outages during JWT conversion are service failures, not expired credentials.
@@ -88,5 +88,5 @@ public class SecurityConfiguration {
    if(!scheme.equals("https")&&!(scheme.equals("http")&&loopback))throw new IllegalArgumentException();return normalized;
   }catch(RuntimeException error){throw new IllegalStateException("Local OIDC issuer must be an absolute HTTPS or loopback HTTP URL without credentials, query or fragment");}
  }
- static void error(HttpServletResponse res,int status,String code,String message)throws IOException{res.setStatus(status);res.setContentType("application/json");res.getWriter().write("{\"code\":\""+code+"\",\"message\":\""+message+"\",\"requestId\":\""+UUID.randomUUID()+"\"}");}
+ static void error(HttpServletResponse res,int status,String code,String message)throws IOException{res.setStatus(status);res.setContentType("application/json");res.getWriter().write("{\"code\":\""+code+"\",\"message\":\""+message+"\",\"requestId\":\""+RequestIdFilter.current()+"\"}");}
 }

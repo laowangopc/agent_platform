@@ -33,6 +33,12 @@ IMAGE_NOTES = {
     'temporalio/ui': 'Temporal UI, MIT',
     'openpolicyagent/opa': 'Open Policy Agent, Apache-2.0',
     'alpine': 'Alpine Linux base (BusyBox GPL-2.0 and others)',
+    # --observability overlay (ADR 0007); only in bundles exported with --observability
+    'otel/opentelemetry-collector-contrib': 'OpenTelemetry Collector (contrib distribution), Apache-2.0',
+    'jaegertracing/jaeger': 'Jaeger v2, Apache-2.0',
+    'prom/prometheus': 'Prometheus, Apache-2.0; BusyBox base (GPL-2.0)',
+    'prom/alertmanager': 'Alertmanager, Apache-2.0; BusyBox base (GPL-2.0)',
+    'grafana/grafana': 'Grafana, GNU AGPL v3.0 (needs a legal conclusion like MinIO); base image packages carry their own licenses',
     'uap/semantic': 'Platform code plus Jena (Apache-2.0), OWLAPI/HermiT/owlexplanation (LGPL), KIE (Apache-2.0); see the inventory',
 }
 

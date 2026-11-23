@@ -1,0 +1,2 @@
+# Selected when UAP_OTLP_FORWARD=none (the default): nothing is forwarded outside the deployment.
+extensions: {}

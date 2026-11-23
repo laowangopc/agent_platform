@@ -55,6 +55,7 @@ public class CollaborationService {
    }return output;
   });
  }
+ static final String TRACE_CONTEXT="_traceContext";
  public Map<String,Object> create(Identity who,String project,Map<String,Object> body){
   check(who,project,true);
   if(!Set.of("type","title","prompt","dependencies","clientTaskId").containsAll(body.keySet()))throw ApiException.bad("Task rejects authority, model and runtime overrides");
@@ -69,7 +70,10 @@ public class CollaborationService {
   return p.tx.execute(tx->{
    var existing=p.db.queryForList("SELECT * FROM collaboration_tasks WHERE id=?",key);
    if(!existing.isEmpty()){var r=existing.getFirst();if(!digest.equals(p.text(r,"input_digest")))throw ApiException.conflict("Task idempotency key has different inputs");return view(r);}
-   String now=PlatformService.now();p.db.update("INSERT INTO collaboration_tasks(id,tenant_id,project_id,owner_subject,task_type,title,status,revision,attempt_no,input_payload,input_digest,dependencies,event_id,result_payload,created_at,updated_at) VALUES (?,?,?,?,?,?,'WAITING_DEPENDENCY',1,1,?,?,?,?,'{}',?,?)",key,who.tenantId(),project,who.subject(),type,title,p.json.write(input),digest,p.json.write(Map.of("ids",dependencies)),PlatformService.uuid(),now,now);
+   // The creating request's trace context travels with the task, so the collaboration host's calls join that trace
+   // (ADR 0007). It is not part of the input digest and is not shown with the task.
+   var stored=new LinkedHashMap<String,Object>(input);String traceparent=OutboundTracing.currentTraceparent();if(!traceparent.isBlank())stored.put(TRACE_CONTEXT,traceparent);
+   String now=PlatformService.now();p.db.update("INSERT INTO collaboration_tasks(id,tenant_id,project_id,owner_subject,task_type,title,status,revision,attempt_no,input_payload,input_digest,dependencies,event_id,result_payload,created_at,updated_at) VALUES (?,?,?,?,?,?,'WAITING_DEPENDENCY',1,1,?,?,?,?,'{}',?,?)",key,who.tenantId(),project,who.subject(),type,title,p.json.write(stored),digest,p.json.write(Map.of("ids",dependencies)),PlatformService.uuid(),now,now);
    refresh(key);p.audit(who,"PROJECT_TASK_CREATED",key,Map.of("projectId",project,"inputDigest",digest));return view(taskRow(key));
   });
  }
@@ -80,7 +84,7 @@ public class CollaborationService {
  Map<String,Object> view(Map<String,Object> r){
   var result=new LinkedHashMap<String,Object>();
   for(String[] f:new String[][]{{"id","id"},{"projectId","project_id"},{"type","task_type"},{"title","title"},{"status","status"},{"inputDigest","input_digest"},{"eventId","event_id"},{"ticketId","ticket_id"},{"assignmentId","assignment_id"},{"activationId","activation_id"},{"runId","run_id"},{"rootSessionId","session_id"},{"createdAt","created_at"},{"updatedAt","updated_at"}})result.put(f[0],p.text(r,f[1]));
-  result.put("revision",PlatformService.col(r,"revision"));result.put("attempt",PlatformService.col(r,"attempt_no"));result.put("input",p.json.read(p.text(r,"input_payload")));result.put("dependencies",dependencies(r));result.put("result",p.json.read(p.text(r,"result_payload")));
+  result.put("revision",PlatformService.col(r,"revision"));result.put("attempt",PlatformService.col(r,"attempt_no"));var input=new LinkedHashMap<>(p.json.read(p.text(r,"input_payload")));input.remove(TRACE_CONTEXT);result.put("input",input);result.put("dependencies",dependencies(r));result.put("result",p.json.read(p.text(r,"result_payload")));
   result.put("reportFiles",files(p.text(r,"id"),p.text(r,"run_id")));
   result.put("runHistory",p.db.queryForList("SELECT id,status,created_at FROM agent_runs WHERE tenant_id=? AND package_id='_platform' AND request_payload LIKE ? ORDER BY created_at DESC",p.text(r,"tenant_id"),"%\"taskId\":\""+p.text(r,"id")+"\"%").stream().map(h->Map.of("runId",p.text(h,"id"),"status",p.text(h,"status"),"createdAt",p.text(h,"created_at"))).toList());return result;
  }
@@ -108,7 +112,7 @@ public class CollaborationService {
  // Internal calls have service authentication and always recheck the originating user's current grants.
  Identity owner(Map<String,Object> r){var user=p.one("SELECT roles FROM platform_users WHERE tenant_id=? AND subject_id=? AND enabled=true",p.text(r,"tenant_id"),p.text(r,"owner_subject"));var roles=new HashSet<String>();PlatformService.array(p.json.read("{\"roles\":"+p.text(user,"roles")+"}").get("roles")).forEach(v->roles.add(v.toString()));var who=new Identity(p.text(r,"tenant_id"),p.text(r,"owner_subject"),roles);check(who,p.text(r,"project_id"),true);return who;}
  Map<String,Object> dependencyInput(String task){var r=taskRow(task);var result=view(r);result.put("files",p.db.queryForList("SELECT name,content,digest,byte_count FROM collaboration_files WHERE task_id=? AND run_id=? ORDER BY created_at,id",task,p.text(r,"run_id")).stream().map(f->Map.of("name",p.text(f,"name"),"content",p.text(f,"content"),"sha256",p.text(f,"digest"),"bytes",PlatformService.col(f,"byte_count"))).toList());return result;}
- public List<Map<String,Object>> ready(){var out=new ArrayList<Map<String,Object>>();for(var r:p.db.queryForList("SELECT * FROM collaboration_tasks WHERE status IN ('READY','RUNNING') ORDER BY created_at LIMIT 20")){try{owner(r);var v=view(r);v.put("tenantId",p.text(r,"tenant_id"));v.put("ownerSubject",p.text(r,"owner_subject"));v.put("dependencyResults",dependencies(r).stream().map(this::dependencyInput).toList());out.add(v);}catch(ApiException e){if(e.status!=403&&e.status!=404)throw e;}}return out;}
+ public List<Map<String,Object>> ready(){var out=new ArrayList<Map<String,Object>>();for(var r:p.db.queryForList("SELECT * FROM collaboration_tasks WHERE status IN ('READY','RUNNING') ORDER BY created_at LIMIT 20")){try{owner(r);var v=view(r);v.put("tenantId",p.text(r,"tenant_id"));Object trace=p.json.read(p.text(r,"input_payload")).get(TRACE_CONTEXT);if(trace instanceof String t&&t.matches("00-[0-9a-f]{32}-[0-9a-f]{16}-0[01]"))v.put("traceContext",t);v.put("ownerSubject",p.text(r,"owner_subject"));v.put("dependencyResults",dependencies(r).stream().map(this::dependencyInput).toList());out.add(v);}catch(ApiException e){if(e.status!=403&&e.status!=404)throw e;}}return out;}
  public Map<String,Object> activate(String task,Map<String,Object> body){return p.tx.execute(tx->{var r=taskRow(task);var who=owner(r);
   String activation=required(body,"activationId"),assignment=required(body,"assignmentId"),ticket=required(body,"ticketId"),session=required(body,"rootSessionId");
   if(p.text(r,"activation_id").equals(activation))return view(r);

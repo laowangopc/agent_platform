@@ -47,6 +47,15 @@ def _id(prefix):
     return f"{prefix}_{uuid.uuid4().hex}"
 
 
+def _count_recovered():
+    """uap_runs_recovered_unknown_total (ADR 0007); the store also runs without the Worker package installed."""
+    try:
+        from uap_worker.telemetry import RUNS_RECOVERED
+    except ImportError:
+        return
+    RUNS_RECOVERED.inc()
+
+
 def _version_arg(value):
     """A stored version number to compare with; text that is not a version matches nothing (on either database)."""
     text = str(value)
@@ -1189,6 +1198,7 @@ class Store:
                                        span["spanId"], span["parentSpanId"], span["callId"], span["callerType"])
                 self._append_event(db, run, "run", "RECOVERED_UNKNOWN",
                                    {"unfinishedSpans": len(unfinished), "automaticRetry": False})
+                _count_recovered()
                 self._settle(db, run)
 
     def _file_evidence(self, run, path):

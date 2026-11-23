@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 import httpx
 from jsonschema import Draft202012Validator
 
+from . import telemetry
 from .common import WorkerError, digest, redact, privacy_scope
 from . import workbench_models
 
@@ -153,6 +154,12 @@ async def model_json(schema_name: str, schema: dict, instructions: str, data: di
     if len(json.dumps(payload)) > 200_000:
         raise WorkerError("MODEL_CONTEXT_LIMIT", "Structured model input exceeds 200 KB; select a smaller evidence scope", 413)
     credential = workbench_models.secret() if workbench_models.enabled() else os.environ['UAP_MODEL_API_KEY']
+    with telemetry.model_span(config.get('provider'), config.get('model')) as observed:
+        narrative, raw, choice, finish_reason, usage = await _model_call(config, payload, credential, schema, observed)
+    return _model_result(config, schema_name, schema, instructions, data, narrative, raw, finish_reason, usage, credential)
+
+
+async def _model_call(config, payload, credential, schema, observed):
     try:
         async with httpx.AsyncClient(timeout=60, follow_redirects=False, trust_env=False) as client:
             response = await client.post(
@@ -190,6 +197,11 @@ async def model_json(schema_name: str, schema: dict, instructions: str, data: di
     usage = raw.get("usage") or {}
     if not isinstance(usage, dict):
         raise WorkerError("MODEL_CALL_FAILED", "Model gateway returned malformed usage metadata", 502)
+    observed['usage'], observed['finish'] = usage, finish_reason
+    return narrative, raw, choice, finish_reason, usage
+
+
+def _model_result(config, schema_name, schema, instructions, data, narrative, raw, finish_reason, usage, credential):
     reported = usage.get("total_tokens")
     if reported is not None and (isinstance(reported, bool) or not isinstance(reported, int) or reported < 0):
         raise WorkerError("MODEL_CALL_FAILED", "Model gateway returned malformed usage metadata", 502)

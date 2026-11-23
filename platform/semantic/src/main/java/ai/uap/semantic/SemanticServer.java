@@ -15,6 +15,7 @@ public final class SemanticServer implements AutoCloseable {
     private final WorkerRunner runner;
     private final SnapshotStore snapshots;
     private final String token;
+    private final SemanticTelemetry telemetry = SemanticTelemetry.fromEnvironment(System.getenv());
 
     public SemanticServer(int port, Path data, String token, long timeoutMillis) throws Exception {
         if (token == null || token.length() < 16) throw new IllegalArgumentException("UAP_SERVICE_TOKEN must contain at least 16 characters");
@@ -22,7 +23,7 @@ public final class SemanticServer implements AutoCloseable {
         snapshots = new SnapshotStore(data.resolve("snapshots"));
         runner = new WorkerRunner(data.resolve("worker-temp"), timeoutMillis);
         server = HttpServer.create(new InetSocketAddress(System.getenv().getOrDefault("UAP_SEMANTIC_HOST", "127.0.0.1"), port), 64);
-        server.createContext("/", this::handle);
+        server.createContext("/", exchange -> telemetry.serve(exchange, this::handle));
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
     }
     public void start() { server.start(); }

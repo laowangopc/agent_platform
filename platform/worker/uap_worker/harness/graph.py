@@ -24,6 +24,7 @@ from ..rendering import render
 from ..results import validate_result
 from . import store
 from .context import pack, preview, size
+from .. import telemetry
 
 
 LEASE_TTL_SECONDS = 240
@@ -179,6 +180,7 @@ def dependencies(p: dict, sid: str, arguments: dict) -> list[dict]:
     return result
 
 
+@telemetry.traced_node('plan')
 async def plan(state: GraphState) -> GraphState:
     p = deepcopy(state['payload'])
     await safe_boundary(p, 'plan')
@@ -230,6 +232,7 @@ async def plan(state: GraphState) -> GraphState:
     return {'payload': p}
 
 
+@telemetry.traced_node('tool')
 async def tool(state: GraphState) -> GraphState:
     p = deepcopy(state['payload'])
     await safe_boundary(p, 'tool')
@@ -316,6 +319,7 @@ async def tool(state: GraphState) -> GraphState:
     return {'payload': p}
 
 
+@telemetry.traced_node('respond')
 async def respond(state: GraphState) -> GraphState:
     p = deepcopy(state['payload'])
     from ..execution import required_tools

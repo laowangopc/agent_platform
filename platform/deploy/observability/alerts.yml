@@ -1,0 +1,80 @@
+# Platform alerts (ADR 0007). Thresholds are starting points; tune them per customer after the performance baseline.
+groups:
+  - name: uap-availability
+    rules:
+      - alert: UapServiceDown
+        expr: up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.job }} is not answering its metrics endpoint"
+          runbook: "docs/私有化交付手册-20261113.md section 8.5: uapctl status, then the service's logs"
+  - name: uap-latency
+    rules:
+      - alert: UapSyncApiSlow
+        # Platform synchronous API p95 above 3 s (the agreed SLO; model generation time is excluded because model
+        # calls run in the Worker, not inside Core's synchronous requests). Streams and long polls are excluded.
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="uap-core",uri=~"/api/.*",uri!~".*(stream|events|download|files).*"}[5m]))) > 3
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Core synchronous API p95 is {{ $value | humanizeDuration }} (limit 3 s)"
+  - name: uap-execution
+    rules:
+      - alert: UapRunFailureRateHigh
+        expr: |
+          sum(increase(uap_runs_finished_total{status=~"FAILED|UNKNOWN_EFFECT"}[30m])) / sum(increase(uap_runs_finished_total[30m])) > 0.2
+          and sum(increase(uap_runs_finished_total[30m])) >= 5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 20% of runs in the last 30 minutes failed or ended with an unknown effect"
+      - alert: UapModelCallFailureRateHigh
+        expr: |
+          sum(increase(uap_model_calls_total{outcome!="ok"}[15m])) / sum(increase(uap_model_calls_total[15m])) > 0.2
+          and sum(increase(uap_model_calls_total[15m])) >= 5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 20% of model calls failed in the last 15 minutes (provider, network or output limits)"
+      - alert: UapToolFailureRateHigh
+        expr: |
+          sum by (capability) (increase(uap_tool_calls_total{outcome!="ok"}[15m])) / sum by (capability) (increase(uap_tool_calls_total[15m])) > 0.3
+          and sum by (capability) (increase(uap_tool_calls_total[15m])) >= 5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Tool {{ $labels.capability }} failed more than 30% of calls in the last 15 minutes"
+      - alert: UapRunLeaseRecoveries
+        # Runs marked UNKNOWN because their Worker stopped renewing the lease: a Worker crashed or was restarted.
+        expr: increase(uap_runs_recovered_unknown_total[15m]) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value }} workbench runs were recovered as UNKNOWN in 15 minutes"
+      - alert: UapAuthorizationDenialsHigh
+        expr: sum(increase(uap_authorization_denied_total[10m])) > 50
+        labels: {severity: info}
+        annotations:
+          summary: "Many execution authorizations were denied in 10 minutes (revoked grants or misconfigured channels)"
+  - name: uap-capacity
+    rules:
+      - alert: UapCoreDatabasePoolExhausted
+        expr: max(hikaricp_connections_pending{job="uap-core"}) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Core requests have been waiting for a database connection for 5 minutes"
+      - alert: UapWorkerDatabasePoolExhausted
+        expr: max(uap_worker_db_pool{state="waiting"}) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Worker state transactions have been waiting for a PostgreSQL connection for 5 minutes"
+      - alert: UapDiskSpaceLow
+        # Backups and upgrades refuse to start with less than 5 GiB free.
+        expr: min by (volume) (uap_volume_free_bytes) < 5 * 1024 * 1024 * 1024
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Volume {{ $labels.volume }} has {{ $value | humanize1024 }}B free; backups and upgrades need 5 GiB"

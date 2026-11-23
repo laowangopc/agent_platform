@@ -18,7 +18,9 @@ async def client() -> Client:
         raise WorkerError('TEMPORAL_NOT_CONFIGURED', 'A real Temporal service is required; no process-memory workflow fallback', 503)
     converter = temporal_data_converter()
     try:
-        return await Client.connect(address, namespace=os.getenv('UAP_TEMPORAL_NAMESPACE', 'default'), data_converter=converter)
+        from . import telemetry
+        return await Client.connect(address, namespace=os.getenv('UAP_TEMPORAL_NAMESPACE', 'default'), data_converter=converter,
+                                    interceptors=telemetry.temporal_interceptors())
     except Exception as exc:
         raise WorkerError('TEMPORAL_UNAVAILABLE', 'Temporal service is unavailable', 503) from exc
 

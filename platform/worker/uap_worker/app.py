@@ -29,6 +29,8 @@ from .harness import graph as harness_graph, store as harness_store
 from . import schedules
 
 app = FastAPI(title="Universal Agent Platform Worker", version="1.0.0")
+from . import telemetry
+telemetry.instrument_app(app, "uap-worker")  # ADR 0007: traces (OTLP when configured) and /metrics on 9464
 
 
 @app.on_event("startup")

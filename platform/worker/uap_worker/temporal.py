@@ -89,7 +89,11 @@ async def run_worker() -> None:
     from . import state_import
     state_import.prepare()  # state tables and the one-time SQLite import before any activity runs
     from .storage_crypto import temporal_data_converter
-    client = await Client.connect(address, namespace=os.getenv("UAP_TEMPORAL_NAMESPACE", "default"), data_converter=temporal_data_converter())
+    from . import telemetry
+    telemetry.setup("uap-temporal-worker")
+    telemetry.start_metrics_server()
+    client = await Client.connect(address, namespace=os.getenv("UAP_TEMPORAL_NAMESPACE", "default"), data_converter=temporal_data_converter(),
+                                  interceptors=telemetry.temporal_interceptors())
     from .workflow_engine import DomainWorkflow, prepare_domain, authorize_node, execute_node, finish_domain
     from .schedules import ScheduledReadWorkflow, admit_scheduled_read, scheduled_read_status
     worker = Worker(client, task_queue=os.getenv("UAP_TEMPORAL_TASK_QUEUE", "uap-execution"), workflows=[GovernedExecutionWorkflow, DomainWorkflow, ScheduledReadWorkflow], activities=[prepare_execution, evaluate_and_render, prepare_domain, authorize_node, execute_node, finish_domain, admit_scheduled_read, scheduled_read_status])
