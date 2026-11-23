@@ -4,11 +4,11 @@
   "type": "module",
   "description": "Generated from ../orchestration.lock.json by tools/orchestration_lock.py; do not edit by hand.",
   "dependencies": {
-    "@deepseek-ai/dsh-sdk-minimal": "0.2.2-alpha.3",
-    "@deepseek-ai/dsh-experimental-agent-team-profile": "0.2.2-alpha.3",
-    "@deepseek-ai/dsh-llm-pi-ai": "0.2.2-alpha.3",
-    "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.2-alpha.3",
-    "@deepseek-ai/dsh-subagent-fork-in-process": "0.2.2-alpha.3",
+    "@deepseek-ai/dsh-sdk-minimal": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-experimental-agent-team-profile": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-subagent-fork-in-process": "0.2.2-rc.1",
     "tsx": "4.20.6",
     "zod": "4.4.3"
   }
