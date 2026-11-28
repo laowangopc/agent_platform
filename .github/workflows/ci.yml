@@ -1,7 +1,8 @@
 name: ci
 
 # General CI (refactor phase 5). Each job mirrors a platform/local/central_verify.py step; see the delivery manual.
-# Blocking: tests, contracts, SBOM generation, lint of changed Python files, line endings of changed files, critical
+# Blocking: tests, contracts, SBOM generation, lint of changed Python files, line endings of changed files, the
+# generated versions block of docs/CURRENT.md, critical
 # vulnerabilities and leaked secrets. Report only: legacy tests and non-critical findings.
 # No secrets are used; LFS objects (legacy/交付 evidence) are never downloaded.
 on:
@@ -163,6 +164,8 @@ jobs:
         run: |
           pip install --quiet ruff==0.17.6
           python3 platform/scripts/ci/lint_changed.py "${{ steps.base.outputs.ref }}" HEAD
+      - name: docs/CURRENT.md versions block matches the pinning files
+        run: python3 platform/scripts/current_versions.py --check
 
   security:
     runs-on: ubuntu-latest

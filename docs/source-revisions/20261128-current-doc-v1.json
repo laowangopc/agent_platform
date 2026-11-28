@@ -1,0 +1,76 @@
+{
+  "revisionId": "20261128-current-doc-v1",
+  "recordedAt": "2026-11-28T14:03:04.089330+00:00",
+  "baseCommit": "437aa09e5fca86042882e6411283c4c82ef59401",
+  "scope": "Refactor phase 5: docs/CURRENT.md as the single current-state entry (two tracks: unreleased Compose delivery on main vs. the pre-refactor live release per repository records, not checked online; entry points; generated versions block; known gaps with sources). platform/scripts/current_versions.py generates the versions block from Compose files, Dockerfiles, pom.xml, uv.lock, package-lock.json and orchestration.lock.json; CI lint-changed runs --check. AGENTS.md and README.md keep only lasting conventions and test entries; their full original text is archived byte for byte in docs/history/.",
+  "actuallyRun": [
+    "platform/scripts/tests: 316 passed (4 new)",
+    "current_versions.py --check on the repository: pass; drift test fails as expected",
+    "archives end with the exact original bytes of AGENTS.md and README.md; new files add only one pointer line each"
+  ],
+  "notRun": [
+    "Live server state not checked online; no model call; no server touched"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 8412,
+      "sha256": "1a530f56ca78c2e6c8c7546a9de78eb27b6bf385a0bf0c95c741597e8a46b8b2",
+      "operation": "modify"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 6619,
+      "sha256": "ba2c407f90338c587323ae8cb1225f559fce0073a3249c5bf97e63f472fba47a",
+      "operation": "modify"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4453,
+      "sha256": "cc4462a6f1c33842d5cdce957a3ec2b3dd86c9b2a62f4833715db498cf5ad0c1",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8195,
+      "sha256": "4b3a8f07639fb8b0d88cf721bac65372467e59cb65ae1b8b292cce541396b232",
+      "operation": "add"
+    },
+    {
+      "path": "docs/history/AGENTS-历史条目-20261103至20261122.md",
+      "bytes": 38398,
+      "sha256": "dacc404b5fabcffc5baa941c607425af81ba01e660d9e8474e0bc94c1336c835",
+      "operation": "add"
+    },
+    {
+      "path": "docs/history/README-历史-20261103至20261106.md",
+      "bytes": 16948,
+      "sha256": "6eb9c603a74608326cb65cb448428880ee6b3be8e6859fcff0750e0ac3db9d86",
+      "operation": "add"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 49299,
+      "sha256": "1c89304ccf2d33d446928ad085a5ef96d4af5bc45b3be79de75108514b493c92",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 19057,
+      "sha256": "0d0bf88847c81c004bb0595eb2d897149a56a2ceacc4124ca294693853d48c5b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/current_versions.py",
+      "bytes": 6678,
+      "sha256": "535b3462cfc4f5866987bd0606b973c4f465c390421ab7534ed25d29a6de87d0",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_current_versions.py",
+      "bytes": 4165,
+      "sha256": "d91c00e52ea4a32b945ebb1caebaf42fd521308aad228da80de2432a229a4688",
+      "operation": "add"
+    }
+  ]
+}
