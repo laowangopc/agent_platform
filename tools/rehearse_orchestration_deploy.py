@@ -17,6 +17,9 @@ sys.path.insert(0, str(PROJECT / 'tools'))
 from deploy_orchestration import load_manifest, build_overlay  # noqa: E402
 
 LIVE = '20261112T043552632384Z-product-recommendation-v1'
+# The commit that recorded the 20261112 overlay manifest. The overlay is a fixed, reviewed set of file contents, so the
+# rehearsal packages it from this commit; later edits to the same files belong to later releases, not to this overlay.
+REVIEWED = 'cd724526e1efecf5d60ea51bd06e1b9fe691193e'
 OLD = '20261104T000000000000Z-full-v1'
 SHIMS = {
     'systemctl': '#!/bin/sh\necho "$@" >> "$REHEARSE_LOG"\nif [ "$1" = is-active ]; then\n'
@@ -38,6 +41,14 @@ def git_release(target: Path, rev: str) -> None:
     target.mkdir(parents=True)
     archive = subprocess.run(['git', 'archive', '--format=tar', rev, 'platform', 'server', 'tools'], cwd=PROJECT, capture_output=True, check=True).stdout
     subprocess.run(['tar', '-x', '-C', str(target)], input=archive, check=True)
+
+
+def reviewed_tree(target: Path, rev: str = REVIEWED) -> Path:
+    """The reviewed commit's files in this repository's layout (server/ of that time is legacy/ now)."""
+    git_release(target, rev)
+    if (target / 'server').is_dir():
+        (target / 'server').rename(target / 'legacy')
+    return target
 
 
 def prepare(work: Path, superagent_src: Path, worker_python: str, state_db: Path | None, baseline: str) -> dict:
@@ -90,7 +101,9 @@ def main(argv=None) -> int:
     for server in servers:
         threading.Thread(target=server.serve_forever, daemon=True).start()
     manifest_path = PROJECT / 'legacy/orchestration-overlay-20261112.json'
-    overlay = build_overlay(load_manifest(), PROJECT, args.work / 'overlay.tar.gz')
+    reviewed = reviewed_tree(args.work / 'reviewed')
+    manifest = load_manifest(reviewed, manifest_path)
+    overlay = build_overlay(manifest, reviewed, args.work / 'overlay.tar.gz')
     base_env = dict(os.environ, PATH=f'{paths["bin"]}{os.pathsep}{os.environ["PATH"]}', UAP_ORCHESTRATION_NODE=shutil.which('node'),
                     REHEARSE_LOG=str(args.work / 'systemctl.log'))
     name = '20261112T200000000000Z-orchestration-v1'
@@ -128,7 +141,7 @@ def main(argv=None) -> int:
          check=lambda b, p: None if 'differs from the expected baseline' in p.stderr and not (root / 'releases' / name).exists() else 'wrong refusal')
     target.write_bytes(original)
     step('stage copies live release and overlays files', ['stage', '--manifest', str(manifest_path), '--overlay', str(overlay), '--name', name], True,
-         check=lambda b, p: None if b['files'] == len(load_manifest()['files']) and b['base'].endswith(LIVE) else 'bad stage receipt')
+         check=lambda b, p: None if b['files'] == len(manifest['files']) and b['base'].endswith(LIVE) else 'bad stage receipt')
     inst = step('install: runtime, contract tests, Worker Harness tests', ['install', '--name', name], True,
                 check=lambda b, p: None if b['switchable'] and b['contractTests'] == 'PASSED' and b['workerHarnessTests']['status'] == 'PASSED'
                 else f'not switchable: {json.dumps(b)[:400]}')
