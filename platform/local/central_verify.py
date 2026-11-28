@@ -88,7 +88,7 @@ def command_override(values):
     for item in values:
         name, separator, raw = item.partition('=')
         argv = json.loads(raw) if separator else None
-        if name not in (*LOCAL_STEPS, 'live-start', 'live-check', 'live') or not isinstance(argv, list) or not argv or any(not isinstance(v, str) or not v for v in argv):
+        if name not in (*LOCAL_STEPS, 'live-start', 'live-check', 'live', 'eval-rules') or not isinstance(argv, list) or not argv or any(not isinstance(v, str) or not v for v in argv):
             raise ValueError('--command requires STEP=["executable","argument",...]')
         result[name] = argv
     return result
@@ -233,6 +233,13 @@ def main(argv=None):
             report['steps'].append(live_result)
         else:
             report['steps'].append({'name': 'live', 'status': 'SKIP', 'reason': 'REAL_SERVICE_PREFLIGHT_FAILED', 'exitCode': None, 'elapsedSeconds': 0})
+        # Evaluation layer 1 (ci.yml job eval-rules): every checked-in rule golden case on the running semantic engine.
+        if env.get('UAP_SERVICE_TOKEN') or 'eval-rules' in overrides:
+            report['steps'].append(run_step('eval-rules', overrides.get('eval-rules', [python, str(root / 'scripts/eval_rules.py'), '--base-url', args.semantic_base,
+                                                                                    '--output', str(output / 'eval-rules.json')]), root, output, env, args.timeout))
+        else:
+            report['steps'].append({'name': 'eval-rules', 'status': 'SKIP', 'reason': 'UAP_SERVICE_TOKEN_NOT_SET', 'exitCode': None, 'elapsedSeconds': 0})
+        write_summary(output, report)
     else:
         report['steps'].append({'name': 'live', 'status': 'SKIP', 'reason': 'NOT_REQUESTED_USE_LIVE', 'exitCode': None, 'elapsedSeconds': 0})
     report['sourceAfter'] = source_state(root)

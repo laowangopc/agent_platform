@@ -38,6 +38,35 @@ jobs:
         working-directory: platform/semantic
         run: mvn -B -ntp verify
 
+  eval-rules:
+    # Evaluation layer 1: every checked-in rule golden case on the real semantic engine (no model). Layer 2, the
+    # deterministic execution cases through Core's assembly evaluation, runs in delivery-build on the Compose stack.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - name: Build the semantic engine
+        working-directory: platform/semantic
+        run: mvn -B -ntp package -DskipTests
+      - name: Rule golden cases against the running engine
+        working-directory: platform
+        run: |
+          export UAP_SERVICE_TOKEN="TEST_ONLY-ci-$(openssl rand -hex 16)" UAP_SEMANTIC_PORT=8091 UAP_SEMANTIC_DATA="$RUNNER_TEMP/semantic"
+          mkdir -p "$UAP_SEMANTIC_DATA"
+          java -jar semantic/target/semantic-service-1.0.0.jar > "$RUNNER_TEMP/semantic.log" 2>&1 &
+          for attempt in $(seq 1 60); do curl -fsS http://127.0.0.1:8091/health > /dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8091/health > /dev/null
+          python3 scripts/eval_rules.py --base-url http://127.0.0.1:8091 --output "$RUNNER_TEMP/eval/eval-rules.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-rules
+          path: ${{ runner.temp }}/eval/eval-rules.json
+          if-no-files-found: warn
+
   python:
     runs-on: ubuntu-latest
     timeout-minutes: 30

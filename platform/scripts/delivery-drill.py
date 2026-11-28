@@ -22,19 +22,15 @@ Drill projects are stopped at the end; their volumes are kept for inspection (re
 """
 from __future__ import annotations
 import argparse
-import base64
 import hashlib
-import html
 import importlib.util
 import json
 import os
 import re
-import secrets
 import subprocess
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -44,6 +40,7 @@ os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 from release_common import file_sha, new_output, save, utc  # noqa: E402
+import oidc_signin  # noqa: E402
 
 STEPS = ('offline-install', 'admin-login', 'api-v1', 'object-storage-least-privilege', 'backup-restore', 'upgrade', 'rollback')
 DRILL_SEGMENT = re.compile(r'(?:^|[-_])drill(?:$|[-_])')
@@ -306,51 +303,10 @@ class Drill:
             return 0, str(error)
 
     def sign_in(self, username, password):
-        """Authorization Code + PKCE through the realm's login form, exactly as a browser does it."""
-        cookies = {}
-        studio = self.studio
-
-        class NoStudioRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self, req, fp, code, msg, headers, newurl):
-                return None if newurl.startswith(studio) else super().redirect_request(req, fp, code, msg, headers, newurl)
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoStudioRedirect())
-
-        def call(url, data=None):
-            request = urllib.request.Request(url, data=data, headers={'Cookie': '; '.join(k + '=' + v for k, v in cookies.items())} if cookies else {})
-            try:
-                response = opener.open(request, timeout=30)
-            except urllib.error.HTTPError as error:
-                response = error
-            for value in response.headers.get_all('Set-Cookie') or []:
-                name, _, rest = value.partition('=')
-                cookies[name.strip()] = rest.split(';', 1)[0]
-            return response.status if hasattr(response, 'status') else response.code, dict(response.headers), response.read().decode('utf-8', 'replace')
-
-        def form_action(page):
-            match = re.search(r'<form[^>]+action="([^"]+)"', page)
-            if not match:
-                raise RuntimeError('Sign-in page has no form')
-            return html.unescape(match.group(1))
-        verifier = secrets.token_urlsafe(48)
-        challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
-        query = urllib.parse.urlencode({'client_id': 'uap-studio', 'redirect_uri': studio + '/', 'response_type': 'code', 'scope': 'openid',
-                                        'state': secrets.token_hex(8), 'code_challenge': challenge, 'code_challenge_method': 'S256'})
-        _, _, page = call(self.idp + '/protocol/openid-connect/auth?' + query)
-        _, headers, page = call(form_action(page), urllib.parse.urlencode({'username': username, 'password': password}).encode())
-        changed = False
-        if 'password-new' in page:  # first sign-in replaces the temporary password
-            new_password = secrets.token_urlsafe(18)
-            _, headers, page = call(form_action(page), urllib.parse.urlencode({'password-new': new_password, 'password-confirm': new_password}).encode())
-            password, changed = new_password, True
-        code = urllib.parse.parse_qs(urllib.parse.urlsplit(headers.get('Location', '')).query).get('code', [''])[0]
-        if not code:
-            raise RuntimeError('No authorization code was issued')
-        _, _, body = call(self.idp + '/protocol/openid-connect/token', urllib.parse.urlencode({'grant_type': 'authorization_code', 'code': code,
-                          'redirect_uri': studio + '/', 'client_id': 'uap-studio', 'code_verifier': verifier}).encode())
-        token = json.loads(body)['access_token']
-        claims = json.loads(base64.urlsafe_b64decode(token.split('.')[1] + '=='))
-        self.password, self.token_value, self.token_time = password, token, time.time()
-        return claims, changed
+        """Authorization Code + PKCE through the realm's login form, exactly as a browser does it (oidc_signin.py)."""
+        result = oidc_signin.sign_in(self.studio, self.idp, username, password)
+        self.password, self.token_value, self.token_time = result['password'], result['token'], time.time()
+        return result['claims'], result['changed']
 
     def token(self):
         if not self.token_value:
