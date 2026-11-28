@@ -1,19 +1,3 @@
-{
-  "status": "PASS_LOCAL_AND_CLOUD_DELIVERY_READBACK",
-  "archivePath": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\A31与财富推荐-20261112\\A31与财富推荐-20261112.zip",
-  "sha256": "c02f51bf1d522be45143976b48ebad389e0d7bf2d692c42689dcb072660b54f1",
-  "bytes": 6191449,
-  "files": 145,
-  "cloudPath": "/opt/yitong-uap/full/deliverables/a31-closure-20261112/A31与财富推荐-20261112.zip",
-  "cloudReadback": {
-    "status": "PASS_CLOUD_DELIVERY_FULL_READBACK",
-    "cloudPath": "/opt/yitong-uap/full/deliverables/a31-closure-20261112/A31与财富推荐-20261112.zip",
-    "sha256": "c02f51bf1d522be45143976b48ebad389e0d7bf2d692c42689dcb072660b54f1",
-    "bytes": 6191449,
-    "fileHashesVerified": 144,
-    "credentialsIncluded": false,
-    "bankApproval": false
-  },
-  "formalArchive": "PENDING_Z_UNAVAILABLE",
-  "recordedAt": "2026-11-12T06:35:54.468850+00:00"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:554de23c3fe8790c5d5ed6c107e0cbdccc6253bfebdaa6e02b496d71d389fc0f
+size 912

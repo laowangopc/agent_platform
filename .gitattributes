@@ -14,3 +14,7 @@
 *.docx binary
 *.pptx binary
 *.xlsx binary
+
+# Historical handover evidence (about 400 MB) is stored in Git LFS since 2026-11-28; the repository keeps pointers and
+# legacy/交付-MANIFEST.sha256.json. Earlier commits still hold the original blobs (history was not rewritten).
+legacy/交付/** filter=lfs diff=lfs merge=lfs -text

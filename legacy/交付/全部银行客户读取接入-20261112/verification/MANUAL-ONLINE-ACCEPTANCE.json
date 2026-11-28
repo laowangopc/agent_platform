@@ -1,9 +1,3 @@
-{
-  "status": "PASS_SCOPE_GUIDE_AND_PDF_HASH",
-  "version": "1.9（图文版）",
-  "images": 44,
-  "pdfSha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493",
-  "pdfBytes": 2159027,
-  "sourceSha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c",
-  "strictTls": true
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4f15a82ee3a43ec9a98056c7129eebf03480903bda0d42424129723528dc1137
+size 321

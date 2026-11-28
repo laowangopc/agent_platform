@@ -1,17 +1,3 @@
-Traceback (most recent call last):
-  File "/opt/yitong-uap/full/resources/wealth-loan-a31-closure-20261112/verification/a31_cloud.py", line 75, in <module>
-    if __name__ == '__main__': asyncio.run(main())
-                               ^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/opt/yitong-uap/full/resources/wealth-loan-a31-closure-20261112/verification/a31_cloud.py", line 46, in main
-    assert current['status'] == status and current.get('value') is value, (label, current)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ('positive', {'check': 'financial_suitability_ok', 'status': 'PASS', 'reason_code': 'A31_AMOUNT_WITHIN_REVIEWED_PAYMENT_CAPACITY', 'value': {'type': 'boolean', 'boolean_value': True}, 'assessment_record_id': 'bank-record:a31-assessment:P3401000002:9d6ebcdf1e0b0590953f', 'evidence': [{'entity_type': 'qualification', 'entity_id': 'bank-check:P3401000002:financial_suitability_ok:9d6ebcdf1e0b0590953f', 'version': 1, 'source_system': 'bank-unified-business-scenario', 'source_as_of': '2026-11-12T06:16:05.581Z'}, {'entity_type': 'product_document', 'entity_id': 'bank-document:policies:financial-payment-capacity-a31-v1', 'version': 1, 'source_system': 'bank-unified-business-scenario', 'source_as_of': '2026-11-12T00:00:00+08:00'}, {'entity_type': 'bank_record', 'entity_id': 'bank-record:financial-capacity:P3401000002', 'version': 1, 'source_system': 'bank-unified-business-scenario', 'source_as_of': '2026-11-12T00:00:00+08:00'}, {'entity_type': 'bank_record', 'entity_id': 'bank-record:a31-assessment:P3401000002:9d6ebcdf1e0b0590953f', 'version': 1, 'source_system': 'bank-unified-business-scenario', 'source_as_of': '2026-11-12T06:16:05.581Z'}]})
+version https://git-lfs.github.com/spec/v1
+oid sha256:7dc1d7e1cd8b2b8280f1d4f51bba47d4f3b4b9ef4c1005c9f027dd6e300ecd6f
+size 2128

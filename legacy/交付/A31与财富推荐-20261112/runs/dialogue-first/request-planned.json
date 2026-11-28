@@ -1,7 +1,3 @@
-{
-  "clientRequestId": "request-1",
-  "expectedRevision": 1,
-  "message": "我有5万元，想买90天以内的高收益理财产品。",
-  "intent": {},
-  "executionMode": "model"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:69199944a83b70e8d021ff2613eec342e63b965b795da74af78fbaa4afd39e7a
+size 190

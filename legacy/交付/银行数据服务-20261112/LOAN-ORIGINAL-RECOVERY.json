@@ -1,35 +1,3 @@
-{
-  "id": "c361e0d3-d97f-4de6-b1c0-bf45dbe02e06",
-  "status": "CREATED",
-  "revision": 4,
-  "packageId": "wealth-loan-recommendation-runtime",
-  "version": "1.0.0",
-  "snapshotId": "729de1cb-b27e-42b7-9d2c-952065239064",
-  "appId": "wealth-loan-recommendation-runtime",
-  "bindingKind": "ENVIRONMENT_DEPLOYMENT",
-  "deploymentRevision": 1,
-  "environmentId": "yitong-live",
-  "packageDigest": "d83162429df72212f9daf9dc30146e09d6b0471125bd4e87482a0b7258214cb0",
-  "releaseMode": "strict",
-  "sourceMode": "unknown",
-  "kind": "agent",
-  "agentId": "wealth-loan-recommender",
-  "actionId": "",
-  "workflowId": "",
-  "prompt": "联调案例：为当前已授权客户查询装修贷款，按固定本体和银行原始状态核验。未知或过期保留NEED_DATA，不补造推荐。\n本次已确认结构化意图：{\"intent\":{\"amount\":{\"amount_minor\":10000000,\"currency\":\"CNY\",\"scale\":2},\"channel\":\"mobile\",\"compares_actual_cost\":false,\"decoration_house_relation\":\"self_owned\",\"entry\":\"user_initiated\",\"external_share\":false,\"guarantee\":\"credit\",\"new_assessment_requested\":false,\"principal_requirement\":\"accept_fluctuation\",\"purchase_stage\":\"initial\",\"purpose\":\"decoration\",\"requires_redemption\":false,\"stage\":\"consultation\",\"term_months\":36,\"uses_existing_lots\":false,\"uses_professional_treatment\":false},\"mode\":\"loan\"}。必须执行 recommend-products Skill，依据工具原结果结束，不补造通过或产品卡片。",
-  "mode": "deterministic",
-  "createdAt": "2026-11-12T02:36:06.503475310Z",
-  "updatedAt": "2026-11-12T02:43:44.059116198Z",
-  "result": {},
-  "error": {
-    "code": "RENDER_DATA_TOO_LARGE",
-    "message": "Internal service rejected request (HTTP 400)"
-  },
-  "execution": {},
-  "workflow": {},
-  "actionReceipt": {},
-  "reportGenerationFailed": {},
-  "cancellation": {},
-  "artifactId": "",
-  "reportHtml": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:220d3c00f699e6aa47abfaa4e6906e79c76dd37cd96b69a55ec8737265f63a6c
+size 1940

@@ -1,5 +1,3 @@
-{
-  "exitCode": 0,
-  "stdout": "{\"status\": \"PASS_FULL_SOURCE_CLOUD_READBACK\", \"source\": \"/opt/yitong-uap/full/releases/20261112T073336974034Z-business-agent-chat-v1\", \"files\": 996, \"unownedLocalDocumentNotDeployed\": true, \"credentialFilesIncluded\": false}\n",
-  "stderr": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:5f8e791feced2a2817501d88596110f6e6d9c7ef38b42272319307b4320f0960
+size 296

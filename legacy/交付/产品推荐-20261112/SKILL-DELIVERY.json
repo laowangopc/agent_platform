@@ -1,10 +1,3 @@
-{
-  "status": "PASS",
-  "skillArchive": "product-recommendation-skill-v1.0.0.zip",
-  "sha256": "7cae42e61834858785e556f56e1e5c4bd8e7103d1152e49d48e66aac7e6eb5cf",
-  "bytes": 3157,
-  "creationTool": "E:/屹通/tools/skill-creator@v1.1.0",
-  "quickValidator": "PASS_ACTUALLY_RUN",
-  "guidanceLoadedAndToolExecutedEvidence": "loan-model/evidence.json",
-  "specialOntologyAssistanceTemplateUsed": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:3c96d3c41cb01b4640b526d6ca36ce7393a755c9a87c1d414904fb33fe382071
+size 411

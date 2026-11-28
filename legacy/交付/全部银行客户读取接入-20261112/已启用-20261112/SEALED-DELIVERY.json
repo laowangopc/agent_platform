@@ -1,10 +1,3 @@
-{
-  "status": "SEALED_READBACK_VERIFIED",
-  "path": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\已启用-20261112\\全部银行客户读取-已启用与真实验证-20261112.zip",
-  "sha256": "edcb1dee0fef5bf3ed52a9c21664efb92f124aa8c9557e5eafd6a7862aa07a49",
-  "bytes": 4901162,
-  "manifestFiles": 87,
-  "secretValuesIncluded": false,
-  "priorPendingArchiveUnchanged": true,
-  "bankInputZipDuplicated": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:006d3b6afe753ca39e3d5bf4645f026d50db76f8f86d21e8c300e00ebc91c90d
+size 480

@@ -1,8 +1,3 @@
-{
-  "status": "FAIL_WRONG_TEST_EXPECTATION",
-  "error": "Unknown customer not denied",
-  "initialExpectedHttp": 403,
-  "sourceContract": "GET unknown entity returns404 before field projection; existing unauthorized entity returns403",
-  "retest": "Assert exact404 for nonexistent id; preserve401/403 assertions for unauthenticated and writes",
-  "rawInitialResponsePreserved": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:85848fe004c0c51c344e0598b307c4eb4886439c83ed7edd321e6341de4790ce
+size 391

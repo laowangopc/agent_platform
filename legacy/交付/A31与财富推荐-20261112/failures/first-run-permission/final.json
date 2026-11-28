@@ -1,10 +1,3 @@
-{
-  "protocolVersion": "uap.banking/1",
-  "runId": "26de8213-ae54-43ee-a29c-d4b2a0cf12da",
-  "status": "FAILED",
-  "state": "FAILED",
-  "decision": {},
-  "artifactId": "",
-  "originalRunPath": "/runs/26de8213-ae54-43ee-a29c-d4b2a0cf12da",
-  "businessApproval": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4ed729c4478e10b5642a6c78db1d9395653650747ca0daa5643e01052efa8262
+size 279

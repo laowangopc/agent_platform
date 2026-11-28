@@ -1,11 +1,3 @@
-{
-  "customer_id": "P3401000002",
-  "product_id": "PNHY220218_A",
-  "product_share_id": "PNHY220218_A",
-  "channel": "mobile",
-  "stage": "candidate_admission",
-  "purchase_stage": "initial",
-  "checks": [
-    "financial_suitability_ok"
-  ]
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:6087403f50949929756b6f26bcffa142582217832d44de6703029119e61abbdb
+size 243

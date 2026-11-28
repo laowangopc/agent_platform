@@ -1,35 +1,3 @@
-{
-  "id": "a6409794-b365-49b1-b214-e42aecb85f51",
-  "status": "FAILED",
-  "revision": 3,
-  "packageId": "wealth-loan-strategy-canary-test",
-  "version": "1.1.1",
-  "snapshotId": "e2331e8e-f07a-4bab-9772-e5312e4facc7",
-  "appId": "wealth-loan-strategy-canary-test",
-  "bindingKind": "ENVIRONMENT_DEPLOYMENT",
-  "deploymentRevision": 2,
-  "environmentId": "yitong-live",
-  "packageDigest": "b686aa09d8af46a41736b0653eefd2b9aa4e24b76a690ccc521abc971e023364",
-  "releaseMode": "strict",
-  "sourceMode": "unknown",
-  "kind": "agent",
-  "agentId": "wealth-loan-recommender",
-  "actionId": "",
-  "workflowId": "",
-  "prompt": "TEST_ONLY 固定策略灰度验收，只读不办理。",
-  "mode": "deterministic",
-  "createdAt": "2026-11-12T05:14:51.495572290Z",
-  "updatedAt": "2026-11-12T05:15:08.600545835Z",
-  "result": {},
-  "error": {
-    "code": "BANK_REVISION_CONFLICT",
-    "message": "Internal service rejected request (HTTP 409)"
-  },
-  "execution": {},
-  "workflow": {},
-  "actionReceipt": {},
-  "reportGenerationFailed": {},
-  "cancellation": {},
-  "artifactId": "",
-  "reportHtml": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:b83892308027ad969383e50afba8f8c0b06632eaff241b609c43433d7ccadc15
+size 1127

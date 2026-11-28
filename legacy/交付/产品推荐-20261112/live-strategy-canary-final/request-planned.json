@@ -1,25 +1,3 @@
-{
-  "packageId": "wealth-loan-strategy-canary-test",
-  "version": "1.1.1",
-  "snapshotId": "87359cb4-a3c2-4373-8275-f8a9b5d5d58e",
-  "agentId": "wealth-loan-recommender",
-  "mode": "deterministic",
-  "prompt": "TEST_ONLY 已确认银行源版本冲突结束后，单独验证固定灰度策略；保留上一失败运行。",
-  "inputs": {
-    "mode": "loan",
-    "intent": {
-      "amount": {
-        "amount_minor": 10000000,
-        "currency": "CNY",
-        "scale": 2
-      },
-      "term_months": 36,
-      "purpose": "decoration",
-      "guarantee": "credit",
-      "channel": "mobile",
-      "stage": "consultation",
-      "decoration_house_relation": "self"
-    },
-    "message": ""
-  }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:5745db05c6286e6e86327268e91775c06878383b767de458150dcafa2da282a5
+size 724

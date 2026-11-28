@@ -1,9 +1,3 @@
-{
-  "status": "PASS",
-  "utf8Readback": true,
-  "pythonExamplesParsed": true,
-  "authorizedBankSecretAbsent": true,
-  "filesChecked": 58,
-  "noNewBffCredentialIssued": true,
-  "formalArchive": "PENDING_Z_UNAVAILABLE"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:71936819287e83a923fe3539201bb945375cac6d302c06ce53934d7a15120bcc
+size 228

@@ -1,18 +1,3 @@
-{
-  "clientRequestId": "request1",
-  "expectedRevision": 1,
-  "message": "客户ID：P3401000002，理财咨询5万元，首次购买，可接受本金波动。",
-  "executionMode": "deterministic",
-  "intent": {
-    "amount": {
-      "amount_minor": 5000000,
-      "currency": "CNY",
-      "scale": 2
-    },
-    "purchase_stage": "initial",
-    "principal_requirement": "accept_fluctuation",
-    "cash_need_date": "2027-12-31",
-    "channel": "mobile",
-    "stage": "consultation"
-  }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:fd8b4c32e30ffd8512342c87146663864f7fdd7c930712b1204240f1c76c80f2
+size 506

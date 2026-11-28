@@ -1,5 +1,3 @@
-{
-  "exitCode": 0,
-  "stdout": "{\"sizes\": {\"/opt/yitong-uap/full/releases/20261112T043552632384Z-product-recommendation-v1\": 199644677, \"/opt/yitong-uap/full/shared/product-recommendation-private-20261112\": 35320580, \"/opt/yitong-uap/full/resources/product-recommendation-1.1.1-20261112\": 444165}, \"free\": \"Filesystem        1B-blocks         Used   Available Use% Mounted on\\n/dev/vda2      285230424064 188010074112 85500309504  69% /\\n\", \"tempPytest\": 42962799}\n",
-  "stderr": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:dcd12baae3f92b72dae7792deac0287052c968310d58055015892038e6661de4
+size 507

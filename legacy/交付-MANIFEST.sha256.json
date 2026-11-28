@@ -1,0 +1,2850 @@
+{
+ "kind": "LEGACY_EVIDENCE_MANIFEST",
+ "recordedAt": "2026-11-28",
+ "storage": "Git LFS (since 2026-11-28; earlier commits hold the same bytes as ordinary blobs)",
+ "note": "Historical handover evidence moved to Git LFS: the repository keeps pointers plus this manifest. Fetch a directory with: git lfs pull --include \"legacy/交付/<目录>/**\"",
+ "fileCount": 568,
+ "totalBytes": 401393354,
+ "files": [
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/A31与财富推荐-20261112.zip",
+   "bytes": 6191449,
+   "sha256": "c02f51bf1d522be45143976b48ebad389e0d7bf2d692c42689dcb072660b54f1"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/FINAL-HANDOFF.json",
+   "bytes": 20382,
+   "sha256": "23d0b8e03fbd22f4628ee4ffb4d2a5390da9f44c9524661fe8bfa6f36ca423e8"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/MANIFEST.json",
+   "bytes": 26061,
+   "sha256": "696947832807df7a6a1d4d9617e40a907941e7346a5720711e781dd05f583c47"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/ORIGINAL-HTTP-DOWNLOADS.json",
+   "bytes": 5943,
+   "sha256": "f33c179dc84be6ccff6ff2a628a3d7880045abad50dabf28e61317f1d6dd8fad"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 912,
+   "sha256": "554de23c3fe8790c5d5ed6c107e0cbdccc6253bfebdaa6e02b496d71d389fc0f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/README.md",
+   "bytes": 13462,
+   "sha256": "7f2d7ae2a68d5594d441861fec4dfcb3b17e7fbd151ac753630127a43d8056fb"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/bank-data-tools-1.2.1/manifest.json",
+   "bytes": 942,
+   "sha256": "67fae18f1098c63020659eafa969e7543b633b8215790dd640a8d851af3f1bce"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/bank-data-tools-1.2.1/operations.json",
+   "bytes": 1057536,
+   "sha256": "64d59a2f27f19c9065ec95b8aec33668b787b5977cc7862b847ec3f83d056a5f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/bank-data-tools-1.2.1/sources/bank-data.openapi.json",
+   "bytes": 1514370,
+   "sha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/bank-data-tools-1.2.1/tool-definitions.json",
+   "bytes": 1914545,
+   "sha256": "f9fcf66fbc62ba5b84e50d23e2101dbbcae1adb3a5294dc988590a9231b128a8"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/runtime/manifest.json",
+   "bytes": 965,
+   "sha256": "195531a5e7ccc6b47c48ac3d588bc7b612a48c943b32af6c474d9a0992952a5b"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/runtime/model.json",
+   "bytes": 360500,
+   "sha256": "09e0eb7b5919930acf19b4aaff42c74e7763e9bbf1daf2aed83db153d6a7db5c"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/runtime/package.json",
+   "bytes": 17746,
+   "sha256": "32844f9aa3677a695fd9cdc547dd412a110b0a7f6f8ac23f1c3393c7892031ea"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/runtime/skills/product-recommendation/SKILL.md",
+   "bytes": 2941,
+   "sha256": "98b86e80bddf668a243ec0fdd6de4c762f07f7a8164e21402dc58b1b2ea8ea37"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/runtime/skills/product-recommendation/references/execution-contract.json",
+   "bytes": 1129,
+   "sha256": "c41e797022d3037972e56eefc0f4587112deaeb1e14d3472ff4fd6300098b3c8"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/source-audit.json",
+   "bytes": 31063,
+   "sha256": "9da4e36cbc47b23907077033f2b2d15d8343666617bd3675c1a6d1e153f616a0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/verification/a31_cloud.py",
+   "bytes": 6265,
+   "sha256": "82fe7ca1a4fafa225f74b1702103a2a4aebdade637d0e352fa2d224ab68d3ba7"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/assets/verification/a31_cloud_v2.py",
+   "bytes": 6498,
+   "sha256": "7172984bb3db6bf6e2c79921af6cfaed0f9ecd4e3f860afdd6abc4693e674382"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-completed-v2.json",
+   "bytes": 15,
+   "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-completed.json",
+   "bytes": 15,
+   "sha256": "f468f8bf84d59a390a40e5d5ac0291111e0e6eeb79821864810ae628cbd3507e"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-process-v2.json",
+   "bytes": 203,
+   "sha256": "71a7ae68641e90b50f432e2b2f2fdd16c4f072aaba0d407d61c317d0fec581a3"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-process.json",
+   "bytes": 197,
+   "sha256": "4caf7fd83fd9bd77d957f0ae286c0c9039eba54f8227614b41f94d11ce27da08"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-verification-v2.log",
+   "bytes": 1472,
+   "sha256": "8ab532093dd9feba472e70f14aa8afeb55704e8a38a90085bf4a605a0a0a22d4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/a31-verification.log",
+   "bytes": 2128,
+   "sha256": "7dc1d7e1cd8b2b8280f1d4f51bba47d4f3b4b9ef4c1005c9f027dd6e300ecd6f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/A31-ACCEPTANCE.json",
+   "bytes": 16290,
+   "sha256": "0df6b565db2b16244e9cf3ad93ffb5842e9c0f43350a60c8a53c1eba6d4febd4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-assessment.json",
+   "bytes": 6905,
+   "sha256": "f11f4a30402b44efbe95935da27e2f3367080219974bcc1e0bdf8a3324fc4d13"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-check.json",
+   "bytes": 8477,
+   "sha256": "5d8688db690e66137dd9340e9183ed23f11842adc7d0e47a5230ab5d0f6c1fec"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-query.json",
+   "bytes": 81610,
+   "sha256": "7dd111e6dafb78ea510c0c041ec02156f7a8f37baeeda939061a0cc36133177d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-reference-5.json",
+   "bytes": 2553,
+   "sha256": "edd00c2a200db8af944842cdfc908ab76883415a2d0ad10dbfe719557ede206a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-reference-6.json",
+   "bytes": 6582,
+   "sha256": "b7f76f4abf4748652b26571b234f965925f05fdcfd5852332d45105e04f6a49a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-reference-7.json",
+   "bytes": 4264,
+   "sha256": "ae2ad1f200fa056f8025db97877f18bdebb1ddab7df99fa8f141b254d201b623"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-reference-8.json",
+   "bytes": 6905,
+   "sha256": "fefe252bb04fa4c74aa379cbcd48d0cf1ec5cc1a6ccf97cf3dbe346be8c1e0a7"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/boundary-request.json",
+   "bytes": 330,
+   "sha256": "32be7095d40581b72025566de93ef0091d8ad58a3c2ef81c385fd30ba7bc581b"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/check-definition.json",
+   "bytes": 2267,
+   "sha256": "cc5b9e13cf450f23c1404634e239d627e053c6d298f382932edde8365055ebb2"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/method-content.json",
+   "bytes": 5814,
+   "sha256": "13b19b938ff6585a0208aa1f4328d2093a2901b6f4d9a87b61171905a73f9fd0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/method-document.json",
+   "bytes": 6582,
+   "sha256": "e850b822068416a1d0ec26e1814fe4933cb34bfb1715f16c05121da96e08755f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/missing-amount-check.json",
+   "bytes": 8331,
+   "sha256": "605a81939921b899c98e39eccd4457c4b0414c9cd7d2306fd27ad5a7d3354df3"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/missing-amount-query.json",
+   "bytes": 70744,
+   "sha256": "6e186451fcecbd6d417766790db1c2e80b1811dc91a002d5d14df2b43f35b0a3"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/missing-amount-request.json",
+   "bytes": 243,
+   "sha256": "6087403f50949929756b6f26bcffa142582217832d44de6703029119e61abbdb"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/original-responses.json",
+   "bytes": 936885,
+   "sha256": "ddb58d95b5d4ce62d8cf92b7901f1fffade2aee8003007d6b13e6c1c12fd398f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-assessment.json",
+   "bytes": 6907,
+   "sha256": "abb172a1f8591cdf966426463a858c4b47dad4b47d3065b50239ffb834b703aa"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-check.json",
+   "bytes": 8476,
+   "sha256": "429d58cb8096b1bf7e5b3cbee90f101edce4f58de4002cbe43b7e086bfd2dd56"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-query.json",
+   "bytes": 81614,
+   "sha256": "20ec22984d1eb4ad9c7d8fff7ccebfbeba7bab00f3624bbfc1c6abeb8259c5c3"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-reference-10.json",
+   "bytes": 6582,
+   "sha256": "980a10d2189322df8c8332f706634357e03e453e4c98c3b13ad2b40a7693390e"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-reference-11.json",
+   "bytes": 4264,
+   "sha256": "c99358294ceeb2cbbd56c11b51011c17cf238fd4d16961f091ffbbee130eabbd"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-reference-12.json",
+   "bytes": 6907,
+   "sha256": "0731cc1bca6bcfa826ff3cd5491de4bafa376673b39d9172387b722264bcd51d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-reference-9.json",
+   "bytes": 2555,
+   "sha256": "afb9052936fc585c4b79744b697004056b35a4eb8359287958b8f87935eda766"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/over-boundary-request.json",
+   "bytes": 330,
+   "sha256": "11c20dd0b7669430f8cf9df9a20b3acde57a68be5be022df22438d67fdba199c"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-assessment.json",
+   "bytes": 6902,
+   "sha256": "3379489349b7d4e1508879985e98ba5f34171026e4692152b18c1da443b035cf"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-check.json",
+   "bytes": 8476,
+   "sha256": "e4fbc863b3b21e15a68ea478087815dc59d96e0ed9cdc275bd2e85ff8cbe4514"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-query.json",
+   "bytes": 81590,
+   "sha256": "8d1530a82753433e7024363e182e1fa827dce86bb89abf6144f538a6579e985d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-reference-1.json",
+   "bytes": 2552,
+   "sha256": "42d76091b0767b021e8f0483ce7ec5cfe919376342f83e548018dd4faffef334"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-reference-2.json",
+   "bytes": 6582,
+   "sha256": "2a1894fe826532f08ac8c38f75158d084239b8dc652242577e7be68fc9690312"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-reference-3.json",
+   "bytes": 4264,
+   "sha256": "5e86b6053a29c9b9bf97a221cb9353ece502de049a3ec37d71f8090d2414a595"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-reference-4.json",
+   "bytes": 6902,
+   "sha256": "6b4526788a92da9f2e7da9dcd2e393cbdb5aa1d3b457a3d9092d6ea55bea874c"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/positive-request.json",
+   "bytes": 329,
+   "sha256": "4a9f04aab3652a376c685b8cf341be027f55502afa223a5a5272b78add46fae0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence-v2/tool-records.json",
+   "bytes": 39919,
+   "sha256": "314d624ac3fdc3895ced5ea8602085d9ed50d5537d911555d8875411a828cebf"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/check-definition.json",
+   "bytes": 2267,
+   "sha256": "5b0bd30d62be2285b98afa558dfba147d2c98078242f524cde5a3e1eb7144019"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/method-content.json",
+   "bytes": 5814,
+   "sha256": "13b19b938ff6585a0208aa1f4328d2093a2901b6f4d9a87b61171905a73f9fd0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/method-document.json",
+   "bytes": 6582,
+   "sha256": "3f32b90e06000dd0372aab01b52f763c3e72271fe21727b97ea2f19fc5b5297e"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/positive-assessment-probe.json",
+   "bytes": 6901,
+   "sha256": "f57bc99c369826e202c049e3b95d8b6ad1a5e211f382465bff5d9f65a3529742"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/positive-check.json",
+   "bytes": 8476,
+   "sha256": "f9f0ce8c24b3cd265622898231cbb85d1ba55644eed83d5db067248321953142"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/positive-query.json",
+   "bytes": 81590,
+   "sha256": "ab4afdcf71ac27ac38b155d2820f44083dab907cf8c616cc38b9f6979f3abcba"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/bank-a31/evidence/positive-request.json",
+   "bytes": 329,
+   "sha256": "4a9f04aab3652a376c685b8cf341be027f55502afa223a5a5272b78add46fae0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/browser/BROWSER-ACCEPTANCE.json",
+   "bytes": 1930,
+   "sha256": "d8335b6c6b22b31a78935b8fe7f3b613b6c2185539f1daa5412d8ee175fab205"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/browser/browser-a31-original-evidence.json",
+   "bytes": 6158059,
+   "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/browser/cloud-a31-wealth-evidence.png",
+   "bytes": 103151,
+   "sha256": "0b7de495fb3f6a51368459abeda286a01705554ab97654e82f88b94f8f6a3ca2"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/browser/cloud-a31-wealth-report.png",
+   "bytes": 136128,
+   "sha256": "396b9a4e8bf90c265aab27da7f7417c60fb0ab48dcf07028c406b67bebe1fd0a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/browser/report-text.txt",
+   "bytes": 1643,
+   "sha256": "165465bc6c6c330975df1efdbd1c1cd41f48b295998e7d25ff10d9711ae1f1b4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/attempts/A31-CURRENT-20261112T061837010484Z.json",
+   "bytes": 2283,
+   "sha256": "64f6a4ef2e2d40bf27eec3deed5cbdd629d78e7eeffbf8f152d57d2d88ad136b"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/attempts/A31-LAUNCHED-20261112T061816800451Z.json",
+   "bytes": 201,
+   "sha256": "600f1e178cf695adbd0a7771810d17aa7226463adf01e68af3d9807f546939d2"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/attempts/A31-RECORD-DIAGNOSIS-20261112T061739860130Z.json",
+   "bytes": 351,
+   "sha256": "78fee6790776976bb0ebf845dc8443e135db224cbd3ef44b43ea7f4ddb373c89"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/attempts/ACTIVATION-20261112T061554168971Z.json",
+   "bytes": 171,
+   "sha256": "7a6d254a6bf40a31200e87b9da5ce9a34ced7fa901e5dcb939fdafc358b8d094"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/first-run-permission/final.json",
+   "bytes": 279,
+   "sha256": "4ed729c4478e10b5642a6c78db1d9395653650747ca0daa5643e01052efa8262"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/first-run-permission/original-run.json",
+   "bytes": 1656,
+   "sha256": "09b29544044b1bf1c663ac744f8483ed5c9196889b4833bd2e26028eeda13c83"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/failures/first-run-permission/request-planned.json",
+   "bytes": 600,
+   "sha256": "2563ffad8680d95bc5215bfa83e1790d06083180ebbdecdba6a5c4bc3970a2ff"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/implementation/a31_closure.py",
+   "bytes": 49414,
+   "sha256": "88ba965a930fce118d9f88d4ef6df1d668e5f2b8bd752513d3997fd251e43175"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/inputs/A31本体更新说明.md",
+   "bytes": 5151,
+   "sha256": "6241d816fdb886ee3533c91b848efbac8d5741115d86419ae3195055ac21e92d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/inputs/manifest.json",
+   "bytes": 1305,
+   "sha256": "10daa36e2493433fa4961fbaab352268dd5734fb6ae179b908df9c1a552440f8"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/inputs/wealth_loan-ontology-package-v1.0.3-20261112.zip",
+   "bytes": 656839,
+   "sha256": "75cecff867cdd640dcb6e23c7cfca24c683bdfd01ff89985b5d4a4784cdc508d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/ACCEPTANCE.json",
+   "bytes": 1247,
+   "sha256": "5a38dcd38f18aacaceb51a699b2c2eb0df51cc813c4d62d22438fbc872ff94da"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/D12-D17-traces.json",
+   "bytes": 4,
+   "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/HTTP-DOWNLOADS.json",
+   "bytes": 1203,
+   "sha256": "04efe778eb8ec09205c3ea73482e86cb7624cbefb8dccb8ef64a204dae92299c"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/actual-response.json",
+   "bytes": 1794,
+   "sha256": "cb7b58e8503f8f510ed72fa29cab908ac0422ee3515c0330d1a7cb7c21d23b85"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/original-evidence.http.json",
+   "bytes": 45901,
+   "sha256": "a49f952a50e2449ea95518c7337da906a57e37dd1b8067633896ce5bac7b87a9"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/original-report.http.html",
+   "bytes": 2115,
+   "sha256": "a94e03af1f47ccce4534ee614aa3d89a92ec9b69c1cd6aa73b49ecd108005fb5"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/request-planned.json",
+   "bytes": 190,
+   "sha256": "69199944a83b70e8d021ff2613eec342e63b965b795da74af78fbaa4afd39e7a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-first/session.json",
+   "bytes": 403,
+   "sha256": "8db403483d0ce5308809b36af785d153c8854af0f2e7b7c20fcea26eabf195eb"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/ACCEPTANCE.json",
+   "bytes": 1370,
+   "sha256": "c17da439c13fed947edcac3de204835800f90d50d720c0f2c9520c678cb28dfb"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/D12-D17-traces.json",
+   "bytes": 540503,
+   "sha256": "6da11d6e5190fd47ca3db22d41708629d77d5fadd979c25ae4c1db3dd1a5ee69"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/HTTP-DOWNLOADS.json",
+   "bytes": 1211,
+   "sha256": "6f67ff53af2a73fc3e1fe8acbf3a84b427ae740cbfe6c679c9dd6d9c93075465"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/actual-response.json",
+   "bytes": 906,
+   "sha256": "30ac5d847297b6b1cbceee78e96ed96fec36c0e91377e1f522067666198cbee7"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/original-evidence.http.json",
+   "bytes": 6144615,
+   "sha256": "c9fbf5c31b59ea2d9a775effb11554a4092c9440b881c8279a816218e265c5e4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/original-report.http.html",
+   "bytes": 1563,
+   "sha256": "9e864d2419a8f821af0320f68f69202c20a6262d2a7680e3a95a9035947c3e71"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/remaining-source-gaps.json",
+   "bytes": 15446,
+   "sha256": "f3c8d7129898475bb7434131fdf8af2b97e9c4d44e21f48544282a363263f812"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/request-planned.json",
+   "bytes": 229,
+   "sha256": "5b19fc4eb4ead8df1a22fa4d837de6ce35f511c91adc925a0abc9a6a5272ac5b"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/dialogue-followup/session.json",
+   "bytes": 1099,
+   "sha256": "f7f11403f95eb5ce824a9d20beddb687d4d5df107a9383f8ad591b6f6d0d06b0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/ACCEPTANCE.json",
+   "bytes": 1903,
+   "sha256": "cf4f0316e1c2cc8fe64a374949314b643ce4230a01a18a78bed186a45103757e"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/D12-D17-traces.json",
+   "bytes": 77982,
+   "sha256": "085515759ac0bc251160f0cf7ec6b2405f6f69d71e94b3c2d44094833346f780"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/HTTP-DOWNLOADS.json",
+   "bytes": 1185,
+   "sha256": "6448e4bbc54006f7d0b7154c3296cabdaf8fb05778ee4410322dfa8435d100f2"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/actual-response.json",
+   "bytes": 731,
+   "sha256": "e612a8c579b7f50e5d38883a9d7e42bcaca4795f3920842ee38c1bc66875b0ec"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/original-evidence.http.json",
+   "bytes": 1026740,
+   "sha256": "4af3bf8dfe54ed49f842fbc44dd05f89dfabb8aad58d3a97395f7d6337d33584"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/original-report.http.html",
+   "bytes": 1510,
+   "sha256": "5291dd32d1e4dcf82d712882d1f29f67c9d3b198c0bdfaecfb63f2fe971463e0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/request-planned.json",
+   "bytes": 517,
+   "sha256": "be2691395557269fcb105463fda6faea25e4b417bcd68d210ba208f93206f5c3"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/loan/session.json",
+   "bytes": 404,
+   "sha256": "4823c386801a132d1a8b75d7ddeb78e68393a53adbdc52bae85a581ab47cd27a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/ACCEPTANCE.json",
+   "bytes": 3153,
+   "sha256": "7dae8ef3a4e63b84b1b878569496177c41b77798d750b791576be837e07c81e2"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/D12-D17-traces.json",
+   "bytes": 552623,
+   "sha256": "afd87c81643388c96f48c6b5c09bf34aa668fbc25bf6f3eea73c7d704ae4f222"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/HTTP-DOWNLOADS.json",
+   "bytes": 1201,
+   "sha256": "b144272a5a8e0b29afd6316a6098717a7a206b5b4506bda80ef682f5c7b265ff"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/actual-response.json",
+   "bytes": 2302,
+   "sha256": "2e062bad12a38945a87be219a2bbcc18f831cc18fd921b58d6056b2fb18fb9dc"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/original-evidence.http.json",
+   "bytes": 6158059,
+   "sha256": "283c6154760c3f405b9a8da2e9bc9d38c63f5e6ddb696ac6b679420525a081c1"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/original-report.http.html",
+   "bytes": 2622,
+   "sha256": "20eaefe0fa0f63610a381b7a5f84fe21534fe48e65be4ee36bc67443ce8bfba9"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/remaining-source-gaps.json",
+   "bytes": 4518,
+   "sha256": "7064f0ac17e5fd8912e2c1fc5bf38b0267484a898a782a03765275b343a7b8d4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/request-planned.json",
+   "bytes": 592,
+   "sha256": "c1c8595c617a441b1d38847b6d7acdd836e826910380728303f231e8ce44d887"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-model/session.json",
+   "bytes": 405,
+   "sha256": "1676c9133c734276bc435cc5f60cc00b8be8adb5ea80b336b25812415e0e786e"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/ACCEPTANCE.json",
+   "bytes": 1329,
+   "sha256": "dbbd922537474504320eef9c2854348a21632f92b10834e0d2ed3312c21b8680"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/D12-D17-traces.json",
+   "bytes": 677881,
+   "sha256": "8bd92981a11bee0ee034e84738cd166ed1ab37297591fc2f45c5e4680a7f2cb1"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/HTTP-DOWNLOADS.json",
+   "bytes": 1199,
+   "sha256": "11169d8ea1f872e0d26b84cf7d059212e84070defe29a9e6d69e52116af5c666"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/actual-response.json",
+   "bytes": 729,
+   "sha256": "f06962b49a1317a01ad3e2dd6e383165c48f4c62acd1e71a94c4ffd25f372b24"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/original-evidence.http.json",
+   "bytes": 6329190,
+   "sha256": "5e47887bb0cfa62e5a169293a139b566faf938ae85b31a556ddd1c8eafbe1b37"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/original-report.http.html",
+   "bytes": 1441,
+   "sha256": "1bd25af7832667f2269ab8991aab2462f8b05532a3a1c38c3bf5f1ca80e315e4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/request-planned.json",
+   "bytes": 606,
+   "sha256": "6d53fa5be882cfaa8d75612aff62fa3b70f1981a550d4ff42d339832ebec13e5"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-over/session.json",
+   "bytes": 405,
+   "sha256": "629085761940e3fa76d93165a087a8b06a9372cea18b295ec151a097605c03dc"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/ACCEPTANCE.json",
+   "bytes": 3147,
+   "sha256": "83696a3c8d45c00eb1e485dca3b2e05fd957f5dae2970dd0fbd55ae6affa2c33"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/D12-D17-traces.json",
+   "bytes": 552623,
+   "sha256": "30c7df32bd7ea734384ff2607d56b44dbe0edf5d129db55a2a3a3651463b4fa0"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/HTTP-DOWNLOADS.json",
+   "bytes": 1195,
+   "sha256": "7f0dbc848b5f9d74fc662919f63d5ffee57dd5d9b4cf073509e20dac7392da89"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/actual-response.json",
+   "bytes": 731,
+   "sha256": "c2ad64efdcd9aa8b84a9eb57b467d91d67b3ecf8da215dcb18d824c8526e69c4"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/original-evidence.http.json",
+   "bytes": 6155659,
+   "sha256": "0cb98c5877f91b11735357145077f7d1cff3e4e08aaa95dd7f3b6ab01fde2dfa"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/original-report.http.html",
+   "bytes": 1707,
+   "sha256": "d4d6fb2b5f0376ff47fe5aa2122e4d37f61f631b10365cd26a2e7b7dfc183703"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/request-planned.json",
+   "bytes": 600,
+   "sha256": "2563ffad8680d95bc5215bfa83e1790d06083180ebbdecdba6a5c4bc3970a2ff"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/runs/wealth-r2/session.json",
+   "bytes": 405,
+   "sha256": "f2c439e231532a91befacd6838aa473b1854220eaabd5074f87963c44305ec2a"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/A31-EVIDENCE-READBACK.json",
+   "bytes": 167,
+   "sha256": "f10e5c9528a75123e85d53488a7238f66035c46e2806470f97241c4cc313634f"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/ACTIVATION.json",
+   "bytes": 1291,
+   "sha256": "78d3247b0f041397dacd8acccd0a19a0e1cd2085e15303f029132ab845c1b20d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/ACTIVE-RUN-CHECK.json",
+   "bytes": 79,
+   "sha256": "2c896f05009e0ef57c52bdb49f4d46d285e2c20f6a3f49b6be62c73c4cfe643b"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/ASSET-PERMISSIONS-REPAIR.json",
+   "bytes": 320,
+   "sha256": "395c20a869dd2249255983f15d4b91e29a822eac35c49ee2ad276cda3ca753c9"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/ASSETS-UPLOADED.json",
+   "bytes": 195,
+   "sha256": "841eebf5049b3cfa1c923aebf077edb8513d12448bcfa5bd3d9223e9f828739d"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/CLOUD-BASELINE.json",
+   "bytes": 1138,
+   "sha256": "93dfbab5c04a0e036e4a6d98a7b92f91fcd0bc0aa657df3c90f4fa00b56aad4c"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/FINAL-SERVICE-IDENTITY.json",
+   "bytes": 2420,
+   "sha256": "66e4c89c73914673d14b12e45849f2325a2260502fe43e0427d336301fff1783"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/FIRST-RUN-FAILURE-DIAGNOSIS.json",
+   "bytes": 11896,
+   "sha256": "da12cae62f19c8d4434f7e851f677f4b7bca69afbbfc5cb0b241b05fec191bfd"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/LATEST-POINTER.json",
+   "bytes": 209,
+   "sha256": "b9436f95284b95ebc09b9e976487cf7e05e033bbe40cbfe76fb6f0d68cb5cafe"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/OLD-RUNS-READBACK.json",
+   "bytes": 1205,
+   "sha256": "8293cdc1233b079e6c5a8e88d95a1f0e1506af728e5d7b73c7e77c6d97399fe8"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/ONTOLOGY-IMPORTED.json",
+   "bytes": 8427031,
+   "sha256": "127b34d992818c3c4363f9c12882d3e0672453ee7d776274f2ec1bb0548a2f23"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/PACKAGE-DEPLOYED.json",
+   "bytes": 265,
+   "sha256": "ba0d65a4421fccdf84b84baf54b943e7a8e0ddb7f92c9479c30c52ddc0144a47"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/PACKAGE-PUBLISHED.json",
+   "bytes": 28871,
+   "sha256": "4b28b2b517a15dcc06e789aad33b2158569bda0aaa7731a6c0c33c9132cbf924"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/RUNTIME-UPLOADED.json",
+   "bytes": 195,
+   "sha256": "3731aa7c55bc6a16e5862ed13c591f3e26f819af1945ce2f840c73db002b9eaf"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/SERVICE-PROTECTION.json",
+   "bytes": 211,
+   "sha256": "5102c9e1418a69fc44f46346f774280430f722dce1628cf2fa1e3098f91ff030"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/TOOL-REGISTRY-PUBLICATION.json",
+   "bytes": 653,
+   "sha256": "90de917614fbcb4cccabf11af3240e430bbc1b64d0d4863315bf4a637da83add"
+  },
+  {
+   "path": "legacy/交付/A31与财富推荐-20261112/verification/targeted-regression.log",
+   "bytes": 101,
+   "sha256": "307339a18e5e7756a5d44106fda447af2d347e229f575cc6f918e3e314d2d3af"
+  },
+  {
+   "path": "legacy/交付/ABox实例推理-20261110/DELIVERY-MANIFEST.json",
+   "bytes": 20349,
+   "sha256": "960b39b52cf9151e994a6b60807a3e16d56eb1c72ade145da9f35e30cfac1036"
+  },
+  {
+   "path": "legacy/交付/ABox实例推理-20261110/FINAL-HANDOFF.json",
+   "bytes": 13084,
+   "sha256": "064b69c1334e48303ccf8b3961ca7bde1fba1b37c9277a535c0e9d536c14d2fb"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/FINAL-HANDOFF.json",
+   "bytes": 10083,
+   "sha256": "66c87ba00e1c79866d1fff906abc0b03db3c9ea9358684547a6297dd38a5be2b"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/MANIFEST.json",
+   "bytes": 15237,
+   "sha256": "070179c0ea1d755b811bc0f1f690fab42ab5b19cec5c106329ddb9efc5d06844"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 877,
+   "sha256": "22525a32e49e4ce1a2d87d3e940f9fdfe969632dd535b592371ae0c6aa337246"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/README.md",
+   "bytes": 9355,
+   "sha256": "4f0a153437a34a6694d9f7c7765769525fff8f575ffd7f7d01851039abc308da"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/browser/live-browser-original-evidence.json",
+   "bytes": 6158321,
+   "sha256": "e250892603c1d798742ae0afb71896d61fc4ba6c89b7219fae0d3a073ffde641"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/retained-failures/UI-FIXTURE-ACCEPTANCE.json",
+   "bytes": 816,
+   "sha256": "6c417abb3ba137ac94a0080613c69686c66aebcc7ea849b61b0b6cf719d35d27"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/retained-failures/live-browser-failure-dom.txt",
+   "bytes": 2341,
+   "sha256": "52546140422de2b5698544e70769907947b3eb58311195b643adf10d99b67324"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/retained-failures/live-browser-failure.png",
+   "bytes": 148623,
+   "sha256": "bb7223a3cb24f791be9e7f8e16aa1bc67a9654fa9367e14474eb0945b27674ce"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/retained-failures/ui-fixture-v3.log",
+   "bytes": 4890,
+   "sha256": "e9b81c1284205af15c111ec79e279d83bae17ae5c790f28d3840d6e7da7464ed"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/retained-failures/ui-fixture-v4.log",
+   "bytes": 49079,
+   "sha256": "cdcc4000b7d7e483738eb3965f869bb08ad3524ba3017c33371c77e03a2fe0a8"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/49f5478e-dc5c-4398-9a78-6c5b0858082c/original-evidence.http.json",
+   "bytes": 6158321,
+   "sha256": "e250892603c1d798742ae0afb71896d61fc4ba6c89b7219fae0d3a073ffde641"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/49f5478e-dc5c-4398-9a78-6c5b0858082c/original-report.http.html",
+   "bytes": 3125,
+   "sha256": "ae86944519cdc7014afd5450cf63f63adc8483ed6049a4312deb599c6a28f545"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/49f5478e-dc5c-4398-9a78-6c5b0858082c/process.json",
+   "bytes": 12612,
+   "sha256": "382910e24d965d64fbff1ba8b0925fbf0e93ffd30cfad04892528307da087aeb"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/original-evidence.http.json",
+   "bytes": 45682,
+   "sha256": "4ddadc637444b8e2a22a3b466f412cefd48438d35045e99a460808f34071c4e0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/original-report.http.html",
+   "bytes": 2108,
+   "sha256": "40065c49830d68c3b570543a8b5c925b240813b52a8d813c9c7ca8a136450721"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/final-live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/process.json",
+   "bytes": 7032,
+   "sha256": "cf3b85e2d9d6f47e119b1b9ba158b3bd2f4fd0cdcd9a955e41acadc838cc945c"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/ACCEPTANCE.json",
+   "bytes": 525,
+   "sha256": "f3c4165feb02f4d2db7dcd33ed166116b07501f098d391c22e7cb4591c5e79bb"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/current.json",
+   "bytes": 1380,
+   "sha256": "f2d44801dde424d7e0d56500e1bff44489436867735753df019b4bf048894508"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/initial.json",
+   "bytes": 1355,
+   "sha256": "68e6693f44e5602054e17115f96da3bbb9e4a6412bd032f1e940ee15ffd8709d"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/original-run.json",
+   "bytes": 1114,
+   "sha256": "6822371a6d7572b24ed57762b41181ba3cbfc40dcf34757dfa1d5c1089fc09ff"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/process.json",
+   "bytes": 1104,
+   "sha256": "827f0db6ff188d222147319286f0e788547e455c1f4612137e134fa728ce91e5"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/request.json",
+   "bytes": 160,
+   "sha256": "f2ac83da3f1745226a15c2dbd6af8e60c97c25c224395a94ce684c478c0f5dbb"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/generic-live/session.json",
+   "bytes": 551,
+   "sha256": "fc05846b5af70bbcd99754e094b996c4ad1c322a6001e0e944e2a4a18431f22e"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/49f5478e-dc5c-4398-9a78-6c5b0858082c/banking-result.json",
+   "bytes": 4707781,
+   "sha256": "594e8d5dc39a6393946584ea64c257fdee5e1a7a63d4a6a35fe8637222c54cc0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/49f5478e-dc5c-4398-9a78-6c5b0858082c/evidence.json",
+   "bytes": 10318409,
+   "sha256": "5b0c4c28629bb69100e69a77790aae75410f994bcd1a5e8ac1e14505930be27c"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/49f5478e-dc5c-4398-9a78-6c5b0858082c/original-run.json",
+   "bytes": 10703923,
+   "sha256": "1825e883f7fa697a1165f409b68f1f55129fd34e36b2f6f008592057b338a703"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/49f5478e-dc5c-4398-9a78-6c5b0858082c/process.json",
+   "bytes": 12612,
+   "sha256": "382910e24d965d64fbff1ba8b0925fbf0e93ffd30cfad04892528307da087aeb"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/banking-result.json",
+   "bytes": 3078,
+   "sha256": "055f377b3a68de1315a01494d200af2d6ff31d6ee6785f854d4000670af0284d"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/evidence.json",
+   "bytes": 64181,
+   "sha256": "eeacd5e02e0d2e7f2e515d5a8f853f28f4537d39d8b00c52f2e022dab0977040"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/original-run.json",
+   "bytes": 33139,
+   "sha256": "350aa95475a0b7f798267b4194190e553cfea59c96a81d5129651b6076bc54a7"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/runs/live/a1a0b293-d595-4f59-82ff-73b9cd15d2da/process.json",
+   "bytes": 7032,
+   "sha256": "cf3b85e2d9d6f47e119b1b9ba158b3bd2f4fd0cdcd9a955e41acadc838cc945c"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/screenshots/live-agent-first-turn.png",
+   "bytes": 98844,
+   "sha256": "c16782777854120a777763821e4288d486ffd147df6d4d99a3431ea55f15fc32"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/screenshots/live-agent-mobile-process.png",
+   "bytes": 29933,
+   "sha256": "790008e1d8179f1af8f182c75b21d0adec6ccb90028b41c7a80c835f9da91b00"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/screenshots/live-agent-process.png",
+   "bytes": 96584,
+   "sha256": "b61235c99d3c8c394e165e47da073a848f2d594f06ca53dbd13bf272ae31c258"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/screenshots/published-agent-cards.png",
+   "bytes": 58326,
+   "sha256": "08e5a07f7a842c5df78b3267ce53330cdfd018ab5ae0265afa48795d1e4eb8a7"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/screenshots/published-agent-conversation.png",
+   "bytes": 97552,
+   "sha256": "8e722d2a0e8202c8dabf302aa3e537818918d58a0406fd2c57e46651a3574c3f"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/SOURCE-REVISION.json",
+   "bytes": 121153,
+   "sha256": "f786bdab3062152d39cde2020ccf92858dd4edea6c028c1b32f3a6ffb28da45f"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/core/src/main/java/io/uap/core/BusinessAgentChatController.java",
+   "bytes": 1537,
+   "sha256": "66f80aa8315aec46adc71f1bcc31bbdfecbe2632a7c5699998928602f1182046"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+   "bytes": 19716,
+   "sha256": "f9366129717ded4e4c07ff064e97fcd978cf8eced5193af48677e192f045740b"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/core/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+   "bytes": 8436,
+   "sha256": "a4ec10ca61c3e6b9c4d882155fb6ad7c8985ee4c8c3794fcdf325b194ca40db5"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/manual-downloads/manual.pdf",
+   "bytes": 2067659,
+   "sha256": "3d8587dcfc2ac454c356354dc311a533e6bf8ddbef18e05690f72cbc1e0a87b0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/manual-downloads/pdf-manifest.json",
+   "bytes": 611,
+   "sha256": "993a7fbae4e274b4171985f7c691b3acdcac2fdd169f416c5c0d481113faf3f5"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/manual-images/36-agent-chat.png",
+   "bytes": 58426,
+   "sha256": "164b4c4baa1d928112f8d866ee6f7fd95df5748af189ad432e0bce1b9eaac956"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/manual-images/37-agent-chat-process.png",
+   "bytes": 97552,
+   "sha256": "8e722d2a0e8202c8dabf302aa3e537818918d58a0406fd2c57e46651a3574c3f"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/manual-images/manifest.json",
+   "bytes": 45742,
+   "sha256": "4984571aed5094ce2f1bac1a2219b6d71cdb546171cd940cc5b4452ddd26d35d"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/docs/操作手册-业务人员与平台管理员.md",
+   "bytes": 57678,
+   "sha256": "c4fb0e88237a4d04e5dfb9af02447f1148c30452563d00f1346eab034064bf73"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/scripts/agent-chat.test.cjs",
+   "bytes": 1597,
+   "sha256": "beece4bc6092e3346b1bb06f8ebcbe75da72db2c153e024ac3af225d1879ff7d"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/src/AgentChatWorkspace.tsx",
+   "bytes": 20291,
+   "sha256": "d976c0ed60a8b8dee6e0bf6d76ec8c5c340cb533c136021eb57988f264b4d985"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/src/BusinessPortal.tsx",
+   "bytes": 24550,
+   "sha256": "5e72611e9744678495be528d6f6a939bd7e175f3a5064092384db07a52f42fe8"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/src/agent-chat.css",
+   "bytes": 8548,
+   "sha256": "7d8a07a28c400a5d15d7baad105d61995266afe900d8361b612f607f9e41ab27"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/src/agentChatModel.ts",
+   "bytes": 2008,
+   "sha256": "5113771aaea7085139f2268ebb801142dbca711500852624eca2f69087a947bd"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/platform/studio/src/pageHelp.ts",
+   "bytes": 3627,
+   "sha256": "cae5a2f83e5fa2e3723b80292c9e41c70ea8a5c4c22e655252abefbd4f47bc8f"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/server/业务端数字员工对话-20261112.md",
+   "bytes": 9355,
+   "sha256": "4f0a153437a34a6694d9f7c7765769525fff8f575ffd7f7d01851039abc308da"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/source/tools/business_agent_chat_delivery.py",
+   "bytes": 9512,
+   "sha256": "48971f077e2ca6162a69139d8420ae0259861af7b6126043758673b9d0a40190"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/ACTIVATION.json",
+   "bytes": 811,
+   "sha256": "d657126afa6791ec79d76845010bb1bc8e5824d58ce13df5aa33f582ea1ad309"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/CONCURRENT-BANK-PACKAGE-READBACK.json",
+   "bytes": 29224,
+   "sha256": "2d053155ae5e93ff53ec32c2506ae3461eacc636253a7c78f1a54ce2d087c8d0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/CONCURRENT-SOURCE-DIFFERENCES.json",
+   "bytes": 367,
+   "sha256": "d60d24edc36e1e340ec32bae7d9e4d20c0de2a98e62f9a4c998023cb1e67c391"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/CORE-REGRESSION-FINAL.json",
+   "bytes": 462,
+   "sha256": "239e5ee9c461cb51e196f3554c155af980d24d5f3b0b7f056ec7155b00fa2105"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/CORE-REGRESSION-FIRST.json",
+   "bytes": 268,
+   "sha256": "648111c504af12a862096d9556fae3a0d494c00295c988b85a4dd5d2dd41a3c3"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/CURRENT-VERSION-SESSION-READINESS.json",
+   "bytes": 241,
+   "sha256": "eb93f69cb0c87c4b024ec3047b701b3ecaf6a5fcb2161f3544990e372e4b7c6c"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/FINAL-BROWSER-ACCEPTANCE.json",
+   "bytes": 1020,
+   "sha256": "06ac7c64daee82b76d7e1954151ed647a7ffcc5efb31b032fb1f786201fb14a0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/FINAL-FULL-SOURCE-MANIFEST.json",
+   "bytes": 194252,
+   "sha256": "0f25390c682fb466275d0826c33764f0a8fcdaab138c1bafd6c76e3e19ad2c51"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/FULL-SOURCE-CLOUD-VERIFY-FINAL.json",
+   "bytes": 296,
+   "sha256": "5f8e791feced2a2817501d88596110f6e6d9c7ef38b42272319307b4320f0960"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-AGENT-CATALOG-FINAL.json",
+   "bytes": 1361,
+   "sha256": "733b1883feb84b86b4d7e7d4d98c6e61e83767a313727fb8a1a2341dbf74096c"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-BROWSER-ACCEPTANCE.json",
+   "bytes": 1568,
+   "sha256": "f09017e78d1d7c2ea48fe112fc67c99629119200c965a6761e604e2ea4a0e443"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-BROWSER-RECOVERY-R2.json",
+   "bytes": 920,
+   "sha256": "2c8bd35ce6f40a21a6be5d68d193b7b589c66f8a877c13cca791630f2760d1ee"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-BROWSER-RECOVERY.json",
+   "bytes": 1015,
+   "sha256": "a83942a087d98125c1e6d1dc6022416c8facdef98c61c15e391a4ffe20c54d5e"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-BROWSER-RESPONSES.json",
+   "bytes": 183380,
+   "sha256": "7a833d493bd20950c5bba1e7ef9f6234f42fb1de1114e1e429137de36e5ddca3"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/LIVE-RUN-ACCEPTANCE.json",
+   "bytes": 3882,
+   "sha256": "9259cc7cda7aaa04b91bb85ea5d89e4a0bec3f45b9784cac490f36046dce7716"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/MANUAL-ONLINE-ACCEPTANCE.json",
+   "bytes": 427,
+   "sha256": "7141af483398edc31bec1c1754beb3bfbdfc936cb6c21a192a6d305940e65d06"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/ORIGINAL-HTTP-ARTIFACTS.json",
+   "bytes": 2035,
+   "sha256": "77fb9de48b1df03a1eba9bc60d6469022f8db6e84a048c8db609cc63a8a2df04"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/PUBLISHED-BROWSER-ACCEPTANCE.json",
+   "bytes": 1020,
+   "sha256": "06ac7c64daee82b76d7e1954151ed647a7ffcc5efb31b032fb1f786201fb14a0"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/RELEASE-SOURCE-REVISION.json",
+   "bytes": 121293,
+   "sha256": "8193721f8c3d232fe0aec04659a6b187d33ad7861616d22f40a47e45f0cdb5d7"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/SERVICE-PROTECTION-FINAL.json",
+   "bytes": 398,
+   "sha256": "cf1a194dc3c23b8c463ebc4eaed0a708f18a7d3d330c7a29cf6514c98b39142d"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/SOURCE-VERIFY-FINAL.json",
+   "bytes": 126410,
+   "sha256": "9b0c26774a20c515e7d64240ce99d9f4964c01ca8962ec3e5fcd78a9ea133898"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/STAGING.json",
+   "bytes": 247,
+   "sha256": "cf26b27a302c131a38ce2708fe69d8f3bc8a6c55db6b595e543fb6998594dd40"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/UI-FIXTURE-ACCEPTANCE.json",
+   "bytes": 816,
+   "sha256": "6c417abb3ba137ac94a0080613c69686c66aebcc7ea849b61b0b6cf719d35d27"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/manual-pdf-final.log",
+   "bytes": 578,
+   "sha256": "b91fb3b8a9c38bea060e74f459259885024360caeac683c5d3fe872d29860579"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/staged-first-activation.json",
+   "bytes": 194,
+   "sha256": "fd97512d686e7ca0f65a9245100f5679a08e81892cffdded480bf319d7849823"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/staged.json",
+   "bytes": 191,
+   "sha256": "f840ebbb8b7dddac34e69459a8e1a03c1ad9ac9390f10fcc98447ec4651fd5cd"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/studio-build-sealed.log",
+   "bytes": 25717,
+   "sha256": "e75de1c1a219237c0f8aa72b1bf987143eb647ccc6a2b6909c0d591e240e6791"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/tsc-r3.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/verification/tsc.log",
+   "bytes": 639,
+   "sha256": "ce10d6aee1069290faac07845f189083f9c4a60d987f96c14772ba497b597f99"
+  },
+  {
+   "path": "legacy/交付/业务端数字员工对话-20261112/业务端数字员工对话-20261112.zip",
+   "bytes": 6874601,
+   "sha256": "b6cc61837607498ee0901799f76240bbc3c8eaf578877f9a48b7c1625f85d3c6"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/124.221.210.78-product-ca.pem",
+   "bytes": 1196,
+   "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/ACTIVE-RELEASE-VERIFICATION.json",
+   "bytes": 2233,
+   "sha256": "074076baae505b1c8ea7d98ff36b1280f66cbd8cc48be2f1b095577fdc562097"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/ACTUAL-SHACL-BOUNDARIES.json",
+   "bytes": 10518,
+   "sha256": "0d8b067db2a69d901884f330800ca7ddc53f93b7e1dbf4c6c1eb6772e907af65"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/BANK-DATA-RECOMMENDATION.md",
+   "bytes": 12179,
+   "sha256": "efa0e517e5a9687520b7ff2adcd269b39732b7639daeb4e170dda59dcc14d554"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/BROWSER-ACCEPTANCE.json",
+   "bytes": 1989,
+   "sha256": "305fff43c1a2cb0af8b7d9704b385022f503452d96543f470dd54dedef8b2de9"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/CLOUD-ASSETS-READBACK.json",
+   "bytes": 185,
+   "sha256": "a2ebb982f5e8f0648917e1777db262972d1c2c1c09c9bf6f156d0a7676328170"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/CLOUD-LIFECYCLE.json",
+   "bytes": 1395,
+   "sha256": "3658bcacc2ff691940fee37bfa7ab83e10ff71e8fbd2941c722841bb22e36724"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/COMPATIBILITY-HISTORICAL-READBACK.json",
+   "bytes": 466,
+   "sha256": "a9f6b760f8e349036b4e974261bf8c0bb63f80ef1e7795dacff1ce47fe3040ea"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/DELIVERY-CONTENT-CHECK.json",
+   "bytes": 222,
+   "sha256": "35c3b641149ca6a91b361414e26a322dcb06a68c145a5b4d90653487bcd766b3"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/DELIVERY-MANIFEST.json",
+   "bytes": 18469,
+   "sha256": "1c903d0b348edd9f96f2bdf6401438141b055fb6b5fc097699bae5238049da2f"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/FINAL-HANDOFF.json",
+   "bytes": 5695,
+   "sha256": "3b535563f8204c901e6a4fe216ddfa1c6dd81e9fcd904b162969a4223eab2b5a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/FINAL-REGRESSION.json",
+   "bytes": 493,
+   "sha256": "1e7539ab9b1e6091fbc98948de8a49803787f64f797bbd08551e87d06fb6e08e"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/FINAL-WORKER-REGRESSION.json",
+   "bytes": 664,
+   "sha256": "1278ff0aa590b6256527174326f8cff28deeb9f37037903247fce7daf88ad460"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/LOCAL-LIFECYCLE.json",
+   "bytes": 2268,
+   "sha256": "1fb6f61b5befe1a426fa5f80b7fd3ba277fdc5db7f52cdcaefe48348c47020a9"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/LOCAL-SOURCE-VERIFY.json",
+   "bytes": 123686,
+   "sha256": "1c04e79b20167e6dd8f27a7195fd0982ea55c8ca0fd9cc1e807d535aa2055fc0"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/REGISTRY-PUBLICATION.json",
+   "bytes": 337,
+   "sha256": "28289ba84ef0931c819dff5e7586aafe85b315d078b55bcffadb09e468964378"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/RESOURCE-FINAL-MANIFEST.json",
+   "bytes": 2470,
+   "sha256": "45bfb830aad0854bddfa04008370746dbc760a4d7c1b518fb0049e3c295eeed5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/RUN-ACCEPTANCE.json",
+   "bytes": 109966,
+   "sha256": "927d75499859fd120b6e4670f3143e907d3e334e0d6d0f5b5a1e80e2c0d1e483"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/SKILL-DELIVERY.json",
+   "bytes": 411,
+   "sha256": "3c96d3c41cb01b4640b526d6ca36ce7393a755c9a87c1d414904fb33fe382071"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/STORAGE-AUDIT.json",
+   "bytes": 507,
+   "sha256": "dcd12baae3f92b72dae7792deac0287052c968310d58055015892038e6661de4"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/browser-product-original-evidence.json",
+   "bytes": 997379,
+   "sha256": "355a95827224134d309e829178bd6ea92b1c95d69dbcd4386a6ee118708e44fe"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/build_strategy_version.py",
+   "bytes": 2494,
+   "sha256": "e3953fa9a222dac7b0fa4874bcd74a55a5ea39510f561a94551c02623fa01daa"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/cloud-product-recommendation-evidence.png",
+   "bytes": 97007,
+   "sha256": "b7177f7d4d43373248b1aee47976b5f152012d7f438dc66472d9ce75d255161b"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/cloud-product-recommendation-report.png",
+   "bytes": 129288,
+   "sha256": "afa6d1574647865b6f4e24f04c7b6d765c9b7a1353e349c6cae01100bfffdc14"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/ACCEPTANCE.json",
+   "bytes": 1092,
+   "sha256": "e544ebe6c0bfdf4c651b5b7f40dcd5668757b669f083dd9bd9c717d4b2f71338"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/evidence.json",
+   "bytes": 64508,
+   "sha256": "941b08a0e918f70f4ff3bfbc4aad75cd235c99d99083795f444c3fa9dcdd538a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/final.json",
+   "bytes": 3136,
+   "sha256": "4adba738bfc80de38929c02b9371ac8ffdc52740ebcb423fcfcf4f2a35d4742b"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/initial.json",
+   "bytes": 281,
+   "sha256": "abc06ce2eed7f99e3a4132f9e55733cb8419060a9fd63fd6d3c62cdcf392b6df"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/original-run.json",
+   "bytes": 33459,
+   "sha256": "7b0df9c928e61890d71f5dc02ce239ad70cd7f6707f98ea6b209a150b14e1aee"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/report.html",
+   "bytes": 2124,
+   "sha256": "a9df8f3b7d76336ccf8a4d170755a618a50973bb48fc2af92f09cf8b0a9fe077"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/request-planned.json",
+   "bytes": 190,
+   "sha256": "69199944a83b70e8d021ff2613eec342e63b965b795da74af78fbaa4afd39e7a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/response-summary.json",
+   "bytes": 1747,
+   "sha256": "ae99eca4b0fc9817b5d20cbba33b766b88273cca0423fc9347b0c672f4acd433"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-first/session.json",
+   "bytes": 403,
+   "sha256": "12bc0edff9623411a6cbd1f8a6edc7450a1c049f91edd34295fc59db7823bbe7"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/ACCEPTANCE.json",
+   "bytes": 1118,
+   "sha256": "be09e569bdf0bbac8394faba75871248d9411e8025ca8f23d844e8ee4f5bbbe5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/evidence.json",
+   "bytes": 10178981,
+   "sha256": "0c485cac1c448e865115518f4420fec64286dc34f9d84d4c3f4beed879c32f88"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/final.json",
+   "bytes": 4646069,
+   "sha256": "79adf167dbd5b34543390daf11ba456b6425669aca611538c3ea2eda3eacf0fe"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/initial.json",
+   "bytes": 281,
+   "sha256": "e5512630d900bc0549aa6e089de62f78b9e9e7a11c0f4b043dbdccf65a5a86af"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/original-run.json",
+   "bytes": 10558021,
+   "sha256": "7ac44d71255d45c1299ea472508033c03c6982622b423d35140c82df80c8e601"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/report.html",
+   "bytes": 1994,
+   "sha256": "fd044e7e094d9aaa589cc9421cb5eaefe4f0026deb7ac6c72fa5026aab6d435f"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/request-planned.json",
+   "bytes": 229,
+   "sha256": "3abf3dd94e76342f5a1894cf9f4dc23e1e1bbf8cfde1104d81e9b89e2ba6a682"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/response-summary.json",
+   "bytes": 16630,
+   "sha256": "dea8732bdf3007d8626c8f37bd07da6a525407f3221795629f721ff6f8404328"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/dialogue-followup/session.json",
+   "bytes": 1099,
+   "sha256": "7cf519a65825e8f4b63ff5d96eb1fd40e4c2e4ab445b556e4d38e55c3b27bef1"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/FINAL-MANIFEST.json",
+   "bytes": 2470,
+   "sha256": "45bfb830aad0854bddfa04008370746dbc760a4d7c1b518fb0049e3c295eeed5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/build_strategy_version.py",
+   "bytes": 2494,
+   "sha256": "e3953fa9a222dac7b0fa4874bcd74a55a5ea39510f561a94551c02623fa01daa"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/model.json",
+   "bytes": 359264,
+   "sha256": "a939f9fc5ed6d2ee55778e71ffe2b08206a8fc4122f4dce9ed0446cf9561ef8e"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/package-canary-v1.1.1.json",
+   "bytes": 17151,
+   "sha256": "48eef5bb5bd666cd9ece1bc9ade4dd1fe86d49d7b10ddf5c6a91be2e77370246"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/package-v1.1.1.json",
+   "bytes": 17105,
+   "sha256": "d554b169ccaf5030c67648b9b63c8c1a5434ad0ccb36826a8741ae1478811ab3"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/shapes.ttl",
+   "bytes": 1898,
+   "sha256": "847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/domain-assets/strategy_config.json",
+   "bytes": 2006,
+   "sha256": "bb9e0613ea537bd07decc6f7a8349185906eab95501211176fdb205d8cae9cdb"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary-final/ACCEPTANCE.json",
+   "bytes": 1368,
+   "sha256": "c3af3636d3a8d39d2c7bc5425f6ef0ac6562c5855af7def4634e010b6ad546f5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary-final/evidence.json",
+   "bytes": 1718046,
+   "sha256": "bff3ab36d970458b265ee29d3a791f9b4a182e3c5ccb3e5eafa0acef61adc292"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary-final/final.json",
+   "bytes": 1755859,
+   "sha256": "7c06649647f577e5c36148f830e70805c9518b28a9c1cf6394b5b5fec26def3a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary-final/request-planned.json",
+   "bytes": 724,
+   "sha256": "5745db05c6286e6e86327268e91775c06878383b767de458150dcafa2da282a5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary/final.json",
+   "bytes": 1127,
+   "sha256": "b83892308027ad969383e50afba8f8c0b06632eaff241b609c43433d7ccadc15"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/live-strategy-canary/request-planned.json",
+   "bytes": 667,
+   "sha256": "2d5bea73abfb1328e39d908c27eb7459823786ca5e0412a0a5d248f090744f12"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/ACCEPTANCE.json",
+   "bytes": 1079,
+   "sha256": "7c8e38315976b2996b9914d54b0a4d65d4cb8a375f16eb8c7a562811b98482f9"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/evidence.json",
+   "bytes": 1687377,
+   "sha256": "9219dcf0904a981b1264a98186736e3029ff6276314ca6024e6b44686512c9c6"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/final.json",
+   "bytes": 744819,
+   "sha256": "4f2ccc44de71d085c78561dd32bbd4dbc4f0d6b8287ad538f30d5a14b767e5eb"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/initial.json",
+   "bytes": 281,
+   "sha256": "a409e81237821aee0de0ee036c0cea42abe44d37bb6a4b32c580ba6747403272"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/original-run.json",
+   "bytes": 1722913,
+   "sha256": "ce72c60545b59aa9c61f29c580352fac18f8cde201d5586ae8962891a83c30bd"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/report.html",
+   "bytes": 2230,
+   "sha256": "43538ea15c5a2804d4698d1cfa78540f40d4a6c9a1e45dc230495b1c87fd9588"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/request-planned.json",
+   "bytes": 494,
+   "sha256": "81ba1a51e2dcff693ff26f81b7a0bfbd2d265d926c98f5aa95efeda7404ac4d5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/response-summary.json",
+   "bytes": 17452,
+   "sha256": "09680bb0c6f54bb8e15ba197ed667be8207034da9744968af9f4054c09ae87e6"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-model/session.json",
+   "bytes": 404,
+   "sha256": "04b2de8ec0b57e2f150f982120b368ba772c93f285c97e08d0377c1f467efcb2"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/ACCEPTANCE.json",
+   "bytes": 1120,
+   "sha256": "b62afcd7689cbd72d68edd7bb7fb8640c0fa993f48337df4fb3ca7f3050c2062"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/evidence.json",
+   "bytes": 1780958,
+   "sha256": "0b1b416534eacee7fea8f0124cbc76268ba83415ea238795cfa906bc78271cf2"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/final.json",
+   "bytes": 789574,
+   "sha256": "de54865581cb6848cf685bc168d6af8cadd220a54def081563ac5e7aa61a0ff6"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/initial.json",
+   "bytes": 281,
+   "sha256": "7b958946b2835e431ce438c5f7f3be63833d4333c06d8d9adffff4137787948c"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/original-run.json",
+   "bytes": 1821448,
+   "sha256": "5870f508b9e08c13760ed3dc431038437427673875e1d84a9ea725004fd1864a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/report.html",
+   "bytes": 1440,
+   "sha256": "e36ac9c543001a1c76f1abadd8ee5ebcfa2fbb2983b68b6f58526c5813eaea3a"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/request-planned.json",
+   "bytes": 521,
+   "sha256": "a3c72ecb07a518607af8a36bc22615a079700792876f9102ec0cb529ebabbb66"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/response-summary.json",
+   "bytes": 16525,
+   "sha256": "6570e23eb5ad8d13ec7f0783997dde92c4e1f29fd20a98dbbca0ec76f527e45b"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan-unsupported-channel/session.json",
+   "bytes": 404,
+   "sha256": "42a335204b1a8dad18dcd37a0210fa4293947f515f763f7ef8f4c94556a60217"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/ACCEPTANCE.json",
+   "bytes": 1073,
+   "sha256": "6a9b1a30b064d55a3e171171035e373f06992f2184bcf0f3d1dddf9fb8c920ca"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/evidence.json",
+   "bytes": 1684291,
+   "sha256": "724ae274a3d1e10990221313c6c716ed79aecd2ff3c81ccdf9ae29cd8cb44be1"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/final.json",
+   "bytes": 744819,
+   "sha256": "42307bd439143200a78cd85b57995977e91c244f807bdf04614dbcf1c758ecca"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/initial.json",
+   "bytes": 281,
+   "sha256": "2f816240f5ecbaeea7c47f889a3d0793694504c3041d8fa7b7630797186db76f"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/original-run.json",
+   "bytes": 1720846,
+   "sha256": "19a87b8943c6dc097b5975f02a21dd1e1b7cdf5b683c5decbf0a595ca93d6621"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/report.html",
+   "bytes": 1510,
+   "sha256": "670d6ab2e679f2b9e19c087c653121ae37b76c8ec19712b8a3b34f74c1a14218"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/request-planned.json",
+   "bytes": 502,
+   "sha256": "be1bc9d2faa1b1dc2cff133c5387a40848e7c7a594b0a9978b52452fdc467dfa"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/response-summary.json",
+   "bytes": 17452,
+   "sha256": "2bf8c471bea51d8be6d8c7fc9cf6a462f79a1f8eca0316805f4e6bdd67b9fd89"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/loan/session.json",
+   "bytes": 404,
+   "sha256": "7b846c85399a12a4927a0eb0f9970a7fa11719b250d4cbf838d29bee93f924e8"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/platform-banking.openapi.json",
+   "bytes": 6817,
+   "sha256": "4f20eabdd848eaeca07785d262a3a0810f78e1532f2846627b78c4f820c43675"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/product-recommendation-core.log",
+   "bytes": 162830,
+   "sha256": "e7c4d584aca81f2c5024a3de47f645a454702add3a816f854f4fe1a626a0c370"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/product-recommendation-package-v1.1.1.json",
+   "bytes": 17105,
+   "sha256": "d554b169ccaf5030c67648b9b63c8c1a5434ad0ccb36826a8741ae1478811ab3"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/product-recommendation-skill-v1.0.0.zip",
+   "bytes": 3157,
+   "sha256": "7cae42e61834858785e556f56e1e5c4bd8e7103d1152e49d48e66aac7e6eb5cf"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/product-recommendation-worker.log",
+   "bytes": 1141,
+   "sha256": "371a8d9b1a2ce799300dbe56b69da385864810cb34335379f2bcf3e4ab62a0ce"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/strategy_config.json",
+   "bytes": 2006,
+   "sha256": "bb9e0613ea537bd07decc6f7a8349185906eab95501211176fdb205d8cae9cdb"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/ACCEPTANCE.json",
+   "bytes": 1112,
+   "sha256": "a73b0b54b0849a3820a9b25ac28af141342af0b843d7493d985c783a6f5d635d"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/evidence.json",
+   "bytes": 9494991,
+   "sha256": "e20bd3be424255bc968ebf837571a69f1286d6b940f3c7eef382fd94aaaddce1"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/final.json",
+   "bytes": 4323863,
+   "sha256": "68093aff14890038e88f4128bd11d761855bbe85c3f03da3ecb2dda122f76a01"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/initial.json",
+   "bytes": 281,
+   "sha256": "2727346c3929a875e7c2244ee4327d5d3a30c0918399a87b4c5aaa558829e0a7"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/original-run.json",
+   "bytes": 9855207,
+   "sha256": "eb29f29c4d340931d9ced9b9d6c8088fde2f102f87ac1a3a57894f053ba36a04"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/report.html",
+   "bytes": 2101,
+   "sha256": "2392e75ec2fd276f628ad8ef5c2e48b043d5a472a82c5d7cd9b49e8a23b69a2c"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/request-planned.json",
+   "bytes": 518,
+   "sha256": "cf81d1637bfade85faffe14093dec910cbb00ef8fc9734c7316781053c41de30"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/response-summary.json",
+   "bytes": 16611,
+   "sha256": "d26902593af4115f6eb598ac1716e45ed2bd08f22268051b560f6bedf4d09c46"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth-model/session.json",
+   "bytes": 405,
+   "sha256": "2f504b05359c097a7dd9f214f42561883fff86a8b9dbebd2ce4378ef85cc7239"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/ACCEPTANCE.json",
+   "bytes": 1106,
+   "sha256": "56c90aed9f474ede363f65cef35a1ea94f57b499ae46e1ef7031eaa2c703b369"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/evidence.json",
+   "bytes": 9491906,
+   "sha256": "209ec1de441e423f6bb00db16e859a354340f2528d4325cafe84762258b78b88"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/final.json",
+   "bytes": 4323863,
+   "sha256": "15fbf6e27029ecfddb0324116254145f8121fd9125277bf3c6d67ccb09b8e800"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/initial.json",
+   "bytes": 281,
+   "sha256": "09a371daaf09520a618c56ab7f2c3145183057d49a3010342409f9aead8197ad"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/original-run.json",
+   "bytes": 9853638,
+   "sha256": "286db65ee90e3fa59d53b60fab50bea35c2128c5cded60fd91eee2d0fee03e17"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/report.html",
+   "bytes": 1538,
+   "sha256": "842d5ee0cfb3dfdf215fda3e2571cd73ab38af77807f31fa14ce05c70c936857"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/request-planned.json",
+   "bytes": 526,
+   "sha256": "c23922e893a12992437d4de22c6980ba4d29c4de081e0036c0c580d7f9fee8d5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/response-summary.json",
+   "bytes": 16611,
+   "sha256": "5dd705afd1dddc848764a1e6eadaed9d86b0b242ee3ff7578a4f5a87db2f58e9"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/wealth/session.json",
+   "bytes": 405,
+   "sha256": "4259a36f81b950a530c00e6dda652944904f76fa3dc1f4ed59a03c56467a9ad5"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/交付说明.md",
+   "bytes": 11928,
+   "sha256": "438271a28095dcad46dd34a6393cf2531dde62f15575e6efec259510348841b9"
+  },
+  {
+   "path": "legacy/交付/产品推荐-20261112/资源使用说明.md",
+   "bytes": 4751,
+   "sha256": "27ed6ae1043f8f17c80bd14a9c49baaade3a979977e041a2512028baae502143"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/FINAL-HANDOFF.json",
+   "bytes": 15619,
+   "sha256": "6eeea1bd659712470914b3064759bec8cafd61c1d4119cd913b70a86e66c4546"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/LATEST-DELIVERY.json",
+   "bytes": 738,
+   "sha256": "d3fe81210f18501fc0c0452387b5c1d1556d8675d91e4eeb3bf8a1c197194abb"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/MANIFEST.json",
+   "bytes": 8959,
+   "sha256": "912022e5e229c1fa03aa1bd4a04b403683b2d92cceea2efb46c284a27178fb24"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 847,
+   "sha256": "a864e49a35a1f66572c08872a61384dde3e1ef77fadafcf968e971ff5aa854ef"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/README.md",
+   "bytes": 10026,
+   "sha256": "911b995485e5c9828659887fbd97280d8de623de8cdcffc4ed9c16f24d787884"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/bank-authorization/authorization-update.json",
+   "bytes": 4747,
+   "sha256": "abcbe10f2f04ee0ad6349a20b8d6a489d6be63f2338a304d8eb4187a2be664c9"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/bank-authorization/manifest.json",
+   "bytes": 461,
+   "sha256": "b3980b95d2c5dbd3a8d73a8ea635f551c1bb0780042d3fb4211599d6e91c2427"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/ACCEPTANCE.json",
+   "bytes": 915,
+   "sha256": "8bdf97de8590b065f596285ca099c298665e7e9487621c1347245d928352b2f2"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/current.json",
+   "bytes": 4707781,
+   "sha256": "6e854a059ee018a203a462ded1ca36b49809dd48d2ce0dd17277c23faacf9783"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/evidence.json",
+   "bytes": 10315229,
+   "sha256": "44c97274386903f37e9d7b7a8ab26760c131955d1a79aea8d621e5e1eaa6668e"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/initial.json",
+   "bytes": 281,
+   "sha256": "705bd90fb63fdb80529366991ad63193338447fadcf2d8714e3d8f62c55cc846"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/original-run.json",
+   "bytes": 10700151,
+   "sha256": "bc977040106c116f5c67b4a0c9b6072e6dcdf039fdc8c31ec88fda20bfb6a889"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/request.json",
+   "bytes": 506,
+   "sha256": "fd8b4c32e30ffd8512342c87146663864f7fdd7c930712b1204240f1c76c80f2"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/existing-customer-runtime/session.json",
+   "bytes": 445,
+   "sha256": "4e689f8334799ed8ad0be4660923644cce6feb17ac36fc257e3122ca927f0ad1"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/screenshots/bank-source-authorization-pending.png",
+   "bytes": 66626,
+   "sha256": "97fbafeb17901cbda434134ff2881a099ac7a9921a16e4cae9506e7a5e8de6ae"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/main/java/io/uap/core/BankCustomerScope.java",
+   "bytes": 2596,
+   "sha256": "9fe99dddd1dc8ecd995f6b89d3a1021354caa66a40ba2286c3d6e8c9a342ca46"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/main/java/io/uap/core/BankQuestionIdentity.java",
+   "bytes": 2917,
+   "sha256": "6391627e29dc013d5d2becdfd7c80116dda367f7d68347f9cc93b12c9d59c37f"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/main/java/io/uap/core/BankingService.java",
+   "bytes": 11568,
+   "sha256": "b64c83c58fb099d879d7d211c0c23572df074f7a8a91fd36a164e89b817d31e8"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+   "bytes": 21980,
+   "sha256": "047e265b69f3f0af3965049ef868d2bbb70577c25f2ebbdb9c453c08f3d6d1f6"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/test/java/io/uap/core/BankCustomerScopeTest.java",
+   "bytes": 3610,
+   "sha256": "555abe9f22f4bce592f2bacbc256fee80068a792a3c07e6926ddf2f92e9b7315"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+   "bytes": 2478,
+   "sha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+   "bytes": 4547,
+   "sha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/docs/manual-downloads/manual.pdf",
+   "bytes": 2159027,
+   "sha256": "0e21c16a7ac3bb4087375ef9ac1e3bd02349bf8a5ab41e04ad21abf79e4da493"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/docs/manual-downloads/pdf-manifest.json",
+   "bytes": 611,
+   "sha256": "b5d7bde0fa3e1afb7b2bcc20e082c9b240f4c9710ee46578797fb551e8d87138"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/platform/docs/操作手册-业务人员与平台管理员.md",
+   "bytes": 58676,
+   "sha256": "feae29e901e7da9c3e995ad6f949e0e623414ee3da59f4f7e9acb6feb0d4bd7c"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/server/全部银行客户读取接入-20261112.md",
+   "bytes": 10026,
+   "sha256": "911b995485e5c9828659887fbd97280d8de623de8cdcffc4ed9c16f24d787884"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/source/tools/bank_all_customers_delivery.py",
+   "bytes": 21328,
+   "sha256": "f94e1adc9c0eafe57406a2fd19c571ce61dda1de5fa43e61e13f460029ae42fc"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification-scripts/browser-scope.mjs",
+   "bytes": 3322,
+   "sha256": "96f3b12eee24a6081618c7398bce703e0916b281ab7ba47c9abe008eeb079bfc"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification-scripts/validate-authorization-package-r2.mjs",
+   "bytes": 4315,
+   "sha256": "bbbea398009d1dc04dc2f20727b9d0d6e1669bfe5937a806e6e8824157951dde"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification-scripts/validate-authorization-package.mjs",
+   "bytes": 4292,
+   "sha256": "fbe21c81ce6c9d69e8925579553aad8699618e29141ea17a573784f302746e4f"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/ACTIVATION.json",
+   "bytes": 930,
+   "sha256": "36e9f44b4d2729106b1e65643c472843a81fc1caf675f9a0ea8259543d1ff5da"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/ACTIVE-CORE-DIAGNOSIS.json",
+   "bytes": 1499,
+   "sha256": "0d862fd9fdc5406d3e81001ac434d10d081e428766bc8cd679a9bd51bd9f002e"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/ACTUAL-CORE-ACTIVATION.json",
+   "bytes": 543,
+   "sha256": "f395f3be6e6b6a0b7e9f14c43f103d421ef735b548e9fecae7f5b7091a75ebc0"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BANK-ALL-CUSTOMERS-PACKAGE.json",
+   "bytes": 4747,
+   "sha256": "abcbe10f2f04ee0ad6349a20b8d6a489d6be63f2338a304d8eb4187a2be664c9"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BANK-AUTHORIZATION-INITIAL-TEST-FAILURE.json",
+   "bytes": 391,
+   "sha256": "85848fe004c0c51c344e0598b307c4eb4886439c83ed7edd321e6341de4790ce"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BANK-AUTHORIZATION-LOCAL-HTTP-ACCEPTANCE-R2.json",
+   "bytes": 7358,
+   "sha256": "48bff7ed98399ef5120636b2f77ff47b52b8cca74f0ac48e85b1930b95c20dc1"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BANK-SOURCE-SCOPE-BEFORE.json",
+   "bytes": 912,
+   "sha256": "4e9d7adc7777af58ca73f1bfd1bb10266e286462f35bc0ffa8fbb20529ee8052"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BORROWED-DEPENDENCY-MANIFEST.json",
+   "bytes": 3446,
+   "sha256": "eb943978466c35b4ec9a301b7db9704c49f99ce22ee5bc438991fe6c7008a505"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BROWSER-PENDING-SCOPE-ACCEPTANCE.json",
+   "bytes": 501,
+   "sha256": "f3a256f2965b2a5f62d363f26dcf5810ee947daae86fd69f2592111d33f5da50"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/BUILD-STATUS.json",
+   "bytes": 2549,
+   "sha256": "d7f72ca32409a1539ce15ee8f84bc432967c38eaa1f71392390696c3342d3a0a"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/CORE-REGRESSION-FINAL.json",
+   "bytes": 507,
+   "sha256": "76640e88161a65583b13ad791d7d76896cb7eb83aeabffd4212e8ffcab690431"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/CORE-REGRESSION-R2-STALE-CLASSES.json",
+   "bytes": 738,
+   "sha256": "fdc38fad186baa436e0dee158067323799ad6955748782a8e9669ff4f41650ca"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/LIVE-MULTI-CUSTOMER-PREFLIGHT.json",
+   "bytes": 1618,
+   "sha256": "013e8a48107ad577fc13ee8275db6e49eb9c4d9e2916cba5c2b44d4503c8405d"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/MANUAL-ONLINE-ACCEPTANCE.json",
+   "bytes": 321,
+   "sha256": "4f15a82ee3a43ec9a98056c7129eebf03480903bda0d42424129723528dc1137"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/PLATFORM-CUSTOMER-SCOPE-LIVE.json",
+   "bytes": 1059,
+   "sha256": "e8bb08daf3789af7d604f3adb615336412b55d809d5d415922b68fa01b57fdd9"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/RESOURCE-CLOUD-READBACK.json",
+   "bytes": 296,
+   "sha256": "52bc9bb814dfce1ea7f5d0d8c5f29b3ec29b83cff79be2ef91c85fa2955b593e"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/SERVICE-PROTECTION.json",
+   "bytes": 466,
+   "sha256": "a9e090b0ea30a97a24c8afff79ed474e50d7043255d24bdf07b989823e60ea45"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/SOURCE-ALL-CUSTOMERS-VERIFICATION.json",
+   "bytes": 419,
+   "sha256": "0d6a50f6ae44099da49d0cea92d00066b4c848532253be7373c685e1c66509c5"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/verification/SOURCE-SCOPE-CURRENT.json",
+   "bytes": 398,
+   "sha256": "f22087f86fb32ff238e2d33dc0fc2242613d87abbad88bad6ccbfd585d9a0537"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/ACTUAL-EXECUTIONS-ACCEPTANCE.json",
+   "bytes": 5927,
+   "sha256": "74a70ca0db6a9baddcb719191e5e3eeecb9b8d2a38fd40dab6c15db6aeb7d802"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/CLOUD-READBACK.json",
+   "bytes": 1412,
+   "sha256": "899c62c7b563ae9525b04eaf9c5867e7fe0d67ddfc676c26ac300970a03dee9f"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/COMPLETION-RESULT.json",
+   "bytes": 2555,
+   "sha256": "53056e3769ba009d96cd63aad93dc4da31c5b53ee6b8e817e62f7ff9ac0a8843"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/FINAL-HANDOFF.json",
+   "bytes": 8773,
+   "sha256": "9ae7afcca7e393f15e423df3b75e14125de493b28027358b3b29f2d251282c3c"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/MANIFEST.json",
+   "bytes": 16616,
+   "sha256": "54c102fde8b2969a90eab5b36582beb1b18e6b596ac98e03811acc04dbdf982a"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/README.md",
+   "bytes": 818,
+   "sha256": "818460a9b43575118175d8cbccd69c39262fd3465d133465a2b8fbd71e58feeb"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/SEALED-DELIVERY.json",
+   "bytes": 480,
+   "sha256": "006d3b6afe753ca39e3d5bf4645f026d50db76f8f86d21e8c300e00ebc91c90d"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/已启用-20261112/全部银行客户读取-已启用与真实验证-20261112.zip",
+   "bytes": 4901162,
+   "sha256": "edcb1dee0fef5bf3ed52a9c21664efb92f124aa8c9557e5eafd6a7862aa07a49"
+  },
+  {
+   "path": "legacy/交付/全部银行客户读取接入-20261112/平台多客户读取-银行授权待同步-20261112.zip",
+   "bytes": 4493789,
+   "sha256": "de68a8845cd76d3169d75f99cdfcc817291edbb4020d7693224a573f663d263c"
+  },
+  {
+   "path": "legacy/交付/手机银行22客户授权同步-20261112/FINAL-HANDOFF.json",
+   "bytes": 7776,
+   "sha256": "4127a08400ececb677292456ad2640f38a02288d64744cda5c917f123896054d"
+  },
+  {
+   "path": "legacy/交付/手机银行22客户授权同步-20261112/MANIFEST.json",
+   "bytes": 6494,
+   "sha256": "25e77dabe94e9f73f222f3ded3b2ef7b86578ec423d247014a99b122ca72fb40"
+  },
+  {
+   "path": "legacy/交付/手机银行22客户授权同步-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 561,
+   "sha256": "351a098a6d075eafe2b20775297765eb79d1feed9e6c026bd21cefa22680f549"
+  },
+  {
+   "path": "legacy/交付/手机银行22客户授权同步-20261112/STORAGE-LIFECYCLE.json",
+   "bytes": 1376,
+   "sha256": "5f853faa11db3f075d4f662809b6bb1dbdad4b29b71f2a0c5fb8282c3a7e6f38"
+  },
+  {
+   "path": "legacy/交付/手机银行22客户授权同步-20261112/手机银行22客户授权同步-20261112.zip",
+   "bytes": 560837,
+   "sha256": "a458ff02b396515851b7ec596fd27b8d38fcb938f624fddd1fb26e1e259f7034"
+  },
+  {
+   "path": "legacy/交付/手机银行会话稳定性修复-20261112/FINAL-HANDOFF.json",
+   "bytes": 26867,
+   "sha256": "e9036b49ef6c352b67302f4be87b3455ca6458c8e442ce21c5d1297f95f46c60"
+  },
+  {
+   "path": "legacy/交付/手机银行会话稳定性修复-20261112/MANIFEST.json",
+   "bytes": 10432,
+   "sha256": "8837f9bc3ccf686eabcaf0f37a01140160334f7b9121d044b32251e8b6b6162b"
+  },
+  {
+   "path": "legacy/交付/手机银行会话稳定性修复-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 562,
+   "sha256": "d108576f03ae091ff1c99d3e216fb34ebea5dc0895fcdc5ff201d8b356e99ff8"
+  },
+  {
+   "path": "legacy/交付/手机银行会话稳定性修复-20261112/STORAGE-LIFECYCLE.json",
+   "bytes": 1912,
+   "sha256": "41291e3a558851ea786338277150712592e02c7965b72248a0dc3dfcdbe5f001"
+  },
+  {
+   "path": "legacy/交付/手机银行会话稳定性修复-20261112/手机银行会话稳定性修复-20261112.zip",
+   "bytes": 3525754,
+   "sha256": "65d9343b4afdf82c5cc3681ebd62f4cf8508c137f6613d6eb303446e2a513683"
+  },
+  {
+   "path": "legacy/交付/手机银行智能体对外接口-20261112/DELIVERY-MANIFEST.json",
+   "bytes": 5719,
+   "sha256": "bd596ab0f7fa059c9c9655a45218b3ca4ea66a514c4f5a72e73459afed16d132"
+  },
+  {
+   "path": "legacy/交付/手机银行智能体对外接口-20261112/FINAL-HANDOFF.json",
+   "bytes": 17240,
+   "sha256": "e32798900f9fd3cba15d651697d99bbe47d7e01632836906e17539177891cbed"
+  },
+  {
+   "path": "legacy/交付/手机银行智能体对外接口-20261112/手机银行智能体对外接口-v1.0.zip",
+   "bytes": 985067,
+   "sha256": "5f2398b8707e774ba6604a11004ad26a3c43c599ae59af633c96e4583153c7d5"
+  },
+  {
+   "path": "legacy/交付/手机银行用户身份接口修正-20261112/FINAL-HANDOFF.json",
+   "bytes": 12165,
+   "sha256": "731474287e729fdd4de670455462fd6cf590b4b63f9bfcb70a337caccc898ab6"
+  },
+  {
+   "path": "legacy/交付/手机银行用户身份接口修正-20261112/MANIFEST.json",
+   "bytes": 12190,
+   "sha256": "aa4bab5f28d4fbfa26f1b3b0a63dd8371d26fab92bf6f848272ba8600b62f8af"
+  },
+  {
+   "path": "legacy/交付/手机银行用户身份接口修正-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 534,
+   "sha256": "e284e6e1ae787320e30fe4bf2d4a61a80ec68f851c412d645448b0c4f6418bd6"
+  },
+  {
+   "path": "legacy/交付/手机银行用户身份接口修正-20261112/STORAGE-LIFECYCLE.json",
+   "bytes": 1555,
+   "sha256": "9f2a76c4b3a7347c9a37dd5fb8b8bf7a9f0183c1e5d832e50cec6625451819f3"
+  },
+  {
+   "path": "legacy/交付/手机银行用户身份接口修正-20261112/手机银行用户身份接口-v2.0.zip",
+   "bytes": 1220240,
+   "sha256": "f10e8147c8092a568eed6a409598ea1e0110cce3feb20f2efeb243dccf097c6c"
+  },
+  {
+   "path": "legacy/交付/手机银行补问循环修复-20261112/FINAL-HANDOFF.json",
+   "bytes": 8414,
+   "sha256": "67bc3b81292d12eb0e1ba4111b842fff5658c034b4f9557101480dfc4202d73b"
+  },
+  {
+   "path": "legacy/交付/手机银行补问循环修复-20261112/MANIFEST.json",
+   "bytes": 10267,
+   "sha256": "a82c5a1cce219dc13de24075d620c363742c2d8b5ae2a54300999c0b4b98e85c"
+  },
+  {
+   "path": "legacy/交付/手机银行补问循环修复-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 557,
+   "sha256": "973eba242926a6655cbe8cbccb31fd4126ea51d1b117639672f3428dafb7492e"
+  },
+  {
+   "path": "legacy/交付/手机银行补问循环修复-20261112/STORAGE-LIFECYCLE.json",
+   "bytes": 1662,
+   "sha256": "7a486df31e4f6b951d02f28d39873987e302b561a06c7484ec4d5b0d7dd0be69"
+  },
+  {
+   "path": "legacy/交付/手机银行补问循环修复-20261112/手机银行补问循环修复-20261112.zip",
+   "bytes": 2066495,
+   "sha256": "896783ecb4a71f764176f401af7e242a43fe38beda67749bb1977c2e096e5504"
+  },
+  {
+   "path": "legacy/交付/本体推理与解释-20261109/DELIVERY-MANIFEST.json",
+   "bytes": 895,
+   "sha256": "7a1ebbf4daed1a55f4def8169d72fcfbd3f63295e7942f784afe98c26f12e48b"
+  },
+  {
+   "path": "legacy/交付/本体推理与解释-20261109/FINAL-HANDOFF.json",
+   "bytes": 3833,
+   "sha256": "b85f2961926d42435c50934f5ae6985e3cde9fb3fe9440ecd55f316a3e58235f"
+  },
+  {
+   "path": "legacy/交付/本体推理与解释-20261109/完整源码.zip",
+   "bytes": 16585231,
+   "sha256": "ed0acc706e6d4117d1fa88a04da3f39fae171e623ced21a423684487492a1de8"
+  },
+  {
+   "path": "legacy/交付/本体推理与解释-20261109/验证证据.zip",
+   "bytes": 2216626,
+   "sha256": "14334a42fee3bad5d1a8899404f96f3f059e61f4a6d9862df2efc6b7ab69f61e"
+  },
+  {
+   "path": "legacy/交付/语义校验与质量门禁-20261110/DELIVERY-MANIFEST.json",
+   "bytes": 20940,
+   "sha256": "c7d857b06f23306d6e981460b4e366d5b21b10fb39647eb84835f07d144f84cc"
+  },
+  {
+   "path": "legacy/交付/语义校验与质量门禁-20261110/FINAL-HANDOFF.json",
+   "bytes": 7280,
+   "sha256": "cdb9d1e0924f4bab2327539448ac125a7e082a152f0128f22f9ac23740c4819a"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/124.221.210.78-product-ca.pem",
+   "bytes": 1196,
+   "sha256": "b304ead3cd063925b27a7b9f9d21d8f21ce671ba5dbd4ed5357159e0490330a6"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/ACTIVE-RELEASE-VERIFICATION-V7.json",
+   "bytes": 2205,
+   "sha256": "b99264baa2f9670026f48971d3904979c292d069e123825985096c8c10006909"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/BANK-DATA-RECOMMENDATION.md",
+   "bytes": 9570,
+   "sha256": "de40b118400f5b9863f33e50db797a0d617c414ba3201b0094175f93444fb3b1"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/BROWSER-ACCEPTANCE.json",
+   "bytes": 1937,
+   "sha256": "a97fd8903f1578b94bc93a00ac66129fc8fc244ed255db05ba2553cf44edcd04"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/CLOUD-BOUNDARY-SUMMARY-1.2.0.json",
+   "bytes": 16119,
+   "sha256": "a981c79262bcabb04897c537d52e24b4451daf491d58b99d6ee018313e5dd2ca"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/CLOUD-LIFECYCLE-FINAL.json",
+   "bytes": 12746,
+   "sha256": "56a2011fa2ad5d4bfead3e8e26d1c7d5655ad47d5355585bd0c0965f51f4e69d"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/DELIVERY-CONTENT-CHECK.json",
+   "bytes": 228,
+   "sha256": "71936819287e83a923fe3539201bb945375cac6d302c06ce53934d7a15120bcc"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/DELIVERY-MANIFEST.json",
+   "bytes": 12405,
+   "sha256": "7ef9f7c6c8892f49540efc9220f5eb25e79e09644bd29958684ac738b7180925"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/FINAL-HANDOFF.json",
+   "bytes": 6161,
+   "sha256": "72ec57f87dc719bd64e7e95463f3f0df76e35c4a8d3222c6a6041f13de27b95e"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/FINAL-V6-RUN-FAILURE.json",
+   "bytes": 1940,
+   "sha256": "62d3d785c05f1a3f19db9e36323f2a004916da748215d94164bb525ee788251c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/LOAN-ORIGINAL-RECOVERY.json",
+   "bytes": 1940,
+   "sha256": "220d3c00f699e6aa47abfaa4e6906e79c76dd37cd96b69a55ec8737265f63a6c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/LOCAL-LIFECYCLE-FINAL.json",
+   "bytes": 1462,
+   "sha256": "1a748f6f6a557d5be9547c0578b2958f168205196241e4096f76b1b760b42466"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/LOCAL-SOURCE-VERIFY.json",
+   "bytes": 121058,
+   "sha256": "12dad796b55ea31310a1a996ff4a3166a593f9334c6b3215c672db563a9f8eeb"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/ORIGINAL-RUNS-V6-READBACK.json",
+   "bytes": 1323,
+   "sha256": "51556d48d58954773420ca95f0f32eb1e613d1f8923f4f361e5bd6051ef8cfa3"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/ORIGINALS-FINAL-READBACK.json",
+   "bytes": 982,
+   "sha256": "e4ab9c6da04c9708b431956ff7236fbce4889a67791134314e51feab24f346b6"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/PROFILE-AND-STORAGE-FINAL.json",
+   "bytes": 1413,
+   "sha256": "a3ed68e70f918a5c2d58c27801af0d888fbe4b5a6035ebfd360dd95b339ab0a3"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/PROTECTED-BUSINESS-UNITS-AFTER.json",
+   "bytes": 1327,
+   "sha256": "34d01c9561784c367310b9a2cbb0de2ccf12af037a431eda076d0f2c35d79924"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/RUN-ACCEPTANCE.json",
+   "bytes": 30052,
+   "sha256": "61c0019433ee6125a2e779a2cf5b8d6024652b00d8869413e1d274358e768189"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/SERVICE-PROTECTION-FINAL.json",
+   "bytes": 246,
+   "sha256": "af81569c93f419932bc9d20152ca7e1dc7f0435eecf24e4c3ba140e9fb25b418"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/SOURCE-BINDING-BINARY-DIAGNOSIS.json",
+   "bytes": 137,
+   "sha256": "b208a7726089b964453ac984e80ac36efb543236ac6c9313abb17beba06cccfa"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/TOOL-REGISTRY-PUBLICATION-1.2.0.json",
+   "bytes": 363,
+   "sha256": "05f2db4e096a7ece33be306693069242853d3af126d8e21b5e06cc7d25b74ce0"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/TOOL-REGISTRY-PUBLICATION.json",
+   "bytes": 363,
+   "sha256": "7bb02395be009baa8eed8361da621bca783681125e86754ee62634f407f2b9f1"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/TOOL-SCHEMA-1.2.0-ACCEPTANCE.json",
+   "bytes": 128,
+   "sha256": "0509970f4682a9da5c863eb31ecfd44dbe95851710f38ade48bd4f4eb8bdf52d"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/WORKER-V7-FINAL.json",
+   "bytes": 541,
+   "sha256": "6a6f82bd55418b0addbcf87ad5024a9f495733f32da8476ac481d6f477de9361"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/bank-data-1.1.0.openapi.json",
+   "bytes": 1381660,
+   "sha256": "591f19c457a683a26364aabbab3c658b349e0934c7c59fcce803f0979da3ff9c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/bank-data-1.2.0.openapi.json",
+   "bytes": 536490,
+   "sha256": "ffe1e192bb5acc26f59a70e2eb1087ef7ff5ce2005ada42d79904838e6e42f29"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/browser-v7-original-evidence.json",
+   "bytes": 1048121,
+   "sha256": "98ccb3465a3cd923e910e0ae891b1a93d9d511c0ba1b0b8b357bebd2e77002f4"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/client_example.py",
+   "bytes": 3843,
+   "sha256": "ffaa7cbf4ff691eef5ab898b2643072325b504f0ec972da025668b281bf72492"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/cloud-v7-bank-evidence.png",
+   "bytes": 102867,
+   "sha256": "12551d510cfe2d70a706edcea6249ab3f7a8aaf6f02f4250f1c7d0fe7720ca0a"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/cloud-v7-bank-report.png",
+   "bytes": 238615,
+   "sha256": "080e9c05dc47e75e6f2d7dbd8e6cc302bbbad598395bd511fd6609645e0a50d7"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/core-318-tests.log",
+   "bytes": 162351,
+   "sha256": "7d9bee20a3b0db9406541b28d4571e3db2bab977fff775991f210c078dacca9b"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/ACCEPTANCE.json",
+   "bytes": 889,
+   "sha256": "bd388c3c5969f101cf2cd2120804502b4c3a13b22cd4bc671110bfd4fdf167d7"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/evidence.json",
+   "bytes": 1778360,
+   "sha256": "19e0008aa298a170e8aca433df0e814cf5b0de8d657abf553901aa95aeef62ef"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/final.json",
+   "bytes": 807579,
+   "sha256": "e2531c8b4056ab4d442f5ec52152fdf2f07bad24959f6f0f9d9206761a1fc639"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/initial.json",
+   "bytes": 281,
+   "sha256": "72d257a0476e95358026e081d069b7b0ab4f2d7274abbb8a2fe78d91528d0d0c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/original-run.json",
+   "bytes": 1838938,
+   "sha256": "319b8852f2fdc26e0a75212ea13cb503ced9e0348c58b1ae5191710507e18e1d"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/report.html",
+   "bytes": 440,
+   "sha256": "686a6658385064b1b9e2b9964737e586f7a3563d39f9d9e3d323d08f29003e8d"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/request-planned.json",
+   "bytes": 921,
+   "sha256": "2d00b05dae1e41ed39dabe45ea780fd9483ef57f2828f7646503fb1b82709d30"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/response-summary.json",
+   "bytes": 14509,
+   "sha256": "2a2c26b86097a48509b8399446e635fad426338aeebdca019070ceb2b6a29cc5"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-loan/session.json",
+   "bytes": 404,
+   "sha256": "950761bd910d4ecf8a757053486d3aa035ee75261f23a072fdec07054e04c42f"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/ACCEPTANCE.json",
+   "bytes": 895,
+   "sha256": "d51b944c0d845ba08828802ddea83ea1c438eac8c40aa467518be61f7b4a0d35"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/evidence.json",
+   "bytes": 10058681,
+   "sha256": "307c9cb0b1462cbd61e0d4475dfd530715d6916d93ed83368dbc47183abb15e7"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/final.json",
+   "bytes": 4605153,
+   "sha256": "aecf455c18cc1be3cb78783631a6c02c0c3cfc0f23c655feab7c4c2be1a4b16c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/initial.json",
+   "bytes": 281,
+   "sha256": "0502205932d446d772db172f43cc2528d68d5b3aac59730c136713583d583150"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/original-run.json",
+   "bytes": 10461834,
+   "sha256": "eb3771ae0fae32209ae93cc9ac2f2a63a5f170602702058053841008f432550f"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/report.html",
+   "bytes": 440,
+   "sha256": "686a6658385064b1b9e2b9964737e586f7a3563d39f9d9e3d323d08f29003e8d"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/request-planned.json",
+   "bytes": 915,
+   "sha256": "f9f1a3f7f9404d064df47a6510a627fa36874a7dff0a74479269fe183117190c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/response-summary.json",
+   "bytes": 14406,
+   "sha256": "fdd62ac5e0d1e9858fe6fa0b07ab836da2efac6546bc269deae8b0b00fb13e7a"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/deterministic-wealth/session.json",
+   "bytes": 405,
+   "sha256": "7a0d48e224b54a9f7ed55c29eaeecb2a37ffbec49e4a823f730ad5ca5f64cc03"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/ACCEPTANCE.json",
+   "bytes": 888,
+   "sha256": "c679699e4fb8f06b6a34604584057d6424e734f16082d3005da9a54126ed716b"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/evidence.json",
+   "bytes": 1806212,
+   "sha256": "f0d12201aac68f2ded888be93f0b07b67e043816d67cec09b90c697724757aab"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/final.json",
+   "bytes": 817696,
+   "sha256": "392df0f2c1e5319b38d69dc6b4fe8a40a7f649ca218bc7a008b1f83cef388d55"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/initial.json",
+   "bytes": 281,
+   "sha256": "79f156de975a55c08daf5905e70455c55f90812f505c30e2f05a5fd27e995f57"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/original-run.json",
+   "bytes": 1864197,
+   "sha256": "b69af107ece84f7f6b3b2e487dedaa0d13d55dee9b3293dafdb6f4eb643910c4"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/report.html",
+   "bytes": 1171,
+   "sha256": "efd86d0d5015311b0df80690640a743720140148b07ee42b2d8a31249f16e9ee"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/request-planned.json",
+   "bytes": 913,
+   "sha256": "4df8d4ad0d9a1fb8819790eaecad2772a082bf5e42eff9898ea8f51dd5348d93"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/response-summary.json",
+   "bytes": 14515,
+   "sha256": "4a1ee2381dfcffd725c8029ff16592c5b4bff5059ef42efa806c1f6ae5dd002a"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-loan/session.json",
+   "bytes": 404,
+   "sha256": "903d215a6c66030abd66992da8b19bc4aaa24001d104e73583b046ccfcbd3202"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/ACCEPTANCE.json",
+   "bytes": 894,
+   "sha256": "2d5cb360ee14819fc09bbb9f2e825c02f088dd9802f145d5c7a374687ed59f95"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/evidence.json",
+   "bytes": 10064295,
+   "sha256": "3d5b32dfe32250c5270aa036b49c64e91bd658fd911e80403ae154b5ba294310"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/final.json",
+   "bytes": 4605153,
+   "sha256": "15f947b7ce6401f9e4ed1a193e8394a1161d298277e06b1564dd19e92b36881c"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/initial.json",
+   "bytes": 281,
+   "sha256": "b058f75cc43d7b70cd69118f34f24dd7d09a9f4be82b0e2e6274e6dd46cf9fb8"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/original-run.json",
+   "bytes": 10463543,
+   "sha256": "94c61156748a2221f4756c0c256d84d284fcf6ed4a968c92bd238a67ee95c610"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/report.html",
+   "bytes": 1046,
+   "sha256": "7a68b47ba719cf3f7c7adc1abf1bad8f644bf5d5b8925a0111dd75799939e548"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/request-planned.json",
+   "bytes": 907,
+   "sha256": "710b8ef07efbf46e31136c935ea554734e3e6e4d119e16527933ae1c18f92a11"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/response-summary.json",
+   "bytes": 14406,
+   "sha256": "90167cfd7194f38278357fc4ac742233b8e7509ce2bf33971c6fe9a497b349b6"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/model-wealth/session.json",
+   "bytes": 405,
+   "sha256": "fb4de51d1ba3dfa141f45f3e0beb6c7644220f387e144fc3ef1678b401aacf13"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/platform-banking.openapi.json",
+   "bytes": 8518,
+   "sha256": "ee8a369cbc6e133f41a095d3b4563814d7979357b31c94039ea7fb062dab2172"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/worker-686-tests.log",
+   "bytes": 1051,
+   "sha256": "ebb8cbbe6033f47e5710eed8477075edc25e02bd5ece3de65d06553ddfaf9737"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/接入交付说明.md",
+   "bytes": 14667,
+   "sha256": "eb9a097bedb985b10009a46fd28a30b92abb63a42a8782cb64a91e600dd26470"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/银行数据工具包-v1.1.0.zip",
+   "bytes": 112111,
+   "sha256": "fd8b08c07df79d4fe30f9bc359f2837caceb4003991e3bd12889945685d28112"
+  },
+  {
+   "path": "legacy/交付/银行数据服务-20261112/银行数据工具包-v1.2.0.zip",
+   "bytes": 104352,
+   "sha256": "53a8a48e46858e51975e480b8085d9f6d68629d4b705a34f092b508f114e17b3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/FINAL-HANDOFF.json",
+   "bytes": 11451,
+   "sha256": "3a78648fa814f403ded636a586e2a031b6bdf9916cf74869ac37e140a90b9c9d"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/MANIFEST.json",
+   "bytes": 12308,
+   "sha256": "7d80d433df24ee69bcd5e2dcbbdb1a1254a5fbeea4a30be715b5783606a7991e"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/PUBLICATION-RECEIPT.json",
+   "bytes": 915,
+   "sha256": "b4097bccb6edc86000dcab19d7aa08aed5656d8d5eb2ce988ff52bd629d13ae8"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/README.md",
+   "bytes": 7799,
+   "sha256": "c96006fca818fecafe359f5253a9e8df003952754f120641a2a43c78fb9e5abb"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/banking-result.json",
+   "bytes": 4715455,
+   "sha256": "81d67f48a655bc4fe075ae9d6afe1d40d05259542f0e56020a60eebb1fdb0a85"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/evidence.json",
+   "bytes": 10335414,
+   "sha256": "c791be7661734747337f2cdab5d8e7fbed1718baf80df6c2089b8fb21ac60bf3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-evidence.http.json",
+   "bytes": 6169069,
+   "sha256": "d741c45bb3a949c8b94ccc09dbd88b2dce44d9fc8118a9a3e3601f31b3fe8611"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-report.http.html",
+   "bytes": 2431,
+   "sha256": "6f04361f72e68a8bd8f145addc40e5fb18803bbce83a749ae8ca8a8f4ed2035a"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/original-run.json",
+   "bytes": 10720083,
+   "sha256": "7aca95f6d1d89071977643d891aada32b4441887a45fe68dfdfc153f4c0e43f7"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/883e1de5-f625-4826-b32b-d0227c0c242e/process.json",
+   "bytes": 11918,
+   "sha256": "9a7d6fdd206ebf2508f145feadf763beece0bb4d888e49104d03c04c72c49386"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/banking-result.json",
+   "bytes": 4698080,
+   "sha256": "e88d93de61029cc756e547c5699356665cd74f11049fe8f1a146e843e9eace57"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/evidence.json",
+   "bytes": 10297586,
+   "sha256": "17a9bd070402cab7776fa3b7e57634c515ab4b9d62d4126f5e114a16d59ec61b"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-evidence.http.json",
+   "bytes": 6145702,
+   "sha256": "f92f723d7135b6e8917a0048c4f71dceed06dc4a3587c059b4def0c1d22318a2"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-report.http.html",
+   "bytes": 2764,
+   "sha256": "0221006f0c292e9aeec47b793687530cad710ec063d22017fc8fe6022850801c"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/original-run.json",
+   "bytes": 10681989,
+   "sha256": "62972d761f5bd590b749b54ac3e195c8dfeceee251d6bed5f7fdfc4f35a0a306"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/runs/b3716530-6249-4878-b5b2-f49a550f3c2a/process.json",
+   "bytes": 12259,
+   "sha256": "48ce315be53f44b45722fb85758b67954fa91c8a29e75c0a17dbd17ee2282429"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/screenshots/final-customer-context.png",
+   "bytes": 100341,
+   "sha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/screenshots/missing-customer-id.png",
+   "bytes": 63672,
+   "sha256": "e79bc2b66e94393430b950631841d252936a7b315d6d7b7957c5d547d82e96b9"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/screenshots/mobile-customer-context.png",
+   "bytes": 39732,
+   "sha256": "82bfe94725570dc28592b0094d661a3d52628ad38a0e224a7c6003123f49392f"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/SOURCE-REVISION.json",
+   "bytes": 121901,
+   "sha256": "6d88fbd9e89fbae1ca6a16f6ba7c011fac6f86c2bb446121324a92b9d630b5ea"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/main/java/io/uap/core/BankQuestionIdentity.java",
+   "bytes": 2437,
+   "sha256": "f89164383d75533f05e2ad4e26e0218372a58955472893fda9701d6e7afe7fa8"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/main/java/io/uap/core/BankingService.java",
+   "bytes": 10498,
+   "sha256": "ac47c2e50ec8434fef5c796e7863e4975bd25d4b8cb95eee58660115cdc72854"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/main/java/io/uap/core/BusinessAgentChatService.java",
+   "bytes": 21776,
+   "sha256": "52699f02e4bd65f5384bad5bacc62440a9543be56104b5f31bca68e5ef287cfd"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/test/java/io/uap/core/BankQuestionIdentityTest.java",
+   "bytes": 2478,
+   "sha256": "5ad2cfbd4199202a7af9c595cfd008f0e4910807206c08f8de0ba3a493e78e9f"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/test/java/io/uap/core/BankingServiceTest.java",
+   "bytes": 4547,
+   "sha256": "e10c8f980fb09f140c4b20aacbd5e629ae1a4b3d4c3d169911386eeaddc4832d"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/core/src/test/java/io/uap/core/BusinessAgentChatTest.java",
+   "bytes": 9936,
+   "sha256": "84b41b3c348cd0c824177176a7dd051dcb0ad72dc4eac4758890f27ca2920414"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/docs/manual-downloads/manual.pdf",
+   "bytes": 2159083,
+   "sha256": "dd9188d0e639a098a6397210325d66883a88b39abd25173f766457df1bf32a55"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/docs/manual-downloads/pdf-manifest.json",
+   "bytes": 611,
+   "sha256": "417038da36bbd8fc1d713c624ff1875f309fd3fae7ebe4a11ce735f02d7678d3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/docs/manual-images/38-customer-identity.png",
+   "bytes": 100341,
+   "sha256": "f6c013a8bca0c815456a53e4703971d8c94cc969cc6172a91972793ccce4f54c"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/docs/manual-images/manifest.json",
+   "bytes": 46572,
+   "sha256": "85aa7b1eba20fb027f42b165f60f46bfca8d333ab7a4c62cdbfd769dac1bc4c0"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/docs/操作手册-业务人员与平台管理员.md",
+   "bytes": 58410,
+   "sha256": "d67b06b558391a695c06575e4845769573de39872be49ddb78b1852a24c87aae"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/studio/scripts/agent-chat.test.cjs",
+   "bytes": 1597,
+   "sha256": "beece4bc6092e3346b1bb06f8ebcbe75da72db2c153e024ac3af225d1879ff7d"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/studio/src/AgentChatWorkspace.tsx",
+   "bytes": 20764,
+   "sha256": "c1717987b09db5ad3b755591b34c8190ae0618993c9d4ebefd7c181556c75acd"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/studio/src/agent-chat.css",
+   "bytes": 8963,
+   "sha256": "ede95d711a6d6b23d3fe04ee7e143727c83c09a51d1dd131811ac9ca9f0150d4"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/studio/src/agentChatModel.ts",
+   "bytes": 2008,
+   "sha256": "5113771aaea7085139f2268ebb801142dbca711500852624eca2f69087a947bd"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/platform/studio/src/pageHelp.ts",
+   "bytes": 3674,
+   "sha256": "01b09a8ff2ee5e9d98f4eaf6bf7282afe35e9efa16bacaf1e0ebb3f54557d868"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/server/问题中的客户身份校验-20261112.md",
+   "bytes": 7799,
+   "sha256": "c96006fca818fecafe359f5253a9e8df003952754f120641a2a43c78fb9e5abb"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/source/tools/question_identity_delivery.py",
+   "bytes": 9629,
+   "sha256": "ad2bb46bfd1e01abfce85bf3050e48ae9afc13604559b53a1a6a69c45f150b59"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification-scripts/final-readback-r2.mjs",
+   "bytes": 4567,
+   "sha256": "8c91225ded37b31d4a1f85f845e66d68fe0206727006a0d496b06a1b13696805"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification-scripts/live-identity-browser.mjs",
+   "bytes": 5967,
+   "sha256": "805afd88c8f0cb6469c7992854a4c6af1672dd23b2680ca4c38777b0db4aa354"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification-scripts/resume-identity-browser.mjs",
+   "bytes": 5069,
+   "sha256": "62e0abad4d8c7b1e455b4c53d5d7c47721193307854f1cb9b006e7f2ec0b7e43"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/ACTIVATION.json",
+   "bytes": 797,
+   "sha256": "6c3e05298d6cb2f8c5f8b98359da426d9adf8dbca335e3c69143c39049222470"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/CORE-CURRENT.json",
+   "bytes": 2364,
+   "sha256": "a2286e0860fcb8e5ec63cedab33b92838b6f6a8dc58e600edbc6817991eae1ec"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/CORE-REGRESSION.json",
+   "bytes": 484,
+   "sha256": "c28825c950706b6cb64ee5ef920c7ca5d3c2b72835d1f559ab5dddcf8fda12b3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FINAL-BROWSER-READBACK-R2.json",
+   "bytes": 920,
+   "sha256": "01d4b9b12b007b2f0ba12402ac017bd5ad27929342a47e228ba07f348a49c3f6"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FINAL-BROWSER-READBACK.json",
+   "bytes": 1142,
+   "sha256": "03e10a1a929ce70305040c7654b6e867e13a1995dabb2be5067fc43dbe89bd64"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FINAL-LIVE-SESSION.json",
+   "bytes": 17528,
+   "sha256": "58068db6298c90addd6466531af366598c703a039fba1e96ba9932651f3c3a66"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FINAL-NATIVE-SESSION.json",
+   "bytes": 1418,
+   "sha256": "de77a87944f1272f48d0505afa086cd1d1623698fc811ea1d5df511d14d27641"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FINAL-RELEASE-SOURCE-MANIFEST.json",
+   "bytes": 194893,
+   "sha256": "5c65d5b7ff382282106b181e8f87fb0efa2a4ec13e427977af9734689b221fa1"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/FULL-SOURCE-CLOUD-READBACK.json",
+   "bytes": 288,
+   "sha256": "072b9f9f535114b7ec1e74ff3b164dff98ed8355ab7d9050e8e15ebbf110f596"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/IDENTITY-BOUNDARY-ACCEPTANCE.json",
+   "bytes": 1960,
+   "sha256": "455625249730d03b647a3a5bc74d2edcc22ec33bcdf07d532a40aa1535b24ae3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/INVALID-ID-ZERO-EXECUTION-PROOF.json",
+   "bytes": 170,
+   "sha256": "b71fe2f8603bc659e46d583b66d700c0d98bd63d46a633288436a7fc01622538"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/LIVE-BROWSER-ACCEPTANCE.json",
+   "bytes": 863,
+   "sha256": "e594d241f66e91c7fc780d1428b60fca090c5253c4e79a66df45da86b1a15e48"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/LIVE-BROWSER-RESUMED.json",
+   "bytes": 902,
+   "sha256": "a747650108d121623e4fca8f567913f0e8bbe16f1ac2b180912f36dd1697f5f9"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/LIVE-CURRENT.json",
+   "bytes": 9827,
+   "sha256": "5169ddf479b179583fa9b6d773cd9cf71440e3dce7d426b337ce68d9e230a50a"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/LIVE-EXECUTION-ACCEPTANCE.json",
+   "bytes": 2704,
+   "sha256": "c74b16a2e2e537bcfc5808978f5cf69e75c1ded182ad8d789602425180c42b4f"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/MANUAL-ONLINE-ACCEPTANCE.json",
+   "bytes": 420,
+   "sha256": "827e9a1d2db8654363e391b9777ffe97eb7cc2c9a8b5d38dd111df632432905c"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/ORIGINAL-HTTP-ARTIFACTS.json",
+   "bytes": 2055,
+   "sha256": "fd8c2b8d659fb1eb52bde53e299e05877a04145b8fc1fc6e89a61f36901bfa0b"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/PER-RUN-CUSTOMER-BINDING.json",
+   "bytes": 778,
+   "sha256": "ff580ae9d8792f048eac9bdfb0c4a5921e73c4498265329ce43167c3f6da2b72"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/RELEASE-SOURCE-REVISION.json",
+   "bytes": 122072,
+   "sha256": "3d1963029449542ae26704153ce2d58b371885afc33ccfa88c6ff706bc1955e3"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/SERVICE-PROTECTION-FINAL.json",
+   "bytes": 418,
+   "sha256": "77fb99968264ea939125fe1cae8ad2b0aa50adf64a075c2e556c6461223acd5e"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/SOURCE-VERIFY-FINAL.json",
+   "bytes": 127755,
+   "sha256": "a15e293b17e1e8ef19c1e106aa40836afa1a26fcf707a553728f803276b0c91d"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/manual-pdf-final.log",
+   "bytes": 578,
+   "sha256": "3655c485d16e95ffd2bf906db21f3f383512674aa952154e0f1def1924411073"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/missing-id-preflight.json",
+   "bytes": 1546,
+   "sha256": "86987ba13e8582af489ba465472210e8306e8b80856fb6d79d633f76b0cb1f57"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/studio-build-sealed.log",
+   "bytes": 25787,
+   "sha256": "dbe160363a6c438a87e5b120c26746418713a9aa1d2b59f26cb10451bfacdc9e"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/studio-test.log",
+   "bytes": 16302,
+   "sha256": "39f7b5ce3c83771fe21426acb0f8ab053ca4d0075d33fe7a2c9fc9f7c3eb8fa4"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/verification/tsc.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "legacy/交付/问题中的客户身份校验-20261112/问题中的客户身份校验-20261112.zip",
+   "bytes": 9165892,
+   "sha256": "001be169ebcf9a6893d25a3715fcdb1ce46f567f63dcbc2b00bd7588d97e6e04"
+  }
+ ]
+}

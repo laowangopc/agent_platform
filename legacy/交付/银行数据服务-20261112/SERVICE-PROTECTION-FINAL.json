@@ -1,8 +1,3 @@
-{
-  "status": "PASS",
-  "nonUapContainersUnchanged": 55,
-  "businessGatewayConfigsUnchanged": 5,
-  "otherBusinessServicesModified": false,
-  "businessUnitStartEvidence": "PROTECTED-BUSINESS-UNITS-AFTER.json",
-  "dockerRestarted": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:af81569c93f419932bc9d20152ca7e1dc7f0435eecf24e4c3ba140e9fb25b418
+size 246

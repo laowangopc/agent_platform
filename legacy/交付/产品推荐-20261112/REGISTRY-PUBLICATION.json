@@ -1,11 +1,3 @@
-{
-  "status": "PASS",
-  "newAssets": [
-    "bank-product-admission-1.0.0",
-    "wealth-loan-ranking-1.0.0",
-    "product-recommendation-skill-1.0.0"
-  ],
-  "oldRowsUnchanged": 174,
-  "cloudRoot": "/opt/yitong-uap/full/resources/product-recommendation-1.1.1-20261112",
-  "package": "wealth-loan-recommendation-runtime@1.1.1"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:28289ba84ef0931c819dff5e7586aafe85b315d078b55bcffadb09e468964378
+size 337

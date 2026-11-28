@@ -48,4 +48,4 @@ credentials.json
 /resources/bank-all-customers-20261112/yitong-bank-data-1.2.1-all-customers-20261112.zip
 
 # Retained delivery/verification logs are documented evidence, not active service logs.
-!/server/交付/**/*.log
+!/legacy/交付/**/*.log

@@ -1,17 +1,3 @@
-{
-  "status": "SEALED_IMPLEMENTED_PLATFORM_WITH_SOURCE_SCOPE_PENDING",
-  "archive": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\平台多客户读取-银行授权待同步-20261112.zip",
-  "sha256": "de68a8845cd76d3169d75f99cdfcc817291edbb4020d7693224a573f663d263c",
-  "bytes": 4493789,
-  "files": 47,
-  "cloudReceipt": {
-    "status": "PASS_PLATFORM_DELIVERY_CLOUD_READBACK_BANK_FUNCTION_UNCHANGED",
-    "path": "/opt/yitong-uap/full/deliverables/bank-all-customers-20261112/平台多客户读取-银行授权待同步-20261112.zip",
-    "sha256": "de68a8845cd76d3169d75f99cdfcc817291edbb4020d7693224a573f663d263c",
-    "bytes": 4493789,
-    "files": 46,
-    "bankCloudStillPending": true
-  },
-  "bankFunctionDeployed": false,
-  "formalArchive": "PENDING_Z_UNAVAILABLE"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:a864e49a35a1f66572c08872a61384dde3e1ef77fadafcf968e971ff5aa854ef
+size 847

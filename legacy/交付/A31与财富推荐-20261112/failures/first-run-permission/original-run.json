@@ -1,35 +1,3 @@
-{
-  "id": "26de8213-ae54-43ee-a29c-d4b2a0cf12da",
-  "status": "FAILED",
-  "revision": 3,
-  "packageId": "wealth-loan-recommendation-runtime",
-  "version": "1.2.0",
-  "snapshotId": "0591f383-8c0d-4eb3-aca0-b25219b65336",
-  "appId": "wealth-loan-recommendation-runtime",
-  "bindingKind": "ENVIRONMENT_DEPLOYMENT",
-  "deploymentRevision": 4,
-  "environmentId": "yitong-live",
-  "packageDigest": "2d1ea541b01f4084a96639c11c6739a24290729cc0a7a2798f2c233627bab213",
-  "releaseMode": "strict",
-  "sourceMode": "unknown",
-  "kind": "agent",
-  "agentId": "wealth-loan-recommender",
-  "actionId": "",
-  "workflowId": "",
-  "prompt": "联调场景：理财咨询，金额5万元、首次购买、接受本金波动，最晚用款日2027年12月31日；按本次银行事实、本体、SHACL和固定策略核验。\n本次已确认结构化意图：{\"intent\":{\"amount\":{\"amount_minor\":5000000,\"currency\":\"CNY\",\"scale\":2},\"cash_need_date\":\"2027-12-31\",\"channel\":\"mobile\",\"principal_requirement\":\"accept_fluctuation\",\"purchase_stage\":\"initial\",\"stage\":\"consultation\"},\"mode\":\"wealth\"}。必须执行 recommend-products Skill，依据工具原结果结束，不补造通过或产品卡片。",
-  "mode": "deterministic",
-  "createdAt": "2026-11-12T06:19:42.217672985Z",
-  "updatedAt": "2026-11-12T06:19:44.513121637Z",
-  "result": {},
-  "error": {
-    "code": "WORKER_FAILED",
-    "message": "Internal service rejected request (HTTP 500)"
-  },
-  "execution": {},
-  "workflow": {},
-  "actionReceipt": {},
-  "reportGenerationFailed": {},
-  "cancellation": {},
-  "artifactId": "",
-  "reportHtml": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:09b29544044b1bf1c663ac744f8483ed5c9196889b4833bd2e26028eeda13c83
+size 1656

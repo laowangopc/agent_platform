@@ -1,9 +1,3 @@
-{
-  "status": "COMPLETED_ALL_22_CUSTOMER_READ_SCOPE",
-  "current": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\已启用-20261112\\FINAL-HANDOFF.json",
-  "archive": "E:\\屹通\\项目\\通用智能体平台\\server\\交付\\全部银行客户读取接入-20261112\\已启用-20261112\\全部银行客户读取-已启用与真实验证-20261112.zip",
-  "sha256": "edcb1dee0fef5bf3ed52a9c21664efb92f124aa8c9557e5eafd6a7862aa07a49",
-  "cloud": "/opt/yitong-uap/full/deliverables/bank-all-customers-20261112/completed-20261112-r1",
-  "history": "Root FINAL-HANDOFF.json is the earlier pending delivery and is retained unchanged",
-  "at": "2026-11-12T09:53:37.415667+00:00"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:d3fe81210f18501fc0c0452387b5c1d1556d8675d91e4eeb3bf8a1c197194abb
+size 738
