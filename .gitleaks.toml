@@ -1,0 +1,7 @@
+# gitleaks configuration for CI (.github/workflows/ci.yml): the default rules, plus one narrow exception.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A credential read from a Docker secret file at run time ($(cat /run/secrets/NAME)) is not a literal secret"
+regexes = ['''\$\(cat /run/secrets/[A-Z][A-Z0-9_]*\)''']

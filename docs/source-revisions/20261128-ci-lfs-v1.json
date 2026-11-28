@@ -1,0 +1,63 @@
+{
+  "revisionId": "20261128-ci-lfs-v1",
+  "recordedAt": "2026-11-28T13:46:55.138651+00:00",
+  "baseCommit": "df913c3da24e958109dfeb94a429396623b5609b",
+  "scope": "Phase 5 engineering hygiene: general CI (.github/workflows/ci.yml, 8 jobs mirroring central_verify steps; blocking tests, SBOM, changed-file lint and line endings, secrets and critical vulnerabilities; legacy tests and other findings report only), and legacy/交付 evidence moved to Git LFS with a SHA256 manifest (history not rewritten, previous commit df913c3). No production server touched; no model called.",
+  "actuallyRun": [
+    "LFS upload through the session proxy verified with a probe, then 540 objects (399 MB) pushed; fresh clone: skip-smudge gives pointers, git lfs pull of one directory matches the manifest",
+    "CI commands run locally in a fresh locked Worker environment: Worker 513+1 skipped, workbench 242, contracts, banking 17, scripts 312",
+    "license-inventory with online Maven: CycloneDX 1.6, 620 components",
+    "baseline scans: trivy 0 critical / 27 high, pip-audit 8 advisories in 2 packages, npm audit 0, gitleaks 1 false positive excluded by an exact pattern",
+    "ci check scripts unit-tested (2 tests)"
+  ],
+  "notRun": [
+    "the workflow has not yet run on GitHub Actions at the time of this record; result to be read on PR #2",
+    "GitHub Actions are pinned by major version tag like the existing workflows, not by commit digest",
+    "non-critical vulnerabilities are reported, not fixed",
+    "Java -Xlint reporting was not added"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 8081,
+      "sha256": "cf05f7400ed883725c12b70002897650c6eee7f88be53c3d834141d32f40aa52",
+      "operation": "add"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 329,
+      "sha256": "839ea7e14f2a76ad1f5a00ddf1d45308f80e6abfd5c704a7357721e4efa7fffb",
+      "operation": "add"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 49182,
+      "sha256": "7e42966c9ebedbe7ee378c0215455aa2e79b9a6e3b96042c24d80a892775098f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 18895,
+      "sha256": "50781a25b20c10241eab252ab595d00c982b5aa065cfcbef1aef7692dd469026",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/ci/line_endings.py",
+      "bytes": 2150,
+      "sha256": "fd3a053e54c021208363892bcfce0b5c15eca0eb6b15f355ee3dde84ec9e3456",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/ci/lint_changed.py",
+      "bytes": 1483,
+      "sha256": "92d4d9aa893eb436eb2d6fe2dfc686e72ee4e35fcc775e521102e13fd8770b90",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_ci_checks.py",
+      "bytes": 2138,
+      "sha256": "5d3bfb8b1848f9158bae7f5b45d9eeaa428573ef5fb4b01b095d8e781296dc66",
+      "operation": "add"
+    }
+  ]
+}
