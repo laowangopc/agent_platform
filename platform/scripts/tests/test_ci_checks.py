@@ -42,6 +42,8 @@ def test_lint_looks_only_at_changed_python_files(tmp_path, monkeypatch):
     git(tmp_path, 'add', '.')
     git(tmp_path, 'commit', '-q', '-m', 'base')
     (tmp_path / 'new.py').write_text('x = 1\n')
+    # Found in the first CI run (2026-11-28): LFS-tracked .py files are pointer text without LFS checkout.
+    (tmp_path / 'evidence.py').write_text('version https://git-lfs.github.com/spec/v1\noid sha256:' + 'a' * 64 + '\nsize 12\n')
     (tmp_path / 'notes.md').write_text('# notes\n')
     git(tmp_path, 'add', '.')
     git(tmp_path, 'commit', '-q', '-m', 'change')

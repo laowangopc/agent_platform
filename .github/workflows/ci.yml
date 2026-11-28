@@ -112,17 +112,17 @@ jobs:
     # The archived /api/open/v1 stack (legacy/, ADR 0002): reported, never blocking.
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with: {lfs: false}
       - uses: astral-sh/setup-uv@v6
         with: {version: '0.8.22'}
-      - name: Legacy regression tests
+      - name: Legacy regression tests (failures become a warning, not a red check)
         run: |
           (cd platform/worker && uv sync --locked --all-extras --group dev --python 3.12)
           uv pip install --python platform/worker/.venv/bin/python pillow python-pptx
-          platform/worker/.venv/bin/python -m pytest -q tests
+          platform/worker/.venv/bin/python -m pytest -q tests \
+            || echo "::warning title=legacy tests::Legacy regression tests failed (report only, ADR 0002); see the job log"
 
   sbom:
     runs-on: ubuntu-latest
