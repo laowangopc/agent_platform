@@ -28,13 +28,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Worker environment (the tooling tests import Worker modules, as in ci.yml)
+        working-directory: platform/worker
+        run: uv sync --locked --all-extras --group dev --python 3.12
       - name: Operations tooling tests (static guards for the delivery package included)
-        run: |
-          python -m pip install --quiet pytest
-          cd platform/scripts && python -m pytest -q tests
+        working-directory: platform/scripts
+        run: ../worker/.venv/bin/python -m pytest -q tests
 
   build-and-start:
     runs-on: ubuntu-latest
