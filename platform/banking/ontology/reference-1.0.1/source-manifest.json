@@ -1,0 +1,284 @@
+{
+  "sourceRoot": "E:\\屹通\\knowledge\\中国银行\\本体",
+  "sourceUnchanged": true,
+  "files": [
+    {
+      "path": "abox/candidates/boc-public-v0.1.trig",
+      "sha256": "bf37a489972844178b89c16d90b1be9129ebe6d001b27a6522937bda1efd9a0d"
+    },
+    {
+      "path": "manifests/sources-v0.1.json",
+      "sha256": "7372a76e019d9ac42c3ee05e68f32ca47e29fa549f777eb0e661ce1c39a4eb23"
+    },
+    {
+      "path": "provenance/assertions-v0.1.json",
+      "sha256": "bed10e7ee2681d5ea6d3114d29fe24f2772468541dcbce2328737359ac7ef9f2"
+    },
+    {
+      "path": "provenance/curation-v0.1.ttl",
+      "sha256": "2dec873484d74ad7d2331b36f8e600b3624b413c4ca520f19db5d355bdb356f9"
+    },
+    {
+      "path": "queries/cq/CQ01.rq",
+      "sha256": "c1c80eb891aeea67353c33d15eb54002fc999aba91b53030f100a65d8980ece9"
+    },
+    {
+      "path": "queries/cq/CQ02.rq",
+      "sha256": "750b12ca900dcd6f1b37eba976dfc141bff6648f7be353c4ff50551ced51b3c9"
+    },
+    {
+      "path": "queries/cq/CQ03.rq",
+      "sha256": "c5609991be52253b9333f30a5e8d0035a62c5db3bab439fb990f303af0b8007f"
+    },
+    {
+      "path": "queries/cq/CQ04.rq",
+      "sha256": "710bba66179c43eefaddc746e5a920090e841b1f1a9d88ff2b9fe98e87e1e715"
+    },
+    {
+      "path": "queries/cq/CQ05.rq",
+      "sha256": "80edcb4e76276387cd30bb2caacb113de1dec996ecfeb13dbd23aab14405e1c5"
+    },
+    {
+      "path": "queries/cq/CQ06.rq",
+      "sha256": "ef6281970cd765ebd70a453694cab7c39cc5055f5f181d22d1bb1eb28a83fae6"
+    },
+    {
+      "path": "queries/cq/CQ07.rq",
+      "sha256": "1118eaadd1d4d3e80a30b3e30bad7f2b43a5e609b6b5929a4d5efcf4d2363daf"
+    },
+    {
+      "path": "queries/cq/CQ08.rq",
+      "sha256": "3d0a86a549a0107937d94c478947ae7a8859d3da83721c723518962636825d29"
+    },
+    {
+      "path": "queries/cq/CQ09.rq",
+      "sha256": "9c1f4a62974ce27f5448ceb64bb4a29ae06d1c550f4fc69ece9bca7384134925"
+    },
+    {
+      "path": "queries/cq/CQ10.rq",
+      "sha256": "dc3416eac47bd7d830638eff0665fa6f645e1ff99a1fa586606a6f8695424044"
+    },
+    {
+      "path": "queries/cq/CQ11.rq",
+      "sha256": "bbdb43f6e79fbd445a957a9c757be824773f7ab368a9baa203814c76ba4495c5"
+    },
+    {
+      "path": "queries/cq/CQ12.rq",
+      "sha256": "eefa9b4caa7f5e8cc30316201d7cf522861ca0ac772ae33f4cf7c7e91feb18d2"
+    },
+    {
+      "path": "queries/cq/CQ13.rq",
+      "sha256": "1fd3bfd59a1c5b0d1b3afc72cc27757a73f387fae46db26b47f7ac4eca196c01"
+    },
+    {
+      "path": "queries/cq/CQ14.rq",
+      "sha256": "b0d41fc98c884c536a9ec0821249bb5458075294153e216246946134897932e2"
+    },
+    {
+      "path": "queries/cq/CQ15.rq",
+      "sha256": "92a80325fbc506299ecad4d3532454556647354ea0fd985d23f9ae8ece97a97b"
+    },
+    {
+      "path": "queries/cq/CQ16.rq",
+      "sha256": "a9ab700b39c6c5c1ea700a518e7e1821f1eba25c8c6238e22a677a0e138d38ba"
+    },
+    {
+      "path": "queries/cq/CQ17.rq",
+      "sha256": "3b781853f37b1e5abab0ab4bcb7737da0cf4686deddfa560fede063a800849b6"
+    },
+    {
+      "path": "queries/cq/CQ18.rq",
+      "sha256": "59c017917d8ac295357508cd7682894125dff7654826d1eb63d05a2fc67b324d"
+    },
+    {
+      "path": "queries/cq/contracts.json",
+      "sha256": "7e280ae3641bff5f080fd54b6a0177b48fd59a8ebd3725e8c794f02713862b50"
+    },
+    {
+      "path": "schema/ontology.ttl",
+      "sha256": "aac1062cdd57e9a63a0d51d956f4ed5fc2b1c2d16aa62723f7ae8a4c3e44ecd2"
+    },
+    {
+      "path": "schema/rbox/account.ttl",
+      "sha256": "b4d760745e852cfde02b929d69a564b7153d13f6275af41574f2d79f7a8f840e"
+    },
+    {
+      "path": "schema/rbox/core.ttl",
+      "sha256": "bbd4f8d961967d87feba1a6c1f09519f08204ad3ae0c6bbc1f9d1244ebb9369a"
+    },
+    {
+      "path": "schema/rbox/credit.ttl",
+      "sha256": "de3b69cd119a020542019d0e217b3106c4cf077c93a39fd499eb11bde6ea9b7c"
+    },
+    {
+      "path": "schema/rbox/organization.ttl",
+      "sha256": "39ea95d35ed0aeb48b7270773f027a2cc21edea8ddf5183211bec0a95f67c9d9"
+    },
+    {
+      "path": "schema/rbox/payment.ttl",
+      "sha256": "abfdfd6d163f521e98a6d38207d19d19de3f0c429377cde0481f391a3c60151c"
+    },
+    {
+      "path": "schema/rbox/provenance.ttl",
+      "sha256": "85b40272ac20ac464505c578b8327dc59db4ffa17d9b6cbcbbf9f016756b2d26"
+    },
+    {
+      "path": "schema/rbox/public-source-text.ttl",
+      "sha256": "a81881869da0552e398cc5dd86c566084b8dc98a870e7b7a49e64e405a4a4bfc"
+    },
+    {
+      "path": "schema/rbox/retail.ttl",
+      "sha256": "863d0ededf56ad5cc83c49008a5a50f11af246b156de46fb2df5f25f364ae97e"
+    },
+    {
+      "path": "schema/rbox/service.ttl",
+      "sha256": "e95a6a47b94a364b2f89f710b722f0efad667a62fe71b7af82172b33e4f07b4a"
+    },
+    {
+      "path": "schema/tbox/account.ttl",
+      "sha256": "2d3195b8adbaf22f373d52aa7e9b7030ef5637edd9375b3c99ecbc1a8e8962cb"
+    },
+    {
+      "path": "schema/tbox/core.ttl",
+      "sha256": "223c6ff2faac35bdd4676c04545c139a014b77119d467bd8d2087d372fe43396"
+    },
+    {
+      "path": "schema/tbox/credit.ttl",
+      "sha256": "898e946f43c9719d4b76f2b5e7ec4a24be26c14b92cbdccd72c63366825bab18"
+    },
+    {
+      "path": "schema/tbox/organization.ttl",
+      "sha256": "1ab7d91ec1932a993c86bd1c3cbc1600878c98149f178d40b68225edce45cd5d"
+    },
+    {
+      "path": "schema/tbox/payment.ttl",
+      "sha256": "b85ba6832c1e6abd2612b69844bb492ebdafe3763ce717715df93aa34249d17a"
+    },
+    {
+      "path": "schema/tbox/provenance.ttl",
+      "sha256": "ba007d69a7b56e5fecca6b77bb92b5b1cbdccb1201d02dac4d07baf9941bc91e"
+    },
+    {
+      "path": "schema/tbox/retail.ttl",
+      "sha256": "8d004124b07e40d4e4a47da483d4bb36321dfee00f660dca38c3de4be0f9f2d5"
+    },
+    {
+      "path": "schema/tbox/service.ttl",
+      "sha256": "7889d7d1553eafc720ba4668e16a0be105ff0a312953ef9eb40e63908747c7f9"
+    },
+    {
+      "path": "shapes/assertions.ttl",
+      "sha256": "021e38af861ff5288d55226401636fa459fb2d05b9e524512d05161a918bf7a7"
+    },
+    {
+      "path": "shapes/entity-stages.ttl",
+      "sha256": "268ec739222c63fa9d66f0a25e45419d6fb5ed0114b348b75b2db3547858b51e"
+    },
+    {
+      "path": "shapes/organization.ttl",
+      "sha256": "a9e0ad942400be4ea509bae3f06b7195265e5b4c47767fd7a4b5900997e9801d"
+    },
+    {
+      "path": "shapes/participation-balance.ttl",
+      "sha256": "2cce4b9a5511d9aa15abf228b26356132270f4e349ada32f32cb47a7874a68a2"
+    },
+    {
+      "path": "shapes/temporal.ttl",
+      "sha256": "7bd73c0798591f96993fa8bf7f264c71de3d8dfe1e0f0190e27e8060de317cba"
+    },
+    {
+      "path": "tests/fixtures/test-only/F01-negative.ttl",
+      "sha256": "d78b7c5bd48b4c8ccc49a5d39900b3552c9867d72c0081ca7140226fea284deb"
+    },
+    {
+      "path": "tests/fixtures/test-only/F01-positive.ttl",
+      "sha256": "3fb9c2d5393a9a6fe4536b779d3c63a604c231ffb7969ab51136902f294d9b6a"
+    },
+    {
+      "path": "tests/fixtures/test-only/F02-negative.ttl",
+      "sha256": "74f47c886b4658ecb00d54dadcfe76fd4680715b24331be33125c5ed8bbbf61e"
+    },
+    {
+      "path": "tests/fixtures/test-only/F02-positive.ttl",
+      "sha256": "d784aeb431725861ca5273215552a14e177554921fe39cef837a999aff796a4e"
+    },
+    {
+      "path": "tests/fixtures/test-only/F03-negative.ttl",
+      "sha256": "27e7ec97457891c041234161f5a4a30fd968e2de570ee61a08cef5f9ab39d096"
+    },
+    {
+      "path": "tests/fixtures/test-only/F03-positive.ttl",
+      "sha256": "805819dc856d3fb2cc83bec03ec2c0f2a651ceda9b87439fc6e8cb9dfd184e8f"
+    },
+    {
+      "path": "tests/fixtures/test-only/F04-negative.ttl",
+      "sha256": "13a1c9bf27c4fa8fbf28fff51098ac4df329afc2e134eabfe98f77e50cbd1f6c"
+    },
+    {
+      "path": "tests/fixtures/test-only/F04-positive.ttl",
+      "sha256": "da9787aa77db141306fa1de00b55deec708e3c8eac8366967439c99ced08b52b"
+    },
+    {
+      "path": "tests/fixtures/test-only/F05-negative.ttl",
+      "sha256": "2bda4a37b33fc9cddb51eb7dc35acf135bc88622997703c9c9972e5208589a21"
+    },
+    {
+      "path": "tests/fixtures/test-only/F05-positive.ttl",
+      "sha256": "eb14335988344017065e2f6cf08fa978266247053fbb2a88a383fd369814cd5d"
+    },
+    {
+      "path": "tests/fixtures/test-only/F06-negative.ttl",
+      "sha256": "74ab3e82e5f9bb377383be746e29b7bc57be4ddf983b03e195a62f3f62d14ce3"
+    },
+    {
+      "path": "tests/fixtures/test-only/F06-positive.ttl",
+      "sha256": "afce7c6833a35d52684f264e540bb5cbd10e058ddb2095ed272fd2aa6dae4b29"
+    },
+    {
+      "path": "tests/fixtures/test-only/F07-negative.ttl",
+      "sha256": "964cd21cd54f714ab4f45dddfd68f73c368ebe38c2c86b7241e9d05a393b90fa"
+    },
+    {
+      "path": "tests/fixtures/test-only/F07-positive.ttl",
+      "sha256": "559fab99acc2adf98fb045dc12b7fb16acdc2bb241658ac858093bba15f744a8"
+    },
+    {
+      "path": "tests/fixtures/test-only/F08-negative.ttl",
+      "sha256": "a9c429fbb86b001f723c0b2ec0a4450b1ffd43cba82660ab3c744c17f282435a"
+    },
+    {
+      "path": "tests/fixtures/test-only/F08-positive.ttl",
+      "sha256": "13f3f5436bf33d1fd0f847fc536c6a9d25c67816b2b9e470327af09ee226dde7"
+    },
+    {
+      "path": "vocab/banking-terms.ttl",
+      "sha256": "50d44785ecba349e0f92eee7b0f8e87da18bf7ea0ba2fa2a983d6f6ff04b9b6b"
+    },
+    {
+      "path": "abox/test-only/mock-instances-v1.trig",
+      "sha256": "a466a4167829a7f1a12b4be161e2fa1ec82854acbafa237ccc6ec723411d5664"
+    }
+  ],
+  "sourceStatus": {
+    "ontologyVersion": "0.1.0",
+    "businessReview": "pending",
+    "rightsStatus": "public_copyright_permission_not_verified",
+    "classification": "TECHNICAL_CANDIDATE",
+    "scope": "banking-general-with-boc-instances-only",
+    "sourcePath": "E:\\屹通\\knowledge\\中国银行\\本体",
+    "derivedViewDoesNotApproveSource": true,
+    "syntheticInstances": {
+      "graph": "urn:china-banking:graph:test-only:mock-v1",
+      "path": "abox/test-only/mock-instances-v1.trig",
+      "classification": "TEST_ONLY_SYNTHETIC_TECHNICAL_COVERAGE",
+      "note": "Synthetic instances only make the instance-level SHACL shapes executable; they are not BOC facts and approve nothing"
+    }
+  },
+  "derivedFrom": {
+    "version": "1.0.0",
+    "bundleSha256": "a561256f95df390ba0f25ac4a2e8b9e1a7708fa6eaefe532c649e44751855cec",
+    "addedFiles": [
+      "abox/test-only/mock-instances-v1.trig"
+    ]
+  }
+}

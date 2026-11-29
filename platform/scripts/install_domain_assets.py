@@ -26,6 +26,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = ('banking', 'manufacturing', 'human-resources')
+BANK_ONTOLOGY_VERSION = '1.0.1'
 PACKAGE_ARRAYS = ('objectTypes', 'seedObjects', 'rules', 'skills', 'agents', 'actions', 'workflows', 'pages', 'tests', 'mappings', 'dependencies', 'capabilityBindings')
 PACKAGE_METADATA = ('status', 'digest', 'validation', 'created_at', 'published_at')
 
@@ -229,9 +230,10 @@ class Installer:
         for key, family, id_key in (('ontologyReferences', 'ontology-bundles', 'bundleId'), ('domainProfileReferences', 'domain-profiles', 'profileId'), ('semanticMappingReferences', 'semantic-mappings', 'mappingId')):
             for reference in out.get(key, []):
                 # The legacy China-bank knowledge space remains an independently
-                # reviewed 1.0.0 dependency; never change it to the new alignment.
-                if reference[id_key] == 'china-banking-ontology' and reference['version'] != '1.0.0':
-                    raise InstallationError('Historical bank ontology must remain pinned to its actual 1.0.0 bundle')
+                # reviewed dependency; never change it to the new alignment. 1.0.1 is 1.0.0 byte for byte plus a TEST_ONLY
+                # synthetic instance graph that makes its shapes executable (banking/ontology/README.md).
+                if reference[id_key] == 'china-banking-ontology' and reference['version'] != BANK_ONTOLOGY_VERSION:
+                    raise InstallationError('Historical bank ontology must remain pinned to its actual ' + BANK_ONTOLOGY_VERSION + ' bundle')
                 row = self.client.call('GET', '/api/' + family + '/' + segment(reference[id_key]) + '/versions/' + segment(reference['version']))
                 if row.get('status') != 'RELEASED':
                     raise InstallationError('Fixed dependency is not released')

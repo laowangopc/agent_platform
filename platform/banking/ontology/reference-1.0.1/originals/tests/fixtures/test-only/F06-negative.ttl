@@ -1,0 +1,8 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix ev: <urn:china-banking:evidence:> .
+@prefix tst: <urn:china-banking:test:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 采集时间不能代替事实时间，月精度不得悄悄改成日精度。
+tst:wrongDate a cb:Assertion ; cb:assertedSubject tst:change ; cb:assertedPredicate cb:changeMonth ; cb:assertedObject "2025-09-01" ; cb:sourceDocument tst:source ; cb:sourceLocator "PDF p.90" ; cb:quote "2025年9月起" ; cb:scope "BOC only" ; cb:reviewStatus "pending" ; cb:technicalStatus "candidate" ; cb:temporalStatus "unknown-day" ; cb:rightsStatus "research-reference" ; cb:validFrom "2025-09-01"^^xsd:date ; cb:factualTime "2025-09-01" ; cb:factualTimePrecision "day" ; cb:changeMonth "2025-09-01" ; cb:generatedBy tst:extractor ; cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> .
+tst:source a cb:SourceDocumentVersion ; cb:localPath "fixtures/source.pdf" ; cb:bodySha256 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ; cb:rawPath "fixtures/source.pdf" ; cb:rawSha256 "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" ; cb:sourceUrl "https://example.invalid/source" ; cb:acquiredAt "2025-10-23T00:00:00Z"^^xsd:dateTime ; cb:publicationStatus "published" .

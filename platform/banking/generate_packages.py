@@ -13,6 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VERSION = '1.0.0'
+# The six application packages and their banking ontology reference moved to 1.0.1 on 2026-11-29: the ontology 1.0.1 adds
+# a TEST_ONLY synthetic instance graph so its shapes execute on a fresh deployment. Shared skills, templates and Mock
+# connection definitions are unchanged and keep VERSION (their installed 1.0.0 versions stay valid).
+PACKAGE_VERSION = '1.0.1'
+ONTOLOGY_VERSION = '1.0.1'
 CLASSIFICATION = 'SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY'
 PUBLIC_DATA_MANIFEST = ROOT/'public-data'/'sources.json'
 
@@ -360,8 +365,8 @@ def build_package(identifier, name, description, rules):
     for obj in object_types:
         if obj['id'] in {'BankingCase','EvidenceItem'}:
             ontology['turtle']+=f'<urn:uap:{identifier}:{obj["id"]}> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n'
-    return {'id':identifier,'version':VERSION,'name':name,'description':description+'。合成业务验收包，正式银行模板待提供。',
-            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':VERSION,'digest':'0'*64}],'objectTypes':object_types,'seedObjects':seeds,
+    return {'id':identifier,'version':PACKAGE_VERSION,'name':name,'description':description+'。合成业务验收包，正式银行模板待提供。',
+            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':ONTOLOGY_VERSION,'digest':'0'*64}],'objectTypes':object_types,'seedObjects':seeds,
             'rules':[{'id':rid,'name':title,'expression':('if '+key+' = null or creditLimit = null then null else '+key+' <= creditLimit') if identifier=='bank-credit-exposure' and rid in {'drawn-limit','exposure-limit'} else expr,'inputs':{}} for rid,title,expr,key,*_ in rules],
             'skills':skills,'agents':[{'id':agent_id,'name':name,'instructions':description+'。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。','skillIds':main_skill_ids},*extra_agents],
             **({'draftTemplates':draft_templates} if draft_templates else {}),

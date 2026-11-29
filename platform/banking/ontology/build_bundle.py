@@ -75,9 +75,67 @@ def build(source: Path, destination: Path):
     print(json.dumps({'bundle': str(destination/'bundle.json'), 'lockedFiles': len(files), 'sourceModified': False}, ensure_ascii=False))
 
 
+# Evidence-envelope shapes: every property they require is a projection.metadataTerms term, which the engine keeps
+# out of the DL/ABox projection by design (selected instance facts may not carry them). They therefore never have a
+# target in the instance view; they apply to the evidence graphs, whose release graph is empty until business review.
+EVIDENCE_SHAPES = ('AssertionShape', 'TemporalEvidenceShape', 'SourceDocumentVersionShape', 'ReleasedAssertionShape')
+TEST_ONLY_GRAPH = 'urn:china-banking:graph:test-only:mock-v1'
+
+
+def derive_test_only_abox(previous: Path, destination: Path, abox: Path, version: str):
+    """A new bundle version: the previous version's files byte for byte, plus one TEST_ONLY synthetic instance graph
+    selected as the ABox, so every instance-level shape is executed. The previous version is never modified."""
+    previous, destination = previous.resolve(strict=True), destination.absolute()
+    if destination.exists():
+        raise ValueError('Output must be a new directory; prior versions are immutable')
+    bundle = json.loads((previous / 'bundle.json').read_text(encoding='utf-8'))
+    definition = bundle['definition']
+    data = abox.read_bytes()
+    relative = 'abox/test-only/' + abox.name
+    if any(f['path'] == relative for f in definition['files']):
+        raise ValueError('The previous version already contains ' + relative)
+    definition['files'].append({'path': relative, 'sha256': hashlib.sha256(data).hexdigest(), 'content': data.decode('utf-8', errors='strict')})
+    definition['projection']['abox'] = {'version': '1', 'graphs': [TEST_ONLY_GRAPH], 'includeDefaultGraph': False}
+    reason = ('Evidence-envelope shape: its required properties are projection.metadataTerms, kept out of the DL/ABox '
+              'projection by design; it applies to evidence graphs, whose release graph stays empty until business review')
+    definition['validationPlan'] = {'version': '1', 'defaultView': 'derived', 'shapes': [
+        {'shapeIri': 'urn:china-banking:core:' + name, 'allowEmpty': True, 'scopeReason': reason} for name in EVIDENCE_SHAPES]}
+    definition['source'] = {**definition['source'], 'syntheticInstances': {
+        'graph': TEST_ONLY_GRAPH, 'path': relative, 'classification': 'TEST_ONLY_SYNTHETIC_TECHNICAL_COVERAGE',
+        'note': 'Synthetic instances only make the instance-level SHACL shapes executable; they are not BOC facts and approve nothing'}}
+    bundle['version'] = version
+    destination.mkdir(parents=True)
+    originals = destination / 'originals'
+    shutil.copytree(previous / 'originals', originals)
+    target = originals / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    for f in definition['files']:
+        assert hashlib.sha256((originals / f['path']).read_bytes()).hexdigest() == f['sha256'], f['path']
+    (destination / 'bundle.json').write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    manifest = json.loads((previous / 'source-manifest.json').read_text(encoding='utf-8'))
+    manifest['files'] = [{k: v for k, v in f.items() if k != 'content'} for f in definition['files']]
+    manifest['sourceStatus'] = definition['source']
+    manifest['derivedFrom'] = {'version': json.loads((previous / 'bundle.json').read_text(encoding='utf-8'))['version'],
+                               'bundleSha256': hashlib.sha256((previous / 'bundle.json').read_bytes()).hexdigest(), 'addedFiles': [relative]}
+    (destination / 'source-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'bundle': str(destination / 'bundle.json'), 'version': version, 'lockedFiles': len(definition['files']),
+                      'previousModified': False}, ensure_ascii=False))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--source', type=Path, help='Original ontology root (build the first version)')
+    parser.add_argument('--derive-from', type=Path, help='Previous bundle directory (derive a new version with a TEST_ONLY ABox)')
+    parser.add_argument('--abox', type=Path, help='With --derive-from: the TEST_ONLY TriG file to add and select')
+    parser.add_argument('--version', help='With --derive-from: the new bundle version')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    build(args.source, args.output)
+    if args.derive_from:
+        if not args.abox or not args.version:
+            parser.error('--derive-from needs --abox and --version')
+        derive_test_only_abox(args.derive_from, args.output, args.abox, args.version)
+    elif args.source:
+        build(args.source, args.output)
+    else:
+        parser.error('give --source or --derive-from')

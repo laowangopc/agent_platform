@@ -113,14 +113,21 @@ def test_ontology_file_order_normalization_preserves_existing_review():
 def test_connection_revisions_are_queried_without_repointing_connections():
     api = FakeAPI()
     api.records['/api/connections'] = [{'id': 'existing-mock', 'revision': 7, 'config': {'sourceMode': 'mock', 'effect': 'read'}}]
-    api.records['/api/ontology-bundles/china-banking-ontology/versions/1.0.0'] = {'status': 'RELEASED', 'digest': 'd' * 64}
-    package = {'ontologyReferences': [{'bundleId': 'china-banking-ontology', 'version': '1.0.0', 'digest': '0' * 64}], 'capabilityBindings': [{'id': 'lookup', 'connectionId': 'existing-mock', 'connectionRevision': 1, 'effect': 'read'}], 'mappings': [{'connectionId': 'existing-mock', 'connectionRevision': 1}]}
+    api.records['/api/ontology-bundles/china-banking-ontology/versions/1.0.1'] = {'status': 'RELEASED', 'digest': 'd' * 64}
+    package = {'ontologyReferences': [{'bundleId': 'china-banking-ontology', 'version': '1.0.1', 'digest': '0' * 64}], 'capabilityBindings': [{'id': 'lookup', 'connectionId': 'existing-mock', 'connectionRevision': 1, 'effect': 'read'}], 'mappings': [{'connectionId': 'existing-mock', 'connectionRevision': 1}]}
     result = installer.Installer(api).resolve_references(package)
     assert result['ontologyReferences'][0]['digest'] == 'd' * 64
     assert result['capabilityBindings'][0]['connectionRevision'] == 7
     assert result['mappings'][0]['connectionRevision'] == 7
     assert package['capabilityBindings'][0]['connectionRevision'] == 1
     assert all(method == 'GET' for method, _, _ in api.calls)
+
+
+def test_bank_ontology_stays_pinned_to_its_reviewed_version():
+    for version in ('1.0.0', '1.1.0'):
+        package = {'ontologyReferences': [{'bundleId': 'china-banking-ontology', 'version': version, 'digest': '0' * 64}]}
+        with pytest.raises(installer.InstallationError, match='pinned'):
+            installer.Installer(FakeAPI()).resolve_references(package)
 
 
 @pytest.mark.parametrize('config', [{'sourceMode': 'live', 'effect': 'read'}, {'sourceMode': 'unknown'}, {'sourceMode': 'mock', 'effect': 'write'}, {'sourceMode': 'mock', 'enabled': False}])

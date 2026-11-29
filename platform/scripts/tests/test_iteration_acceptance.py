@@ -149,7 +149,7 @@ def test_bootstrap_file_is_management_only_and_not_a_test_identity(tmp_path):
 
 def test_expectations_are_independent_of_seed_execution_tests_and_cover_eight_apps(tmp_path):
     path = tmp_path / 'expectations.json'
-    value = {'classification': 'SYNTHETIC_MOCK_SYNC_EXPECTATIONS', 'applications': {app: {'version': '1.1.0', 'inputs': {}, 'expectedDecisions': {'ready': 'unknown'}} for app in acceptance.APP_IDS}}
+    value = {'classification': 'SYNTHETIC_MOCK_SYNC_EXPECTATIONS', 'applications': {app: {'version': acceptance.DOMAIN_VERSION, 'inputs': {}, 'expectedDecisions': {'ready': 'unknown'}} for app in acceptance.APP_IDS}}
     path.write_text(json.dumps(value), encoding='utf-8')
     rows, digest = acceptance.expectations(path)
     assert set(rows) == acceptance.APP_IDS and len(digest) == 64

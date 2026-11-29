@@ -1,0 +1,22 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:PaymentInstruction a owl:Class ; rdfs:label "支付指令"@zh, "PaymentInstruction"@en ; rdfs:comment "执行支付的指令，不等于已清算或已结算。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:PaymentExecution a owl:Class ; rdfs:label "支付执行"@zh, "PaymentExecution"@en ; rdfs:comment "支付指令的执行记录，与清算、结算分别表达。"@zh ; rdfs:subClassOf cb:Execution .
+
+cb:ClearingProcess a owl:Class ; rdfs:label "清算流程"@zh, "ClearingProcess"@en ; rdfs:comment "交换交易信息及计算债权债务等清算流程的描述。"@zh ; rdfs:subClassOf cb:ProcessTemplate .
+
+cb:SettlementEvent a owl:Class ; rdfs:label "结算事件"@zh, "SettlementEvent"@en ; rdfs:comment "有独立证据的资金或资产结算事件。"@zh ; rdfs:subClassOf cb:BusinessEvent .
+
+cb:TradeDocument a owl:Class ; rdfs:label "贸易单据"@zh, "TradeDocument"@en ; rdfs:comment "贸易上下文的单据；存在不证明交易真实或已获审批。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:LetterOfCredit a owl:Class ; rdfs:label "信用证安排"@zh, "LetterOfCredit"@en ; rdfs:comment "有独立约定和条件的信用证安排，不自动是贷款合同。"@zh ; rdfs:subClassOf cb:Agreement .
+
+cb:BankGuarantee a owl:Class ; rdfs:label "银行保函"@zh, "BankGuarantee"@en ; rdfs:comment "银行按保函约定承担义务的安排，与保证合同和借款合同区分。"@zh ; rdfs:subClassOf cb:Agreement .

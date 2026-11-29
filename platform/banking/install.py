@@ -15,6 +15,8 @@ from urllib.parse import quote, urlsplit
 import httpx
 
 ROOT = Path(__file__).resolve().parent
+# The ontology version the application packages reference (see generate_packages.ONTOLOGY_VERSION).
+ONTOLOGY_VERSION = '1.0.1'
 
 
 class InstallationError(RuntimeError):
@@ -46,7 +48,7 @@ def load(name):
 
 
 def ontology(client, review_token, core_url):
-    bundle = load('ontology/reference-1.0.0/bundle.json')
+    bundle = load('ontology/reference-'+ONTOLOGY_VERSION+'/bundle.json')
     route = '/api/ontology-bundles/'+quote(bundle['id'], safe='')+'/versions/'+bundle['version']
     current = client.call('GET', route, missing=True)
     if current is None:
@@ -100,7 +102,7 @@ def apps(client, args):
     settings = client.call('GET','/api/environment-binding')
     if settings.get('releaseMode') == 'strict' and args.environment != settings['environmentId']:
         raise InstallationError('Requested deployment environment differs from this server')
-    bundle = client.call('GET','/api/ontology-bundles/china-banking-ontology/versions/1.0.0')
+    bundle = client.call('GET','/api/ontology-bundles/china-banking-ontology/versions/'+ONTOLOGY_VERSION)
     if bundle['status'] != 'RELEASED':
         raise InstallationError('Banking ontology must be RELEASED by an actual separate reviewer before apps can reference it')
     revisions = connections(client, args)

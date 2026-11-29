@@ -1,0 +1,1 @@
+SELECT DISTINCT ?offering ?category ?categoryLabel WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { ?offering <urn:china-banking:core:eligibleSubjectCategory> ?category . OPTIONAL { ?category <http://www.w3.org/2000/01/rdf-schema#label> ?categoryLabel . } FILTER(STRSTARTS(STR(?offering), "urn:china-banking:boc:")) } }

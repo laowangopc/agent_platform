@@ -100,9 +100,13 @@ def test_main_needs_the_token_and_writes_the_report(tmp_path, engine, monkeypatc
 
 def test_every_checked_in_package_with_golden_cases_is_listed():
     platform = er.PLATFORM
+    current = json.loads((platform / 'domains/manifest.json').read_text(encoding='utf-8'))['version']
     found = set()
     for directory in er.SEARCHED:
         for path in (platform / directory).rglob('*.json'):
+            parts = path.relative_to(platform).parts
+            if parts[0] == 'domains' and (len(parts) < 3 or parts[2] != current):
+                continue  # earlier domain versions are kept for reference and rollback, not regressed
             try:
                 data = json.loads(path.read_text(encoding='utf-8'))
             except ValueError:

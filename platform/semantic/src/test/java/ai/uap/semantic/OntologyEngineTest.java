@@ -34,6 +34,19 @@ class OntologyEngineTest {
   String ttl="@prefix owl:<http://www.w3.org/2002/07/owl#>. @prefix :<urn:t:>. :A a owl:Class. :B a owl:Class; owl:disjointWith :A. :Impossible a owl:Class; owl:intersectionOf (:A :B).";
   var result=OntologyEngine.reason(Map.of("turtle",ttl,"classIri","urn:t:Impossible"),false);assertEquals("COMPLETE",result.get("computeStatus"));assertEquals(false,result.get("satisfiable"));assertFalse(OntologyEngine.maps(OntologyEngine.reason(Map.of("turtle",ttl),true).get("classes")).isEmpty());
  }
+ @Test void bankingOntologyWithTestOnlySyntheticInstancesExecutesEveryInstanceShape()throws Exception{
+  // 1.0.1 = 1.0.0 plus one TEST_ONLY synthetic instance graph selected as the ABox. Instance-level shapes must have
+  // targets and conform; only the four evidence-envelope shapes (metadata terms, never instance facts) may be empty.
+  var path=Path.of("../banking/ontology/reference-1.0.1/bundle.json");var bundle=Json.MAPPER.readValue(Files.readString(path),Map.class);
+  var validation=OntologyEngine.map(OntologyEngine.compile(Map.of("definition",bundle.get("definition"))).get("validation"));
+  assertEquals(true,validation.get("valid"),Json.MAPPER.writeValueAsString(validation.get("shacl")));
+  var evidence=Set.of("AssertionShape","TemporalEvidenceShape","SourceDocumentVersionShape","ReleasedAssertionShape");int covered=0;
+  for(var shape:OntologyEngine.maps(OntologyEngine.map(validation.get("shacl")).get("targetCoverage"))){
+   String name=shape.get("shapeIri").toString().substring("urn:china-banking:core:".length());assertEquals("COMPLETE",shape.get("coverageStatus"),name);assertEquals(true,shape.get("conforms"),name);
+   if(evidence.contains(name))assertEquals("not_applicable",shape.get("applicability"),name);else{assertTrue(((Number)shape.get("actualCount")).intValue()>0,name);covered++;}
+  }
+  assertEquals(13,covered);assertEquals(18,OntologyEngine.maps(validation.get("queries")).size());assertTrue(OntologyEngine.maps(validation.get("queries")).stream().allMatch(q->Boolean.TRUE.equals(q.get("passed"))));
+ }
  @Test void originalBankingInputsKeepExecutedQueriesButDoNotPassUnconfirmedEmptyTargets()throws Exception{
   var path=Path.of("../banking/ontology/reference-1.0.0/bundle.json");assertTrue(Files.isRegularFile(path));var bundle=Json.MAPPER.readValue(Files.readString(path),Map.class);var compiled=OntologyEngine.compile(Map.of("definition",bundle.get("definition")));var validation=OntologyEngine.map(compiled.get("validation"));assertEquals(false,validation.get("valid"),Json.MAPPER.writeValueAsString(validation));var quality=OntologyEngine.map(validation.get("shacl"));assertEquals(true,quality.get("conforms"));assertEquals(false,quality.get("coverageComplete"));assertTrue(OntologyEngine.maps(quality.get("targetCoverage")).stream().anyMatch(s->s.get("coverageStatus").equals("TARGET_COVERAGE_UNCONFIRMED")));assertEquals(5,quality.get("sparqlConstraintCount"));assertEquals(18,OntologyEngine.maps(validation.get("queries")).size());assertTrue(OntologyEngine.maps(validation.get("queries")).stream().allMatch(q->Boolean.TRUE.equals(q.get("passed"))));
   Dataset ds=OntologyEngine.dataset(compiled.get("datasetTrig").toString());assertEquals(0,ds.getNamedModel("urn:china-banking:graph:release:boc:v0.1").size());

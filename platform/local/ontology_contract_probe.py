@@ -120,7 +120,7 @@ def main(argv=None):
     save(output / 'summary.json', report)
     try:
         for name, path in [('original', SOURCE / 'banking/ontology/reference-1.0.0/bundle.json'),
-                           ('alignment', SOURCE / 'domains/banking/1.1.0/ontology-bundle.json')]:
+                           ('alignment', SOURCE / 'domains/banking' / json.loads((SOURCE / 'domains/manifest.json').read_text(encoding='utf-8'))['version'] / 'ontology-bundle.json')]:
             bundle = json.loads(path.read_text(encoding='utf-8'))
             compiled = client.post('/ontology/compile', {'definition': bundle['definition']})
             save(output / (name + '-compiled.json'), compiled)

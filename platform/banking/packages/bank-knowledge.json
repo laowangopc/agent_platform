@@ -1,6 +1,6 @@
 {
   "id": "bank-knowledge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "银行知识助手",
   "description": "概念、来源、审阅状态、时间与知识缺口；不把候选提升为制度。合成业务验收包，正式银行模板待提供。",
   "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
@@ -15,7 +15,7 @@
   "ontologyReferences": [
     {
       "bundleId": "china-banking-ontology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "digest": "0000000000000000000000000000000000000000000000000000000000000000"
     }
   ],

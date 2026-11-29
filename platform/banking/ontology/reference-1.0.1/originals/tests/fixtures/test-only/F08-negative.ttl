@@ -1,0 +1,6 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 缺少来源与定位的Assertion应被SHACL质量检查拦下；校验失败不是业务否决。
+tst:unsupportedClaim a cb:Assertion ; cb:assertedSubject tst:person ; cb:assertedPredicate cb:hasCustomerRole ; cb:assertedObject tst:CustomerRole .
+tst:person a cb:Person .

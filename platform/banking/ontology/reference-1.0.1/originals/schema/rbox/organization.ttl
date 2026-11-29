@@ -1,0 +1,42 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:directUnitOf a owl:ObjectProperty ; rdfs:label "直接结构隶属于"@zh ; rdfs:comment "同一scope和asOf的直接组织隶属，不声明传递。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:Organization .
+
+cb:hasDirectUnit a owl:ObjectProperty ; rdfs:label "具有直接组织单元"@zh ; rdfs:comment "directUnitOf逆关系，不推权限或法律控制。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:Organization .
+
+cb:structuralPartOf a owl:ObjectProperty ; rdfs:label "结构隶属于"@zh ; rdfs:comment "仅对语义一致的选定时间结构快照传递；不含汇报、控制或条线。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:Organization .
+
+cb:reportsTo a owl:ObjectProperty ; rdfs:label "汇报于"@zh ; rdfs:comment "来源核验的汇报关系，不传递。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:Organization .
+
+cb:controlledBy a owl:ObjectProperty ; rdfs:label "受控制于"@zh ; rdfs:comment "来源支持的法律控制关系，不等于分支隶属。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:Organization .
+
+cb:belongsToLine a owl:ObjectProperty ; rdfs:label "归属业务条线"@zh ; rdfs:comment "业务条线维度，可多对多。"@zh ; rdfs:domain cb:Organization ; rdfs:range cb:BusinessLine .
+
+cb:performsFunction a owl:ObjectProperty ; rdfs:label "承担职能"@zh ; rdfs:comment "组织或岗位承担职能，不等同部门。"@zh ; rdfs:range cb:BusinessFunction .
+
+cb:supportsCapability a owl:ObjectProperty ; rdfs:label "支撑能力"@zh ; rdfs:comment "组织或服务支撑能力，不反推同名部门。"@zh ; rdfs:range cb:Capability .
+
+cb:governanceBody a owl:ObjectProperty ; rdfs:label "关联治理机构"@zh ; rdfs:comment "组织或治理安排关联治理机构，时间保存在声明。"@zh ; rdfs:range cb:GovernanceBody .
+
+cb:ceasesBodyType a owl:ObjectProperty ; rdfs:label "不再设置类型"@zh ; rdfs:comment "指定scope和时间的类型元描述，不否定类型全局存在。"@zh ; rdfs:domain cb:GovernanceChange .
+
+cb:dutiesExercisedBy a owl:ObjectProperty ; rdfs:label "相关职权由其行使"@zh ; rdfs:comment "指定治理变化中的职权承接，不外推全部职权或全行业。"@zh ; rdfs:domain cb:GovernanceChange ; rdfs:range cb:GovernanceBody .
+
+cb:changeMonth a owl:DatatypeProperty ; rdfs:label "变化月份"@zh ; rdfs:comment "只给月份时保留YYYY-MM字符串与month精度，不补为当月第一天；格式由SHACL检查。"@zh ; rdfs:domain cb:GovernanceChange ; rdfs:range xsd:string .
+
+cb:relationSubject a owl:ObjectProperty ; rdfs:label "组织关系起点"@zh ; rdfs:comment "带上下文组织关系的起点。"@zh ; rdfs:domain cb:OrganizationRelationAssignment ; rdfs:range cb:Organization .
+
+cb:relationObject a owl:ObjectProperty ; rdfs:label "组织关系终点"@zh ; rdfs:comment "带上下文组织关系的终点。"@zh ; rdfs:domain cb:OrganizationRelationAssignment ; rdfs:range cb:Organization .
+
+cb:relationType a owl:ObjectProperty ; rdfs:label "组织关系类型"@zh ; rdfs:comment "引用明确关系IRI，不将所有类型一起传递。"@zh ; rdfs:domain cb:OrganizationRelationAssignment .
+
+cb:directUnitOf rdfs:subPropertyOf cb:structuralPartOf .
+cb:hasDirectUnit owl:inverseOf cb:directUnitOf .
+cb:structuralPartOf a owl:TransitiveProperty .

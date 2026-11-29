@@ -1,0 +1,1367 @@
+{
+  "id": "bank-credit-exposure",
+  "version": "1.1.1",
+  "name": "授信敞口分析",
+  "description": "按主体、币种及数据时点计算敞口，金额来源为快照。合成业务验收包，正式银行模板待提供。",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings"
+  },
+  "ontology": {
+    "turtle": "@prefix ex: <urn:uap:bank-credit-exposure:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCase a owl:Class .\nex:caseTitle a owl:DatatypeProperty .\nex:caseStatus a owl:DatatypeProperty .\nex:targetCustomerId a owl:DatatypeProperty .\nex:selectedProductId a owl:DatatypeProperty .\nex:evaluationDate a owl:DatatypeProperty .\nex:requestedTermMonths a owl:DatatypeProperty .\nex:subjectLinked a owl:DatatypeProperty .\nex:currencyConsistent a owl:DatatypeProperty .\nex:timeConsistent a owl:DatatypeProperty .\nex:sourceComplete a owl:DatatypeProperty .\nex:drawnAmount a owl:DatatypeProperty .\nex:guaranteeAmount a owl:DatatypeProperty .\nex:totalExposure a owl:DatatypeProperty .\nex:noDoubleCounting a owl:DatatypeProperty .\nex:creditLimit a owl:DatatypeProperty .\n<urn:china-banking:core:Party> a owl:Class .\nex:customerId a owl:DatatypeProperty .\nex:customerName a owl:DatatypeProperty .\nex:sourceVersion a owl:DatatypeProperty .\nex:sourceAsOf a owl:DatatypeProperty .\nex:customerActive a owl:DatatypeProperty .\nex:riskTolerance a owl:DatatypeProperty .\nex:professionalInvestor a owl:DatatypeProperty .\nex:assessmentValidUntil a owl:DatatypeProperty .\nex:maximumTermMonths a owl:DatatypeProperty .\nex:EvidenceItem a owl:Class .\nex:kind a owl:DatatypeProperty .\nex:digest a owl:DatatypeProperty .\nex:validUntil a owl:DatatypeProperty .\nex:evidenceStatus a owl:DatatypeProperty .\nex:subjectObjectId a owl:DatatypeProperty .\nex:period a owl:DatatypeProperty .\nex:assets a owl:DatatypeProperty .\nex:liabilities a owl:DatatypeProperty .\nex:equity a owl:DatatypeProperty .\nex:relatedSubjectId a owl:DatatypeProperty .\n<urn:china-banking:core:LoanExposure> a owl:Class .\nex:sourceFacilityId a owl:DatatypeProperty .\nex:currency a owl:DatatypeProperty .\nex:asOf a owl:DatatypeProperty .\n<urn:uap:bank-credit-exposure:BankingCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n<urn:uap:bank-credit-exposure:EvidenceItem> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n",
+    "shapes": "@prefix ex: <urn:uap:bank-credit-exposure:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:BankingCaseShape a sh:NodeShape ; sh:targetClass ex:BankingCase ; sh:property [ sh:path ex:caseTitle ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:caseStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:targetCustomerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:selectedProductId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evaluationDate ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:requestedTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:subjectLinked ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:currencyConsistent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:timeConsistent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceComplete ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:drawnAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:guaranteeAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:totalExposure ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:noDoubleCounting ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:creditLimit ; sh:datatype xsd:decimal ; sh:maxCount 1 ] .\nex:CustomerShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:Party> ; sh:property [ sh:path ex:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceVersion ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path ex:sourceAsOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:riskTolerance ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:professionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assessmentValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:maximumTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] .\nex:EvidenceItemShape a sh:NodeShape ; sh:targetClass ex:EvidenceItem ; sh:property [ sh:path ex:kind ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:digest ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:validUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:evidenceStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:subjectObjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:period ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:assets ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:liabilities ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:equity ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:relatedSubjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] .\nex:ExposureItemShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:LoanExposure> ; sh:property [ sh:path ex:sourceFacilityId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:currency ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:asOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path ex:drawnAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:guaranteeAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path ex:creditLimit ; sh:datatype xsd:decimal ; sh:maxCount 1 ] .\n"
+  },
+  "ontologyReferences": [],
+  "objectTypes": [
+    {
+      "id": "BankingCase",
+      "name": "业务事项",
+      "fields": [
+        {
+          "name": "caseTitle",
+          "label": "caseTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caseStatus",
+          "label": "caseStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetCustomerId",
+          "label": "targetCustomerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectedProductId",
+          "label": "selectedProductId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evaluationDate",
+          "label": "evaluationDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requestedTermMonths",
+          "label": "requestedTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "subjectLinked",
+          "label": "subjectLinked",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "currencyConsistent",
+          "label": "currencyConsistent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "timeConsistent",
+          "label": "timeConsistent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "sourceComplete",
+          "label": "sourceComplete",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "drawnAmount",
+          "label": "drawnAmount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "guaranteeAmount",
+          "label": "guaranteeAmount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "totalExposure",
+          "label": "totalExposure",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "noDoubleCounting",
+          "label": "noDoubleCounting",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "creditLimit",
+          "label": "creditLimit",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Customer",
+      "name": "客户来源记录",
+      "fields": [
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerName",
+          "label": "customerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceVersion",
+          "label": "sourceVersion",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceAsOf",
+          "label": "sourceAsOf",
+          "type": "string",
+          "required": false,
+          "propertyIri": "urn:china-banking:core:sourceAsOf"
+        },
+        {
+          "name": "customerActive",
+          "label": "customerActive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskTolerance",
+          "label": "riskTolerance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "professionalInvestor",
+          "label": "professionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "assessmentValidUntil",
+          "label": "assessmentValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maximumTermMonths",
+          "label": "maximumTermMonths",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "classIri": "urn:china-banking:core:Party"
+    },
+    {
+      "id": "EvidenceItem",
+      "name": "材料证据",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "digest",
+          "label": "digest",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validUntil",
+          "label": "validUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceStatus",
+          "label": "evidenceStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subjectObjectId",
+          "label": "subjectObjectId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "period",
+          "label": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "assets",
+          "label": "assets",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "liabilities",
+          "label": "liabilities",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "equity",
+          "label": "equity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "relatedSubjectId",
+          "label": "relatedSubjectId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "ExposureItem",
+      "name": "用信与担保敞口",
+      "classIri": "urn:china-banking:core:LoanExposure",
+      "fields": [
+        {
+          "name": "sourceFacilityId",
+          "label": "sourceFacilityId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "label": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "asOf",
+          "label": "asOf",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "drawnAmount",
+          "label": "drawnAmount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "guaranteeAmount",
+          "label": "guaranteeAmount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "creditLimit",
+          "label": "creditLimit",
+          "type": "number",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "BankingCase",
+      "id": "synthetic-case-001",
+      "values": {
+        "caseTitle": "授信敞口分析合成事项",
+        "caseStatus": "DRAFT",
+        "targetCustomerId": "synthetic-enterprise-001",
+        "selectedProductId": "synthetic-product-001",
+        "evaluationDate": "2026-10-24",
+        "requestedTermMonths": 12,
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-change-request",
+      "values": {
+        "kind": "change-request",
+        "digest": "6a24f4861184fb7b3ce974754d8de774ce0738e4691c9926674fa2250524d019",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-work-item-proof",
+      "values": {
+        "kind": "work-item-proof",
+        "digest": "ba5af2cf11f58c1342ae36ee86c8d9a1f378da63b36834ff87b03025bdb834fb",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "subject-linked",
+      "name": "客户及担保关联主体明确",
+      "expression": "if subjectLinked = null then null else subjectLinked = true",
+      "inputs": {}
+    },
+    {
+      "id": "currency-consistent",
+      "name": "币种相同或有已审汇率",
+      "expression": "if currencyConsistent = null then null else currencyConsistent = true",
+      "inputs": {}
+    },
+    {
+      "id": "time-consistent",
+      "name": "数据时点可比",
+      "expression": "if timeConsistent = null then null else timeConsistent = true",
+      "inputs": {}
+    },
+    {
+      "id": "source-complete",
+      "name": "额度及用信数据完整",
+      "expression": "if sourceComplete = null then null else sourceComplete = true",
+      "inputs": {}
+    },
+    {
+      "id": "drawn-limit",
+      "name": "用信不超过样例额度",
+      "expression": "if drawnAmount = null or creditLimit = null then null else drawnAmount <= creditLimit",
+      "inputs": {}
+    },
+    {
+      "id": "guarantee-positive",
+      "name": "担保暴露非负",
+      "expression": "if guaranteeAmount = null then null else guaranteeAmount >= 0",
+      "inputs": {}
+    },
+    {
+      "id": "exposure-limit",
+      "name": "敞口不超过样例限额",
+      "expression": "if totalExposure = null or creditLimit = null then null else totalExposure <= creditLimit",
+      "inputs": {}
+    },
+    {
+      "id": "no-double-count",
+      "name": "交叉担保未重复计数",
+      "expression": "if noDoubleCounting = null then null else noDoubleCounting = true",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "business-completeness",
+      "name": "业务信息完整性与规则核验",
+      "version": "1.1.1",
+      "instructions": "按固定快照读取确定性决策，缺失项保持信息不足；不产生银行业务批准。",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subjectLinked",
+          "currencyConsistent",
+          "timeConsistent",
+          "sourceComplete",
+          "noDoubleCounting",
+          "drawnAmount",
+          "guaranteeAmount",
+          "creditLimit",
+          "totalExposure"
+        ],
+        "properties": {
+          "subjectLinked": {},
+          "currencyConsistent": {},
+          "timeConsistent": {},
+          "sourceComplete": {},
+          "noDoubleCounting": {},
+          "drawnAmount": {},
+          "guaranteeAmount": {},
+          "creditLimit": {},
+          "totalExposure": {}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "validate-input-completeness"
+      ],
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "fields",
+        "steps": [
+          {
+            "id": "read",
+            "type": "tool",
+            "toolId": "decision.results",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "fields",
+            "type": "bind",
+            "values": {
+              "subjectLinked": {
+                "$path": "input.subjectLinked"
+              },
+              "currencyConsistent": {
+                "$path": "input.currencyConsistent"
+              },
+              "timeConsistent": {
+                "$path": "input.timeConsistent"
+              },
+              "sourceComplete": {
+                "$path": "input.sourceComplete"
+              },
+              "noDoubleCounting": {
+                "$path": "input.noDoubleCounting"
+              },
+              "drawnAmount": {
+                "$path": "input.drawnAmount"
+              },
+              "guaranteeAmount": {
+                "$path": "input.guaranteeAmount"
+              },
+              "creditLimit": {
+                "$path": "input.creditLimit"
+              },
+              "totalExposure": {
+                "$path": "input.totalExposure"
+              }
+            },
+            "next": "completeness"
+          },
+          {
+            "id": "completeness",
+            "type": "skill",
+            "skillId": "validate-input-completeness",
+            "inputs": {
+              "record": {
+                "$path": "steps.fields"
+              }
+            },
+            "next": "read"
+          },
+          {
+            "id": "result",
+            "type": "bind",
+            "values": {
+              "completeness": {
+                "$path": "steps.completeness"
+              },
+              "decisions": {
+                "$path": "steps.read.decisions"
+              },
+              "snapshotId": {
+                "$path": "steps.read.snapshotId"
+              },
+              "sourceMode": {
+                "$path": "steps.read.sourceMode"
+              }
+            },
+            "next": "done"
+          },
+          {
+            "id": "done",
+            "type": "return",
+            "value": {
+              "$path": "steps.result"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "bank-credit-exposure-agent",
+      "name": "授信敞口分析",
+      "instructions": "按主体、币种及数据时点计算敞口，金额来源为快照。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。",
+      "skillIds": [
+        "trace-source-evidence",
+        "assess-configured-rules",
+        "prepare-remediation",
+        "read-material-source",
+        "read-customer-network",
+        "read-account-activity",
+        "read-credit-security",
+        "read-kyc-timeline",
+        "validate-input-completeness",
+        "business-completeness"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-customer-record",
+      "name": "受控客户资料变更",
+      "toolId": "bank.customer.update",
+      "effect": "write",
+      "requiresApproval": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "expectedSourceVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object"
+          },
+          "changeRequestId": {
+            "type": "string"
+          },
+          "templateDigest": {
+            "type": "string"
+          },
+          "approvalDigest": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "workflows": [],
+  "pages": [
+    {
+      "id": "cases",
+      "name": "业务事项",
+      "kind": "list",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "customers",
+      "name": "客户记录",
+      "kind": "list",
+      "objectType": "Customer"
+    },
+    {
+      "id": "evidence",
+      "name": "资料证据",
+      "kind": "list",
+      "objectType": "EvidenceItem"
+    },
+    {
+      "id": "report",
+      "name": "结论与依据",
+      "kind": "report",
+      "objectType": "BankingCase"
+    }
+  ],
+  "report": {
+    "title": "授信敞口分析 · 来源与结论",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1100px;margin:32px auto;color:#18324c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d8;padding:8px}.notice{padding:16px;background:#fff1c2}.unknown{color:#886000}.fail{color:#a02020}.pass{color:#176845}</style><body><h1>{{ title }}</h1><p class=\"notice\">来源模式：{{ context.sourceMode | default('unknown') }}。本包为银行业务合成验收模板，不代表任何银行正式制度或真实客户结论；缺少已批准正式模板时不得正式执行。</p><p>{{ result.summary }}</p><p>包：{{ context.packageId }} / {{ context.version }}；快照：{{ context.snapshotId }}；证据摘要：{{ evidenceDigest }}</p><h2>确定性结果</h2><table><tr><th>检查</th><th>状态</th><th>说明</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('') }}</td></tr>{% endfor %}</table><h2>来源与证据</h2><ul>{% for f in result.facts %}<li>{{ f.id }} · {{ f.type }} · {{ f.citationId | default('') }}</li>{% endfor %}</ul><h2>边界及缺项</h2><ul>{% for l in result.limitations %}<li>{{ l }}</li>{% endfor %}</ul><p>报告完成不代表开户、授信批准、交易、合同生效、签署、用印或放款。</p></body></html>"
+  },
+  "inputBindings": [
+    {
+      "name": "subjectLinked",
+      "expression": "if count(objects[type = \"ExposureItem\"]) = 0 or (some item in objects[type = \"ExposureItem\"] satisfies item.values.customerId = null or matches(item.values.customerId, \"^\\\\s*$\")) then null else every item in objects[type = \"ExposureItem\"] satisfies list contains((for item in objects[type = \"Customer\"] return item.values.customerId), item.values.customerId)"
+    },
+    {
+      "name": "currencyConsistent",
+      "expression": "if count(objects[type = \"ExposureItem\"]) = 0 or (some item in objects[type = \"ExposureItem\"] satisfies item.values.currency = null or matches(item.values.currency, \"^\\\\s*$\")) then null else count(distinct values((for item in objects[type = \"ExposureItem\"] return item.values.currency))) = 1"
+    },
+    {
+      "name": "timeConsistent",
+      "expression": "if count(objects[type = \"ExposureItem\"]) = 0 or (some item in objects[type = \"ExposureItem\"] satisfies item.values.asOf = null or matches(item.values.asOf, \"^\\\\s*$\")) then null else count(distinct values((for item in objects[type = \"ExposureItem\"] return item.values.asOf))) = 1"
+    },
+    {
+      "name": "sourceComplete",
+      "expression": "if count(objects[type = \"ExposureItem\"]) = 0 or (some item in objects[type = \"ExposureItem\"] satisfies item.values.drawnAmount = null or item.values.guaranteeAmount = null or item.values.creditLimit = null or item.values.currency = null or matches(item.values.currency, \"^\\\\s*$\") or item.values.asOf = null or matches(item.values.asOf, \"^\\\\s*$\") or item.values.sourceFacilityId = null or matches(item.values.sourceFacilityId, \"^\\\\s*$\") or item.values.customerId = null or matches(item.values.customerId, \"^\\\\s*$\")) then null else true"
+    },
+    {
+      "name": "noDoubleCounting",
+      "expression": "if count(objects[type = \"ExposureItem\"]) = 0 or (some item in objects[type = \"ExposureItem\"] satisfies item.values.sourceFacilityId = null or matches(item.values.sourceFacilityId, \"^\\\\s*$\")) then null else count(distinct values((for item in objects[type = \"ExposureItem\"] return item.values.sourceFacilityId))) = count(objects[type = \"ExposureItem\"])"
+    },
+    {
+      "name": "drawnAmount",
+      "expression": "if subjectLinked = true and currencyConsistent = true and timeConsistent = true and sourceComplete = true and noDoubleCounting = true then sum((for item in objects[type = \"ExposureItem\"] return item.values.drawnAmount)) else null"
+    },
+    {
+      "name": "guaranteeAmount",
+      "expression": "if subjectLinked = true and currencyConsistent = true and timeConsistent = true and sourceComplete = true and noDoubleCounting = true then sum((for item in objects[type = \"ExposureItem\"] return item.values.guaranteeAmount)) else null"
+    },
+    {
+      "name": "creditLimit",
+      "expression": "if subjectLinked = true and currencyConsistent = true and timeConsistent = true and sourceComplete = true and noDoubleCounting = true then sum((for item in objects[type = \"ExposureItem\"] return item.values.creditLimit)) else null"
+    },
+    {
+      "name": "totalExposure",
+      "expression": "if drawnAmount = null or guaranteeAmount = null then null else drawnAmount + guaranteeAmount"
+    }
+  ],
+  "tests": [
+    {
+      "id": "complete-rule-vector",
+      "description": "所有样例规则满足的独立基准向量",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "subject-linked-violation",
+      "description": "客户及担保关联主体明确：violation",
+      "inputs": {
+        "subjectLinked": false,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "fail",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "subject-linked-missing-evidence",
+      "description": "客户及担保关联主体明确：missing-evidence",
+      "inputs": {
+        "subjectLinked": null,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "unknown",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "currency-consistent-violation",
+      "description": "币种相同或有已审汇率：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": false,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "fail",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "currency-consistent-missing-evidence",
+      "description": "币种相同或有已审汇率：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": null,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "unknown",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "time-consistent-violation",
+      "description": "数据时点可比：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": false,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "fail",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "time-consistent-missing-evidence",
+      "description": "数据时点可比：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": null,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "unknown",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "source-complete-violation",
+      "description": "额度及用信数据完整：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": false,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "fail",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "source-complete-missing-evidence",
+      "description": "额度及用信数据完整：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": null,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "unknown",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "drawn-limit-violation",
+      "description": "用信不超过样例额度：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000001,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "fail",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "drawn-limit-missing-evidence",
+      "description": "用信不超过样例额度：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": null,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "unknown",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "guarantee-positive-violation",
+      "description": "担保暴露非负：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": -1,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "fail",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "guarantee-positive-missing-evidence",
+      "description": "担保暴露非负：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": null,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "unknown",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "exposure-limit-violation",
+      "description": "敞口不超过样例限额：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000001,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "fail",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "exposure-limit-missing-evidence",
+      "description": "敞口不超过样例限额：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": null,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "unknown",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-double-count-violation",
+      "description": "交叉担保未重复计数：violation",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": false,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "fail"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-double-count-missing-evidence",
+      "description": "交叉担保未重复计数：missing-evidence",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": null,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-1",
+      "description": "客户及担保关联主体明确违规同时用信不超过样例额度信息不足",
+      "inputs": {
+        "subjectLinked": false,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": null,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "fail",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "unknown",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-2",
+      "description": "币种相同或有已审汇率违规同时担保暴露非负信息不足",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": false,
+        "timeConsistent": true,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": null,
+        "totalExposure": 1000000,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "fail",
+        "time-consistent": "pass",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "unknown",
+        "exposure-limit": "pass",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-3",
+      "description": "数据时点可比违规同时敞口不超过样例限额信息不足",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": false,
+        "sourceComplete": true,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": null,
+        "noDoubleCounting": true,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "fail",
+        "source-complete": "pass",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "unknown",
+        "no-double-count": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-4",
+      "description": "额度及用信数据完整违规同时交叉担保未重复计数信息不足",
+      "inputs": {
+        "subjectLinked": true,
+        "currencyConsistent": true,
+        "timeConsistent": true,
+        "sourceComplete": false,
+        "drawnAmount": 1000000,
+        "guaranteeAmount": 0,
+        "totalExposure": 1000000,
+        "noDoubleCounting": null,
+        "creditLimit": 1000000
+      },
+      "expectedDecisions": {
+        "subject-linked": "pass",
+        "currency-consistent": "pass",
+        "time-consistent": "pass",
+        "source-complete": "fail",
+        "drawn-limit": "pass",
+        "guarantee-positive": "pass",
+        "exposure-limit": "pass",
+        "no-double-count": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    }
+  ],
+  "businessApp": {
+    "name": "授信敞口分析",
+    "description": "按主体、币种及数据时点计算敞口，金额来源为快照；使用已装配的服务域、语义映射与 SOP",
+    "agentId": "bank-credit-exposure-agent",
+    "mode": "deterministic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "samplePrompts": [
+      "分析当前事项，说明来源、缺失材料和适用边界。"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "customers-sync",
+      "connectionId": "bank-customers-mock",
+      "objectType": "Customer",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "customerId": "id",
+        "customerName": "name",
+        "sourceVersion": "sourceVersion",
+        "sourceAsOf": "asOf",
+        "customerActive": "active",
+        "riskTolerance": "riskTolerance",
+        "professionalInvestor": "professionalInvestor",
+        "assessmentValidUntil": "assessmentValidUntil",
+        "maximumTermMonths": "maximumTermMonths"
+      },
+      "connectionRevision": 1
+    },
+    {
+      "id": "documents-sync",
+      "connectionId": "bank-documents-mock",
+      "objectType": "EvidenceItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "kind": "kind",
+        "digest": "digest",
+        "validUntil": "validUntil",
+        "evidenceStatus": "status",
+        "subjectObjectId": "customerId",
+        "period": "period",
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "relatedSubjectId": "relatedSubjectId"
+      },
+      "connectionRevision": 1
+    },
+    {
+      "id": "facilities-sync",
+      "connectionId": "bank-facilities-mock",
+      "objectType": "ExposureItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "sourceFacilityId": "id",
+        "customerId": "customerId",
+        "currency": "currency",
+        "asOf": "asOf",
+        "drawnAmount": "drawnAmount",
+        "guaranteeAmount": "guaranteeAmount",
+        "creditLimit": "limit"
+      },
+      "connectionRevision": 1
+    }
+  ],
+  "dependencies": [],
+  "capabilityBindings": [],
+  "exampleRun": {
+    "agentId": "bank-credit-exposure-agent",
+    "mode": "deterministic",
+    "prompt": "核验合成业务事项，生成带来源和缺口说明的报告。",
+    "inputs": {
+      "subjectLinked": true,
+      "currencyConsistent": true,
+      "timeConsistent": true,
+      "sourceComplete": true,
+      "drawnAmount": 1000000,
+      "guaranteeAmount": 0,
+      "totalExposure": 1000000,
+      "noDoubleCounting": true,
+      "creditLimit": 1000000
+    }
+  },
+  "protocolVersion": "2.0",
+  "packageKind": "application",
+  "domainProfileReferences": [],
+  "semanticMappingReferences": [],
+  "executionTests": [
+    {
+      "id": "seed-snapshot-preserves-unknown",
+      "agentId": "bank-credit-exposure-agent",
+      "mode": "deterministic",
+      "inputs": {},
+      "prompt": "核验固定合成快照，明确缺失信息，不把参考模板当正式批准。",
+      "expectedDecisions": {
+        "subject-linked": "unknown",
+        "currency-consistent": "unknown",
+        "time-consistent": "unknown",
+        "source-complete": "unknown",
+        "drawn-limit": "unknown",
+        "guarantee-positive": "unknown",
+        "exposure-limit": "unknown",
+        "no-double-count": "unknown"
+      },
+      "classification": "SYNTHETIC_SEED_SNAPSHOT_NOT_FULL_BUSINESS_ACCEPTANCE",
+      "assertions": [
+        {
+          "path": "result.skills.8.output.snapshotId",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.sourceMode",
+          "operator": "equals",
+          "expected": "mock"
+        },
+        {
+          "path": "evidence.skillExecution.8.planDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "evidence.toolExecution.0.sourceProvenance.sourceDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.decisions.0.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.1.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.2.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.3.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.4.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.5.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.6.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.7.status",
+          "operator": "equals",
+          "expected": "unknown"
+        }
+      ]
+    }
+  ]
+}

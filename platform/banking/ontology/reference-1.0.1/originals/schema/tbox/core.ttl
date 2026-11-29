@@ -1,0 +1,44 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:Entity a owl:Class ; rdfs:label "实体"@zh, "Entity"@en ; rdfs:comment "可独立描述身份的通用上位对象；存在不代表获准业务操作。"@zh .
+
+cb:Party a owl:Class ; rdfs:label "主体"@zh, "Party"@en ; rdfs:comment "参与业务的自然人或组织；角色由具体Participation表达。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Person a owl:Class ; rdfs:label "自然人"@zh, "Person"@en ; rdfs:comment "自然人主体，不等于客户或借款人角色。"@zh ; rdfs:subClassOf cb:Party .
+
+cb:Organization a owl:Class ; rdfs:label "组织"@zh, "Organization"@en ; rdfs:comment "组织主体；不自动具有独立法人资格。"@zh ; rdfs:subClassOf cb:Party .
+
+cb:RoleType a owl:Class ; rdfs:label "角色类型"@zh, "RoleType"@en ; rdfs:comment "参与上下文中的角色类别；同一主体可在不同上下文有多种角色。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Role a owl:Class ; rdfs:label "业务角色类型"@zh, "Role"@en ; rdfs:comment "角色类型的业务词项，如DistributorRole；不是主体的永久互斥分类。"@zh ; rdfs:subClassOf cb:RoleType .
+
+cb:Participation a owl:Class ; rdfs:label "参与关系"@zh, "Participation"@en ; rdfs:comment "由参与主体、参与上下文和角色类型组成的有身份关系，可另存时间和证据。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Identifier a owl:Class ; rdfs:label "标识符"@zh, "Identifier"@en ; rdfs:comment "具有方案及作用域的标识；名称或局部编号相同不推同一。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BusinessEvent a owl:Class ; rdfs:label "业务事件"@zh, "BusinessEvent"@en ; rdfs:comment "实际业务事件，区别于Agent执行记录和法律状态。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:ProcessTemplate a owl:Class ; rdfs:label "流程模板"@zh, "ProcessTemplate"@en ; rdfs:comment "可重复业务过程的描述，不是一次真实执行或审批。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Execution a owl:Class ; rdfs:label "执行记录"@zh, "Execution"@en ; rdfs:comment "一次处理记录；执行完成不等于审批通过。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:AgentExecution a owl:Class ; rdfs:label "Agent执行"@zh, "AgentExecution"@en ; rdfs:comment "Agent任务执行；不能推出审批、合同有效或放款。"@zh ; rdfs:subClassOf cb:Execution .
+
+cb:ApprovalDecision a owl:Class ; rdfs:label "审批决定"@zh, "ApprovalDecision"@en ; rdfs:comment "有授权、对象和证据的审批决定，区别于技术执行状态。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Policy a owl:Class ; rdfs:label "业务政策"@zh, "Policy"@en ; rdfs:comment "带发布者、版本、适用范围和证据的业务政策，不是RBox公理。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Rule a owl:Class ; rdfs:label "业务规则"@zh, "Rule"@en ; rdfs:comment "政策上下文中的条件规则，首版仅查询不作业务裁决。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Condition a owl:Class ; rdfs:label "条件"@zh, "Condition"@en ; rdfs:comment "指定政策、业务与时间下适用的条件。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Exception a owl:Class ; rdfs:label "例外"@zh, "Exception"@en ; rdfs:comment "带适用范围与依据的业务例外。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Person owl:disjointWith cb:Organization .

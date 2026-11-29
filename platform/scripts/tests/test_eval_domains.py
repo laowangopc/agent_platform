@@ -24,8 +24,9 @@ def test_refuses_a_deployment_that_is_not_mock_mode(tmp_path):
         ed.Evaluation(args(tmp_path, mode='live'))
 
 
-def test_banking_is_not_evaluated_by_default_and_declared_cases_come_from_the_definitions():
-    assert ed.DEFAULT_DOMAINS == ('manufacturing', 'human-resources')
+def test_default_domains_and_the_current_version():
+    assert ed.DEFAULT_DOMAINS == ('manufacturing', 'human-resources') and 'banking' in ed.DOMAINS
+    assert ed.DOMAIN_VERSION == json.loads((ed.PLATFORM / 'domains/manifest.json').read_text(encoding='utf-8'))['version']
 
 
 def evaluation(digest='d1', cases=None, valid=True, qualified=False):

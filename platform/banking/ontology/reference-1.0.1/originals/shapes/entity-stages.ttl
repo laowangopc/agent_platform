@@ -1,0 +1,70 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# 实体阶段的完整性约束，不把缺项判作业务否决。
+
+cb:ProductSpecificationStageShape a sh:NodeShape ; sh:targetClass cb:ProductSpecification ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "ProductSpecification不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:ProductOfferingStageShape a sh:NodeShape ; sh:targetClass cb:ProductOffering ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "ProductOffering不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:AgreementStageShape a sh:NodeShape ; sh:targetClass cb:Agreement ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "Agreement不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:AccountStageShape a sh:NodeShape ; sh:targetClass cb:Account ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "Account不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:CreditFacilityStageShape a sh:NodeShape ; sh:targetClass cb:CreditFacility ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "CreditFacility不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:LoanExposureStageShape a sh:NodeShape ; sh:targetClass cb:LoanExposure ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:BalanceObservation ] ;
+  sh:message "LoanExposure不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:BalanceObservationStageShape a sh:NodeShape ; sh:targetClass cb:BalanceObservation ;
+  sh:not [ sh:class cb:ProductSpecification ] ;
+  sh:not [ sh:class cb:ProductOffering ] ;
+  sh:not [ sh:class cb:Agreement ] ;
+  sh:not [ sh:class cb:Account ] ;
+  sh:not [ sh:class cb:CreditFacility ] ;
+  sh:not [ sh:class cb:LoanExposure ] ;
+  sh:message "BalanceObservation不能与产品、供给、合同、账户、额度、敞口或余额的其他阶段混为同一对象。"@zh .
+
+cb:PersonTypeShape a sh:NodeShape ; sh:targetClass cb:Person ; sh:not [ sh:class cb:Organization ] ; sh:message "自然人和组织主体不可混为同一对象；同一主体可承担多个角色。"@zh .
+cb:BranchLegalTypeShape a sh:NodeShape ; sh:targetClass cb:BankingBranch ; sh:not [ sh:class cb:LegalEntity ] ; sh:message "本体中BankingBranch特指不具独立法人资格的分支机构，不可同时赋LegalEntity。"@zh .

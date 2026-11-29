@@ -187,7 +187,7 @@ class Qualification:
         # as well as the ID so the new package retains valid OWL declarations.
         pkg = json.loads(json.dumps(pkg, ensure_ascii=False).replace(
                          'urn:uap:bank-corporate-account:', 'urn:uap:'+pkg['id']+':'))
-        bundle = self.call('builder', 'GET', '/api/ontology-bundles/china-banking-ontology/versions/1.0.0')
+        bundle = self.call('builder', 'GET', '/api/ontology-bundles/china-banking-ontology/versions/' + pkg['ontologyReferences'][0]['version'])
         if bundle['status'] != 'RELEASED':
             raise RuntimeError('Existing banking ontology is not RELEASED')
         pkg['ontologyReferences'][0]['digest'] = bundle['digest']

@@ -1,0 +1,165 @@
+{
+  "id": "banking-core-to-standards",
+  "version": "1.1.1",
+  "name": "银行概念与标准语义映射",
+  "definition": {
+    "standards": [
+      {
+        "id": "bian",
+        "version": "14.0.0",
+        "sourceUrl": "https://github.com/bian-official/public/tree/b58bf4c2c300dd018afc084e9bb24b7adaaa3500",
+        "license": "Apache-2.0",
+        "digest": "25b0b645c169cba93c07dce22879682043cc05cd587d441001cbbac851142b05"
+      },
+      {
+        "id": "fibo",
+        "version": "2026Q3",
+        "sourceUrl": "https://github.com/edmcouncil/fibo/tree/2d73435a4419b66b7c9f44cb9763e35fe8ac7890",
+        "license": "MIT",
+        "digest": "9d1e9ce709e7bf4402d5deec152bcf63dff265345dca56216a12de8c52109a44"
+      }
+    ],
+    "mappings": [
+      {
+        "id": "bank-party",
+        "sourceIri": "urn:china-banking:core:Party",
+        "targetIri": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/Parties/Parties.rdf",
+          "upstreamPath": "FND/Parties/Parties.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/Parties/Parties.rdf",
+          "sha256": "6ada5986f86ad91bb506e1cdbec6cff126855d3ac44a9bf019a1e1485c4b6927",
+          "bytes": 18545
+        }
+      },
+      {
+        "id": "bank-person",
+        "sourceIri": "urn:china-banking:core:Person",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/AgentsAndPeople/People.rdf",
+          "upstreamPath": "FND/AgentsAndPeople/People.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/AgentsAndPeople/People.rdf",
+          "sha256": "de5483ee1328a44330c76aaa7c6cb70afe4ce56de39ae322a31da7fd878329bd",
+          "bytes": 56881
+        }
+      },
+      {
+        "id": "bank-agreement",
+        "sourceIri": "urn:china-banking:core:Agreement",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/Agreement",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/Agreements/Agreements.rdf",
+          "upstreamPath": "FND/Agreements/Agreements.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/Agreements/Agreements.rdf",
+          "sha256": "8f03910f2638fd6d9d0d67f85d82fb908de9e276c54f8af6eed3526c62a9e851",
+          "bytes": 15669
+        }
+      },
+      {
+        "id": "bank-contract",
+        "sourceIri": "urn:china-banking:core:Contract",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/Contract",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/Agreements/Contracts.rdf",
+          "upstreamPath": "FND/Agreements/Contracts.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/Agreements/Contracts.rdf",
+          "sha256": "d1177c7b092ae26228c5cc07f63172443e99e867b6ed8139389f7fccfb0bf65e",
+          "bytes": 73907
+        }
+      },
+      {
+        "id": "bank-balanceobservation",
+        "sourceIri": "urn:china-banking:core:BalanceObservation",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/Accounting/CurrencyAmount.rdf",
+          "upstreamPath": "FND/Accounting/CurrencyAmount.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/Accounting/CurrencyAmount.rdf",
+          "sha256": "be01e537ca214a7f1fda1a4f8aeb23b854a002de547dbbc4b109b28e3e8c03d4",
+          "bytes": 36076
+        }
+      },
+      {
+        "id": "bank-currency",
+        "sourceIri": "urn:china-banking:core:Currency",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/Accounting/CurrencyAmount.rdf",
+          "upstreamPath": "FND/Accounting/CurrencyAmount.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/Accounting/CurrencyAmount.rdf",
+          "sha256": "be01e537ca214a7f1fda1a4f8aeb23b854a002de547dbbc4b109b28e3e8c03d4",
+          "bytes": 36076
+        }
+      },
+      {
+        "id": "bank-loanexposure",
+        "sourceIri": "urn:china-banking:core:LoanExposure",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/LOAN/LoansGeneral/Loans.rdf",
+          "upstreamPath": "LOAN/LoansGeneral/Loans.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/LOAN/LoansGeneral/Loans.rdf",
+          "sha256": "87024035dac38303e21738879202d87f0f37c1347a16119f9ec2b4e37e124f05",
+          "bytes": 45350
+        }
+      },
+      {
+        "id": "bank-owns",
+        "sourceIri": "urn:china-banking:core:owns",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/owns",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/OwnershipAndControl/Ownership.rdf",
+          "upstreamPath": "FND/OwnershipAndControl/Ownership.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/OwnershipAndControl/Ownership.rdf",
+          "sha256": "52a60e23377e440160c33d9a7ab2f24a882ceec879ac0a3fed331e738baff43e",
+          "bytes": 37977
+        }
+      },
+      {
+        "id": "bank-controls",
+        "sourceIri": "urn:china-banking:core:controls",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/controls",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/OwnershipAndControl/Control.rdf",
+          "upstreamPath": "FND/OwnershipAndControl/Control.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/OwnershipAndControl/Control.rdf",
+          "sha256": "c96d1a23c9db41103a87c762a65ceca6704816db9136500cb87ced8f69d7b14e",
+          "bytes": 15925
+        }
+      },
+      {
+        "id": "bank-sourceasof",
+        "sourceIri": "urn:china-banking:core:sourceAsOf",
+        "targetIri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/hasAsOfDate",
+        "relation": "related",
+        "reviewStatus": "approved",
+        "source": {
+          "path": "fibo/2026Q3/FND/DatesAndTimes/FinancialDates.rdf",
+          "upstreamPath": "FND/DatesAndTimes/FinancialDates.rdf",
+          "url": "https://raw.githubusercontent.com/edmcouncil/fibo/2d73435a4419b66b7c9f44cb9763e35fe8ac7890/FND/DatesAndTimes/FinancialDates.rdf",
+          "sha256": "9a7ad36032eca33df0c49cd592b344abd5b8f3660a69a51f24899cebfcca0531",
+          "bytes": 45044
+        }
+      }
+    ]
+  }
+}

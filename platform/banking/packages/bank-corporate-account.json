@@ -1,6 +1,6 @@
 {
   "id": "bank-corporate-account",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "对公开户资料核验",
   "description": "核验材料、生成补件及复核工单，不执行真实开户。合成业务验收包，正式银行模板待提供。",
   "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
@@ -15,7 +15,7 @@
   "ontologyReferences": [
     {
       "bundleId": "china-banking-ontology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "digest": "0000000000000000000000000000000000000000000000000000000000000000"
     }
   ],

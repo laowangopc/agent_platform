@@ -1,0 +1,25 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# TEST_ONLY synthetic instances. They exist only so that every instance-level SHACL shape of the banking reference
+# ontology has a target and is actually executed on a fresh deployment. They are not BOC facts, not business-reviewed,
+# not release-authorized, and say nothing about any real customer, product, account or organization.
+# Every IRI is in the test namespace urn:china-banking:test:, which the evidence model reserves for tests.
+# Patterns follow the bundle's own TEST_ONLY positive fixtures (tests/fixtures/test-only/F01, F02, F03, F06).
+<urn:china-banking:graph:test-only:mock-v1> {
+  tst:person1 a cb:Person ; cb:hasParticipation tst:borrowerRole .
+  tst:agreement1 a cb:Agreement .
+  tst:borrowerRole a cb:Participation ; cb:participant tst:person1 ; cb:participationContext tst:agreement1 ; cb:roleType tst:BorrowerRole .
+  tst:productSpec a cb:ProductSpecification .
+  tst:offering a cb:ProductOffering ; cb:realizesProductSpecification tst:productSpec .
+  tst:account a cb:Account ; cb:hasBalance tst:balance1 .
+  tst:facility a cb:CreditFacility .
+  tst:exposure a cb:LoanExposure .
+  tst:balance1 a cb:BalanceObservation ; cb:amount "100.00"^^xsd:decimal ; cb:currency "CNY" ;
+    cb:observedAt "2025-09-30T00:00:00Z"^^xsd:dateTime ; cb:balanceBasis cb:BookBalance .
+  tst:bank a cb:Organization .
+  tst:headOffice a cb:HeadOffice ; cb:structuralPartOf tst:bank .
+  tst:branch a cb:BankingBranch ; cb:structuralPartOf tst:headOffice .
+  tst:governanceChange a cb:GovernanceChange ; cb:changeMonth "2025-09" .
+}

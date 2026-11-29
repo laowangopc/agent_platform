@@ -1,6 +1,6 @@
 {
   "id": "bank-wealth-suitability",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "理财代销适当性辅助",
   "description": "依据适用模板检查风险匹配和披露，不下单不承诺收益。合成业务验收包，正式银行模板待提供。",
   "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
@@ -15,7 +15,7 @@
   "ontologyReferences": [
     {
       "bundleId": "china-banking-ontology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "digest": "0000000000000000000000000000000000000000000000000000000000000000"
     }
   ],

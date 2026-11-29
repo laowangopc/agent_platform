@@ -1,0 +1,14 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:executesInstruction a owl:ObjectProperty ; rdfs:label "执行指令"@zh ; rdfs:comment "执行对应的支付指令，不推结算完成。"@zh ; rdfs:domain cb:PaymentExecution ; rdfs:range cb:PaymentInstruction .
+
+cb:hasSettlementEvent a owl:ObjectProperty ; rdfs:label "关联结算事件"@zh ; rdfs:comment "关联有证据的结算事件。"@zh ; rdfs:range cb:SettlementEvent .
+
+cb:usesTradeDocument a owl:ObjectProperty ; rdfs:label "使用贸易单据"@zh ; rdfs:comment "上下文使用贸易单据，不传递。"@zh ; rdfs:range cb:TradeDocument .

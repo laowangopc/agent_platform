@@ -36,16 +36,16 @@ PACKAGES = [
     'banking/packages/bank-corporate-account.json', 'banking/packages/bank-credit-exposure.json',
     'banking/packages/bank-credit-materials.json', 'banking/packages/bank-knowledge.json',
     'banking/packages/bank-sme-presign.json', 'banking/packages/bank-wealth-suitability.json',
-    'domains/banking/1.1.0/applications/bank-corporate-account.json',
-    'domains/banking/1.1.0/applications/bank-credit-exposure.json',
-    'domains/banking/1.1.0/applications/bank-credit-materials.json',
-    'domains/banking/1.1.0/applications/bank-knowledge.json',
-    'domains/banking/1.1.0/applications/bank-sme-presign.json',
-    'domains/banking/1.1.0/applications/bank-wealth-suitability.json',
-    'domains/human-resources/1.1.0/applications/human-resources.json',
-    'domains/manufacturing/1.1.0/applications/manufacturing.json',
+    'domains/banking/1.1.1/applications/bank-corporate-account.json',
+    'domains/banking/1.1.1/applications/bank-credit-exposure.json',
+    'domains/banking/1.1.1/applications/bank-credit-materials.json',
+    'domains/banking/1.1.1/applications/bank-knowledge.json',
+    'domains/banking/1.1.1/applications/bank-sme-presign.json',
+    'domains/banking/1.1.1/applications/bank-wealth-suitability.json',
+    'domains/human-resources/1.1.1/applications/human-resources.json',
+    'domains/manufacturing/1.1.1/applications/manufacturing.json',
 ]
-SEARCHED = ['examples', 'banking/packages', 'domains']
+SEARCHED = ['examples', 'banking/packages', 'domains']  # under domains/ only the current version (domains/manifest.json)
 
 
 class Engine:

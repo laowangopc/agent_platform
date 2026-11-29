@@ -9,8 +9,8 @@ was created with `uapctl create-admin`. Every step uses the real public APIs and
   1. the administrator signs in (Authorization Code + PKCE; a temporary password is replaced);
   2. a separate reviewer is created in this deployment's Keycloak and in the platform with only the REVIEWER role,
      so asset reviews are made by a different real identity (self-review is refused by Core);
-  3. platform/banking/install.py --stage connections creates the versioned Mock connections (the domain applications
-     bind them; they do not use the separate banking/packages ontology bundle);
+  3. platform/banking/install.py --stage ontology has Core validate the banking reference ontology and the reviewer
+     release it (the banking foundation references it); --stage connections creates the versioned Mock connections;
   4. platform/scripts/install_domain_assets.py reviews the domain assets, publishes the foundations, then seals,
      evaluates (POST /api/package-assemblies/{id}/evaluate) and publishes every application;
   5. each application's assembly must be EVALUATED-and-PUBLISHED with every case passing and the published digest
@@ -37,11 +37,14 @@ sys.path.insert(0, str(SCRIPTS))
 import oidc_signin  # noqa: E402
 
 DOMAINS = ('banking', 'manufacturing', 'human-resources')
-# Banking is not in the default set: its foundation references the china-banking-ontology bundle
-# (platform/banking/ontology/reference-1.0.0), which Core rejects on a fresh deployment because its SHACL shapes have
-# no target instances and its validation plan does not allow empty targets (TARGET_COVERAGE_UNCONFIRMED). Until that
-# asset is revised, the six banking applications cannot be installed through the public APIs; see docs/CURRENT.md.
+# Banking is opt-in (--domains banking ...) until two open decisions are made (docs/CURRENT.md): with the shipped
+# UAP_ENGINE_TIMEOUT_MS=30000 a banking application snapshot times out on a 4-core host; and two applications fail their
+# own package validation because a shape has no seed target (bank-wealth-suitability Product objects come only from the
+# Mock mapping, bank-sme-presign ReviewFinding objects are created by reviewers at run time). With an 85 s engine
+# timeout the other four banking applications were evaluated and published in the sandbox (2026-11-29).
 DEFAULT_DOMAINS = ('manufacturing', 'human-resources')
+# The domain version installed and evaluated: the current one in domains/manifest.json (install_domain_assets.py reads it).
+DOMAIN_VERSION = json.loads((PLATFORM / 'domains' / 'manifest.json').read_text(encoding='utf-8'))['version']
 REVIEWER = 'eval-reviewer'
 
 
@@ -78,10 +81,12 @@ class Evaluation:
         self.compose = ['docker', 'compose', '--env-file', str(self.env)] + [x for f in files for x in ('-f', str(PLATFORM / f))]
         self.secrets: list[str] = []
         self.declared = {}  # application id -> number of executionTests in its checked-in definition
+        self.app_domain = {}
         for domain in args.domains:
-            for path in (PLATFORM / 'domains' / domain / '1.1.0' / 'applications').glob('*.json'):
+            for path in (PLATFORM / 'domains' / domain / DOMAIN_VERSION / 'applications').glob('*.json'):
                 definition = json.loads(path.read_text(encoding='utf-8'))
                 self.declared[definition['id']] = len(definition.get('executionTests', []))
+                self.app_domain[definition['id']] = domain
         self.expected = len(self.declared)
         self.passwords: dict[str, str] = {}
         self.steps: list[dict] = []
@@ -191,15 +196,33 @@ class Evaluation:
         self.step('reviewer-signed-in-as-a-different-identity', reviewer_claims.get('sub') != claims.get('sub')
                   and reviewer_claims.get('tenant_id') == self.args.tenant)
         tokens = (admin_token, reviewer_token)
+        if 'banking' in self.args.domains:
+            # The banking foundation references the banking reference ontology: validated by Core, reviewed by the
+            # separate reviewer identity, released (banking/install.py --stage ontology).
+            result = self.tool('banking-ontology', [PLATFORM / 'banking/install.py', '--stage', 'ontology'], tokens)
+            self.step('banking-ontology-validated-and-released-by-the-reviewer', result.returncode == 0 and '"status": "RELEASED"' in result.stdout)
         result = self.tool('mock-connections', [PLATFORM / 'banking/install.py', '--stage', 'connections'], tokens)
         self.step('mock-connections-created', result.returncode == 0)
-        install_report = self.work / 'domain-install.json'
-        result = self.tool('domain-install', [PLATFORM / 'scripts/install_domain_assets.py', '--output', install_report, '--domains', *self.args.domains,
-                                              '--wait-seconds', str(self.args.timeout)], tokens)
-        report = json.loads(install_report.read_text(encoding='utf-8')) if install_report.is_file() else {}
-        self.step('domain-applications-installed', result.returncode == 0 and report.get('status') == 'COMPLETED',
-                  {'status': report.get('status'), 'failures': report.get('failures', [])})
-        admin_token, _ = self.login(self.args.admin_username, self.passwords[self.args.admin_username])  # the install outlives a token
+        # One installer run per application, each with freshly signed-in identities: access tokens live five minutes and
+        # one banking application alone can take longer. The installer is idempotent: released assets and published
+        # packages are compared and reused, never overwritten.
+        report = {'status': 'COMPLETED', 'applications': [], 'failures': []}
+        for domain in self.args.domains:
+            for application in sorted(a for a, d in self.app_domain.items() if d == domain):
+                tokens = (self.login(self.args.admin_username, self.passwords[self.args.admin_username])[0],
+                          self.login(REVIEWER, self.passwords[REVIEWER])[0])
+                install_report = self.work / ('install-' + application + '.json')
+                result = self.tool('install-' + application, [PLATFORM / 'scripts/install_domain_assets.py', '--output', install_report,
+                                                              '--domains', domain, '--application', application,
+                                                              '--wait-seconds', str(self.args.timeout)], tokens)
+                part = json.loads(install_report.read_text(encoding='utf-8')) if install_report.is_file() else {}
+                report['applications'] += part.get('applications', [])
+                report['failures'] += part.get('failures', []) or ([] if result.returncode == 0 else [{'applicationId': application, 'reason': 'installer exit %d' % result.returncode}])
+                print('%s install %s' % ('PASS' if result.returncode == 0 and part.get('status') == 'COMPLETED' else 'FAIL', application), flush=True)
+        if report['failures']:
+            report['status'] = 'FAILED'
+        self.step('domain-applications-installed', report['status'] == 'COMPLETED', {'status': report['status'], 'failures': report['failures']})
+        admin_token, _ = self.login(self.args.admin_username, self.passwords[self.args.admin_username])
         apps = self.applications(admin_token, report)
         self.step('every-application-evaluated-and-published', len(apps) == self.expected and all(a['passed'] for a in apps),
                   {'applications': len(apps), 'casesPassed': sum(a['casesPassed'] for a in apps), 'casesTotal': sum(a['casesTotal'] for a in apps)})
@@ -239,7 +262,7 @@ def main(argv=None) -> int:
     parser.add_argument('--identity', default='http://localhost:8180/realms/uap')
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--domains', nargs='+', choices=DOMAINS, default=list(DEFAULT_DOMAINS),
-                        help='Domains to install and evaluate (default: manufacturing human-resources; see DEFAULT_DOMAINS)')
+                        help='Domains to install and evaluate (default: manufacturing human-resources; banking is opt-in, see DEFAULT_DOMAINS)')
     return Evaluation(parser.parse_args(argv)).execute()
 
 
