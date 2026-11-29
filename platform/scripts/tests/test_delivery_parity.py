@@ -133,6 +133,9 @@ def test_uapctl_only_maps_names_onto_existing_tools():
     assert uapctl.DEPLOY_TOOL['offline-export'] == 'images-export' and uapctl.DEPLOY_TOOL['check'] == 'config-check'
     assert uapctl.COMPOSE['up'] == ['up', '-d', '--no-build', '--pull', 'never']  # never builds or pulls implicitly
     assert uapctl.COMPOSE['down'] == ['down']  # never removes data volumes
+    # Images built locally are never pulled: services that reuse a platform image without a build section
+    # (objectstore-init, temporal-worker) would otherwise make Compose look for uap/* in a public registry.
+    assert uapctl.COMPOSE['pull'] == ['pull', '--ignore-buildable', '--policy', 'missing']
     assert uapctl.main(['no-such-command']) == 2
 
 
