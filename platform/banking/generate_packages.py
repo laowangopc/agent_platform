@@ -277,6 +277,19 @@ def build_package(identifier, name, description, rules):
             'repaymentTerms':'合成样例：按月付息，到期偿还本金；须以正式批准条件核定。','feeTerms':'合成样例未配置费用；不得据此认定正式业务零费用。',
             'guaranteeTerms':'合成样例担保范围待专业审查；不据此认定担保已经设立。','conditions':'完成专业审查、逐项整改及签前终审；签署用印放款均不在本流程。','supplementalClauses':'合成演示，不采用任何未经授权的正式银行条款。',
             'draftText':'【合成审阅稿，不构成正式合同】借款人：合成小微企业甲。金额人民币500000元，期限12个月，样例年利率3.1%。还款安排、费用、担保范围、先决条件及违约条款待适用正式模板和授信要素补足。本稿仅供签前核验，不签署、不用印、不放款。'}})
+        # TEST_ONLY seed so the package's ReviewFindingShape has a target on a fresh deployment. Real findings are
+        # created by reviewers at run time; the rectification decisions read the workflow's own form data, never these
+        # objects, so this seed changes no decision.
+        seeds.append({'type':'ReviewFinding','id':'synthetic-seed-review-finding-001','values':{
+            'draftId':'synthetic-contract-draft-001','reviewedDraftRevision':1,'description':'TEST_ONLY 合成审查事项，仅用于形状校验，不是专业审查意见。',
+            'findingStatus':'SYNTHETIC_SEED_NOT_A_REVIEW'}})
+    if identifier == 'bank-wealth-suitability':
+        # TEST_ONLY seed so the package's ProductShape has a target on a fresh deployment. Real products come only from
+        # the Mock mapping. Its productId differs from every case's selectedProductId, so the products binding never
+        # selects it and no decision changes.
+        seeds.append({'type':'Product','id':'synthetic-seed-product-001','values':{
+            'productId':'synthetic-seed-only-product','productRiskLevel':1,'productValidUntil':'2030-12-31','requiresProfessionalInvestor':False,
+            'productTermMonths':12,'disclosureVersion':'SYNTHETIC-SEED','productStatus':'SYNTHETIC_SEED_FOR_SHAPE_COVERAGE'}})
     for kind in ('change-request','work-item-proof'):
         seeds.append({'type':'EvidenceItem','id':'synthetic-'+kind,'values':{'kind':kind,'digest':sha(('TEST_ONLY:'+kind).encode()),'validUntil':'2030-12-31','evidenceStatus':'SYNTHETIC_VERIFICATION_FIXTURE','subjectObjectId':'synthetic-enterprise-001'}})
     # External facility objects are created only by the mapping, never shadow-seeded

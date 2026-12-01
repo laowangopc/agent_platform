@@ -90,7 +90,7 @@ jobs:
     # on a mock-mode deployment (Mock bank source, banking extension). No model is called. Layer 1 (rule golden
     # cases) runs in ci.yml (job eval-rules).
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100  # eight applications; each banking one takes about three minutes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

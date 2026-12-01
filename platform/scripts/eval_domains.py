@@ -37,12 +37,7 @@ sys.path.insert(0, str(SCRIPTS))
 import oidc_signin  # noqa: E402
 
 DOMAINS = ('banking', 'manufacturing', 'human-resources')
-# Banking is opt-in (--domains banking ...) until two open decisions are made (docs/CURRENT.md): with the shipped
-# UAP_ENGINE_TIMEOUT_MS=30000 a banking application snapshot times out on a 4-core host; and two applications fail their
-# own package validation because a shape has no seed target (bank-wealth-suitability Product objects come only from the
-# Mock mapping, bank-sme-presign ReviewFinding objects are created by reviewers at run time). With an 85 s engine
-# timeout the other four banking applications were evaluated and published in the sandbox (2026-11-29).
-DEFAULT_DOMAINS = ('manufacturing', 'human-resources')
+DEFAULT_DOMAINS = DOMAINS
 # The domain version installed and evaluated: the current one in domains/manifest.json (install_domain_assets.py reads it).
 DOMAIN_VERSION = json.loads((PLATFORM / 'domains' / 'manifest.json').read_text(encoding='utf-8'))['version']
 REVIEWER = 'eval-reviewer'
@@ -262,7 +257,7 @@ def main(argv=None) -> int:
     parser.add_argument('--identity', default='http://localhost:8180/realms/uap')
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--domains', nargs='+', choices=DOMAINS, default=list(DEFAULT_DOMAINS),
-                        help='Domains to install and evaluate (default: manufacturing human-resources; banking is opt-in, see DEFAULT_DOMAINS)')
+                        help='Domains to install and evaluate (default: all three)')
     return Evaluation(parser.parse_args(argv)).execute()
 
 

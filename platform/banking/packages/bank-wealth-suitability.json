@@ -308,6 +308,19 @@
       }
     },
     {
+      "type": "Product",
+      "id": "synthetic-seed-product-001",
+      "values": {
+        "productId": "synthetic-seed-only-product",
+        "productRiskLevel": 1,
+        "productValidUntil": "2030-12-31",
+        "requiresProfessionalInvestor": false,
+        "productTermMonths": 12,
+        "disclosureVersion": "SYNTHETIC-SEED",
+        "productStatus": "SYNTHETIC_SEED_FOR_SHAPE_COVERAGE"
+      }
+    },
+    {
       "type": "EvidenceItem",
       "id": "synthetic-change-request",
       "values": {

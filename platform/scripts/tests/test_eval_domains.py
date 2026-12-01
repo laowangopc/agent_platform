@@ -25,7 +25,7 @@ def test_refuses_a_deployment_that_is_not_mock_mode(tmp_path):
 
 
 def test_default_domains_and_the_current_version():
-    assert ed.DEFAULT_DOMAINS == ('manufacturing', 'human-resources') and 'banking' in ed.DOMAINS
+    assert ed.DEFAULT_DOMAINS == ('banking', 'manufacturing', 'human-resources')
     assert ed.DOMAIN_VERSION == json.loads((ed.PLATFORM / 'domains/manifest.json').read_text(encoding='utf-8'))['version']
 
 

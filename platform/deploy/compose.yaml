@@ -65,7 +65,7 @@
         "UAP_SEMANTIC_HOST": "0.0.0.0",
         "UAP_SEMANTIC_PORT": "8091",
         "UAP_SEMANTIC_DATA": "/var/lib/uap/semantic",
-        "UAP_ENGINE_TIMEOUT_MS": "30000",
+        "UAP_ENGINE_TIMEOUT_MS": "85000",
         "OTEL_SERVICE_NAME": "uap-semantic"
       },
       "volumes": [

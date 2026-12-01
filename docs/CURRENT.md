@@ -95,8 +95,7 @@
 | Worker 多实例 | 按用户决定推迟到有高可用需求时；还差取消请求路由、进程内时钟、Compose 多副本与路由 | 交付手册 §11 第 4 条 |
 | 依赖漏洞 | 2026-11-28 基线：trivy 严重级 0 个、高危 27 个；pip-audit 发现 pypdf 6.21.2 有 7 个、soupsieve 3.0.4 有 1 个已知漏洞；npm audit 0 个。非严重级的尚未逐个评估升级 | 交付手册 §7.1.1 |
 | CI 中的 GitHub Actions | 按版本标签固定，还没有固定到提交摘要 | `.github/workflows/ci.yml` |
-| 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |
-| 银行领域应用的第二层评测 | 银行参考本体 1.0.1（加入 TEST_ONLY 合成实例）已能在全新部署上通过校验，并由另一个复核身份发布；领域资产升到 1.1.1。沙箱实测（语义引擎超时临时调到 85 秒）：6 个银行应用中有 4 个评测通过并发布。还有两个问题待决定：（1）随产品发布的 `UAP_ENGINE_TIMEOUT_MS=30000` 在 4 核机器上不够构建银行应用快照；（2）`bank-wealth-suitability` 的 Product 形状和 `bank-sme-presign` 的 ReviewFinding 形状没有种子对象：前者只来自 Mock 映射，后者在运行时由复核人创建。在这之前，CI 的第二层只评测制造和人力资源两个领域，银行领域需要用 `--domains banking` 手动加入 | `platform/scripts/eval_domains.py`、`banking/ontology/README.md` |
+| 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`，3 个领域 8 个应用）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |
 | `examples/`、`banking/packages/` 的本体校验 | 不在 CI 中（第一层只校验规则判定） | 交付手册 §7.1.1 |
 | 业务资产化与策略治理 | 第 4 期，未开始（银行规则映射迁入领域包或 DMN 等） | 重构方案第 4 期 |
 | 银行推荐工具的门禁数据 | 按用户决定留在 SQLite，不迁 PostgreSQL | 交付手册 §8.3 |

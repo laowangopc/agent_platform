@@ -1,0 +1,88 @@
+{
+  "revisionId": "20261129-banking-seeds-timeout-v1",
+  "recordedAt": "2026-12-01T15:56:48.038873+00:00",
+  "baseCommit": "d393fcfa2a9ec04c7a9b2e4cacada368657fde51",
+  "scope": "Banking domain fully in evaluation layer 2 (user decisions 2026-11-29): UAP_ENGINE_TIMEOUT_MS default 30000 -> 85000 (below Core's 90 s semantic request timeout; 30 s timed out building banking snapshots on 4 cores); TEST_ONLY seed objects for bank-wealth-suitability (Product, productId never selected by any case) and bank-sme-presign (ReviewFinding; rectification decisions read workflow form data only) so their package shapes have targets; packages 1.0.1 and domains 1.1.1 regenerated (not released anywhere yet); eval_domains default back to all three domains; domain-evaluation job timeout 100 min.",
+  "actuallyRun": [
+    "scripts/tests and banking/tests: 347 passed",
+    "Regeneration diff limited to the two packages, their domain copies and banking/manifest.json"
+  ],
+  "notRun": [
+    "Sandbox 8-application run with the shipped 85 s default in progress at commit time; result reported separately",
+    "No server touched; no model call"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 6009,
+      "sha256": "bab4e0f2fe2b14a9a2092e33bee3cac8e98798095817e3c24bf793f72c2394fb",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8550,
+      "sha256": "8cca0734fffa6086a7c577ee125e7136381d796e04ddc5f431ca6654b3ef4dad",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 51948,
+      "sha256": "f58ecd9163685159f79cd82059392c848cd64c455acafff5e74d64a77bd6b6cc",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/generate_packages.py",
+      "bytes": 56876,
+      "sha256": "35995edc05dfd1cae180df522e5be74f61f05eec1245eba982a251b105df39ff",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/manifest.json",
+      "bytes": 2414,
+      "sha256": "fe39f4e623ce7ed355245d119fb7da9aacd5e2b778b423ea7682728451bef074",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-sme-presign.json",
+      "bytes": 72224,
+      "sha256": "395cfe1bebfd56a58de77e63afb67bbc9deda593e3953e722146f9c220ec2efb",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-wealth-suitability.json",
+      "bytes": 51308,
+      "sha256": "0d3501500333e9063c6f69812d67130cb5997c65d8c6e34331d7211760ee20d7",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 27590,
+      "sha256": "1a063401845b721b79da835f4b3a35f8ba5d4ab5070928eb676b427ece019e8d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-sme-presign.json",
+      "bytes": 70346,
+      "sha256": "7e976c7a87cc99f6441495f944bdf9ebc937f3781d6e01dcedff9534452363fb",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-wealth-suitability.json",
+      "bytes": 50148,
+      "sha256": "cf1b7d8eef51d1c3b74cc5d2997c36d08f7f61525118f3b3388e1ada5d4383c6",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_domains.py",
+      "bytes": 18160,
+      "sha256": "caa1e71bcf5b62c0349dec0c6b6b85526af1800ba982bc43b181dedb469ee038",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_eval_domains.py",
+      "bytes": 3496,
+      "sha256": "a56881b1728514acfaa899c7bf35f94d40e7797aca1bada305bc3251c68e2bac",
+      "operation": "modify"
+    }
+  ]
+}

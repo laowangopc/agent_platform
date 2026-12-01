@@ -478,6 +478,16 @@
       }
     },
     {
+      "type": "ReviewFinding",
+      "id": "synthetic-seed-review-finding-001",
+      "values": {
+        "draftId": "synthetic-contract-draft-001",
+        "reviewedDraftRevision": 1,
+        "description": "TEST_ONLY 合成审查事项，仅用于形状校验，不是专业审查意见。",
+        "findingStatus": "SYNTHETIC_SEED_NOT_A_REVIEW"
+      }
+    },
+    {
       "type": "EvidenceItem",
       "id": "synthetic-change-request",
       "values": {

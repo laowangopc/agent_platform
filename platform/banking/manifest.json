@@ -21,11 +21,11 @@
       "goldenCases": 21
     },
     "packages/bank-wealth-suitability.json": {
-      "sha256": "ef7b6e5ced82cdbdddb51484b84f5bcd6ec973ea8eac59ec7fbc487270a9d7b7",
+      "sha256": "0d3501500333e9063c6f69812d67130cb5997c65d8c6e34331d7211760ee20d7",
       "goldenCases": 21
     },
     "packages/bank-sme-presign.json": {
-      "sha256": "11fdb8fcdd0a81d9ae1a7eb4575a6e54183546e886aeb0dec264e1fb4b0109d4",
+      "sha256": "395cfe1bebfd56a58de77e63afb67bbc9deda593e3953e722146f9c220ec2efb",
       "goldenCases": 21
     }
   },
