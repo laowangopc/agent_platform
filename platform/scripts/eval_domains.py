@@ -163,6 +163,22 @@ class Evaluation:
         token, claims = self.login(REVIEWER, password)
         return token, claims
 
+    def diagnose(self, token, application):
+        """Read-only: why a failed application stopped. Status and error codes only, never object content."""
+        assembly_id = application + '-' + DOMAIN_VERSION.replace('.', '-')
+        status, assembly = self.api(token, 'GET', '/api/package-assemblies/' + assembly_id)
+        evaluation = (assembly.get('evaluation') or {}) if status == 200 and isinstance(assembly, dict) else {}
+        row = {'applicationId': application, 'assemblyHttpStatus': status, 'assemblyStatus': assembly.get('status') if isinstance(assembly, dict) else None,
+               'evaluationError': {k: (evaluation.get('error') or {}).get(k) for k in ('code', 'message')} if evaluation.get('error') else None,
+               'evaluatedAt': evaluation.get('evaluatedAt')}
+        snapshot = evaluation.get('snapshotId')
+        if snapshot:
+            status, body = self.api(token, 'GET', '/api/snapshots/' + snapshot)
+            body = body if isinstance(body, dict) else {}
+            row['snapshot'] = {'httpStatus': status, 'status': body.get('status'), 'errorCode': (body.get('error') or {}).get('code'),
+                               'createdAt': body.get('createdAt')}
+        return row
+
     def applications(self, admin_token, report):
         results = []
         for app in report.get('applications', []):
@@ -214,9 +230,13 @@ class Evaluation:
                 report['applications'] += part.get('applications', [])
                 report['failures'] += part.get('failures', []) or ([] if result.returncode == 0 else [{'applicationId': application, 'reason': 'installer exit %d' % result.returncode}])
                 print('%s install %s' % ('PASS' if result.returncode == 0 and part.get('status') == 'COMPLETED' else 'FAIL', application), flush=True)
+        diagnostics = []
         if report['failures']:
             report['status'] = 'FAILED'
-        self.step('domain-applications-installed', report['status'] == 'COMPLETED', {'status': report['status'], 'failures': report['failures']})
+            token = self.login(self.args.admin_username, self.passwords[self.args.admin_username])[0]
+            diagnostics = [self.diagnose(token, f['applicationId']) for f in report['failures'] if f.get('applicationId')]
+        self.step('domain-applications-installed', report['status'] == 'COMPLETED',
+                  {'status': report['status'], 'failures': report['failures'], 'diagnostics': diagnostics})
         admin_token, _ = self.login(self.args.admin_username, self.passwords[self.args.admin_username])
         apps = self.applications(admin_token, report)
         self.step('every-application-evaluated-and-published', len(apps) == self.expected and all(a['passed'] for a in apps),

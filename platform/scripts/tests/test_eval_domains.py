@@ -62,3 +62,22 @@ def test_a_secret_in_the_evidence_fails_the_evaluation(tmp_path, capsys):
     assert report['passed'] is False and report['error'] == 'RuntimeError: stopped'
     assert 'evidence contains a secret value: tool.log' in capsys.readouterr().out
     assert (e.work.stat().st_mode & 0o777) == 0o700
+
+
+def test_failed_applications_are_diagnosed_with_codes_only(tmp_path):
+    e = ed.Evaluation(args(tmp_path))
+    calls = []
+
+    def api(token, method, path, body=None):
+        calls.append((method, path))
+        if path.startswith('/api/package-assemblies/'):
+            return 200, {'status': 'EVALUATED', 'evaluation': {'error': {'code': 'CONFLICT', 'message': 'Candidate snapshot is not ready'},
+                                                               'snapshotId': 's1', 'evaluatedAt': 't'}}
+        return 200, {'status': 'FAILED', 'error': {'code': 'ENGINE_TIMEOUT', 'message': 'x'}, 'objects': ['secret content'], 'createdAt': 'c'}
+    e.api = api
+    row = e.diagnose('t', 'bank-knowledge')
+    assert all(method == 'GET' for method, _ in calls)
+    assert calls[0][1] == '/api/package-assemblies/bank-knowledge-' + ed.DOMAIN_VERSION.replace('.', '-')
+    assert row['evaluationError'] == {'code': 'CONFLICT', 'message': 'Candidate snapshot is not ready'}
+    assert row['snapshot'] == {'httpStatus': 200, 'status': 'FAILED', 'errorCode': 'ENGINE_TIMEOUT', 'createdAt': 'c'}
+    assert 'secret content' not in json.dumps(row)
