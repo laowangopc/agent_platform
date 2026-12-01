@@ -1,0 +1,11 @@
+# Selected when UAP_OTLP_FORWARD=otlp: also forward (already filtered) traces and metrics to the customer's own
+# OTLP/HTTP endpoint, UAP_OTLP_FORWARD_ENDPOINT. Reaching it needs the --egress overlay's administrator network.
+exporters:
+  otlphttp/customer:
+    endpoint: ${env:UAP_OTLP_FORWARD_ENDPOINT}
+service:
+  pipelines:
+    traces:
+      exporters: [otlp/jaeger, otlphttp/customer]
+    metrics:
+      exporters: [prometheus, otlphttp/customer]

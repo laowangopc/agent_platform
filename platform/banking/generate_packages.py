@@ -13,6 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VERSION = '1.0.0'
+# The six application packages and their banking ontology reference moved to 1.0.1 on 2026-11-29: the ontology 1.0.1 adds
+# a TEST_ONLY synthetic instance graph so its shapes execute on a fresh deployment. Shared skills, templates and Mock
+# connection definitions are unchanged and keep VERSION (their installed 1.0.0 versions stay valid).
+PACKAGE_VERSION = '1.0.1'
+ONTOLOGY_VERSION = '1.0.1'
 CLASSIFICATION = 'SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY'
 PUBLIC_DATA_MANIFEST = ROOT/'public-data'/'sources.json'
 
@@ -272,6 +277,19 @@ def build_package(identifier, name, description, rules):
             'repaymentTerms':'合成样例：按月付息，到期偿还本金；须以正式批准条件核定。','feeTerms':'合成样例未配置费用；不得据此认定正式业务零费用。',
             'guaranteeTerms':'合成样例担保范围待专业审查；不据此认定担保已经设立。','conditions':'完成专业审查、逐项整改及签前终审；签署用印放款均不在本流程。','supplementalClauses':'合成演示，不采用任何未经授权的正式银行条款。',
             'draftText':'【合成审阅稿，不构成正式合同】借款人：合成小微企业甲。金额人民币500000元，期限12个月，样例年利率3.1%。还款安排、费用、担保范围、先决条件及违约条款待适用正式模板和授信要素补足。本稿仅供签前核验，不签署、不用印、不放款。'}})
+        # TEST_ONLY seed so the package's ReviewFindingShape has a target on a fresh deployment. Real findings are
+        # created by reviewers at run time; the rectification decisions read the workflow's own form data, never these
+        # objects, so this seed changes no decision.
+        seeds.append({'type':'ReviewFinding','id':'synthetic-seed-review-finding-001','values':{
+            'draftId':'synthetic-contract-draft-001','reviewedDraftRevision':1,'description':'TEST_ONLY 合成审查事项，仅用于形状校验，不是专业审查意见。',
+            'findingStatus':'SYNTHETIC_SEED_NOT_A_REVIEW'}})
+    if identifier == 'bank-wealth-suitability':
+        # TEST_ONLY seed so the package's ProductShape has a target on a fresh deployment. Real products come only from
+        # the Mock mapping. Its productId differs from every case's selectedProductId, so the products binding never
+        # selects it and no decision changes.
+        seeds.append({'type':'Product','id':'synthetic-seed-product-001','values':{
+            'productId':'synthetic-seed-only-product','productRiskLevel':1,'productValidUntil':'2030-12-31','requiresProfessionalInvestor':False,
+            'productTermMonths':12,'disclosureVersion':'SYNTHETIC-SEED','productStatus':'SYNTHETIC_SEED_FOR_SHAPE_COVERAGE'}})
     for kind in ('change-request','work-item-proof'):
         seeds.append({'type':'EvidenceItem','id':'synthetic-'+kind,'values':{'kind':kind,'digest':sha(('TEST_ONLY:'+kind).encode()),'validUntil':'2030-12-31','evidenceStatus':'SYNTHETIC_VERIFICATION_FIXTURE','subjectObjectId':'synthetic-enterprise-001'}})
     # External facility objects are created only by the mapping, never shadow-seeded
@@ -360,8 +378,8 @@ def build_package(identifier, name, description, rules):
     for obj in object_types:
         if obj['id'] in {'BankingCase','EvidenceItem'}:
             ontology['turtle']+=f'<urn:uap:{identifier}:{obj["id"]}> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n'
-    return {'id':identifier,'version':VERSION,'name':name,'description':description+'。合成业务验收包，正式银行模板待提供。',
-            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':VERSION,'digest':'0'*64}],'objectTypes':object_types,'seedObjects':seeds,
+    return {'id':identifier,'version':PACKAGE_VERSION,'name':name,'description':description+'。合成业务验收包，正式银行模板待提供。',
+            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':ONTOLOGY_VERSION,'digest':'0'*64}],'objectTypes':object_types,'seedObjects':seeds,
             'rules':[{'id':rid,'name':title,'expression':('if '+key+' = null or creditLimit = null then null else '+key+' <= creditLimit') if identifier=='bank-credit-exposure' and rid in {'drawn-limit','exposure-limit'} else expr,'inputs':{}} for rid,title,expr,key,*_ in rules],
             'skills':skills,'agents':[{'id':agent_id,'name':name,'instructions':description+'。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。','skillIds':main_skill_ids},*extra_agents],
             **({'draftTemplates':draft_templates} if draft_templates else {}),

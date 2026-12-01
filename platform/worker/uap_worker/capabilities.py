@@ -423,6 +423,12 @@ async def _adapter(config: dict, args: dict, context: dict, idempotency_key: str
 
 
 async def call(capability_id: str, args: dict, context: dict, idempotency_key: str | None = None, trusted_config: dict | None = None, required_effect: str | None = None) -> dict:
+    from . import telemetry
+    with telemetry.tool_span(capability_id, required_effect or 'resolved'):
+        return await _call(capability_id, args, context, idempotency_key, trusted_config, required_effect)
+
+
+async def _call(capability_id: str, args: dict, context: dict, idempotency_key: str | None = None, trusted_config: dict | None = None, required_effect: str | None = None) -> dict:
     config = trusted_config if trusted_config is not None else await resolve(capability_id, context)
     if not config:
         raise WorkerError("CAPABILITY_NOT_REGISTERED", f"Capability {capability_id} has no administrator-approved adapter", 422)

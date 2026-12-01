@@ -19,7 +19,7 @@ public class Errors {
  @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class) ResponseEntity<?> mediaType(){return response(415,"UNSUPPORTED_MEDIA_TYPE","Request content type is not supported");}
  @ExceptionHandler({org.springframework.web.servlet.resource.NoResourceFoundException.class,org.springframework.web.servlet.NoHandlerFoundException.class}) ResponseEntity<?> notFound(){return response(404,"NOT_FOUND","Resource does not exist");}
  @ExceptionHandler(Exception.class) ResponseEntity<?> other(Exception e){return response(500,"INTERNAL_ERROR","Operation failed; inspect server audit using requestId");}
- private ResponseEntity<?> response(int status,String code,String message){String id=UUID.randomUUID().toString();return ResponseEntity.status(status).header("X-Request-Id",id).body(Map.of("code",code,"message",message,"requestId",id));}
+ private ResponseEntity<?> response(int status,String code,String message){String id=RequestIdFilter.current();return ResponseEntity.status(status).header("X-Request-Id",id).body(Map.of("code",code,"message",message,"requestId",id));}
  private static ResponseEntity<?> withHeader(ResponseEntity<?> response,String name,String value){
   if(value.isEmpty())return response;
   var headers=new org.springframework.http.HttpHeaders();headers.putAll(response.getHeaders());headers.set(name,value);

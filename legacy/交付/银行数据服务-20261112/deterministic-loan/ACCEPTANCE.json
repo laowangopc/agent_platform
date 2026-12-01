@@ -1,27 +1,3 @@
-{
-  "status": "PASS",
-  "mode": "loan",
-  "realModel": false,
-  "runId": "b9b1d04f-e462-49ba-84ed-8f52a479bd5f",
-  "runStatus": "PARTIAL",
-  "businessState": "NEED_DATA",
-  "candidateCount": 5,
-  "confirmedCount": 0,
-  "unknownCount": 2,
-  "sourceRevision": 6616,
-  "authorizationRevision": "23a51e7e90938de6e8ad9c3bda48e8a0442c18621b3d8016bc12d7cacd6b0697",
-  "toolRecords": 35,
-  "artifactId": "e181ccdf-16ce-4253-a280-f339d0a7cf80",
-  "evidencePath": "/artifacts/e181ccdf-16ce-4253-a280-f339d0a7cf80/evidence",
-  "savedEvidenceFileSha256": "19e0008aa298a170e8aca433df0e814cf5b0de8d657abf553901aa95aeef62ef",
-  "bytes": 1778360,
-  "sourceModes": [
-    "DISPLAY_ONLY_CATALOG",
-    "PUBLIC_RESEARCH_SNAPSHOT",
-    "TEST_ONLY_BANK_RECORDS",
-    "TEST_ONLY_LOCAL",
-    "TEST_ONLY_SNAPSHOT"
-  ],
-  "businessApproval": false,
-  "idempotentOriginalRunReused": true
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:bd388c3c5969f101cf2cd2120804502b4c3a13b22cd4bc671110bfd4fdf167d7
+size 889

@@ -133,6 +133,9 @@ def test_uapctl_only_maps_names_onto_existing_tools():
     assert uapctl.DEPLOY_TOOL['offline-export'] == 'images-export' and uapctl.DEPLOY_TOOL['check'] == 'config-check'
     assert uapctl.COMPOSE['up'] == ['up', '-d', '--no-build', '--pull', 'never']  # never builds or pulls implicitly
     assert uapctl.COMPOSE['down'] == ['down']  # never removes data volumes
+    # Images built locally are never pulled: services that reuse a platform image without a build section
+    # (objectstore-init, temporal-worker) would otherwise make Compose look for uap/* in a public registry.
+    assert uapctl.COMPOSE['pull'] == ['pull', '--ignore-buildable', '--policy', 'missing']
     assert uapctl.main(['no-such-command']) == 2
 
 
@@ -279,9 +282,12 @@ def test_credentials_reach_containers_only_as_secret_files():
         for key, value in service.get('environment', {}).items():
             assert key not in SECRET_NAMES and not any('${' + secret in str(value) for secret in SECRET_NAMES), (name, key)
         assert set(service.get('secrets', [])) <= set(compose['secrets']), name
+    observability = yaml.safe_load((DEPLOY / 'compose.observability.yaml').read_text(encoding='utf-8'))
+    declared = {**compose['secrets'], **observability['secrets']}
     for secret in SECRET_NAMES:
         # Compose cannot inject environment-sourced secrets into read-only containers (found 2026-11-20): file sources.
-        assert compose['secrets'][secret] == {'file': '${UAP_SECRETS_DIR:?required}/' + secret}, secret
+        assert declared[secret] == {'file': '${UAP_SECRETS_DIR:?required}/' + secret}, secret
+    assert set(observability['secrets']) == {'UAP_GRAFANA_ADMIN_PASSWORD', 'UAP_ALERT_WEBHOOK_URL'}
     mock = (DEPLOY / 'compose.mock.yaml').read_text(encoding='utf-8')
     assert 'BANKING_MOCK_TOKEN: ${' not in mock and 'file: ${UAP_SECRETS_DIR:?required}/BANKING_MOCK_TOKEN' in mock
     # Each service receives only what it consumes.
@@ -399,3 +405,32 @@ def test_an_upgrade_may_add_the_banking_extension_but_never_drop_it():
     assert not deploy_tool.same_selection([base, banking], [base]) and not deploy_tool.same_selection([base], [base, pdf])
     assert deploy_tool.same_release_modes([base, banking], [base])
     assert not deploy_tool.same_release_modes([base], [base, banking])
+
+
+def test_observability_overlay_is_pinned_internal_and_exports_only_when_selected():
+    # 2026-11-23 (ADR 0007): instrumentation is always present; the overlay adds the collectors and turns export on.
+    overlay = yaml.safe_load((DEPLOY / 'compose.observability.yaml').read_text(encoding='utf-8'))['services']
+    images = {name: service['image'] for name, service in overlay.items() if 'image' in service}
+    assert images == {'otel-collector': 'otel/opentelemetry-collector-contrib:0.128.0', 'jaeger': 'jaegertracing/jaeger:2.6.0',
+                      'prometheus': 'prom/prometheus:v3.4.1', 'alertmanager': 'prom/alertmanager:v0.28.1', 'grafana': 'grafana/grafana:12.0.2'}
+    for name in images:
+        service = overlay[name]
+        assert service['read_only'] is True and service['cap_drop'] == ['ALL'] and 'backend' in service['networks'], name
+        assert all(port.startswith('${UAP_BIND_IP:-127.0.0.1}:') for port in service.get('ports', [])), name
+    assert overlay['core']['environment'] == {'MANAGEMENT_OTLP_TRACING_ENDPOINT': 'http://otel-collector:4318/v1/traces'}
+    for name in ('worker', 'temporal-worker', 'semantic'):
+        assert overlay[name]['environment'] == {'OTEL_EXPORTER_OTLP_ENDPOINT': 'http://otel-collector:4318'}, name
+    for name, service in services.items():  # the base file never exports
+        assert not any(key.startswith(('OTEL_EXPORTER', 'MANAGEMENT_OTLP')) for key in service.get('environment', {})), name
+    assert services['core']['environment']['UAP_MANAGEMENT_PORT'] == '9464' and services['worker']['environment']['UAP_METRICS_PORT'] == '9464'
+    assert 'deploy/compose.observability.yaml' in deploy_tool.SITE_OVERLAYS and 'deploy/compose.observability.yaml' in deploy_tool.COMPOSE_FILES
+    for name in deploy_tool.OBSERVABILITY_FILES:
+        assert (DEPLOY / 'observability' / name).is_file() and 'observability/' + name in deploy_tool.CONFIG_DEPLOY_FILES, name
+    collector = yaml.safe_load((DEPLOY / 'observability' / 'collector.yaml').read_text(encoding='utf-8'))
+    assert collector['processors']['redaction']['allow_all_keys'] is False
+    # Found in the 2026-11-23 drill: the processor filters resource attributes too; without these every span arrived
+    # in Jaeger as missing-service-name.
+    assert {'service.name', 'service.namespace'} <= set(collector['processors']['redaction']['allowed_keys'])
+    assert 'redaction' in collector['service']['pipelines']['traces']['processors']
+    gateway = (DEPLOY / 'nginx.conf').read_text(encoding='utf-8')
+    assert 'actuator' not in gateway and '9464' not in gateway  # metrics never go through the public gateway

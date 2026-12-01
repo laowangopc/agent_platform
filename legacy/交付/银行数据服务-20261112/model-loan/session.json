@@ -1,18 +1,3 @@
-{
-  "customerId": "P3401000002",
-  "id": "bank-9ac9d8e2cb5315a2e658ae93281bebb48d77",
-  "intent": {},
-  "mode": "loan",
-  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
-  "requiredFields": [
-    "amount",
-    "term_months",
-    "purpose",
-    "guarantee",
-    "channel",
-    "stage"
-  ],
-  "state": "NEED_INPUT",
-  "revision": 1,
-  "createdAt": "2026-11-12T03:28:01.507117198Z"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:903d215a6c66030abd66992da8b19bc4aaa24001d104e73583b046ccfcbd3202
+size 404

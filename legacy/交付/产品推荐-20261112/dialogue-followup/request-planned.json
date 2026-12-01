@@ -1,7 +1,3 @@
-{
-  "clientRequestId": "request-2",
-  "expectedRevision": 2,
-  "message": "我接受本金随市场波动，本次是首次购买，金额5万元、90天以内继续保留。",
-  "intent": {},
-  "executionMode": "model"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:3abf3dd94e76342f5a1894cf9f4dc23e1e1bbf8cfde1104d81e9b89e2ba6a682
+size 229

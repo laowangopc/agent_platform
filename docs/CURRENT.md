@@ -1,0 +1,110 @@
+# 当前状态（CURRENT）
+
+本文件回答四个问题：**当前发行是什么、从哪里进入、各组件是什么版本、还有哪些已知缺口**。
+它是项目"当前状态"的唯一入口；按日期记录的历次发布与交接条目已原样归档到 `docs/history/`，其中的约束继续有效。
+
+最后更新：2026-11-28。版本表由脚本从源文件生成，CI 会校验它与源码一致；其余内容手工维护，每次发布或期次状态变化时同步更新。
+
+## 1. 现状：两条线
+
+| | 重构后的私有化交付（仓库 main） | 线上 124.221.210.78（重构前的发行） |
+| --- | --- | --- |
+| 是什么 | `platform/deploy` 的 Docker Compose 交付，`uapctl` 安装、升级、备份、恢复、回退、离线包 | 2026-11-04 起部署在共享主机上的完整平台：Core、Studio、Worker、Semantic、Temporal worker、独立 PostgreSQL、Keycloak、OPA、MinIO、Super-agent 与 DSH Team |
+| 状态 | **尚未正式发布，也没有部署到任何服务器。** 第 1～3 期（可观测性部分）和第 5 期的大部分已在源码中完成并通过测试；正式发布还差性能基线和人工版权审查（见第 4 节） | 据仓库记录，最后一次后台发行是 `20261112T043552632384Z-product-recommendation-v1`（`legacy/交付/产品推荐-20261112/FINAL-HANDOFF.json`）；Studio 静态界面的最后记录是 2026-11-08 的各项修订（`docs/history/` 中的 AGENTS 条目）。**本文件没有在线核验线上状态** |
+| 切换 | 按用户决定（2026-11-28）：正式发布之后，才把线上切换到重构后的交付形态 | 切换前不改线上 |
+
+重构的目标模型和各期范围见 [重构总体方案](重构总体方案-20261113.md)；架构决策见 [ADR 索引](adr/README.md)。
+
+## 2. 入口
+
+| 内容 | 位置 |
+| --- | --- |
+| 私有化交付手册（安装、升级、备份恢复、离线包、门禁、CI、对象存储、银行扩展、可观测性） | [docs/私有化交付手册-20261113.md](私有化交付手册-20261113.md) |
+| 业务人员与平台管理员操作手册 | [platform/docs/操作手册-业务人员与平台管理员.md](../platform/docs/操作手册-业务人员与平台管理员.md) |
+| 架构决策 ADR 0001～0007 | [docs/adr/](adr/README.md) |
+| 重构总体方案与各期状态 | [docs/重构总体方案-20261113.md](重构总体方案-20261113.md) |
+| 统一调用接口 `/api/v1` | [docs/智能体统一调用接口与渠道迁移-20261113.md](智能体统一调用接口与渠道迁移-20261113.md) |
+| 本地全量验证 | `python3 platform/local/central_verify.py --profile full` |
+| 持续集成 | `.github/workflows/ci.yml`（各 job 与本地步骤的对应关系见交付手册 §7.1.1）；编排组件契约 `.github/workflows/orchestration-contract.yml` |
+| 源码修订记录 | `docs/source-revisions/` |
+| 重构前的旧运行栈（只读归档） | `legacy/`，说明见 `legacy/LEGACY.md`；历史证据在 Git LFS 中 |
+| 线上入口（重构前的发行） | `https://124.221.210.78:9443/platform/`；Core API `/platform/api`；OIDC `/identity/realms/uap`。账号与口令不写入仓库 |
+
+## 3. 版本
+
+<!-- BEGIN GENERATED: versions (platform/scripts/current_versions.py --write) -->
+### 交付镜像（Compose 文件中固定的标签）
+
+| 镜像 | 使用它的 Compose 文件 |
+| --- | --- |
+| `pgvector/pgvector:0.8.0-pg16` | compose.yaml |
+| `uap/semantic:1.0.0` | compose.yaml |
+| `uap/worker:1.0.0` | compose.yaml |
+| `uap/dsh-host:1.0.0` | compose.yaml |
+| `uap/core:1.0.0` | compose.yaml |
+| `uap/studio:1.0.0` | compose.yaml |
+| `temporalio/auto-setup:1.27.2` | compose.yaml |
+| `temporalio/ui:2.36.0` | compose.yaml |
+| `quay.io/keycloak/keycloak:26.3.4` | compose.yaml |
+| `openpolicyagent/opa:1.4.2-static` | compose.yaml |
+| `uap/objectstore:2025-04-22` | compose.yaml |
+| `alpine:3.21.3` | compose.yaml |
+| `uap/core-banking:1.0.0` | compose.banking.yaml |
+| `uap/banking-mock:1.0.0` | compose.mock.yaml |
+| `otel/opentelemetry-collector-contrib:0.128.0` | compose.observability.yaml |
+| `jaegertracing/jaeger:2.6.0` | compose.observability.yaml |
+| `prom/prometheus:v3.4.1` | compose.observability.yaml |
+| `prom/alertmanager:v0.28.1` | compose.observability.yaml |
+| `grafana/grafana:12.0.2` | compose.observability.yaml |
+| `uap/worker-pdf:1.0.0` | compose.pdf.yaml |
+| `nginx:1.28.0-alpine` | compose.production.yaml |
+
+### 平台镜像的运行基础镜像（各 Dockerfile 最后一个 FROM）
+
+| Dockerfile | 基础镜像 |
+| --- | --- |
+| `Dockerfile.banking-mock` | `python:3.12.12-slim-bookworm` |
+| `Dockerfile.core` | `eclipse-temurin:21.0.9_10-jre-jammy` |
+| `Dockerfile.dsh` | `node:24.11.1-bookworm-slim` |
+| `Dockerfile.objectstore` | `debian:bookworm-slim` |
+| `Dockerfile.semantic` | `eclipse-temurin:21.0.9_10-jre-jammy` |
+| `Dockerfile.studio` | `nginx:1.28.0-alpine` |
+| `Dockerfile.worker` | `python:3.12.12-slim-bookworm` |
+| `Dockerfile.worker.pdf` | `python:3.12.12-slim-bookworm` |
+
+### 组件与关键依赖
+
+| 组件 | 版本 | 来源 |
+| --- | --- | --- |
+| Core | 1.0.0（spring-boot-starter-parent 3.4.6） | `platform/core/pom.xml` |
+| Semantic | 1.0.0 | `platform/semantic/pom.xml` |
+| Worker | 1.0.0；temporalio 1.34.0、fastapi 0.161.1、uvicorn 0.54.0、psycopg 3.3.6、pydantic 2.14.1、httpx 0.28.1、opentelemetry-sdk 1.45.2 | `platform/worker/uv.lock` |
+| Studio | react 19.2.0、antd 5.27.6、vite 7.1.12、typescript 5.9.3 | `platform/studio/package-lock.json` |
+| DeepSeek Harness | 0.2.2-alpha.3（运行时 `deepseek-harness@0.2.2-alpha.3/uap-v1`，Node 24.11.1） | `platform/collaboration/orchestration.lock.json` |
+| Super-agent | `deepseek-ai/dsh-superagent-prototype` 提交 `8c32a9dc5d72c033816c6a8110b37f40cf94fba4`（适配器 `superagent-8c32a9d`） | `platform/collaboration/orchestration.lock.json` |
+<!-- END GENERATED: versions -->
+
+## 4. 已知缺口
+
+| 缺口 | 现状 | 出处 |
+| --- | --- | --- |
+| 性能基线 | 按用户决定暂不做。目标：平台同步接口 p95 ≤ 3 秒（不含模型生成时间） | 重构方案第 3 期；交付手册 §11 第 1 条 |
+| 人工版权审查 | 需要法务签署，包括 MinIO（AGPL v3.0）和 Grafana（AGPL v3.0，只在 `--observability` 叠加层中）的结论 | 交付手册 §11 第 1、3 条；`docs/法务审查材料-镜像与组件许可证-20261119.md` |
+| 正式发布 | 上面两项完成前，只能用 `uapctl drill` 演练，不能产出正式包 | 交付手册 §11 第 1 条 |
+| Grafana、Jaeger 的生产访问 | 只能在本机或经 SSH 隧道访问；网关子路径加 Keycloak 登录还没做。告警阈值是初始值 | 交付手册 §11 第 5 条 |
+| Worker 多实例 | 按用户决定推迟到有高可用需求时；还差取消请求路由、进程内时钟、Compose 多副本与路由 | 交付手册 §11 第 4 条 |
+| 依赖漏洞 | 2026-11-28 基线：trivy 严重级 0 个、高危 27 个；pip-audit 发现 pypdf 6.21.2 有 7 个、soupsieve 3.0.4 有 1 个已知漏洞；npm audit 0 个。非严重级的尚未逐个评估升级 | 交付手册 §7.1.1 |
+| CI 中的 GitHub Actions | 按版本标签固定，还没有固定到提交摘要 | `.github/workflows/ci.yml` |
+| 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`，3 个领域 8 个应用）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |
+| 银行领域第二层不在 CI 中 | 2 核 GitHub runner 上银行应用快照构建失败（4 核沙箱 8/8 通过）。按用户 2026-12-01 决定，CI 第二层只评测制造和人力资源；银行 6 个应用每次发版前在 4 核以上主机用 `eval_domains.py` 评测并保存证据 | 交付手册 §7.1.1、`.github/workflows/delivery-build.yml` |
+| `examples/`、`banking/packages/` 的本体校验 | 不在 CI 中（第一层只校验规则判定） | 交付手册 §7.1.1 |
+| 业务资产化与策略治理 | 第 4 期，未开始（银行规则映射迁入领域包或 DMN 等） | 重构方案第 4 期 |
+| 银行推荐工具的门禁数据 | 按用户决定留在 SQLite，不迁 PostgreSQL | 交付手册 §8.3 |
+| 旧运行栈回归测试 | `legacy` CI job 只出报告；有 2 个既有失败（`test_live_agent`），其余通过 | `.github/workflows/ci.yml` |
+| Z 盘正式归档 | 多轮交付的 Z 盘归档仍待挂载后完成 | `docs/history/` 中的 AGENTS 条目 |
+
+## 5. 怎么更新本文件
+
+- 第 3 节只能由脚本生成：`python3 platform/scripts/current_versions.py --write`。CI（`lint-changed` job）运行 `--check`，与源码不一致时挡合并。
+- 第 1、2、4 节手工维护：发布、部署、切换或期次状态变化时同步修改，并在修订记录中注明。
+- 不在本文件里写账号、口令、密钥或客户数据。

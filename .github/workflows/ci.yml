@@ -1,0 +1,226 @@
+name: ci
+
+# General CI (refactor phase 5). Each job mirrors a platform/local/central_verify.py step; see the delivery manual.
+# Blocking: tests, contracts, SBOM generation, lint of changed Python files, line endings of changed files, the
+# generated versions block of docs/CURRENT.md, critical
+# vulnerabilities and leaked secrets. Report only: legacy tests and non-critical findings.
+# No secrets are used; LFS objects (legacy/交付 evidence) are never downloaded.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UAP_METRICS_PORT: '0'          # tests must not bind the Worker metrics port
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - name: Core and the banking extension (central_verify steps core, core-banking)
+        working-directory: platform
+        run: mvn -B -ntp verify -pl core-banking -am
+      - name: Semantic (central_verify step semantic)
+        working-directory: platform/semantic
+        run: mvn -B -ntp verify
+
+  eval-rules:
+    # Evaluation layer 1: every checked-in rule golden case on the real semantic engine (no model). Layer 2, the
+    # deterministic execution cases through Core's assembly evaluation, runs in delivery-build on the Compose stack.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - name: Build the semantic engine
+        working-directory: platform/semantic
+        run: mvn -B -ntp package -DskipTests
+      - name: Rule golden cases against the running engine
+        working-directory: platform
+        run: |
+          export UAP_SERVICE_TOKEN="TEST_ONLY-ci-$(openssl rand -hex 16)" UAP_SEMANTIC_PORT=8091 UAP_SEMANTIC_DATA="$RUNNER_TEMP/semantic"
+          mkdir -p "$UAP_SEMANTIC_DATA"
+          java -jar semantic/target/semantic-service-1.0.0.jar > "$RUNNER_TEMP/semantic.log" 2>&1 &
+          for attempt in $(seq 1 60); do curl -fsS http://127.0.0.1:8091/health > /dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8091/health > /dev/null
+          python3 scripts/eval_rules.py --base-url http://127.0.0.1:8091 --output "$RUNNER_TEMP/eval/eval-rules.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-rules
+          path: ${{ runner.temp }}/eval/eval-rules.json
+          if-no-files-found: warn
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Worker environment
+        working-directory: platform/worker
+        run: uv sync --locked --all-extras --group dev --python 3.12
+      - name: Worker tests (SQLite)
+        working-directory: platform/worker
+        run: uv run --frozen pytest -q tests && uv run --frozen pytest -q integration_mvp/tests
+      - name: Contracts, banking extension tests, operations scripts
+        working-directory: platform
+        run: |
+          worker/.venv/bin/python contracts/verify_schemas.py
+          worker/.venv/bin/python -m pytest -q banking/tests
+          worker/.venv/bin/python -m pytest -q scripts/tests
+
+  python-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: ci_admin, POSTGRES_PASSWORD: ci-test-only, POSTGRES_DB: postgres}
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci_admin" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      UAP_WORKER_STATE_DSN: postgresql://worker_app@127.0.0.1:5432/uap_worker
+      UAP_HARNESS_POSTGRES_DSN: postgresql://worker_app@127.0.0.1:5432/uap_worker
+      UAP_WORKER_DB_PASSWORD: worker-test-only
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - name: Worker state database (UTF8, as db-bootstrap creates it)
+        env: {PGPASSWORD: ci-test-only}
+        run: |
+          psql -h 127.0.0.1 -U ci_admin -d postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE worker_app LOGIN PASSWORD 'worker-test-only'" \
+            -c "CREATE DATABASE uap_worker OWNER worker_app ENCODING 'UTF8' TEMPLATE template0"
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Worker environment
+        working-directory: platform/worker
+        run: uv sync --locked --all-extras --group dev --python 3.12
+      - name: Worker and workbench tests on PostgreSQL
+        working-directory: platform/worker
+        run: uv run --frozen pytest -q tests && uv run --frozen pytest -q integration_mvp/tests
+
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22.20.0', cache: npm, cache-dependency-path: platform/studio/package-lock.json}
+      - name: Studio build and tests (central_verify step studio)
+        working-directory: platform/studio
+        run: npm ci && npm run build
+      - name: TypeScript SDK (central_verify step sdk)
+        working-directory: platform
+        run: node studio/node_modules/typescript/bin/tsc --noEmit --strict --target ES2022 --module ESNext --lib ES2022,DOM worker/sdk/typescript/uap.ts
+      - name: Collaboration host trace context
+        working-directory: platform/collaboration
+        run: node --test tests/trace-context.test.mjs
+
+  legacy:
+    # The archived /api/open/v1 stack (legacy/, ADR 0002): reported, never blocking.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Legacy regression tests (failures become a warning, not a red check)
+        run: |
+          (cd platform/worker && uv sync --locked --all-extras --group dev --python 3.12)
+          uv pip install --python platform/worker/.venv/bin/python pillow python-pptx
+          platform/worker/.venv/bin/python -m pytest -q tests \
+            || echo "::warning title=legacy tests::Legacy regression tests failed (report only, ADR 0002); see the job log"
+
+  sbom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Worker environment (installed package metadata for licenses)
+        working-directory: platform/worker
+        run: uv sync --locked --all-extras --python 3.12
+      - name: CycloneDX SBOM and license inventory
+        working-directory: platform
+        run: python3 scripts/license-inventory.py --output "$RUNNER_TEMP/inventory" --maven-cache "$HOME/.m2/repository" --python worker/.venv/bin/python
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-and-licenses
+          path: |
+            ${{ runner.temp }}/inventory/sbom.cdx.json
+            ${{ runner.temp }}/inventory/license-inventory.json
+          if-no-files-found: error
+
+  lint-changed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false, fetch-depth: 0}
+      - name: Base of this change
+        id: base
+        run: echo "ref=${{ github.event.pull_request.base.sha || github.event.before }}" >> "$GITHUB_OUTPUT"
+      - name: Line endings of changed files stay as they were
+        run: python3 platform/scripts/ci/line_endings.py "${{ steps.base.outputs.ref }}" HEAD
+      - name: Changed Python files have no syntax errors or undefined names
+        run: |
+          pip install --quiet ruff==0.17.6
+          python3 platform/scripts/ci/lint_changed.py "${{ steps.base.outputs.ref }}" HEAD
+      - name: docs/CURRENT.md versions block matches the pinning files
+        run: python3 platform/scripts/current_versions.py --check
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false, fetch-depth: 0}
+      - name: Leaked secrets in this change (blocking)
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0 git --config /repo/.gitleaks.toml \
+            --log-opts="$base..HEAD" --no-banner --redact /repo
+      - name: Critical vulnerabilities in dependency files (blocking)
+        run: |
+          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0 fs --scanners vuln --severity CRITICAL --exit-code 1 --quiet /src
+      - name: High vulnerabilities (report only)
+        if: always()
+        run: |
+          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0 fs --scanners vuln --severity HIGH --exit-code 0 --quiet /src
+      - name: Python advisories, pip-audit (report only; no severity data)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install --quiet pip-audit==2.10.1
+          pip-audit --disable-pip --no-deps -r platform/worker/requirements.lock --progress-spinner off
+      - name: Studio runtime dependencies, npm audit (blocking on critical)
+        if: always()
+        working-directory: platform/studio
+        run: npm audit --omit=dev --package-lock-only --audit-level=critical

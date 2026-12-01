@@ -15,6 +15,8 @@ from urllib.parse import quote, urlsplit
 import httpx
 
 ROOT = Path(__file__).resolve().parent
+# The ontology version the application packages reference (see generate_packages.ONTOLOGY_VERSION).
+ONTOLOGY_VERSION = '1.0.1'
 
 
 class InstallationError(RuntimeError):
@@ -46,7 +48,7 @@ def load(name):
 
 
 def ontology(client, review_token, core_url):
-    bundle = load('ontology/reference-1.0.0/bundle.json')
+    bundle = load('ontology/reference-'+ONTOLOGY_VERSION+'/bundle.json')
     route = '/api/ontology-bundles/'+quote(bundle['id'], safe='')+'/versions/'+bundle['version']
     current = client.call('GET', route, missing=True)
     if current is None:
@@ -67,7 +69,8 @@ def ontology(client, review_token, core_url):
             'pending':[] if current['status']=='RELEASED' else ['A different authorized reviewer must review the immutable ontology version']}
 
 
-def apps(client, args):
+def connections(client, args):
+    """The versioned Mock connections (connections.json), created once with the Mock token in the secret vault."""
     identity = client.call('GET', '/api/me')
     token = os.getenv('BANKING_MOCK_TOKEN', '')
     if not token:
@@ -75,12 +78,6 @@ def apps(client, args):
     host = urlsplit(args.mock_url).hostname
     if not host:
         raise InstallationError('Mock base URL is invalid')
-    settings = client.call('GET','/api/environment-binding')
-    if settings.get('releaseMode') == 'strict' and args.environment != settings['environmentId']:
-        raise InstallationError('Requested deployment environment differs from this server')
-    bundle = client.call('GET','/api/ontology-bundles/china-banking-ontology/versions/1.0.0')
-    if bundle['status'] != 'RELEASED':
-        raise InstallationError('Banking ontology must be RELEASED by an actual separate reviewer before apps can reference it')
     existing = {c['id']:c for c in client.call('GET','/api/connections')}
     revisions = {}
     for original in load('connections.json')['connections']:
@@ -98,6 +95,17 @@ def apps(client, args):
             connection['secrets']={'headers':{'Authorization':'Bearer '+token}}
             result=client.call('POST','/api/connections',connection)
             revisions[connection['id']] = result['revision']
+    return revisions
+
+
+def apps(client, args):
+    settings = client.call('GET','/api/environment-binding')
+    if settings.get('releaseMode') == 'strict' and args.environment != settings['environmentId']:
+        raise InstallationError('Requested deployment environment differs from this server')
+    bundle = client.call('GET','/api/ontology-bundles/china-banking-ontology/versions/'+ONTOLOGY_VERSION)
+    if bundle['status'] != 'RELEASED':
+        raise InstallationError('Banking ontology must be RELEASED by an actual separate reviewer before apps can reference it')
+    revisions = connections(client, args)
     summaries=[]
     for path in sorted((ROOT/'packages').glob('*.json')):
         package=json.loads(path.read_text(encoding='utf-8'))
@@ -149,7 +157,7 @@ def apps(client, args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--core-url',default=os.getenv('UAP_CORE_URL','http://127.0.0.1:8080'))
-    parser.add_argument('--stage',choices=['ontology','apps'],default='ontology')
+    parser.add_argument('--stage',choices=['ontology','connections','apps'],default='ontology')
     parser.add_argument('--mock-url',default=os.getenv('BANKING_MOCK_URL','http://banking-mock:8094'))
     parser.add_argument('--environment',default=os.getenv('UAP_ENVIRONMENT_ID','banking-mock'))
     parser.add_argument('--publish',action='store_true',help='Run real publication gates, synchronize Mock sources and deploy; intended for centralized validation')
@@ -159,7 +167,7 @@ def main():
         raise SystemExit('Set UAP_ACCESS_TOKEN to an authorized administrator/build identity')
     try:
         client=Client(args.core_url,token)
-        result=ontology(client,os.getenv('UAP_REVIEWER_ACCESS_TOKEN',''),args.core_url) if args.stage=='ontology' else apps(client,args)
+        result=ontology(client,os.getenv('UAP_REVIEWER_ACCESS_TOKEN',''),args.core_url) if args.stage=='ontology' else {'connections':connections(client,args)} if args.stage=='connections' else apps(client,args)
         print(json.dumps(result,ensure_ascii=False,indent=2))
     except InstallationError as exc:
         raise SystemExit(str(exc)) from None

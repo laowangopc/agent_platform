@@ -1,0 +1,21 @@
+{
+  "revisionId": "20261128-rehearsal-reviewed-overlay-v1",
+  "recordedAt": "2026-11-28T13:52:35.926222+00:00",
+  "baseCommit": "0753108df3e0257af9fa798d24772b82a35d45ba",
+  "scope": "Orchestration deploy rehearsal packages the 20261112 overlay from the commit that recorded its manifest (cd72452), not from the working tree; later edits to harness_runtime.py (already on main) and host.mjs no longer break the contract workflow. The operator tool deploy_orchestration.py keeps refusing a checkout that differs from the manifest.",
+  "actuallyRun": [
+    "tools/orchestration_contract.sh (ORCHESTRATION_CONTRACT_PASSED)",
+    "tools/rehearse_orchestration_deploy.py: 10/10 PASS, REHEARSAL_PASSED"
+  ],
+  "notRun": [
+    "No server, SSH, systemd or docker touched; no model call"
+  ],
+  "changes": [
+    {
+      "path": "tools/rehearse_orchestration_deploy.py",
+      "bytes": 12787,
+      "sha256": "84a895e38c454a9e63a9bf310b2259144faf0f9c91a7fc89bd066d933da1b534",
+      "operation": "modify"
+    }
+  ]
+}

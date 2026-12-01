@@ -37,6 +37,7 @@ from urllib.parse import quote, urlsplit
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+DOMAIN_VERSION = json.loads((ROOT / 'domains' / 'manifest.json').read_text(encoding='utf-8'))['version']
 ROLES = ('builder', 'reviewer', 'operator')
 APP_IDS = frozenset(('bank-corporate-account', 'bank-credit-exposure',
     'bank-credit-materials', 'bank-knowledge', 'bank-sme-presign',
@@ -169,7 +170,7 @@ def expectations(path):
     if not isinstance(value, dict) or value.get('classification') != 'SYNTHETIC_MOCK_SYNC_EXPECTATIONS' or not isinstance(rows, dict) or set(rows) != APP_IDS:
         raise MissingInput('Independent post-sync expectations must cover exactly all eight applications')
     for app, row in rows.items():
-        if not isinstance(row, dict) or row.get('version') != '1.1.0' or not isinstance(row.get('inputs', {}), dict) or not isinstance(row.get('expectedDecisions'), dict) or not row['expectedDecisions']:
+        if not isinstance(row, dict) or row.get('version') != DOMAIN_VERSION or not isinstance(row.get('inputs', {}), dict) or not isinstance(row.get('expectedDecisions'), dict) or not row['expectedDecisions']:
             raise MissingInput('Post-sync expectations need an explicit version, inputs and decisions')
         if any(status not in {'pass', 'fail', 'unknown', 'not_applicable'} for status in row['expectedDecisions'].values()):
             raise MissingInput('Unknown expected decision status')

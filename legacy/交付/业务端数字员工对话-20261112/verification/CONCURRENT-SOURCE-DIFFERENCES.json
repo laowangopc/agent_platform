@@ -1,12 +1,3 @@
-{
-  "differences": [
-    {
-      "path": "platform/docs/BANK-DATA-RECOMMENDATION.md",
-      "expectedSha256": "efa0e517e5a9687520b7ff2adcd269b39732b7639daeb4e170dda59dcc14d554",
-      "cloudSha256": "eb24d53a111bf66f2c689694db661c29de832dcc2a931b196f489c86f6babfa1",
-      "expectedBytes": 12179,
-      "cloudBytes": 12179
-    }
-  ],
-  "fileCount": 996
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:d60d24edc36e1e340ec32bae7d9e4d20c0de2a98e62f9a4c998023cb1e67c391
+size 367

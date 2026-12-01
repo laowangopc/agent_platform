@@ -1,0 +1,407 @@
+{
+  "revisionId": "20261123-observability-v1",
+  "recordedAt": "2026-11-23T12:20:39.183265+00:00",
+  "baseCommit": "ca9adfcbea82612c1c98e59b1719ae3d2618886d",
+  "scope": "Phase 3 observability (ADR 0007): W3C trace context and spans across Core (server, JDK-HttpClient calls to Worker/Semantic/OPA, X-Request-Id), Worker (FastAPI, httpx, Temporal TracingInterceptor, Harness nodes, model and tool calls), Semantic (OpenTelemetry SDK server spans) and the collaboration host (trace context stored with each task); low-cardinality business metrics on internal port 9464; the optional --observability overlay (OpenTelemetry Collector, Jaeger, Prometheus with 10 alert rules, Alertmanager, Grafana with 3 dashboards) with allow-list filtering in the Worker exporter and the Collector. No production server touched; no model called.",
+  "actuallyRun": [
+    "Core 329, core-banking 54, Semantic 81, Worker 513+1 skipped (SQLite) / 514 (PostgreSQL 16), workbench 242/246, collaboration host trace-context 2, ops 310",
+    "Temporal local test server: one trace from a request through workflow and activity; production workflows validate in the sandbox with the interceptor",
+    "--observability drill 7/7 on an empty Docker daemon with pulls blocked: one /api/system trace with uap-core, uap-worker and uap-semantic in Jaeger; no secret values in exported spans; all Prometheus targets up; 10 rules loaded; test alert in Alertmanager; 3 Grafana dashboards",
+    "same bundle without the overlay 7/7: internal metrics served, no service configured to export traces",
+    "evidence directories contain none of the 14 checked secret values",
+    "central_verify --profile full local 9/9"
+  ],
+  "notRun": [
+    "performance baseline (user decision: not now)",
+    "Grafana/Jaeger behind the production gateway with Keycloak login",
+    "alert thresholds are initial values, to be tuned after a baseline",
+    "observability volumes are not in platform backups (diagnostic data)",
+    "first drills failed on a rejected Prometheus flag, on resource attributes removed by the Collector redaction processor (spans as missing-service-name) and on sandbox disk under 5 GiB; all fixed or cleared and re-run"
+  ],
+  "changes": [
+    {
+      "path": "docs/adr/0007-可观测性.md",
+      "bytes": 3915,
+      "sha256": "83cfbc0c67327e38949aa0e932b9b22cc61379da8719b6c54bcb6c66e5e05801",
+      "operation": "add"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "bytes": 1333,
+      "sha256": "186ba703da83fa292d7c2d50aa3fc0c5511e0c9b61aad40da7ead070a84f465e",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/法务审查材料-镜像与组件许可证-20261119.md",
+      "bytes": 5867,
+      "sha256": "3efbd2f2a9f351fae9213633eed960fb153ebec14b280a49eb389ff1fa80e414",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 47164,
+      "sha256": "14d646b437768a7775e5334e96ff220efced50acbd76d8297c68f2b5a66de698",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 18610,
+      "sha256": "e48d1f41dfa8be4deb3ee73b855f683d259d4b8e786c288f2f4c484a6b328ff5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/collaboration/host.mjs",
+      "bytes": 6775,
+      "sha256": "ba561c53ad6e2153c41abceaa448b210c89efdf01deb988a0b7a5aee5dcce341",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/collaboration/tests/trace-context.test.mjs",
+      "bytes": 863,
+      "sha256": "a438aa365a082ab4e04d882f72cc26588e1c41d50144ef7918da69e77bbba1d3",
+      "operation": "add"
+    },
+    {
+      "path": "platform/collaboration/trace-context.mjs",
+      "bytes": 645,
+      "sha256": "e923be877f7d5df855233a074a84af54c0923f5513f1a5294e84f0ee82fc3b4c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/pom.xml",
+      "bytes": 3120,
+      "sha256": "6f4c64e4f74ebd6cb5e9bd0c66f36e172dd431017befba5a993362f3cc0ad8d3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationService.java",
+      "bytes": 25107,
+      "sha256": "dddc0f08d0714fcf96e665187e40e1b321cf040475983371a1c8ded4f1fb67a9",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/CollaborationService.java",
+      "bytes": 22382,
+      "sha256": "33610c1548dedff458e81dcf5cf862e334fda7d9660c3a2b892a676d475ecb91",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/Errors.java",
+      "bytes": 2830,
+      "sha256": "be22637fd9e9f0135c3ee3e80fc93ee96d2c134b476c5eff02f654391a677a48",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 14441,
+      "sha256": "2b37217b7c49c27df5d8aeb5e03a32102eb9765cd075335cc5f6fe25bb02c1d3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/GovernanceService.java",
+      "bytes": 7767,
+      "sha256": "275b7da92002c98a3c1620a6ec1f18800828e4ff0f444dbbbd1df9e377c3dfd2",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ManagementPort.java",
+      "bytes": 1029,
+      "sha256": "edda1499b7f1bdf00d8306b616fcd6cce57f00c46640da46781a724164b2a62d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/OutboundTracing.java",
+      "bytes": 4508,
+      "sha256": "02da4fbb11496187275f424828ca9e48eb0de1ce9e923c5634a9bd4a6df534d2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformMetrics.java",
+      "bytes": 2226,
+      "sha256": "5e26e00caa7629f3c8df4d747e182d4980d08a290a72d26270897cfc12011a4d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RemoteServices.java",
+      "bytes": 5432,
+      "sha256": "b7b3ec8c16c48ab05f5730a6ea358138c41ffe77e12290c87e2b3f863a6c7a47",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RequestIdFilter.java",
+      "bytes": 2272,
+      "sha256": "e3229df8f561d938c454429b091f08b53b83111621eeecde2d3b5472ea83e227",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 55999,
+      "sha256": "10c57ddacb88420d7be8cee8a8f3c2dac536a004a8e3ec1d9e32f0a2fc5c6e08",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/SecurityConfiguration.java",
+      "bytes": 10847,
+      "sha256": "04f7607515622c36242ff34463b5c82dd081426422920b52fae5ca3f00fdc514",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/WorkbenchService.java",
+      "bytes": 6986,
+      "sha256": "843ef34efb6c84047843da07d73b1b365349d30dc0d858a475538846eb20fbb8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 3236,
+      "sha256": "6947d4ca7847add612704da77fc1e32f6b604202f7727934a247d0507842ce48",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ObservabilityTest.java",
+      "bytes": 7143,
+      "sha256": "2c4cc1a5889ad27369418df2ef5648b6673d3e83265a72456ae50bf9f72dd732",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/resources/config/application.properties",
+      "bytes": 119,
+      "sha256": "e1f35d9477b8654bef59c00e782104a822228a994abc33e7ff32162cdea3f418",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 4666,
+      "sha256": "286d00a339f696e549366cb89501fb25ee2331ef31525527c9185da3ee1eec9a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 44748,
+      "sha256": "e954a590a4a771882dd6e4c6fb75de339be0916076a00b037be425daf16909a5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/compose.observability.yaml",
+      "bytes": 4964,
+      "sha256": "ec1ed854893370da485fd58446740c27c78f58c6843bfce30ee490529ce9b099",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 27590,
+      "sha256": "f28733c619732d2651136254a1bf52888dafc1b7c3db9842ad741484ed2c9bac",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/deploy/observability/alertmanager-entrypoint.sh",
+      "bytes": 914,
+      "sha256": "91ff7d3e781dc5310e55e07b07c494ad7f56c1f0ca9ca611a380296493e37764",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/alerts.yml",
+      "bytes": 4101,
+      "sha256": "ef417f6921f329efe7c921df074b03699f9fb5b741ab5bd6e86993932b46cc9b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/collector.yaml",
+      "bytes": 2732,
+      "sha256": "120b47f7dcb8cc95bb4c29b94e515ebbcafeba675b7f33e403ccbb414f914429",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/forward-none.yaml",
+      "bytes": 113,
+      "sha256": "0c3ca1375722fc8b9d63c58525a57e20ff756ef9b9d3356c6d23644a4214aa98",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/forward-otlp.yaml",
+      "bytes": 450,
+      "sha256": "f7b02146c0e558a647f074515e2537516874ebd6204b84b70a15e71254d73c4d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/dashboards/uap-overview.json",
+      "bytes": 5213,
+      "sha256": "a08d5dd3b97e178d438cd6469c98bff64aea81d527622c894f2d1230ac31dcae",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/dashboards/uap-runs-models.json",
+      "bytes": 4042,
+      "sha256": "74f195165259eb4c8ce5bc03caaa648cedf0fa2fcec0746f26aef55707491670",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/dashboards/uap-tools.json",
+      "bytes": 2328,
+      "sha256": "55a2803b047e3651db094679666e95cf1c9b19b6dd857a60a6a4147bbdf40113",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/provisioning/dashboards/uap.yaml",
+      "bytes": 171,
+      "sha256": "95514b3ca3898d641cc4573496fb4d6fe7a176a05f7804a59c813a3c9d9611d7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/provisioning/datasources/uap.yaml",
+      "bytes": 304,
+      "sha256": "f589771137123bda472378967f7249e12a92c337307ebbdd99929f1f9938eb66",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/jaeger.yaml",
+      "bytes": 860,
+      "sha256": "3085eaec19cea67cf7917435600cdb2c0ad9ff238d8759355698d39c0b1d50f5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/observability/prometheus.yml",
+      "bytes": 949,
+      "sha256": "ca773e46e3685e154a43b36674690977718cbec20b168599302f7253f9be4136",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 42191,
+      "sha256": "5bcbc606b8d4f8d97cf88ac6f86fb91e236c780cfe140c37aa0e170a545a87a0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 63414,
+      "sha256": "89f645986676c3f78f725c0f5e498f76e2097e65a57713c2b083d3bc8da218d0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/rights-review-template.py",
+      "bytes": 6345,
+      "sha256": "1bf63b3435850ab3749d9000123208cdf747d363982e61e212d4fea7dc7d1a5b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 28727,
+      "sha256": "90d6c215e479a532bb31adbe07aa0a48432040b3521bcf7c1101016f989b6b0b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/pom.xml",
+      "bytes": 6199,
+      "sha256": "4b9e92c8f07934dce2925c1316b5dce7ff4b73ec25a03a033e438abbd106af2d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "bytes": 14836,
+      "sha256": "86ef5a64d05d1ef4f27e180bd1d3b8547b1f657fce460ba034e5e867a36b9a1d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticTelemetry.java",
+      "bytes": 4565,
+      "sha256": "2ed6b5270eda54fa078d8bda897dbae5fa3043f8f623cdd9e6b5e69d75873cdf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/SemanticTelemetryTest.java",
+      "bytes": 3069,
+      "sha256": "33012273814092a5ede4c8704d56fb78d77942de009b3671438e61558b10a16e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 5592,
+      "sha256": "34e325dbfd3155c6941fe67e8f63b991b9b57dae002074988ca8b32d11a45b20",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/integration_mvp/store.py",
+      "bytes": 79211,
+      "sha256": "c3affc71f2f3207f148aeb2ab4638bc9c9a92802f7d039f46e559fb8bcdde5c1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/pyproject.toml",
+      "bytes": 1495,
+      "sha256": "7a40f9d9c402b955ee0c1dc622fbbeedbae6b3a3b326b2b169a9f8d51264ea93",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/requirements.lock",
+      "bytes": 50163,
+      "sha256": "ad789acdfd46e996b77a3feed364b60adb059cb1f9933441c8839f5a21695eda",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/test_telemetry.py",
+      "bytes": 4040,
+      "sha256": "102a3af5749f837d5de986dc7f5a26a5db93efd3cecd3db67cfa19605edf20e4",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/test_telemetry_temporal.py",
+      "bytes": 2857,
+      "sha256": "8687a4cd9435dc2c492a22cf07db61c98316ae415c70c24a0bc3f5cbec7429e4",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/app.py",
+      "bytes": 15278,
+      "sha256": "f017440f2e6b7e5146eb896832c74f280f112d39e0e9d5ae60aef64e650b414f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/authorization.py",
+      "bytes": 2553,
+      "sha256": "e03d9e9e19ce0ad57e2874156b617437b32a6f8285118fc1e1dde6ded8712cd2",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/capabilities.py",
+      "bytes": 37737,
+      "sha256": "5e41526c42744d730dedf43e451eb73e1d0766b1009a3a6617a64c5888c9a50b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "bytes": 33520,
+      "sha256": "b8d42b9b9eb935113009b1abfd5b2819fa90c76be259f93c721863289598eab5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/model_gateway.py",
+      "bytes": 13331,
+      "sha256": "f93a09c1433ab6c5889c1f02bd834e94a7a275b36e3138ad5f2aba555e13d593",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/telemetry.py",
+      "bytes": 13214,
+      "sha256": "bb01466a63f850308a35608dc7f5673044d8cb63e69c35565ad0802fd0a8c8ae",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/temporal.py",
+      "bytes": 5295,
+      "sha256": "bff1f5170eb155b215d8849e3ed0d699aeb17ca9996dd471b5fd0f75d7b59354",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/workflow_api.py",
+      "bytes": 4284,
+      "sha256": "faba9755c5b0cecd1b7bfcaee18b97d5eb5e3f578b0ad4e4a63394b04cba1092",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uv.lock",
+      "bytes": 183846,
+      "sha256": "bff6d875b15f6d60d24f3b1227819e5fcbfbe907864255f61554652fb0e9202b",
+      "operation": "modify"
+    }
+  ]
+}

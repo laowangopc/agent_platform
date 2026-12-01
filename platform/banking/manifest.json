@@ -5,27 +5,27 @@
   "sourceMode": "mock",
   "applications": {
     "packages/bank-knowledge.json": {
-      "sha256": "e647324ac775d377696c45a4d4131ba8d6598df07c4bf4f4971abf7b190d402e",
+      "sha256": "efb073a13078c28cdb53075c4518dd91a8a0a8f041f92db520de067e4b113a41",
       "goldenCases": 21
     },
     "packages/bank-corporate-account.json": {
-      "sha256": "8851b98c4c9ef4786b19b4b8ada151fced731d6669f7c7a731a4f2117654e57b",
+      "sha256": "d0b3de6441695d31952d4abb8b48a3b8418430bf06286115153b06f68966d53b",
       "goldenCases": 21
     },
     "packages/bank-credit-materials.json": {
-      "sha256": "6ff605a16ef6ffe594bdd2a9010a09643fdf6ea79bfc0b9b4de7487cba7c5002",
+      "sha256": "5649b432b50871a612e4b15225e33bfbaf7643f003e6a1a142aeb2bc33a546a6",
       "goldenCases": 21
     },
     "packages/bank-credit-exposure.json": {
-      "sha256": "4ed0af10cf510d72173b5bf050ae13370a97da888db13184689c708796970728",
+      "sha256": "5dfa6af7104643fe689ab89c66e8281f22cd3227b794dc27c265d15be6c7315d",
       "goldenCases": 21
     },
     "packages/bank-wealth-suitability.json": {
-      "sha256": "a809b2cdc0e6f53748938a2622be4a70cf24491b0b7ce672d8486184935276ef",
+      "sha256": "0d3501500333e9063c6f69812d67130cb5997c65d8c6e34331d7211760ee20d7",
       "goldenCases": 21
     },
     "packages/bank-sme-presign.json": {
-      "sha256": "edb9785bccfaf3fdaf2128fbf4fb293144c61f43ad70c113ba1e798a023570ed",
+      "sha256": "395cfe1bebfd56a58de77e63afb67bbc9deda593e3953e722146f9c220ec2efb",
       "goldenCases": 21
     }
   },

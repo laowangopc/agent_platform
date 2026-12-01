@@ -1,18 +1,3 @@
-{
-  "clientRequestId": "request-1",
-  "expectedRevision": 1,
-  "message": "理财咨询，金额5万元，首次购买，我接受本金波动，最晚用款日2027年12月31日。",
-  "intent": {
-    "amount": {
-      "amount_minor": 5000000,
-      "currency": "CNY",
-      "scale": 2
-    },
-    "principal_requirement": "accept_fluctuation",
-    "purchase_stage": "initial",
-    "cash_need_date": "2027-12-31",
-    "channel": "mobile",
-    "stage": "consultation"
-  },
-  "executionMode": "deterministic"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:c23922e893a12992437d4de22c6980ba4d29c4de081e0036c0c580d7f9fee8d5
+size 526

@@ -1,19 +1,3 @@
-@prefix r: <urn:uap:recommendation:> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-r:EligibleCandidateShape a sh:NodeShape ;
-  sh:targetClass r:EligibleCandidate ;
-  sh:property [ sh:path r:ruleSatisfied ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:saleable ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:audienceAllowed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:channelAllowed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:amountEligible ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:riskEligible ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:requestConstraintsSatisfied ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:hasValue true ] ;
-  sh:property [ sh:path r:minimumAmountMinor ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThanOrEquals r:requestAmountMinor ] ;
-  sh:property [ sh:path r:requestAmountMinor ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
-  sh:property [ sh:path r:applicableRisk ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThanOrEquals r:customerCapacity ] ;
-  sh:property [ sh:path r:customerCapacity ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
-  sh:property [ sh:path r:sourceRevision ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
-  sh:property [ sh:path r:productId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+version https://git-lfs.github.com/spec/v1
+oid sha256:847d38f2a1a3655c13a468ab4189bcced5e6b888aaf807da6911c1eeb474c944
+size 1898

@@ -1,16 +1,3 @@
-{
-  "files": [
-    {
-      "path": "yitong-bank-data-1.2.1-all-customers-20261112.zip",
-      "sha256": "85c79f232e45b8254081d733449a2666b0e4fc96a4634833522cdfab71c42ed8",
-      "bytes": 27495568
-    },
-    {
-      "path": "authorization-update.json",
-      "sha256": "abcbe10f2f04ee0ad6349a20b8d6a489d6be63f2338a304d8eb4187a2be664c9",
-      "bytes": 4747
-    }
-  ],
-  "state": "PREPARED_VERIFIED_NOT_DEPLOYED",
-  "credentialsIncluded": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:b3980b95d2c5dbd3a8d73a8ea635f551c1bb0780042d3fb4211599d6e91c2427
+size 461

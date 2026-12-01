@@ -1,7 +1,3 @@
-{
-  "status": "PASS",
-  "contract": "1.2.0",
-  "operations": 79,
-  "schemasChecked": 158,
-  "referencesResolved": true
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:0509970f4682a9da5c863eb31ecfd44dbe95851710f38ade48bd4f4eb8bdf52d
+size 128

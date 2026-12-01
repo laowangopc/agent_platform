@@ -1,11 +1,3 @@
-{
-  "status": "PASS_PROTECTED_SERVICES_WITH_INDEPENDENT_VERSION_UPDATE_RECORDED",
-  "nonUapContainersUnchanged": 55,
-  "businessGatewayConfigsUnchanged": 5,
-  "workerSemanticTemporalAndProductStudioPidsUnchanged": true,
-  "bankCredentialUnchanged": true,
-  "bankDomainAssetsUnchanged": true,
-  "bankPackageVersion": "1.2.1",
-  "concurrentPackageUpdatePreserved": true,
-  "newPorts": 0
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:cf1a194dc3c23b8c463ebc4eaed0a708f18a7d3d330c7a29cf6514c98b39142d
+size 398

@@ -1,0 +1,728 @@
+{
+  "revisionId": "20261129-banking-ontology-mock-abox-v1",
+  "recordedAt": "2026-11-29T01:39:53.084904+00:00",
+  "baseCommit": "f5c4fce2db3ecb9dda82ddef32386c600ad5ca18",
+  "scope": "Banking reference ontology 1.0.1 = 1.0.0 byte for byte plus one TEST_ONLY synthetic instance graph selected as the ABox (build_bundle.py --derive-from); 13 instance-level shapes have targets and conform, the 4 evidence-envelope shapes (metadata terms, never instance facts) are allowEmpty with a stated reason. Cascade by new versions only: banking packages 1.0.1 (PACKAGE_VERSION/ONTOLOGY_VERSION; shared skills, templates, Mock connections unchanged), domain assets 1.1.1 (1.1.0 kept), installer pin and tools read the current versions. eval_domains runs the installer per application with fresh sign-ins; banking stays opt-in for layer 2 until the engine-timeout and two package seed gaps are decided.",
+  "actuallyRun": [
+    "Semantic OntologyEngineTest 10/10 (new: 1.0.1 valid, 13 shapes covered, 4 evidence shapes not_applicable; existing: 1.0.0 invalid)",
+    "/ontology/compile 1.0.1 valid=true; injecting a mixed-stage instance fails AgreementStageShape and AccountStageShape",
+    "eval_rules on 1.1.1 paths: 352/352",
+    "Fresh mock stack, engine timeout overridden to 85 s for the measurement only: ontology 1.0.1 validated and released by the separate reviewer; bank-corporate-account, bank-credit-exposure, bank-credit-materials, bank-knowledge, manufacturing, human-resources evaluated and published; bank-sme-presign and bank-wealth-suitability fail CANDIDATE_VALIDATION_FAILED (ReviewFindingShape, ProductShape: no seed target)",
+    "Same stack with the shipped 30 s engine timeout (earlier run): banking snapshots ENGINE_TIMEOUT",
+    "scripts/tests and banking/tests: 347 passed"
+  ],
+  "notRun": [
+    "CI with banking in layer 2 not run (banking opt-in)",
+    "No server touched; no model call"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9362,
+      "sha256": "a9d6487df3fea1e0ac7be2655a9d930ad684f8583425c70e886a1258a77b69f9",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 51888,
+      "sha256": "e6c0645165cd2a6a358db13fc5e3b53515bc5762c6b1f89d43c2ae4e536c38bf",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/generate_packages.py",
+      "bytes": 55564,
+      "sha256": "e1b3fcf39cfc0ce29323a83170b0dd957cb11de05269abe37886aa2ab58124e3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/install.py",
+      "bytes": 10300,
+      "sha256": "a37779ed0dce0530ab721c48b2b70a8febfa845b3abe28f283ca09b4879543b3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/manifest.json",
+      "bytes": 2414,
+      "sha256": "f63529c6a8f419b16beb8bf96d6dcd2d74871f99fe25fc671504505329d21cb6",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/ontology/README.md",
+      "bytes": 4769,
+      "sha256": "7a6d174abb62d97338cfa01f06abea1c856a2c8f31fd829362f26a8f485730a1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/ontology/build_bundle.py",
+      "bytes": 9909,
+      "sha256": "c5fc6498e16cd7659e4c7759465d9a558ec403163ce778428a3a758d13899f6c",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/bundle.json",
+      "bytes": 328699,
+      "sha256": "21145362ced279ac12184fc1f6106561778b276fac0555dbba48adf7994c465d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/abox/candidates/boc-public-v0.1.trig",
+      "bytes": 82451,
+      "sha256": "bf37a489972844178b89c16d90b1be9129ebe6d001b27a6522937bda1efd9a0d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/abox/test-only/mock-instances-v1.trig",
+      "bytes": 1666,
+      "sha256": "a466a4167829a7f1a12b4be161e2fa1ec82854acbafa237ccc6ec723411d5664",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/manifests/sources-v0.1.json",
+      "bytes": 5747,
+      "sha256": "7372a76e019d9ac42c3ee05e68f32ca47e29fa549f777eb0e661ce1c39a4eb23",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/provenance/assertions-v0.1.json",
+      "bytes": 87482,
+      "sha256": "bed10e7ee2681d5ea6d3114d29fe24f2772468541dcbce2328737359ac7ef9f2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/provenance/curation-v0.1.ttl",
+      "bytes": 709,
+      "sha256": "2dec873484d74ad7d2331b36f8e600b3624b413c4ca520f19db5d355bdb356f9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ01.rq",
+      "bytes": 170,
+      "sha256": "c1c80eb891aeea67353c33d15eb54002fc999aba91b53030f100a65d8980ece9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ02.rq",
+      "bytes": 310,
+      "sha256": "750b12ca900dcd6f1b37eba976dfc141bff6648f7be353c4ff50551ced51b3c9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ03.rq",
+      "bytes": 159,
+      "sha256": "c5609991be52253b9333f30a5e8d0035a62c5db3bab439fb990f303af0b8007f",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ04.rq",
+      "bytes": 194,
+      "sha256": "710bba66179c43eefaddc746e5a920090e841b1f1a9d88ff2b9fe98e87e1e715",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ05.rq",
+      "bytes": 375,
+      "sha256": "80edcb4e76276387cd30bb2caacb113de1dec996ecfeb13dbd23aab14405e1c5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ06.rq",
+      "bytes": 331,
+      "sha256": "ef6281970cd765ebd70a453694cab7c39cc5055f5f181d22d1bb1eb28a83fae6",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ07.rq",
+      "bytes": 880,
+      "sha256": "1118eaadd1d4d3e80a30b3e30bad7f2b43a5e609b6b5929a4d5efcf4d2363daf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ08.rq",
+      "bytes": 393,
+      "sha256": "3d0a86a549a0107937d94c478947ae7a8859d3da83721c723518962636825d29",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ09.rq",
+      "bytes": 157,
+      "sha256": "9c1f4a62974ce27f5448ceb64bb4a29ae06d1c550f4fc69ece9bca7384134925",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ10.rq",
+      "bytes": 489,
+      "sha256": "dc3416eac47bd7d830638eff0665fa6f645e1ff99a1fa586606a6f8695424044",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ11.rq",
+      "bytes": 326,
+      "sha256": "bbdb43f6e79fbd445a957a9c757be824773f7ab368a9baa203814c76ba4495c5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ12.rq",
+      "bytes": 407,
+      "sha256": "eefa9b4caa7f5e8cc30316201d7cf522861ca0ac772ae33f4cf7c7e91feb18d2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ13.rq",
+      "bytes": 552,
+      "sha256": "1fd3bfd59a1c5b0d1b3afc72cc27757a73f387fae46db26b47f7ac4eca196c01",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ14.rq",
+      "bytes": 353,
+      "sha256": "b0d41fc98c884c536a9ec0821249bb5458075294153e216246946134897932e2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ15.rq",
+      "bytes": 318,
+      "sha256": "92a80325fbc506299ecad4d3532454556647354ea0fd985d23f9ae8ece97a97b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ16.rq",
+      "bytes": 671,
+      "sha256": "a9ab700b39c6c5c1ea700a518e7e1821f1eba25c8c6238e22a677a0e138d38ba",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ17.rq",
+      "bytes": 1022,
+      "sha256": "3b781853f37b1e5abab0ab4bcb7737da0cf4686deddfa560fede063a800849b6",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/CQ18.rq",
+      "bytes": 145,
+      "sha256": "59c017917d8ac295357508cd7682894125dff7654826d1eb63d05a2fc67b324d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/queries/cq/contracts.json",
+      "bytes": 16615,
+      "sha256": "7e280ae3641bff5f080fd54b6a0177b48fd59a8ebd3725e8c794f02713862b50",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/ontology.ttl",
+      "bytes": 575,
+      "sha256": "aac1062cdd57e9a63a0d51d956f4ed5fc2b1c2d16aa62723f7ae8a4c3e44ecd2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/account.ttl",
+      "bytes": 1919,
+      "sha256": "b4d760745e852cfde02b929d69a564b7153d13f6275af41574f2d79f7a8f840e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/core.ttl",
+      "bytes": 2406,
+      "sha256": "bbd4f8d961967d87feba1a6c1f09519f08204ad3ae0c6bbc1f9d1244ebb9369a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/credit.ttl",
+      "bytes": 1778,
+      "sha256": "de3b69cd119a020542019d0e217b3106c4cf077c93a39fd499eb11bde6ea9b7c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/organization.ttl",
+      "bytes": 3690,
+      "sha256": "39ea95d35ed0aeb48b7270773f027a2cc21edea8ddf5183211bec0a95f67c9d9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/payment.ttl",
+      "bytes": 932,
+      "sha256": "abfdfd6d163f521e98a6d38207d19d19de3f0c429377cde0481f391a3c60151c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/provenance.ttl",
+      "bytes": 6760,
+      "sha256": "85b40272ac20ac464505c578b8327dc59db4ffa17d9b6cbcbbf9f016756b2d26",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/public-source-text.ttl",
+      "bytes": 1456,
+      "sha256": "a81881869da0552e398cc5dd86c566084b8dc98a870e7b7a49e64e405a4a4bfc",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/retail.ttl",
+      "bytes": 956,
+      "sha256": "863d0ededf56ad5cc83c49008a5a50f11af246b156de46fb2df5f25f364ae97e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/rbox/service.ttl",
+      "bytes": 2045,
+      "sha256": "e95a6a47b94a364b2f89f710b722f0efad667a62fe71b7af82172b33e4f07b4a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/account.ttl",
+      "bytes": 1720,
+      "sha256": "2d3195b8adbaf22f373d52aa7e9b7030ef5637edd9375b3c99ecbc1a8e8962cb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/core.ttl",
+      "bytes": 3645,
+      "sha256": "223c6ff2faac35bdd4676c04545c139a014b77119d467bd8d2087d372fe43396",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/credit.ttl",
+      "bytes": 2647,
+      "sha256": "898e946f43c9719d4b76f2b5e7ec4a24be26c14b92cbdccd72c63366825bab18",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/organization.ttl",
+      "bytes": 4180,
+      "sha256": "1ab7d91ec1932a993c86bd1c3cbc1600878c98149f178d40b68225edce45cd5d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/payment.ttl",
+      "bytes": 1784,
+      "sha256": "b85ba6832c1e6abd2612b69844bb492ebdafe3763ce717715df93aa34249d17a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/provenance.ttl",
+      "bytes": 2570,
+      "sha256": "ba007d69a7b56e5fecca6b77bb92b5b1cbdccb1201d02dac4d07baf9941bc91e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/retail.ttl",
+      "bytes": 2261,
+      "sha256": "8d004124b07e40d4e4a47da483d4bb36321dfee00f660dca38c3de4be0f9f2d5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/schema/tbox/service.ttl",
+      "bytes": 2746,
+      "sha256": "7889d7d1553eafc720ba4668e16a0be105ff0a312953ef9eb40e63908747c7f9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/shapes/assertions.ttl",
+      "bytes": 3615,
+      "sha256": "021e38af861ff5288d55226401636fa459fb2d05b9e524512d05161a918bf7a7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/shapes/entity-stages.ttl",
+      "bytes": 3876,
+      "sha256": "268ec739222c63fa9d66f0a25e45419d6fb5ed0114b348b75b2db3547858b51e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/shapes/organization.ttl",
+      "bytes": 575,
+      "sha256": "a9e0ad942400be4ea509bae3f06b7195265e5b4c47767fd7a4b5900997e9801d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/shapes/participation-balance.ttl",
+      "bytes": 1211,
+      "sha256": "2cce4b9a5511d9aa15abf228b26356132270f4e349ada32f32cb47a7874a68a2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/shapes/temporal.ttl",
+      "bytes": 1692,
+      "sha256": "7bd73c0798591f96993fa8bf7f264c71de3d8dfe1e0f0190e27e8060de317cba",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F01-negative.ttl",
+      "bytes": 254,
+      "sha256": "d78b7c5bd48b4c8ccc49a5d39900b3552c9867d72c0081ca7140226fea284deb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F01-positive.ttl",
+      "bytes": 733,
+      "sha256": "3fb9c2d5393a9a6fe4536b779d3c63a604c231ffb7969ab51136902f294d9b6a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F02-negative.ttl",
+      "bytes": 375,
+      "sha256": "74f47c886b4658ecb00d54dadcfe76fd4680715b24331be33125c5ed8bbbf61e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F02-positive.ttl",
+      "bytes": 789,
+      "sha256": "d784aeb431725861ca5273215552a14e177554921fe39cef837a999aff796a4e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F03-negative.ttl",
+      "bytes": 464,
+      "sha256": "27e7ec97457891c041234161f5a4a30fd968e2de570ee61a08cef5f9ab39d096",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F03-positive.ttl",
+      "bytes": 504,
+      "sha256": "805819dc856d3fb2cc83bec03ec2c0f2a651ceda9b87439fc6e8cb9dfd184e8f",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F04-negative.ttl",
+      "bytes": 235,
+      "sha256": "13a1c9bf27c4fa8fbf28fff51098ac4df329afc2e134eabfe98f77e50cbd1f6c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F04-positive.ttl",
+      "bytes": 360,
+      "sha256": "da9787aa77db141306fa1de00b55deec708e3c8eac8366967439c99ced08b52b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F05-negative.ttl",
+      "bytes": 274,
+      "sha256": "2bda4a37b33fc9cddb51eb7dc35acf135bc88622997703c9c9972e5208589a21",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F05-positive.ttl",
+      "bytes": 375,
+      "sha256": "eb14335988344017065e2f6cf08fa978266247053fbb2a88a383fd369814cd5d",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F06-negative.ttl",
+      "bytes": 1274,
+      "sha256": "74ab3e82e5f9bb377383be746e29b7bc57be4ddf983b03e195a62f3f62d14ce3",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F06-positive.ttl",
+      "bytes": 1314,
+      "sha256": "afce7c6833a35d52684f264e540bb5cbd10e058ddb2095ed272fd2aa6dae4b29",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F07-negative.ttl",
+      "bytes": 403,
+      "sha256": "964cd21cd54f714ab4f45dddfd68f73c368ebe38c2c86b7241e9d05a393b90fa",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F07-positive.ttl",
+      "bytes": 201,
+      "sha256": "559fab99acc2adf98fb045dc12b7fb16acdc2bb241658ac858093bba15f744a8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F08-negative.ttl",
+      "bytes": 357,
+      "sha256": "a9c429fbb86b001f723c0b2ec0a4450b1ffd43cba82660ab3c744c17f282435a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/tests/fixtures/test-only/F08-positive.ttl",
+      "bytes": 273,
+      "sha256": "13f3f5436bf33d1fd0f847fc536c6a9d25c67816b2b9e470327af09ee226dde7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/originals/vocab/banking-terms.ttl",
+      "bytes": 10429,
+      "sha256": "50d44785ecba349e0f92eee7b0f8e87da18bf7ea0ba2fa2a983d6f6ff04b9b6b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/reference-1.0.1/source-manifest.json",
+      "bytes": 10060,
+      "sha256": "d1062bb85aeb4827db57421b92deafa8715522395a50fc0acd2a101bc4e852be",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/ontology/test-only/mock-instances-v1.trig",
+      "bytes": 1666,
+      "sha256": "a466a4167829a7f1a12b4be161e2fa1ec82854acbafa237ccc6ec723411d5664",
+      "operation": "add"
+    },
+    {
+      "path": "platform/banking/packages/bank-corporate-account.json",
+      "bytes": 48268,
+      "sha256": "d0b3de6441695d31952d4abb8b48a3b8418430bf06286115153b06f68966d53b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-credit-exposure.json",
+      "bytes": 51779,
+      "sha256": "5dfa6af7104643fe689ab89c66e8281f22cd3227b794dc27c265d15be6c7315d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-credit-materials.json",
+      "bytes": 49180,
+      "sha256": "5649b432b50871a612e4b15225e33bfbaf7643f003e6a1a142aeb2bc33a546a6",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-knowledge.json",
+      "bytes": 46653,
+      "sha256": "efb073a13078c28cdb53075c4518dd91a8a0a8f041f92db520de067e4b113a41",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-sme-presign.json",
+      "bytes": 71854,
+      "sha256": "11fdb8fcdd0a81d9ae1a7eb4575a6e54183546e886aeb0dec264e1fb4b0109d4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-wealth-suitability.json",
+      "bytes": 50888,
+      "sha256": "ef7b6e5ced82cdbdddb51484b84f5bcd6ec973ea8eac59ec7fbc487270a9d7b7",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/alignment-gaps.json",
+      "bytes": 1612,
+      "sha256": "1e9d2fb090125d0b64778c074ed28c49fe6cb3a7e35eabb3c823bff88f1c22cd",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-corporate-account.json",
+      "bytes": 46849,
+      "sha256": "112492965ba96956be41c4e19f043c6f9dfdfa59ecbb889066ab2c2bc3c07b38",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-credit-exposure.json",
+      "bytes": 49832,
+      "sha256": "81615e3ac6ec9ce558c755dc21dedaeb55ff90ffe1f96e5af485a8cb45de4e04",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-credit-materials.json",
+      "bytes": 48085,
+      "sha256": "de8a4b918b15fa00d17b55a8142c85151dba489e00ced30bb58d5f4c9093a0f9",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-knowledge.json",
+      "bytes": 44522,
+      "sha256": "7a595330fe93749689fd4436fc918e9539d29bf5f02fd7fc27867777c347f8bf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-sme-presign.json",
+      "bytes": 69976,
+      "sha256": "d3ed0847f249ad106872c5250237fc73192a9b5f5f53fdf4609c8c26fb77b9cf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/applications/bank-wealth-suitability.json",
+      "bytes": 49728,
+      "sha256": "3fb974d9eb23e7681274e7a7ae319a1ff9cc877aa6d6349317c288e78dd088ce",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/foundation.json",
+      "bytes": 19329,
+      "sha256": "6f68f75d5c68b6bbef6fb9cc491ae5fed86a4f4e4897dd690a633dd3be9a9565",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/implementation.json",
+      "bytes": 1226,
+      "sha256": "3bfa90885c78445b26d1065a0bddfb783b1bde179f6e36e899b2a946624b4504",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/ontology-bundle.json",
+      "bytes": 2394020,
+      "sha256": "65df92d8594de05bbbdcade5c32024b25f5f74f2e3031644a4cb65eeea6a4605",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/profile.json",
+      "bytes": 15436,
+      "sha256": "505f85c2b03a2eb6f2e440a07125a3cb36da168dfe0848d870c60838f303b471",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/projection-dispositions.json",
+      "bytes": 30548,
+      "sha256": "feef41f6ff2616efe4c0d8e22896c4271c251041d09b4c860bf9a4a697c4b808",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.1/semantic-mappings.json",
+      "bytes": 7621,
+      "sha256": "81d312d13b96b69ade20929bf00d1c93cf2a5cdcb8ddebc12dda6f2836697757",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.1/applications/human-resources.json",
+      "bytes": 33200,
+      "sha256": "124964ccdd5e70da90b96cea4fb3ed8e96c617e5a9e9c26e26222f92a2e1c59f",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.1/foundation.json",
+      "bytes": 3593,
+      "sha256": "1aebdd57fa5f530af34ef7e8d4e4a45776794045c0c06bbe341857cf52936333",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.1/implementation.json",
+      "bytes": 74,
+      "sha256": "92c2ae07b5fb760d6bd33debaf68ebf3f16e033942bfcda7bd4430c19e8c3d35",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.1/profile.json",
+      "bytes": 767,
+      "sha256": "d470fd6e75473f45f7bfaf9fad5e78c02dcac597ad38f7e9e385ba15dad1169b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manifest.json",
+      "bytes": 1058,
+      "sha256": "a9ce1e6f0cb498613204998903159c969f79e3c96744b72066703aa6b6aa2763",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.1/applications/manufacturing.json",
+      "bytes": 34214,
+      "sha256": "d390450f7f802fbde4b22b3c23d1378adc94e88d33e96856f2c46a6695af46ef",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.1/foundation.json",
+      "bytes": 3589,
+      "sha256": "31cfc235b48b1e5ce7984dd4f1aaab52d4ed200415c0f4e6e2f07e3c45f18e49",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.1/implementation.json",
+      "bytes": 74,
+      "sha256": "92c2ae07b5fb760d6bd33debaf68ebf3f16e033942bfcda7bd4430c19e8c3d35",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.1/profile.json",
+      "bytes": 765,
+      "sha256": "2bc0b088d50aea7ba5c0a1e4dbf9d3847fa7a54c054d97814b87c200c7d0989a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/mock-expectations.json",
+      "bytes": 4653,
+      "sha256": "9c86800c2dc9618b830f469726e22479bf1c8b58160fba6b41a6cab71a74d0f5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/shared/1.1.1/validate-input-completeness.json",
+      "bytes": 2117,
+      "sha256": "e9ee0c71e918ac8bc3f4effcc8e3bb090eab71462a6640db30b13ce8c0afc098",
+      "operation": "add"
+    },
+    {
+      "path": "platform/local/iteration_acceptance.py",
+      "bytes": 38136,
+      "sha256": "6625a272e0ac7a415f71c553c3473cd0baf2da3fb438e17abf002d703b002fa3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/local/ontology_contract_probe.py",
+      "bytes": 12018,
+      "sha256": "e32e7a1b0095e171abb02b6aceb23fbb737122260e2229cfdd337f585948b59f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/local/verify_banking_kyc.py",
+      "bytes": 31788,
+      "sha256": "ea3b39d000e61c1c3f053ea48920274d6064243ad8531d85fbb62c4b32cb4af4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/local/verify_banking_workflow.py",
+      "bytes": 28251,
+      "sha256": "03f5eeb430812b70c1d34965b1137239ea8c4fe444588bfb28aa4e570ee3e72b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/build_domain_assets.py",
+      "bytes": 28412,
+      "sha256": "a937b5fa84a01c6e5bf748455b3874ec6b10ec5067ed66c7909fecf0dae50ef5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_domains.py",
+      "bytes": 18822,
+      "sha256": "2ea39ba977a8ec63f1bf0e0c5fd480358c6a3202a2c9e84ab125aedc2167281f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_rules.py",
+      "bytes": 7364,
+      "sha256": "fa67e31b16fcccef450857310226cc06490b53ed07d73f777fc935e257ee924d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/install_domain_assets.py",
+      "bytes": 29845,
+      "sha256": "d6af5470bcf6d7c282042f7388c084cb8b55171b14a7483b8c520560f8d58f4e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_domain_iteration_assets.py",
+      "bytes": 5336,
+      "sha256": "6ec9bb6f9c64b1b849635977a78aa440944ea482cae0df8fb68095296f5aa5c1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_eval_domains.py",
+      "bytes": 3513,
+      "sha256": "b3343b7c77d519d2df3e5153b6de198d65914dfc565dbbc209861645174ac2de",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_eval_rules.py",
+      "bytes": 5881,
+      "sha256": "00276305d96ed684deb6e65582076ed9ba8e8a57d484a3be76c02cac4c191848",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_install_domain_assets.py",
+      "bytes": 15302,
+      "sha256": "e57f4d1c859b9fc981653e25f199674a859dc57754698219a8d4afcdf08955b1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_iteration_acceptance.py",
+      "bytes": 14865,
+      "sha256": "0ab39ada1ba4c85408fe8c7e5b578b65e7036248b60367c4e6ffd2646c57ba9e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/OntologyEngineTest.java",
+      "bytes": 10265,
+      "sha256": "6d29464889599f3ebd611408c9006715102df37f96b78d8217d14b0337c3635c",
+      "operation": "modify"
+    }
+  ]
+}

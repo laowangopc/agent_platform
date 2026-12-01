@@ -1,0 +1,46 @@
+{
+  "classification": "TECHNICAL_ALIGNMENT_NOT_BANK_POLICY",
+  "gaps": [
+    {
+      "capabilityId": "bank.accounts.read",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "bank.transactions.read",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "bank.kyc_reviews.read",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "bank.business_events.read",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "decision.results",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "decision.issues",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "capabilityId": "ontology.query",
+      "reason": "保留本地操作；锁定子集中无经核实的一对一标准操作",
+      "status": "LOCAL_CONTRACT"
+    },
+    {
+      "concept": "LegalEntity",
+      "targetIri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity",
+      "reason": "目标尚未在锁定原件中定位；未生成映射",
+      "status": "MAPPING_GAP"
+    }
+  ]
+}

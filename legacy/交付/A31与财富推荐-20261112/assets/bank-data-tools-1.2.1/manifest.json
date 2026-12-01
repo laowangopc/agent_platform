@@ -1,27 +1,3 @@
-{
-  "id": "bank-data-read-tools",
-  "version": "1.2.1",
-  "recordedAt": "2026-11-12T06:09:58.906107+00:00",
-  "sourcePath": "E:\\屹通\\demo\\澄川银行\\交付\\银行数据服务接入交接-20261112\\bank-data.openapi.json",
-  "sourceOpenApiSha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f",
-  "files": [
-    {
-      "path": "operations.json",
-      "sha256": "64d59a2f27f19c9065ec95b8aec33668b787b5977cc7862b847ec3f83d056a5f",
-      "bytes": 1057536
-    },
-    {
-      "path": "tool-definitions.json",
-      "sha256": "f9fcf66fbc62ba5b84e50d23e2101dbbcae1adb3a5294dc988590a9231b128a8",
-      "bytes": 1914545
-    },
-    {
-      "path": "sources/bank-data.openapi.json",
-      "sha256": "706dfd3c0dfdf40bc0c70be74de629ad7a88c5972b7dfaa87e9ffbe92b7d8f9f",
-      "bytes": 1514370
-    }
-  ],
-  "operationCount": 79,
-  "standaloneSchemasValidated": 158,
-  "credentialsIncluded": false
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:67fae18f1098c63020659eafa969e7543b633b8215790dd640a8d851af3f1bce
+size 942

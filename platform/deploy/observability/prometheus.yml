@@ -1,0 +1,32 @@
+# Prometheus for the --observability overlay (ADR 0007). All targets are on the internal backend network.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+  external_labels:
+    environment: ${UAP_ENVIRONMENT_ID}
+rule_files:
+  - /etc/prometheus/alerts.yml
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+scrape_configs:
+  - job_name: uap-core
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: [core:9464]
+  - job_name: uap-worker
+    static_configs:
+      - targets: [worker:9464]
+  - job_name: uap-temporal-worker
+    static_configs:
+      - targets: [temporal-worker:9464]
+  - job_name: uap-semantic   # OTLP metrics, re-exposed by the Collector
+    static_configs:
+      - targets: [otel-collector:8889]
+  - job_name: otel-collector
+    static_configs:
+      - targets: [otel-collector:8888]
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]

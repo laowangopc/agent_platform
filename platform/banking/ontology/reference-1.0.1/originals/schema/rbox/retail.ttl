@@ -1,0 +1,14 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:issuerCategory a owl:ObjectProperty ; rdfs:label "发行主体类别"@zh ; rdfs:comment "发行主体的类别，不把代销机构推为发行方。"@zh ; rdfs:range cb:SubjectCategory .
+
+cb:hasSuitabilityRequirement a owl:ObjectProperty ; rdfs:label "具有适当性要求"@zh ; rdfs:comment "指定供给版本的适当性要求，不证明客户满足。"@zh ; rdfs:range cb:SuitabilityRequirement .
+
+cb:hasRiskAssessment a owl:ObjectProperty ; rdfs:label "具有风险评估"@zh ; rdfs:comment "关联有对象、版本和日期的评估。"@zh ; rdfs:range cb:RiskAssessment .

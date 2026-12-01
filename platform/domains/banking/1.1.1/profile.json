@@ -1,0 +1,450 @@
+{
+  "id": "banking-service-domains",
+  "version": "1.1.1",
+  "name": "银行服务域与业务操作",
+  "definition": {
+    "standards": [
+      {
+        "id": "bian",
+        "version": "14.0.0",
+        "sourceUrl": "https://github.com/bian-official/public/tree/b58bf4c2c300dd018afc084e9bb24b7adaaa3500",
+        "license": "Apache-2.0",
+        "digest": "25b0b645c169cba93c07dce22879682043cc05cd587d441001cbbac851142b05"
+      },
+      {
+        "id": "fibo",
+        "version": "2026Q3",
+        "sourceUrl": "https://github.com/edmcouncil/fibo/tree/2d73435a4419b66b7c9f44cb9763e35fe8ac7890",
+        "license": "MIT",
+        "digest": "9d1e9ce709e7bf4402d5deec152bcf63dff265345dca56216a12de8c52109a44"
+      }
+    ],
+    "serviceDomains": [
+      {
+        "id": "party-reference",
+        "name": "主体资料",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "customer-due-diligence",
+        "name": "客户尽职调查",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "document-directory",
+        "name": "材料目录",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "credit-facility",
+        "name": "授信与敞口",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "collateral",
+        "name": "担保物管理",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "agreement",
+        "name": "协议与合同",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "account-activity",
+        "name": "账户与交易查询",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "suitability",
+        "name": "适当性辅助",
+        "ownerTeam": "银行实施团队"
+      },
+      {
+        "id": "evidence-decision",
+        "name": "证据与决策",
+        "ownerTeam": "银行实施团队"
+      }
+    ],
+    "operations": [
+      {
+        "id": "bank-customer-read",
+        "name": "bank.customer.read",
+        "serviceDomainId": "party-reference",
+        "capabilityId": "bank.customer.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "PartyReferenceDataDirectory",
+            "path": "/PartyReferenceDataDirectory/{partyreferencedatadirectoryid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/PartyReferenceDataDirectory.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "sha256": "fa00cf777731bb1bde3e809563df14caa37896a9e4ac34560ffaf184f8fdda79",
+              "bytes": 72526
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-customer-update",
+        "name": "bank.customer.update",
+        "serviceDomainId": "party-reference",
+        "capabilityId": "bank.customer.update",
+        "effect": "write",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "required",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "PartyReferenceDataDirectory",
+            "path": "/PartyReferenceDataDirectory/{partyreferencedatadirectoryid}/Update",
+            "method": "PUT",
+            "operationId": "Update",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/PartyReferenceDataDirectory.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "sha256": "fa00cf777731bb1bde3e809563df14caa37896a9e4ac34560ffaf184f8fdda79",
+              "bytes": 72526
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-documents-read",
+        "name": "bank.documents.read",
+        "serviceDomainId": "document-directory",
+        "capabilityId": "bank.documents.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "DocumentDirectory",
+            "path": "/DocumentDirectory/{documentdirectoryid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/DocumentDirectory.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/DocumentDirectory.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/DocumentDirectory.yaml",
+              "sha256": "6f42d3a9df0e13e896cb088ef468a4e3a9ce9ff075a65091cc6c82565ca998da",
+              "bytes": 104547
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-facilities-read",
+        "name": "bank.facilities.read",
+        "serviceDomainId": "credit-facility",
+        "capabilityId": "bank.facilities.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "CreditFacility",
+            "path": "/CreditFacility/{creditfacilityid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/CreditFacility.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/CreditFacility.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/CreditFacility.yaml",
+              "sha256": "6fee7390eb07bf3c261a3f80af1095d3a9078498e85d9f8b39f0ea352e3e04cb",
+              "bytes": 208777
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-collaterals-read",
+        "name": "bank.collaterals.read",
+        "serviceDomainId": "collateral",
+        "capabilityId": "bank.collaterals.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "CollateralAssetAdministration",
+            "path": "/CollateralAssetAdministration/{collateralassetadministrationid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/CollateralAssetAdministration.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/CollateralAssetAdministration.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/CollateralAssetAdministration.yaml",
+              "sha256": "b8e940a0c33ae720e1be3a11d2da38c704b72ef7edee6c3ed5cf170c12eac5a5",
+              "bytes": 155016
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-accounts-read",
+        "name": "bank.accounts.read",
+        "serviceDomainId": "account-activity",
+        "capabilityId": "bank.accounts.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "bank-transactions-read",
+        "name": "bank.transactions.read",
+        "serviceDomainId": "account-activity",
+        "capabilityId": "bank.transactions.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "bank-relationships-read",
+        "name": "bank.relationships.read",
+        "serviceDomainId": "party-reference",
+        "capabilityId": "bank.relationships.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "PartyReferenceDataDirectory",
+            "path": "/PartyReferenceDataDirectory/{partyreferencedatadirectoryid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/PartyReferenceDataDirectory.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/PartyReferenceDataDirectory.yaml",
+              "sha256": "fa00cf777731bb1bde3e809563df14caa37896a9e4ac34560ffaf184f8fdda79",
+              "bytes": 72526
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-kyc_reviews-read",
+        "name": "bank.kyc_reviews.read",
+        "serviceDomainId": "customer-due-diligence",
+        "capabilityId": "bank.kyc_reviews.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "bank-business_events-read",
+        "name": "bank.business_events.read",
+        "serviceDomainId": "customer-due-diligence",
+        "capabilityId": "bank.business_events.read",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "decision-results",
+        "name": "decision.results",
+        "serviceDomainId": "evidence-decision",
+        "capabilityId": "decision.results",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "decision-issues",
+        "name": "decision.issues",
+        "serviceDomainId": "evidence-decision",
+        "capabilityId": "decision.issues",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "ontology-query",
+        "name": "ontology.query",
+        "serviceDomainId": "evidence-decision",
+        "capabilityId": "ontology.query",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": []
+      },
+      {
+        "id": "document-draft",
+        "name": "document.draft",
+        "serviceDomainId": "agreement",
+        "capabilityId": "document.draft",
+        "effect": "read",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "idempotency": "read_only",
+        "evidenceRequirements": [
+          "sourceProvenance.sourceDigest"
+        ],
+        "standardMappings": [
+          {
+            "standardId": "bian",
+            "version": "14.0.0",
+            "serviceDomain": "CustomerAgreement",
+            "path": "/CustomerAgreement/{customeragreementid}/Retrieve",
+            "method": "GET",
+            "operationId": "Retrieve",
+            "relation": "related",
+            "reviewStatus": "approved",
+            "source": {
+              "path": "bian/14.0.0/release14.0.0/semantic-apis/oas3%20/yamls/CustomerAgreement.yaml",
+              "upstreamPath": "release14.0.0/semantic-apis/oas3 /yamls/CustomerAgreement.yaml",
+              "url": "https://raw.githubusercontent.com/bian-official/public/b58bf4c2c300dd018afc084e9bb24b7adaaa3500/release14.0.0/semantic-apis/oas3%20/yamls/CustomerAgreement.yaml",
+              "sha256": "b124152e93db68b5a6dee4e1f6297855db54ec3a2437bdbd22548fbdc690f04a",
+              "bytes": 46186
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

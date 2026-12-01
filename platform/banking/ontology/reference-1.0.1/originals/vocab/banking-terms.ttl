@@ -1,0 +1,95 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix term: <urn:china-banking:vocab:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+term:banking a skos:ConceptScheme ; skos:prefLabel "中国银行通用本体术语"@zh ;
+  skos:scopeNote "技术候选术语；术语IRI不同于OWL类IRI。外部等价和BOC事实不由词面确定。"@zh .
+
+term:Party a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "主体"@zh ; skos:definition "参与业务的自然人或组织；角色由具体Participation表达。"@zh ; rdfs:seeAlso cb:Party .
+
+term:Person a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "自然人"@zh ; skos:definition "自然人主体，不等于客户或借款人角色。"@zh ; rdfs:seeAlso cb:Person .
+
+term:Organization a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "组织"@zh ; skos:definition "组织主体；不自动具有独立法人资格。"@zh ; rdfs:seeAlso cb:Organization .
+
+term:RoleType a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "角色类型"@zh ; skos:definition "参与上下文中的角色类别；同一主体可在不同上下文有多种角色。"@zh ; rdfs:seeAlso cb:RoleType .
+
+term:Participation a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "参与关系"@zh ; skos:definition "由参与主体、参与上下文和角色类型组成的有身份关系，可另存时间和证据。"@zh ; rdfs:seeAlso cb:Participation .
+
+term:AgentExecution a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "Agent执行"@zh ; skos:definition "Agent任务执行；不能推出审批、合同有效或放款。"@zh ; rdfs:seeAlso cb:AgentExecution .
+
+term:ApprovalDecision a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "审批决定"@zh ; skos:definition "有授权、对象和证据的审批决定，区别于技术执行状态。"@zh ; rdfs:seeAlso cb:ApprovalDecision .
+
+term:LegalEntity a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "法律实体"@zh ; skos:definition "在适用法律下具有独立法律身份的组织；不得由名称推断。"@zh ; rdfs:seeAlso cb:LegalEntity .
+
+term:BankingGroup a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "银行集团口径"@zh ; skos:definition "按集团或合并口径表达的组织集合，与母行法律实体分别设身份。"@zh ; rdfs:seeAlso cb:BankingGroup .
+
+term:HeadOffice a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "总行经营机构"@zh ; skos:definition "作为经营或管理单元的总行，与银行法律实体分别建模。"@zh ; rdfs:seeAlso cb:HeadOffice .
+
+term:BankingBranch a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "不具独立法人资格的银行分支机构"@zh ; skos:definition "明确采用不具独立法人资格分支口径的机构；仅名称不足以赋型。"@zh ; rdfs:seeAlso cb:BankingBranch .
+
+term:Department a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "内部部门"@zh ; skos:definition "承担内部分工的组织单元，不等同职能、条线或能力。"@zh ; rdfs:seeAlso cb:Department .
+
+term:GovernanceBody a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "治理机构"@zh ; skos:definition "承担组织治理职责的机构，区别于经营部门及法律实体。"@zh ; rdfs:seeAlso cb:GovernanceBody .
+
+term:BusinessFunction a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "职能"@zh ; skos:definition "组织或岗位承担的职责内容，不是部门实体。"@zh ; rdfs:seeAlso cb:BusinessFunction .
+
+term:BusinessLine a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "业务条线"@zh ; skos:definition "业务管理条线维度，与机构隶属和部门汇报分别表达。"@zh ; rdfs:seeAlso cb:BusinessLine .
+
+term:Capability a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "业务能力"@zh ; skos:definition "组织或系统的业务能力；服务目录不证明存在同名部门。"@zh ; rdfs:seeAlso cb:Capability .
+
+term:ProductSpecification a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "产品或服务定义"@zh ; skos:definition "通用产品或服务规格，不是某行供给、合同或真实账户。"@zh ; rdfs:seeAlso cb:ProductSpecification .
+
+term:ProductOffering a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "产品或服务供给"@zh ; skos:definition "特定机构在特定范围和版本提供的供给；存在不表示客户已获准办理。"@zh ; rdfs:seeAlso cb:ProductOffering .
+
+term:Agreement a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "协议或合同"@zh ; skos:definition "有关各方之间有独立身份的协议；生效状态另行表达。"@zh ; rdfs:seeAlso cb:Agreement .
+
+term:Account a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "账户安排"@zh ; skos:definition "业务关系中的账户，不是账户产品或余额观察。"@zh ; rdfs:seeAlso cb:Account .
+
+term:BalanceObservation a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "余额观察"@zh ; skos:definition "带观察时点、币种和口径的金额记录；不同时间分别保存。"@zh ; rdfs:seeAlso cb:BalanceObservation .
+
+term:CreditFacility a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "授信安排"@zh ; skos:definition "指定范围、期限和条件的授信安排，额度不是贷款余额。"@zh ; rdfs:seeAlso cb:CreditFacility .
+
+term:LoanExposure a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "贷款敞口"@zh ; skos:definition "特定贷款关系的敞口对象；金额用余额观察表达。"@zh ; rdfs:seeAlso cb:LoanExposure .
+
+term:DisbursementEvent a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "放款事件"@zh ; skos:definition "有独立时间和证据的放款事件，不能从Agent完成或合同有效推得。"@zh ; rdfs:seeAlso cb:DisbursementEvent .
+
+term:PaymentInstruction a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "支付指令"@zh ; skos:definition "执行支付的指令，不等于已清算或已结算。"@zh ; rdfs:seeAlso cb:PaymentInstruction .
+
+term:DistributionService a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "理财代销服务供给"@zh ; skos:definition "向客户销售其他发行管理主体理财产品的供给；不意味着发行或保证收益。"@zh ; rdfs:seeAlso cb:DistributionService .
+
+term:SourceDocumentVersion a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "来源文档版本"@zh ; skos:definition "原件和规范正文的固定版本，保存URL、路径、哈希、采集及发布状态。"@zh ; rdfs:seeAlso cb:SourceDocumentVersion .
+
+term:Assertion a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "带证据声明"@zh ; skos:definition "主谓宾和来源元数据组成的声明；存在不会自动发布业务三元组。"@zh ; rdfs:seeAlso cb:Assertion .
+
+cb:CustomerRole a cb:Role ; rdfs:label "客户角色"@zh ; rdfs:comment "主体在具体业务上下文中的客户角色。"@zh .
+term:CustomerRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "客户角色"@zh ; skos:definition "主体在具体业务上下文中的客户角色。"@zh ; rdfs:seeAlso cb:CustomerRole .
+
+cb:BorrowerRole a cb:Role ; rdfs:label "借款人角色"@zh ; rdfs:comment "主体在特定借款关系中的借款角色。"@zh .
+term:BorrowerRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "借款人角色"@zh ; skos:definition "主体在特定借款关系中的借款角色。"@zh ; rdfs:seeAlso cb:BorrowerRole .
+
+cb:GuarantorRole a cb:Role ; rdfs:label "保证人角色"@zh ; rdfs:comment "主体在特定保证关系中的保证角色。"@zh .
+term:GuarantorRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "保证人角色"@zh ; skos:definition "主体在特定保证关系中的保证角色。"@zh ; rdfs:seeAlso cb:GuarantorRole .
+
+cb:IssuerRole a cb:Role ; rdfs:label "发行人角色"@zh ; rdfs:comment "主体在特定产品发行上下文的角色。"@zh .
+term:IssuerRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "发行人角色"@zh ; skos:definition "主体在特定产品发行上下文的角色。"@zh ; rdfs:seeAlso cb:IssuerRole .
+
+cb:ManagerRole a cb:Role ; rdfs:label "管理人角色"@zh ; rdfs:comment "主体在特定产品管理上下文的角色。"@zh .
+term:ManagerRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "管理人角色"@zh ; skos:definition "主体在特定产品管理上下文的角色。"@zh ; rdfs:seeAlso cb:ManagerRole .
+
+cb:DistributorRole a cb:Role ; rdfs:label "代销机构角色"@zh ; rdfs:comment "主体在特定供给或销售关系的代销角色，不推出发行或保本。"@zh .
+term:DistributorRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "代销机构角色"@zh ; skos:definition "主体在特定供给或销售关系的代销角色，不推出发行或保本。"@zh ; rdfs:seeAlso cb:DistributorRole .
+
+cb:CustodianRole a cb:Role ; rdfs:label "托管人角色"@zh ; rdfs:comment "主体在特定托管关系中的角色。"@zh .
+term:CustodianRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "托管人角色"@zh ; skos:definition "主体在特定托管关系中的角色。"@zh ; rdfs:seeAlso cb:CustodianRole .
+
+cb:AuthorizedAgentRole a cb:Role ; rdfs:label "授权代理人角色"@zh ; rdfs:comment "主体在具体授权范围的代理角色，不推全局权限。"@zh .
+term:AuthorizedAgentRole a skos:Concept ; skos:inScheme term:banking ; skos:prefLabel "授权代理人角色"@zh ; skos:definition "主体在具体授权范围的代理角色，不推全局权限。"@zh ; rdfs:seeAlso cb:AuthorizedAgentRole .
+
+cb:BookBalance a cb:BalanceBasis ; rdfs:label "账面余额"@zh ; rdfs:comment "指定业务时点的账面口径，不等于授信额度。"@zh .
+
+cb:CreditLimit a cb:BalanceBasis ; rdfs:label "授信额度"@zh ; rdfs:comment "授信安排中的可授或约定额度，不等于已放款或余额。"@zh .
+
+cb:UsedCredit a cb:BalanceBasis ; rdfs:label "已用信"@zh ; rdfs:comment "在明确计量范围内已使用的授信口径。"@zh .
+
+cb:OutstandingPrincipal a cb:BalanceBasis ; rdfs:label "未偿本金"@zh ; rdfs:comment "指定时点尚未清偿的本金口径，不等同全部敞口。"@zh .

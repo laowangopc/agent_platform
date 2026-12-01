@@ -1,0 +1,31 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:SourceDocumentVersion a owl:Class ; rdfs:label "来源文档版本"@zh, "SourceDocumentVersion"@en ; rdfs:comment "原件和规范正文的固定版本，保存URL、路径、哈希、采集及发布状态。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Assertion a owl:Class ; rdfs:label "带证据声明"@zh, "Assertion"@en ; rdfs:comment "主谓宾和来源元数据组成的声明；存在不会自动发布业务三元组。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:CandidateAssertion a owl:Class ; rdfs:label "技术候选声明"@zh, "CandidateAssertion"@en ; rdfs:comment "尚未经业务审阅的转录或技术检查声明，默认排除发布快照。"@zh ; rdfs:subClassOf cb:Assertion .
+
+cb:ReleasedAssertion a owl:Class ; rdfs:label "范围内审阅声明"@zh, "ReleasedAssertion"@en ; rdfs:comment "按明确范围和策略审阅的声明，不是专业审批或操作授权。"@zh ; rdfs:subClassOf cb:Assertion .
+
+cb:EvidenceLocator a owl:Class ; rdfs:label "证据定位"@zh, "EvidenceLocator"@en ; rdfs:comment "来源版本内的PDF页、印刷页、行或锚点定位。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:GenerationActivity a owl:Class ; rdfs:label "生成活动"@zh, "GenerationActivity"@en ; rdfs:comment "转录、提炼或构建资产的活动，记录工具与身份。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:ReviewDecision a owl:Class ; rdfs:label "审阅决定"@zh, "ReviewDecision"@en ; rdfs:comment "指定声明、范围和版本的独立审阅记录。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Validity a owl:Class ; rdfs:label "有效时间"@zh, "Validity"@en ; rdfs:comment "带精度和未知边界的事实有效性描述，不等同发布时间或采集时间。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Conflict a owl:Class ; rdfs:label "证据冲突"@zh, "Conflict"@en ; rdfs:comment "冲突声明与证据的记录，不以较新采集时间自动消解。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:MappingAssertion a owl:Class ; rdfs:label "映射声明"@zh, "MappingAssertion"@en ; rdfs:comment "外部映射及证据；默认不进入等价闭包。"@zh ; rdfs:subClassOf cb:Assertion .
+
+cb:SourceDocumentVersion rdfs:subClassOf prov:Entity .
+cb:GenerationActivity rdfs:subClassOf prov:Activity .

@@ -1,10 +1,3 @@
-{
-  "status": "PASS_MANUAL_DOCUMENT_IMAGES_AND_PDF_MATCH",
-  "version": "1.7（图文版）",
-  "sourceSha256": "c4fb0e88237a4d04e5dfb9af02447f1148c30452563d00f1346eab034064bf73",
-  "imageManifestSha256": "4984571aed5094ce2f1bac1a2219b6d71cdb546171cd940cc5b4452ddd26d35d",
-  "images": 43,
-  "pdfSha256": "3d8587dcfc2ac454c356354dc311a533e6bf8ddbef18e05690f72cbc1e0a87b0",
-  "pdfBytes": 2067659,
-  "strictTls": true
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:7141af483398edc31bec1c1754beb3bfbdfc936cb6c21a192a6d305940e65d06
+size 427

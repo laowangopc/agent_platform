@@ -1,35 +1,3 @@
-{
-  "status": "PASS",
-  "actions": [
-    {
-      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-data-integration-20261112\\pytest-targeted",
-      "bytes": 365,
-      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
-      "resultEvidence": "worker-686-tests.log; code and regression tests retained",
-      "activeReferences": []
-    },
-    {
-      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-data-integration-20261112\\pytest-targeted-final",
-      "bytes": 365,
-      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
-      "resultEvidence": "worker-686-tests.log; code and regression tests retained",
-      "activeReferences": []
-    },
-    {
-      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-data-integration-20261112\\pytest-public-catalog",
-      "bytes": 657,
-      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
-      "resultEvidence": "worker-686-tests.log; code and regression tests retained",
-      "activeReferences": []
-    },
-    {
-      "path": "D:\\CodexRuntime\\yitong-universal-agent-platform\\bank-data-integration-20261112\\pytest-paged-context",
-      "bytes": 1022,
-      "classification": "COMPLETED_ISOLATED_PYTEST_FIXTURES",
-      "resultEvidence": "worker-686-tests.log; code and regression tests retained",
-      "activeReferences": []
-    }
-  ],
-  "freedBytes": 2409,
-  "sourceEvidenceAndCredentialsUnchanged": true
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:1a748f6f6a557d5be9547c0578b2958f168205196241e4096f76b1b760b42466
+size 1462

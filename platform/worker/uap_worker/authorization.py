@@ -23,6 +23,8 @@ async def reauthorize(context: dict) -> dict:
     except (httpx.HTTPError, ValueError) as exc:
         raise WorkerError('AUTHORIZATION_UNAVAILABLE', 'Current permission could not be verified; execution denied', 503) from exc
     if decision.get('allowed') is not True:
+        from .telemetry import AUTHORIZATION_DENIED
+        AUTHORIZATION_DENIED.inc()
         raise WorkerError('AUTHORIZATION_REVOKED', 'Current execution permission is revoked or expired', 403)
     result = {'allowed': True, 'policyRevision': decision.get('policyRevision')}
     if decision.get('approvalPolicy') == 'automatic' and decision.get('automaticGrantVerified') is True:

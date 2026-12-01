@@ -355,8 +355,8 @@ def main():
     parser.add_argument('--case',action='append',default=[],help='Select exact workflow cases; partial scope cannot qualify the complete suite')
     parser.add_argument('--tokens-file',help='Restricted local JSON containing builder/operator/reviewer/second tokens; values are never printed or archived')
     parser.add_argument('--fixture-state',default=str(FIXTURE_STATE),help='Recorded isolated fixture state; must match local/banking_fixture.py')
-    parser.add_argument('--expected-version',default='1.1.0')
-    parser.add_argument('--require-assembly',action=argparse.BooleanOptionalAction,default=True,help='Require the sealed 1.1.0 application assembly and its industry/semantic references')
+    parser.add_argument('--expected-version',default=json.loads((ROOT/'domains/manifest.json').read_text(encoding='utf-8'))['version'])
+    parser.add_argument('--require-assembly',action=argparse.BooleanOptionalAction,default=True,help='Require the sealed current-version application assembly and its industry/semantic references')
     args=parser.parse_args()
     if not args.allow_fixture_mutation:parser.error('Isolated synthetic fixture mutation must be explicit')
     try:

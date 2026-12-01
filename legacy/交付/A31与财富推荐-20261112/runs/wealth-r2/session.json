@@ -1,17 +1,3 @@
-{
-  "customerId": "P3401000002",
-  "id": "bank-5bd14db7cba339bab5881c87ad17b786be35",
-  "intent": {},
-  "mode": "wealth",
-  "owner": "usr-f5ff5083-eb44-4659-8e9e-6792c0636731",
-  "requiredFields": [
-    "amount",
-    "purchase_stage",
-    "channel",
-    "stage",
-    "principal_requirement"
-  ],
-  "state": "NEED_INPUT",
-  "revision": 1,
-  "createdAt": "2026-11-12T06:20:52.699672330Z"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f2c439e231532a91befacd6838aa473b1854220eaabd5074f87963c44305ec2a
+size 405

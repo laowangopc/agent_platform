@@ -1,0 +1,106 @@
+# OpenTelemetry Collector for the --observability overlay (ADR 0007).
+# Receives OTLP from the platform services, removes any attribute that is not on the allow-list (a second safeguard
+# behind the services' own filtering), sends traces to Jaeger and OTLP metrics (Semantic) to Prometheus.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+  redaction:
+    allow_all_keys: false
+    # Span attribute allow-list: operation, route templates, status, sizes and model/tool identifiers only.
+    allowed_keys:
+      # resource attributes (the processor filters them too): which service sent the span
+      - service.name
+      - service.namespace
+      - service.version
+      - service.instance.id
+      - telemetry.sdk.name
+      - telemetry.sdk.language
+      - telemetry.sdk.version
+      - method
+      - status
+      - outcome
+      - uri
+      - exception
+      - error
+      - http.url
+      - peer.service
+      - url.template
+      - url.scheme
+      - server.address
+      - server.port
+      - network.protocol.version
+      - http.request.method
+      - http.response.status_code
+      - http.route
+      - http.method
+      - http.status_code
+      - error.type
+      - exception.type
+      - gen_ai.system
+      - gen_ai.operation.name
+      - gen_ai.request.model
+      - gen_ai.response.finish_reasons
+      - gen_ai.usage.input_tokens
+      - gen_ai.usage.output_tokens
+      - uap.capability.id
+      - uap.capability.effect
+      - uap.outcome
+      - uap.harness.node
+      - uap.schema
+      - temporalWorkflowID
+      - temporalRunID
+      - temporalActivityID
+    # Even an allowed attribute is masked if it looks like a credential.
+    blocked_values:
+      - "(?i)bearer\\s+[A-Za-z0-9._~+/=-]{8,}"
+      - "(?i)(token|api[_-]?key|secret|password)=[^&\\s]+"
+      - "sk-[A-Za-z0-9]{16,}"
+    summary: silent
+  batch:
+    timeout: 2s
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    resource_to_telemetry_conversion:
+      enabled: true
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  telemetry:
+    logs:
+      level: warn
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, redaction, batch]
+      exporters: [otlp/jaeger]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]

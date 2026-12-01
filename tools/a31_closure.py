@@ -406,6 +406,7 @@ def execute(kind, attempt=1):
     write(directory / 'ACCEPTANCE.json', result); print(json.dumps(result, ensure_ascii=False), flush=True)
 
 def seal():
+    # legacy/交付 is stored in Git LFS (.gitattributes, 2026-11-28): files written here are committed as LFS objects.
     delivery = PROJECT / 'legacy/交付/A31与财富推荐-20261112'; delivery.mkdir(parents=True, exist_ok=True)
     def put(source, relative):
         assert source.is_file() and not source.is_symlink()

@@ -23,6 +23,40 @@ spring:
     multipart:
       max-file-size: 20MB
       max-request-size: 21MB
+# Observability (ADR 0007): health and Prometheus metrics on a separate internal port (never routed by the gateway);
+# traces are exported over OTLP only when MANAGEMENT_OTLP_TRACING_ENDPOINT is set (the --observability overlay).
+management:
+  server:
+    port: ${UAP_MANAGEMENT_PORT:9464}
+    address: ${UAP_MANAGEMENT_HOST:127.0.0.1}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  tracing:
+    sampling:
+      probability: ${UAP_TRACE_SAMPLING:1.0}
+  observations:
+    key-values:
+      service.namespace: uap
+    # The security filter chain would add three spans to every request; the request span already covers it.
+    enable:
+      spring.security: false
+  metrics:
+    tags:
+      application: uap-core
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 500ms,1s,3s
+spring.application.name: uap-core
+logging:
+  pattern:
+    correlation: "[%X{traceId:-},%X{spanId:-},%X{requestId:-}] "
 springdoc:
   api-docs:
     path: /api/openapi

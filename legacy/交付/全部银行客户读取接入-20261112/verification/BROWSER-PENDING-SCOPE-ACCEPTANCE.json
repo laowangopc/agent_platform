@@ -1,22 +1,3 @@
-{
-  "status": "PASS",
-  "classification": "ACTUAL_CLOUD_UI_PENDING_BANK_SOURCE_SCOPE_NO_MODEL_EXECUTION",
-  "sessionId": "chat-2c2a2c983548174e39d2408a0576bc18bbbc",
-  "checks": [
-    {
-      "name": "Bank-source authorization pending is explicit",
-      "pass": true
-    },
-    {
-      "name": "Did not substitute the old test customer",
-      "pass": true
-    },
-    {
-      "name": "No browser runtime errors",
-      "pass": true
-    }
-  ],
-  "errors": [],
-  "modelCalls": 0,
-  "bankFactReads": 0
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f3a256f2965b2a5f62d363f26dcf5810ee947daae86fd69f2592111d33f5da50
+size 501

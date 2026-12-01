@@ -1,13 +1,3 @@
-{
-  "status": "PASS_FRESH_SOURCE_COMPILE_AND_TEST",
-  "tests": 357,
-  "failures": 0,
-  "errors": 0,
-  "customerScopeTests": 7,
-  "sourcePendingGuardInJar": true,
-  "compileLines": [
-    "[INFO] Compiling 83 source files with javac [debug parameters release 21] to target/classes",
-    "[INFO] Compiling 34 source files with javac [debug parameters release 21] to target/test-classes",
-    "[INFO] Compiling 34 source files with javac [debug parameters release 21] to target/test-classes"
-  ]
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:76640e88161a65583b13ad791d7d76896cb7eb83aeabffd4212e8ffcab690431
+size 507

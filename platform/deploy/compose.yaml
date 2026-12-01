@@ -65,7 +65,8 @@
         "UAP_SEMANTIC_HOST": "0.0.0.0",
         "UAP_SEMANTIC_PORT": "8091",
         "UAP_SEMANTIC_DATA": "/var/lib/uap/semantic",
-        "UAP_ENGINE_TIMEOUT_MS": "30000"
+        "UAP_ENGINE_TIMEOUT_MS": "85000",
+        "OTEL_SERVICE_NAME": "uap-semantic"
       },
       "volumes": [
         "semantic-data:/var/lib/uap/semantic"
@@ -155,7 +156,10 @@
         "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
-        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_METRICS_HOST": "0.0.0.0",
+        "UAP_METRICS_PORT": "9464",
+        "OTEL_SERVICE_NAME": "uap-worker"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -257,7 +261,10 @@
         "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
-        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker"
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_METRICS_HOST": "0.0.0.0",
+        "UAP_METRICS_PORT": "9464",
+        "OTEL_SERVICE_NAME": "uap-temporal-worker"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -395,7 +402,9 @@
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_BOOTSTRAP_ADMIN_ISSUER": "${UAP_BOOTSTRAP_ADMIN_ISSUER:-}",
         "UAP_BOOTSTRAP_ADMIN_SUBJECT": "${UAP_BOOTSTRAP_ADMIN_SUBJECT:-}",
-        "SPRING_CONFIG_IMPORT": "optional:configtree:/run/secrets/"
+        "SPRING_CONFIG_IMPORT": "optional:configtree:/run/secrets/",
+        "UAP_MANAGEMENT_HOST": "0.0.0.0",
+        "UAP_MANAGEMENT_PORT": "9464"
       },
       "depends_on": {
         "postgres": {

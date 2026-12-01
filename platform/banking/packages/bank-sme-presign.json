@@ -1,6 +1,6 @@
 {
   "id": "bank-sme-presign",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "小微企业贷签前合同",
   "description": "起草、要素核验、专业审查、整改、签前决定和定稿归档。合成业务验收包，正式银行模板待提供。",
   "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
@@ -15,7 +15,7 @@
   "ontologyReferences": [
     {
       "bundleId": "china-banking-ontology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "digest": "0000000000000000000000000000000000000000000000000000000000000000"
     }
   ],
@@ -480,6 +480,16 @@
         "conditions": "完成专业审查、逐项整改及签前终审；签署用印放款均不在本流程。",
         "supplementalClauses": "合成演示，不采用任何未经授权的正式银行条款。",
         "draftText": "【合成审阅稿，不构成正式合同】借款人：合成小微企业甲。金额人民币500000元，期限12个月，样例年利率3.1%。还款安排、费用、担保范围、先决条件及违约条款待适用正式模板和授信要素补足。本稿仅供签前核验，不签署、不用印、不放款。"
+      }
+    },
+    {
+      "type": "ReviewFinding",
+      "id": "synthetic-seed-review-finding-001",
+      "values": {
+        "draftId": "synthetic-contract-draft-001",
+        "reviewedDraftRevision": 1,
+        "description": "TEST_ONLY 合成审查事项，仅用于形状校验，不是专业审查意见。",
+        "findingStatus": "SYNTHETIC_SEED_NOT_A_REVIEW"
       }
     },
     {

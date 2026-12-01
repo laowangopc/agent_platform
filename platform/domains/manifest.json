@@ -1,40 +1,40 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "classification": "ENHANCEMENT_CANDIDATE",
   "standardsManifestDigest": "cf75aa38e015b17383f9f255c097f766c28e994566afbd8901f87f9cf0272a65",
-  "sharedSkillDigest": "4200f52551f7862289afcdd79b801eb13ea690da94c411eab45e9e593d189dde",
+  "sharedSkillDigest": "4e2273960808437c39b8332917f49689ffd5d31b8cf2e77bf08b58bf58893dfe",
   "applications": [
     {
       "id": "bank-corporate-account",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "bank-credit-exposure",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "bank-credit-materials",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "bank-knowledge",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "bank-sme-presign",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "bank-wealth-suitability",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "manufacturing",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "human-resources",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ],
   "originalsPolicy": "Historical ontology 0.1.0, CQ01..CQ18 including CQ15, constraints, 1.0 application bytes and existing acceptance cases are unchanged.",

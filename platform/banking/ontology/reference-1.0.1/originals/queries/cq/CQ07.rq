@@ -1,0 +1,19 @@
+PREFIX cb: <urn:china-banking:core:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?kind ?term ?label ?definition ?domain ?range WHERE {
+  VALUES (?kind ?term) {
+    ("class" cb:ProductSpecification) ("class" cb:ProductOffering)
+    ("class" cb:Agreement) ("class" cb:Account) ("class" cb:CreditFacility)
+    ("class" cb:LoanExposure) ("class" cb:BalanceObservation)
+    ("property" cb:realizesProductSpecification) ("property" cb:hasAgreement)
+    ("property" cb:hasAccount) ("property" cb:hasCreditFacility)
+    ("property" cb:hasLoanExposure) ("property" cb:hasBalance)
+  }
+  GRAPH <urn:china-banking:graph:schema:v0.1> {
+    ?term rdfs:label ?label ; rdfs:comment ?definition .
+    FILTER(LANG(?label) = "zh" && LANG(?definition) = "zh")
+    OPTIONAL { ?term rdfs:domain ?domain . }
+    OPTIONAL { ?term rdfs:range ?range . }
+  }
+}
+ORDER BY ?kind ?term

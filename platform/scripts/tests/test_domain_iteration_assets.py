@@ -7,6 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[2]
+CURRENT=json.loads((ROOT/'domains/manifest.json').read_text(encoding='utf-8'))['version']
 sys.path.insert(0,str(ROOT/'worker'))
 from uap_worker.skill_plan import compile_plan
 
@@ -31,7 +32,7 @@ def test_all_standard_imports_are_locked_and_source_bytes_match():
     assert manifest['pins']['fibo']['commit']=='2d73435a4419b66b7c9f44cb9763e35fe8ac7890'
 
 def test_mapping_identifiers_resolve_to_locked_source_definitions_and_do_not_assert_equivalence():
-    mapping=load('domains/banking/1.1.0/semantic-mappings.json')['definition']
+    mapping=load('domains/banking/'+CURRENT+'/semantic-mappings.json')['definition']
     assert len(mapping['mappings'])>=9
     for entry in mapping['mappings']:
         assert entry['relation']=='related'
@@ -39,7 +40,7 @@ def test_mapping_identifiers_resolve_to_locked_source_definitions_and_do_not_ass
         assert hashlib.sha256(raw).hexdigest()==source['sha256']
         tree=ET.fromstring(raw)
         assert any(n.attrib.get('{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about')==entry['targetIri'] for n in tree)
-    bundle=load('domains/banking/1.1.0/ontology-bundle.json')['definition']
+    bundle=load('domains/banking/'+CURRENT+'/ontology-bundle.json')['definition']
     business=''.join(f['content'] for f in bundle['files'] if f['path'].startswith('schema/'))
     assert 'equivalentClass' not in business and 'owl:imports' not in business
     assert any(f['path'].startswith('reference/') for f in bundle['files'])
@@ -47,7 +48,7 @@ def test_mapping_identifiers_resolve_to_locked_source_definitions_and_do_not_ass
 def test_same_generic_skill_definition_is_compilable_in_three_industries():
     definitions=[]
     for domain in ['banking','manufacturing','human-resources']:
-        pkg=load('domains/'+domain+'/1.1.0/foundation.json')
+        pkg=load('domains/'+domain+'/'+CURRENT+'/foundation.json')
         skill=next(s for s in pkg['skills'] if s['id']=='validate-input-completeness')
         assert compile_plan(skill,pkg)['legacy'] is False
         definitions.append(skill)
@@ -56,8 +57,8 @@ def test_same_generic_skill_definition_is_compilable_in_three_industries():
 
 def test_all_new_skill_plans_compile_only_after_full_assembly():
     for domain in ['banking','manufacturing','human-resources']:
-        base=load('domains/'+domain+'/1.1.0/foundation.json')
-        for file in (ROOT/'domains'/domain/'1.1.0/applications').glob('*.json'):
+        base=load('domains/'+domain+'/'+CURRENT+'/foundation.json')
+        for file in (ROOT/'domains'/domain/CURRENT/'applications').glob('*.json'):
             app=json.loads(file.read_text(encoding='utf-8'))
             pkg={**app,'skills':base['skills']+app['skills']}
             assert app['executionTests']
@@ -76,7 +77,7 @@ def test_historical_cq15_remains_a_gap_and_original_golden_cases_are_retained():
     cases=bank['cases'] if isinstance(bank,dict) else bank
     assert len(cases)==154
     for domain in ['manufacturing','human-resources']:
-        old=load('examples/'+domain+'.json');new=load('domains/'+domain+'/1.1.0/applications/'+domain+'.json')
+        old=load('examples/'+domain+'.json');new=load('domains/'+domain+'/'+CURRENT+'/applications/'+domain+'.json')
         assert len(old['tests'])==20 and new['tests']==old['tests']
         assert new['dataSource']['sourceMode']=='mock'
 
@@ -84,5 +85,5 @@ def test_post_sync_oracle_is_separate_from_seed_candidate_expectations():
     oracle=load('domains/mock-expectations.json')
     assert len(oracle['applications'])==8
     assert oracle['classification']=='SYNTHETIC_MOCK_SYNC_EXPECTATIONS'
-    case=load('domains/banking/1.1.0/applications/bank-credit-exposure.json')['executionTests'][0]
+    case=load('domains/banking/'+CURRENT+'/applications/bank-credit-exposure.json')['executionTests'][0]
     assert oracle['applications']['bank-credit-exposure']['expectedDecisions']!=case['expectedDecisions']

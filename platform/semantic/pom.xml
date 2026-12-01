@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>ai.uap</groupId><artifactId>semantic-service</artifactId><version>1.0.0</version>
-  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><jena.version>5.2.0</jena.version><owlapi.version>5.1.20</owlapi.version><hermit.version>1.4.5.519</hermit.version><kie.version>8.44.0.Final</kie.version></properties>
+  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><jena.version>5.2.0</jena.version><owlapi.version>5.1.20</owlapi.version><hermit.version>1.4.5.519</hermit.version><kie.version>8.44.0.Final</kie.version><otel.version>1.43.0</otel.version></properties>
   <dependencies>
     <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.16</version></dependency>
     <dependency><groupId>commons-io</groupId><artifactId>commons-io</artifactId><version>2.17.0</version></dependency>
@@ -15,7 +15,15 @@
     <dependency><groupId>net.sourceforge.owlapi</groupId><artifactId>owlexplanation</artifactId><version>5.0.1</version><exclusions><exclusion><groupId>net.sourceforge.owlapi</groupId><artifactId>owlapi-api</artifactId></exclusion><exclusion><groupId>net.sourceforge.owlapi</groupId><artifactId>owlapi-tools</artifactId></exclusion></exclusions></dependency>
     <dependency><groupId>org.kie</groupId><artifactId>kie-dmn-core</artifactId><version>${kie.version}</version></dependency>
     <dependency><groupId>org.kie</groupId><artifactId>kie-dmn-feel</artifactId><version>${kie.version}</version></dependency>
+    <!-- Observability (ADR 0007): server spans and request metrics over OTLP, only when OTEL_EXPORTER_OTLP_ENDPOINT is
+         set; the same OpenTelemetry version as Core's Spring Boot BOM. The JDK HTTP sender avoids OkHttp/Kotlin. -->
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-api</artifactId><version>${otel.version}</version></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-sdk</artifactId><version>${otel.version}</version></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-sdk-extension-autoconfigure</artifactId><version>${otel.version}</version></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-otlp</artifactId><version>${otel.version}</version><exclusions><exclusion><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-sender-okhttp</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-sender-jdk</artifactId><version>${otel.version}</version></dependency>
     <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-simple</artifactId><version>2.0.16</version></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-sdk-testing</artifactId><version>${otel.version}</version><scope>test</scope></dependency>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.0</version><scope>test</scope></dependency>
   </dependencies>
   <build><plugins>

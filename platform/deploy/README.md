@@ -1,5 +1,25 @@
 # Deployment and operations
 
+## Observability (ADR 0007)
+
+* Instrumentation is always in the services; nothing is exported without `--observability`.
+  * Core: server spans, client spans for its JDK-HttpClient calls (Worker, Semantic, OPA), `X-Request-Id` on every
+    response (kept when well formed, otherwise generated) in logs and error bodies.
+  * Worker: FastAPI, httpx, Temporal (`TracingInterceptor`), Harness nodes, model calls, tool calls.
+  * Semantic: a server span joining the caller's trace (OpenTelemetry SDK, OTLP metrics).
+  * DSH host: no SDK; Core stores the creating request's `traceparent` with each collaboration task and the host
+    sends a child of it on its calls back to Core.
+* Metrics on the internal port 9464 in every deployment: Core `/actuator/prometheus`, Worker and temporal-worker
+  `/metrics`. Never routed by the gateway or published.
+* `--observability` (`compose.observability.yaml`, configuration in `deploy/observability/`) adds the OpenTelemetry
+  Collector, Jaeger (7 days), Prometheus (15 days, 10 alert rules), Alertmanager (optional webhook
+  `UAP_ALERT_WEBHOOK_URL`) and Grafana (3 dashboards, AGPL-3.0: see the legal review material). UIs bind to
+  `UAP_BIND_IP` only (ports 8183-8186). `UAP_OTLP_FORWARD=otlp` + `UAP_OTLP_FORWARD_ENDPOINT` also forwards to the
+  customer's own OTLP endpoint (needs `--egress`). It is a site overlay: an upgrade can add or drop it. Its data is
+  diagnostic and not in platform backups.
+* Not in any span: prompts, model output, tool arguments, credentials, headers, URL query strings. Two filters:
+  the Worker's `SafeSpanExporter` allow-list and the Collector's redaction processor.
+
 ## Banking extension is a separate module and image
 
 * `platform/core-banking` holds the banking agent adapter, the bank-customer end-user binding and the `/api/banking`,

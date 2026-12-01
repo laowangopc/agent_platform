@@ -1,0 +1,103 @@
+{
+  "revisionId": "20261128-eval-regression-v1",
+  "recordedAt": "2026-11-28T14:56:15.291695+00:00",
+  "baseCommit": "6574f11cc6f433f07b5a73bc15e1826210eefccd",
+  "scope": "Refactor phase 5, last item: evaluation sets regress automatically with every change, without a model. Layer 1: platform/scripts/eval_rules.py runs all 352 checked-in rule golden cases (17 packages) on the real semantic engine with Core's request shape and pass rule (ci.yml job eval-rules; central_verify --live when UAP_SERVICE_TOKEN is set). Layer 2: platform/scripts/eval_domains.py on a mock-mode deployment signs in the first administrator, creates a separate REVIEWER identity, creates the Mock connections (banking/install.py --stage connections, split out of apps without changing its logic), installs the domain assets through install_domain_assets.py (review, seal, assembly evaluate, publish) and requires every declared execution case to pass with the published digest equal to the evaluated candidate (delivery-build.yml job domain-evaluation). The six banking domain applications are not in layer 2: their foundation references china-banking-ontology, which Core rejects on a fresh deployment (TARGET_COVERAGE_UNCONFIRMED); asset not changed. delivery-build.yml used the runner context in job-level env, so GitHub treated the whole workflow as invalid and it never ran; fixed. The drill's PKCE sign-in moved to oidc_signin.py (shared; added to the offline bundle).",
+  "actuallyRun": [
+    "eval_rules.py on the real semantic engine: 352/352, a deliberately changed expectation fails (exposure-limit-normal)",
+    "eval_domains.py on a fresh mock-mode Compose stack in the sandbox: 6/6 steps PASS, manufacturing and human-resources evaluated and published (2/2 cases, real runs), no secret value in the evidence",
+    "Banking domain on a fresh stack: install stops at china-banking-ontology (GET 404 after the bundle failed validation: valid=false, SHACL coverage unconfirmed)",
+    "platform/scripts/tests: 329 passed; banking/tests: 17 passed"
+  ],
+  "notRun": [
+    "delivery-drill end to end not rerun after moving sign-in to oidc_signin.py (unit tests pass; the same sign-in ran live in eval_domains)",
+    "delivery-build.yml and ci.yml eval-rules not yet run on GitHub at commit time",
+    "No model call; no server touched"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 9900,
+      "sha256": "87427ce92053d03e1db1d5cdd3e68b10702360bb7d3325670cd6350156ce4bda",
+      "operation": "modify"
+    },
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 5774,
+      "sha256": "7514ff2b30055302a7b6757298ec3630e81e1fffdd0aac818bbb34b969a10a94",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8862,
+      "sha256": "6a9dbe9a90cfd1236316b33fe60ac679e86024ad04d73eb27e3b77049c56dd66",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 51700,
+      "sha256": "713878f4390194bd2e8bf23254960ead73f28513b831febf3e2e4488c88ce4e0",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 19417,
+      "sha256": "11746b084140f1fc1d757496b102f225256cd5763fa1ac16a2e01f63544ca79a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/install.py",
+      "bytes": 10146,
+      "sha256": "0a9238d8f6576eb3c288f58fefd261d189455054f4ab72a97e87565eb3830b0a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/local/central_verify.py",
+      "bytes": 17311,
+      "sha256": "e287d7251ee214be6ff85c0516283ad430c2544177f4f781fccf3b159d8f9a21",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/delivery-drill.py",
+      "bytes": 39350,
+      "sha256": "208713c281dc30b0c61775be3e5c36992f7d8d9023cb23df73e266266760097b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 63432,
+      "sha256": "44ab793742d6f3119b2f4d4aea919d82f1f06eb0b87381955b6a1625df055f49",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_domains.py",
+      "bytes": 16576,
+      "sha256": "8ab238417f37b7d5aaa110310e07db6bf5a33d1ccb024e38bbfa1f5c3c5cf3fb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/eval_rules.py",
+      "bytes": 7297,
+      "sha256": "cca1b1812be22d74bee710e36f1c83cc9709ad590783972fa07740fbe8de80e4",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/oidc_signin.py",
+      "bytes": 3637,
+      "sha256": "a5e4cfe687cde48dbc399613f9c37caa1e9d8888180490dfb3fe3d49b282c06e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_eval_domains.py",
+      "bytes": 3403,
+      "sha256": "327d2d43bcdae83f3bfad44a55600221ca81a5bf233cffd817e9fc035b165c7e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_eval_rules.py",
+      "bytes": 5541,
+      "sha256": "cb97cb881dc4df1b47ec89b193ba4386e26b478668c106e46a1d8cbcab43fb94",
+      "operation": "add"
+    }
+  ]
+}

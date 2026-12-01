@@ -1,5 +1,3 @@
-{
-  "exitCode": 0,
-  "stdout": "{\"status\": \"PASS_CLOUD_READBACK\", \"cloudRoot\": \"/opt/yitong-uap/full/resources/wealth-loan-a31-closure-20261112\", \"files\": 12}\n",
-  "stderr": ""
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:3731aa7c55bc6a16e5862ed13c591f3e26f819af1945ce2f840c73db002b9eaf
+size 195

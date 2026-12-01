@@ -1,0 +1,24 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:DistributionService a owl:Class ; rdfs:label "理财代销服务供给"@zh, "DistributionService"@en ; rdfs:comment "向客户销售其他发行管理主体理财产品的供给；不意味着发行或保证收益。"@zh ; rdfs:subClassOf cb:ProductOffering .
+
+cb:WealthProductSpecification a owl:Class ; rdfs:label "理财产品定义"@zh, "WealthProductSpecification"@en ; rdfs:comment "理财产品规格；发行、管理、代销、托管角色分别表达。"@zh ; rdfs:subClassOf cb:ProductSpecification .
+
+cb:PersonalLoanProductSpecification a owl:Class ; rdfs:label "个人贷款产品定义"@zh, "PersonalLoanProductSpecification"@en ; rdfs:comment "面向个人的贷款规格，不是某客户的借款合同。"@zh ; rdfs:subClassOf cb:ProductSpecification .
+
+cb:CreditCardProductSpecification a owl:Class ; rdfs:label "信用卡产品定义"@zh, "CreditCardProductSpecification"@en ; rdfs:comment "信用卡规格，不等于已核发账户、额度或账单。"@zh ; rdfs:subClassOf cb:ProductSpecification .
+
+cb:PrivateBankingOffering a owl:Class ; rdfs:label "私人银行服务供给"@zh, "PrivateBankingOffering"@en ; rdfs:comment "针对特定客群的私人银行供给，不等于全部零售业务。"@zh ; rdfs:subClassOf cb:ProductOffering .
+
+cb:IssuerCategory a owl:Class ; rdfs:label "发行主体类别"@zh, "IssuerCategory"@en ; rdfs:comment "发行主体类别，不据此虚构具体发行人。"@zh ; rdfs:subClassOf cb:SubjectCategory .
+
+cb:RiskAssessment a owl:Class ; rdfs:label "风险评估"@zh, "RiskAssessment"@en ; rdfs:comment "指定对象、版本和时间的风险评估，不自动是投资建议。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:SuitabilityRequirement a owl:Class ; rdfs:label "适当性要求"@zh, "SuitabilityRequirement"@en ; rdfs:comment "指定供给范围中的风险适配要求；不等于保收益或业务批准。"@zh ; rdfs:subClassOf cb:Entity .

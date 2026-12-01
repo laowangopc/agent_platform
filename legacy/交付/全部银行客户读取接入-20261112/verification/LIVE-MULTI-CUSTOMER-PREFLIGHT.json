@@ -1,26 +1,3 @@
-{
-  "status": "PASS_PLATFORM_MULTI_CUSTOMER_SCOPE_AND_SOURCE_GATE",
-  "platformCustomers": 22,
-  "sourceConfirmedCustomers": [
-    "P3401000002"
-  ],
-  "cases": [
-    {
-      "customerId": "P3401000001",
-      "state": "PLATFORM_ALLOWED_SOURCE_AUTHORIZATION_PENDING",
-      "error": "HTTP 409 /banking/sessions/bank-462b8555d42c2e6feab5e949e88fd0c87ff7/messages {\"code\":\"BANK_SOURCE_AUTHORIZATION_PENDING\",\"message\":\"平台已允许查询该客户，但银行数据服务的客户读取授权尚未同步；本轮未调用模型或执行推荐\",\"requestId\":\"7c5b93c9-38d8-4d6a-a3cf-83312155a159\"}"
-    },
-    {
-      "customerId": "P3401000004",
-      "state": "PLATFORM_ALLOWED_SOURCE_AUTHORIZATION_PENDING",
-      "error": "HTTP 409 /banking/sessions/bank-5710c833bc77d329b67517d33d82223818f1/messages {\"code\":\"BANK_SOURCE_AUTHORIZATION_PENDING\",\"message\":\"平台已允许查询该客户，但银行数据服务的客户读取授权尚未同步；本轮未调用模型或执行推荐\",\"requestId\":\"68292d96-5d45-42cf-a3d4-854605ad27ff\"}"
-    },
-    {
-      "customerId": "cust_27183384b96277b0c23d4d19",
-      "state": "PLATFORM_ALLOWED_SOURCE_AUTHORIZATION_PENDING",
-      "error": "HTTP 409 /banking/sessions/bank-3ae132263732dad26234dd45117897d57d1e/messages {\"code\":\"BANK_SOURCE_AUTHORIZATION_PENDING\",\"message\":\"平台已允许查询该客户，但银行数据服务的客户读取授权尚未同步；本轮未调用模型或执行推荐\",\"requestId\":\"01ca943a-4d62-4ed3-b994-b4731e88f9a7\"}"
-    }
-  ],
-  "newModelCalls": 0,
-  "bankFactReads": 0
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:013e8a48107ad577fc13ee8275db6e49eb9c4d9e2916cba5c2b44d4503c8405d
+size 1618

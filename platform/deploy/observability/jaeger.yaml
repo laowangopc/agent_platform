@@ -1,0 +1,39 @@
+# Jaeger v2 (ADR 0007): traces from the Collector, stored in Badger on the jaeger-data volume, kept for 7 days.
+service:
+  extensions: [jaeger_storage, jaeger_query, healthcheckv2]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [jaeger_storage_exporter]
+  telemetry:
+    logs:
+      level: warn
+extensions:
+  healthcheckv2:
+    use_v2: true
+    http:
+      endpoint: 0.0.0.0:13133
+  jaeger_query:
+    storage:
+      traces: main
+  jaeger_storage:
+    backends:
+      main:
+        badger:
+          directories:
+            keys: /tmp/badger/keys
+            values: /tmp/badger/values
+          ephemeral: false
+          ttl:
+            spans: 168h
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+processors:
+  batch: {}
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: main
