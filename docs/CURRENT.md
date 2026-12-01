@@ -96,7 +96,6 @@
 | 依赖漏洞 | 2026-11-28 基线：trivy 严重级 0 个、高危 27 个；pip-audit 发现 pypdf 6.21.2 有 7 个、soupsieve 3.0.4 有 1 个已知漏洞；npm audit 0 个。非严重级的尚未逐个评估升级 | 交付手册 §7.1.1 |
 | CI 中的 GitHub Actions | 按版本标签固定，还没有固定到提交摘要 | `.github/workflows/ci.yml` |
 | 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`，3 个领域 8 个应用）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |
-| 银行领域第二层不在 CI 中 | 2 核 GitHub runner 上银行应用快照构建失败（4 核沙箱 8/8 通过）。按用户 2026-12-01 决定，CI 第二层只评测制造和人力资源；银行 6 个应用每次发版前在 4 核以上主机用 `eval_domains.py` 评测并保存证据 | 交付手册 §7.1.1、`.github/workflows/delivery-build.yml` |
 | `examples/`、`banking/packages/` 的本体校验 | 不在 CI 中（第一层只校验规则判定） | 交付手册 §7.1.1 |
 | 业务资产化与策略治理 | 第 4 期，未开始（银行规则映射迁入领域包或 DMN 等） | 重构方案第 4 期 |
 | 银行推荐工具的门禁数据 | 按用户决定留在 SQLite，不迁 PostgreSQL | 交付手册 §8.3 |
