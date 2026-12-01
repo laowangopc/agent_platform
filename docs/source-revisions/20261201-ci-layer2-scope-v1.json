@@ -1,0 +1,32 @@
+{
+  "revisionId": "20261201-ci-layer2-scope-v1",
+  "recordedAt": "2026-12-01T23:25:58.518912+00:00",
+  "baseCommit": "923e87e88be54750987c950aeaf284abd12aa321",
+  "scope": "User decision (2026-12-01): CI evaluation layer 2 runs manufacturing and human-resources only; the banking domain is evaluated with eval_domains.py (default: all three domains) on a host with at least 4 cores before every release, evidence kept. Reason: on this private repository's standard 2-core runner all six banking applications failed (snapshot not ready / candidate evaluation failed) while a 4-core sandbox passed 8/8 (2026-11-29). domain-evaluation job timeout back to 75 min.",
+  "actuallyRun": [
+    "Workflow change only; CI result pending"
+  ],
+  "notRun": [
+    "Exact CI error code to be added from the 923e87e diagnostics"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 6458,
+      "sha256": "e1341bbe1d6fb22655db1471d0d3ba29c314b9bc12c03d96588c99d485b2b564",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8912,
+      "sha256": "6e26fb426f13484d00ad6790d24ffbcef8ac36424f298e4e6924950eb6fb6744",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 52607,
+      "sha256": "ed4f29d1082029d7398fbf86b7c73d0a53933fd2df2da5f842f27b4b95e75ad0",
+      "operation": "modify"
+    }
+  ]
+}
