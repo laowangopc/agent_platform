@@ -90,7 +90,7 @@ jobs:
     # on a mock-mode deployment (Mock bank source, banking extension). No model is called. Layer 1 (rule golden
     # cases) runs in ci.yml (job eval-rules).
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100  # eight applications; on the 2-core runner each banking one takes five to six minutes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -102,6 +102,9 @@ jobs:
         working-directory: platform
         run: |
           ./uapctl init --output "$ENV_FILE" --project uap-eval-mock --environment-id ci-eval-mock --data-mode mock
+          # The standard 2-core runner is a small host: a banking snapshot can exceed the default 85 s engine budget
+          # (observed: ENGINE_TIMEOUT, 2026-12-02). Raise both budgets together; the engine's stays below Core's.
+          printf 'UAP_ENGINE_TIMEOUT_MS=170000\nUAP_SEMANTIC_TIMEOUT_SECONDS=175\n' >> "$ENV_FILE"
           ./uapctl check --env-file "$ENV_FILE"
       - name: Build and pull images
         working-directory: platform
@@ -116,17 +119,12 @@ jobs:
           wait_up
           ./uapctl create-admin --env-file "$ENV_FILE" --username ci-builder --tenant ci-eval --first-name CI --last-name Builder
           wait_up
-      # Manufacturing and human resources only: on the standard 2-core runner of this private repository the banking
-      # applications' snapshots exceed the semantic engine budget, while a 4-core host passes all eight. By the user's
-      # decision (2026-12-01) the banking domain is evaluated with the same tool (default: all three domains) on a host
-      # with at least 4 cores, once before every release, with its evidence kept (delivery manual 7.1.1).
       - name: Domain execution cases (assembly evaluation, publish gates, separate reviewer)
         working-directory: platform
         run: |
           python -m pip install --quiet httpx==0.28.1
           python scripts/eval_domains.py --env-file "$ENV_FILE" --admin-username ci-builder \
-            --admin-password-file "$ENV_FILE.admin-password" --tenant ci-eval --output "$RUNNER_TEMP/eval-domains" \
-            --domains manufacturing human-resources
+            --admin-password-file "$ENV_FILE.admin-password" --tenant ci-eval --output "$RUNNER_TEMP/eval-domains"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

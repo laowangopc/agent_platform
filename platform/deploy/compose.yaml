@@ -65,7 +65,7 @@
         "UAP_SEMANTIC_HOST": "0.0.0.0",
         "UAP_SEMANTIC_PORT": "8091",
         "UAP_SEMANTIC_DATA": "/var/lib/uap/semantic",
-        "UAP_ENGINE_TIMEOUT_MS": "85000",
+        "UAP_ENGINE_TIMEOUT_MS": "${UAP_ENGINE_TIMEOUT_MS:-85000}",
         "OTEL_SERVICE_NAME": "uap-semantic"
       },
       "volumes": [
@@ -385,6 +385,7 @@
         "UAP_DATABASE_URL": "jdbc:postgresql://postgres:5432/uap",
         "UAP_DATABASE_USER": "uap_app",
         "UAP_SEMANTIC_URL": "http://semantic:8091",
+        "UAP_SEMANTIC_TIMEOUT_SECONDS": "${UAP_SEMANTIC_TIMEOUT_SECONDS:-90}",
         "UAP_WORKER_URL": "http://worker:8092",
         "UAP_JWT_ISSUER": "${UAP_PUBLIC_IDENTITY_URL:-http://localhost:8180}/realms/uap",
         "SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI": "http://keycloak:8080/realms/uap/protocol/openid-connect/certs",

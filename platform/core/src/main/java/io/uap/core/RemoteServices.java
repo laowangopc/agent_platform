@@ -8,8 +8,12 @@ import java.util.*;
 @Component
 public class RemoteServices {
  final String semantic,worker,token; final Json json;
+ // Request budget for semantic engine calls (UAP_SEMANTIC_TIMEOUT_SECONDS, default 90 s); keep it above the engine's own
+ // UAP_ENGINE_TIMEOUT_MS so the engine reports ENGINE_TIMEOUT instead of the call being cut. Worker calls keep 90 s.
+ final int semanticTimeoutSeconds;
  final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).followRedirects(HttpClient.Redirect.NEVER).build();
- public RemoteServices(Json j,@Value("${uap.semantic-url}")String s,@Value("${uap.worker-url}")String w,@Value("${uap.service-token}")String t){json=j;semantic=s;worker=w;token=t;}
+ public RemoteServices(Json j,@Value("${uap.semantic-url}")String s,@Value("${uap.worker-url}")String w,@Value("${uap.service-token}")String t,@Value("${uap.semantic-timeout-seconds:90}")int semanticTimeout){json=j;semantic=s;worker=w;token=t;if(semanticTimeout<1||semanticTimeout>600)throw new IllegalArgumentException("uap.semantic-timeout-seconds must be between 1 and 600");semanticTimeoutSeconds=semanticTimeout;}
+ int timeoutSeconds(String base,String path){return path.equals("/harness/execute")?240:base.equals(semantic)?semanticTimeoutSeconds:90;}
  public Map<String,Object> semantic(String path,Map<String,Object> payload){return post(semantic,path,payload);}
  public Map<String,Object> worker(String path,Map<String,Object> payload){return post(worker,path,payload);}
  public Map<String,Object> workerGet(String path){return json.read(new String(send(worker,path,"GET",null,null),java.nio.charset.StandardCharsets.UTF_8));}
@@ -20,7 +24,7 @@ public class RemoteServices {
  private byte[] send(String base,String path,String method,byte[] body,String contentType){if(token.isBlank())throw new ApiException(503,"SERVICE_AUTH_UNCONFIGURED","Configure UAP_SERVICE_TOKEN for authenticated internal service calls");try{var builder=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(90)).header("X-UAP-Service-Token",token);if(contentType!=null)builder.header("Content-Type",contentType);var response=OutboundTracing.send(client,builder.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body)),peer(base),path,HttpResponse.BodyHandlers.ofByteArray());if(response.statusCode()<200||response.statusCode()>=300)throw rejection(response.statusCode(),new String(response.body(),java.nio.charset.StandardCharsets.UTF_8));return response.body();}catch(ApiException e){throw e;}catch(Exception e){throw new ApiException(503,"SERVICE_UNAVAILABLE","Internal service unavailable or timed out; no successful effect is assumed");}}
  private Map<String,Object> post(String base,String path,Map<String,Object> payload){
   if(token.isBlank())throw new ApiException(503,"SERVICE_AUTH_UNCONFIGURED","Configure UAP_SERVICE_TOKEN for authenticated internal service calls");
-  try{var req=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(path.equals("/harness/execute")?240:90)).header("Content-Type","application/json").header("X-UAP-Service-Token",token).POST(HttpRequest.BodyPublishers.ofString(json.write(payload)));
+  try{var req=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(timeoutSeconds(base,path))).header("Content-Type","application/json").header("X-UAP-Service-Token",token).POST(HttpRequest.BodyPublishers.ofString(json.write(payload)));
    var res=OutboundTracing.send(client,req,peer(base),path,HttpResponse.BodyHandlers.ofString());
    if(res.statusCode()<200||res.statusCode()>=300)throw rejection(res.statusCode(),res.body());
    return path.startsWith("/exchange/jsonld/")?json.readData(res.body()):json.read(res.body());

@@ -1,0 +1,32 @@
+{
+  "revisionId": "20261201-ci-layer2-all-v1",
+  "recordedAt": "2026-12-01T23:37:43.006145+00:00",
+  "baseCommit": "bcf27cdbcc2935c5e7ff6b87a4c39e9f6fd0da4f",
+  "scope": "Correction and user decision (2026-12-01): CI evaluation layer 2 evaluates all eight applications again. The earlier statement that the 2-core runner necessarily times out on banking snapshots was wrong: the next CI run (923e87e, with diagnostics) passed 8/8, banking applications taking five to six minutes each; the one failing run (aafdd4b) recorded no error codes, so its cause cannot be established. domain-evaluation job timeout 100 min; failures now carry assembly, evaluation and snapshot codes.",
+  "actuallyRun": [
+    "CI run 46764445424 (923e87e): domain-evaluation 8/8 passed"
+  ],
+  "notRun": [
+    "This workflow change itself: CI pending"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 6030,
+      "sha256": "b72c8546b7f12afd80e15bb3a7aaeccfd3f8aed4771fa2c51397f6bd5b347721",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8550,
+      "sha256": "8cca0734fffa6086a7c577ee125e7136381d796e04ddc5f431ca6654b3ef4dad",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 52456,
+      "sha256": "276ba6a48f21ee8f7a17f06e5cc8476bcd2a54fa3d61376075eaf54a29317be7",
+      "operation": "modify"
+    }
+  ]
+}
