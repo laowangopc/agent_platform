@@ -128,6 +128,28 @@ def decisive_unknowns(engine,did):
         return result
     return visit(children[''][0]) if children.get('') else set()
 
+def decisive_atoms(engine,did,value):
+    """Conditions that produced a decision's FALSE (or TRUE) result: the matching conditions along the nodes that carried
+    that result, plus, for a chosen if/else branch, the conditions that selected it. Used to explain a rejected candidate."""
+    children={}
+    for node in engine.model['decisions'][did]['nodes']:children.setdefault(node['父节点'],[]).append(node)
+    traced={x['nodeId']:x['truth'] for x in engine.nodes}
+    def visit(node,v):
+        op=node['运算'];rows=sorted(children.get(node['节点'],[]),key=lambda r:int(r['序号']))
+        if op=='检查单项条件':return {node['条件']} if engine.atom(node['条件'])==v else set()
+        if op=='调用子组合':return decisive_atoms(engine,node['子组合'],v) if engine.decisions[node['子组合']]['truth']==v else set()
+        if op=='固定结果':return set()
+        if op=='如果，否则分支':
+            branches={r['分支']:r for r in rows};condition=branches.get('判断条件')
+            if not condition:return set()
+            selected=traced.get(condition['节点']);chosen=branches.get('满足时' if selected==T else '不满足时')
+            return (visit(chosen,v) if chosen else set())|(visit(condition,selected) if selected in {T,F} else set())
+        result=set()
+        for row in rows:
+            if traced.get(row['节点'])==v:result|=visit(row,v)
+        return result
+    return visit(children[''][0],value) if children.get('') else set()
+
 def graph_for(evaluations,revision,mode):
     prefix='@prefix r:<'+BASE+'>. @prefix owl:<http://www.w3.org/2002/07/owl#>. @prefix xsd:<http://www.w3.org/2001/XMLSchema#>.\nr:Candidate a owl:Class. r:EligibleCandidate a owl:Class.\n'
     for name in ['ruleSatisfied','saleable','audienceAllowed','channelAllowed','amountEligible','riskEligible','requestConstraintsSatisfied']:prefix+='r:'+name+' a owl:DatatypeProperty.\n'
@@ -194,9 +216,10 @@ async def prepare(args,context):
         minimum=(engine.terms if mode=='wealth' else engine.policy) or {};minimum=minimum.get('data',{}).get('minimum' if mode=='wealth' else 'minimum_amount')
         evaluation['numericGateFacts']={'requestAmountMinor':intent['amount']['amount_minor'],'minimumAmountMinor':minimum.get('amount_minor') if isinstance(minimum,dict) else None,'applicableRisk':getattr(engine,'applicable_risk',None) if mode=='wealth' else 0,'customerCapacity':(engine.assessment or {}).get('data',{}).get('grade') if mode=='wealth' else 0}
         influential=decisive_unknowns(engine,root) if conclusion==U else set();evaluation['decisiveUnknownAtoms']=[x for x in atoms if x['id'] in influential]
+        decisive=decisive_atoms(engine,root,F) if conclusion==F else set();evaluation['decisiveFalseAtoms']=[x for x in atoms if x['id'] in decisive]
         if conclusion==T:
             docs=[x for x in entities['product_document'] if x['data'].get('product_id')==pid and readable_document(x)];pd=product['data'];available=[x['data'].get('cash_available_at') for x in entities['liquidity_quote'] if x['data'].get('product_id')==pid and fresh(x) and x['data'].get('cash_available_at')]
-            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':metric('purpose_match'),'credit_path':metric('credit_path'),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None,'marketing_priority':None}})
+            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),'issuer_id':pd.get('issuer_id'),'product_family':pd.get('product_family'),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':metric('purpose_match'),'credit_path':metric('credit_path'),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None}})
     await c.access(context);graph,targets=graph_for(evaluations,revision,mode);unknown=[e for e in evaluations if e['truth']==U]
     complete=coverage.get('product',{}).get('complete') is True
     base.update(state=aggregate(len(eligible),len(unknown),complete),intent=intent,missingQuestions=sorted({a['name'] for e in unknown for a in e['decisiveUnknownAtoms']}),evaluations=evaluations,eligibleCandidates=eligible,candidateCount=len(products),unknownCount=len(unknown),candidateScopeComplete=complete,sourceRevision=revision,authorizationRevision=c.authorization,toolRecords=c.calls,dataGraph=graph,expectedTargets=targets,quality={'classification':'BANK_SCENARIO_RULE_EVALUATION','dataModes':sorted({x['meta'].get('data_mode','UNKNOWN') for rows in entities.values() for x in rows}),'coverage':coverage},ontologyBinding={'id':model['id'],'version':model['version'],'sourceBundle':model['sourceBundle'],'sourceZipSha256':model['sourceZipSha256'],'runtimeSha256':asset['model']['sha256'],'ruleFileSha256':model['ruleFileSha256'],'platformSourceBindings':[bound],'businessApproval':False})
@@ -232,6 +255,17 @@ async def validate(args,context):
     if targets and (value.get('valid') is not True or quality.get('coverageComplete') is not True or count!=len(targets)):raise WorkerError('SHACL_COMPLIANCE_BLOCKED','银行候选校验或目标覆盖未通过，禁止进入排序',422)
     return {'status':'PASSED' if targets else 'NOT_APPLICABLE_NO_ELIGIBLE_CANDIDATES','approvedIds':[c['product_id'] for c in prepared['eligibleCandidates']] if targets else [],'checkedFocusCount':count,'preparationDigest':digest(prepared),'shapeId':asset['shape']['id'],'shapeVersion':asset['shape']['version'],'shapeDigest':asset['shape']['sha256'],'dataGraphDigest':hashlib.sha256(prepared['dataGraph'].encode()).hexdigest(),'engineResult':value,'authorizationChecks':auth_checks,'businessApproval':False}
 
+def not_eligible(prepared):
+    """Candidates that never reached ranking, with codes only (condition ids and reason codes, never fact values)."""
+    codes=lambda rows:[{'id':a['id'],'reasonCode':a.get('reasonCode')} for a in rows]
+    rejected=[];unknown=[]
+    for e in prepared.get('evaluations') or []:
+        if e['truth']==F:
+            reasons=(['RULE_NOT_SATISFIED'] if e['gateFlags'].get('ruleSatisfied') is False and e.get('decisiveFalseAtoms') else [])+(['REQUEST_CONSTRAINT_NOT_MET'] if e['gateFlags'].get('requestConstraintsSatisfied') is False else [])
+            rejected.append({'product_id':e['product_id'],'reasons':reasons or ['RULE_NOT_SATISFIED'],'decisiveConditions':codes(e.get('decisiveFalseAtoms',[]))})
+        elif e['truth']==U:unknown.append({'product_id':e['product_id'],'reasons':['RULE_UNKNOWN'],'decisiveConditions':codes(e.get('decisiveUnknownAtoms',[]))})
+    return {'rejected':rejected,'unknown':unknown}
+
 async def rank(args,context):
     prepared=tool_gates.load(context,args,'prepare');verified=tool_gates.load(context,args,'validate');asset=assets(context)
     auth_checks=[] if prepared['state']=='NEED_INPUT' else await current_authorization(prepared,context)
@@ -239,7 +273,7 @@ async def rank(args,context):
     if prepared['eligibleCandidates'] and verified['status']!='PASSED':raise WorkerError('STRATEGY_COMPLIANCE_REQUIRED','不得跳过校验进行排序',403)
     candidates=[{**c,'compliancePassed':True} for c in prepared['eligibleCandidates'] if c['product_id'] in verified['approvedIds']]
     mode=prepared['mode'] if prepared['mode'] in {'wealth','loan'} else 'wealth';policy,assignment=ranking.select_policy(asset['strategy']['config'],mode,context);result=ranking.rank(candidates,policy)
-    return {**result,'assignment':assignment,'validationDigest':digest(verified),'preparationDigest':digest(prepared),'authorizationChecks':auth_checks}
+    return {**result,**not_eligible(prepared),'assignment':assignment,'validationDigest':digest(verified),'preparationDigest':digest(prepared),'authorizationChecks':auth_checks}
 
 async def deliver(args,context):
     prepared=tool_gates.load(context,args,'prepare');verified=tool_gates.load(context,args,'validate');ranked=tool_gates.load(context,args,'rank')
