@@ -1,0 +1,549 @@
+{
+  "id": "wealth-loan-atom-bindings",
+  "version": "1.0.0",
+  "description": "How each source condition (atom) of the wealth-loan model is evaluated: a fixed set of generic evaluation kinds with parameters. Changing a rule means publishing a new version of this asset in a new package version; the executor holds no rule numbers.",
+  "model": {
+    "id": "wealth-loan",
+    "runtimeVersion": "see model.json"
+  },
+  "qualificationExistenceAtoms": [
+    "A127",
+    "A128",
+    "A129",
+    "A130",
+    "A131",
+    "A132"
+  ],
+  "atoms": {
+    "A01": {
+      "kind": "fact_equals",
+      "entity": "customer",
+      "field": "subject_type",
+      "value": "natural_person"
+    },
+    "A02": {
+      "kind": "mode_known"
+    },
+    "A03": {
+      "kind": "product_kind_for_mode",
+      "kinds": {
+        "wealth": "bank_wealth",
+        "loan": "loan"
+      }
+    },
+    "A05": {
+      "kind": "intent_in",
+      "field": "external_share",
+      "allowed": [
+        true
+      ]
+    },
+    "A07": {
+      "kind": "intent_in",
+      "field": "entry",
+      "allowed": [
+        "proactive_marketing"
+      ]
+    },
+    "A11": {
+      "kind": "fact_truthy",
+      "entity": "share_or_product",
+      "field": "personal_audience_confirmed"
+    },
+    "A12": {
+      "kind": "fact_equals",
+      "entity": "customer",
+      "field": "civil_capacity",
+      "value": "full"
+    },
+    "A13": {
+      "kind": "fact_equals",
+      "entity": "customer",
+      "field": "civil_capacity",
+      "value": "limited"
+    },
+    "A16": {
+      "kind": "fact_equals",
+      "entity": "assessment",
+      "field": "state",
+      "value": "VALID"
+    },
+    "A17": {
+      "kind": "assessment_valid_through",
+      "field": "valid_through",
+      "endOfDay": "T23:59:59+08:00"
+    },
+    "A21": {
+      "kind": "risk_scheme_mapping",
+      "reason": "APPROVED_RISK_SCHEME_MAPPING_REQUIRED"
+    },
+    "A22": {
+      "kind": "intent_amount_positive",
+      "field": "amount"
+    },
+    "A24": {
+      "kind": "terms_minimum",
+      "amountField": "amount",
+      "termsField": "minimum"
+    },
+    "A25": {
+      "kind": "terms_increment",
+      "amountField": "amount",
+      "incrementField": "increment",
+      "anchorField": "increment_anchor"
+    },
+    "A30": {
+      "kind": "account_available",
+      "accountField": "account_id",
+      "amountField": "amount",
+      "availableField": "available"
+    },
+    "A34": {
+      "kind": "intent_in",
+      "field": "uses_existing_lots",
+      "allowed": [
+        true
+      ]
+    },
+    "A38": {
+      "kind": "intent_in",
+      "field": "uses_professional_treatment",
+      "allowed": [
+        true
+      ]
+    },
+    "A40": {
+      "kind": "intent_in",
+      "field": "principal_requirement",
+      "allowed": [
+        "accept_fluctuation"
+      ]
+    },
+    "A41": {
+      "kind": "intent_in",
+      "field": "principal_requirement",
+      "allowed": [
+        "no_loss"
+      ]
+    },
+    "A43": {
+      "kind": "options_contains",
+      "intentField": "purpose",
+      "policyField": "allowed_purposes",
+      "productField": "purposes"
+    },
+    "A44": {
+      "kind": "intent_amount_positive",
+      "field": "amount"
+    },
+    "A45": {
+      "kind": "intent_positive_int",
+      "field": "term_months"
+    },
+    "A46": {
+      "kind": "options_contains",
+      "intentField": "purpose",
+      "policyField": "allowed_purposes",
+      "productField": "purposes"
+    },
+    "A47": {
+      "kind": "upper_bound",
+      "boundField": "maximum_amount",
+      "intentField": "amount"
+    },
+    "A48": {
+      "kind": "fact_equals",
+      "entity": "customer",
+      "field": "civil_capacity",
+      "value": "full"
+    },
+    "A49": {
+      "kind": "upper_bound",
+      "boundField": "maximum_term_months",
+      "intentField": "term_months"
+    },
+    "A50": {
+      "kind": "fact_truthy",
+      "entity": "customer",
+      "field": "stable_income"
+    },
+    "A51": {
+      "kind": "fact_truthy",
+      "entity": "customer",
+      "field": "lawful_business_operator"
+    },
+    "A52": {
+      "kind": "intent_in",
+      "field": "purpose",
+      "allowed": [
+        "business"
+      ]
+    },
+    "A53": {
+      "kind": "upper_bound",
+      "boundField": "maximum_amount",
+      "intentField": "amount"
+    },
+    "A54": {
+      "kind": "upper_bound",
+      "boundField": "maximum_term_months",
+      "intentField": "term_months"
+    },
+    "A55": {
+      "kind": "intent_in",
+      "field": "guarantee",
+      "allowed": [
+        "mortgage"
+      ]
+    },
+    "A56": {
+      "kind": "intent_in",
+      "field": "guarantee",
+      "allowed": [
+        "pledge"
+      ]
+    },
+    "A57": {
+      "kind": "fact_equals",
+      "entity": "customer",
+      "field": "civil_capacity",
+      "value": "full"
+    },
+    "A58": {
+      "kind": "options_contains",
+      "intentField": "purpose",
+      "policyField": "allowed_purposes",
+      "productField": "purposes"
+    },
+    "A59": {
+      "kind": "intent_in",
+      "field": "guarantee",
+      "allowed": [
+        "mortgage"
+      ]
+    },
+    "A61": {
+      "kind": "upper_bound",
+      "boundField": "max_house_age_years_principle",
+      "intentField": "house_age_years"
+    },
+    "A63": {
+      "kind": "intent_in",
+      "field": "decoration_house_relation",
+      "allowed": [
+        "self_owned"
+      ]
+    },
+    "A64": {
+      "kind": "intent_in",
+      "field": "decoration_house_relation",
+      "allowedFrom": {
+        "entity": "policy",
+        "field": "permitted_decoration_relations"
+      }
+    },
+    "A65": {
+      "kind": "upper_bound",
+      "boundField": "maximum_amount",
+      "intentField": "amount"
+    },
+    "A66": {
+      "kind": "intent_in",
+      "field": "channel",
+      "allowed": [
+        "mobile",
+        "online"
+      ]
+    },
+    "A67": {
+      "kind": "upper_bound",
+      "boundField": "online_maximum_amount",
+      "intentField": "amount"
+    },
+    "A69": {
+      "kind": "intent_in",
+      "field": "guarantee",
+      "allowed": [
+        "mortgage"
+      ]
+    },
+    "A70": {
+      "kind": "upper_bound",
+      "boundField": "maximum_term_months",
+      "intentField": "term_months"
+    },
+    "A71": {
+      "kind": "intent_in",
+      "field": "guarantee",
+      "allowed": [
+        "credit",
+        "guarantee"
+      ]
+    },
+    "A72": {
+      "kind": "upper_bound",
+      "boundField": "non_mortgage_max_months",
+      "intentField": "term_months"
+    },
+    "A73": {
+      "kind": "intent_in",
+      "field": "purpose",
+      "allowed": [
+        "decoration"
+      ]
+    },
+    "A74": {
+      "kind": "options_contains",
+      "intentField": "guarantee",
+      "policyField": "supported_guarantees",
+      "productField": "guarantees"
+    },
+    "A75": {
+      "kind": "product_name_in",
+      "names": [
+        "徽银e贷"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A76": {
+      "kind": "intent_in",
+      "field": "requires_redemption",
+      "allowed": [
+        true
+      ]
+    },
+    "A78": {
+      "kind": "intent_in",
+      "field": "partial_redemption",
+      "allowed": [
+        true
+      ]
+    },
+    "A80": {
+      "kind": "intent_truthy",
+      "field": "uses_fast_redemption"
+    },
+    "A82": {
+      "kind": "limit_check",
+      "check": "fast_redemption_limit",
+      "intentField": "fast_redemption_amount",
+      "remainingField": "remaining"
+    },
+    "A83": {
+      "kind": "intent_in",
+      "field": "new_assessment_requested",
+      "allowed": [
+        true
+      ]
+    },
+    "A86": {
+      "kind": "intent_in",
+      "field": "special_protection_required",
+      "allowed": [
+        true
+      ]
+    },
+    "A88": {
+      "kind": "intent_in",
+      "field": "compares_actual_cost",
+      "allowed": [
+        true
+      ]
+    },
+    "A91": {
+      "kind": "intent_in",
+      "field": "stage",
+      "allowed": [
+        "signing"
+      ]
+    },
+    "A92": {
+      "kind": "not_provided",
+      "reason": "BANK_REQUIRED_CHECK_DEFINITION_NOT_PROVIDED"
+    },
+    "A94": {
+      "kind": "debt_ratio",
+      "incomeField": "monthly_income",
+      "debtField": "total_monthly_debt_repayment",
+      "threshold": "0.5",
+      "reason": "BANK_TOTAL_MONTHLY_DEBT_FIELD_REQUIRED"
+    },
+    "A95": {
+      "kind": "executor_control",
+      "key": "decision_reasons_recorded",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A96": {
+      "kind": "executor_control",
+      "key": "card_claims_within_scope",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A97": {
+      "kind": "executor_control",
+      "key": "audit_record_written",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A98": {
+      "kind": "executor_control",
+      "key": "relevant_input_changed",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A99": {
+      "kind": "executor_control",
+      "key": "recomputed_from_current_inputs",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A100": {
+      "kind": "executor_control",
+      "key": "demo_mode",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A101": {
+      "kind": "executor_control",
+      "key": "mock_dependencies_labeled",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A102": {
+      "kind": "executor_control",
+      "key": "real_judgment_mode",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A104": {
+      "kind": "executor_control",
+      "key": "only_eligible_candidates_ranked",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A105": {
+      "kind": "executor_control",
+      "key": "existing_ranking_and_dedup_applied",
+      "reason": "EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION"
+    },
+    "A106": {
+      "kind": "intent_in",
+      "field": "channel",
+      "allowed": [
+        "mobile",
+        "online"
+      ]
+    },
+    "A108": {
+      "kind": "product_name_in",
+      "names": [
+        "个人住房贷款",
+        "个人二手住房贷款"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A115": {
+      "kind": "intent_in",
+      "field": "is_auction_house",
+      "allowed": [
+        true
+      ]
+    },
+    "A117": {
+      "kind": "product_name_in",
+      "names": [
+        "装修e贷"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A121": {
+      "kind": "product_name_in",
+      "names": [
+        "云押贷"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A122": {
+      "kind": "product_name_in",
+      "names": [
+        "个人住房贷款"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A123": {
+      "kind": "product_name_in",
+      "names": [
+        "个人二手住房贷款"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A124": {
+      "kind": "product_name_in",
+      "names": [
+        "装修e贷"
+      ],
+      "reason": "EXACT_PRODUCT_IDENTITY"
+    },
+    "A126": {
+      "kind": "fact_present",
+      "entity": "customer",
+      "field": "stable_income"
+    }
+  },
+  "runtimeOverrides": {
+    "A11": {
+      "kind": "sale_state_audience",
+      "field": "natural_person_allowed",
+      "reason": "CURRENT_SALE_STATE_AUDIENCE"
+    },
+    "A21": {
+      "kind": "risk_mapping_comparable",
+      "approvalStatuses": [
+        "APPROVED",
+        "CONFIRMED_FOR_BANK_SCENARIO"
+      ],
+      "reason": "EXPLICIT_COMPARABLE_RISK_MAPPING"
+    },
+    "A63": {
+      "kind": "intent_equals",
+      "field": "decoration_house_relation",
+      "value": "self",
+      "reason": "CONFIRMED_USER_INTENT"
+    },
+    "A94": {
+      "kind": "income_record_debt_ratio",
+      "incomeField": "monthly_income",
+      "debtFact": "monthly_debt_payment_yuan",
+      "threshold": "0.5",
+      "reason": "BANK_INCOME_RECORD_DEBT_RATIO_EDUCATIONAL"
+    }
+  },
+  "decisionRoots": {
+    "wealth": "D17",
+    "loan": "D27"
+  },
+  "gateFlags": {
+    "saleable": "A09",
+    "channelAllowed": "A10",
+    "audienceAllowed": "A11",
+    "riskEligible": "A21"
+  },
+  "rankingMetrics": {
+    "purpose_match": {
+      "atom": "A43"
+    },
+    "credit_path": {
+      "atom": "A71",
+      "intent": {
+        "guarantee": "credit"
+      }
+    }
+  },
+  "legacyRankingBonuses": {
+    "loan": [
+      {
+        "atom": "A43",
+        "bonus": 20
+      },
+      {
+        "atom": "A71",
+        "bonus": 5,
+        "intent": {
+          "guarantee": "credit"
+        }
+      }
+    ]
+  }
+}

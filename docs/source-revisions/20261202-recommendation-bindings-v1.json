@@ -1,0 +1,95 @@
+{
+  "revisionId": "20261202-recommendation-bindings-v1",
+  "recordedAt": "2026-12-02T07:22:28.672592+00:00",
+  "baseCommit": "0cdd3f8dfe6b7baae8e02655994d07a4f22389a1",
+  "scope": "Refactor phase 4, slice 1 (user order 1-2-3-4): the wealth/loan recommendation condition bindings moved from executor code into the package asset atom-bindings.json (78 condition bindings over a fixed set of 21 generic evaluation kinds, 4 runtime overrides, decision roots, gate flags, ranking metrics and legacy ranking bonuses). bank_recommendation.py and recommendation_runtime.py hold no condition or decision number (test). Package wealth-loan-recommendation-runtime 1.1.2 built by build_rule_bindings_version.py from 1.1.1: bindings pinned by digest, executor files re-pinned with bank_recommendation.py added. The legacy bank.recommend.evaluate tool uses the worker copy of the same asset (equality tested). Pre-migration executors kept byte for byte as the test baseline.",
+  "actuallyRun": [
+    "Differential test: 400 seeded scenarios x 132 conditions + D17/D27, base and runtime engines, truth/reason/evidence identical; every bound condition (except not_provided) reached TRUE and FALSE; changing one allowed value makes 197/400 scenarios differ",
+    "Existing recommendation tests 45 passed unchanged (fixture now the 1.1.2 package)",
+    "Worker tests SQLite 1321 passed 1 skipped, PostgreSQL 1322 passed; workbench 242 / 246 passed"
+  ],
+  "notRun": [
+    "No recommendation run on a mock stack with the bank data service (not set up in this sandbox); equivalence is shown at engine level",
+    "Ranking changes, strategy governance and ontology items are later slices"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 8749,
+      "sha256": "c607b610128db80ca5275030db18fc5f62ab97daca58394416f7e1aae9a6f7ec",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 19857,
+      "sha256": "4f14fa815bf7ecab816737d509ad444741a9c60c0532d409d119aa7bc832caa3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/fixtures/recommendation_baseline/bank_recommendation_before.py.txt",
+      "bytes": 23432,
+      "sha256": "73a31fcd477ddff162a9f488cd8d68dd4913557458667777255a64b75512ce74",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/fixtures/recommendation_baseline/recommendation_runtime_before.py.txt",
+      "bytes": 27702,
+      "sha256": "893d833c1830868d798390d1ef07e39c81f0088ebac0abb9170dee4d5a795656",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/test_product_recommendation.py",
+      "bytes": 7806,
+      "sha256": "880431a55b046fb4ce43a920a96cbd805f9c13b2a14a477f313d567defbe5b29",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/tests/test_recommendation_bindings_equivalence.py",
+      "bytes": 12816,
+      "sha256": "99e47ec07886e6a6558d1f9239917a6f269b10e1bbeb8de591659ac0ebb02bf7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/bank_recommendation.py",
+      "bytes": 24776,
+      "sha256": "e050198eee500391b539dea7990093e4ca82d5216d3e41e76e2ec66728af1038",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/data/wealth-loan-atom-bindings.json",
+      "bytes": 12434,
+      "sha256": "4030891dbe7475f8289ccaa5a37f02750716cf14541fac007260c81c2c1111ec",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/recommendation_runtime.py",
+      "bytes": 28081,
+      "sha256": "c815086ab74d5dc8f0fb0bef0a2c5eb706aec0bd19b6dc9f277b0dfcd4a3ed3b",
+      "operation": "modify"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/README.md",
+      "bytes": 7098,
+      "sha256": "427a0dd57cd617e91ab6b695e62bacaf27e27851ec09090e89ac4b02fb095137",
+      "operation": "modify"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/atom-bindings.json",
+      "bytes": 12434,
+      "sha256": "4030891dbe7475f8289ccaa5a37f02750716cf14541fac007260c81c2c1111ec",
+      "operation": "add"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/build_rule_bindings_version.py",
+      "bytes": 4110,
+      "sha256": "ba00d90d0cab953a275f2f1f9ba2a16bce71f931e21d5612c9601ea8b4e6e3b9",
+      "operation": "add"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/patch-1.1.2/package.json",
+      "bytes": 33978,
+      "sha256": "898ade0ef99835a18d63c8ea52a226b452597d2fb4026c8c8af23b9cb5838b7d",
+      "operation": "add"
+    }
+  ]
+}

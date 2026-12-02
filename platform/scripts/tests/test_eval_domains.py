@@ -81,3 +81,20 @@ def test_failed_applications_are_diagnosed_with_codes_only(tmp_path):
     assert row['evaluationError'] == {'code': 'CONFLICT', 'message': 'Candidate snapshot is not ready'}
     assert row['snapshot'] == {'httpStatus': 200, 'status': 'FAILED', 'errorCode': 'ENGINE_TIMEOUT', 'createdAt': 'c'}
     assert 'secret content' not in json.dumps(row)
+
+
+def test_a_failed_evaluation_is_diagnosed_per_case_without_actual_values(tmp_path):
+    e = ed.Evaluation(args(tmp_path))
+    case = {'runId': 'r9', 'mode': 'deterministic', 'passed': False,
+            'expectedDecisions': {'product-current': 'unknown', 'no-trade': 'pass'}, 'actualDecisions': {'product-current': 'fail', 'no-trade': 'pass'},
+            'assertions': [{'path': 'result.skills.8.output.snapshotId', 'operator': 'not_empty', 'passed': True, 'actual': 'snap'},
+                           {'path': 'result.skills.8.output.decisions.1.status', 'operator': 'equals', 'expected': 'unknown', 'passed': False,
+                            'actual': 'customer secret content'}]}
+    e.api = lambda token, method, path, body=None: (200, {'status': 'EVALUATED', 'digest': 'd1', 'evaluation': {
+        'valid': False, 'candidateDigest': 'd1', 'caseResults': [case], 'evaluatedAt': 't'}})
+    row = e.diagnose('t', 'bank-wealth-suitability')
+    assert row['evaluationValid'] is False and row['candidateDigestMatchesAssembly'] is True
+    assert row['cases'] == [{'runId': 'r9', 'mode': 'deterministic', 'passed': False, 'error': None,
+                             'decisionDifferences': {'product-current': {'expected': 'unknown', 'actual': 'fail'}},
+                             'failedAssertions': [{'path': 'result.skills.8.output.decisions.1.status', 'operator': 'equals', 'expected': 'unknown'}]}]
+    assert 'customer secret content' not in json.dumps(row)
