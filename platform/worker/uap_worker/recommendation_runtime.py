@@ -8,7 +8,7 @@ from urllib.parse import quote
 import httpx
 from .common import WorkerError,digest
 from .bank_data import client,profile,instant
-from .bank_recommendation import ConditionEngine,T,F,U,truth,money,fresh,combine,aggregate
+from .bank_recommendation import ConditionEngine,T,F,U,truth,money,fresh,combine,aggregate,validate_bindings
 from .bank_intent import normalize
 from . import tool_gates,ranking
 
@@ -18,10 +18,10 @@ TOOLS=('bank.recommend.prepare','semantic.shacl.validate','strategy.rank','recom
 def assets(context):
     value=context.get('recommendationAssets')
     if not isinstance(value,dict) or value.get('version')!='1.0' or value.get('executionClass')!='BANK_SCENARIO':raise WorkerError('RECOMMENDATION_ASSETS_REQUIRED','需要固定域包资产和明确场景范围',403)
-    for key in ('shape','strategy'):
+    for key in ('shape','strategy','atomBindings'):
         ref=value.get(key,{})
         if not ref.get('id') or not ref.get('version'):raise WorkerError('RECOMMENDATION_ASSET_INVALID','资产缺少固定标识或版本',422)
-    if digest(value['strategy']['config'])!=value['strategy']['sha256'] or hashlib.sha256(value['shape']['content'].encode()).hexdigest()!=value['shape']['sha256']:raise WorkerError('RECOMMENDATION_ASSET_CHANGED','规则或排序资产摘要变化',409)
+    if digest(value['strategy']['config'])!=value['strategy']['sha256'] or digest(value['atomBindings']['content'])!=value['atomBindings']['sha256'] or hashlib.sha256(value['shape']['content'].encode()).hexdigest()!=value['shape']['sha256']:raise WorkerError('RECOMMENDATION_ASSET_CHANGED','规则或排序资产摘要变化',409)
     for name,expected in value.get('executor',{}).get('files',{}).items():
         if '/' in name or '\\' in name or not name.endswith('.py') or hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()!=expected:raise WorkerError('RECOMMENDATION_EXECUTOR_CHANGED','当前执行器与域包固定版本不一致',409)
     return value
@@ -51,29 +51,30 @@ class Bank12ConditionEngine(ConditionEngine):
 
     def atom(self,aid):
         if aid in self.atoms:return self.atoms[aid]['truth']
-        if aid not in {'A11','A21','A63','A94'}:return super().atom(aid)
-        reason='FACT_MISSING_OR_STALE';value=U;refs=[]
-        if aid=='A11':
+        b=self.bindings.get('runtimeOverrides',{}).get(aid)
+        if not b:return super().atom(aid)
+        reason='FACT_MISSING_OR_STALE';value=U;refs=[];kind=b['kind']
+        if kind=='sale_state_audience':
             row=self._choose('sale_state',product_id=self.pid,product_share_id=self.sid)
-            if row and accepted(row) and proven_references(row,self.entities):value=truth(row['data'].get('natural_person_allowed'));reason='CURRENT_SALE_STATE_AUDIENCE';refs=[row]
-        elif aid=='A21':
+            if row and accepted(row) and proven_references(row,self.entities):value=truth(row['data'].get(b['field']));reason=b['reason'];refs=[row]
+        elif kind=='risk_mapping_comparable':
             assessment=self.assessment;capacity=self.fact(assessment,'grade');pd=self.product['data'];matches=[]
             for row in self.entities.get('risk_scheme_mapping',[]):
                 d=row['data']
-                if not accepted(row) or not proven_references(row,self.entities) or d.get('approval_status') not in {'APPROVED','CONFIRMED_FOR_BANK_SCENARIO'} or not d.get('approval_document_id'):continue
+                if not accepted(row) or not proven_references(row,self.entities) or d.get('approval_status') not in set(b['approvalStatuses']) or not d.get('approval_document_id'):continue
                 if d.get('customer_scheme')!=self.fact(assessment,'scheme') or d.get('seller_scheme')!=pd.get('seller_risk_scheme') or d.get('manager_scheme')!=pd.get('manager_risk_scheme'):continue
                 for mapping in d.get('mappings',[]):
                     if mapping.get('customer_grade')==capacity and mapping.get('seller_grade')==pd.get('seller_risk_grade') and mapping.get('manager_grade')==pd.get('manager_risk_grade') and isinstance(mapping.get('comparable_grade'),int):matches.append((mapping['comparable_grade'],row))
             if matches and isinstance(capacity,int) and len({v for v,_ in matches})==1:
-                applicable=matches[0][0];value=truth(applicable<=capacity);reason='EXPLICIT_COMPARABLE_RISK_MAPPING';refs=[assessment,*[r for _,r in matches]];self.applicable_risk=applicable
+                applicable=matches[0][0];value=truth(applicable<=capacity);reason=b['reason'];refs=[assessment,*[r for _,r in matches]];self.applicable_risk=applicable
             elif matches:reason='CONFLICT'
-        elif aid=='A63':value=truth(self.intent.get('decoration_house_relation')=='self') if self.intent.get('decoration_house_relation') is not None else U;reason='CONFIRMED_USER_INTENT'
-        else:
-            rows=[r for r in self.entities.get('bank_record',[]) if r['data'].get('record_type')=='income' and fresh(r)];income=self.fact(self.customer,'monthly_income')
+        elif kind=='intent_equals':value=truth(self.intent.get(b['field'])==b['value']) if self.intent.get(b['field']) is not None else U;reason=b['reason']
+        elif kind=='income_record_debt_ratio':
+            rows=[r for r in self.entities.get('bank_record',[]) if r['data'].get('record_type')=='income' and fresh(r)];income=self.fact(self.customer,b['incomeField'])
             if len(rows)==1:
-                debt=rows[0]['data'].get('facts',{}).get('monthly_debt_payment_yuan')
+                debt=rows[0]['data'].get('facts',{}).get(b['debtFact'])
                 try:
-                    if income is not None and debt is not None and not isinstance(debt,bool) and money(income)>0:value=truth(Decimal(str(debt))/money(income)>Decimal('0.5'));reason='BANK_INCOME_RECORD_DEBT_RATIO_EDUCATIONAL';refs=[self.customer,rows[0]]
+                    if income is not None and debt is not None and not isinstance(debt,bool) and money(income)>0:value=truth(Decimal(str(debt))/money(income)>Decimal(b['threshold']));reason=b['reason'];refs=[self.customer,rows[0]]
                 except (ValueError,TypeError,ArithmeticError):reason='MISSING_OR_INVALID_VALUE'
         spec=self.model['atoms'][aid];self.atoms[aid]={'id':aid,'name':spec['名称'],'truth':value,'reasonCode':reason,'sourcePaths':spec.get('字段路径'),'checkCode':None,'sources':[{'id':r['data']['id'],'meta':r['meta'],'sha256':digest(r)} for r in refs if r],'requestDigest':digest(self.intent)}
         return value
@@ -145,10 +146,10 @@ def graph_for(evaluations,revision,mode):
     return prefix+'\n'.join(rows),targets
 
 async def prepare(args,context):
-    asset=assets(context);normalized=normalize(args);model,bound=model_for(context,asset)
+    asset=assets(context);normalized=normalize(args);model,bound=model_for(context,asset);bindings=validate_bindings(asset['atomBindings']['content'],model)
     base={'protocolVersion':'uap.recommendation-prepared/1','mode':normalized['mode'],'intent':normalized['intent'],'missingQuestions':normalized['missingQuestions'],'state':normalized['state'],'evaluations':[],'eligibleCandidates':[],'candidateCount':0,'unknownCount':0,'candidateScopeComplete':False,'sourceRevision':0,'toolRecords':[],'businessApproval':False,'sourceOntologyBinding':bound,'assetBindings':{k:{a:asset[k][a] for a in ['id','version','sha256']} for k in ['shape','strategy']}}
     if normalized['state']=='NEED_INPUT':base.update(dataGraph='',expectedTargets=[],authorizationRevision=None);return base
-    c=client();intent=normalized['intent'];mode=normalized['mode'];await c.access(context)
+    c=client();intent=normalized['intent'];mode=normalized['mode'];root=bindings['decisionRoots'][mode];await c.access(context)
     # Ask the bank to evaluate the source atoms required by this task. The bank's
     # default check set is deliberately smaller than the ontology's full set.
     check_codes=sorted({a['核验定义代码'] for a in model['atoms'].values() if a.get('核验定义代码')})
@@ -182,19 +183,20 @@ async def prepare(args,context):
             for ref in check.get('evidence',[]):
                 matches=[r for r in entities.get(ref.get('entity_type'),[]) if r['data']['id']==ref.get('entity_id') and r['meta'].get('version')==ref.get('version')]
                 if not matches:raise WorkerError('BANK_EVIDENCE_VERSION_CONFLICT','核验引用与最终固定版本事实不一致',409)
-        engine=Bank12ConditionEngine(model,entities,intent,product,share,{x['check']:x for x in checked.get('checks',[])},coverage,mode=mode);conclusion=engine.decision('D17' if mode=='wealth' else 'D27')
+        engine=Bank12ConditionEngine(model,entities,intent,product,share,{x['check']:x for x in checked.get('checks',[])},coverage,mode=mode,bindings=bindings);conclusion=engine.decision(root)
         constrained=T
         if intent.get('max_term_days') is not None:
             days=product['data'].get('term_days');constrained=truth(days<=intent['max_term_days']) if isinstance(days,int) and not isinstance(days,bool) else U
         conclusion=combine('and',[conclusion,constrained]);atoms=list(engine.atoms.values());byid={x['id']:x['truth'] for x in atoms};boolean=lambda key:True if byid.get(key)==T else False if byid.get(key)==F else None
-        flags={'ruleSatisfied':conclusion==T,'saleable':boolean('A09'),'channelAllowed':boolean('A10'),'audienceAllowed':boolean('A11'),'amountEligible':conclusion==T,'riskEligible':boolean('A21') if mode=='wealth' else True,'requestConstraintsSatisfied':True if constrained==T else False if constrained==F else None}
+        metric=lambda name:int(all(intent.get(k)==v for k,v in bindings['rankingMetrics'][name].get('intent',{}).items()) and byid.get(bindings['rankingMetrics'][name]['atom'])==T)
+        gate=bindings['gateFlags'];flags={'ruleSatisfied':conclusion==T,'saleable':boolean(gate['saleable']),'channelAllowed':boolean(gate['channelAllowed']),'audienceAllowed':boolean(gate['audienceAllowed']),'amountEligible':conclusion==T,'riskEligible':boolean(gate['riskEligible']) if mode=='wealth' else True,'requestConstraintsSatisfied':True if constrained==T else False if constrained==F else None}
         evaluation={'product_id':pid,'product_share_id':share['data']['id'] if share else None,'productName':product['data'].get('name'),'kind':kind,'truth':conclusion,'atoms':atoms,'decisions':list(engine.decisions.values()),'conditionTrace':engine.nodes,'bankCheckStatus':checked['status'],'bankCheckSourceRevision':checked.get('source_revision'),'consistencyMode':'EVIDENCE_VERSIONS_BOUND_TO_FINAL_SNAPSHOT','gateFlags':flags,'unknownAtoms':[x for x in atoms if x['truth']==U],'failedAtoms':[x for x in atoms if x['truth']==F]};evaluations.append(evaluation)
         minimum=(engine.terms if mode=='wealth' else engine.policy) or {};minimum=minimum.get('data',{}).get('minimum' if mode=='wealth' else 'minimum_amount')
         evaluation['numericGateFacts']={'requestAmountMinor':intent['amount']['amount_minor'],'minimumAmountMinor':minimum.get('amount_minor') if isinstance(minimum,dict) else None,'applicableRisk':getattr(engine,'applicable_risk',None) if mode=='wealth' else 0,'customerCapacity':(engine.assessment or {}).get('data',{}).get('grade') if mode=='wealth' else 0}
-        influential=decisive_unknowns(engine,'D17' if mode=='wealth' else 'D27') if conclusion==U else set();evaluation['decisiveUnknownAtoms']=[x for x in atoms if x['id'] in influential]
+        influential=decisive_unknowns(engine,root) if conclusion==U else set();evaluation['decisiveUnknownAtoms']=[x for x in atoms if x['id'] in influential]
         if conclusion==T:
             docs=[x for x in entities['product_document'] if x['data'].get('product_id')==pid and readable_document(x)];pd=product['data'];available=[x['data'].get('cash_available_at') for x in entities['liquidity_quote'] if x['data'].get('product_id')==pid and fresh(x) and x['data'].get('cash_available_at')]
-            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':int(byid.get('A43')==T),'credit_path':int(intent.get('guarantee')=='credit' and byid.get('A71')==T),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None,'marketing_priority':None}})
+            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':metric('purpose_match'),'credit_path':metric('credit_path'),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None,'marketing_priority':None}})
     await c.access(context);graph,targets=graph_for(evaluations,revision,mode);unknown=[e for e in evaluations if e['truth']==U]
     complete=coverage.get('product',{}).get('complete') is True
     base.update(state=aggregate(len(eligible),len(unknown),complete),intent=intent,missingQuestions=sorted({a['name'] for e in unknown for a in e['decisiveUnknownAtoms']}),evaluations=evaluations,eligibleCandidates=eligible,candidateCount=len(products),unknownCount=len(unknown),candidateScopeComplete=complete,sourceRevision=revision,authorizationRevision=c.authorization,toolRecords=c.calls,dataGraph=graph,expectedTargets=targets,quality={'classification':'BANK_SCENARIO_RULE_EVALUATION','dataModes':sorted({x['meta'].get('data_mode','UNKNOWN') for rows in entities.values() for x in rows}),'coverage':coverage},ontologyBinding={'id':model['id'],'version':model['version'],'sourceBundle':model['sourceBundle'],'sourceZipSha256':model['sourceZipSha256'],'runtimeSha256':asset['model']['sha256'],'ruleFileSha256':model['ruleFileSha256'],'platformSourceBindings':[bound],'businessApproval':False})

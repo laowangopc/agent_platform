@@ -16,8 +16,32 @@ def combine(op,values):
     if op=='and':return F if F in values else U if U in values else T
     if op=='or':return T if T in values else U if U in values else F
     raise ValueError('unsupported operator')
+# Evaluation kinds a binding may use (atom-bindings asset). Anything else is refused when the asset is loaded.
+ATOM_KINDS={'fact_equals','fact_truthy','fact_present','mode_known','product_kind_for_mode','assessment_valid_through','intent_amount_positive',
+            'intent_positive_int','terms_minimum','terms_increment','account_available','risk_scheme_mapping','intent_truthy','limit_check',
+            'not_provided','debt_ratio','executor_control','options_contains','upper_bound','product_name_in','intent_in'}
+OVERRIDE_KINDS={'sale_state_audience','risk_mapping_comparable','intent_equals','income_record_debt_ratio'}
+DEFAULT_BINDINGS=Path(__file__).parent/'data'/'wealth-loan-atom-bindings.json'
+def validate_bindings(value,model=None):
+    """Structural check of an atom-bindings asset; with a model, every referenced condition must exist in it."""
+    if not isinstance(value,dict) or not isinstance(value.get('atoms'),dict) or not isinstance(value.get('decisionRoots'),dict):raise WorkerError('BANK_RULE_BINDINGS_INVALID','条件绑定资产结构无效',422)
+    for aid,b in value['atoms'].items():
+        if not isinstance(b,dict) or b.get('kind') not in ATOM_KINDS:raise WorkerError('BANK_RULE_BINDINGS_INVALID','条件绑定使用了未支持的评估类型',422)
+    for aid,b in value.get('runtimeOverrides',{}).items():
+        if not isinstance(b,dict) or b.get('kind') not in OVERRIDE_KINDS:raise WorkerError('BANK_RULE_BINDINGS_INVALID','运行时覆盖使用了未支持的评估类型',422)
+    if model is not None:
+        atoms=set(value['atoms'])|set(value.get('runtimeOverrides',{}))|set(value.get('qualificationExistenceAtoms',[]))|{v for v in value.get('gateFlags',{}).values()}|{m['atom'] for m in value.get('rankingMetrics',{}).values()}|{x['atom'] for rows in value.get('legacyRankingBonuses',{}).values() for x in rows}
+        if not atoms<=set(model['atoms']) or not set(value['decisionRoots'].values())<=set(model['decisions']):raise WorkerError('BANK_RULE_BINDINGS_INVALID','条件绑定引用了模型中不存在的条件或组合',422)
+    return value
+_default=None
+def default_bindings():
+    """The bindings the legacy bank.recommend.evaluate tool uses (a copy of the package asset, checked by a test)."""
+    global _default
+    if _default is None:_default=validate_bindings(json.loads(DEFAULT_BINDINGS.read_text(encoding='utf-8')))
+    return _default
 def aggregate(confirmed,unknown,complete):return 'RECOMMENDED' if confirmed else 'NEED_DATA' if unknown or not complete else 'NO_MATCH'
-def rank_and_dedupe(eligible,products,entities,mode):
+def rank_and_dedupe(eligible,products,entities,mode,bindings=None):
+    bindings=bindings if bindings is not None else default_bindings()
     ranked=[]
     for item in eligible:
         original=next(x['data'] for x in products if x['data']['id']==item['product_id']);score=Decimal(50)
@@ -30,8 +54,8 @@ def rank_and_dedupe(eligible,products,entities,mode):
             assessment=(entities.get('risk_assessment') or [{}])[0].get('data',{}).get('grade')
             if isinstance(grade,(int,float)) and isinstance(assessment,(int,float)):score+=2*max(Decimal(0),Decimal(str(assessment))-Decimal(str(grade)))
         else:
-            if any(a['id']=='A43' and a['truth']==T for a in item['atoms']):score+=20
-            if item.get('rankingInputs',{}).get('guarantee')=='credit' and any(a['id']=='A71' and a['truth']==T for a in item['atoms']):score+=5
+            for bonus in bindings.get('legacyRankingBonuses',{}).get(mode,[]):
+                if all(item.get('rankingInputs',{}).get(k)==v for k,v in bonus.get('intent',{}).items()) and any(a['id']==bonus['atom'] and a['truth']==T for a in item['atoms']):score+=bonus['bonus']
         extra=original.get('ranking_score')
         if extra is not None:score+=Decimal(str(extra))
         liquid=[x['data'].get('cash_available_at') for x in entities.get('liquidity_quote',[]) if x['data'].get('product_id')==item['product_id'] and fresh(x) and x['data'].get('cash_available_at')]
@@ -60,8 +84,8 @@ def value_at(data,path):
     return data
 
 class ConditionEngine:
-    def __init__(self,model,entities,intent,product,share=None,source_checks=None,coverage=None,mode=None):
-        self.model=model;self.entities=entities;self.intent=intent;self.product=product;self.share=share;self.source_checks=source_checks or {};self.coverage=coverage or {};self.atoms={};self.decisions={};self.nodes=[]
+    def __init__(self,model,entities,intent,product,share=None,source_checks=None,coverage=None,mode=None,bindings=None):
+        self.bindings=bindings if bindings is not None else default_bindings();self.model=model;self.entities=entities;self.intent=intent;self.product=product;self.share=share;self.source_checks=source_checks or {};self.coverage=coverage or {};self.atoms={};self.decisions={};self.nodes=[]
         self.pid=product['data']['id'];self.sid=share['data']['id'] if share else None;self.mode=mode
         self.customer=(entities.get('customer') or [None])[0];self.assessment=self._choose('risk_assessment');self.policy=self._choose('loan_policy',product_id=self.pid);self.terms=self._choose('product_terms',product_id=self.pid,purchase_stage=intent.get('purchase_stage'),product_share_id=self.sid)
     def _choose(self,key,**filters):
@@ -88,57 +112,60 @@ class ConditionEngine:
         if check and check.get('evidence') and check.get('status') in {'PASS','FAIL'}:
             return (T if existence else T if check['status']=='PASS' else F),'BANK_LOCAL_CHECK',[check]
         return U,(check or {}).get('reason_code','FACT_MISSING_OR_STALE'),rows
+    def entity(self,name):
+        return {'customer':self.customer,'assessment':self.assessment,'product':self.product,'terms':self.terms,'policy':self.policy,
+                'share_or_product':self.share or self.product,'policy_or_product':self.policy or self.product}[name]
     def atom(self,aid):
+        """Evaluate one source condition through its binding (atom-bindings asset): a fixed set of generic kinds.
+        The executor holds no condition numbers; an atom without a binding stays UNKNOWN."""
         if aid in self.atoms:return self.atoms[aid]['truth']
-        spec=self.model['atoms'][aid];code=spec.get('核验定义代码');refs=[];reason='FACT_MISSING_OR_STALE';v=U;n=int(aid[1:]);i=self.intent;p=self.product;pd=p['data'];c=self.customer
+        spec=self.model['atoms'][aid];code=spec.get('核验定义代码');refs=[];reason='FACT_MISSING_OR_STALE';v=U;i=self.intent;p=self.product;pd=p['data'];c=self.customer
+        b=self.bindings['atoms'].get(aid);kind=(b or {}).get('kind')
         try:
-            if code:v,reason,refs=self.qualification(code,126<=n<=132)
-            elif n in {1,2,3}:
-                if n==1:x=self.fact(c,'subject_type');v=truth(x=='natural_person') if x is not None else U
-                elif n==2:v=truth(self.mode in {'wealth','loan'}) if self.mode else U
-                else:v=truth(pd.get('kind')=={'wealth':'bank_wealth','loan':'loan'}.get(self.mode)) if self.mode else U
-                refs=[c] if n==1 else [p]
-            elif n in {12,13,57}:x=self.fact(c,'civil_capacity');v=truth(x==('limited' if n==13 else 'full')) if x is not None else U;refs=[c]
-            elif n in {11}:e=self.share or p;x=self.fact(e,'personal_audience_confirmed');v=truth(x);refs=[e]
-            elif n==16:x=self.fact(self.assessment,'state');v=truth(x=='VALID') if x is not None else U;refs=[self.assessment]
-            elif n==17:
-                x=self.fact(self.assessment,'valid_through');v=truth(instant(x+'T23:59:59+08:00')>datetime.now(timezone.utc)) if x and instant(x+'T23:59:59+08:00') else U;refs=[self.assessment]
-            elif n in {22,44}:v=truth(money(i.get('amount'))>0)
-            elif n==45:v=truth(i['term_months']>0) if isinstance(i.get('term_months'),int) else U
-            elif n in {24,25}:
-                amount=money(i['amount']);minimum=self.fact(self.terms,'minimum');increment=self.fact(self.terms,'increment');anchor=self.fact(self.terms,'increment_anchor')
-                if n==24 and minimum is not None:v=truth(amount>=money(minimum))
-                elif n==25 and increment is not None and anchor is not None:v=truth(money(increment)>0 and (amount-money(anchor))%money(increment)==0)
+            if code:v,reason,refs=self.qualification(code,aid in self.bindings.get('qualificationExistenceAtoms',[]))
+            elif kind=='fact_equals':e=self.entity(b['entity']);x=self.fact(e,b['field']);v=truth(x==b['value']) if x is not None else U;refs=[e]
+            elif kind=='fact_truthy':e=self.entity(b['entity']);x=self.fact(e,b['field']);v=truth(x);refs=[e]
+            elif kind=='fact_present':e=self.entity(b['entity']);x=self.fact(e,b['field']);v=truth(x is not None);refs=[e]
+            elif kind=='mode_known':v=truth(self.mode in {'wealth','loan'}) if self.mode else U;refs=[p]
+            elif kind=='product_kind_for_mode':v=truth(pd.get('kind')==b['kinds'].get(self.mode)) if self.mode else U;refs=[p]
+            elif kind=='assessment_valid_through':
+                x=self.fact(self.assessment,b['field']);end=instant(x+b['endOfDay']) if x else None;v=truth(end>datetime.now(timezone.utc)) if x and end else U;refs=[self.assessment]
+            elif kind=='intent_amount_positive':v=truth(money(i.get(b['field']))>0)
+            elif kind=='intent_positive_int':v=truth(i[b['field']]>0) if isinstance(i.get(b['field']),int) else U
+            elif kind=='terms_minimum':
+                amount=money(i[b['amountField']]);minimum=self.fact(self.terms,b['termsField'])
+                if minimum is not None:v=truth(amount>=money(minimum))
                 refs=[self.terms]
-            elif n==30:
-                account=self._choose('account',id=i.get('account_id')) if i.get('account_id') else None;x=self.fact(account,'available');v=truth(money(x)>=money(i.get('amount'))) if x is not None else U;refs=[account]
-            elif n==21:
+            elif kind=='terms_increment':
+                amount=money(i[b['amountField']]);increment=self.fact(self.terms,b['incrementField']);anchor=self.fact(self.terms,b['anchorField'])
+                if increment is not None and anchor is not None:v=truth(money(increment)>0 and (amount-money(anchor))%money(increment)==0)
+                refs=[self.terms]
+            elif kind=='account_available':
+                account=self._choose('account',id=i.get(b['accountField'])) if i.get(b['accountField']) else None;x=self.fact(account,b['availableField']);v=truth(money(x)>=money(i.get(b['amountField']))) if x is not None else U;refs=[account]
+            elif kind=='risk_scheme_mapping':
                 rows=[x for x in self.entities.get('risk_scheme_mapping',[]) if fresh(x) and x['data'].get('approval_status')=='APPROVED' and x['data'].get('approval_document_id')];customerGrade=self.fact(self.assessment,'grade');mapped=[]
                 for e in rows:
                     d=e['data']
                     if d.get('target_scheme')!=self.fact(self.assessment,'scheme') or d.get('source_scheme') not in {pd.get('risk_scheme'),pd.get('seller_risk_scheme'),pd.get('manager_risk_scheme')}:continue
                     mappings=d.get('mappings',[])
                     if isinstance(mappings,list):mapped.extend(x['comparable_grade'] for x in mappings if x.get('source_grade')==pd.get('risk_grade') and isinstance(x.get('comparable_grade'),(int,float)))
-                v=truth(max(mapped)<=customerGrade) if mapped and customerGrade is not None else U;refs=rows;reason='APPROVED_RISK_SCHEME_MAPPING_REQUIRED'
-            elif n==80:v=truth(i.get('uses_fast_redemption'))
-            elif n==82:
-                row=self._choose('limit_check',product_id=self.pid,check='fast_redemption_limit');remaining=self.fact(row,'remaining');v=truth(money(i.get('fast_redemption_amount'))<=money(remaining)) if remaining is not None else U;refs=[row]
-            elif n==92:reason='BANK_REQUIRED_CHECK_DEFINITION_NOT_PROVIDED'
-            elif n==94:
-                income=self.fact(c,'monthly_income');debt=self.fact(c,'total_monthly_debt_repayment');v=truth(money(debt)/money(income)>Decimal('0.5')) if income and debt is not None and money(income)>0 else U;refs=[c];reason='BANK_TOTAL_MONTHLY_DEBT_FIELD_REQUIRED'
-            elif n in {95,96,97,98,99,100,101,102,104,105}:
-                key={95:'decision_reasons_recorded',96:'card_claims_within_scope',97:'audit_record_written',98:'relevant_input_changed',99:'recomputed_from_current_inputs',100:'demo_mode',101:'mock_dependencies_labeled',102:'real_judgment_mode',104:'only_eligible_candidates_ranked',105:'existing_ranking_and_dedup_applied'}[n];v=truth(getattr(self,'system',{}).get(key));reason='EXECUTOR_CONTROL_REQUIRES_ACTUAL_COMPLETION'
-            elif n in {43,46,58,74}:
-                e=self.policy or p;field='supported_guarantees' if n==74 and self.policy else 'guarantees' if n==74 else 'allowed_purposes' if self.policy else 'purposes';options=self.fact(e,field);selection=i.get('guarantee' if n==74 else 'purpose');v=truth(selection in options) if options and selection is not None else U;refs=[e]
-            elif n in {47,49,53,54,61,65,67,70,72}:
-                field={47:'maximum_amount',49:'maximum_term_months',53:'maximum_amount',54:'maximum_term_months',61:'max_house_age_years_principle',65:'maximum_amount',67:'online_maximum_amount',70:'maximum_term_months',72:'non_mortgage_max_months'}[n];e=self.policy or p;bound=self.fact(e,field);x=i.get('house_age_years' if n==61 else 'term_months' if n in {49,54,70,72} else 'amount');v=truth((money(x) if isinstance(x,dict) else Decimal(str(x)))<=(money(bound) if isinstance(bound,dict) else Decimal(str(bound)))) if bound is not None and x is not None else U;refs=[e]
-            elif n in {48,50,51,126}:
-                field='civil_capacity' if n==48 else 'lawful_business_operator' if n==51 else 'stable_income';x=self.fact(c,field);v=truth(x is not None) if n==126 else truth(x=='full') if n==48 and x is not None else truth(x);refs=[c]
-            elif n in {75,108,117,121,122,123,124}:
-                names={75:['徽银e贷'],108:['个人住房贷款','个人二手住房贷款'],117:['装修e贷'],121:['云押贷'],122:['个人住房贷款'],123:['个人二手住房贷款'],124:['装修e贷']};v=truth(pd.get('name') in names[n]);refs=[p];reason='EXACT_PRODUCT_IDENTITY'
-            elif n in {52,73,55,56,59,69,71,63,64,66,106,40,41,5,7,34,38,76,78,83,86,88,91,115}:
-                field,allowed={52:('purpose',['business']),73:('purpose',['decoration']),55:('guarantee',['mortgage']),56:('guarantee',['pledge']),59:('guarantee',['mortgage']),69:('guarantee',['mortgage']),71:('guarantee',['credit','guarantee']),63:('decoration_house_relation',['self_owned']),64:('decoration_house_relation',self.fact(self.policy,'permitted_decoration_relations') or []),66:('channel',['mobile','online']),106:('channel',['mobile','online']),40:('principal_requirement',['accept_fluctuation']),41:('principal_requirement',['no_loss']),5:('external_share',[True]),7:('entry',['proactive_marketing']),34:('uses_existing_lots',[True]),38:('uses_professional_treatment',[True]),76:('requires_redemption',[True]),78:('partial_redemption',[True]),83:('new_assessment_requested',[True]),86:('special_protection_required',[True]),88:('compares_actual_cost',[True]),91:('stage',['signing']),115:('is_auction_house',[True])}[n];v=truth(i[field] in allowed) if field in i and allowed else U
-            else:reason='MISSING_EXPLICIT_SOURCE_BINDING'
+                v=truth(max(mapped)<=customerGrade) if mapped and customerGrade is not None else U;refs=rows;reason=b['reason']
+            elif kind=='intent_truthy':v=truth(i.get(b['field']))
+            elif kind=='limit_check':
+                row=self._choose('limit_check',product_id=self.pid,check=b['check']);remaining=self.fact(row,b['remainingField']);v=truth(money(i.get(b['intentField']))<=money(remaining)) if remaining is not None else U;refs=[row]
+            elif kind=='not_provided':reason=b['reason']
+            elif kind=='debt_ratio':
+                income=self.fact(c,b['incomeField']);debt=self.fact(c,b['debtField']);v=truth(money(debt)/money(income)>Decimal(b['threshold'])) if income and debt is not None and money(income)>0 else U;refs=[c];reason=b['reason']
+            elif kind=='executor_control':v=truth(getattr(self,'system',{}).get(b['key']));reason=b['reason']
+            elif kind=='options_contains':
+                e=self.policy or p;field=b['policyField'] if self.policy else b['productField'];options=self.fact(e,field);selection=i.get(b['intentField']);v=truth(selection in options) if options and selection is not None else U;refs=[e]
+            elif kind=='upper_bound':
+                e=self.policy or p;bound=self.fact(e,b['boundField']);x=i.get(b['intentField']);v=truth((money(x) if isinstance(x,dict) else Decimal(str(x)))<=(money(bound) if isinstance(bound,dict) else Decimal(str(bound)))) if bound is not None and x is not None else U;refs=[e]
+            elif kind=='product_name_in':v=truth(pd.get('name') in b['names']);refs=[p];reason=b['reason']
+            elif kind=='intent_in':
+                source=b.get('allowedFrom');allowed=(self.fact(self.entity(source['entity']),source['field']) or []) if source else b['allowed'];field=b['field'];v=truth(i[field] in allowed) if field in i and allowed else U
+            elif kind is None:reason='MISSING_EXPLICIT_SOURCE_BINDING'
+            else:raise WorkerError('BANK_RULE_BINDING_UNSUPPORTED','条件绑定使用了未支持的评估类型',422)
         except (KeyError,TypeError,ValueError,ArithmeticError):v=U;reason='MISSING_OR_INVALID_VALUE'
         if v!=U and reason=='FACT_MISSING_OR_STALE':reason='EXPLICIT_VALUE_COMPARISON'
         refs=[{'id':e.get('data',e).get('id'),'meta':e.get('meta'),'sha256':sha(e)} for e in refs if isinstance(e,dict)]
@@ -172,7 +199,7 @@ async def recommend(client,args,context):
     if reserved.intersection(intent):raise WorkerError('BANK_INTENT_DENIED','客户、来源与规则事实由服务端绑定',403)
     modelPath=Path(client.config['runtimeFile']);raw=modelPath.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=client.config['runtimeDigest']:raise WorkerError('BANK_RUNTIME_DIGEST_CHANGED','本体执行版本摘要变化',409)
-    model=json.loads(raw)
+    model=json.loads(raw);bindings=validate_bindings(default_bindings(),model);root=bindings['decisionRoots'][mode]
     if context.get('runId'):
         binding=next((b for b in context.get('sourceOntologyBindings',[]) if b.get('bundleId')=='wealth-loan' and b.get('version')=='1.0.0'),None)
         if not binding or not any(f.get('path','').endswith('/rules/rule_clauses.json') and f.get('sha256')==model['ruleFileSha256'] for f in binding.get('sourceFiles',[])):
@@ -200,15 +227,15 @@ async def recommend(client,args,context):
         if share:request['product_share_id']=share['data']['id']
         checked=await client.call('bank.facts.check',request,context,validate_access=False)
         if checked['data'].get('source_revision')!=revision:raise WorkerError('BANK_REVISION_CONFLICT','核验和快照不是同一银行数据版本',409)
-        bankChecks={c['check']:c for c in checked['data'].get('checks',[])};engine=ConditionEngine(model,entities,intent,product,share,bankChecks,coverage,mode=mode);conclusion=engine.decision('D17' if mode=='wealth' else 'D27')
+        bankChecks={c['check']:c for c in checked['data'].get('checks',[])};engine=ConditionEngine(model,entities,intent,product,share,bankChecks,coverage,mode=mode,bindings=bindings);conclusion=engine.decision(root)
         # Expired/public/display-only inputs cannot certify current admission even when a descriptive atom matches.
         quality=fresh(product) and product['meta'].get('data_mode') not in {'PUBLIC_RESEARCH_SNAPSHOT','DISPLAY_ONLY_CATALOG'} and 'TEST_ONLY' not in str(product['meta'].get('data_mode',''))
         if conclusion==T and not quality:conclusion=U
-        evaluations.append({'product_id':pid,'product_share_id':share['data']['id'] if share else None,'kind':candidateKind,'truth':conclusion,'decision':'D17' if mode=='wealth' else 'D27','sourceQuality':product['meta'],'productName':product['data'].get('name'),'rankingInputs':{'guarantee':intent.get('guarantee')},'atoms':list(engine.atoms.values()),'decisions':list(engine.decisions.values()),'conditionTrace':engine.nodes,'bankCheckStatus':checked['data'].get('status'),'failedAtoms':[a for a in engine.atoms.values() if a['truth']==F],'unknownAtoms':[a for a in engine.atoms.values() if a['truth']==U]})
+        evaluations.append({'product_id':pid,'product_share_id':share['data']['id'] if share else None,'kind':candidateKind,'truth':conclusion,'decision':root,'sourceQuality':product['meta'],'productName':product['data'].get('name'),'rankingInputs':{'guarantee':intent.get('guarantee')},'atoms':list(engine.atoms.values()),'decisions':list(engine.decisions.values()),'conditionTrace':engine.nodes,'bankCheckStatus':checked['data'].get('status'),'failedAtoms':[a for a in engine.atoms.values() if a['truth']==F],'unknownAtoms':[a for a in engine.atoms.values() if a['truth']==U]})
     complete=coverage.get('product',{}).get('complete') is True;eligible=[e for e in evaluations if e['truth']==T];unknown=[e for e in evaluations if e['truth']==U];indices=[]
     if eligible:
         # All source hard gates are required; scoring never elevates an UNKNOWN candidate.
-        indices=rank_and_dedupe(eligible,products,entities,mode)
+        indices=rank_and_dedupe(eligible,products,entities,mode,bindings)
     state=aggregate(len(indices),len(unknown),complete);required=set()
     for e in unknown:
         for atom in e['unknownAtoms']:required.add(atom['name'])
