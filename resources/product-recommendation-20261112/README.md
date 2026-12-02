@@ -1,6 +1,8 @@
 # 产品推荐受控工具链
 
-2026-12-02 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.2`，可导入文件在`patch-1.1.2/package.json`。与 1.1.1 相比只有一处变化：条件判断的绑定从执行代码移到了包内资产 `atom-bindings.json`，判断结果完全不变（见下文"修改规则，不改执行代码"）。1.1.1 及更早的包与执行器绑定，新版执行器不再接受它们。
+2026-12-02 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.3`，可导入文件在`patch-1.1.3/package.json`。与 1.1.2 相比：策略配置升到 2.0.0（去掉营销分、增加可选的多样性约束），排序结果补齐全部候选及原因码（见下文"策略 2.0.0"）；两个基线策略的排序结果不变。1.1.2 及更早的包与执行器绑定，新版执行器不再接受它们。
+
+2026-12-02 第 4 期第 1 块：当时业务能力包为`wealth-loan-recommendation-runtime@1.1.2`，可导入文件在`patch-1.1.2/package.json`。与 1.1.1 相比只有一处变化：条件判断的绑定从执行代码移到了包内资产 `atom-bindings.json`，判断结果完全不变（见下文"修改规则，不改执行代码"）。1.1.1 及更早的包与执行器绑定，新版执行器不再接受它们。
 
 2026-11-12 记录：当前业务能力包为`wealth-loan-recommendation-runtime@1.1.1`；最终可导入文件在`patch-1.1.1/package.json`。初始1.1.0已发布后发现报告模板嵌套循环被门禁拒绝，原包与原失败运行保留；1.1.1仅修改为平铺展示模板，规则、工具代码和策略未变。
 
@@ -31,7 +33,7 @@
 2. 运行以下命令，生成新的包版本：
 
 ```
-python build_rule_bindings_version.py --source-package patch-1.1.2/package.json --bindings 新绑定.json --package-version 1.1.3 --output 新域包-v1.1.3.json
+python build_rule_bindings_version.py --source-package patch-1.1.3/package.json --bindings 新绑定.json --package-version 1.1.4 --output 新域包-v1.1.4.json
 ```
 
 生成器会做这些检查：
@@ -49,12 +51,25 @@ python build_rule_bindings_version.py --source-package patch-1.1.2/package.json 
 编辑一份新策略配置，增加配置版本及相关profile版本，然后运行：
 
 ```powershell
-python build_strategy_version.py --source-package patch-1.1.2/package.json --strategy-config 新策略.json --package-version 1.1.3 --output 新域包-v1.1.3.json
+python build_strategy_version.py --source-package patch-1.1.3/package.json --strategy-config 新策略.json --package-version 1.1.4 --output 新域包-v1.1.4.json
 ```
 
 生成器检查配置并写新文件，不访问网络、不发布、不覆盖旧包；保持Skill、执行器和SHACL资产不变。通过平台原`POST /packages`导入，发布新固定版本，再按现有环境部署接口切换；生产策略仍需业务确认。包内strategy的id、version、sha256、参数、灰度比例及稳定主体分桶记录随每次执行保存。百分比0为默认策略、100为候选策略，1到99按固定分桶选择；同一主体固定落桶。
 
-`yield_score/term_match/marketing_priority`示例缺必要数据时按配置排除，不补收益、期限或营销分。营销权重不越过硬条件；去重先于Top3，不足三项按实际数量交付。
+`yield_score/term_match`示例缺必要数据时按配置排除，不补收益或期限。去重先于Top3，不足三项按实际数量交付。
+
+### 策略 2.0.0（推荐包 1.1.3，第 4 期第 2 块）
+
+- **不计营销分。** 排序维度只接受客户效用指标：`document_available`、`risk_headroom`、`purpose_match`、`credit_path`、`yield_score`、`term_match`。配置中出现 `marketing_priority` 时，执行器拒绝整份策略（`STRATEGY_INVALID`）。旧版策略配置 1.0.0 的 TEST_ONLY 示例曾以 0.2 权重计入营销分，灰度比例为 0，从未生效；它只保留在已发布的旧包里。
+- **排序结果覆盖全部候选。**
+  - `product_indices`：前 K 名，含义不变；
+  - `ranked`：所有进入排名的合格候选；
+  - `notRanked`：合格但没有进入排名的候选，附原因码 `RANKING_METRIC_MISSING`、`DEDUPE_ID_MISSING`、`DUPLICATE`（附 `duplicateOf`）、`DIVERSITY_LIMIT`、`DIVERSITY_KEY_MISSING`（附 `constraintKey`）；
+  - `rejected`：规则判定为否的候选，附原因 `RULE_NOT_SATISFIED`、`REQUEST_CONSTRAINT_NOT_MET`，以及导致判否的条件编号和原因码；
+  - `unknown`：规则未知的候选，附原因 `RULE_UNKNOWN`，以及决定结果的未知条件编号和原因码；
+  - 这几项只写产品编号、条件编号和原因码，不写客户事实值。`excluded` 保持原含义。
+- **多样性约束（可选）。** `diversityConstraints` 最多 2 条，每条 `{"key": "issuer_id" | "product_family", "maxPerKey": 1～3, "missing": "exclude" | "ignore"}`。按得分顺序选取，某个取值已达上限的候选不进入排名。缺少该字段时，`exclude` 表示不进入排名，`ignore` 表示不受这条约束限制。当前模拟数据没有发行人和产品族字段，所以两个基线策略没有配置这项约束；只有 TEST_ONLY 示例 `wealth-candidate` 2.0.0 配了一条。
+- 1.1.3 由 `build_strategy_version.py` 从 1.1.2 生成。生成器用已安装的执行器校验策略，并同时重新固定执行器文件的摘要。
 
 ## 已运行验证与待完成项
 

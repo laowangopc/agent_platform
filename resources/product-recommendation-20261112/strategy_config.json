@@ -1,6 +1,6 @@
 {
   "id": "wealth-loan-ranking",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "profiles": {
     "wealth": {
       "id": "wealth-source-ranking", "version": "1.0.0", "classification": "BANK_SCENARIO",
@@ -30,12 +30,14 @@
       "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
     },
     "wealth-candidate": {
-      "id": "wealth-weighted-example", "version": "1.0.0", "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
+      "id": "wealth-weighted-example", "version": "2.0.0", "classification": "TEST_ONLY_EXAMPLE_NOT_BANK_APPROVED",
       "baseScore": "0", "topK": 3, "dedupe": "registered_product",
       "components": [
         {"metric": "yield_score", "weight": "0.5", "missing": "exclude"},
-        {"metric": "term_match", "weight": "0.3", "missing": "exclude"},
-        {"metric": "marketing_priority", "weight": "0.2", "missing": "exclude"}
+        {"metric": "term_match", "weight": "0.3", "missing": "exclude"}
+      ],
+      "diversityConstraints": [
+        {"key": "issuer_id", "maxPerKey": 1, "missing": "ignore"}
       ],
       "tieBreakers": ["fee_description", "cash_available_at", "product_id"]
     }

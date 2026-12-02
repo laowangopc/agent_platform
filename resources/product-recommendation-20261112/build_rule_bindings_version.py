@@ -1,9 +1,9 @@
 """Prepare a new immutable domain-pack version whose condition bindings (atom-bindings asset) or executor changed.
 
-  python build_rule_bindings_version.py --source-package patch-1.1.2/package.json --bindings new-bindings.json \
-         --package-version 1.1.3 --output new-package-v1.1.3.json
+  python build_rule_bindings_version.py --source-package patch-1.1.3/package.json --bindings new-bindings.json \
+         --package-version 1.1.4 --output new-package-v1.1.4.json
 
-(1.1.2 itself was built from patch-1.1.1/package.json with atom-bindings.json.)
+(1.1.2 was built from patch-1.1.1/package.json with atom-bindings.json; 1.1.3 from 1.1.2 with build_strategy_version.py.)
 
 Changing a rule means editing the bindings asset and building a new package version with this helper; the executor
 code holds no condition numbers. The helper validates the bindings against the package's model with the installed

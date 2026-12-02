@@ -8,7 +8,7 @@ from uap_worker.recommendation_runtime import Bank12ConditionEngine,assets,graph
 from uap_worker.bank_recommendation import T,U
 
 ROOT=Path(__file__).resolve().parents[3]/'resources/product-recommendation-20261112'
-PACKAGE=json.loads((ROOT/'patch-1.1.2/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
+PACKAGE=json.loads((ROOT/'patch-1.1.3/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
 
 @pytest.fixture
 def context(tmp_path,monkeypatch):
@@ -92,3 +92,44 @@ async def test_expired_live_facts_cannot_be_used_by_a_later_tool(context):
  from uap_worker.recommendation_runtime import current_authorization
  with pytest.raises(WorkerError) as error:await current_authorization({'evidenceExpiresAt':'2020-01-01T00:00:00Z'},context)
  assert error.value.code=='RECOMMENDATION_FACT_EXPIRED'
+
+# Phase 4 slice 2: rejected and unknown candidates are reported with codes, next to the ranking.
+def test_a_rejected_candidate_names_the_conditions_that_failed_it():
+ from uap_worker.recommendation_runtime import decisive_atoms
+ from uap_worker.bank_recommendation import F
+ model=json.loads((ROOT/'model.json').read_text('utf-8'));bindings=PACKAGE['metadata']['recommendationAssets']['atomBindings']['content']
+ e=Bank12ConditionEngine(model,{},{'channel':'mobile'},row('product','p',{'kind':'deposit'}),mode='wealth',bindings=bindings);root=bindings['decisionRoots']['wealth']
+ assert e.decision(root)==F and decisive_atoms(e,root,F)=={'A03'} and e.atoms['A03']['truth']==F
+ e=Bank12ConditionEngine(model,{},{'channel':'mobile'},row('product','p',{'kind':'loan'}),mode='loan',bindings=bindings);root=bindings['decisionRoots']['loan']
+ assert e.decision(root)==F;found=decisive_atoms(e,root,F);assert found and all(e.atoms[a]['truth']==F for a in found)
+
+def evaluation(pid,truth,**extra):
+ flags={'ruleSatisfied':truth==T,'requestConstraintsSatisfied':True}
+ return {'product_id':pid,'truth':truth,'gateFlags':flags,'decisiveFalseAtoms':[],'decisiveUnknownAtoms':[],**extra}
+
+def test_not_eligible_lists_codes_only():
+ from uap_worker.recommendation_runtime import not_eligible
+ from uap_worker.bank_recommendation import F
+ secret={'id':'A75','name':'x','truth':F,'reasonCode':'FACT_FALSE','sourcePaths':['customer.monthly_income'],'sources':[{'value':'客户月收入 12345'}]}
+ constrained=evaluation('t',F);constrained['gateFlags']['ruleSatisfied']=True;constrained['gateFlags']['requestConstraintsSatisfied']=False
+ out=not_eligible({'evaluations':[evaluation('ok',T),evaluation('no',F,decisiveFalseAtoms=[secret]),constrained,evaluation('maybe',U,decisiveUnknownAtoms=[{**secret,'id':'A31','truth':U,'reasonCode':'FACT_MISSING'}])]})
+ assert out['rejected']==[{'product_id':'no','reasons':['RULE_NOT_SATISFIED'],'decisiveConditions':[{'id':'A75','reasonCode':'FACT_FALSE'}]},
+                          {'product_id':'t','reasons':['REQUEST_CONSTRAINT_NOT_MET'],'decisiveConditions':[]}]
+ assert out['unknown']==[{'product_id':'maybe','reasons':['RULE_UNKNOWN'],'decisiveConditions':[{'id':'A31','reasonCode':'FACT_MISSING'}]}]
+ assert '12345' not in json.dumps(out,ensure_ascii=False)
+
+@pytest.mark.asyncio
+async def test_the_ranking_receipt_accounts_for_every_candidate(context,monkeypatch):
+ from uap_worker import recommendation_runtime as runtime
+ from uap_worker.common import digest
+ from uap_worker.bank_recommendation import F
+ eligible=[{'product_id':p,'product_share_id':p,'kind':'bank_wealth','registration_id':r,'issuer_id':'i1','product_family':None,'fee_description':True,'cash_available_at':None,'metrics':{'document_available':1,'risk_headroom':0,'yield_score':None}} for p,r in [('a','r1'),('b','r1'),('c','r2')]]
+ evaluations=[evaluation(x['product_id'],T) for x in eligible]+[evaluation('x',F),evaluation('y',U)]
+ prepared={'state':'RECOMMENDED','mode':'wealth','eligibleCandidates':eligible,'evaluations':evaluations,'expectedTargets':['t'],'dataGraph':'g','unknownCount':1,'candidateScopeComplete':True,'candidateCount':5}
+ args={'mode':'wealth','intent':{}};await gates.execute(context,args,'prepare',AsyncMock(return_value=prepared))
+ verified={'status':'PASSED','approvedIds':['a','b','c'],'preparationDigest':digest(prepared)};await gates.execute(context,args,'validate',AsyncMock(return_value=verified))
+ monkeypatch.setattr(runtime,'current_authorization',AsyncMock(return_value=[]))
+ out=await runtime.rank(args,context)
+ assert [x['product_id'] for x in out['product_indices']]==['a','c'] and out['notRanked']==[{'product_id':'b','reason':'DUPLICATE','duplicateOf':'a'}]
+ assert [x['product_id'] for x in out['rejected']]==['x'] and [x['product_id'] for x in out['unknown']]==['y']
+ seen=[x['product_id'] for x in out['ranked']+out['notRanked']+out['rejected']+out['unknown']];assert sorted(seen)==['a','b','c','x','y']==sorted(e['product_id'] for e in evaluations)
