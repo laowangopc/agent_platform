@@ -28,6 +28,7 @@ import os
 import secrets
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -163,6 +164,22 @@ class Evaluation:
         token, claims = self.login(REVIEWER, password)
         return token, claims
 
+    def write_credentials(self, path):
+        """Fresh tokens for both identities, replaced atomically in a 0600 file (never printed or put in evidence)."""
+        value = json.dumps({'accessToken': self.login(self.args.admin_username, self.passwords[self.args.admin_username])[0],
+                            'reviewerAccessToken': self.login(REVIEWER, self.passwords[REVIEWER])[0]})
+        temporary = path.with_name(path.name + '.tmp')
+        temporary.unlink(missing_ok=True)
+        private_file(temporary, value)
+        os.replace(temporary, path)
+
+    def refresh_credentials(self, path, stop, interval=120):
+        while not stop.wait(interval):
+            try:
+                self.write_credentials(path)
+            except Exception as error:  # the next request fails visibly with 401; keep trying
+                print('WARN credential refresh failed: ' + type(error).__name__, flush=True)
+
     def diagnose(self, token, application):
         """Read-only: why a failed application stopped. Status and error codes only, never object content."""
         assembly_id = application + '-' + DOMAIN_VERSION.replace('.', '-')
@@ -214,22 +231,30 @@ class Evaluation:
             self.step('banking-ontology-validated-and-released-by-the-reviewer', result.returncode == 0 and '"status": "RELEASED"' in result.stdout)
         result = self.tool('mock-connections', [PLATFORM / 'banking/install.py', '--stage', 'connections'], tokens)
         self.step('mock-connections-created', result.returncode == 0)
-        # One installer run per application, each with freshly signed-in identities: access tokens live five minutes and
-        # one banking application alone can take longer. The installer is idempotent: released assets and published
-        # packages are compared and reused, never overwritten.
+        # One installer run per application. Access tokens live five minutes and one application can take longer on a
+        # small host, so the installer re-reads a private credentials file before every request while a background
+        # thread signs both identities in again every two minutes. The installer is idempotent: released assets and
+        # published packages are compared and reused, never overwritten.
         report = {'status': 'COMPLETED', 'applications': [], 'failures': []}
-        for domain in self.args.domains:
-            for application in sorted(a for a, d in self.app_domain.items() if d == domain):
-                tokens = (self.login(self.args.admin_username, self.passwords[self.args.admin_username])[0],
-                          self.login(REVIEWER, self.passwords[REVIEWER])[0])
-                install_report = self.work / ('install-' + application + '.json')
-                result = self.tool('install-' + application, [PLATFORM / 'scripts/install_domain_assets.py', '--output', install_report,
-                                                              '--domains', domain, '--application', application,
-                                                              '--wait-seconds', str(self.args.timeout)], tokens)
-                part = json.loads(install_report.read_text(encoding='utf-8')) if install_report.is_file() else {}
-                report['applications'] += part.get('applications', [])
-                report['failures'] += part.get('failures', []) or ([] if result.returncode == 0 else [{'applicationId': application, 'reason': 'installer exit %d' % result.returncode}])
-                print('%s install %s' % ('PASS' if result.returncode == 0 and part.get('status') == 'COMPLETED' else 'FAIL', application), flush=True)
+        credentials = self.work / 'credentials.json'
+        self.write_credentials(credentials)
+        stop = threading.Event()
+        refresher = threading.Thread(target=self.refresh_credentials, args=(credentials, stop), daemon=True)
+        refresher.start()
+        try:
+            for domain in self.args.domains:
+                for application in sorted(a for a, d in self.app_domain.items() if d == domain):
+                    install_report = self.work / ('install-' + application + '.json')
+                    result = self.tool('install-' + application, [PLATFORM / 'scripts/install_domain_assets.py', '--output', install_report,
+                                                                  '--domains', domain, '--application', application, '--credentials-file', credentials,
+                                                                  '--wait-seconds', str(self.args.timeout)], ('', ''))
+                    part = json.loads(install_report.read_text(encoding='utf-8')) if install_report.is_file() else {}
+                    report['applications'] += part.get('applications', [])
+                    report['failures'] += part.get('failures', []) or ([] if result.returncode == 0 else [{'applicationId': application, 'reason': 'installer exit %d' % result.returncode}])
+                    print('%s install %s' % ('PASS' if result.returncode == 0 and part.get('status') == 'COMPLETED' else 'FAIL', application), flush=True)
+        finally:
+            stop.set()
+            refresher.join(timeout=60)
         diagnostics = []
         if report['failures']:
             report['status'] = 'FAILED'

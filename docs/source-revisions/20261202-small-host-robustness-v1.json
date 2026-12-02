@@ -1,0 +1,70 @@
+{
+  "revisionId": "20261202-small-host-robustness-v1",
+  "recordedAt": "2026-12-02T01:17:31.373846+00:00",
+  "baseCommit": "a557fa2cc9495a5163e3c4bad0b32b84bfe38963",
+  "scope": "Three root causes from the CI diagnostics on the 2-core runner (PR #3), each fixed without loosening a check: (1) access tokens expired during a single 6-minute application: install_domain_assets re-reads --credentials-file before every request and eval_domains refreshes it every 2 min by PKCE sign-in (0600, atomic, never in evidence); (2) the gateway returned 504 on a synchronous evaluate that Core completed: gateway 502/503/504 on a mutation is now IndeterminateRequest (read state, never replay), publish included; (3) ENGINE_TIMEOUT on a banking snapshot: Core's semantic request budget is configurable (UAP_SEMANTIC_TIMEOUT_SECONDS, default 90, 1-600) and compose passes UAP_ENGINE_TIMEOUT_MS from the environment file (default 85000); CI sets 170000/175.",
+  "actuallyRun": [
+    "platform/scripts/tests and banking/tests pass (see commit)",
+    "RemoteServicesTimeoutTest 2/2",
+    "compose config resolves both values from the environment file"
+  ],
+  "notRun": [
+    "Full Core suite and sandbox 8/8 run in progress at commit time; CI on the 2-core runner pending"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 6360,
+      "sha256": "3947f16e13ccfacbe3bf6fc2c902bf86f5e8dca3f78367eb39aedab06ba64f75",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 53842,
+      "sha256": "8b864087f0b58476f57230860cd5832c0ab9d9979ceb1053351f1fb0918abf59",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RemoteServices.java",
+      "bytes": 6074,
+      "sha256": "cbf9b12c23ee3a61a163673ec0ea92658d83037a618f48ca2f5b10c8a06a561d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 3300,
+      "sha256": "458a6fe7c28d4f95cc4b2934f0bf57585489c501c6d318a97769ea61dac9d48a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/RemoteServicesTimeoutTest.java",
+      "bytes": 1096,
+      "sha256": "059c422f2411b078757947fb3d9e723d346d0c253d34d7eacad77194253d8ff0",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 27695,
+      "sha256": "53b60cf49a48afee7dd0b5a28eca19e1269e2e7d3317fa086f6009e6e31d68e9",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_domains.py",
+      "bytes": 20979,
+      "sha256": "fbc1d6a31c38d530aee2b1c4a1038980aaf251e5300a3c6370247f23be5da1e5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/install_domain_assets.py",
+      "bytes": 30988,
+      "sha256": "ec55739984818d0c97b30c1ba2a386ad73db542ec5e93b5d12ca38de5f6704d1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_install_domain_assets.py",
+      "bytes": 16680,
+      "sha256": "c44d86322a25f15516e30bf71640c07172484e88b543b021a32abe45d6ef4ad4",
+      "operation": "modify"
+    }
+  ]
+}

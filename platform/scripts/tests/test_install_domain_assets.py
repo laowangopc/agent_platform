@@ -256,3 +256,25 @@ def test_input_traversal_and_evidence_overwrite_are_refused(tmp_path):
     run = installer.Installer(FakeAPI(), domains_root=tmp_path)
     with pytest.raises(installer.InstallationError, match='escaped'):
         run.load('../outside.json')
+
+
+def test_gateway_timeout_on_a_mutation_is_an_unknown_outcome_and_tokens_are_read_per_request():
+    import httpx
+    seen = []
+
+    def handler(request):
+        seen.append((request.method, request.url.path, request.headers['authorization']))
+        if request.method == 'POST':
+            return httpx.Response(504, text='<html>gateway timeout</html>')
+        return httpx.Response(504 if request.url.path == '/slow' else 200, json={'status': 'EVALUATED'})
+    tokens = iter(['first-token', 'second-token', 'third-token'])
+    client = installer.Client('http://core.invalid', 'unused', token_source=lambda: next(tokens))
+    client.client = httpx.Client(base_url='http://core.invalid', transport=httpx.MockTransport(handler))
+    with pytest.raises(installer.IndeterminateRequest, match='not replayed'):
+        client.call('POST', '/api/package-assemblies/a/evaluate', {'expectedRevision': 1})
+    assert client.call('GET', '/api/package-assemblies/a') == {'status': 'EVALUATED'}
+    with pytest.raises(installer.InstallationError) as error:  # a GET is safe to report as a plain failure
+        client.call('GET', '/slow')
+    assert not isinstance(error.value, installer.IndeterminateRequest)
+    assert [s[2] for s in seen] == ['Bearer first-token', 'Bearer second-token', 'Bearer third-token']
+    assert [m for m, _, _ in seen].count('POST') == 1  # never replayed

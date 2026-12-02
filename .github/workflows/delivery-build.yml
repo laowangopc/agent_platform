@@ -102,6 +102,9 @@ jobs:
         working-directory: platform
         run: |
           ./uapctl init --output "$ENV_FILE" --project uap-eval-mock --environment-id ci-eval-mock --data-mode mock
+          # The standard 2-core runner is a small host: a banking snapshot can exceed the default 85 s engine budget
+          # (observed: ENGINE_TIMEOUT, 2026-12-02). Raise both budgets together; the engine's stays below Core's.
+          printf 'UAP_ENGINE_TIMEOUT_MS=170000\nUAP_SEMANTIC_TIMEOUT_SECONDS=175\n' >> "$ENV_FILE"
           ./uapctl check --env-file "$ENV_FILE"
       - name: Build and pull images
         working-directory: platform

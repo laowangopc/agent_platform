@@ -76,6 +76,7 @@ uap:
   local-oidc-enabled: ${UAP_LOCAL_OIDC_ENABLED:false}
   service-token: ${UAP_SERVICE_TOKEN:}
   semantic-url: ${UAP_SEMANTIC_URL:http://127.0.0.1:8091}
+  semantic-timeout-seconds: ${UAP_SEMANTIC_TIMEOUT_SECONDS:90}
   worker-url: ${UAP_WORKER_URL:http://127.0.0.1:8092}
   allowed-origins: ${UAP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   outbox-enabled: ${UAP_OUTBOX_ENABLED:true}

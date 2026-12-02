@@ -96,24 +96,33 @@ def credentials(path=None, environ=None):
     return builder, reviewer
 
 
+# A gateway in front of Core answered instead of Core: the mutation may or may not have taken effect.
+GATEWAY_STATUSES = {502, 503, 504}
+
+
 class Client:
-    def __init__(self, url, token, timeout=300):
+    def __init__(self, url, token, timeout=300, token_source=None):
+        """token_source: optional callable returning the current token before every request (a protected credentials
+        file that an operator tool refreshes while a long installation runs; access tokens live minutes)."""
         parts = urlsplit(url)
         if parts.scheme not in {'http', 'https'} or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment or parts.path not in {'', '/'}:
             raise InstallationError('Core URL must be an HTTP(S) origin without embedded credentials')
-        self.client = httpx.Client(base_url=url.rstrip('/'), headers={'Authorization': 'Bearer ' + token}, timeout=timeout, trust_env=False, follow_redirects=False)
+        self.token_source = token_source or (lambda: token)
+        self.client = httpx.Client(base_url=url.rstrip('/'), timeout=timeout, trust_env=False, follow_redirects=False)
 
     def close(self):
         self.client.close()
 
     def call(self, method, path, body=None, missing=False):
         try:
-            response = self.client.request(method, path, json=body)
+            response = self.client.request(method, path, json=body, headers={'Authorization': 'Bearer ' + self.token_source()})
         except httpx.TransportError:
             error = InstallationError if method == 'GET' else IndeterminateRequest
             raise error('API transport failed; mutating requests are not automatically replayed') from None
         if missing and response.status_code == 404:
             return None
+        if method != 'GET' and response.status_code in GATEWAY_STATUSES:
+            raise IndeterminateRequest('Gateway HTTP ' + str(response.status_code) + ' on a mutation; its effect is unknown and it is not replayed')
         if response.is_error or response.is_redirect:
             try:
                 code = response.json().get('code', 'API_ERROR')
@@ -325,7 +334,10 @@ class Installer:
         if current['status'] == 'EVALUATED':
             if current.get('evaluation', {}).get('valid') is not True or current.get('evaluation', {}).get('candidateDigest') != current.get('digest'):
                 raise InstallationError('Candidate evaluation failed or is not bound to this exact candidate')
-            current = self.client.call('POST', route + '/publish', {'expectedRevision': current['revision']})
+            try:
+                current = self.client.call('POST', route + '/publish', {'expectedRevision': current['revision']})
+            except IndeterminateRequest:
+                current = self.client.call('GET', route)  # read the outcome; never replay the publication
         if current['status'] != 'PUBLISHED':
             raise InstallationError('Application candidate is not published')
         published = self.client.call('GET', package_route)
@@ -452,8 +464,9 @@ def main():
     client = reviewer = installer = None
     try:
         builder_token, reviewer_token = credentials(args.credentials_file)
-        client = Client(args.core_url, builder_token)
-        reviewer = Client(args.core_url, reviewer_token) if reviewer_token else None
+        refresh = args.credentials_file and not os.getenv('UAP_ACCESS_TOKEN')  # a file is re-read before every request
+        client = Client(args.core_url, builder_token, token_source=(lambda: credentials(args.credentials_file, {})[0]) if refresh else None)
+        reviewer = Client(args.core_url, reviewer_token, token_source=(lambda: credentials(args.credentials_file, {})[1]) if refresh else None) if reviewer_token else None
         installer = Installer(client, reviewer, args.domains_root, args.output, args.wait_seconds, args.poll_seconds)
         result = installer.install(args.domains, args.application, args.assets_only, args.environment if args.deploy else None)
         print(json.dumps({'status': result['status'], 'applicationsPublished': len(result['applications']), 'failedItems': len(result['failures']), 'deploymentRequested': args.deploy, 'trafficSwitched': result['trafficSwitched']}, ensure_ascii=False))
