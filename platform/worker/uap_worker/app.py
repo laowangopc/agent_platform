@@ -27,6 +27,7 @@ from .domain_contracts import validate_domain_profile
 from .tables import parse_table
 from .harness import graph as harness_graph, store as harness_store
 from . import schedules
+from .ranking import validate_config as validate_strategy_config
 
 app = FastAPI(title="Universal Agent Platform Worker", version="1.0.0")
 from . import telemetry
@@ -61,6 +62,14 @@ async def sync_schedule(body: dict) -> dict:
 @app.post('/schedules/trigger', dependencies=[Depends(service_auth)])
 async def trigger_schedule(body: dict) -> dict:
     return await schedules.trigger(body)
+
+
+@app.post('/strategies/validate', dependencies=[Depends(service_auth)])
+async def strategy_validation(body: dict) -> dict:
+    # Validation only; nothing is stored. Core's strategy registry stores the returned digest.
+    config = body.get('config')
+    value = validate_strategy_config(config)
+    return {'valid': True, 'configDigest': value, 'strategyId': config['id'], 'version': config['version']}
 
 
 @app.post('/contracts/validate-domain-profile', dependencies=[Depends(service_auth)])

@@ -26,7 +26,7 @@ LATER_VOLUMES = {'dsh-data'}
 LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest',
                          'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
                          'workbenchTenantSchemas')
-SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY', 'UAP_GRAFANA_ADMIN_PASSWORD']
+SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY', 'UAP_GRAFANA_ADMIN_PASSWORD']
 COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
 # The --observability overlay's configuration (ADR 0007), shipped with every bundle.
@@ -123,11 +123,12 @@ def env_file(path):
     for key, value in values.items():
         if key in os.environ and os.environ[key] != value:
             fail('Unset the conflicting shell environment override for ' + key + '; validated file values must match Compose interpolation')
-    try:
-        if len(base64.b64decode(values['UAP_SECRET_KEY'], validate=True)) != 32:
-            fail('UAP_SECRET_KEY must be a Base64 encoded 32-byte key')
-    except ValueError:
-        fail('UAP_SECRET_KEY must be a Base64 encoded 32-byte key')
+    for key in ('UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY'):
+        try:
+            if len(base64.b64decode(values[key], validate=True)) != 32:
+                fail(key + ' must be a Base64 encoded 32-byte key')
+        except ValueError:
+            fail(key + ' must be a Base64 encoded 32-byte key')
     return resolved, values
 
 def validate_external_storage(values):

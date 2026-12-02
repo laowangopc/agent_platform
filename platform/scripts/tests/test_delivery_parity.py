@@ -434,3 +434,27 @@ def test_observability_overlay_is_pinned_internal_and_exports_only_when_selected
     assert 'redaction' in collector['service']['pipelines']['traces']['processors']
     gateway = (DEPLOY / 'nginx.conf').read_text(encoding='utf-8')
     assert 'actuator' not in gateway and '9464' not in gateway  # metrics never go through the public gateway
+
+
+def test_strategy_signing_key_reaches_core_and_both_workers_and_is_generated():
+    # Phase 4 slice 3: Core signs approved ranking strategies and the Workers verify them with this key.
+    assert 'UAP_STRATEGY_SIGNING_KEY' in deploy_tool.SECRET_KEYS
+    assert compose['secrets']['UAP_STRATEGY_SIGNING_KEY'] == {'file': '${UAP_SECRETS_DIR:?required}/UAP_STRATEGY_SIGNING_KEY'}
+    for name in ('core', 'worker', 'temporal-worker'):
+        assert 'UAP_STRATEGY_SIGNING_KEY' in services[name]['secrets'], name
+    template = (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    assert 'UAP_STRATEGY_SIGNING_KEY=GENERATE_BASE64_32_BYTE_KEY' in template
+    application = (DEPLOY.parent / 'core/src/main/resources/application.yml').read_text(encoding='utf-8')
+    assert 'strategy-signing-key: ${UAP_STRATEGY_SIGNING_KEY:}' in application
+
+
+def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):
+    import base64
+    import subprocess
+    import sys
+    env = tmp_path / 'old.env'
+    env.write_text('COMPOSE_PROJECT_NAME=uap-live\n', encoding='utf-8')
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    values = dict(line.split('=', 1) for line in env.read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
+    assert len(base64.b64decode(values['UAP_STRATEGY_SIGNING_KEY'], validate=True)) == 32
+    assert values['UAP_STRATEGY_SIGNING_KEY'] != values['UAP_SECRET_KEY']

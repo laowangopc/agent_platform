@@ -1,6 +1,8 @@
 # 产品推荐受控工具链
 
-2026-12-02 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.3`，可导入文件在`patch-1.1.3/package.json`。与 1.1.2 相比：策略配置升到 2.0.0（去掉营销分、增加可选的多样性约束），排序结果补齐全部候选及原因码（见下文"策略 2.0.0"）；两个基线策略的排序结果不变。1.1.2 及更早的包与执行器绑定，新版执行器不再接受它们。
+2026-12-02 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.4`，可导入文件在`patch-1.1.4/package.json`。与 1.1.3 相比：排序只使用 Core 策略注册表中经独立复核人审批、签名并已启用的策略版本，没有就拒绝排序（见下文"策略注册表"）；策略配置 2.0.0 和排序规则本身不变。1.1.3 及更早的包与执行器绑定，新版执行器不再接受它们。
+
+2026-12-02 第 4 期第 2 块：当时业务能力包为`wealth-loan-recommendation-runtime@1.1.3`，可导入文件在`patch-1.1.3/package.json`。与 1.1.2 相比：策略配置升到 2.0.0（去掉营销分、增加可选的多样性约束），排序结果补齐全部候选及原因码（见下文"策略 2.0.0"）；两个基线策略的排序结果不变。1.1.2 及更早的包与执行器绑定，新版执行器不再接受它们。
 
 2026-12-02 第 4 期第 1 块：当时业务能力包为`wealth-loan-recommendation-runtime@1.1.2`，可导入文件在`patch-1.1.2/package.json`。与 1.1.1 相比只有一处变化：条件判断的绑定从执行代码移到了包内资产 `atom-bindings.json`，判断结果完全不变（见下文"修改规则，不改执行代码"）。1.1.1 及更早的包与执行器绑定，新版执行器不再接受它们。
 
@@ -33,7 +35,7 @@
 2. 运行以下命令，生成新的包版本：
 
 ```
-python build_rule_bindings_version.py --source-package patch-1.1.3/package.json --bindings 新绑定.json --package-version 1.1.4 --output 新域包-v1.1.4.json
+python build_rule_bindings_version.py --source-package patch-1.1.4/package.json --bindings 新绑定.json --package-version 1.1.5 --output 新域包-v1.1.5.json
 ```
 
 生成器会做这些检查：
@@ -51,7 +53,7 @@ python build_rule_bindings_version.py --source-package patch-1.1.3/package.json 
 编辑一份新策略配置，增加配置版本及相关profile版本，然后运行：
 
 ```powershell
-python build_strategy_version.py --source-package patch-1.1.3/package.json --strategy-config 新策略.json --package-version 1.1.4 --output 新域包-v1.1.4.json
+python build_strategy_version.py --source-package patch-1.1.4/package.json --strategy-config 新策略.json --package-version 1.1.5 --output 新域包-v1.1.5.json
 ```
 
 生成器检查配置并写新文件，不访问网络、不发布、不覆盖旧包；保持Skill、执行器和SHACL资产不变。通过平台原`POST /packages`导入，发布新固定版本，再按现有环境部署接口切换；生产策略仍需业务确认。包内strategy的id、version、sha256、参数、灰度比例及稳定主体分桶记录随每次执行保存。百分比0为默认策略、100为候选策略，1到99按固定分桶选择；同一主体固定落桶。
@@ -70,6 +72,13 @@ python build_strategy_version.py --source-package patch-1.1.3/package.json --str
   - 这几项只写产品编号、条件编号和原因码，不写客户事实值。`excluded` 保持原含义。
 - **多样性约束（可选）。** `diversityConstraints` 最多 2 条，每条 `{"key": "issuer_id" | "product_family", "maxPerKey": 1～3, "missing": "exclude" | "ignore"}`。按得分顺序选取，某个取值已达上限的候选不进入排名。缺少该字段时，`exclude` 表示不进入排名，`ignore` 表示不受这条约束限制。当前模拟数据没有发行人和产品族字段，所以两个基线策略没有配置这项约束；只有 TEST_ONLY 示例 `wealth-candidate` 2.0.0 配了一条。
 - 1.1.3 由 `build_strategy_version.py` 从 1.1.2 生成。生成器用已安装的执行器校验策略，并同时重新固定执行器文件的摘要。
+
+### 策略注册表（推荐包 1.1.4，第 4 期第 3 块）
+
+- 包里的策略配置只是注册来源。运行时，Core 从策略注册表取当前启用的版本，作为签名授权放进运行上下文；Worker 先核对签名、租户、策略 id、配置摘要和生效期，再用授权里的配置排序。没有授权或任何一项不符，排序拒绝执行。
+- 一个策略版本要经过"注册 → 提交 → 另一位复核人审批（审批时签名）→ 启用"才会生效。回滚就是启用当前版本 `rollbackTo` 所指的已审批版本；启用记录只追加。操作步骤见交付手册 §8.6。
+- 所以从此以后，**改策略不必发新包**：注册一个新的策略版本，审批、启用即可。只有执行器代码或条件绑定变化时才需要新包。
+- 1.1.4 由 `build_rule_bindings_version.py` 从 1.1.3 生成（条件绑定不变，只重新固定执行器文件），新增固定 `strategy_grants.py`。`build_strategy_version.py` 改用执行器的 `validate_config`，与注册表注册时用的是同一个校验。
 
 ## 已运行验证与待完成项
 

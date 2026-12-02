@@ -10,7 +10,7 @@ from .common import WorkerError,digest
 from .bank_data import client,profile,instant
 from .bank_recommendation import ConditionEngine,T,F,U,truth,money,fresh,combine,aggregate,validate_bindings
 from .bank_intent import normalize
-from . import tool_gates,ranking
+from . import tool_gates,ranking,strategy_grants
 
 BASE='urn:uap:recommendation:'
 TOOLS=('bank.recommend.prepare','semantic.shacl.validate','strategy.rank','recommendation.deliver')
@@ -272,7 +272,9 @@ async def rank(args,context):
     if verified['preparationDigest']!=digest(prepared):raise WorkerError('STRATEGY_RECEIPT_MISMATCH','校验回执与当前事实不一致',409)
     if prepared['eligibleCandidates'] and verified['status']!='PASSED':raise WorkerError('STRATEGY_COMPLIANCE_REQUIRED','不得跳过校验进行排序',403)
     candidates=[{**c,'compliancePassed':True} for c in prepared['eligibleCandidates'] if c['product_id'] in verified['approvedIds']]
-    mode=prepared['mode'] if prepared['mode'] in {'wealth','loan'} else 'wealth';policy,assignment=ranking.select_policy(asset['strategy']['config'],mode,context);result=ranking.rank(candidates,policy)
+    # The strategy comes from the signed grant of the registry's active, approved version, never from the package alone.
+    granted=strategy_grants.verify(context,asset['strategy']['id'])
+    mode=prepared['mode'] if prepared['mode'] in {'wealth','loan'} else 'wealth';policy,assignment=ranking.select_policy(granted['config'],mode,context);assignment={**assignment,'grant':granted['proof']};result=ranking.rank(candidates,policy)
     return {**result,**not_eligible(prepared),'assignment':assignment,'validationDigest':digest(verified),'preparationDigest':digest(prepared),'authorizationChecks':auth_checks}
 
 async def deliver(args,context):

@@ -403,7 +403,7 @@ def runtime_environment(state, service=None, model_environment=None):
         LANGSMITH_TRACING='false',LANGCHAIN_TRACING_V2='false',
         SPRING_PROFILES_ACTIVE='production',UAP_DEV_TOKEN='',UAP_RELEASE_MODE='strict',UAP_DATA_MODE='mock',
         UAP_ENVIRONMENT_ID='bank-fixture-mock',UAP_ASYNC_ENABLED='true',UAP_MAX_ACTIVE_TASKS='4',
-        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_LOCAL_MODE='false',
+        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state.get('strategySigningKey',''),UAP_LOCAL_MODE='false',
         UAP_EXTERNAL_WRITES_FROZEN='false',UAP_CORE_HOST='127.0.0.1',UAP_CORE_PORT=str(PORTS['core']),
         UAP_CORE_BASE_URL=URLS['core'],UAP_SEMANTIC_URL=URLS['semantic'],UAP_WORKER_URL=URLS['worker'],
         UAP_SEMANTIC_BASE_URL=URLS['semantic'],UAP_SEMANTIC_HOST='127.0.0.1',UAP_SEMANTIC_PORT=str(PORTS['semantic']),
@@ -543,7 +543,7 @@ def start(with_temporal=None,names=None,model_config=None,tenant_id=None):
     expires = int(time.time())+12*3600
     tokens = {name:issue(parameters,kid,name,tenant_id+'-other' if name=='otherTenant' else tenant_id,roles,expires) for name,(_,roles) in SUBJECTS.items()}
     state = {**{key:state.get(key) or value for key,value in {
-        'serviceToken':secrets.token_urlsafe(32),'secretKey':base64.b64encode(secrets.token_bytes(32)).decode(),
+        'serviceToken':secrets.token_urlsafe(32),'secretKey':base64.b64encode(secrets.token_bytes(32)).decode(),'strategySigningKey':base64.b64encode(secrets.token_bytes(32)).decode(),
         'databasePassword':secrets.token_urlsafe(32),'bankingMockToken':secrets.token_urlsafe(32)}.items()},
         'formatVersion':1,'root':str(ROOT),'classification':CLASSIFICATION,'instanceId':uuid.uuid4().hex,
         'tenantId':tenant_id,'environmentId':'bank-fixture-mock','dataMode':'mock','issuer':URLS['issuer'],
