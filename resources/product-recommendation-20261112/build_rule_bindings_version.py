@@ -13,7 +13,7 @@ the runtime evaluates through it). No network access, no publishing, never overw
 from pathlib import Path
 import argparse, copy, hashlib, json, re, sys
 
-EXECUTOR_FILES = ['recommendation_runtime.py', 'bank_recommendation.py', 'bank_intent.py', 'ranking.py', 'tool_gates.py']
+EXECUTOR_FILES = ['recommendation_runtime.py', 'bank_recommendation.py', 'bank_intent.py', 'ranking.py', 'tool_gates.py', 'strategy_grants.py']
 
 
 def main():

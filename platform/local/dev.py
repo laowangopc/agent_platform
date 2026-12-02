@@ -75,6 +75,7 @@ def start(names):
     state.setdefault('devToken',secrets.token_urlsafe(32))
     state.setdefault('serviceToken',secrets.token_urlsafe(32))
     state.setdefault('secretKey',base64.b64encode(secrets.token_bytes(32)).decode())
+    state.setdefault('strategySigningKey',base64.b64encode(secrets.token_bytes(32)).decode())
     state.setdefault('processes',{})
     state['source']=str(SOURCE)
     state['classification']='LOCAL_DEVELOPER_VALIDATION'
@@ -82,7 +83,7 @@ def start(names):
     env.setdefault('LANGSMITH_TRACING', 'false')
     env.setdefault('LANGCHAIN_TRACING_V2', 'false')
     for k in ('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):env.pop(k,None)
-    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],
+    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state['strategySigningKey'],
                UAP_CORE_BASE_URL='http://127.0.0.1:8088',UAP_SEMANTIC_BASE_URL='http://127.0.0.1:8091',UAP_LOCAL_MODE='false',
                UAP_LOCAL_OIDC_ENABLED=os.getenv('UAP_LOCAL_OIDC_ENABLED','true'),
                UAP_LOCAL_OIDC_ISSUER=os.getenv('UAP_LOCAL_OIDC_ISSUER','http://localhost:8180/realms/uap'),

@@ -1,6 +1,7 @@
 """Versioned deterministic strategy execution. Weight changes are domain data."""
 from __future__ import annotations
 from decimal import Decimal,InvalidOperation
+import re
 from .common import WorkerError,digest
 
 METRICS={'document_available','risk_headroom','purpose_match','credit_path','yield_score','term_match'}
@@ -33,6 +34,20 @@ def validate_policy(policy):
     try:base=Decimal(str(policy.get('baseScore','0')))
     except InvalidOperation:raise WorkerError('STRATEGY_INVALID','基础分无效',422) from None
     if not base.is_finite() or abs(base)>1000:raise WorkerError('STRATEGY_INVALID','基础分超出允许范围',422)
+
+def validate_config(config):
+    """A whole strategy configuration (id, version, profiles, rollout); returns its canonical digest. Used by the
+    strategy registry (/strategies/validate) before a version can be registered, and by the package build helper."""
+    if not isinstance(config,dict) or set(config)-{'id','version','profiles','rollout'}:raise WorkerError('STRATEGY_INVALID','策略配置含未支持字段',422)
+    if not isinstance(config.get('id'),str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,119}',config['id']) or not isinstance(config.get('version'),str) or not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)',config['version']):raise WorkerError('STRATEGY_INVALID','策略标识或版本无效',422)
+    profiles=config.get('profiles')
+    if not isinstance(profiles,dict) or not profiles:raise WorkerError('STRATEGY_INVALID','策略没有任何排序配置',422)
+    for policy in profiles.values():validate_policy(policy)
+    rollout=config.get('rollout',{})
+    if not isinstance(rollout,dict) or set(rollout)-{'percent','cohort'}:raise WorkerError('STRATEGY_ROLLOUT_INVALID','灰度设置含未支持字段',422)
+    percent=rollout.get('percent',0)
+    if isinstance(percent,bool) or not isinstance(percent,int) or not 0<=percent<=100 or not isinstance(rollout.get('cohort',''),str):raise WorkerError('STRATEGY_ROLLOUT_INVALID','灰度比例无效',422)
+    return digest(config)
 
 def select_policy(config,mode,context):
     profiles=config.get('profiles',{});rollout=config.get('rollout',{})

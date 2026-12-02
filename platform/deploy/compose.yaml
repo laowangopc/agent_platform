@@ -193,7 +193,8 @@
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
         "UAP_DSH_GATEWAY_SECRET",
-        "UAP_WORKER_DB_PASSWORD"
+        "UAP_WORKER_DB_PASSWORD",
+        "UAP_STRATEGY_SIGNING_KEY"
       ]
     },
     "temporal-worker": {
@@ -301,7 +302,8 @@
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
         "UAP_DSH_GATEWAY_SECRET",
-        "UAP_WORKER_DB_PASSWORD"
+        "UAP_WORKER_DB_PASSWORD",
+        "UAP_STRATEGY_SIGNING_KEY"
       ]
     },
     "dsh-host": {
@@ -445,7 +447,8 @@
       "secrets": [
         "UAP_DATABASE_PASSWORD",
         "UAP_SERVICE_TOKEN",
-        "UAP_SECRET_KEY"
+        "UAP_SECRET_KEY",
+        "UAP_STRATEGY_SIGNING_KEY"
       ]
     },
     "studio": {
@@ -865,6 +868,9 @@
     },
     "UAP_SECRET_KEY": {
       "file": "${UAP_SECRETS_DIR:?required}/UAP_SECRET_KEY"
+    },
+    "UAP_STRATEGY_SIGNING_KEY": {
+      "file": "${UAP_SECRETS_DIR:?required}/UAP_STRATEGY_SIGNING_KEY"
     },
     "UAP_KEYCLOAK_ADMIN_PASSWORD": {
       "file": "${UAP_SECRETS_DIR:?required}/UAP_KEYCLOAK_ADMIN_PASSWORD"

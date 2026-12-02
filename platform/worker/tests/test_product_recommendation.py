@@ -8,7 +8,7 @@ from uap_worker.recommendation_runtime import Bank12ConditionEngine,assets,graph
 from uap_worker.bank_recommendation import T,U
 
 ROOT=Path(__file__).resolve().parents[3]/'resources/product-recommendation-20261112'
-PACKAGE=json.loads((ROOT/'patch-1.1.3/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
+PACKAGE=json.loads((ROOT/'patch-1.1.4/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
 
 @pytest.fixture
 def context(tmp_path,monkeypatch):
@@ -129,7 +129,13 @@ async def test_the_ranking_receipt_accounts_for_every_candidate(context,monkeypa
  args={'mode':'wealth','intent':{}};await gates.execute(context,args,'prepare',AsyncMock(return_value=prepared))
  verified={'status':'PASSED','approvedIds':['a','b','c'],'preparationDigest':digest(prepared)};await gates.execute(context,args,'validate',AsyncMock(return_value=verified))
  monkeypatch.setattr(runtime,'current_authorization',AsyncMock(return_value=[]))
+ from strategy_grant_support import KEY,signed_grant
+ monkeypatch.setenv('UAP_STRATEGY_SIGNING_KEY',KEY)
+ with pytest.raises(WorkerError) as refused:await runtime.rank(args,context)
+ assert refused.value.code=='STRATEGY_NOT_APPROVED'  # phase 4 slice 3: no registry grant, no ranking
+ context['strategyGrant']=signed_grant(context['recommendationAssets']['strategy']['config'])
  out=await runtime.rank(args,context)
+ assert out['assignment']['grant']['approvedBy']=='risk-reviewer' and out['assignment']['strategyDigest']
  assert [x['product_id'] for x in out['product_indices']]==['a','c'] and out['notRanked']==[{'product_id':'b','reason':'DUPLICATE','duplicateOf':'a'}]
  assert [x['product_id'] for x in out['rejected']]==['x'] and [x['product_id'] for x in out['unknown']]==['y']
  seen=[x['product_id'] for x in out['ranked']+out['notRanked']+out['rejected']+out['unknown']];assert sorted(seen)==['a','b','c','x','y']==sorted(e['product_id'] for e in evaluations)
