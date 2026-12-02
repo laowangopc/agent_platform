@@ -180,6 +180,18 @@ class Evaluation:
             except Exception as error:  # the next request fails visibly with 401; keep trying
                 print('WARN credential refresh failed: ' + type(error).__name__, flush=True)
 
+    @staticmethod
+    def case_summary(case):
+        """One evaluation case: pass/fail, the decisions that differ (ids and status values only) and the failed
+        assertions (path, operator, expected). Actual assertion values and object content are not recorded."""
+        expected, actual = case.get('expectedDecisions') or {}, case.get('actualDecisions') or {}
+        return {'runId': case.get('runId'), 'mode': case.get('mode'), 'passed': case.get('passed'),
+                'error': {k: (case.get('error') or {}).get(k) for k in ('code', 'message')} if isinstance(case.get('error'), dict) else None,
+                'decisionDifferences': {key: {'expected': expected.get(key), 'actual': actual.get(key)}
+                                        for key in sorted(set(expected) | set(actual)) if expected.get(key) != actual.get(key)},
+                'failedAssertions': [{k: a.get(k) for k in ('path', 'operator', 'expected')} for a in case.get('assertions', [])
+                                     if isinstance(a, dict) and a.get('passed') is not True]}
+
     def diagnose(self, token, application):
         """Read-only: why a failed application stopped. Status and error codes only, never object content."""
         assembly_id = application + '-' + DOMAIN_VERSION.replace('.', '-')
@@ -187,7 +199,9 @@ class Evaluation:
         evaluation = (assembly.get('evaluation') or {}) if status == 200 and isinstance(assembly, dict) else {}
         row = {'applicationId': application, 'assemblyHttpStatus': status, 'assemblyStatus': assembly.get('status') if isinstance(assembly, dict) else None,
                'evaluationError': {k: (evaluation.get('error') or {}).get(k) for k in ('code', 'message')} if evaluation.get('error') else None,
-               'evaluatedAt': evaluation.get('evaluatedAt')}
+               'evaluatedAt': evaluation.get('evaluatedAt'), 'evaluationValid': evaluation.get('valid'),
+               'candidateDigestMatchesAssembly': evaluation.get('candidateDigest') == (assembly.get('digest') if isinstance(assembly, dict) else None),
+               'cases': [self.case_summary(case) for case in evaluation.get('caseResults', []) if isinstance(case, dict)]}
         snapshot = evaluation.get('snapshotId')
         if snapshot:
             status, body = self.api(token, 'GET', '/api/snapshots/' + snapshot)
