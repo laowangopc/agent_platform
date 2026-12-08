@@ -34,7 +34,7 @@ def dockerfile(kind):
 
 
 def test_worker_image_contains_everything_the_worker_imports_at_start():
-    for kind in ('worker', 'worker.pdf'):
+    for kind in ('worker', 'worker.pdf', 'worker.query'):
         text = dockerfile(kind)
         for needed in ('COPY worker/uap_worker', 'COPY worker/integration_mvp', 'COPY collaboration /opt/uap/platform/collaboration',
                        'COPY contracts /opt/uap/platform/contracts', 'WORKDIR /opt/uap/platform/worker',
@@ -50,7 +50,7 @@ def test_studio_image_copies_the_vite_plugins_and_manual_sources():
 
 
 def test_images_do_not_need_a_remote_dockerfile_frontend_and_accept_an_extra_build_ca():
-    for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'studio', 'dsh', 'objectstore', 'banking-mock'):
+    for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock'):
         text = dockerfile(kind)
         assert '# syntax=' not in text, kind  # would pull docker/dockerfile from Docker Hub at build time
         assert 'id=uap_build_ca,required=false' in text, kind
@@ -458,3 +458,26 @@ def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):
     values = dict(line.split('=', 1) for line in env.read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
     assert len(base64.b64decode(values['UAP_STRATEGY_SIGNING_KEY'], validate=True)) == 32
     assert values['UAP_STRATEGY_SIGNING_KEY'] != values['UAP_SECRET_KEY']
+
+
+def test_governed_query_overlay_replaces_both_workers_with_a_separate_wren_environment():
+    # Phase 4 slice 4 item 5 (user decision 2026-12-08: optional image + overlay; the standard image has no WrenAI).
+    overlay = json.loads((DEPLOY / 'compose.query.yaml').read_text(encoding='utf-8'))['services']
+    assert overlay['worker']['image'] == overlay['temporal-worker']['image'] == 'uap/worker-query:1.0.0'
+    assert overlay['worker']['build']['dockerfile'] == 'deploy/Dockerfile.worker.query'
+    text = dockerfile('worker.query')
+    assert '--require-hashes' in text and 'worker/governed_query/requirements.lock' in text and 'UAP_WREN_PYTHON=/opt/uap/wren-venv/bin/python' in text
+    assert 'wren' not in dockerfile('worker').lower()
+    base, query = dockerfile('worker').splitlines(), dockerfile('worker.query').splitlines()
+    assert [line for line in base if line.startswith(('FROM ', 'ARG ', 'COPY ', 'WORKDIR ', 'USER ', 'CMD '))] == \
+        [line for line in query if line.startswith(('FROM ', 'ARG ', 'COPY ', 'WORKDIR ', 'USER ', 'CMD ')) and 'governed_query' not in line]
+    assert 'deploy/compose.query.yaml' in deploy_tool.COMPOSE_FILES and 'compose.query.yaml' in deploy_tool.CONFIG_DEPLOY_FILES
+    lock = (DEPLOY.parent / 'worker/governed_query/requirements.lock').read_text(encoding='utf-8')
+    assert 'wrenai==0.18.0' in lock and 'wren-core-py==0.8.2' in lock and '--hash=sha256:' in lock
+
+
+def test_governed_query_and_pdf_overlays_are_exclusive(tmp_path):
+    import argparse
+    import pytest
+    with pytest.raises(RuntimeError, match='select only one'):
+        deploy_tool.Docker(argparse.Namespace(env_file=str(tmp_path / 'missing.env'), project=None, deployment_root=None, pdf=True, governed_query=True))

@@ -1,0 +1,1 @@
+{"services":{"worker":{"image":"uap/worker-query:1.0.0","build":{"context":"..","dockerfile":"deploy/Dockerfile.worker.query"}},"temporal-worker":{"image":"uap/worker-query:1.0.0"}}}
