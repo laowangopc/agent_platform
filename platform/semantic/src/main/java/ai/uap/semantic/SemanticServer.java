@@ -56,6 +56,7 @@ public final class SemanticServer implements AutoCloseable {
                 case "/reason/vocabulary" -> reasoningVocabulary(request);
                 case "/decide" -> run("decide", request);
                 case "/rules/validate" -> run("rules-validate", request);
+                case "/model/generate" -> run("model-generate", request);
                 case "/ontology/compile" -> run("ontology-compile", request);
                 case "/ontology/preview-query" -> run("ontology-query", request);
                 case "/ontology/query" -> ontologyQuery(request);

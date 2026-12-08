@@ -38,6 +38,7 @@ public final class EngineWorker {
                 case "query" -> query(request);
                 case "decide" -> DecisionEngine.decide(request);
                 case "rules-validate" -> DecisionEngine.validateRules(request);
+                case "model-generate" -> ModelGenerator.generate(request);
                 case "ontology-compile" -> OntologyEngine.compile(request);
                 case "ontology-query" -> OntologyEngine.query(request);
                 case "classify" -> OntologyEngine.reason(request,true);

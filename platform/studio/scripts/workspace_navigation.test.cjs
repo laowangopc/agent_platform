@@ -33,10 +33,10 @@ test('search finds an entry by purpose, name or stable route key without changin
  assert.equal(visibleWorkspaceGroups(studioGroups,entries,'智能体')[0].entries.length,2);
  assert.equal(visibleWorkspaceGroups(studioGroups,entries,'PACKAGES')[0].entries[0].id,'packages');
 });
-test('all 14 package editing chapters retain one stage and an explicit next chapter',()=>{
+test('all 15 package editing chapters retain one stage and an explicit next chapter',()=>{
  const routes=flatten(packageEditorSections);
- assert.deepEqual(routes.toSorted(),['metadata','objects','ontology','rules','mappings','skills','agents','actions','workflows','businessApp','pages','report','tests','source'].toSorted());
- assert.equal(new Set(routes).size,14);
+ assert.deepEqual(routes.toSorted(),['metadata','objects','relationships','ontology','rules','mappings','skills','agents','actions','workflows','businessApp','pages','report','tests','source'].toSorted());
+ assert.equal(new Set(routes).size,15);
  for(const id of routes)assert.ok(sectionForRoute(packageEditorSections,id));
  assert.equal(sectionForRoute(packageEditorSections,'unknown'),undefined);
 });
