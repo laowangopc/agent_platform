@@ -29,7 +29,7 @@ export function visibleWorkspaceGroups(groups:readonly WorkspaceGroup[],entries:
 }
 
 export const packageEditorSections:readonly WorkspaceGroup[]=[
- {id:'model',label:'业务资料',description:'先设置需要处理的资料和字段，再补充检查要求。',routes:['objects','ontology']},
+ {id:'model',label:'业务资料',description:'先设置需要处理的资料和字段，再补充检查要求。',routes:['objects','relationships','ontology']},
  {id:'data',label:'资料与检查',description:'连接字段映射，定义规则与计算。',routes:['mappings','rules']},
  {id:'execution',label:'安排工作',description:'选择工作技能、数字员工和处理顺序。',routes:['skills','agents','actions','workflows']},
  {id:'experience',label:'页面与报告',description:'配置业务入口、应用页面和交付报告。',routes:['businessApp','pages','report']},

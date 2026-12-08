@@ -1926,6 +1926,87 @@
         "additionalProperties": false
       }
     },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "sourceField": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          },
+          "cardinality": {
+            "enum": [
+              "one",
+              "many"
+            ]
+          },
+          "inverse": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "characteristics": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "functional",
+                "inverseFunctional",
+                "symmetric",
+                "asymmetric",
+                "irreflexive",
+                "transitive"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "linkObjectType": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "sourceField"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500
+    },
     "draftTemplates": {
       "type": "array",
       "items": {

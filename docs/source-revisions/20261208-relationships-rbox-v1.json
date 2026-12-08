@@ -1,0 +1,159 @@
+{
+  "revisionId": "20261208-relationships-rbox-v1",
+  "recordedAt": "2026-12-08T10:27:27.540899+00:00",
+  "baseCommit": "ecef0e782da25d3919c37fb55b5370322219b057",
+  "scope": "Refactor phase 4, slice 4, item 1 (user order 2-1-3-5-4; user decisions 2026-12-08: relationship properties through a link object type, the semantic engine as the single generator, domain-package migration in a separate PR). Contract: DomainPackage.relationships[] (id, label, source, target, sourceField = a reference field on source pointing to target, cardinality one|many = one-to-one or many-to-one seen from the target, inverse {id,label,required}, characteristics subset of functional/inverseFunctional/symmetric/asymmetric/irreflexive/transitive, linkObjectType). A reference field without an explicit relationship is a default many-to-one relationship, so refType consumers are unchanged. Core: RelationshipRules in validateStructure (ends, field, uniqueness, cardinality, characteristic conflicts incl. OWL 2 DL simple-property limits, inverse id, link type shape); relationships merged by package assembly; POST /api/packages/generate-ontology (BUILDER + package.manage) checks then forwards to the engine, stores nothing. Semantic: ModelGenerator (operation model-generate, endpoint /model/generate, also reachable through EngineWorker stdin) generates TBox (classes with labels; data properties with domain/range where unambiguous; xsd:date fields get no OWL range because xsd:date is outside the OWL 2 datatype map), RBox (object properties with label, domain, range, owl:inverseOf, characteristics) and SHACL (the former Studio shapes exactly, plus inverse-path counts for one-to-one and required inverse); counts are SHACL-only so OWL stays in OWL 2 DL; the merged result must be OWL 2 DL and consistent or no Turtle is returned; BEGIN/END block merge keeps hand-written definitions. Studio: the in-browser generatedOntology() is removed; 从对象模型更新定义 calls Core; new 业务关系 chapter (RelationshipEditor, relationshipModel) in the 业务资料 stage; the ontology hint states what is generated. Operation manual 1.11 with regenerated PDF (WenQuanYi Zen Hei, content and 44 screenshots unchanged).",
+  "actuallyRun": [
+    "Semantic 95 passed, including ModelGeneratorTest 8 (old shapes reproduced exactly for packages without relationships; determinism; inverse/labels/characteristics; one-to-one and required inverse executed by SHACL; invalid relationships refused with codes; link object type; merge keeps hand-written; OWL 2 DL violation not returned)",
+    "Core 347 and core-banking 54 passed; RelationshipRulesTest 4 (rules, package import, endpoint checks/forwards/permission)",
+    "Contracts verify_schemas passed (28 schemas, examples and domain packages still valid)",
+    "Studio build passed: 175 node tests incl. relationship_model 4 (characteristics match Core), tsc, vite, manual gate",
+    "Local HTTP run against the built semantic jar: /model/generate OWL2_DL consistent; /validate one account per customer violationFree, two accounts 1 Violation; symmetric across types refused"
+  ],
+  "notRun": [
+    "Offline generators (examples/generate_examples.py, banking/generate_packages.py) still write their own Turtle: switching them changes example package bytes and digests beyond domain/range/labels (prefix, explicit minCount 0, hand-written subclass axioms), so they move with the domain-package migration PR",
+    "No domain package uses relationships[] yet (migration PR)",
+    "No browser screenshot of the new 业务关系 chapter; PDF screenshots are unchanged",
+    "Item 3 (Chinese text for relationship axioms) is next"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9373,
+      "sha256": "1c8d31a524948848ec014460efdc82f247c9651801cffe390bc810d2083fc3d5",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 21373,
+      "sha256": "8428213d51d155a79aac16b02b07246c0e30003e89ac629d5ef92f8c4b606c7d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/contracts/DomainPackage.schema.json",
+      "bytes": 85491,
+      "sha256": "04f1fc758a131b5121579b609351c71b49793e3773a6ef49f8620b5254df0f95",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/contracts/generate_schemas.py",
+      "bytes": 32528,
+      "sha256": "4c7c21f9641f12a9f2ff5517cfcc06e400976558bbe51e40de1463f3cf50eef6",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ModelGenerationController.java",
+      "bytes": 1781,
+      "sha256": "473c2e51b55fb62667b8a37736f39b5ac8e320bc0db3d5981d8fa7cadbbd0cdc",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PackageAssemblyService.java",
+      "bytes": 28334,
+      "sha256": "1c6f9e0ca4dec7098e2e820756c7c1c1bc50921da82cac2169dcc943d6cc2c1a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "bytes": 46828,
+      "sha256": "efd02364dc5fb1c0722eb9a09637ceeb634c429de45842e323c9efdbe72ec222",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RelationshipRules.java",
+      "bytes": 4928,
+      "sha256": "f4198fcbff86bfa9c8c019c54ec18c83b36e87165712ba12c1afad7a23dce792",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/RelationshipRulesTest.java",
+      "bytes": 5660,
+      "sha256": "ee3ac67d9d0644bca1f6ea704538038c3c60e192e1c4ca4369c86d1b3eb8e7f3",
+      "operation": "add"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1829743,
+      "sha256": "57ec2fc20c3573bfc40cf83b6bc26e91e91258e15e2aa19cf85af87e17440346",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "89fbadb81551944ae60e518a23a42a380fc65062d218af4fc1bf617d5fad5c90",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 59533,
+      "sha256": "5f69413d609423859cd029721707e3c108e9468cf75ee7f20dc4d5bb74479f0b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/EngineWorker.java",
+      "bytes": 17543,
+      "sha256": "a507cd6ee9bba8fd1415e3a79df27628ab7fe4b05c576b18b007b10aba34f20d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ModelGenerator.java",
+      "bytes": 19606,
+      "sha256": "fa3104a93627729d1d8a0909020578c90cb591dcf6dc6e8ecb0182f20d265c2a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "bytes": 14910,
+      "sha256": "3e53b4af59d0390e5608ba201a35df1e4593403b45011a063505d5a29d258bdc",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ModelGeneratorTest.java",
+      "bytes": 11775,
+      "sha256": "6af2912841c3e917bdba64af8037db735ccad41b358ff79d27dae17d3a538d83",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/scripts/relationship_model.test.cjs",
+      "bytes": 3521,
+      "sha256": "e037f4e13a3567a492cc37d08a5eb82f7476d15b09e98772e7b29b3bf5286ad0",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+      "bytes": 4335,
+      "sha256": "3ea741ab50e0db92948ae734f65bb678353bf02af8e4dbe605dcfe7654b4cc51",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/studio/src/PackageWorkbench.tsx",
+      "bytes": 24843,
+      "sha256": "484cda867e6ffde06aac0d2c6c00b1d6da817f69f38b921d7ce053ac720ac0bf",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/studio/src/RelationshipEditor.tsx",
+      "bytes": 4323,
+      "sha256": "2fc61b402a0bf140b01ae2ef97e1baa6b64d6b06b21dec8636da5086142b6ca7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/src/domain.ts",
+      "bytes": 3144,
+      "sha256": "df33a6f8ecd6eebb8504beacf228fcdbed30ed440ab0182c2912a6a573db3b68",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/studio/src/relationshipModel.ts",
+      "bytes": 4823,
+      "sha256": "1ef1924e46c82d6d9f4f0ca361aa92c79894e2f4fb3e475697951bf920c3c2a1",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/src/workspaceNavigation.ts",
+      "bytes": 3734,
+      "sha256": "82396a746dab5ae4bb6fe9d9c3a22b5a6da5854e797062693decf9a53778a835",
+      "operation": "modify"
+    }
+  ]
+}
