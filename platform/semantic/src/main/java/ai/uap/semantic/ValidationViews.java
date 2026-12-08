@@ -54,7 +54,7 @@ final class ValidationViews {
         var rules=new HashMap<String,Map<String,Object>>();for(var rule:objects(plan.getOrDefault("shapes",List.of())))rules.put(Json.string(rule,"shapeIri"),rule);
         var named=new HashSet<String>();for(var root:roots)if(root.getShapeNode().isURI())named.add(root.getShapeNode().getURI());
         if(!named.containsAll(rules.keySet()))throw new IllegalArgumentException("Validation plan references a shape without an executable target");
-        var coverage=new ArrayList<Map<String,Object>>();var violations=new ArrayList<String>();boolean conforms=true,covered=true;int executed=0;
+        var coverage=new ArrayList<Map<String,Object>>();var results=new ShaclResults();boolean conforms=true,covered=true;int executed=0;
         for(var root:roots){
             String shape=root.getShapeNode().isURI()?root.getShapeNode().getURI():root.getShapeNode().toString();var rule=rules.getOrDefault(shape,Map.of());
             String view=Objects.toString(rule.getOrDefault("view",plan.getOrDefault("defaultView","derived")));
@@ -71,10 +71,10 @@ final class ValidationViews {
             var context=ValidationContext.create(parsed,graph);
             for(var target:focus)ValidationProc.execValidateShape(context,graph,root,target);
             var report=context.generateReport();boolean valid=report.conforms();conforms&=valid;executed+=focus.size();
-            for(var entry:report.getEntries()){if(violations.size()>=1000)throw new IllegalArgumentException("Violation limit exceeded");violations.add(entry.toString());}
-            var item=new LinkedHashMap<String,Object>();item.put("shapeIri",shape);item.put("validationView",view);item.put("expectedFocusNodes",expected);item.put("actualFocusNodes",actual);item.put("expectedMinimum",minimum);item.put("actualCount",focus.size());item.put("missingFocusNodes",missing);item.put("coverageStatus",state);item.put("conforms",valid);item.put("applicability",allowed?"not_applicable":"required");item.put("scopeReason",Json.string(rule,"scopeReason"));item.put("executionStatus",empty?"not_run":"completed");coverage.add(item);
+            int before=results.counts.get("Violation");for(var entry:report.getEntries())results.add(entry);boolean shapeViolationFree=results.counts.get("Violation")==before;
+            var item=new LinkedHashMap<String,Object>();item.put("shapeIri",shape);item.put("validationView",view);item.put("expectedFocusNodes",expected);item.put("actualFocusNodes",actual);item.put("expectedMinimum",minimum);item.put("actualCount",focus.size());item.put("missingFocusNodes",missing);item.put("coverageStatus",state);item.put("conforms",valid);item.put("violationFree",shapeViolationFree);item.put("applicability",allowed?"not_applicable":"required");item.put("scopeReason",Json.string(rule,"scopeReason"));item.put("executionStatus",empty?"not_run":"completed");coverage.add(item);
         }
-        var result=new LinkedHashMap<String,Object>();result.put("valid",conforms&&covered);result.put("conforms",conforms);result.put("coverageComplete",covered);result.put("targetCoverage",coverage);result.put("checkedFocusCount",executed);result.put("targetShapeCount",roots.size());result.put("violations",violations);result.put("sparqlConstraintCount",sparql);result.put("allConstraintsExecuted",covered);result.put("validationPlan",plan);result.put("validationProfileVersion",VERSION);result.put("applicability",roots.isEmpty()?"not_applicable":"required");return result;
+        var result=new LinkedHashMap<String,Object>();result.put("valid",results.violationFree()&&covered);result.put("conforms",conforms);result.put("coverageComplete",covered);result.put("targetCoverage",coverage);result.put("checkedFocusCount",executed);result.put("targetShapeCount",roots.size());results.into(result);result.put("sparqlConstraintCount",sparql);result.put("allConstraintsExecuted",covered);result.put("validationPlan",plan);result.put("validationProfileVersion",VERSION);result.put("applicability",roots.isEmpty()?"not_applicable":"required");return result;
     }
     static String node(Node value){return value.isURI()?value.getURI():value.toString();}
     static Model derived(Model asserted,Model materialized){return ModelFactory.createInfModel(ReasonerRegistry.getRDFSReasoner(),ModelFactory.createDefaultModel().add(asserted).add(materialized));}
