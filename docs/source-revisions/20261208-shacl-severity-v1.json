@@ -1,0 +1,97 @@
+{
+  "revisionId": "20261208-shacl-severity-v1",
+  "recordedAt": "2026-12-08T03:55:04.975313+00:00",
+  "baseCommit": "2533fd30b26017c4f34a4befec7515cab2dbc3d7",
+  "scope": "Refactor phase 4, slice 4, item 2 (user order 2-1-3-5-4): SHACL results are structured and pass/fail is decided by severity (ADR 0006). Semantic: new ShaclResults records severity, focus node, path, value, source shape, constraint component and message per result (limit 1000); ValidationViews and OntologyEngine.shacl report results, severityCounts and violationFree, keep the raw SHACL conforms for audit, and keep violations (strings) for Violation results only. valid = violationFree (and coverage complete where applicable); a result with no declared or an unrecognised severity is a Violation (SHACL default), so existing shapes, none of which declare sh:severity, are judged exactly as before. CTL-ONT-DATA follows violationFree; Core ControlGateService cross-checks it, falling back to conforms for older receipts without the field. Studio ControlGateResult adds a 约束检查发现 panel (严重/警告/提示, only 严重 blocks). Operation manual 1.10 (2026-12-08) says so in the data-check steps; the illustrated PDF was regenerated with build_manual_pdf.py in the sandbox using WenQuanYi Zen Hei (user decision; the previous PDF used Microsoft YaHei), content and 44 screenshots unchanged.",
+  "actuallyRun": [
+    "Semantic 87 passed, including ShaclSeverityTest 5 (Warning-only and Info-only pass and are recorded; Violation and undeclared severity fail; ontology bundle path; conforming graph has no results)",
+    "Core 343 and core-banking 54 passed (mvn verify -pl core-banking -am); OntologyBundleLifecycleTest adds Warning-only eligible, violation blocked, older receipt falls back to conforms",
+    "Worker recommendation and strategy tests 24 passed; ops scripts 335 passed",
+    "Studio npm run build (171 node tests, tsc, vite, manual gate) passed; PDF page 35 rendered and checked visually"
+  ],
+  "notRun": [
+    "No sh:Warning or sh:Info shapes exist in the shipped packages yet, so the new path is exercised by tests only",
+    "eval-rules (real engine, 352 cases) runs in CI, not re-run locally",
+    "PDF font differs from the earlier Microsoft YaHei build; regenerate on Windows if the original look is wanted"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9313,
+      "sha256": "578b6788b17490763fdf520b4f9849db1f072554dbcd9fc274750787374a1fd6",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 20866,
+      "sha256": "30eb9e38ab97e82e2fd6cc351989334ae51c829d36f09b0ffc10ddea15347392",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ControlGateService.java",
+      "bytes": 12489,
+      "sha256": "8d6095aa8b88425c66a32c6cdc33a0fc28dbd5f3acc568d64eba85318fea9415",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/OntologyBundleLifecycleTest.java",
+      "bytes": 10547,
+      "sha256": "9d3bc98998fa754f7bbdffcbb64777ed979b36dcc407e97e4d5d7aa17b26349d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1828687,
+      "sha256": "ad79e7a123cc3fc135db67e20e14936dc4066c7fb84fc35bff258570a92449c4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "6d80058a749cb55f61f3545029cf95127c2b4b9ebac11306037bbe14189a8a1f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 58929,
+      "sha256": "7084f4db5bacd280b5957d0693c15310574af51fe5b7b97b0fa812cc58cb40f8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/OntologyEngine.java",
+      "bytes": 25056,
+      "sha256": "a41d4fca1f315807704f67b183ca5a7bfaa08623d1bbac89f41f129ed30f8b34",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticControls.java",
+      "bytes": 1727,
+      "sha256": "fe3dbc78e4fbebc63350eb5d396cd6c2ffc3d3b44721c53ee7ff8a8332e7a03e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ShaclResults.java",
+      "bytes": 2409,
+      "sha256": "1ca1fd4cb667942bd186ff64501f205a36ff00f32cb9849be526c6215ff7c6af",
+      "operation": "add"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/ValidationViews.java",
+      "bytes": 8418,
+      "sha256": "111c7ddf2885f05e582501e8e2bb1fc2a682df6e4b9edee24c55d8313cb6e4bb",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ShaclSeverityTest.java",
+      "bytes": 5102,
+      "sha256": "22367f2dbebf6c23ef49353c1de6ecc9c4ef27903d885b081c447e9cb5acbef8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/src/ControlGateResult.tsx",
+      "bytes": 5913,
+      "sha256": "74710f47bb1d5a1d373d50c978ab1b7f23ffede8381fe871dee43ee7233ff63e",
+      "operation": "modify"
+    }
+  ]
+}

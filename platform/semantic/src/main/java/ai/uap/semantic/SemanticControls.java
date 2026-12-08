@@ -11,7 +11,8 @@ final class SemanticControls {
     static List<Map<String,Object>> validation(Map<String,Object> engine,Map<String,Object> quality){
         var out=new ArrayList<Map<String,Object>>();out.add(check("CTL-ONT-PROFILE","OWL2_DL".equals(engine.get("profile")),"PROFILE_CHECK","engine.profile"));
         if(engine.get("consistent") instanceof Boolean b)out.add(check("CTL-ONT-CONSISTENCY",b,"CONSISTENCY_CHECK","engine.consistent"));else out.add(receipt("CTL-ONT-CONSISTENCY","not_supported",null,"required","PROFILE_UNSUPPORTED",""));
-        out.add(check("CTL-ONT-DATA",Boolean.TRUE.equals(quality.get("conforms")),"SHACL_CHECK","shapeValidation"));
+        // Only sh:Violation fails the data control; Warning/Info are reported in shapeValidation.results.
+        out.add(check("CTL-ONT-DATA",Boolean.TRUE.equals(quality.get("violationFree")),"SHACL_CHECK","shapeValidation"));
         out.add(check("CTL-ONT-VIEW",Boolean.TRUE.equals(quality.get("coverageComplete")),"TARGET_COVERAGE_CHECK","shapeValidation.targetCoverage"));
         return out;
     }
