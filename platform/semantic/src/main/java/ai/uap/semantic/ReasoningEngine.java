@@ -219,14 +219,9 @@ final class ReasoningEngine {
         var label=ontology.annotationAssertionAxioms(entity.getIRI()).filter(a->a.getProperty().equals(property)).map(OWLAnnotationAssertionAxiom::getValue).filter(x->x instanceof OWLLiteral).map(x->((OWLLiteral)x).getLiteral()).findFirst();
         return label.orElse(entity.getIRI().getShortForm());
     }
-    static String concept(OWLClassExpression expression,OWLOntology ontology) { return expression.isAnonymous()?expression.toString():name(expression.asOWLClass(),ontology); }
-    static String describe(OWLAxiom axiom,OWLOntology ontology) {
-        if (axiom instanceof OWLSubClassOfAxiom a) return concept(a.getSubClass(),ontology)+"属于"+concept(a.getSuperClass(),ontology);
-        if (axiom instanceof OWLClassAssertionAxiom a && a.getIndividual().isNamed()) return name(a.getIndividual().asOWLNamedIndividual(),ontology)+"属于"+concept(a.getClassExpression(),ontology);
-        if (axiom instanceof OWLObjectPropertyAssertionAxiom a && a.getSubject().isNamed() && a.getObject().isNamed() && !a.getProperty().isAnonymous()) return name(a.getSubject().asOWLNamedIndividual(),ontology)+"与"+name(a.getObject().asOWLNamedIndividual(),ontology)+"存在“"+name(a.getProperty().asOWLObjectProperty(),ontology)+"”关系";
-        if (axiom instanceof OWLTransitiveObjectPropertyAxiom a) return "关系“"+a.getProperty().getNamedProperty().getIRI().getShortForm()+"”具有传递性";
-        return "规则："+axiom;
-    }
+    // Chinese text for axioms and class expressions lives in AxiomText (refactor phase 4, slice 4, item 3).
+    static String concept(OWLClassExpression expression,OWLOntology ontology) { return AxiomText.concept(expression,ontology); }
+    static String describe(OWLAxiom axiom,OWLOntology ontology) { return AxiomText.describe(axiom,ontology); }
 
     static Map<String,Object> graph(Map<String,Object> result) {
         var nodes=new ArrayList<Map<String,Object>>();var edges=new ArrayList<Map<String,Object>>();var seen=new HashSet<String>();
