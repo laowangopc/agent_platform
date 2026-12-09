@@ -1,0 +1,137 @@
+{
+  "objectTypes": [
+    {
+      "id": "AuditLog",
+      "name": "audit_log",
+      "fields": [
+        {
+          "name": "tenant_id",
+          "label": "tenant_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "happened_at",
+          "label": "happened_at",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "message",
+          "label": "message",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Branches",
+      "name": "网点",
+      "fields": [
+        {
+          "name": "tenant_id",
+          "label": "tenant_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "branch_id",
+          "label": "branch_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "label": "网点名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "opened_on",
+          "label": "opened_on",
+          "type": "date",
+          "required": false
+        }
+      ],
+      "description": "网点"
+    },
+    {
+      "id": "Customers",
+      "name": "客户",
+      "fields": [
+        {
+          "name": "tenant_id",
+          "label": "tenant_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "customer_id",
+          "label": "customer_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "full_name",
+          "label": "客户姓名",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "risk_level",
+          "label": "risk_level",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "home_branch",
+          "label": "home_branch",
+          "type": "string",
+          "required": false,
+          "refType": "Branches"
+        },
+        {
+          "name": "vip",
+          "label": "vip",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "balance",
+          "label": "balance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "label": "created_at",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "tags",
+          "label": "tags",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "Display_Name",
+          "label": "Display Name",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "description": "客户"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "home_branch",
+      "label": "home_branch",
+      "source": "Customers",
+      "target": "Branches",
+      "sourceField": "home_branch",
+      "cardinality": "many"
+    }
+  ]
+}

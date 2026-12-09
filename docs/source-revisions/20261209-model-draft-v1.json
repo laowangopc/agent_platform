@@ -1,0 +1,140 @@
+{
+  "revisionId": "20261209-model-draft-v1",
+  "recordedAt": "2026-12-09T00:28:55.304768+00:00",
+  "baseCommit": "5d696528d621af736e74e868ba79efb86df25631",
+  "scope": "Refactor phase 4, slice 4, item 4 (user order 2-1-3-5-4, last item): draft an object model from a registered data source. User decisions 2026-12-09: PostgreSQL, SQLite and CSV are executed, MySQL has unit tests only (fake driver, no real connection); data verification returns aggregate numbers only (row counts, null counts, primary key uniqueness, foreign key orphan counts and rates, CSV unparsable counts), never source values; the draft is previewed in Studio and the builder ticks what to merge into the package draft, then the usual generate-definition, validate and independent review apply; no model calls, names come from table and column comments or the raw names. Worker model_draft.py with POST /connections/draft-model (service auth) reuses connections.specification read checks (tenant grant, host allowlist, server DSN, file roots); PostgreSQL reads pg_catalog in a read-only transaction with a 10 s statement timeout and only sees tables and columns the account may read; SQLite opens read-only with an authorizer; CSV infers types from the first 1000 rows (max 100000 rows). Foreign keys become refType fields plus relationships[] entries (many-to-one, one only when the FK column is the sole primary key). With governedQuery.tenantColumn on the connection, profiling is limited to the current tenant and parents must share the tenant. The result carries draftSource (preview only), findings, a governedQuery suggestion (not written), sourceDigest and profiledAt. Core POST /api/connections/{id}/draft-model (BUILDER, request keys schema and tables only, audit OBJECT_MODEL_DRAFTED with counts and digest only, nothing stored). Studio ModelDraftModal on the business fields tab with add-only merge that reports conflicts. Also fixes a bug from item 1: PackageWorkbench called api('/api/packages/generate-ontology') although api() already prefixes /api; a regression test now scans src for doubled prefixes. Operation manual 1.12 and PDF regenerated; delivery manual 8.8; CI governed-query job also runs the PostgreSQL draft contract tests and fails on any skip.",
+  "actuallyRun": [
+    "Worker model draft tests 51 passed, including 3 PostgreSQL contract tests against a TEST_ONLY PostgreSQL database (fixture model_draft_setup.sql, read-only role with column grants) checking privileges, aggregate profile values, findings and that no source value appears in the output",
+    "Worker full suite: SQLite 1571 passed 16 skipped; PostgreSQL state backend 1572 passed 15 skipped; integration_mvp 246 passed 3 skipped",
+    "Core 350 (incl. ModelDraftEndpointTest) and core-banking 54 passed; semantic 102 passed (incl. ModelDraftGenerationTest: the stripped PostgreSQL draft goes through ModelGenerator, valid, OWL 2 DL, consistent)",
+    "Studio build passed: typecheck, 181 script tests (incl. model_draft_model.test.cjs) and the manual gate",
+    "Ops script tests 337 passed; current_versions --check passed"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08; the extended governed-query CI job has not run on GitHub",
+    "No real MySQL connection; no real model call; no live server change; no browser walk-through of the new Studio dialog against a running stack",
+    "The 3 domain packages are not migrated to relationships[] and the offline generators do not yet use ModelGenerator (next PR)"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 12320,
+      "sha256": "13c3fcade9d1b815c92d2a3c43c851cdbeeaf75fed07da410d9057d69352b318",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9684,
+      "sha256": "c104890040cb098dd710195fdb9231ddb68c2c5fc23ffded9c0ba52b5689165f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 62746,
+      "sha256": "fe1432208aa322dffcb93883125a206e617970e7dba30c045fe7531779b9f132",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 22939,
+      "sha256": "3075f5ead347d63e1567be7ab8dc4ecac1db78130277b5e3ea747abbbc1715d8",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AssetController.java",
+      "bytes": 5501,
+      "sha256": "5784c434f505b8e4bc60feea8db35ed1a69dc08deb7efbebc3f80673ee770d53",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AssetService.java",
+      "bytes": 29826,
+      "sha256": "ac36e4b8242443630acbc98b47a1eadaa00492b1cf3e76de00afd2b1261a7788",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ModelDraftEndpointTest.java",
+      "bytes": 3966,
+      "sha256": "1074511618fd95200ab5bbae40a89510dc76851d4de5539f11065d7b492a3e93",
+      "operation": "add"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1830969,
+      "sha256": "6757fa47cf0a9b4c2784b7de07953ba93234e2837075301360c34ce061bac30b",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "b749a01d03e0831978c7ed35fc2edcfc21c8bc8e693aa0142e7b19b181e90f45",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 60438,
+      "sha256": "87e8747753b21922f163b16524dd33967b4a717d1b6e1f2f40e5e804e984e935",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/ModelDraftGenerationTest.java",
+      "bytes": 2299,
+      "sha256": "35bab1fef3fcec0eec8717fea8230ba0df7dadc31b1909ae0d1170885bd3720a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/semantic/src/test/resources/model-draft-postgres.json",
+      "bytes": 2958,
+      "sha256": "b449e311ba4490930aebf623e26f7df98db8a97594b84ac1c4402acc1c5c757b",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/scripts/model_draft_model.test.cjs",
+      "bytes": 5788,
+      "sha256": "b43e89d19dfe83303aecd386492cea70981e91538215ae8cf6d88b5a0b6f5971",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/src/ModelDraftModal.tsx",
+      "bytes": 7703,
+      "sha256": "5c480e494892fb370a6aff33f20719e67b8b159a83847a3330d11067da13e146",
+      "operation": "add"
+    },
+    {
+      "path": "platform/studio/src/PackageWorkbench.tsx",
+      "bytes": 25222,
+      "sha256": "0f790a44a6407d5839b856705f76a45ee7d17edad93a0ed66107f903fae184de",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/studio/src/modelDraftModel.ts",
+      "bytes": 5832,
+      "sha256": "8b2850fb23ee0366259354189b50590fd658ab7d0c466970ea1d519e3c96bcf6",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/fixtures/model_draft_setup.sql",
+      "bytes": 2711,
+      "sha256": "701e139f31f2302432aae3a2f53924d5155e8ddb3a3480dd942e38f86aad8730",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/test_model_draft.py",
+      "bytes": 28183,
+      "sha256": "5dd5b1e1e19c4310a80222114f484623d80404378f9f83f3e0184b312157e296",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/app.py",
+      "bytes": 15959,
+      "sha256": "f77e3101f459e2a2cda9fab1e08394e61b2e374203609fe722cfcda82bb375f4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/model_draft.py",
+      "bytes": 31722,
+      "sha256": "d213fabe4cd370952b7c4bc41fc3cdcd87c5475986e1704fbeb1510e03a60308",
+      "operation": "add"
+    }
+  ]
+}

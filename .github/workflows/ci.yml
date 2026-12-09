@@ -91,6 +91,7 @@ jobs:
   governed-query:
     # Phase 4 slice 4 item 5: the governed-query contract (the WrenAI spike's checks) on the pinned WrenAI environment,
     # the same hashed lock the optional uap/worker-query image installs, against a TEST_ONLY PostgreSQL database.
+    # Item 4 (drafting an object model from a data source) runs its PostgreSQL contract here too, in its own database.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -102,12 +103,16 @@ jobs:
           --health-cmd "pg_isready -U ci_admin" --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       UAP_GOVERNED_QUERY_TEST_DSN: host=127.0.0.1 port=5432 dbname=wren_test user=spike_reader password=spike-reader-test-only
+      UAP_MODEL_DRAFT_TEST_DSN: host=127.0.0.1 port=5432 dbname=draft_test user=draft_reader password=draft-reader-test-only
     steps:
       - uses: actions/checkout@v4
         with: {lfs: false}
       - name: TEST_ONLY database with a read-only role
         env: {PGPASSWORD: ci-test-only}
-        run: psql -h 127.0.0.1 -U ci_admin -d wren_test -v ON_ERROR_STOP=1 -f platform/worker/tests/fixtures/governed_query_setup.sql
+        run: |
+          psql -h 127.0.0.1 -U ci_admin -d wren_test -v ON_ERROR_STOP=1 -f platform/worker/tests/fixtures/governed_query_setup.sql
+          psql -h 127.0.0.1 -U ci_admin -d wren_test -v ON_ERROR_STOP=1 -c "CREATE DATABASE draft_test"
+          psql -h 127.0.0.1 -U ci_admin -d draft_test -v ON_ERROR_STOP=1 -f platform/worker/tests/fixtures/model_draft_setup.sql
       - uses: astral-sh/setup-uv@v6
         with: {version: '0.8.22'}
       - name: Worker environment and the separate WrenAI environment (hashed lock)
@@ -117,9 +122,9 @@ jobs:
           uv venv "$RUNNER_TEMP/wren-venv" --python 3.12
           uv pip install --python "$RUNNER_TEMP/wren-venv/bin/python" --require-hashes --no-deps -r governed_query/requirements.lock
           echo "UAP_WREN_PYTHON=$RUNNER_TEMP/wren-venv/bin/python" >> "$GITHUB_ENV"
-      - name: Governed-query unit and contract tests (none may be skipped here)
+      - name: Governed-query and model-draft unit and contract tests (none may be skipped here)
         working-directory: platform/worker
-        run: uv run --frozen pytest -q -rs tests/test_governed_query.py -p no:cacheprovider | tee "$RUNNER_TEMP/gq.txt" && ! grep -q SKIPPED "$RUNNER_TEMP/gq.txt"
+        run: uv run --frozen pytest -q -rs tests/test_governed_query.py tests/test_model_draft.py -p no:cacheprovider | tee "$RUNNER_TEMP/gq.txt" && ! grep -q SKIPPED "$RUNNER_TEMP/gq.txt"
 
   python-postgres:
     runs-on: ubuntu-latest

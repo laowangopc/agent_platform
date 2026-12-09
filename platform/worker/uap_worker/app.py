@@ -280,6 +280,12 @@ async def connection_discover(body: dict) -> dict:
     return redact(await connections.discover(body))
 
 
+@app.post('/connections/draft-model', dependencies=[Depends(service_auth)])
+async def connection_draft_model(body: dict) -> dict:
+    from . import model_draft
+    return redact(await model_draft.draft(body))
+
+
 @app.post('/connections/execute', dependencies=[Depends(service_auth)])
 async def connection_execute(body: dict) -> dict:
     return redact(await connections.execute_connection(body))
