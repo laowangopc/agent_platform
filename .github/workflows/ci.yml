@@ -51,6 +51,20 @@ jobs:
       - name: Build the semantic engine
         working-directory: platform/semantic
         run: mvn -B -ntp package -DskipTests
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.8.22'}
+      - name: Generated packages match their generators
+        # The example, banking and domain packages are built offline through the semantic engine's single generator
+        # (scripts/model_generate.py). Regenerating them must reproduce the committed bytes exactly.
+        working-directory: platform
+        run: |
+          (cd worker && uv sync --locked --python 3.12)
+          worker/.venv/bin/python examples/generate_examples.py > /dev/null
+          worker/.venv/bin/python banking/generate_packages.py > /dev/null
+          worker/.venv/bin/python -m banking.generate_business_cases > /dev/null
+          worker/.venv/bin/python scripts/build_domain_assets.py > /dev/null
+          git status --porcelain -- examples banking domains
+          test -z "$(git status --porcelain -- examples banking domains)"
       - name: Rule golden cases against the running engine
         working-directory: platform
         run: |
