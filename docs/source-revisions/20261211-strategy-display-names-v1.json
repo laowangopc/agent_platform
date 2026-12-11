@@ -1,0 +1,72 @@
+{
+  "revisionId": "20261211-strategy-display-names-v1",
+  "recordedAt": "2026-12-11T11:18:22.319561+00:00",
+  "baseCommit": "4bfa40a85c8a4f9fe4ff3a0988a9157e8422e3f9",
+  "scope": "Follow-up to PR #18 (user choice 2026-12-11): the 推荐策略 page shows people by display name instead of platform user ID. StrategyRegistryService.get() adds a 'people' map (subject -> display_name) for the subjects that appear in this strategy's records only: version owner and creator, review_payload submittedBy/approvedBy/rejectedBy/retiredBy, and activation actors; it reads platform_users of the caller's tenant only and returns non-blank names, no email or roles. Record fields still hold the subject IDs. Studio personName() falls back to the ID when no name is known; the ID is shown on hover. Operation manual 1.15 (3.16 step 7), PDF regenerated; delivery manual API step documents the map.",
+  "actuallyRun": [
+    "Core StrategyRegistryTest 10/10 (new test: names come only from the same tenant directory, owner field still holds the subject); Core full suite 354 run, 0 failures, 1 skipped (env-gated IT); core-banking 54 passed",
+    "Studio npm run build: 190 script tests (strategy_registry_model personName case added), tsc, vite build with manual gate",
+    "Browser end-to-end in the sandbox, same setup as PR #18 (real Core jar on a TEST_ONLY local PostgreSQL 16 database, real Worker, TEST_ONLY loopback OIDC issuer, roles via /api/users): all steps passed, including a new step asserting the owner column and activation log show TEST_ONLY display names, not user IDs",
+    "line_endings, lint_changed, current_versions --check, pinned_actions, gitleaks on the branch range"
+  ],
+  "notRun": [
+    "Live environment (not touched); no model calls",
+    "GitHub Actions: blocked by the account billing issue"
+  ],
+  "changes": [
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 68465,
+      "sha256": "f241e5d2ff06cec2cc06ea942786a102bb36805a08c5191bb0587b5b95881710",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/StrategyRegistryService.java",
+      "bytes": 24306,
+      "sha256": "4f0a489817c9b09f1dde9a6e53a181f3a2010cc2d4624456de13b3b5b66ad598",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/StrategyRegistryTest.java",
+      "bytes": 16792,
+      "sha256": "e5a40e92a6c535ec56984a73dcbeed55bbbd439fdb1d3f2c1de2f05bd8339a57",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1836770,
+      "sha256": "510237321fb114a95a36e22484b4e4d66494689fae09f1cb98277e7fae932168",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "9fb84e900e3ca1ee2711294543d11ae1d8099d45c8d8a19bf1a785dc1ae2bae0",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 64031,
+      "sha256": "eda7e3e66dc7a52547a763f69367055c193870a0cf93f7bc266c4c769c57c50a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/strategy_registry_model.test.cjs",
+      "bytes": 5940,
+      "sha256": "dd568e3e9c210a186ab07f393150d32ae825cbe0da6e341d6f35caf7415b4490",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/StrategyRegistry.tsx",
+      "bytes": 13654,
+      "sha256": "c1fdaf24f4dd72f77658c5024badc4dee0585f8765e3ab543ec8855a3307f65b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/strategyRegistryModel.ts",
+      "bytes": 5583,
+      "sha256": "07048518a825adfc8ea4753ca5a8966b3fe8d9eca8019ae376c70f2ef8793ae7",
+      "operation": "modified"
+    }
+  ]
+}
