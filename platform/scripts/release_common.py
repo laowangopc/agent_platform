@@ -65,27 +65,41 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Client:
-    def __init__(self, url, token_env='UAP_ACCESS_TOKEN', timeout=30):
+    def __init__(self, url, token_env='UAP_ACCESS_TOKEN', timeout=30, token_source=None):
+        """token_source: optional callable returning the current access token before every request (kept in memory and
+        refreshed by the caller), instead of a fixed token from the environment variable token_env."""
         parts = urllib.parse.urlsplit(url)
         if parts.scheme not in {'http', 'https'} or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
             raise ValueError('Service URL must be http(s), without credentials, query or fragment')
-        if not re.fullmatch(r'[A-Z][A-Z0-9_]{1,79}', token_env):
-            raise ValueError('Token variable name is invalid')
-        token = os.getenv(token_env, '')
-        if not token or '\n' in token or '\r' in token:
-            raise ValueError('Authorized access token must be supplied through ' + token_env)
+        if token_source is None:
+            if not re.fullmatch(r'[A-Z][A-Z0-9_]{1,79}', token_env):
+                raise ValueError('Token variable name is invalid')
+            token = os.getenv(token_env, '')
+            if not token or '\n' in token or '\r' in token:
+                raise ValueError('Authorized access token must be supplied through ' + token_env)
+            token_source = lambda: token  # noqa: E731
         self.base = url.rstrip('/')
-        self.token = token
+        self.token_source = token_source
         self.timeout = timeout
         # Explicit URLs only; no inherited proxy or redirect can receive the token.
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+
+    @property
+    def token(self):
+        return self.current_token()
+
+    def current_token(self):
+        token = self.token_source()
+        if not isinstance(token, str) or not token or '\n' in token or '\r' in token:
+            raise ValueError('Authorized access token is unavailable')
+        return token
 
     def call(self, method, path, body=None, *, text=False):
         if not path.startswith('/api/') or '://' in path or '\\' in path:
             raise ValueError('Release exercise only calls the configured Core API')
         request = urllib.request.Request(self.base + path, method=method,
             data=None if body is None else json.dumps(body).encode(),
-            headers={'Authorization':'Bearer ' + self.token, 'Content-Type':'application/json'})
+            headers={'Authorization':'Bearer ' + self.current_token(), 'Content-Type':'application/json'})
         try:
             with self.opener.open(request, timeout=self.timeout) as response:
                 data = response.read(8_000_001)
