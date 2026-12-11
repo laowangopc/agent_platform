@@ -45,7 +45,7 @@
 | `uap/studio:1.0.0` | compose.yaml |
 | `temporalio/auto-setup:1.27.2` | compose.yaml |
 | `temporalio/ui:2.36.0` | compose.yaml |
-| `quay.io/keycloak/keycloak:26.3.4` | compose.yaml |
+| `quay.io/keycloak/keycloak:26.3.4` | compose.yaml, compose.production-observability.yaml |
 | `openpolicyagent/opa:1.4.2-static` | compose.yaml |
 | `uap/objectstore:2025-04-22` | compose.yaml |
 | `alpine:3.21.3` | compose.yaml |
@@ -57,6 +57,7 @@
 | `prom/alertmanager:v0.28.1` | compose.observability.yaml |
 | `grafana/grafana:12.0.2` | compose.observability.yaml |
 | `uap/worker-pdf:1.0.0` | compose.pdf.yaml |
+| `quay.io/oauth2-proxy/oauth2-proxy:v7.12.0` | compose.production-observability.yaml |
 | `nginx:1.28.0-alpine` | compose.production.yaml |
 | `uap/worker-query:1.0.0` | compose.query.yaml |
 
@@ -93,7 +94,7 @@
 | 性能基线 | 按用户决定暂不做。目标：平台同步接口 p95 ≤ 3 秒（不含模型生成时间） | 重构方案第 3 期；交付手册 §11 第 1 条 |
 | 人工版权审查 | 需要法务签署，包括 MinIO（AGPL v3.0）和 Grafana（AGPL v3.0，只在 `--observability` 叠加层中）的结论 | 交付手册 §11 第 1、3 条；`docs/法务审查材料-镜像与组件许可证-20261119.md` |
 | 正式发布 | 上面两项完成前，只能用 `uapctl drill` 演练，不能产出正式包 | 交付手册 §11 第 1 条 |
-| Grafana、Jaeger 的生产访问 | 只能在本机或经 SSH 隧道访问；网关子路径加 Keycloak 登录还没做。告警阈值是初始值 | 交付手册 §11 第 5 条 |
+| 可观测性告警阈值 | 告警阈值是初始值，要在性能基线建立后按客户调整。Grafana、Jaeger 的生产入口（网关子路径 + Keycloak 登录 + 仅平台管理员）已于 2026-12-11 完成，见交付手册 §8.5 | 交付手册 §11 第 5 条 |
 | Worker 多实例 | 按用户决定推迟到有高可用需求时；还差取消请求路由、进程内时钟、Compose 多副本与路由 | 交付手册 §11 第 4 条 |
 | 依赖漏洞 | 2026-12-09 逐个评估：已升级 pypdf、soupsieve、pgjdbc、ws，语义引擎 jackson-databind 升到 2.18.12，Core 与银行扩展的 Spring Boot 升到 3.5.16；复扫 trivy 严重级 0 个、高危 4 个，pip-audit（OSV）0 个，npm audit 0 个。剩余 4 个是 DSH 运行时 undici，需升级 DeepSeek Harness，已写明原因暂缓；另有 temporalio 内置的 Rust zip 只能随 temporalio 升级 | 交付手册 §7.1.1 |
 | 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`；同一 job 中，`PackageOntologyIT` 经 Core 校验 `examples/` 和 `banking/packages/` 的本体，2026-12-10 加入），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`，3 个领域 8 个应用）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |

@@ -17,6 +17,13 @@
   `UAP_BIND_IP` only (ports 8183-8186). `UAP_OTLP_FORWARD=otlp` + `UAP_OTLP_FORWARD_ENDPOINT` also forwards to the
   customer's own OTLP endpoint (needs `--egress`). It is a site overlay: an upgrade can add or drop it. Its data is
   diagnostic and not in platform backups.
+* `--production --observability` also selects `compose.production-observability.yaml`: Grafana and Jaeger under
+  `https://<Studio host>/observability/` behind oauth2-proxy (MIT; Keycloak sign-in with the confidential client
+  `uap-observability`, which the one-shot `observability-client` container creates or updates on every start) and a
+  per-request Core check (`/api/observability/access`, platform ADMIN only). Grafana uses auth proxy with the platform
+  user id Core returns, Viewer role, and trusts only `UAP_GATEWAY_IP`, reached through the backend-only alias
+  `grafana-gateway`; other containers get addresses from `UAP_BACKEND_DYNAMIC_RANGE`. Secrets:
+  `UAP_OBSERVABILITY_COOKIE_SECRET`, `UAP_OBSERVABILITY_CLIENT_SECRET`. The loopback ports stay as break-glass entry.
 * Not in any span: prompts, model output, tool arguments, credentials, headers, URL query strings. Two filters:
   the Worker's `SafeSpanExporter` allow-list and the Collector's redaction processor.
 
