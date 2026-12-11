@@ -16,7 +16,12 @@ export const businessGroups:readonly WorkspaceGroup[]=[
  {id:'results',label:'审核与成果',description:'核对依据，再查看交付',routes:['approvals','evidence','reports']}
 ];
 export const reviewerStudioRoutes=new Set(['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies']);
-export function studioRouteAllowed(id:string,canMaintain:boolean){return canMaintain||reviewerStudioRoutes.has(id);}
+/** OPERATOR (业务人员) activates and rolls back strategies; it sees no other construction route. */
+export const operatorStudioRoutes=new Set(['strategies']);
+/** Route access is the union of what each held role allows; maintainers see every route. */
+export function studioRouteAllowed(id:string,access:{canMaintain:boolean;roles:readonly string[]}){
+ return access.canMaintain||(access.roles.includes('REVIEWER')&&reviewerStudioRoutes.has(id))||(access.roles.includes('OPERATOR')&&operatorStudioRoutes.has(id));
+}
 
 /** Filter permissions first; search must never reveal an inaccessible route. */
 export function visibleWorkspaceGroups(groups:readonly WorkspaceGroup[],entries:readonly WorkspaceEntry[],query=''){

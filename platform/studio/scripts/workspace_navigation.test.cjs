@@ -20,11 +20,21 @@ test('all business routes follow start, follow-up, review and delivery; no capab
  assert.deepEqual(Array.from(businessGroups[2].routes),['approvals','evidence','reports']);
 });
 test('reviewer role retains its six construction routes plus the strategy registry review page and search cannot disclose other routes',()=>{
- const entries=flatten(studioGroups).filter(id=>studioRouteAllowed(id,false)).map(id=>({id,label:id}));
+ const entries=flatten(studioGroups).filter(id=>studioRouteAllowed(id,{canMaintain:false,roles:['REVIEWER']})).map(id=>({id,label:id}));
  assert.deepEqual(entries.map(e=>e.id).toSorted(),['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies'].toSorted());
  assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries,'packages')),[]);
  const visible=visibleWorkspaceGroups(studioGroups,entries);assert.equal(visible.reduce((n,g)=>n+g.entries.length,0),7);
  assert.ok(visible.every(group=>group.entries.length>0));
+});
+test('an OPERATOR-only account sees only the strategy registry and search cannot disclose other routes',()=>{
+ const allowed=role=>flatten(studioGroups).filter(id=>studioRouteAllowed(id,{canMaintain:false,roles:role}));
+ assert.deepEqual(allowed(['OPERATOR']),['strategies']);
+ const entries=allowed(['OPERATOR']).map(id=>({id,label:id}));
+ assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries,'packages')),[]);
+ assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries),g=>g.id),['build']);
+ assert.deepEqual(allowed(['OPERATOR','REVIEWER']).toSorted(),allowed(['REVIEWER']).toSorted(),'the union adds nothing beyond the reviewer routes');
+ assert.deepEqual(allowed(['BUSINESS_USER','READER']),[]);
+ assert.equal(flatten(studioGroups).every(id=>studioRouteAllowed(id,{canMaintain:true,roles:['OPERATOR']})),true);
 });
 test('search finds an entry by purpose, name or stable route key without changing group order',()=>{
  const entries=[{id:'assets',label:'智能体与技能',description:'维护指引和权限'},{id:'execution',label:'智能体执行',description:'调试运行'},{id:'packages',label:'领域应用包'}];
