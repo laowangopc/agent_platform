@@ -120,4 +120,13 @@ export const auditLabels:Record<string,string>={
  EXTERNAL_WRITE_FREEZE_CHANGED:'调整外部写入冻结状态',
  TABLE_PARSED:'解析导入表格',
  TABLE_COMMITTED:'提交表格业务对象',
+
+ // StrategyRegistryService: registration, independent review, activation and rollback.
+ STRATEGY_REGISTERED:'登记推荐策略版本',
+ STRATEGY_REVIEW:'提交推荐策略复核',
+ STRATEGY_APPROVED:'批准并签名推荐策略版本',
+ STRATEGY_REJECTED:'退回推荐策略版本',
+ STRATEGY_RETIRED:'退役推荐策略版本',
+ STRATEGY_ACTIVATED:'启用推荐策略版本',
+ STRATEGY_ROLLED_BACK:'回滚推荐策略',
 };

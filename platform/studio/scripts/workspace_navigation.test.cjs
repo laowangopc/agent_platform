@@ -7,8 +7,8 @@ const loaded={exports:{}};
 vm.runInNewContext('(function(module,exports){'+ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+'\n})')(loaded,loaded.exports);
 const {studioGroups,businessGroups,packageEditorSections,sectionForRoute,visibleWorkspaceGroups,studioRouteAllowed,businessTaskDetailStart}=loaded.exports;
 const flatten=groups=>Array.from(groups.flatMap(g=>g.routes));
-test('all 24 original construction routes remain reachable in one unambiguous task group',()=>{
- const original=['overview','packages','workbench','semantic','connections','knowledge','objects','application','runs','governance','ontologies','changes','assets','harness','system','design-assets','collaboration','analytics','metrics','schedules','assemblies','domain-profiles','semantic-mappings','execution'];
+test('all 24 original construction routes plus the strategy registry remain reachable in one unambiguous task group',()=>{
+ const original=['strategies','overview','packages','workbench','semantic','connections','knowledge','objects','application','runs','governance','ontologies','changes','assets','harness','system','design-assets','collaboration','analytics','metrics','schedules','assemblies','domain-profiles','semantic-mappings','execution'];
  const routes=flatten(studioGroups);assert.equal(new Set(routes).size,original.length);assert.deepEqual(routes.toSorted(),original.toSorted());
  assert.deepEqual(Array.from(studioGroups,g=>g.id),['start','capabilities','data','build','deliver','govern']);
  assert.ok(studioGroups.every(group=>group.routes.length<=7));
@@ -19,11 +19,11 @@ test('all business routes follow start, follow-up, review and delivery; no capab
  assert.deepEqual(Array.from(businessGroups[1].routes),['tasks','changes','reconciliation']);
  assert.deepEqual(Array.from(businessGroups[2].routes),['approvals','evidence','reports']);
 });
-test('reviewer role retains exactly its existing six construction routes and search cannot disclose other routes',()=>{
+test('reviewer role retains its six construction routes plus the strategy registry review page and search cannot disclose other routes',()=>{
  const entries=flatten(studioGroups).filter(id=>studioRouteAllowed(id,false)).map(id=>({id,label:id}));
- assert.deepEqual(entries.map(e=>e.id).toSorted(),['ontologies','assets','execution','system','domain-profiles','semantic-mappings'].toSorted());
+ assert.deepEqual(entries.map(e=>e.id).toSorted(),['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies'].toSorted());
  assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries,'packages')),[]);
- const visible=visibleWorkspaceGroups(studioGroups,entries);assert.equal(visible.reduce((n,g)=>n+g.entries.length,0),6);
+ const visible=visibleWorkspaceGroups(studioGroups,entries);assert.equal(visible.reduce((n,g)=>n+g.entries.length,0),7);
  assert.ok(visible.every(group=>group.entries.length>0));
 });
 test('search finds an entry by purpose, name or stable route key without changing group order',()=>{
