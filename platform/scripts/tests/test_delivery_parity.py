@@ -440,6 +440,33 @@ def test_observability_overlay_is_pinned_internal_and_exports_only_when_selected
     assert 'actuator' not in gateway and '9464' not in gateway  # metrics never go through the public gateway
 
 
+# The Studio image's own nginx, and the production gateway with the files it includes under --observability.
+GATEWAYS = {'studio': ('nginx.conf',),
+            'production': ('nginx.production.conf.template', 'nginx.observability-internal.conf', 'nginx.observability-locations.conf')}
+
+
+def test_gateways_reresolve_every_backend_instead_of_pinning_the_startup_address():
+    # Found in the 2026-12-12 Compose retest: proxy_pass to a literal service name is resolved once at start, so a
+    # recreated Core returned 502, a scaled Core only got traffic on the old replica, and the gateway would not start
+    # while a backend name did not resolve. Every backend is now an upstream re-resolved through Docker's DNS.
+    import re
+    found = {}
+    for gateway, names in GATEWAYS.items():
+        upstreams = {}
+        passes = []
+        for name in names:
+            text = (DEPLOY / name).read_text(encoding='utf-8')
+            for upstream, server in re.findall(r'upstream ([\w-]+) \{ zone \1 64k; server ([\w.-]+:\d+) resolve; \}', text):
+                assert upstream not in upstreams, (gateway, upstream)
+                upstreams[upstream] = server
+            assert len(re.findall(r'^\s*upstream ', text, re.M)) == len(re.findall(r'upstream [\w-]+ \{ zone [\w-]+ 64k; server \S+ resolve; \}', text)), name
+            passes += re.findall(r'proxy_pass http://([^/;\s]+)', text)
+        assert 'resolver 127.0.0.11 valid=10s ipv6=off;' in (DEPLOY / names[0]).read_text(encoding='utf-8'), gateway
+        assert passes and set(passes) <= set(upstreams), (gateway, passes)
+        found[gateway] = set(upstreams.values())
+    assert found['studio'] == {'core:8088'}
+    assert found['production'] == {'core:8088', 'studio:8080', 'keycloak:8080', 'grafana-gateway:3000', 'jaeger:16686', 'oauth2-proxy:4180'}
+
 def test_strategy_signing_key_reaches_core_and_both_workers_and_is_generated():
     # Phase 4 slice 3: Core signs approved ranking strategies and the Workers verify them with this key.
     assert 'UAP_STRATEGY_SIGNING_KEY' in deploy_tool.SECRET_KEYS
@@ -516,9 +543,9 @@ def test_production_observability_puts_grafana_and_jaeger_behind_keycloak_and_pl
     internal = (DEPLOY / 'nginx.observability-internal.conf').read_text(encoding='utf-8')
     locations = (DEPLOY / 'nginx.observability-locations.conf').read_text(encoding='utf-8')
     # Every proxied UI request is authorized by Core; the Grafana user comes from Core, never from the browser.
-    assert internal.count('auth_request /_uap_observability_access;') == 2 and 'http://core:8088/api/observability/access' in internal
+    assert internal.count('auth_request /_uap_observability_access;') == 2 and 'proxy_pass http://uap-core/api/observability/access;' in internal
     assert 'proxy_set_header X-WEBAUTH-USER $uap_user;' in internal and '$upstream_http_x_uap_username' in internal
-    assert 'proxy_pass http://grafana-gateway:3000;' in internal and 'proxy_pass_request_headers off;' in internal
+    assert 'proxy_pass http://uap-grafana;' in internal and 'proxy_pass_request_headers off;' in internal
     assert 'proxy_set_header X-WEBAUTH-USER "";' in locations and 'proxy_set_header X-Forwarded-Access-Token "";' in locations
     assert 'listen 8081;' in internal and '8081' not in (DEPLOY / 'compose.production.yaml').read_text(encoding='utf-8')
     template = (DEPLOY / 'nginx.production.conf.template').read_text(encoding='utf-8')
