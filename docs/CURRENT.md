@@ -83,7 +83,7 @@
 | Semantic | 1.0.0 | `platform/semantic/pom.xml` |
 | Worker | 1.0.0；temporalio 1.34.0、fastapi 0.161.1、uvicorn 0.54.0、psycopg 3.3.6、pydantic 2.14.1、httpx 0.28.1、opentelemetry-sdk 1.45.2 | `platform/worker/uv.lock` |
 | Studio | react 19.2.0、antd 5.27.6、vite 7.1.12、typescript 5.9.3 | `platform/studio/package-lock.json` |
-| DeepSeek Harness | 0.2.2-alpha.3（运行时 `deepseek-harness@0.2.2-alpha.3/uap-v1`，Node 24.11.1） | `platform/collaboration/orchestration.lock.json` |
+| DeepSeek Harness | 0.2.3-alpha.4（运行时 `deepseek-harness@0.2.3-alpha.4/uap-v1`，Node 24.11.1） | `platform/collaboration/orchestration.lock.json` |
 | Super-agent | `deepseek-ai/dsh-superagent-prototype` 提交 `8c32a9dc5d72c033816c6a8110b37f40cf94fba4`（适配器 `superagent-8c32a9d`） | `platform/collaboration/orchestration.lock.json` |
 <!-- END GENERATED: versions -->
 
@@ -97,7 +97,7 @@
 | 正式发布 | 上面两项完成前，只能用 `uapctl drill` 演练，不能产出正式包 | 交付手册 §11 第 1 条 |
 | 可观测性告警阈值 | 告警阈值是初始值，要在性能基线建立后按客户调整。Grafana、Jaeger 的生产入口（网关子路径 + Keycloak 登录 + 仅平台管理员）已于 2026-12-11 完成，见交付手册 §8.5 | 交付手册 §11 第 5 条 |
 | Worker 多实例 | 按用户决定推迟到有高可用需求时；还差取消请求路由、进程内时钟、Compose 多副本与路由 | 交付手册 §11 第 4 条 |
-| 依赖漏洞 | 2026-12-09 逐个评估：已升级 pypdf、soupsieve、pgjdbc、ws，语义引擎 jackson-databind 升到 2.18.12，Core 与银行扩展的 Spring Boot 升到 3.5.16；复扫 trivy 严重级 0 个、高危 4 个，pip-audit（OSV）0 个，npm audit 0 个。剩余 4 个是 DSH 运行时 undici，需升级 DeepSeek Harness，已写明原因暂缓；另有 temporalio 内置的 Rust zip 只能随 temporalio 升级 | 交付手册 §7.1.1 |
+| 依赖漏洞 | 2026-12-09 逐个评估：已升级 pypdf、soupsieve、pgjdbc、ws，语义引擎 jackson-databind 升到 2.18.12，Core 与银行扩展的 Spring Boot 升到 3.5.16；复扫 trivy 严重级 0 个、高危 4 个，pip-audit（OSV）0 个，npm audit 0 个。剩余 4 个 DSH 运行时 undici 已于 2026-12-12 随 DeepSeek Harness 升到 0.2.3-alpha.4 消除（新适配器 `dsh-0.2.3`，团队运行时移植到 subagent 接口），trivy 高危 0 个；另有 temporalio 内置的 Rust zip 只能随 temporalio 升级 | 交付手册 §7.1.1 |
 | 评测集自动回归 | 已完成两层（2026-11-28）：规则黄金用例 352 条（`ci.yml` 的 `eval-rules`；同一 job 中，`PackageOntologyIT` 经 Core 校验 `examples/` 和 `banking/packages/` 的本体，2026-12-10 加入），确定性执行用例（`delivery-build.yml` 的 `domain-evaluation`，3 个领域 8 个应用）。模型回答质量评测仍只在发版时用真实模型执行 | 交付手册 §7.1.1 |
 | 业务资产化与策略治理 | 第 4 期进行中。第 1～3 块已完成：推荐规则的条件绑定已移入领域包资产；排序去掉营销分，结果补齐被拒绝和未知的候选，并支持多样性约束；排序策略改由 Core 策略注册表管理，须独立审批、签名，在生效期内启用，可回滚（推荐包 1.1.4，交付手册 §8.6）。多样性约束需要发行人或产品族数据，当前模拟数据没有，所以基线策略还没有启用。策略注册表在建设工作台有“推荐策略”页面（登记、提交、另一人复核、启用、回滚、退役，操作手册 3.16），只有业务人员（OPERATOR）角色的账号切换到建设工作台后只看到这一页，用于启用和回滚；签名是 HMAC，银行不能离线验签。第 4 块（本体相关，5 项）已完成：② SHACL 按严重级别判定、① 关系一等对象与 OWL 关系公理（语义引擎统一生成）、③ 推理依据中的关系公理翻成中文、⑤ WrenAI 受控问数（可选镜像，`--governed-query`，交付手册 §8.7；第一期只执行 PostgreSQL）、④ 从数据源起草对象模型（PostgreSQL、SQLite、CSV；数据核实只返回汇总数字；交付手册 §8.8）已完成；离线生成脚本和 3 个领域包已改用同一生成器，9 个关联字段显式声明为 `relationships[]`（领域资产 1.1.2、银行包 1.0.2、示例包 1.0.1，旧版本保留），CI 检查提交的包与生成器输出一致。第 4 期第 4 块全部完成 | 重构方案第 4 期 |
 | 银行推荐工具的门禁数据 | 按用户决定留在 SQLite，不迁 PostgreSQL | 交付手册 §8.3 |
