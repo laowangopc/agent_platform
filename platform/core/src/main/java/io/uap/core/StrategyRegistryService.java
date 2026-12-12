@@ -109,7 +109,33 @@ public class StrategyRegistryService {
         out.put("strategyId", strategyId);
         out.put("activeVersion", active == null ? null : p.text(active, "strategy_version"));
         out.put("versions", versions.stream().map(this::view).toList());
-        out.put("activations", p.db.queryForList("SELECT * FROM strategy_activations WHERE tenant_id=? AND strategy_id=? ORDER BY seq", who.tenantId(), strategyId).stream().map(this::activationView).toList());
+        var activations = p.db.queryForList("SELECT * FROM strategy_activations WHERE tenant_id=? AND strategy_id=? ORDER BY seq", who.tenantId(), strategyId).stream().map(this::activationView).toList();
+        out.put("activations", activations);
+        out.put("people", people(who.tenantId(), versions, activations));
+        return out;
+    }
+
+    /** Display names for the subjects named in this strategy's records, from the same tenant's user directory only.
+     * Subjects that are not platform users (for example a free-text owner) are left out; the page shows the raw value. */
+    Map<String,String> people(String tenant, List<Map<String,Object>> versions, List<Map<String,Object>> activations) {
+        var subjects = new TreeSet<String>();
+        for (var r : versions) {
+            subjects.add(p.text(r, "owner_subject"));
+            subjects.add(p.text(r, "created_by"));
+            var review = json.read(p.text(r, "review_payload"));
+            for (String key : List.of("submittedBy", "approvedBy", "rejectedBy", "retiredBy")) subjects.add(str(review, key));
+        }
+        for (var a : activations) subjects.add(String.valueOf(a.get("actor")));
+        subjects.removeIf(String::isBlank);
+        var out = new TreeMap<String,String>();
+        if (subjects.isEmpty()) return out;
+        var args = new ArrayList<Object>(List.of(tenant));
+        args.addAll(subjects);
+        String marks = String.join(",", Collections.nCopies(subjects.size(), "?"));
+        for (var r : p.db.queryForList("SELECT subject_id,display_name FROM platform_users WHERE tenant_id=? AND subject_id IN (" + marks + ")", args.toArray())) {
+            String name = p.text(r, "display_name");
+            if (!name.isBlank()) out.put(p.text(r, "subject_id"), name);
+        }
         return out;
     }
 

@@ -1,0 +1,54 @@
+{
+  "revisionId": "20261209-semantic-jackson-v1",
+  "recordedAt": "2026-12-09T09:03:00.437384+00:00",
+  "baseCommit": "55123e359d94267d2c66b9bd84ed2b5de7237cb7",
+  "scope": "Upgrade jackson-databind in the semantic engine from 2.17.2 to 2.18.12 (user decision 2026-12-09), clearing the 5 HIGH findings deferred in 20261209-dependency-vulns-v1 (fixed in 2.18.8-2.18.11; 2.18.12 is the latest 2.18.x on Maven Central). semantic/pom.xml now imports com.fasterxml.jackson:jackson-bom 2.18.12 in dependencyManagement and jackson-databind carries no explicit version, so databind, core and annotations, plus the older jackson versions owlapi (jsonld-java: 2.9-2.11) and kie (2.15.2) bring in transitively, all resolve to 2.18.12. Those transitive users were already running on the mediated 2.17.2, above what they declare. THIRD-PARTY-NOTICES version and license link updated (still Apache-2.0).",
+  "scans": {
+    "before": {
+      "trivyHighCritical": "13 HIGH, 0 CRITICAL"
+    },
+    "after": {
+      "trivyHighCritical": "8 HIGH, 0 CRITICAL: spring-boot-starter-actuator 3.4.6 (2 in core/pom.xml, 2 in pom.xml), undici 8.11.2 (4 in the DSH runtime lock)"
+    },
+    "tools": "trivy 0.63.0 (same digest as CI), .venv and node_modules skipped as in CI, sandbox proxy CA mounted read-only"
+  },
+  "actuallyRun": [
+    "mvn dependency:tree (and -Dverbose): every com.fasterxml.jackson artifact resolves to 2.18.12, no mixed versions",
+    "Shaded semantic-service-1.0.0.jar contains only jackson-databind, jackson-core and jackson-annotations pom.properties, each 2.18.12",
+    "Semantic mvn verify: 102 tests, 0 failures, 0 errors",
+    "Regenerating examples, banking packages, banking business cases and domain assets through the new jar: no diff",
+    "eval_rules.py against the new jar: 17 packages, 352/352 cases",
+    "Core + banking extension: mvn verify -pl core-banking -am, 350 + 54 tests, 0 failures (regression only: Core talks to the engine over HTTP and its jackson is unchanged)"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08",
+    "Worker and Studio not rerun: their dependencies did not change",
+    "No live server change; no model call"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 10006,
+      "sha256": "71c6748fff9a5f2091f1b71a064c541ea76bd3dd767679dc5bc9cbba130eacbb",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 66788,
+      "sha256": "9885a14fac0fc713509c8d161095afc5dc949e0ad864b83ce3e5090d5ef4b305",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/THIRD-PARTY-NOTICES.md",
+      "bytes": 2285,
+      "sha256": "d93ca0b8273a2fe3d2b399a2edb442ee4acf7c4089cac280a0254dfee5bcb3e5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/pom.xml",
+      "bytes": 6627,
+      "sha256": "aabd06788626bf6815326368cd1239b1fe72ccdfa6499fe18fc3faabcce281f5",
+      "operation": "modify"
+    }
+  ]
+}

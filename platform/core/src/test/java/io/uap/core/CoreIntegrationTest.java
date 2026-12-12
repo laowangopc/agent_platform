@@ -150,6 +150,9 @@ class CoreIntegrationTest {
  }
  @Test void businessTaskDoesNotFallBackToOldDataWhenCurrentValidationFails(){
   published();var original=snap();clearInvocations(remote);
+  // Current data differs from the READY snapshot (a new source sync), so the task must validate it afresh; an unchanged
+  // content digest would reuse the READY snapshot instead (PlatformService.reusableSnapshot, SnapshotReuseTest).
+  p.db.update("INSERT INTO source_syncs VALUES (?,?,?,?,?,?,?)",java.util.UUID.randomUUID().toString(),admin.tenantId(),"test-domain","1.0.0","TEST_ONLY-sync",p.json.write(Map.of("syncId","TEST_ONLY-current-change")),PlatformService.now());
   when(remote.semantic(eq("/snapshot"),anyMap())).thenReturn(Map.of("status","INVALID","consistent",false,"validation",Map.of("valid",false)));
   var failure=assertThrows(ApiException.class,()->business.task(admin,"test-domain",Map.of("prompt","Use current data","inputs",Map.of())));
   assertEquals(409,failure.status);assertEquals("READY_SNAPSHOT_REQUIRED",failure.code);

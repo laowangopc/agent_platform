@@ -1,0 +1,66 @@
+{
+  "revisionId": "20261209-dependency-vulns-v1",
+  "recordedAt": "2026-12-09T08:41:28.576818+00:00",
+  "baseCommit": "e4d3acfcceae693d932d64017aeae9134788333c",
+  "scope": "Evaluate the dependency vulnerabilities in the CURRENT gap table one by one (user decision 2026-12-09). Rule: patch upgrades within the same minor version are done; anything needing a minor or major upgrade is deferred with a written reason. Upgraded: pypdf 6.21.2 -> 6.21.4 and soupsieve 3.0.4 -> 4.1.4 (uv lock --upgrade-package against the same Tsinghua index the lock was built with, requirements.lock re-exported with the command in its header, hashes checked against PyPI); pgjdbc 42.7.5 -> 42.7.12 through the postgresql.version property in core/pom.xml; ws 8.22.2 -> 8.23.1 in the DSH runtime lock (npm update within the upstream ^8.21.3 range; tools/orchestration_lock.py check passes). Deferred: Spring Boot Actuator 3.4.6 (CVE-2026-22731, CVE-2026-22733; open-source fix only in 3.5.12, Maven Central has 3.4.13 at most; actuator exposes only health and prometheus on the internal management port, no health group additional paths, no Cloud Foundry); jackson-databind 2.17.2 in Semantic (5 CVEs fixed in 2.18.8-2.18.11; Semantic binds JSON only to Map/Object, with no polymorphic typing, no @JsonIdentityInfo and no Duration or XMLGregorianCalendar fields); undici 8.11.2 in the DSH runtime (4 CVEs fixed from 8.12.2; pinned exactly by @deepseek-ai/dsh-http-proxy 0.2.2-alpha.3, moved to 8.12.4 upstream from 0.2.3-alpha.2, so it needs a Harness upgrade through the orchestration lock rather than an override). Recorded outside the CI scan: Rust zip 8.6.0 inside the temporalio 1.34.0 wheel (bridge/Cargo.lock; 1 critical, 3 high) and pypdf 6.21.2 in the read-only legacy/requirements-linux.lock.",
+  "scans": {
+    "before": {
+      "trivyHighCritical": "20 HIGH, 0 CRITICAL with .venv and node_modules skipped as in CI (2026-11-28 baseline recorded 27 HIGH)",
+      "osv": "pypdf 7, soupsieve 1"
+    },
+    "after": {
+      "trivyHighCritical": "13 HIGH, 0 CRITICAL",
+      "osv": "0 for worker/requirements.lock (109 packages) and worker/governed_query/requirements.lock (44 packages)"
+    },
+    "tools": "trivy 0.63.0 (same digest as CI) with the sandbox proxy CA mounted read-only; OSV querybatch API"
+  },
+  "actuallyRun": [
+    "Core + banking extension: mvn verify -pl core-banking -am, 350 + 54 tests, 0 failures; the packaged Core jar contains postgresql-42.7.12.jar",
+    "Worker SQLite: 1571 passed, 16 skipped",
+    "Worker PostgreSQL state backend on a fresh database: 1572 passed, 15 skipped; integration_mvp 246 passed, 3 skipped. A first PostgreSQL run failed because uv sync without --all-extras had removed langgraph-checkpoint-postgres; after syncing as CI does, one run on the database left by that failed run had 1 failure and 1 error, and the run on a recreated empty database passed",
+    "Collaboration trace-context node test"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08",
+    "Semantic and Studio not rebuilt: their dependencies did not change",
+    "No live server change; no model call"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 10038,
+      "sha256": "ffdc09c66ecf7eb9a0a203887e1d70ac79d85ccf2255f2567b500ccc720a777d",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 66683,
+      "sha256": "8139b3d519440be8edac344e5d7386d78bcd04d1f28da2f83d7bdaf6b301172f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/collaboration/dsh-runtime/package-lock.json",
+      "bytes": 213088,
+      "sha256": "902b840bb5d6952934f52c7ca6e823b035fc1275890955c30594ac0de3d2e3fe",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/pom.xml",
+      "bytes": 3287,
+      "sha256": "607e28013d3ffe5f253484c6825dacc5030db2c46176621d27178d8658eb48ef",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/requirements.lock",
+      "bytes": 50163,
+      "sha256": "3d7f7de60f383a67b8d5e272485ed503123bc16be1e1809bd630e2dcf5c7230d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uv.lock",
+      "bytes": 183845,
+      "sha256": "b9f5e1011d016a2324bc9a7bf15560781ae8302722fc30547cf462eeced1a5a4",
+      "operation": "modify"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # DSH host: Super-agent project coordination and the Harness Agent Team executor (platform/collaboration/host.mjs).
 # Upstream versions come only from platform/collaboration/orchestration.lock.json; the adapter contract tests run
 # during the build, so an image cannot be produced from an upstream version the pinned adapters do not support.
+# The Team runtime test uses a TEST_ONLY scripted model on 127.0.0.1 inside the build; no model vendor is called.
 #
 # Optional build input:  --secret id=uap_build_ca,src=<pem>   extra CA bundle trusted during the build only
 ARG UAP_NODE_VERSION=24.11.1
@@ -19,7 +20,8 @@ RUN --mount=type=secret,id=uap_build_ca,required=false \
  && ln -s ../dsh/node_modules /opt/uap/runtime/superagent/node_modules
 WORKDIR /opt/uap/platform/collaboration
 RUN UAP_DSH_ROOT=/opt/uap/runtime/dsh UAP_SUPERAGENT_ROOT=/opt/uap/runtime/superagent \
-    node --import /opt/uap/runtime/dsh/node_modules/tsx/dist/loader.mjs --test tests/orchestration.contract.test.mjs
+    node --import /opt/uap/runtime/dsh/node_modules/tsx/dist/loader.mjs --test tests/orchestration.contract.test.mjs \
+ && UAP_DSH_ROOT=/opt/uap/runtime/dsh node --test tests/team-runtime.contract.test.mjs
 
 FROM node:${UAP_NODE_VERSION}-bookworm-slim
 RUN useradd --uid 10001 --create-home uap && mkdir -p /var/lib/uap/dsh && chown -R 10001:10001 /var/lib/uap

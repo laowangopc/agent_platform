@@ -1,7 +1,9 @@
 """Isolated faults with durable response evidence. Explicit TEST_ONLY, no provider calls."""
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 import httpx
 import pytest
@@ -12,7 +14,9 @@ from integration_mvp.app import create_app
 from integration_mvp.store import MVPError
 from legacy.product_studio_bootstrap import install_product_assets
 
-WORK=Path('D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/isolated-failures')
+# Durable evidence on the original Windows workstation; elsewhere a temporary directory (never a relative 'D:' folder).
+WORK=Path(os.environ.get('UAP_FAILURE_EVIDENCE_DIR') or ('D:/CodexRuntime/yitong-universal-agent-platform/product-studio-integration/isolated-failures'
+    if os.name == 'nt' else tempfile.mkdtemp(prefix='uap-failure-evidence-')))
 ADMIN='TEST_ONLY_admin_'+('a'*40)
 TOKEN='TEST_ONLY_product_'+('b'*40)
 
