@@ -1,0 +1,158 @@
+{
+  "revisionId": "20261208-governed-query-v1",
+  "recordedAt": "2026-12-08T23:59:39.651591+00:00",
+  "baseCommit": "9827112c507ad91ad7dc944ec80673ad6baeac4a",
+  "scope": "Refactor phase 4, slice 4, item 5 (user order 2-1-3-5-4): WrenAI governed query as a read-only Worker capability. User decisions 2026-12-08: optional image uap/worker-query with the compose.query.yaml overlay (uapctl/deploy_tool --governed-query, exclusive with --pdf), standard images unchanged; first round executes PostgreSQL only, MySQL and Oracle are checked for SQL rewrite only. governed_mdl builds the MDL from the package object model and relationships (relationships[] or refType defaults); tables and columns come only from the admin connection governedQuery declaration (tenantColumn, schema, tables), because package mappings carry no table names (deviation from the plan, which named package mappings). Every model gets the platform tenant row-level rule tenantColumn = @session_tenant; joins also require equal tenants. The package opts in with metadata.governedQuery and Core puts objectModel into the run context. WrenAI 0.18.0 / wren-core-py 0.8.2 run in a separate venv (UAP_WREN_PYTHON, hashed lock, 44 packages) through a versioned subprocess adapter (wren_adapter/v0_18) with timeout and kill; errors are codes plus Chinese text only; planned SQL and engine messages are returned as digests. Without UAP_WREN_PYTHON the capability answers CAPABILITY_UNAVAILABLE. CI job governed-query runs the contract tests against postgres:16 and fails on any skip. Legal review and delivery manual 8.7 updated.",
+  "actuallyRun": [
+    "Worker governed-query tests 35 passed (23 unit, 12 contract) with the WrenAI venv built from the hashed lock against a TEST_ONLY PostgreSQL 16 database (spike fixture); without the env 23 pass and 12 skip with a reason",
+    "docker build of deploy/Dockerfile.worker.query in the sandbox dockerd succeeded (default Tsinghua index; build-time check imports wren.engine at the pinned versions); the same 35 tests passed inside the uap/worker-query:1.0.0 container (pytest mounted read-only, not in the image)",
+    "Worker full suite: SQLite 1523 passed 13 skipped; PostgreSQL state backend tests 1524 passed 12 skipped and integration_mvp 246 passed 3 skipped",
+    "Core 348 (incl. GovernedQueryContextTest) and core-banking 54 passed (mvn verify -pl core-banking -am)",
+    "Ops script tests 337 passed (delivery parity covers the new overlay, image and --pdf exclusivity)"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08; the new governed-query CI job has not run on GitHub",
+    "No real model call; no MySQL or Oracle execution; no live server change; no full stack start with the query overlay (uapctl up --governed-query)",
+    "Natural-language-to-SQL accuracy is application acceptance, out of scope"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 11789,
+      "sha256": "d5b72caaf44331df88fd99954fb2d2ad5bb95f85520c9071860b0f997972f353",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9596,
+      "sha256": "a5460a1ca67b5439060df22a9db62e3d3f1624c4153632137570d1305dfc1586",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/法务审查材料-镜像与组件许可证-20261119.md",
+      "bytes": 6613,
+      "sha256": "11a93ac50a2cd7d85f57bcfe0be5d97f91664f8d42f58964864585ab7a57cede",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 60489,
+      "sha256": "b7b4a9188b2348ccb43d6dbc55861744691a9ae380066571b606f97f500fef6d",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 22278,
+      "sha256": "408dee558c6c2fb310b83a6531a0692b3f18ab654229a200b56685162864c387",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 57316,
+      "sha256": "653ddf9fa4fce1d321fbcbdf8a7a790f03ad0601718cbc57d28fb412db2e6aa1",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/GovernedQueryContextTest.java",
+      "bytes": 4705,
+      "sha256": "d52b8348dbc5c80877480da6d002d7601a6aedf0a2ba3d738176b679597ea500",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.worker.query",
+      "bytes": 4381,
+      "sha256": "b297ec088f1de64f92bc66a29a7cd0304ee5434eebb684329433cffda2909dc8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.worker.query.dockerignore",
+      "bytes": 84,
+      "sha256": "009722bde000932218875ae50a6ea7b83b7bfdece70ba249788a088e85fc0f00",
+      "operation": "add"
+    },
+    {
+      "path": "platform/deploy/compose.query.yaml",
+      "bytes": 183,
+      "sha256": "89cce6344e378492b2af34ac0d59cb058b6aa8dc9ca08a2caa3d4ce7ca9a7206",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 64136,
+      "sha256": "e53736ebb6fda7a526c15b3d53882d59776ef6931245a1b6f8ca74472d932940",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 32318,
+      "sha256": "b1a31a2065ee8e412383f4e63f347eed9a99eaac52858201c400f5cd22e0bc9c",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 5652,
+      "sha256": "2810ec9d67cf16a6066420386eeba6c9a15b34e54f0c4817cc3739a2edce68fd",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/governed_query/requirements.in",
+      "bytes": 45,
+      "sha256": "842d90d6332af30e0bbfe91fa8e7a0a1b8de30378a3d7eebdab8e8b79219eceb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/governed_query/requirements.lock",
+      "bytes": 91590,
+      "sha256": "2259b1dda545d65a56e8c36d179e13f7cab1f1bf9af4e8257cec8d9d1e6f46e5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/fixtures/governed_query_setup.sql",
+      "bytes": 1326,
+      "sha256": "110cf6f15a11117c1f73b1ae7ee83aea22d43125442d6b4f667514926bf412b3",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/tests/test_governed_query.py",
+      "bytes": 11419,
+      "sha256": "3f9070670608dc7d3e2c9d3d9ec19324ca8e8388072071825896f37a5aae2fb5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/capabilities.py",
+      "bytes": 38029,
+      "sha256": "db1b6f8e500d4c23911eef328792471a249c8391dbc3a8475c2b6a0dea2d9a51",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/worker/uap_worker/governed_mdl.py",
+      "bytes": 7104,
+      "sha256": "68261881af08397637ac995704268123df70ec2ab3fb8a06d58c3b66b59a1ab8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/governed_query.py",
+      "bytes": 5906,
+      "sha256": "b45647311583136b38e3b6c21d79f3f37ceb4bb0f5c786e4038f6a0745844051",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/wren_adapter/__init__.py",
+      "bytes": 116,
+      "sha256": "4b006964a194510179455c6b49987fc27cf4a8027b2625e6bbe0936ddcaeb899",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/wren_adapter/v0_18/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "operation": "add"
+    },
+    {
+      "path": "platform/worker/uap_worker/wren_adapter/v0_18/run.py",
+      "bytes": 2953,
+      "sha256": "afd788cb802a5fc5f41db4756881b758776e077a5aab93dd6a9a5ae39faa5ff8",
+      "operation": "add"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "revisionId": "20261211-performance-baseline-v1",
+  "recordedAt": "2026-12-11T17:03:30.603636+00:00",
+  "baseCommit": "f705ee5a49bb10f301bc3f7b1626e447fa40611d",
+  "scope": "性能基线：capacity-check.py 增加按接口的同步接口计时（syncApi）、PKCE 登录的 100 个负载用户及令牌续期；新增 capacity-identities.py 创建 TEST_ONLY 负载用户；release-gate.py 的 measuredCapacity 从原始样本重算每个接口 p95，要求 ≤ 3000 毫秒；文档记录沙箱实测结果和差距。",
+  "measurement": {
+    "classification": "SANDBOX_MOCK_CAPACITY_NOT_CUSTOMER_HARDWARE",
+    "hardware": "Sandbox container, 4 vCPU, 15 GB RAM, single host running the whole Mock stack (Docker Compose, 13 containers) plus the load generator; deterministic application, no model runtime; not customer hardware",
+    "profile": {
+      "requests": 100,
+      "concurrency": 5,
+      "taskMode": "deterministic",
+      "p95LimitMs": 30000,
+      "maxFailureRate": 0,
+      "syncApiP95LimitMs": 3000,
+      "thinkSeconds": 2.0,
+      "onlineUsers": 20
+    },
+    "authenticatedPrincipals": 100,
+    "onlineSessions": 20,
+    "appId": "manufacturing",
+    "packageDigest": "d4a6c9b35803e2d8786809f838fb5449ba47bc0021d275b24dfa66f749989a5f",
+    "imageIds": [
+      "sha256:09eee6012250e5a0d348a330a8398e0885d5ea3c3c9ac87713a54f27da226897",
+      "sha256:272408f5ef3679ddaeac42097756db6979b7e7b698d5fa410c2b25b475325a90",
+      "sha256:2b32a51a31e8d780d9fa9a69a59ead69975263c61b5dd13559090e22aa26f100",
+      "sha256:3ac133f600f9f4bb07a41eb1adb006c093e3bc58fea092ee2cf4a2b9cc1bb6d3",
+      "sha256:3c995dc8a59f6ddfd92eb7404d2f7ff9fe71cd025d9251199957a8a6afbfd76e",
+      "sha256:59283f21d6c3b1f5f939666da532bc8756ea345114a82fe1b469303a90d675f0",
+      "sha256:9e5ad49081eaffc655ada002b7dd79f43ff4b7eaa56cc88b3ec328acb4cf192b",
+      "sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9",
+      "sha256:a65e785299c971e63b3c3da8b7519b74b674f0c7c3af6fe137832a3ea908a88a",
+      "sha256:b44cbfeb43dbeae42db113b44fb8414c3452f05643b3d6b1592f955277d73526",
+      "sha256:b865f042ae5a5b8c29dfefda59b1ee04bb6f61df54f2b50439b816cbe5746db1",
+      "sha256:ddbacac5bd630e45d38e65c505676a7eac686f04ae696c91999a06b422393d94"
+    ],
+    "tasks": {
+      "completedRequests": 100,
+      "failures": 0,
+      "failureRate": 0.0,
+      "elapsedSeconds": 417.508,
+      "p50Ms": 20759,
+      "p95Ms": 23204,
+      "maximumMs": 24479,
+      "acceptedP95Ms": 3117
+    },
+    "syncApi": {
+      "endpoints": {
+        "GET /api/me": {
+          "count": 4025,
+          "failures": 0,
+          "p50Ms": 4.9,
+          "p95Ms": 12.7,
+          "maximumMs": 84.2
+        },
+        "GET /api/business/apps": {
+          "count": 4025,
+          "failures": 0,
+          "p50Ms": 44.0,
+          "p95Ms": 91.9,
+          "maximumMs": 398.2
+        },
+        "GET /api/business/apps/{id}": {
+          "count": 4025,
+          "failures": 0,
+          "p50Ms": 17.4,
+          "p95Ms": 41.7,
+          "maximumMs": 171.0
+        },
+        "POST /api/business/apps/{id}/tasks": {
+          "count": 100,
+          "failures": 0,
+          "p50Ms": 2154.6,
+          "p95Ms": 3116.8,
+          "maximumMs": 4498.4
+        },
+        "GET /api/runs/{id}": {
+          "count": 3568,
+          "failures": 0,
+          "p50Ms": 12.5,
+          "p95Ms": 24.7,
+          "maximumMs": 136.1
+        }
+      },
+      "overall": {
+        "count": 15743,
+        "failures": 0,
+        "p50Ms": 15.2,
+        "p95Ms": 65.4,
+        "maximumMs": 4498.4
+      }
+    },
+    "tokenRefresh": {
+      "refreshes": 3,
+      "failures": 0
+    },
+    "passed": false,
+    "releaseGate": {
+      "profile": "platform",
+      "measuredCapacity": "FAILED",
+      "imageIdentity": "PASSED",
+      "distributionRights": "BLOCKED"
+    },
+    "diagnosis": {
+      "unloadedTaskSubmissionMs": [
+        1059,
+        1005,
+        1026,
+        1121,
+        982
+      ],
+      "unloadedSnapshotCreateMs": [
+        966,
+        969,
+        949,
+        1007,
+        1015
+      ],
+      "snapshotObjects": 5,
+      "cause": "BusinessApplicationService.task 每次调用 PlatformService.createSnapshot：对包记录 SELECT … FOR UPDATE，并同步调用语义引擎 /snapshot（空载约 1 秒，与对象数量无关）；并发时排队。"
+    }
+  },
+  "findings": [
+    "默认 OPA 策略 deploy/opa/policy.rego（导入时原样）只允许 ADMIN、BUILDER、OPERATOR、REVIEWER 读取；只有 BUSINESS_USER 的账号读取业务应用列表得到 403。是否放开待用户决定，本次未改；性能测试改用 OPERATOR 角色。",
+    "uapctl create-admin 不带 --first-name/--last-name 时，首次登录会停在 Keycloak 补全资料页，eval_domains 报 No authorization code was issued（CI 和演练都带了姓名，本次是操作遗漏，已按文档重做）。"
+  ],
+  "actuallyRun": [
+    "运维脚本测试 348 passed；release guards 24 passed",
+    "沙箱 dockerd：uapctl build（全部平台镜像）、uapctl up（Mock，严格发布模式）、create-admin",
+    "eval_domains.py --domains manufacturing human-resources：2/2 评测通过并发布；install_domain_assets.py --deploy 到 cap-mock",
+    "capacity-identities.py：100 个 BUSINESS_USER（因 OPA 403 未使用）+ 100 个 OPERATOR",
+    "capacity-check.py：100 请求、并发 5、20 在线、think 2 秒",
+    "release-gate.py --profile platform（只给 capacity 与 images）"
+  ],
+  "notRun": [
+    "客户硬件上的测试",
+    "模型模式应用（含模型首字时间）",
+    "银行领域 6 个应用",
+    "k6（未使用，以 Python 工具代替）",
+    "任务提交接口的优化（改法待用户决定）",
+    "GitHub CI（账户计费问题，job 未启动）"
+  ],
+  "secrets": "令牌和口令只在内存或 0600 文件中，未写入本记录和仓库",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 11757,
+      "sha256": "b4070e9a95a88dc2a6129e278ba746f27850ab5cb9175839edde9a71d03f9cad",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 71824,
+      "sha256": "e823b08f4707e360c73cad1b0eaa954c3159354ad5d226092fb9c082134732a0",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 24116,
+      "sha256": "319414e94b13aee6320c8988cf428f54a7458cd4c0727558660664b297b190c3",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/capacity-check.py",
+      "bytes": 17324,
+      "sha256": "84df093bd690eef81ffa6dd914347933a6e4988d4906bb72697ab05be1e6730a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/capacity-identities.py",
+      "bytes": 6833,
+      "sha256": "2cf61fae12d2b23fe965e61dc86515b95ce8f08574a04ae621f30fb0077687cf",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 65355,
+      "sha256": "52384d55cd8fbd224441e9c3cd524fb769bd80c80ad0df820850f62757a9e3ac",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/release-gate.py",
+      "bytes": 29720,
+      "sha256": "de9693ed22c67fe16edcaf9922a6f3d4bbdc43a45935771acbf2408072cae95d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/release_common.py",
+      "bytes": 6582,
+      "sha256": "464dfb53592c7f6c24d29edce769e692d40b609b52eb949181c502b3504966ee",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_release_guards.py",
+      "bytes": 16898,
+      "sha256": "dd41854b30151d9263aca758ceec37c94028f6a631fecfee937a789a9e01effe",
+      "operation": "modified"
+    }
+  ]
+}

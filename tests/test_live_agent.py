@@ -77,3 +77,10 @@ async def test_model_authorization_failure_preserves_original_401(tmp_path):
         events = json.loads((Path(report['evidenceRoot']) / 'events.json').read_text(encoding='utf-8'))
         assert any(item['eventType'] == 'PROVIDER_RESPONSE' and item['data']['httpStatus'] == 401 for item in events)
         assert 'MODEL_UNAUTHORIZED' in json.dumps(events)
+
+
+def test_source_snapshot_is_stable_and_not_the_import_baseline():
+    from live_agent import source_snapshot
+    first, second = source_snapshot(), source_snapshot()
+    assert first['sourceSha256'] == second['sourceSha256'] and len(first['sourceSha256']) == 64
+    assert first['fileCount'] > 0 and 'status' not in first

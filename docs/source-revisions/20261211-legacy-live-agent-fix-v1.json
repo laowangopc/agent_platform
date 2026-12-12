@@ -1,0 +1,41 @@
+{
+  "revisionId": "20261211-legacy-live-agent-fix-v1",
+  "recordedAt": "2026-12-11T15:33:45.771894+00:00",
+  "baseCommit": "97be25bbe085fea553bc5d6bd0cd476e33eba8f6",
+  "scope": "Fix the two long-standing test_live_agent failures in the report-only legacy CI job. Root cause: tools/live_agent.py required platform/ to equal the 2026-11-03 import baseline (SOURCE-MANIFEST.json) byte for byte before running; the product source has moved on through recorded revisions, so the check always failed and the run never started (the second test then had no runStatus). The runner now takes a digest of the current platform/ source before and after the run (same walk and exclusions as verify_source) and checks it is unchanged; SOURCE-MANIFEST.json and verify_source.py stay as they are. Also test_product_failure_evidence wrote to the hardcoded Windows path D:/CodexRuntime/..., which on Linux created a relative 'D:' directory in the working tree; it now uses UAP_FAILURE_EVIDENCE_DIR, the original path on Windows, or a temporary directory elsewhere.",
+  "actuallyRun": [
+    "pytest tests/test_live_agent.py: 13 passed (12 existing + 1 new snapshot test)",
+    "Root tests/ exactly as the CI legacy job runs them (worker venv plus pillow and python-pptx): 135 passed, 4 skipped, 0 failed; no 'D:' directory left behind",
+    "line_endings, lint_changed, current_versions --check, pinned_actions, gitleaks on the branch range"
+  ],
+  "notRun": [
+    "Live environment (not touched); no model calls (the runner's model is the local TEST_ONLY fixture)",
+    "GitHub Actions: blocked by the account billing issue"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 10426,
+      "sha256": "2dae61ab93c40f9ab81a52e99ceac2a2f11ccb78d687aa0af89c1180058e92bb",
+      "operation": "modified"
+    },
+    {
+      "path": "tests/test_live_agent.py",
+      "bytes": 4101,
+      "sha256": "6083b1ff47137ddb8edbcbe11b581460b60109e0ed85669e290c30cf2f053f03",
+      "operation": "modified"
+    },
+    {
+      "path": "tests/test_product_failure_evidence.py",
+      "bytes": 5015,
+      "sha256": "6e127cb8079974d4e144e60e579a3451f85f1ab5a733388c73a1602623635047",
+      "operation": "modified"
+    },
+    {
+      "path": "tools/live_agent.py",
+      "bytes": 13661,
+      "sha256": "50ccd6799531e2c34919e7aafc3dec9fdb8bb424040995ecfe190aaad13d90ae",
+      "operation": "modified"
+    }
+  ]
+}

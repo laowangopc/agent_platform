@@ -1,12 +1,12 @@
 {
   "id": "manufacturing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "制造业务包",
   "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
   "classification": "SYNTHETIC_EXAMPLE",
   "ontology": {
-    "turtle": "@prefix ex: <urn:uap:manufacturing:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Order a owl:Class .\nex:Material a owl:Class .\nex:Inventory a owl:Class .\nex:Equipment a owl:Class .\nex:AdjustmentWorkOrder a owl:Class .\nex:Asset a owl:Class .\nex:Equipment rdfs:subClassOf ex:Asset .\nex:orderNumber a owl:DatatypeProperty .\nex:orderedMaterial a owl:ObjectProperty ; rdfs:domain ex:Order ; rdfs:range ex:Material .\nex:requiredQuantity a owl:DatatypeProperty .\nex:materialName a owl:DatatypeProperty .\nex:materialQualified a owl:DatatypeProperty .\nex:stockMaterial a owl:ObjectProperty ; rdfs:domain ex:Inventory ; rdfs:range ex:Material .\nex:availableQuantity a owl:DatatypeProperty .\nex:equipmentName a owl:DatatypeProperty .\nex:equipmentAvailable a owl:DatatypeProperty .\nex:remainingCapacity a owl:DatatypeProperty .\nex:adjustedOrder a owl:ObjectProperty ; rdfs:domain ex:AdjustmentWorkOrder ; rdfs:range ex:Order .\nex:assignedEquipment a owl:ObjectProperty ; rdfs:domain ex:AdjustmentWorkOrder ; rdfs:range ex:Equipment .\nex:requestedQuantity a owl:DatatypeProperty .\nex:adjustmentAuthorized a owl:DatatypeProperty .\n",
-    "shapes": "@prefix ex: <urn:uap:manufacturing:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:OrderShape a sh:NodeShape ; sh:targetClass ex:Order ; sh:property [ sh:path ex:orderNumber ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:orderedMaterial ; sh:nodeKind sh:IRI ; sh:class ex:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:MaterialShape a sh:NodeShape ; sh:targetClass ex:Material ; sh:property [ sh:path ex:materialName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:materialQualified ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:InventoryShape a sh:NodeShape ; sh:targetClass ex:Inventory ; sh:property [ sh:path ex:stockMaterial ; sh:nodeKind sh:IRI ; sh:class ex:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:availableQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:EquipmentShape a sh:NodeShape ; sh:targetClass ex:Equipment ; sh:property [ sh:path ex:equipmentName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:equipmentAvailable ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:remainingCapacity ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:AdjustmentWorkOrderShape a sh:NodeShape ; sh:targetClass ex:AdjustmentWorkOrder ; sh:property [ sh:path ex:adjustedOrder ; sh:nodeKind sh:IRI ; sh:class ex:Order ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:assignedEquipment ; sh:nodeKind sh:IRI ; sh:class ex:Equipment ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requestedQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:adjustmentAuthorized ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+    "turtle": "@prefix ex: <urn:uap:manufacturing:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Asset a owl:Class .\nex:Equipment rdfs:subClassOf ex:Asset .\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:manufacturing:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:Order a owl:Class ; rdfs:label \"Order\" .\nuap:orderNumber a owl:DatatypeProperty ; rdfs:label \"orderNumber\" ; rdfs:domain uap:Order ; rdfs:range xsd:string .\nuap:orderedMaterial a owl:ObjectProperty ; rdfs:label \"订购的物料\" ; rdfs:domain uap:Order ; rdfs:range uap:Material .\nuap:requiredQuantity a owl:DatatypeProperty ; rdfs:label \"requiredQuantity\" ; rdfs:domain uap:Order ; rdfs:range xsd:integer .\nuap:Material a owl:Class ; rdfs:label \"Material\" .\nuap:materialName a owl:DatatypeProperty ; rdfs:label \"materialName\" ; rdfs:domain uap:Material ; rdfs:range xsd:string .\nuap:materialQualified a owl:DatatypeProperty ; rdfs:label \"materialQualified\" ; rdfs:domain uap:Material ; rdfs:range xsd:boolean .\nuap:Inventory a owl:Class ; rdfs:label \"Inventory\" .\nuap:stockMaterial a owl:ObjectProperty ; rdfs:label \"库存物料\" ; rdfs:domain uap:Inventory ; rdfs:range uap:Material .\nuap:availableQuantity a owl:DatatypeProperty ; rdfs:label \"availableQuantity\" ; rdfs:domain uap:Inventory ; rdfs:range xsd:integer .\nuap:Equipment a owl:Class ; rdfs:label \"Equipment\" .\nuap:equipmentName a owl:DatatypeProperty ; rdfs:label \"equipmentName\" ; rdfs:domain uap:Equipment ; rdfs:range xsd:string .\nuap:equipmentAvailable a owl:DatatypeProperty ; rdfs:label \"equipmentAvailable\" ; rdfs:domain uap:Equipment ; rdfs:range xsd:boolean .\nuap:remainingCapacity a owl:DatatypeProperty ; rdfs:label \"remainingCapacity\" ; rdfs:domain uap:Equipment ; rdfs:range xsd:decimal .\nuap:AdjustmentWorkOrder a owl:Class ; rdfs:label \"AdjustmentWorkOrder\" .\nuap:adjustedOrder a owl:ObjectProperty ; rdfs:label \"调整的订单\" ; rdfs:domain uap:AdjustmentWorkOrder ; rdfs:range uap:Order .\nuap:assignedEquipment a owl:ObjectProperty ; rdfs:label \"分配的设备\" ; rdfs:domain uap:AdjustmentWorkOrder ; rdfs:range uap:Equipment .\nuap:requestedQuantity a owl:DatatypeProperty ; rdfs:label \"requestedQuantity\" ; rdfs:domain uap:AdjustmentWorkOrder ; rdfs:range xsd:integer .\nuap:adjustmentAuthorized a owl:DatatypeProperty ; rdfs:label \"adjustmentAuthorized\" ; rdfs:domain uap:AdjustmentWorkOrder ; rdfs:range xsd:boolean .\n# END UAP GENERATED\n",
+    "shapes": "\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:manufacturing:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:OrderShape a sh:NodeShape ; sh:targetClass uap:Order ; sh:property [ sh:path uap:orderNumber ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:orderedMaterial ; sh:nodeKind sh:IRI ; sh:class uap:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:requiredQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:MaterialShape a sh:NodeShape ; sh:targetClass uap:Material ; sh:property [ sh:path uap:materialName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:materialQualified ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:InventoryShape a sh:NodeShape ; sh:targetClass uap:Inventory ; sh:property [ sh:path uap:stockMaterial ; sh:nodeKind sh:IRI ; sh:class uap:Material ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:availableQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:EquipmentShape a sh:NodeShape ; sh:targetClass uap:Equipment ; sh:property [ sh:path uap:equipmentName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:equipmentAvailable ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:remainingCapacity ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:AdjustmentWorkOrderShape a sh:NodeShape ; sh:targetClass uap:AdjustmentWorkOrder ; sh:property [ sh:path uap:adjustedOrder ; sh:nodeKind sh:IRI ; sh:class uap:Order ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:assignedEquipment ; sh:nodeKind sh:IRI ; sh:class uap:Equipment ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:requestedQuantity ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:adjustmentAuthorized ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n# END UAP GENERATED\n"
   },
   "objectTypes": [
     {
@@ -126,6 +126,40 @@
           "required": true
         }
       ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "orderedMaterial",
+      "label": "订购的物料",
+      "source": "Order",
+      "target": "Material",
+      "sourceField": "orderedMaterial",
+      "cardinality": "many"
+    },
+    {
+      "id": "stockMaterial",
+      "label": "库存物料",
+      "source": "Inventory",
+      "target": "Material",
+      "sourceField": "stockMaterial",
+      "cardinality": "many"
+    },
+    {
+      "id": "adjustedOrder",
+      "label": "调整的订单",
+      "source": "AdjustmentWorkOrder",
+      "target": "Order",
+      "sourceField": "adjustedOrder",
+      "cardinality": "many"
+    },
+    {
+      "id": "assignedEquipment",
+      "label": "分配的设备",
+      "source": "AdjustmentWorkOrder",
+      "target": "Equipment",
+      "sourceField": "assignedEquipment",
+      "cardinality": "many"
     }
   ],
   "seedObjects": [

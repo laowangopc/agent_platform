@@ -329,6 +329,10 @@ async def _adapter(config: dict, args: dict, context: dict, idempotency_key: str
     if adapter in {"postgresql", "mysql"}:
         if config["effect"] != "read":
             raise WorkerError("CONNECTOR_EFFECT_INVALID", "PostgreSQL/MySQL adapters are read-only")
+        if config.get('governedQuery') is not None:
+            # Phase 4 slice 4 item 5: the agent's SQL over the business model, executed by WrenAI under the platform's tenant rule.
+            from . import governed_query
+            return await governed_query.run(config, args, context)
         sql = config.get("sql", "")
         if not re.match(r"^\s*SELECT\b", sql, re.I) or ";" in sql.rstrip().rstrip(";") or re.search(r"\b(FOR\s+UPDATE|INTO\s+(?:OUTFILE|DUMPFILE)|SLEEP\s*\(|PG_SLEEP\s*\(|DBLINK|COPY|LOAD_FILE)\b", sql, re.I):
             raise WorkerError("CONNECTOR_SQL_DENIED", "Read-only DB adapters accept one administrator-registered SELECT")

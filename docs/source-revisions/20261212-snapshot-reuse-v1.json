@@ -1,0 +1,72 @@
+{
+  "revisionId": "20261212-snapshot-reuse-v1",
+  "recordedAt": "2026-12-12T01:12:39.615362+00:00",
+  "baseCommit": "6de4f8a878e085dba2792ccb21f6bc9c9da0943d",
+  "scope": "业务任务提交在数据没变时复用最近的 READY 业务快照，然后用 100 个 BUSINESS_USER 账号重测性能基线。用户 2026-12-12 决定（Reuse snapshot）。",
+  "changes_summary": [
+    "Core PlatformService：业务入口（createBusinessTask → createSnapshot(...,businessEntry=true)）在包记录锁内算出内容摘要后，查找同租户、包、版本、摘要、status=READY、purpose=BUSINESS、本次 Core 启动后创建的最新快照；有 controlProtocol 的校验结果先去掉旧 controlGate，按当前 scopeReviews 调 ControlGateService.assess 重新判定，结论必须是 eligible；满足时直接返回该快照，不插入新记录、不调用语义引擎，审计 SNAPSHOT_REUSED（只记摘要）",
+    "不复用：候选评测（CANDIDATE_EVALUATION）、显式新建快照（/api/snapshots）、FAILED/INVALID/PENDING、Core 启动前创建的快照（升级后第一次提交重新校验）",
+    "迁移 V31：data_snapshots(tenant_id,package_id,package_version,digest,status,created_at DESC,id DESC) 索引",
+    "CoreIntegrationTest.businessTaskDoesNotFallBackToOldDataWhenCurrentValidationFails：测试前置条件改为先写入一条 source_syncs 记录，使当前数据与已有 READY 快照不同（原测试数据不变时会命中复用，测不到“当前校验失败不回退旧数据”）；断言全部保留",
+    "PostgresMigrationIT 期望的最新迁移版本改为 31"
+  ],
+  "timingBeforeChange": "沙箱 snap_timing（OPERATOR 账号提交制造应用任务）：每次提交 1.05～1.32 秒，其中算出摘要前 29～45 毫秒，语义引擎 /snapshot 与收尾 974～1242 毫秒，之后约 30 毫秒；约 95% 的时间在摘要之后，所以按摘要复用有效。ControlGateService.assess 是本地计算，没有远程调用。",
+  "verification": {
+    "coreTests": "SnapshotReuseTest 7/7（数据不变复用且不调用语义引擎；对象 revision 变化、来源同步变化都新建；INVALID/FAILED/PENDING/候选评测不复用；控制门禁过期不复用；Core 启动前的快照不复用；显式新建总是新建）。变异检查：去掉复用 2 项失败，去掉门禁重判 1 项失败，去掉 purpose 检查 1 项出错。Core + core-banking 全量 mvn test 通过（Core 374、banking 54）",
+    "opsTests": "scripts/tests 349 passed",
+    "capacity": "沙箱 Mock 栈（4 vCPU、15 GB，重建 core-banking 镜像），100 个只有 BUSINESS_USER 角色的 TEST_ONLY 账号、20 个在线、100 个任务并发 5、think 2 秒：任务提交 POST /api/business/apps/{id}/tasks p95 294.2 ms（p50 79.2、最大 5814.6）；GET /api/me p95 17.6、/api/business/apps 128.6、/api/business/apps/{id} 58.1、/api/business/tasks/{id} 52.3；同步接口总体 p95 88.0 ms，13513 次调用失败 0；任务端到端 p50 16.9 s、p95 25.2 s；测量窗口内新建快照 5 份、SNAPSHOT_REUSED 95 次",
+    "releaseGate": "release-gate.py --profile platform 用这份证据：measuredCapacity PASSED、imageIdentity PASSED；centralizedTests、frozenRecoveryDatabase、deploymentDrills、dependencyInventory 本次未提供证据为 NOT_RUN，distributionRights BLOCKED（人工版权审查）"
+  },
+  "comparison": "2026-12-11 首测（20261211-performance-baseline-v1）：任务提交 p95 3117 ms、p50 2155 ms，未达标，当时用 OPERATOR 账号、轮询 /api/runs/{id}",
+  "notCovered": "复用范围限于单个 Core 进程（以启动时间为界），多实例部署各自新建；最大值 5.8 秒出现在开头的并发新建阶段，冷启动时同一应用的并发提交仍会排队。数字来自沙箱，不代表客户硬件。",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 12403,
+      "sha256": "a5e3b625e6d2a938ecf879c0524c4e9c25b0ae095da1e9538880be6c82761fb4",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 75490,
+      "sha256": "9712fd6ec5e3bf3531c17ca5732146638b262febd3ae35c477bf189f201290ba",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 24436,
+      "sha256": "90cf6c8bb070988e2880125b2d2d71cc5d8f299d7a0e16b77387baccbb067ad6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "bytes": 49601,
+      "sha256": "a9cf6836ffe2846b7f606f4a5f27a7943dbbfdb7362add9f97ac6265fddb2985",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/db/migration/V31__snapshot_digest_reuse.sql",
+      "bytes": 275,
+      "sha256": "6298b7cc8c25f4fe12934e8e6e819a5102d3befe78ab0d951259fd50996af4ce",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/CoreIntegrationTest.java",
+      "bytes": 31375,
+      "sha256": "8f19d9baf0f2ef7ce8716a3369dc72c50df9bafad6dca775c6fe8e2165710afb",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PostgresMigrationIT.java",
+      "bytes": 3025,
+      "sha256": "1b78f726e9109e687f3409198cd66e12445a28ceedd2d459c886f9bc4288b878",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/SnapshotReuseTest.java",
+      "bytes": 7850,
+      "sha256": "e578369cb70b5106652042c316347c3606ce0df4731437341d6ed3deea2abd89",
+      "operation": "added"
+    }
+  ]
+}
