@@ -9,14 +9,18 @@ from __future__ import annotations
 from copy import deepcopy
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / 'scripts'))
+import model_generate  # noqa: E402  (semantic engine's single object-model generator)
 VERSION = '1.0.0'
 # The six application packages and their banking ontology reference moved to 1.0.1 on 2026-11-29: the ontology 1.0.1 adds
 # a TEST_ONLY synthetic instance graph so its shapes execute on a fresh deployment. Shared skills, templates and Mock
-# connection definitions are unchanged and keep VERSION (their installed 1.0.0 versions stay valid).
-PACKAGE_VERSION = '1.0.1'
+# connection definitions are unchanged and keep VERSION (their installed 1.0.0 versions stay valid). 1.0.2 (2026-12-09):
+# ontology and shapes come from the semantic engine's ModelGenerator, ReviewFinding.draftId is a declared relationship.
+PACKAGE_VERSION = '1.0.2'
 ONTOLOGY_VERSION = '1.0.1'
 CLASSIFICATION = 'SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY'
 PUBLIC_DATA_MANIFEST = ROOT/'public-data'/'sources.json'
@@ -161,25 +165,9 @@ SME_DRAFT_TEMPLATE = '''【合成小微企业贷合同草稿：仅供试点演�
 SME_REPORT = REPORT.replace('<h2>边界及缺项</h2>', '''{% if result.documentDraft is defined %}<h2>模板生成的合同草稿</h2><p>模板：{{ result.documentDraft.templateId }} / {{ result.documentDraft.templateVersion }}；草稿摘要：{{ result.documentDraft.draftDigest }}；本产物不可签署。</p><pre style="white-space:pre-wrap">{{ result.documentDraft.draftText }}</pre>{% endif %}<h2>边界及缺项</h2>''')
 
 
-def make_ontology(identifier, object_types):
-    ns = f'urn:uap:{identifier}:'
-    ttl = f'@prefix ex: <{ns}> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n'
-    shapes = f'@prefix ex: <{ns}> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n'
-    defined = set()
-    types = {'string': 'string', 'number': 'decimal', 'integer': 'integer', 'boolean': 'boolean', 'date': 'date'}
-    for obj in object_types:
-        target = '<'+obj['classIri']+'>' if obj.get('classIri') else 'ex:'+obj['id']
-        ttl += f'{target} a owl:Class .\n'
-        constraints = []
-        for f in obj['fields']:
-            prop = f.get('propertyId', f['name'])
-            if prop not in defined:
-                ttl += f'ex:{prop} a owl:{"ObjectProperty" if f.get("refType") else "DatatypeProperty"} .\n'
-                defined.add(prop)
-            constraint = 'sh:class ex:'+f['refType'] if f.get('refType') else 'sh:datatype xsd:'+types[f['type']]
-            constraints.append(f'sh:property [ sh:path ex:{prop} ; {constraint} ; sh:maxCount 1 ]')
-        shapes += f'ex:{obj["id"]}Shape a sh:NodeShape ; sh:targetClass {target} ; ' + ' ; '.join(constraints) + ' .\n'
-    return {'turtle': ttl, 'shapes': shapes}
+def relationship(source, field_name, target, label):
+    """Reference fields are many-to-one: many source objects may point at the same target."""
+    return {'id': field_name, 'label': label, 'source': source, 'target': target, 'sourceField': field_name, 'cardinality': 'many'}
 
 
 def cases(rules, baseline):
@@ -374,12 +362,18 @@ def build_package(identifier, name, description, rules):
                           'inputSchema':{'type':'object','properties':{'draftObjectId':{'type':'string','minLength':1}},'required':['draftObjectId'],'additionalProperties':False}})
     for obj in object_types:
         if obj['id']=='Customer':obj['classIri']='urn:china-banking:core:Party'
-    ontology = make_ontology(identifier, object_types)
-    for obj in object_types:
-        if obj['id'] in {'BankingCase','EvidenceItem'}:
-            ontology['turtle']+=f'<urn:uap:{identifier}:{obj["id"]}> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n'
+    relationships = [relationship('ReviewFinding', 'draftId', 'ContractDraft', '审查的合同草稿')] if identifier == 'bank-sme-presign' else []
+    # Only the alignment to the reference ontology is hand-written; classes, properties and shapes come from the semantic
+    # engine's ModelGenerator (scripts/model_generate.py) between the BEGIN/END UAP GENERATED markers.
+    # The reference class is declared here because the generator checks the package ontology on its own (OWL 2 DL needs
+    # declared entities); it is a class of the banking reference ontology as well, so the declaration changes nothing.
+    hand = '<urn:china-banking:core:Entity> a <http://www.w3.org/2002/07/owl#Class> .\n' + ''.join(f'<urn:uap:{identifier}:{obj["id"]}> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n'
+                   for obj in object_types if obj['id'] in {'BankingCase','EvidenceItem'})
+    ontology = model_generate.generate(identifier, object_types, relationships, hand, '')
+    ontology = {'turtle': ontology['turtle'], 'shapes': ontology['shapes']}
     return {'id':identifier,'version':PACKAGE_VERSION,'name':name,'description':description+'。合成业务验收包，正式银行模板待提供。',
-            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':ONTOLOGY_VERSION,'digest':'0'*64}],'objectTypes':object_types,'seedObjects':seeds,
+            'classification':CLASSIFICATION,'dataSource':{'sourceMode':'mock','description':'Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings'},'ontology':ontology,'ontologyReferences':[{'bundleId':'china-banking-ontology','version':ONTOLOGY_VERSION,'digest':'0'*64}],'objectTypes':object_types,
+            **({'relationships':relationships} if relationships else {}),'seedObjects':seeds,
             'rules':[{'id':rid,'name':title,'expression':('if '+key+' = null or creditLimit = null then null else '+key+' <= creditLimit') if identifier=='bank-credit-exposure' and rid in {'drawn-limit','exposure-limit'} else expr,'inputs':{}} for rid,title,expr,key,*_ in rules],
             'skills':skills,'agents':[{'id':agent_id,'name':name,'instructions':description+'。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。','skillIds':main_skill_ids},*extra_agents],
             **({'draftTemplates':draft_templates} if draft_templates else {}),

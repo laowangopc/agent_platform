@@ -1,0 +1,46 @@
+{
+  "parameters": {},
+  "connectionBindings": {
+    "bank-customer-read": {
+      "connectionId": "bank-customers-mock",
+      "connectionRevision": 1
+    },
+    "bank-accounts-read": {
+      "connectionId": "bank-accounts-mock",
+      "connectionRevision": 1
+    },
+    "bank-facilities-read": {
+      "connectionId": "bank-facilities-mock",
+      "connectionRevision": 1
+    },
+    "bank-documents-read": {
+      "connectionId": "bank-documents-mock",
+      "connectionRevision": 1
+    },
+    "bank-transactions-read": {
+      "connectionId": "bank-transactions-mock",
+      "connectionRevision": 1
+    },
+    "bank-relationships-read": {
+      "connectionId": "bank-relationships-mock",
+      "connectionRevision": 1
+    },
+    "bank-collaterals-read": {
+      "connectionId": "bank-collaterals-mock",
+      "connectionRevision": 1
+    },
+    "bank-kyc_reviews-read": {
+      "connectionId": "bank-kyc_reviews-mock",
+      "connectionRevision": 1
+    },
+    "bank-business_events-read": {
+      "connectionId": "bank-business_events-mock",
+      "connectionRevision": 1
+    },
+    "bank-customer-update": {
+      "connectionId": "bank-customer-update-mock",
+      "connectionRevision": 1
+    }
+  },
+  "substitutions": {}
+}

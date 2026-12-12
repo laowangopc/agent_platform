@@ -49,3 +49,59 @@ def test_lint_looks_only_at_changed_python_files(tmp_path, monkeypatch):
     git(tmp_path, 'commit', '-q', '-m', 'change')
     monkeypatch.chdir(tmp_path)
     assert lint.changed_python('HEAD~1', 'HEAD') == ['new.py']
+
+
+SHA = 'a' * 40
+DIGEST = 'b' * 64
+
+
+def test_pinned_actions_accepts_sha_and_digest_pins(tmp_path):
+    pinned = load('pinned_actions')
+    workflow = tmp_path / 'ok.yml'
+    workflow.write_text(
+        'jobs:\n'
+        '  a:\n'
+        '    services:\n'
+        f'      postgres:\n        image: postgres:16@sha256:{DIGEST}\n'
+        '    steps:\n'
+        f'      - uses: actions/checkout@{SHA} # v4.4.0\n'
+        '      - uses: ./.github/actions/local\n'
+        f'      - uses: docker://alpine:3.20@sha256:{DIGEST}\n'
+        '      - run: |\n'
+        f'          docker run --rm -v "$PWD:/repo:ro" -e A=1 zricethezav/gitleaks:v8.28.0@sha256:{DIGEST} \\\n'
+        '            git /repo\n',
+        encoding='utf-8')
+    assert pinned.problems(workflow) == []
+    assert pinned.main([str(tmp_path)]) == 0
+
+
+def test_pinned_actions_rejects_tags_missing_comments_and_unparsable_runs(tmp_path):
+    pinned = load('pinned_actions')
+    workflow = tmp_path / 'bad.yml'
+    workflow.write_text(
+        'jobs:\n'
+        '  a:\n'
+        '    container: node:20\n'
+        '    services:\n'
+        '      postgres:\n        image: postgres:16\n'
+        '    steps:\n'
+        '      - uses: actions/checkout@v4\n'
+        f'      - uses: actions/setup-node@{SHA}\n'
+        f'      - uses: actions/setup-java@{SHA[:7]} # v4.9.1\n'
+        '      - uses: docker://alpine:3.20\n'
+        '      - run: docker run --rm aquasec/trivy:0.63.0 fs /src\n'
+        f'      - run: docker run --unknown-option x img@sha256:{DIGEST}\n',
+        encoding='utf-8')
+    found = pinned.problems(workflow)
+    assert len(found) == 8, found
+    for fragment in ('container not pinned by digest: node:20', 'image not pinned by digest: postgres:16',
+                     'actions/checkout@v4', f'actions/setup-node@{SHA}', 'actions/setup-java@', 'docker://alpine:3.20',
+                     'docker run image not pinned by digest: aquasec/trivy:0.63.0', 'cannot find the image'):
+        assert any(fragment in problem for problem in found), fragment
+    assert pinned.main([str(workflow)]) == 1
+
+
+def test_repository_workflows_are_pinned():
+    pinned = load('pinned_actions')
+    workflows = Path(__file__).resolve().parents[3] / '.github' / 'workflows'
+    assert pinned.main([str(workflows)]) == 0

@@ -26,41 +26,86 @@ jobs:
   java:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        # PostgresMigrationIT cleans its database first, so it gets an empty database of its own.
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env: {POSTGRES_USER: ci_admin, POSTGRES_PASSWORD: ci-test-only, POSTGRES_DB: uap_migration_check}
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci_admin" --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: {distribution: temurin, java-version: '21', cache: maven}
       - name: Core and the banking extension (central_verify steps core, core-banking)
         working-directory: platform
         run: mvn -B -ntp verify -pl core-banking -am
+      - name: Core migration chain on PostgreSQL (PostgresMigrationIT; must not be skipped here)
+        working-directory: platform
+        env:
+          UAP_TEST_POSTGRES_URL: jdbc:postgresql://127.0.0.1:5432/uap_migration_check?user=ci_admin&password=ci-test-only
+        run: |
+          mvn -B -ntp -f core/pom.xml test -Dtest=PostgresMigrationIT -Dsurefire.failIfNoSpecifiedTests=false | tee "$RUNNER_TEMP/migration.txt"
+          grep -q "Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, .* in io.uap.core.PostgresMigrationIT" "$RUNNER_TEMP/migration.txt"
       - name: Semantic (central_verify step semantic)
         working-directory: platform/semantic
         run: mvn -B -ntp verify
 
   eval-rules:
-    # Evaluation layer 1: every checked-in rule golden case on the real semantic engine (no model). Layer 2, the
-    # deterministic execution cases through Core's assembly evaluation, runs in delivery-build on the Compose stack.
+    # Evaluation layer 1: every checked-in rule golden case on the real semantic engine (no model), then the ontology
+    # validation of the example and banking packages through Core's own path (PackageOntologyIT, real engine and Worker).
+    # Layer 2, the deterministic execution cases through Core's assembly evaluation, runs in delivery-build.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: {distribution: temurin, java-version: '21', cache: maven}
       - name: Build the semantic engine
         working-directory: platform/semantic
         run: mvn -B -ntp package -DskipTests
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: {version: '0.8.22'}
+      - name: Generated packages match their generators
+        # The example, banking and domain packages are built offline through the semantic engine's single generator
+        # (scripts/model_generate.py). Regenerating them must reproduce the committed bytes exactly.
+        working-directory: platform
+        run: |
+          (cd worker && uv sync --locked --python 3.12)
+          worker/.venv/bin/python examples/generate_examples.py > /dev/null
+          worker/.venv/bin/python banking/generate_packages.py > /dev/null
+          worker/.venv/bin/python -m banking.generate_business_cases > /dev/null
+          worker/.venv/bin/python scripts/build_domain_assets.py > /dev/null
+          git status --porcelain -- examples banking domains
+          test -z "$(git status --porcelain -- examples banking domains)"
       - name: Rule golden cases against the running engine
         working-directory: platform
         run: |
-          export UAP_SERVICE_TOKEN="TEST_ONLY-ci-$(openssl rand -hex 16)" UAP_SEMANTIC_PORT=8091 UAP_SEMANTIC_DATA="$RUNNER_TEMP/semantic"
+          token="TEST_ONLY-ci-$(openssl rand -hex 16)"
+          echo "::add-mask::$token"
+          echo "UAP_TEST_SERVICE_TOKEN=$token" >> "$GITHUB_ENV"
+          export UAP_SERVICE_TOKEN="$token" UAP_SEMANTIC_PORT=8091 UAP_SEMANTIC_DATA="$RUNNER_TEMP/semantic"
           mkdir -p "$UAP_SEMANTIC_DATA"
           java -jar semantic/target/semantic-service-1.0.0.jar > "$RUNNER_TEMP/semantic.log" 2>&1 &
           for attempt in $(seq 1 60); do curl -fsS http://127.0.0.1:8091/health > /dev/null 2>&1 && break; sleep 2; done
           curl -fsS http://127.0.0.1:8091/health > /dev/null
           python3 scripts/eval_rules.py --base-url http://127.0.0.1:8091 --output "$RUNNER_TEMP/eval/eval-rules.json"
-      - uses: actions/upload-artifact@v4
+      - name: Ontology validation of the example and banking packages through Core (PackageOntologyIT; must not be skipped)
+        # Core builds the seed snapshot and releases china-banking-ontology before /validate, which the direct engine
+        # calls above cannot reproduce. validatePackage also runs Worker's executable-definition check, so a real Worker
+        # runs here with the same TEST_ONLY service token; nothing is mocked.
+        working-directory: platform
+        env: {UAP_TEST_SEMANTIC_URL: 'http://127.0.0.1:8091', UAP_TEST_WORKER_URL: 'http://127.0.0.1:8092', UAP_METRICS_PORT: '0'}
+        run: |
+          (cd worker && UAP_SERVICE_TOKEN="$UAP_TEST_SERVICE_TOKEN" .venv/bin/uvicorn uap_worker.app:app --host 127.0.0.1 --port 8092 > "$RUNNER_TEMP/worker.log" 2>&1 &)
+          for attempt in $(seq 1 60); do curl -fsS http://127.0.0.1:8092/health > /dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8092/health > /dev/null
+          mvn -B -ntp -f core/pom.xml test -Dtest='PackageOntologyIT,PackageOntologyListTest' -Dsurefire.failIfNoSpecifiedTests=false | tee "$RUNNER_TEMP/package-ontology.txt"
+          grep -q "Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, .* in io.uap.core.PackageOntologyIT" "$RUNNER_TEMP/package-ontology.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: eval-rules
@@ -71,9 +116,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Worker environment
         working-directory: platform/worker
@@ -96,7 +141,7 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:16
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
         env: {POSTGRES_USER: ci_admin, POSTGRES_PASSWORD: ci-test-only, POSTGRES_DB: wren_test}
         ports: ['5432:5432']
         options: >-
@@ -105,7 +150,7 @@ jobs:
       UAP_GOVERNED_QUERY_TEST_DSN: host=127.0.0.1 port=5432 dbname=wren_test user=spike_reader password=spike-reader-test-only
       UAP_MODEL_DRAFT_TEST_DSN: host=127.0.0.1 port=5432 dbname=draft_test user=draft_reader password=draft-reader-test-only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
       - name: TEST_ONLY database with a read-only role
         env: {PGPASSWORD: ci-test-only}
@@ -113,7 +158,7 @@ jobs:
           psql -h 127.0.0.1 -U ci_admin -d wren_test -v ON_ERROR_STOP=1 -f platform/worker/tests/fixtures/governed_query_setup.sql
           psql -h 127.0.0.1 -U ci_admin -d wren_test -v ON_ERROR_STOP=1 -c "CREATE DATABASE draft_test"
           psql -h 127.0.0.1 -U ci_admin -d draft_test -v ON_ERROR_STOP=1 -f platform/worker/tests/fixtures/model_draft_setup.sql
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Worker environment and the separate WrenAI environment (hashed lock)
         working-directory: platform/worker
@@ -131,7 +176,7 @@ jobs:
     timeout-minutes: 30
     services:
       postgres:
-        image: postgres:16
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
         env: {POSTGRES_USER: ci_admin, POSTGRES_PASSWORD: ci-test-only, POSTGRES_DB: postgres}
         ports: ['5432:5432']
         options: >-
@@ -141,7 +186,7 @@ jobs:
       UAP_HARNESS_POSTGRES_DSN: postgresql://worker_app@127.0.0.1:5432/uap_worker
       UAP_WORKER_DB_PASSWORD: worker-test-only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
       - name: Worker state database (UTF8, as db-bootstrap creates it)
         env: {PGPASSWORD: ci-test-only}
@@ -149,7 +194,7 @@ jobs:
           psql -h 127.0.0.1 -U ci_admin -d postgres -v ON_ERROR_STOP=1 \
             -c "CREATE ROLE worker_app LOGIN PASSWORD 'worker-test-only'" \
             -c "CREATE DATABASE uap_worker OWNER worker_app ENCODING 'UTF8' TEMPLATE template0"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Worker environment
         working-directory: platform/worker
@@ -162,9 +207,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: {node-version: '22.20.0', cache: npm, cache-dependency-path: platform/studio/package-lock.json}
       - name: Studio build and tests (central_verify step studio)
         working-directory: platform/studio
@@ -181,9 +226,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Legacy regression tests (failures become a warning, not a red check)
         run: |
@@ -196,11 +241,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: {distribution: temurin, java-version: '21', cache: maven}
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Worker environment (installed package metadata for licenses)
         working-directory: platform/worker
@@ -208,7 +253,7 @@ jobs:
       - name: CycloneDX SBOM and license inventory
         working-directory: platform
         run: python3 scripts/license-inventory.py --output "$RUNNER_TEMP/inventory" --maven-cache "$HOME/.m2/repository" --python worker/.venv/bin/python
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sbom-and-licenses
           path: |
@@ -220,7 +265,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false, fetch-depth: 0}
       - name: Base of this change
         id: base
@@ -233,25 +278,30 @@ jobs:
           python3 platform/scripts/ci/lint_changed.py "${{ steps.base.outputs.ref }}" HEAD
       - name: docs/CURRENT.md versions block matches the pinning files
         run: python3 platform/scripts/current_versions.py --check
+      - name: Workflow actions pinned by commit SHA and images by digest
+        run: python3 platform/scripts/ci/pinned_actions.py .github/workflows
 
   security:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false, fetch-depth: 0}
       - name: Leaked secrets in this change (blocking)
         run: |
           base="${{ github.event.pull_request.base.sha || github.event.before }}"
-          docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0 git --config /repo/.gitleaks.toml \
+          docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854 git --config /repo/.gitleaks.toml \
             --log-opts="$base..HEAD" --no-banner --redact /repo
+      - name: Access policy tests (blocking)
+        # The shipped OPA policy (deploy/opa/policy.rego) against deploy/opa/policy_test.rego, with the image the deployment runs.
+        run: docker run --rm -v "$PWD/platform/deploy/opa:/policies:ro" openpolicyagent/opa:1.4.2-static@sha256:3c995dc8a59f6ddfd92eb7404d2f7ff9fe71cd025d9251199957a8a6afbfd76e test -v /policies
       - name: Critical vulnerabilities in dependency files (blocking)
         run: |
-          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0 fs --scanners vuln --severity CRITICAL --exit-code 1 --quiet /src
+          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0@sha256:6fb0646988fcd2fdf7bf123f7174945ebc2c9c72d1fa1567c8d7daeeb70f8037 fs --scanners vuln --severity CRITICAL --exit-code 1 --quiet /src
       - name: High vulnerabilities (report only)
         if: always()
         run: |
-          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0 fs --scanners vuln --severity HIGH --exit-code 0 --quiet /src
+          docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0@sha256:6fb0646988fcd2fdf7bf123f7174945ebc2c9c72d1fa1567c8d7daeeb70f8037 fs --scanners vuln --severity HIGH --exit-code 0 --quiet /src
       - name: Python advisories, pip-audit (report only; no severity data)
         if: always()
         continue-on-error: true

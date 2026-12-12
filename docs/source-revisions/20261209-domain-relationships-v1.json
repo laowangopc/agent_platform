@@ -1,0 +1,296 @@
+{
+  "revisionId": "20261209-domain-relationships-v1",
+  "recordedAt": "2026-12-09T08:15:21.035602+00:00",
+  "baseCommit": "5fb052e0ea59bbe222d470f6d5aad74b212381ca",
+  "scope": "Refactor phase 4, slice 4 wrap-up: the offline generators and the 3 domains now use the semantic engine's single ModelGenerator. New platform/scripts/model_generate.py runs java -cp <semantic jar> ai.uap.semantic.EngineWorker (operation model-generate; jar from UAP_SEMANTIC_JAR or semantic/target) and fails without writing on a worker error, an OWL 2 DL profile violation or an inconsistent result. examples/generate_examples.py and banking/generate_packages.py no longer build Turtle and SHACL themselves; the hand-written part keeps only what the generator does not own (example subclass axioms; banking subClassOf core:Entity, with core:Entity now declared as owl:Class because the generator rejects undeclared classes). The 9 reference fields are declared as relationships[] with Chinese labels: manufacturing 4, human resources 4, banking 1 (bank-sme-presign ReviewFinding.draftId -> ContractDraft). Cardinality is many (many-to-one), not one as the plan text said, because in ModelGenerator one adds an inverse maxCount 1 and means one-to-one, which none of these fields are; required keeps the field value; no inverses or characteristics. User decision 2026-12-09: release new versions instead of rewriting published ones: domain assets 1.1.2 (build_domain_assets.VERSION), banking packages 1.0.2, examples 1.0.1; domains 1.1.0 and 1.1.1 are kept byte for byte. eval_rules.PACKAGES points at domains/*/1.1.2. Structural diff 1.1.1 -> 1.1.2 is only versions, ontology turtle and shapes, and the added relationships. Side effects recorded: the generator adds rdfs:label to the reference classes Party and LoanExposure; the finance example report template caught up with its generator (pre-existing drift). CI eval-rules job now reruns the 4 generators after building the jar and fails if examples, banking or domains differ from the committed files.",
+  "actuallyRun": [
+    "Rule golden regression on the real semantic engine: 17 packages, 352/352 cases passed (eval_rules.py against domains/*/1.1.2)",
+    "Regenerating examples, banking packages, business cases and domain assets on this branch leaves git status empty for examples, banking and domains",
+    "Ops script tests 341 passed (including 4 new model_generate tests with a fake subprocess); with UAP_SERVICE_TOKEN and UAP_SEMANTIC_* exported in the shell, test_platform_release::test_delivery_drill_refuses_a_deployment_without_drill_segments fails because the variables leak into deploy_tool, which is an environment issue unrelated to this change and does not occur without them",
+    "Banking extension tests 17 passed",
+    "Static check: every seed object in the 1.1.2 packages has all fields that are now required by sh:minCount, and every reference resolves"
+  ],
+  "notRun": [
+    "Layer-2 domain evaluation (eval_domains on a fresh mock stack) was not run locally: the image build could not reach the Python package mirror and the sandbox disk was too small; it runs in the delivery-build CI workflow",
+    "GitHub Actions blocked by account billing since 2026-12-08; the new generated-packages check has not run on GitHub",
+    "No real model call; no live server change"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 13214,
+      "sha256": "5fe1042ae157d00915673cb82b468a420e835600feaf34fdd2c06a61779df84e",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9884,
+      "sha256": "47198eb6a01f4748be4589f397376e0c99f17f5217f98f5ba690e4020c279974",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 23413,
+      "sha256": "a6107ae921512cd713d28f8060eab42a7a57a9ca6e6e0f8667514312ed9b29a7",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/README.md",
+      "bytes": 13530,
+      "sha256": "93f5c52c4b19c09d0dbfce88034f513b265f6178f66ed0e6a41c7e0332b46ad3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/generate_packages.py",
+      "bytes": 57005,
+      "sha256": "1fc6e6f6a2a6bff0027a3d6f2e61d94f11ab884ff7029bc5832a4f6950b20ecd",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/manifest.json",
+      "bytes": 2414,
+      "sha256": "c8b1bafa734446ac6cafe862d8dc669ecca81d6ab10b829c970e725d97492302",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-corporate-account.json",
+      "bytes": 51652,
+      "sha256": "2d10dd1b740c85f64ea74fbef5bf1f147ba4bdb7fdde69416275fd362bade072",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-credit-exposure.json",
+      "bytes": 55447,
+      "sha256": "ce9e572355047c2b537d9430c1b7b7c0275819928349f70e98029eb1d7698837",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-credit-materials.json",
+      "bytes": 52574,
+      "sha256": "3e5aca8cad212e0ba5b525f73c8c30493e7680b1d6d46bfac3775723175835ff",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-knowledge.json",
+      "bytes": 50014,
+      "sha256": "714e7c7e36985914cad44ed6a0f5bad67803bee003a28f1f4f4c5958116a3ad0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-sme-presign.json",
+      "bytes": 77953,
+      "sha256": "5cb81bc309639a75633c94eb50826f061bf5e966c21befa2bd42e5d593696fe0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/banking/packages/bank-wealth-suitability.json",
+      "bytes": 55324,
+      "sha256": "dccf2018cc11a341b56c23979ae935ac2348b8e79df9c333d460defd46587f04",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/alignment-gaps.json",
+      "bytes": 1612,
+      "sha256": "1e9d2fb090125d0b64778c074ed28c49fe6cb3a7e35eabb3c823bff88f1c22cd",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-corporate-account.json",
+      "bytes": 50233,
+      "sha256": "badf3cfbe2fc4c537d7676fa2037239c197b3b1497004b0b252e6506b11ccfcc",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-credit-exposure.json",
+      "bytes": 53500,
+      "sha256": "321aecdbafabd02f96f5f508136b0cba358743f125574785ee1f47869b454fe8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-credit-materials.json",
+      "bytes": 51479,
+      "sha256": "984196d9983a11e629002b9b84f39b0c4e570845f09b3c5ea2afcaaff5cb3bd7",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-knowledge.json",
+      "bytes": 47883,
+      "sha256": "0b9310b9e300509dcd0ca34aadf322056d9c987694881312eebaac9ea20fdfbb",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-sme-presign.json",
+      "bytes": 76075,
+      "sha256": "f67d477d7ec5d8f74bcfd59b315440ddd9649fa656485b9dc2667527686e0ecc",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/applications/bank-wealth-suitability.json",
+      "bytes": 54164,
+      "sha256": "c1b1680c3560979f1fa535fcd6f36aa169f4f149a8f233c9d31768d76818bf04",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/foundation.json",
+      "bytes": 19329,
+      "sha256": "769670936b8472c8be5b9f3b5d555ba287ab5d2fbfb9655e899b92424b85cb6e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/implementation.json",
+      "bytes": 1226,
+      "sha256": "3bfa90885c78445b26d1065a0bddfb783b1bde179f6e36e899b2a946624b4504",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/ontology-bundle.json",
+      "bytes": 2394020,
+      "sha256": "91c7ff215691f15beb377da2d7fa3747039ffced1889bdbe516e853c5ced85d3",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/profile.json",
+      "bytes": 15436,
+      "sha256": "555519906cf2b84e4d8d7a8a0cb587883a1f1cacd305b92dc9d8efdd235cf3d6",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/projection-dispositions.json",
+      "bytes": 30548,
+      "sha256": "feef41f6ff2616efe4c0d8e22896c4271c251041d09b4c860bf9a4a697c4b808",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/banking/1.1.2/semantic-mappings.json",
+      "bytes": 7621,
+      "sha256": "89b2bb8d9416ca25a466dc4c4b838aa7e607ae91d5ce95c1267768c30bfdfa4f",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.2/applications/human-resources.json",
+      "bytes": 35535,
+      "sha256": "d4310e65e77061a4462ae7465c4a27d7d3119b245140926d5681f3bc22153a3c",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.2/foundation.json",
+      "bytes": 3593,
+      "sha256": "a6dc9b63f40881c87bd692f5828b8aaf25b28caf032cbf3c1e0e1a625e16b42a",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.2/implementation.json",
+      "bytes": 74,
+      "sha256": "92c2ae07b5fb760d6bd33debaf68ebf3f16e033942bfcda7bd4430c19e8c3d35",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/human-resources/1.1.2/profile.json",
+      "bytes": 767,
+      "sha256": "771ed1c5757e9599400b29f086f813fcf79e59dbb96476ee32d4548258b21926",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manifest.json",
+      "bytes": 1058,
+      "sha256": "ebea2e37ff3ab7b32f9ffa1b0a1ed3c30b0d304552179993c2b973cb842cf043",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.2/applications/manufacturing.json",
+      "bytes": 36551,
+      "sha256": "4b030ea168b79131ac0cd12266e64cb30b8c2c26d448ae1743e94a1c6adedcbf",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.2/foundation.json",
+      "bytes": 3589,
+      "sha256": "31e2758f2cfa2e1feefa016b52cffd6d1e6b7d8afa3fa7cd753c85cadc031503",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.2/implementation.json",
+      "bytes": 74,
+      "sha256": "92c2ae07b5fb760d6bd33debaf68ebf3f16e033942bfcda7bd4430c19e8c3d35",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/manufacturing/1.1.2/profile.json",
+      "bytes": 765,
+      "sha256": "f7949ca26f9ea859d984f6f6b0cc92b981e17a3f86cb5b2ec300b3815d5de7a1",
+      "operation": "add"
+    },
+    {
+      "path": "platform/domains/mock-expectations.json",
+      "bytes": 4653,
+      "sha256": "953242e95bf12afa37194b0465c5e8d770e2075f30b7045992bec2f0e5b18401",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/domains/shared/1.1.2/validate-input-completeness.json",
+      "bytes": 2117,
+      "sha256": "17cc279f130a154fccca9eee66763665433fe16a92005f90733e10d6bd78ad4e",
+      "operation": "add"
+    },
+    {
+      "path": "platform/examples/README.md",
+      "bytes": 2584,
+      "sha256": "d21da35de658beb550fe5412254902fcbcdd90eeb1ca9b9bf42bcdf2f4c047da",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/examples/finance.json",
+      "bytes": 29668,
+      "sha256": "2bbe10a398ffa735ef213dcfcbba0212f8c8981e23bfed50644a2014dd58f273",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/examples/generate_examples.py",
+      "bytes": 20951,
+      "sha256": "85a2c0430d9d2fcc078fb28f771d7fa37a0a64beaebbf746a4a278ff9bebd4a5",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/examples/human-resources.json",
+      "bytes": 31254,
+      "sha256": "236335d87d965473115c25ee8f549c730aab45ab89f920208cc2024bb3266e8f",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/examples/manifest.json",
+      "bytes": 1277,
+      "sha256": "df09c62431b96286d54254b82041f2aa3e7ff614ed3f53a165397fcb6e03a8ed",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/examples/manufacturing.json",
+      "bytes": 32171,
+      "sha256": "fcb52f8b322a3039df522120c0461dac6bd7302bf40e08556fbbd066156b257d",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/build_domain_assets.py",
+      "bytes": 28412,
+      "sha256": "fc97770a6ba4be9529e6abede93b868d1d2a81e1e3aa59b6c2d3fa8c124c410e",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/eval_rules.py",
+      "bytes": 7364,
+      "sha256": "78caedf17e2ed82f3965df67ef09a23f362fe4a40920961d81a9e1454cd72a03",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/model_generate.py",
+      "bytes": 3278,
+      "sha256": "6f8d12d36b776f24dfe83812fe86ccf5290e516fb21efdbc8f07c64dfa38ecb5",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_model_generate.py",
+      "bytes": 2937,
+      "sha256": "c6d60f9974fb4145401fe46d764123f41297444f5b508ca30f847595d6b050d2",
+      "operation": "add"
+    }
+  ]
+}

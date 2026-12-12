@@ -1,12 +1,12 @@
 {
   "id": "human-resources",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "人力业务包",
   "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
   "classification": "SYNTHETIC_EXAMPLE",
   "ontology": {
-    "turtle": "@prefix ex: <urn:uap:human-resources:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Position a owl:Class .\nex:Person a owl:Class .\nex:Skill a owl:Class .\nex:Qualification a owl:Class .\nex:Agent a owl:Class .\nex:Person rdfs:subClassOf ex:Agent .\nex:positionName a owl:DatatypeProperty .\nex:requiredSkill a owl:ObjectProperty ; rdfs:domain ex:Position ; rdfs:range ex:Skill .\nex:minimumExperience a owl:DatatypeProperty .\nex:requiredSkillLevel a owl:DatatypeProperty .\nex:personName a owl:DatatypeProperty .\nex:assignedPosition a owl:ObjectProperty ; rdfs:domain ex:Person ; rdfs:range ex:Position .\nex:possessedSkill a owl:ObjectProperty ; rdfs:domain ex:Person ; rdfs:range ex:Skill .\nex:experienceYears a owl:DatatypeProperty .\nex:employeeActive a owl:DatatypeProperty .\nex:allocationPercent a owl:DatatypeProperty .\nex:skillName a owl:DatatypeProperty .\nex:skillLevel a owl:DatatypeProperty .\nex:qualifiedPerson a owl:ObjectProperty ; rdfs:domain ex:Qualification ; rdfs:range ex:Person .\nex:qualificationName a owl:DatatypeProperty .\nex:qualificationCurrent a owl:DatatypeProperty .\n",
-    "shapes": "@prefix ex: <urn:uap:human-resources:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:PositionShape a sh:NodeShape ; sh:targetClass ex:Position ; sh:property [ sh:path ex:positionName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredSkill ; sh:nodeKind sh:IRI ; sh:class ex:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:minimumExperience ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:requiredSkillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:PersonShape a sh:NodeShape ; sh:targetClass ex:Person ; sh:property [ sh:path ex:personName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:assignedPosition ; sh:nodeKind sh:IRI ; sh:class ex:Position ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:possessedSkill ; sh:nodeKind sh:IRI ; sh:class ex:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:experienceYears ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:employeeActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:allocationPercent ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:SkillShape a sh:NodeShape ; sh:targetClass ex:Skill ; sh:property [ sh:path ex:skillName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:skillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:QualificationShape a sh:NodeShape ; sh:targetClass ex:Qualification ; sh:property [ sh:path ex:qualifiedPerson ; sh:nodeKind sh:IRI ; sh:class ex:Person ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:qualificationName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:qualificationCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+    "turtle": "@prefix ex: <urn:uap:human-resources:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Agent a owl:Class .\nex:Person rdfs:subClassOf ex:Agent .\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:human-resources:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:Position a owl:Class ; rdfs:label \"Position\" .\nuap:positionName a owl:DatatypeProperty ; rdfs:label \"positionName\" ; rdfs:domain uap:Position ; rdfs:range xsd:string .\nuap:requiredSkill a owl:ObjectProperty ; rdfs:label \"岗位要求的技能\" ; rdfs:domain uap:Position ; rdfs:range uap:Skill .\nuap:minimumExperience a owl:DatatypeProperty ; rdfs:label \"minimumExperience\" ; rdfs:domain uap:Position ; rdfs:range xsd:decimal .\nuap:requiredSkillLevel a owl:DatatypeProperty ; rdfs:label \"requiredSkillLevel\" ; rdfs:domain uap:Position ; rdfs:range xsd:integer .\nuap:Person a owl:Class ; rdfs:label \"Person\" .\nuap:personName a owl:DatatypeProperty ; rdfs:label \"personName\" ; rdfs:domain uap:Person ; rdfs:range xsd:string .\nuap:assignedPosition a owl:ObjectProperty ; rdfs:label \"任职岗位\" ; rdfs:domain uap:Person ; rdfs:range uap:Position .\nuap:possessedSkill a owl:ObjectProperty ; rdfs:label \"具备的技能\" ; rdfs:domain uap:Person ; rdfs:range uap:Skill .\nuap:experienceYears a owl:DatatypeProperty ; rdfs:label \"experienceYears\" ; rdfs:domain uap:Person ; rdfs:range xsd:decimal .\nuap:employeeActive a owl:DatatypeProperty ; rdfs:label \"employeeActive\" ; rdfs:domain uap:Person ; rdfs:range xsd:boolean .\nuap:allocationPercent a owl:DatatypeProperty ; rdfs:label \"allocationPercent\" ; rdfs:domain uap:Person ; rdfs:range xsd:decimal .\nuap:Skill a owl:Class ; rdfs:label \"Skill\" .\nuap:skillName a owl:DatatypeProperty ; rdfs:label \"skillName\" ; rdfs:domain uap:Skill ; rdfs:range xsd:string .\nuap:skillLevel a owl:DatatypeProperty ; rdfs:label \"skillLevel\" ; rdfs:domain uap:Skill ; rdfs:range xsd:integer .\nuap:Qualification a owl:Class ; rdfs:label \"Qualification\" .\nuap:qualifiedPerson a owl:ObjectProperty ; rdfs:label \"资格持有人\" ; rdfs:domain uap:Qualification ; rdfs:range uap:Person .\nuap:qualificationName a owl:DatatypeProperty ; rdfs:label \"qualificationName\" ; rdfs:domain uap:Qualification ; rdfs:range xsd:string .\nuap:qualificationCurrent a owl:DatatypeProperty ; rdfs:label \"qualificationCurrent\" ; rdfs:domain uap:Qualification ; rdfs:range xsd:boolean .\n# END UAP GENERATED\n",
+    "shapes": "\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:human-resources:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:PositionShape a sh:NodeShape ; sh:targetClass uap:Position ; sh:property [ sh:path uap:positionName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:requiredSkill ; sh:nodeKind sh:IRI ; sh:class uap:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:minimumExperience ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:requiredSkillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:PersonShape a sh:NodeShape ; sh:targetClass uap:Person ; sh:property [ sh:path uap:personName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:assignedPosition ; sh:nodeKind sh:IRI ; sh:class uap:Position ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:possessedSkill ; sh:nodeKind sh:IRI ; sh:class uap:Skill ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:experienceYears ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:employeeActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:allocationPercent ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:SkillShape a sh:NodeShape ; sh:targetClass uap:Skill ; sh:property [ sh:path uap:skillName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:skillLevel ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:QualificationShape a sh:NodeShape ; sh:targetClass uap:Qualification ; sh:property [ sh:path uap:qualifiedPerson ; sh:nodeKind sh:IRI ; sh:class uap:Person ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:qualificationName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:qualificationCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\n# END UAP GENERATED\n"
   },
   "objectTypes": [
     {
@@ -126,6 +126,40 @@
           "required": true
         }
       ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "requiredSkill",
+      "label": "岗位要求的技能",
+      "source": "Position",
+      "target": "Skill",
+      "sourceField": "requiredSkill",
+      "cardinality": "many"
+    },
+    {
+      "id": "assignedPosition",
+      "label": "任职岗位",
+      "source": "Person",
+      "target": "Position",
+      "sourceField": "assignedPosition",
+      "cardinality": "many"
+    },
+    {
+      "id": "possessedSkill",
+      "label": "具备的技能",
+      "source": "Person",
+      "target": "Skill",
+      "sourceField": "possessedSkill",
+      "cardinality": "many"
+    },
+    {
+      "id": "qualifiedPerson",
+      "label": "资格持有人",
+      "source": "Qualification",
+      "target": "Person",
+      "sourceField": "qualifiedPerson",
+      "cardinality": "many"
     }
   ],
   "seedObjects": [

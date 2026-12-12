@@ -1,12 +1,12 @@
 {
   "id": "finance",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "金融业务包",
   "description": "SYNTHETIC_EXAMPLE: independent configurable domain package, not production/bank acceptance",
   "classification": "SYNTHETIC_EXAMPLE",
   "ontology": {
-    "turtle": "@prefix ex: <urn:uap:finance:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:Enterprise a owl:Class .\nex:Loan a owl:Class .\nex:Guarantee a owl:Class .\nex:Exposure a owl:Class .\nex:BusinessEntity a owl:Class .\nex:Enterprise rdfs:subClassOf ex:BusinessEntity .\nex:enterpriseName a owl:DatatypeProperty .\nex:enterpriseActive a owl:DatatypeProperty .\nex:borrower a owl:ObjectProperty ; rdfs:domain ex:Loan ; rdfs:range ex:Enterprise .\nex:principal a owl:DatatypeProperty .\nex:loanCurrency a owl:DatatypeProperty .\nex:overdueDays a owl:DatatypeProperty .\nex:guaranteedLoan a owl:ObjectProperty ; rdfs:domain ex:Guarantee ; rdfs:range ex:Loan .\nex:guaranteedAmount a owl:DatatypeProperty .\nex:guaranteeCurrency a owl:DatatypeProperty .\nex:exposureEnterprise a owl:ObjectProperty ; rdfs:domain ex:Exposure ; rdfs:range ex:Enterprise .\nex:totalExposure a owl:DatatypeProperty .\nex:creditLimit a owl:DatatypeProperty .\n",
-    "shapes": "@prefix ex: <urn:uap:finance:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:EnterpriseShape a sh:NodeShape ; sh:targetClass ex:Enterprise ; sh:property [ sh:path ex:enterpriseName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:enterpriseActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:LoanShape a sh:NodeShape ; sh:targetClass ex:Loan ; sh:property [ sh:path ex:borrower ; sh:nodeKind sh:IRI ; sh:class ex:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:principal ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:loanCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:overdueDays ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:GuaranteeShape a sh:NodeShape ; sh:targetClass ex:Guarantee ; sh:property [ sh:path ex:guaranteedLoan ; sh:nodeKind sh:IRI ; sh:class ex:Loan ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:guaranteedAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:guaranteeCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] .\nex:ExposureShape a sh:NodeShape ; sh:targetClass ex:Exposure ; sh:property [ sh:path ex:exposureEnterprise ; sh:nodeKind sh:IRI ; sh:class ex:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:totalExposure ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path ex:creditLimit ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\n"
+    "turtle": "@prefix ex: <urn:uap:finance:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:BusinessEntity a owl:Class .\nex:Enterprise rdfs:subClassOf ex:BusinessEntity .\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:finance:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:Enterprise a owl:Class ; rdfs:label \"Enterprise\" .\nuap:enterpriseName a owl:DatatypeProperty ; rdfs:label \"enterpriseName\" ; rdfs:domain uap:Enterprise ; rdfs:range xsd:string .\nuap:enterpriseActive a owl:DatatypeProperty ; rdfs:label \"enterpriseActive\" ; rdfs:domain uap:Enterprise ; rdfs:range xsd:boolean .\nuap:Loan a owl:Class ; rdfs:label \"Loan\" .\nuap:borrower a owl:ObjectProperty ; rdfs:label \"借款企业\" ; rdfs:domain uap:Loan ; rdfs:range uap:Enterprise .\nuap:principal a owl:DatatypeProperty ; rdfs:label \"principal\" ; rdfs:domain uap:Loan ; rdfs:range xsd:decimal .\nuap:loanCurrency a owl:DatatypeProperty ; rdfs:label \"loanCurrency\" ; rdfs:domain uap:Loan ; rdfs:range xsd:string .\nuap:overdueDays a owl:DatatypeProperty ; rdfs:label \"overdueDays\" ; rdfs:domain uap:Loan ; rdfs:range xsd:integer .\nuap:Guarantee a owl:Class ; rdfs:label \"Guarantee\" .\nuap:guaranteedLoan a owl:ObjectProperty ; rdfs:label \"担保的贷款\" ; rdfs:domain uap:Guarantee ; rdfs:range uap:Loan .\nuap:guaranteedAmount a owl:DatatypeProperty ; rdfs:label \"guaranteedAmount\" ; rdfs:domain uap:Guarantee ; rdfs:range xsd:decimal .\nuap:guaranteeCurrency a owl:DatatypeProperty ; rdfs:label \"guaranteeCurrency\" ; rdfs:domain uap:Guarantee ; rdfs:range xsd:string .\nuap:Exposure a owl:Class ; rdfs:label \"Exposure\" .\nuap:exposureEnterprise a owl:ObjectProperty ; rdfs:label \"敞口所属企业\" ; rdfs:domain uap:Exposure ; rdfs:range uap:Enterprise .\nuap:totalExposure a owl:DatatypeProperty ; rdfs:label \"totalExposure\" ; rdfs:domain uap:Exposure ; rdfs:range xsd:decimal .\nuap:creditLimit a owl:DatatypeProperty ; rdfs:label \"creditLimit\" ; rdfs:domain uap:Exposure ; rdfs:range xsd:decimal .\n# END UAP GENERATED\n",
+    "shapes": "\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:finance:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:EnterpriseShape a sh:NodeShape ; sh:targetClass uap:Enterprise ; sh:property [ sh:path uap:enterpriseName ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:enterpriseActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:LoanShape a sh:NodeShape ; sh:targetClass uap:Loan ; sh:property [ sh:path uap:borrower ; sh:nodeKind sh:IRI ; sh:class uap:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:principal ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:loanCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:overdueDays ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:GuaranteeShape a sh:NodeShape ; sh:targetClass uap:Guarantee ; sh:property [ sh:path uap:guaranteedLoan ; sh:nodeKind sh:IRI ; sh:class uap:Loan ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:guaranteedAmount ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:guaranteeCurrency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 ] .\nuap:ExposureShape a sh:NodeShape ; sh:targetClass uap:Exposure ; sh:property [ sh:path uap:exposureEnterprise ; sh:nodeKind sh:IRI ; sh:class uap:Enterprise ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:totalExposure ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] ; sh:property [ sh:path uap:creditLimit ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ] .\n# END UAP GENERATED\n"
   },
   "objectTypes": [
     {
@@ -107,6 +107,32 @@
           "required": true
         }
       ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "borrower",
+      "label": "借款企业",
+      "source": "Loan",
+      "target": "Enterprise",
+      "sourceField": "borrower",
+      "cardinality": "many"
+    },
+    {
+      "id": "guaranteedLoan",
+      "label": "担保的贷款",
+      "source": "Guarantee",
+      "target": "Loan",
+      "sourceField": "guaranteedLoan",
+      "cardinality": "many"
+    },
+    {
+      "id": "exposureEnterprise",
+      "label": "敞口所属企业",
+      "source": "Exposure",
+      "target": "Enterprise",
+      "sourceField": "exposureEnterprise",
+      "cardinality": "many"
     }
   ],
   "seedObjects": [
@@ -359,7 +385,7 @@
   ],
   "report": {
     "title": "金融业务包 · 合成数据执行报告",
-    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1000px;margin:40px auto;color:#172536}h1{color:#164b6a}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd6dc}.notice{background:#fff3cf;padding:16px}.pass{color:#086443}.fail{color:#a62828}.unknown{color:#936500}</style><body><h1>{{ title }}</h1><p class=\"notice\">合成业务示例，仅用于平台验收；不代表真实业务结论、生产资格或正式审批。</p><p>{{ result.summary }}</p><p>模型调用：{{ result.modelUsed }}；执行依据摘要：{{ evidenceDigest }}</p><h2>规则与决策</h2><table><tr><th>规则</th><th>状态</th><th>原因</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason }}</td></tr>{% endfor %}</table><h2>来源对象</h2><table><tr><th>对象类型</th><th>标识</th><th>版本</th><th>证据</th></tr>{% for f in result.facts %}<tr><td>{{ f.type }}</td><td>{{ f.id }}</td><td>{{ f.revision }}</td><td>{{ f.citationId }}</td></tr>{% endfor %}</table><h2>验证边界</h2><ul>{% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}</ul></body></html>"
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1000px;margin:40px auto;color:#172536}h1{color:#164b6a}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd6dc}.notice{background:#fff3cf;padding:16px}.pass{color:#086443}.fail{color:#a62828}.unknown{color:#936500}</style><body><h1>{{ title }}</h1><p class=\"notice\">合成业务示例，仅用于平台验收；不代表真实业务结论、生产资格或正式审批。</p><p>{{ result.summary }}</p><p>模型调用：{{ result.modelUsed }}；执行依据摘要：{{ evidenceDigest }}</p><h2>规则与决策</h2><table><tr><th>规则</th><th>状态</th><th>原因</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id, true) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('', true) }}</td></tr>{% endfor %}</table><h2>来源对象</h2><table><tr><th>对象类型</th><th>标识</th><th>版本</th><th>证据</th></tr>{% for f in result.facts %}<tr><td>{{ f.type }}</td><td>{{ f.id }}</td><td>{{ f.revision | default('', true) }}</td><td>{{ f.citationId }}</td></tr>{% endfor %}</table><h2>验证边界</h2><ul>{% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}</ul></body></html>"
   },
   "tests": [
     {

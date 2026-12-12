@@ -10,12 +10,12 @@ export default function ExecutionWorkbench({who,destination}:{who:Data;destinati
  const access=platformAccess(who),sessionKey=JSON.stringify([who.tenantId,who.subject,access.roles]);
  const requested=useRef(destination),applied=useRef(destination);requested.current=destination;
  useEffect(()=>{
-  if(!host.current||!platformAccess(who).canStudio)return;
+  if(!host.current||!platformAccess(who).canStudio||platformAccess(who).strategyOnly)return;
   const mounted=mountWorkbench(host.current,{request:authorizedResponse,identity:who,sessionKey,errorMessage,initial:requested.current});
   controller.current=mounted;applied.current=requested.current;
   return()=>{controller.current=undefined;mounted.dispose();};
  },[sessionKey]);
  useEffect(()=>{if(destination&&destination!==applied.current){controller.current?.navigate(destination);applied.current=destination;}},[destination]);
- if(!access.canStudio)return <Alert type="warning" message="当前账号尚未开通执行工作台权限，请联系管理员。"/>;
+ if(!access.canStudio||access.strategyOnly)return <Alert type="warning" message="当前账号尚未开通执行工作台权限，请联系管理员。"/>;
  return <div className="execution-workbench" ref={host} data-workbench-shell="studio"/>;
 }

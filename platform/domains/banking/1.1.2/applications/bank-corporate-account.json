@@ -1,0 +1,1299 @@
+{
+  "id": "bank-corporate-account",
+  "version": "1.1.2",
+  "name": "对公开户资料核验",
+  "description": "核验材料、生成补件及复核工单，不执行真实开户。合成业务验收包，正式银行模板待提供。",
+  "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY",
+  "dataSource": {
+    "sourceMode": "mock",
+    "description": "Mock acceptance data combines public reference context with explicitly synthetic bank records; public-derived rows are not bank customer facts and formal source release requires a new package version and live bindings"
+  },
+  "ontology": {
+    "turtle": "<urn:china-banking:core:Entity> a <http://www.w3.org/2002/07/owl#Class> .\n<urn:uap:bank-corporate-account:BankingCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n<urn:uap:bank-corporate-account:EvidenceItem> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:china-banking:core:Entity> .\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:bank-corporate-account:> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:BankingCase a owl:Class ; rdfs:label \"业务事项\" .\nuap:caseTitle a owl:DatatypeProperty ; rdfs:label \"caseTitle\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:string .\nuap:caseStatus a owl:DatatypeProperty ; rdfs:label \"caseStatus\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:string .\nuap:targetCustomerId a owl:DatatypeProperty ; rdfs:label \"targetCustomerId\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:string .\nuap:selectedProductId a owl:DatatypeProperty ; rdfs:label \"selectedProductId\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:string .\nuap:evaluationDate a owl:DatatypeProperty ; rdfs:label \"evaluationDate\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:string .\nuap:requestedTermMonths a owl:DatatypeProperty ; rdfs:label \"requestedTermMonths\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:integer .\nuap:registrationProvided a owl:DatatypeProperty ; rdfs:label \"registrationProvided\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:representativeProvided a owl:DatatypeProperty ; rdfs:label \"representativeProvided\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:authorizationProvided a owl:DatatypeProperty ; rdfs:label \"authorizationProvided\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:uboProvided a owl:DatatypeProperty ; rdfs:label \"uboProvided\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:evidenceCurrent a owl:DatatypeProperty ; rdfs:label \"evidenceCurrent\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:identityConsistent a owl:DatatypeProperty ; rdfs:label \"identityConsistent\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:templateApplicable a owl:DatatypeProperty ; rdfs:label \"templateApplicable\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\nuap:opensRealAccount a owl:DatatypeProperty ; rdfs:label \"opensRealAccount\" ; rdfs:domain uap:BankingCase ; rdfs:range xsd:boolean .\n<urn:china-banking:core:Party> a owl:Class ; rdfs:label \"客户来源记录\" .\nuap:customerId a owl:DatatypeProperty ; rdfs:label \"customerId\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:string .\nuap:customerName a owl:DatatypeProperty ; rdfs:label \"customerName\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:string .\nuap:sourceVersion a owl:DatatypeProperty ; rdfs:label \"sourceVersion\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:integer .\nuap:sourceAsOf a owl:DatatypeProperty ; rdfs:label \"sourceAsOf\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:string .\nuap:customerActive a owl:DatatypeProperty ; rdfs:label \"customerActive\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:boolean .\nuap:riskTolerance a owl:DatatypeProperty ; rdfs:label \"riskTolerance\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:decimal .\nuap:professionalInvestor a owl:DatatypeProperty ; rdfs:label \"professionalInvestor\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:boolean .\nuap:assessmentValidUntil a owl:DatatypeProperty ; rdfs:label \"assessmentValidUntil\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:string .\nuap:maximumTermMonths a owl:DatatypeProperty ; rdfs:label \"maximumTermMonths\" ; rdfs:domain <urn:china-banking:core:Party> ; rdfs:range xsd:integer .\nuap:EvidenceItem a owl:Class ; rdfs:label \"材料证据\" .\nuap:kind a owl:DatatypeProperty ; rdfs:label \"kind\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:digest a owl:DatatypeProperty ; rdfs:label \"digest\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:validUntil a owl:DatatypeProperty ; rdfs:label \"validUntil\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:evidenceStatus a owl:DatatypeProperty ; rdfs:label \"evidenceStatus\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:subjectObjectId a owl:DatatypeProperty ; rdfs:label \"subjectObjectId\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:period a owl:DatatypeProperty ; rdfs:label \"period\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\nuap:assets a owl:DatatypeProperty ; rdfs:label \"assets\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:decimal .\nuap:liabilities a owl:DatatypeProperty ; rdfs:label \"liabilities\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:decimal .\nuap:equity a owl:DatatypeProperty ; rdfs:label \"equity\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:decimal .\nuap:relatedSubjectId a owl:DatatypeProperty ; rdfs:label \"relatedSubjectId\" ; rdfs:domain uap:EvidenceItem ; rdfs:range xsd:string .\n# END UAP GENERATED\n",
+    "shapes": "\n\n# BEGIN UAP GENERATED\n@prefix uap: <urn:uap:bank-corporate-account:> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nuap:BankingCaseShape a sh:NodeShape ; sh:targetClass uap:BankingCase ; sh:property [ sh:path uap:caseTitle ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:caseStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:targetCustomerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:selectedProductId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:evaluationDate ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:requestedTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path uap:registrationProvided ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:representativeProvided ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:authorizationProvided ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:uboProvided ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:evidenceCurrent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:identityConsistent ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:templateApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:opensRealAccount ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .\nuap:CustomerShape a sh:NodeShape ; sh:targetClass <urn:china-banking:core:Party> ; sh:property [ sh:path uap:customerId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:customerName ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:sourceVersion ; sh:datatype xsd:integer ; sh:maxCount 1 ] ; sh:property [ sh:path uap:sourceAsOf ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:customerActive ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:riskTolerance ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path uap:professionalInvestor ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ; sh:property [ sh:path uap:assessmentValidUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:maximumTermMonths ; sh:datatype xsd:integer ; sh:maxCount 1 ] .\nuap:EvidenceItemShape a sh:NodeShape ; sh:targetClass uap:EvidenceItem ; sh:property [ sh:path uap:kind ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:digest ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:validUntil ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:evidenceStatus ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:subjectObjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:period ; sh:datatype xsd:string ; sh:maxCount 1 ] ; sh:property [ sh:path uap:assets ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path uap:liabilities ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path uap:equity ; sh:datatype xsd:decimal ; sh:maxCount 1 ] ; sh:property [ sh:path uap:relatedSubjectId ; sh:datatype xsd:string ; sh:maxCount 1 ] .\n# END UAP GENERATED\n"
+  },
+  "ontologyReferences": [],
+  "objectTypes": [
+    {
+      "id": "BankingCase",
+      "name": "业务事项",
+      "fields": [
+        {
+          "name": "caseTitle",
+          "label": "caseTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caseStatus",
+          "label": "caseStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetCustomerId",
+          "label": "targetCustomerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectedProductId",
+          "label": "selectedProductId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evaluationDate",
+          "label": "evaluationDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "requestedTermMonths",
+          "label": "requestedTermMonths",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "registrationProvided",
+          "label": "registrationProvided",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "representativeProvided",
+          "label": "representativeProvided",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "authorizationProvided",
+          "label": "authorizationProvided",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "uboProvided",
+          "label": "uboProvided",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "evidenceCurrent",
+          "label": "evidenceCurrent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "identityConsistent",
+          "label": "identityConsistent",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "templateApplicable",
+          "label": "templateApplicable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "opensRealAccount",
+          "label": "opensRealAccount",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Customer",
+      "name": "客户来源记录",
+      "fields": [
+        {
+          "name": "customerId",
+          "label": "customerId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "customerName",
+          "label": "customerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sourceVersion",
+          "label": "sourceVersion",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sourceAsOf",
+          "label": "sourceAsOf",
+          "type": "string",
+          "required": false,
+          "propertyIri": "urn:china-banking:core:sourceAsOf"
+        },
+        {
+          "name": "customerActive",
+          "label": "customerActive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "riskTolerance",
+          "label": "riskTolerance",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "professionalInvestor",
+          "label": "professionalInvestor",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "assessmentValidUntil",
+          "label": "assessmentValidUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maximumTermMonths",
+          "label": "maximumTermMonths",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "classIri": "urn:china-banking:core:Party"
+    },
+    {
+      "id": "EvidenceItem",
+      "name": "材料证据",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "kind",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "digest",
+          "label": "digest",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validUntil",
+          "label": "validUntil",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "evidenceStatus",
+          "label": "evidenceStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subjectObjectId",
+          "label": "subjectObjectId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "period",
+          "label": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "assets",
+          "label": "assets",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "liabilities",
+          "label": "liabilities",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "equity",
+          "label": "equity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "relatedSubjectId",
+          "label": "relatedSubjectId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "seedObjects": [
+    {
+      "type": "BankingCase",
+      "id": "synthetic-case-001",
+      "values": {
+        "caseTitle": "对公开户资料核验合成事项",
+        "caseStatus": "DRAFT",
+        "targetCustomerId": "synthetic-enterprise-001",
+        "selectedProductId": "synthetic-product-001",
+        "evaluationDate": "2026-10-24",
+        "requestedTermMonths": 12,
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-change-request",
+      "values": {
+        "kind": "change-request",
+        "digest": "6a24f4861184fb7b3ce974754d8de774ce0738e4691c9926674fa2250524d019",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    },
+    {
+      "type": "EvidenceItem",
+      "id": "synthetic-work-item-proof",
+      "values": {
+        "kind": "work-item-proof",
+        "digest": "ba5af2cf11f58c1342ae36ee86c8d9a1f378da63b36834ff87b03025bdb834fb",
+        "validUntil": "2030-12-31",
+        "evidenceStatus": "SYNTHETIC_VERIFICATION_FIXTURE",
+        "subjectObjectId": "synthetic-enterprise-001"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "registration-proof",
+      "name": "主体登记材料存在",
+      "expression": "if registrationProvided = null then null else registrationProvided = true",
+      "inputs": {}
+    },
+    {
+      "id": "representative-proof",
+      "name": "法定代表人身份证明存在",
+      "expression": "if representativeProvided = null then null else representativeProvided = true",
+      "inputs": {}
+    },
+    {
+      "id": "authority-proof",
+      "name": "办理授权及签字资料存在",
+      "expression": "if authorizationProvided = null then null else authorizationProvided = true",
+      "inputs": {}
+    },
+    {
+      "id": "ubo-proof",
+      "name": "受益所有人材料完整",
+      "expression": "if uboProvided = null then null else uboProvided = true",
+      "inputs": {}
+    },
+    {
+      "id": "evidence-current",
+      "name": "材料在有效期内",
+      "expression": "if evidenceCurrent = null then null else evidenceCurrent = true",
+      "inputs": {}
+    },
+    {
+      "id": "identity-consistent",
+      "name": "名称与身份标识一致",
+      "expression": "if identityConsistent = null then null else identityConsistent = true",
+      "inputs": {}
+    },
+    {
+      "id": "template-applicable",
+      "name": "开户材料模板适用",
+      "expression": "if templateApplicable = null then null else templateApplicable = true",
+      "inputs": {}
+    },
+    {
+      "id": "no-account-open",
+      "name": "操作止于资料和工单",
+      "expression": "if opensRealAccount = null then null else opensRealAccount = false",
+      "inputs": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "business-completeness",
+      "name": "业务信息完整性与规则核验",
+      "version": "1.1.2",
+      "instructions": "按固定快照读取确定性决策，缺失项保持信息不足；不产生银行业务批准。",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "targetCustomerId",
+          "evaluationDate",
+          "documents",
+          "customers",
+          "registrationProvided",
+          "representativeProvided",
+          "authorizationProvided",
+          "uboProvided",
+          "evidenceCurrent",
+          "identityConsistent",
+          "templateApplicable",
+          "opensRealAccount"
+        ],
+        "properties": {
+          "targetCustomerId": {},
+          "evaluationDate": {},
+          "documents": {},
+          "customers": {},
+          "registrationProvided": {},
+          "representativeProvided": {},
+          "authorizationProvided": {},
+          "uboProvided": {},
+          "evidenceCurrent": {},
+          "identityConsistent": {},
+          "templateApplicable": {},
+          "opensRealAccount": {}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "toolIds": [
+        "decision.results"
+      ],
+      "dependencies": [
+        "validate-input-completeness"
+      ],
+      "skillSpec": {
+        "schemaVersion": "1.0",
+        "entryStepId": "fields",
+        "steps": [
+          {
+            "id": "read",
+            "type": "tool",
+            "toolId": "decision.results",
+            "inputs": {},
+            "next": "result"
+          },
+          {
+            "id": "fields",
+            "type": "bind",
+            "values": {
+              "targetCustomerId": {
+                "$path": "input.targetCustomerId"
+              },
+              "evaluationDate": {
+                "$path": "input.evaluationDate"
+              },
+              "documents": {
+                "$path": "input.documents"
+              },
+              "customers": {
+                "$path": "input.customers"
+              },
+              "registrationProvided": {
+                "$path": "input.registrationProvided"
+              },
+              "representativeProvided": {
+                "$path": "input.representativeProvided"
+              },
+              "authorizationProvided": {
+                "$path": "input.authorizationProvided"
+              },
+              "uboProvided": {
+                "$path": "input.uboProvided"
+              },
+              "evidenceCurrent": {
+                "$path": "input.evidenceCurrent"
+              },
+              "identityConsistent": {
+                "$path": "input.identityConsistent"
+              },
+              "templateApplicable": {
+                "$path": "input.templateApplicable"
+              },
+              "opensRealAccount": {
+                "$path": "input.opensRealAccount"
+              }
+            },
+            "next": "completeness"
+          },
+          {
+            "id": "completeness",
+            "type": "skill",
+            "skillId": "validate-input-completeness",
+            "inputs": {
+              "record": {
+                "$path": "steps.fields"
+              }
+            },
+            "next": "read"
+          },
+          {
+            "id": "result",
+            "type": "bind",
+            "values": {
+              "completeness": {
+                "$path": "steps.completeness"
+              },
+              "decisions": {
+                "$path": "steps.read.decisions"
+              },
+              "snapshotId": {
+                "$path": "steps.read.snapshotId"
+              },
+              "sourceMode": {
+                "$path": "steps.read.sourceMode"
+              }
+            },
+            "next": "done"
+          },
+          {
+            "id": "done",
+            "type": "return",
+            "value": {
+              "$path": "steps.result"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "bank-corporate-account-agent",
+      "name": "对公开户资料核验",
+      "instructions": "核验材料、生成补件及复核工单，不执行真实开户。使用已发布模板、固定快照和授权数据；缺材料为未知。禁止把候选、公网说明或模型建议当银行正式规则。禁止签署、用印、开户、交易和放款。",
+      "skillIds": [
+        "trace-source-evidence",
+        "assess-configured-rules",
+        "prepare-remediation",
+        "read-material-source",
+        "read-customer-network",
+        "read-account-activity",
+        "read-credit-security",
+        "read-kyc-timeline",
+        "validate-input-completeness",
+        "business-completeness"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-customer-record",
+      "name": "受控客户资料变更",
+      "toolId": "bank.customer.update",
+      "effect": "write",
+      "requiresApproval": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "expectedSourceVersion",
+          "changes",
+          "changeRequestId",
+          "templateDigest",
+          "approvalDigest"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "expectedSourceVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object"
+          },
+          "changeRequestId": {
+            "type": "string"
+          },
+          "templateDigest": {
+            "type": "string"
+          },
+          "approvalDigest": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "workflows": [],
+  "pages": [
+    {
+      "id": "cases",
+      "name": "业务事项",
+      "kind": "list",
+      "objectType": "BankingCase"
+    },
+    {
+      "id": "customers",
+      "name": "客户记录",
+      "kind": "list",
+      "objectType": "Customer"
+    },
+    {
+      "id": "evidence",
+      "name": "资料证据",
+      "kind": "list",
+      "objectType": "EvidenceItem"
+    },
+    {
+      "id": "report",
+      "name": "结论与依据",
+      "kind": "report",
+      "objectType": "BankingCase"
+    }
+  ],
+  "report": {
+    "title": "对公开户资料核验 · 来源与结论",
+    "template": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>{{ title }}</title><style>body{font:15px sans-serif;max-width:1100px;margin:32px auto;color:#18324c}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d8;padding:8px}.notice{padding:16px;background:#fff1c2}.unknown{color:#886000}.fail{color:#a02020}.pass{color:#176845}</style><body><h1>{{ title }}</h1><p class=\"notice\">来源模式：{{ context.sourceMode | default('unknown') }}。本包为银行业务合成验收模板，不代表任何银行正式制度或真实客户结论；缺少已批准正式模板时不得正式执行。</p><p>{{ result.summary }}</p><p>包：{{ context.packageId }} / {{ context.version }}；快照：{{ context.snapshotId }}；证据摘要：{{ evidenceDigest }}</p><h2>确定性结果</h2><table><tr><th>检查</th><th>状态</th><th>说明</th></tr>{% for d in result.decisions %}<tr><td>{{ d.name | default(d.id) }}</td><td class=\"{{ d.status }}\">{{ d.status }}</td><td>{{ d.reason | default('') }}</td></tr>{% endfor %}</table><h2>来源与证据</h2><ul>{% for f in result.facts %}<li>{{ f.id }} · {{ f.type }} · {{ f.citationId | default('') }}</li>{% endfor %}</ul><h2>边界及缺项</h2><ul>{% for l in result.limitations %}<li>{{ l }}</li>{% endfor %}</ul><p>报告完成不代表开户、授信批准、交易、合同生效、签署、用印或放款。</p></body></html>"
+  },
+  "inputBindings": [
+    {
+      "name": "targetCustomerId",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.targetCustomerId"
+    },
+    {
+      "name": "evaluationDate",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.evaluationDate"
+    },
+    {
+      "name": "documents",
+      "expression": "objects[type = \"EvidenceItem\" and values.subjectObjectId = targetCustomerId]"
+    },
+    {
+      "name": "customers",
+      "expression": "objects[type = \"Customer\" and values.customerId = targetCustomerId]"
+    },
+    {
+      "name": "registrationProvided",
+      "expression": "if count(documents[values.kind = \"registration-proof\"]) = 0 then null else true"
+    },
+    {
+      "name": "representativeProvided",
+      "expression": "if count(documents[values.kind = \"identity-proof\"]) = 0 then null else true"
+    },
+    {
+      "name": "authorizationProvided",
+      "expression": "if count(documents[values.kind = \"authority-proof\"]) = 0 then null else true"
+    },
+    {
+      "name": "uboProvided",
+      "expression": "if count(documents[values.kind = \"ownership-proof\"]) = 0 then null else true"
+    },
+    {
+      "name": "evidenceCurrent",
+      "expression": "if count(documents) = 0 or evaluationDate = null or evaluationDate = \"\" or date(evaluationDate) = null then null else if some document in documents satisfies document.values.validUntil = null or document.values.validUntil = \"\" or date(document.values.validUntil) = null then null else every document in documents satisfies date(document.values.validUntil) >= date(evaluationDate)"
+    },
+    {
+      "name": "identityConsistent",
+      "expression": "if count(customers) != 1 or count(documents) = 0 then null else every document in documents satisfies document.values.subjectObjectId = customers[1].values.customerId"
+    },
+    {
+      "name": "templateApplicable",
+      "expression": "if count(objects[type = \"BankingCase\"]) != 1 then null else objects[type = \"BankingCase\"][1].values.templateApplicable"
+    },
+    {
+      "name": "opensRealAccount",
+      "expression": "false"
+    }
+  ],
+  "tests": [
+    {
+      "id": "complete-rule-vector",
+      "description": "所有样例规则满足的独立基准向量",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "registration-proof-violation",
+      "description": "主体登记材料存在：violation",
+      "inputs": {
+        "registrationProvided": false,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "fail",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "registration-proof-missing-evidence",
+      "description": "主体登记材料存在：missing-evidence",
+      "inputs": {
+        "registrationProvided": null,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "unknown",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "representative-proof-violation",
+      "description": "法定代表人身份证明存在：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": false,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "fail",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "representative-proof-missing-evidence",
+      "description": "法定代表人身份证明存在：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": null,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "unknown",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "authority-proof-violation",
+      "description": "办理授权及签字资料存在：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": false,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "fail",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "authority-proof-missing-evidence",
+      "description": "办理授权及签字资料存在：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": null,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "unknown",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "ubo-proof-violation",
+      "description": "受益所有人材料完整：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": false,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "fail",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "ubo-proof-missing-evidence",
+      "description": "受益所有人材料完整：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": null,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "unknown",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "evidence-current-violation",
+      "description": "材料在有效期内：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": false,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "fail",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "evidence-current-missing-evidence",
+      "description": "材料在有效期内：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": null,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "unknown",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "identity-consistent-violation",
+      "description": "名称与身份标识一致：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": false,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "fail",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "identity-consistent-missing-evidence",
+      "description": "名称与身份标识一致：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": null,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "unknown",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "template-applicable-violation",
+      "description": "开户材料模板适用：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": false,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "fail",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "template-applicable-missing-evidence",
+      "description": "开户材料模板适用：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": null,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "unknown",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-account-open-violation",
+      "description": "操作止于资料和工单：violation",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": true
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "fail"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "no-account-open-missing-evidence",
+      "description": "操作止于资料和工单：missing-evidence",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": null
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-1",
+      "description": "主体登记材料存在违规同时材料在有效期内信息不足",
+      "inputs": {
+        "registrationProvided": false,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": null,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "fail",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "unknown",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-2",
+      "description": "法定代表人身份证明存在违规同时名称与身份标识一致信息不足",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": false,
+        "authorizationProvided": true,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": null,
+        "templateApplicable": true,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "fail",
+        "authority-proof": "pass",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "unknown",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-3",
+      "description": "办理授权及签字资料存在违规同时开户材料模板适用信息不足",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": false,
+        "uboProvided": true,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": null,
+        "opensRealAccount": false
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "fail",
+        "ubo-proof": "pass",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "unknown",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    },
+    {
+      "id": "compound-defect-4",
+      "description": "受益所有人材料完整违规同时操作止于资料和工单信息不足",
+      "inputs": {
+        "registrationProvided": true,
+        "representativeProvided": true,
+        "authorizationProvided": true,
+        "uboProvided": false,
+        "evidenceCurrent": true,
+        "identityConsistent": true,
+        "templateApplicable": true,
+        "opensRealAccount": null
+      },
+      "expectedDecisions": {
+        "registration-proof": "pass",
+        "representative-proof": "pass",
+        "authority-proof": "pass",
+        "ubo-proof": "fail",
+        "evidence-current": "pass",
+        "identity-consistent": "pass",
+        "template-applicable": "pass",
+        "no-account-open": "unknown"
+      },
+      "classification": "SYNTHETIC_BANKING_ACCEPTANCE_NOT_BANK_POLICY"
+    }
+  ],
+  "businessApp": {
+    "name": "对公开户资料核验",
+    "description": "核验材料、生成补件及复核工单，不执行真实开户；使用已装配的服务域、语义映射与 SOP",
+    "agentId": "bank-corporate-account-agent",
+    "mode": "deterministic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "samplePrompts": [
+      "分析当前事项，说明来源、缺失材料和适用边界。"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "customers-sync",
+      "connectionId": "bank-customers-mock",
+      "objectType": "Customer",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "customerId": "id",
+        "customerName": "name",
+        "sourceVersion": "sourceVersion",
+        "sourceAsOf": "asOf",
+        "customerActive": "active",
+        "riskTolerance": "riskTolerance",
+        "professionalInvestor": "professionalInvestor",
+        "assessmentValidUntil": "assessmentValidUntil",
+        "maximumTermMonths": "maximumTermMonths"
+      },
+      "connectionRevision": 1
+    },
+    {
+      "id": "documents-sync",
+      "connectionId": "bank-documents-mock",
+      "objectType": "EvidenceItem",
+      "idField": "id",
+      "mode": "replace",
+      "fields": {
+        "kind": "kind",
+        "digest": "digest",
+        "validUntil": "validUntil",
+        "evidenceStatus": "status",
+        "subjectObjectId": "customerId",
+        "period": "period",
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "relatedSubjectId": "relatedSubjectId"
+      },
+      "connectionRevision": 1
+    }
+  ],
+  "dependencies": [],
+  "capabilityBindings": [],
+  "exampleRun": {
+    "agentId": "bank-corporate-account-agent",
+    "mode": "deterministic",
+    "prompt": "核验合成业务事项，生成带来源和缺口说明的报告。",
+    "inputs": {
+      "registrationProvided": true,
+      "representativeProvided": true,
+      "authorizationProvided": true,
+      "uboProvided": true,
+      "evidenceCurrent": true,
+      "identityConsistent": true,
+      "templateApplicable": true,
+      "opensRealAccount": false
+    }
+  },
+  "protocolVersion": "2.0",
+  "packageKind": "application",
+  "domainProfileReferences": [],
+  "semanticMappingReferences": [],
+  "executionTests": [
+    {
+      "id": "seed-snapshot-preserves-unknown",
+      "agentId": "bank-corporate-account-agent",
+      "mode": "deterministic",
+      "inputs": {},
+      "prompt": "核验固定合成快照，明确缺失信息，不把参考模板当正式批准。",
+      "expectedDecisions": {
+        "registration-proof": "unknown",
+        "representative-proof": "unknown",
+        "authority-proof": "unknown",
+        "ubo-proof": "unknown",
+        "evidence-current": "pass",
+        "identity-consistent": "unknown",
+        "template-applicable": "pass",
+        "no-account-open": "pass"
+      },
+      "classification": "SYNTHETIC_SEED_SNAPSHOT_NOT_FULL_BUSINESS_ACCEPTANCE",
+      "assertions": [
+        {
+          "path": "result.skills.8.output.snapshotId",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.sourceMode",
+          "operator": "equals",
+          "expected": "mock"
+        },
+        {
+          "path": "evidence.skillExecution.8.planDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "evidence.toolExecution.0.sourceProvenance.sourceDigest",
+          "operator": "not_empty"
+        },
+        {
+          "path": "result.skills.8.output.decisions.0.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.1.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.2.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.3.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.4.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.8.output.decisions.5.status",
+          "operator": "equals",
+          "expected": "unknown"
+        },
+        {
+          "path": "result.skills.8.output.decisions.6.status",
+          "operator": "equals",
+          "expected": "pass"
+        },
+        {
+          "path": "result.skills.8.output.decisions.7.status",
+          "operator": "equals",
+          "expected": "pass"
+        }
+      ]
+    }
+  ]
+}
