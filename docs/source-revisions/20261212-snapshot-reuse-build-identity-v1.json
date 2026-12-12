@@ -1,0 +1,82 @@
+{
+  "revisionId": "20261212-snapshot-reuse-build-identity-v1",
+  "recordedAt": "2026-12-12T05:47:49.759178+00:00",
+  "baseCommit": "b4bb8510ec5a16584580ae87a3fe9de79fc53dc7",
+  "scope": "业务任务提交的快照复用从“只复用本次 Core 启动后建的快照”改为按构建标识复用：Core 重启、同版本的多个 Core 实例之间也能复用。用户 2026-12-12 选定（快照复用跨重启和多实例）。",
+  "changes_summary": [
+    "语义引擎新增 BuildIdentity：build 为以 java -jar 运行时引擎 jar 的 SHA-256，否则为 null（未知）；snapshotStore 为引擎数据目录首次启动时生成的随机标识（snapshot-store.id），更换数据卷后变化。/health 返回 build、snapshotStore；/snapshot 存储并返回 engineBuild，返回 snapshotStore（engineBuild 进入引擎侧快照完整性摘要，不影响已有快照）",
+    "Core 新增 SnapshotReuseIdentity：coreBuild 为 Core jar 及 LOADER_PATH 中扩展 jar（按文件名排序）的 SHA-256 汇总，不是单个 jar 运行时为 null；引擎标识从 /health 读取，缓存 60 秒；任一标识未知时 current() 为 null",
+    "PlatformService.finalizeSnapshot 在快照数据中记录 reuseIdentity {coreBuild, engineBuild, snapshotStore}（不进入内容摘要，retrySnapshot 的完整性核对不变）",
+    "PlatformService.reusableSnapshot：在同租户、包、版本、摘要、READY 的最近 20 条中，记录的标识与当前一致即复用（matchedBy=build，不看创建时间）；当前或记录的标识未知时退回原规则，只复用本次 Core 启动后建的快照（matchedBy=process）；当前已知且与记录不同则一律不复用，即使是本进程建的。业务入口提交前先读取一次标识，避免在包记录锁内首次访问引擎 /health。其余条件不变（purpose=BUSINESS，按当前复核重新判定控制门禁）",
+    "审计 SNAPSHOT_REUSED 增加 matchedBy（build 或 process）；SnapshotReuseTest 原有断言“审计只记摘要”相应改为“只记摘要和匹配方式”",
+    "文档：CURRENT 性能基线一行、交付手册 §11 第 1 条的复用条件"
+  ],
+  "verification": {
+    "semanticTests": "BuildIdentityTest 3/3（jar 得到摘要，目录、多项 classpath、缺失文件为 null；存储标识跨重启不变、换目录变化、内容被改则拒绝；/health 与 /snapshot 带上标识，重启后不变）。语义引擎全量 105 通过",
+    "coreTests": "SnapshotReuseTest 13/13（原 7 项保留，另加：同构建跨重启和实例复用；Core 构建、引擎构建、引擎存储任一不同都不复用；已知不同的标识即使在本进程内也不复用；标识未知时只复用本进程建的；没有记录标识的旧快照按进程规则；新快照记录引擎报告的标识且不进入内容摘要）。SnapshotReuseIdentityTest 3/3（扩展 jar 增加或变化会改变 coreBuild；非 jar 运行为未知；/health 读取、60 秒缓存、格式校验、不可达为未知）。变异检查：去掉标识比较 2 项失败，记录缺失时仍按构建判定 1 项失败。Core 全量 383、core-banking 54 通过",
+    "endToEnd": "沙箱用实际构建的 jar（java -jar）运行语义引擎、Worker、两个 Core 进程（共用 H2 文件库，AUTO_SERVER），TEST_ONLY 令牌，finance 示例包（确定性应用，不调用模型）：1）Core A 提交，复用已有快照（matchedBy=build），引擎无新投影；2）重启 Core A 后提交，复用同一快照（build），无新投影；3）第二个实例 Core B 提交，复用同一快照（build），无新投影；4）重启语义引擎（同一 jar 和数据目录）后经 Core B 提交，复用同一快照（build）；此步引擎多出的一次投影来自 Core 的 outbox 投影任务（system:outbox，显式快照），与任务提交无关；5）给 Core B 增加一个扩展 jar（模拟不同构建）后提交：outbox 投影把对象标为已投影，内容摘要已变，新建快照；6）Core A（原构建）提交：存在与之摘要相同、但由 Core B 新构建投影的快照，Core A 不复用，自己新建一份。6 次任务都 COMPLETED"
+  },
+  "observations": [
+    "outbox 投影任务更新对象的投影状态后，业务快照的内容摘要会变，下一次提交会新建一份快照；这是改动前就有的行为，本次未改"
+  ],
+  "notCovered": [
+    "没有用 Docker 镜像起完整 Compose 栈复测，也没有重跑 100 用户容量测试；复用条件变宽只会减少新建快照，不会增加提交耗时",
+    "多个 Core 实例使用 PostgreSQL 的情形未实测（本次用 H2 文件库共享）"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 12768,
+      "sha256": "12cbf55b72f1d451ecec3e9eafed9c8f010727f5518edc12f0404593369615f2",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 76304,
+      "sha256": "a5c5c6e1476b91cbe2fcae37497364813208e54757ed6149dfceb6fc95c6515b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "bytes": 50658,
+      "sha256": "cd8187420fedc13c75aabe871e269ce09f6e431c85de97793df56b127dd9f271",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/SnapshotReuseIdentity.java",
+      "bytes": 4083,
+      "sha256": "3de2469c5a1d54aaf01869068e5a1babb7a0d4552ab51154488c4ca3f3065369",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/SnapshotReuseIdentityTest.java",
+      "bytes": 3524,
+      "sha256": "b8bd2f4f41bca548d9367cc17e599d178b3a385e8d140f6faaed5043a28d4b18",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/SnapshotReuseTest.java",
+      "bytes": 12729,
+      "sha256": "955cab093e17cdf5aecef371da92d82ab81c884302cfe64e2b55486657b1876f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/BuildIdentity.java",
+      "bytes": 2355,
+      "sha256": "35008061b60f63b34688c9cee2efb2188cc053781ecf9838f136cdf5ebfe9bdd",
+      "operation": "added"
+    },
+    {
+      "path": "platform/semantic/src/main/java/ai/uap/semantic/SemanticServer.java",
+      "bytes": 15675,
+      "sha256": "3504431b109517972009407311796b24c7ac6e3cf438a6d6da6ba0fde3556b99",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/semantic/src/test/java/ai/uap/semantic/BuildIdentityTest.java",
+      "bytes": 3189,
+      "sha256": "9e795b1b3bc4f3d5e8bcf2c0be67d92b0cf3f0367d046d1119c20b4b68a7bb0b",
+      "operation": "added"
+    }
+  ]
+}
