@@ -17,6 +17,13 @@
   `UAP_BIND_IP` only (ports 8183-8186). `UAP_OTLP_FORWARD=otlp` + `UAP_OTLP_FORWARD_ENDPOINT` also forwards to the
   customer's own OTLP endpoint (needs `--egress`). It is a site overlay: an upgrade can add or drop it. Its data is
   diagnostic and not in platform backups.
+* `--production --observability` also selects `compose.production-observability.yaml`: Grafana and Jaeger under
+  `https://<Studio host>/observability/` behind oauth2-proxy (MIT; Keycloak sign-in with the confidential client
+  `uap-observability`, which the one-shot `observability-client` container creates or updates on every start) and a
+  per-request Core check (`/api/observability/access`, platform ADMIN only). Grafana uses auth proxy with the platform
+  user id Core returns, Viewer role, and trusts only `UAP_GATEWAY_IP`, reached through the backend-only alias
+  `grafana-gateway`; other containers get addresses from `UAP_BACKEND_DYNAMIC_RANGE`. Secrets:
+  `UAP_OBSERVABILITY_COOKIE_SECRET`, `UAP_OBSERVABILITY_CLIENT_SECRET`. The loopback ports stay as break-glass entry.
 * Not in any span: prompts, model output, tool arguments, credentials, headers, URL query strings. Two filters:
   the Worker's `SafeSpanExporter` allow-list and the Collector's redaction processor.
 
@@ -248,7 +255,7 @@ HTTP connection revisions may declare `requestFields`, a distinct list of simple
 
 ## HTTPS production topology and explicit egress
 
-The base remains a local HTTP evaluation configuration. Add `deploy/compose.production.yaml` for an HTTPS reverse proxy with independent Studio and identity hostnames and Keycloak `start` production mode. The overlay removes the base Studio, Keycloak, Temporal UI and MinIO console host ports. Only the gateway publishes HTTPS, bound to loopback by default; set `UAP_HTTPS_BIND_IP` to the approved interface explicitly. No public Keycloak `/admin` route is exposed. Provision/administer identity users through a separately protected operator channel. The internal gateway-to-Keycloak connection uses HTTP behind the TLS terminator; proxy headers are overwritten by nginx and Keycloak trusts only the configured gateway address. Set the backend subnet and gateway IP to a nonconflicting subnet/address, and reserve the gateway IP rather than Docker's first usable address.
+The base remains a local HTTP evaluation configuration. Add `deploy/compose.production.yaml` for an HTTPS reverse proxy with independent Studio and identity hostnames and Keycloak `start` production mode. The overlay removes the base Studio, Keycloak, Temporal UI and MinIO console host ports. Only the gateway publishes HTTPS, bound to loopback by default; set `UAP_HTTPS_BIND_IP` to the approved interface explicitly. No public Keycloak `/admin` route is exposed. Provision/administer identity users through a separately protected operator channel. The internal gateway-to-Keycloak connection uses HTTP behind the TLS terminator; proxy headers are overwritten by nginx and Keycloak trusts only the configured gateway address. Set the backend subnet and gateway IP to a nonconflicting subnet/address, and reserve the gateway IP rather than Docker's first usable address. Both nginx gateways (the production gateway and the one inside the Studio image) reach backends through upstreams that Docker's embedded DNS (`127.0.0.11`) re-resolves every 10 seconds, so recreating or scaling Core, Studio or Keycloak needs no gateway restart, and the gateway starts even while a backend is down (those requests return 502 until it is ready).
 
 ```bash
 python3 scripts/generate-env.py --output /secure/uap-production.env --project uap-live --environment-id banking-live --data-mode live --production --studio-hostname studio.example.internal --identity-hostname identity.example.internal

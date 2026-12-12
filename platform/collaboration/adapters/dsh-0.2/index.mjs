@@ -122,3 +122,42 @@ export async function probe({root,lock,profile}){
  catch(error){return {...check,ok:false,problems:[...check.problems,...(error.problems||[{code:'MOUNT_FAILED',detail:String(error.message||error).slice(0,500)}])]};}
  finally{try{await runtime?.dispose();}catch{}fs.rmSync(directory,{recursive:true,force:true});}
 }
+
+// Team API shared with adapters/dsh-0.2.3: team-runtime.mjs calls only these, never upstream Team methods.
+// 0.2.2 still provides membership, listMembers and the Team limits itself, so this form only forwards.
+
+/** Model-facing tool names the Lead prompt may mention. */
+export const TEAM_TOOLS={spawn:'spawn_teammate',message:'team_send_message',tasks:'team_task_create/team_task_update'};
+
+/** Module configuration for the team profile. limits: {maxTeammates, maxActive, maxTasks, maxMessageBytes}. */
+export function teamConfigs({maxTeammates,maxActive=maxTeammates,maxTasks,maxMessageBytes}){
+ return {
+  'subagent':{maxDepth:1,maxActiveSubagents:maxActive},
+  'subagent-spawn-in-process':{providerName:'spawn'},
+  'subagent-fork-in-process':{providerName:'fork'},
+  'experimental-agent-team':{maxMembers:maxTeammates,maxTasks,maxMessageBytes},
+  'experimental-tool-agent-team':{freshProvider:'spawn',forkProvider:'fork',interrupt:true}
+ };
+}
+
+/** Label recorded in run evidence. */
+export const teamRuntimeLabel=lock=>'@deepseek-ai/dsh-experimental-agent-team@'+lock.harness.packages['@deepseek-ai/dsh-experimental-agent-team-profile'];
+
+/** Team guarantees for one Lead, using the 0.2.2 membership API. Same shape as dsh-0.2.3 team(). */
+export function team(ctx,root,_limits,hooks={}){
+ const membership=agent=>{try{return ctx.agentTeams.membership(agent);}catch{return undefined;}};
+ const disposers=[
+  ctx.on('subagent/start',info=>hooks.onMemberStarted?.({id:info.id,parentId:info.parentId,provider:info.provider})),
+  ctx.on('subagent/end',info=>hooks.onMemberEnded?.({id:info.id,status:info.status}))
+ ];
+ return {
+  inTeam:agent=>membership(agent)?.id===root.id,
+  isTeammate:agent=>{const m=membership(agent);return m?.role==='teammate'&&m.id===root.id;},
+  identity:()=>{const m=ctx.agentTeams.membership(root);return {teamId:m.id,role:m.role,name:m.name};},
+  async members(){return ctx.agentTeams.listMembers(root);},
+  tasks:()=>ctx.agentTeams.listTasks(root),
+  waitForTree:()=>ctx.subagents.waitForChildren(root),
+  limits:()=>({enforcedBy:'upstream',denials:[],violations:[]}),
+  dispose(){for(const dispose of disposers.splice(0))dispose?.();}
+ };
+}

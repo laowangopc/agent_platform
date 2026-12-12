@@ -1,0 +1,99 @@
+{
+  "revisionId": "20261212-dsh-0.2.3-subagent-v1",
+  "recordedAt": "2026-12-12T01:22:45.944417+00:00",
+  "baseCommit": "3e5b103c2849a045bf9938e2cddf4e2d40de877d",
+  "scope": "DeepSeek Harness 从 0.2.2-alpha.3 升到 0.2.3-alpha.4，消除 DSH 运行时 undici 8.11.2 的 4 个高危漏洞；0.2.3 删除了 Team 成员接口，团队运行时移植到 subagent 接口，新增适配器 dsh-0.2.3。用户 2026-12-12 决定（Port to sub-agent API）。没有部署、没有切换线上，真实模型调用 0 次。",
+  "changes_summary": [
+    "编排锁：harness 包改为 0.2.3-alpha.4（dsh-sdk-minimal、dsh-agent-team、dsh-tool-agent-team、dsh-llm-pi-ai、subagent spawn/fork），新增固定 dsh-tool-subagent、dsh-tool-subagent-control；adapter 指向 dsh-0.2.3；package.json 与 package-lock.json 由 tools/orchestration_lock.py set 重新生成，没有 npm overrides",
+    "新增 adapters/dsh-0.2.3：基础模块 tool-executor-native → tool-registry-native、session → session-store，加挂 session-data-persisted（Agent 循环注册工厂前需要 sessionData），SERVICES 增加 sessionData、sessions、sessionQuery；team profile 挂 subagent、tool-subagent（只给 spawn 提供方开放模型工具 subagent）、tool-subagent-control、agent-team（defaultEnabled:true）、tool-agent-team",
+    "新增 team()/teamConfigs()/TEAM_TOOLS/teamRuntimeLabel：成员关系按 ctx.subagents.rootOf 判定；成员上限（3，失败的也算）和消息大小（64 KB）在 tools/pre-execute 钩子中执行前拒绝（TEAM_MEMBER_LIMIT、TEAM_MESSAGE_TOO_LARGE），未经放行的成员启动记为违规；名单来自 listDescendants，按 subagent/end 的 stopReason 标记失败；等待收尾改用 waitForTreeWork",
+    "adapters/dsh-0.2 增加同形接口，用 0.2.2 的 membership/listMembers/waitForChildren 实现，回退时团队运行时不用改",
+    "team-runtime.mjs 不再直接调用上游 Team 方法，只用适配器的 team API；提示词中的工具名来自 TEAM_TOOLS；违规时运行降为 PARTIAL；结果附 teamLimits",
+    "新增 tests/team-runtime.contract.test.mjs（3 项），加入 tools/orchestration_contract.sh 和 Dockerfile.dsh 构建",
+    "文档：CURRENT 版本表（current_versions.py --write）与依赖漏洞行、交付手册 §7.1.1、编排升级方案 §2.1 目录与新增 §8.5"
+  ],
+  "verification": {
+    "orchestrationContract": "tools/orchestration_contract.sh：ORCHESTRATION_CONTRACT_PASSED（适配器契约 5 通过 1 跳过〔未提供旧状态库〕，团队运行时 3 通过，Worker 原生 Harness 测试 7 通过）；Super-agent 提交号不变",
+    "teamRuntimeTest": "本机 127.0.0.1 TEST_ONLY 脚本化模型按角色应答，runTeam 实际走完上游 subagent 树、任务板、工具管线与持久化：Lead 写、队员写被拒；Lead 自我复核被拒；第 4 个成员与 70 KB 消息执行前被拒；名单为 lead+analyst/extra/reviewer；复核回执的 reviewerSessionId 为复核人会话；任务板 completed；状态 SUCCEEDED。一个队员模型调用失败时 PARTIAL 且该成员 failed。另一个根会话不属于本团队。变异检查：去掉 isTeammate 的 Lead 排除、成员上限、消息上限、失败标记、按根判定，各自导致测试失败",
+    "rollback": "改动前编排锁安装 0.2.2-alpha.3：dsh-0.2 的 capability（15 模块）、team（20 模块）都能挂载，成员关系测试通过；端到端团队测试按 0.2.3 工具名编写，未在 0.2.2 上运行",
+    "image": "uap/dsh-host 用 Node 24.11.1 构建，构建内契约测试与团队测试通过；容器启动输出 UAP_SUPERAGENT_HOST_READY（无 Core 时另有预期的 PLATFORM_SOURCE_UNAVAILABLE），容器内 dsh-0.2.3 两个 profile 自检通过（16、23 个模块，含 launch-environment）",
+    "rehearsal": "tools/rehearse_orchestration_deploy.py：REHEARSAL_PASSED",
+    "trivy": "aquasec/trivy:0.63.0（与 CI 同一 digest）扫描运行时 package-lock.json，HIGH/CRITICAL：改动前 4（undici 8.11.2：CVE-2026-109383、CVE-2026-109829、CVE-2026-109869、CVE-2026-87018），改动后 0",
+    "other": "collaboration trace-context 2/2；运维脚本测试 349 passed；orchestration_lock.py check OK"
+  },
+  "notCovered": "线上切换；用真实模型跑一次团队任务（上线前按方案 §5 在测试环境对照）。tools/build_orchestration_overlay.py 的旧线上发行覆盖清单仍只列 dsh-0.2，未改。",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 12508,
+      "sha256": "d12cdb1d9ac16d607c6e889116aeaf04efe6b6ea1bd2cdb264caa658aa1de5d5",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/平台更新计划与编排组件升级方案-20261112.md",
+      "bytes": 33850,
+      "sha256": "947fdefd1be03c6cde2d018795fbec0f7bee4925d9918c603aea680c886e5132",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 75783,
+      "sha256": "357387a74f30cfbe6cdfb6cf11722c783cb82cdec7a5e129522ef5989af3bb63",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/adapters/dsh-0.2.3/index.mjs",
+      "bytes": 13138,
+      "sha256": "c48fdf70e2f1d00b30f162773542d089baeb6e8497943b8f1d284f06dcd32817",
+      "operation": "added"
+    },
+    {
+      "path": "platform/collaboration/adapters/dsh-0.2/index.mjs",
+      "bytes": 9836,
+      "sha256": "20e7b5ec4a52aa65bf584fcd6c396b4d63ea7786882eda8e7a7ee1c69fbed777",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/dsh-runtime/package-lock.json",
+      "bytes": 251192,
+      "sha256": "325c0dd2c18ddf9cf14d23ae1b0d8ed8e5a244767c5a9c4c0411cb8c46b84981",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/dsh-runtime/package.json",
+      "bytes": 715,
+      "sha256": "582a0d3a82ed0daf9971025dab891fc470074fdf2f6265c0b60fea22f8e7ed33",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/orchestration.lock.json",
+      "bytes": 1095,
+      "sha256": "c7aebbe4f46d4a9026d805e107773a8fb283a571d9f04d5120496a245dc096f4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/team-runtime.mjs",
+      "bytes": 24893,
+      "sha256": "e5482cfca89efb4172ce08df23edd9d80594030d3015c79249d2165ed024bac4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/collaboration/tests/team-runtime.contract.test.mjs",
+      "bytes": 10202,
+      "sha256": "99e8f721324db4e65a113b9ec9cf135aac6eb6f49107bfc106577f0f5f2eb0aa",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.dsh",
+      "bytes": 2299,
+      "sha256": "980d39e386bafb13b4c55193d57ae8bf625592fd0f40c6b8b24708c586709e5a",
+      "operation": "modified"
+    },
+    {
+      "path": "tools/orchestration_contract.sh",
+      "bytes": 2305,
+      "sha256": "74fd973969011bf34ddc62ca84ea3cab1a2e65c003f3f33a5f301d7d378bef9f",
+      "operation": "modified"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "revisionId": "20261212-gateway-dynamic-upstreams-v1",
+  "recordedAt": "2026-12-12T11:01:55.692809+00:00",
+  "baseCommit": "451565a8ad326a979c19340f584b510429e69fa8",
+  "scope": "网关动态解析后端地址：Studio 镜像内的 nginx 与生产网关（含可观测性 include）改用开源 nginx 1.28 的 upstream resolve，经 Docker 内置 DNS 每 10 秒重新解析",
+  "changes_summary": [
+    "deploy/nginx.conf：resolver 127.0.0.11 valid=10s ipv6=off；upstream uap-core（server core:8088 resolve）；/api/ 改为 proxy_pass http://uap-core",
+    "deploy/nginx.production.conf.template：同样的 resolver；upstream uap-core、uap-studio、uap-keycloak，三处 proxy_pass 改用它们",
+    "deploy/nginx.observability-internal.conf：upstream uap-grafana、uap-jaeger、uap-oauth2-proxy（只在开启可观测性时被引入）；鉴权子请求改为 http://uap-core/api/observability/access，并显式设 Host core:8088（该子请求不透传请求头，保持 Core 看到的 Host 不变）",
+    "deploy/nginx.observability-locations.conf：两处 oauth2-proxy 改为 uap-oauth2-proxy",
+    "scripts/tests/test_delivery_parity.py：新增按网关检查——每个 proxy_pass 都指向带 resolve 的 upstream、配置里有 resolver、两个网关各自的后端集合；原有两条写死旧地址的断言改为新写法，含义不变",
+    "交付手册 §11 第 1 条：删去 #26 写的“要重启网关”，改为自动重新解析；deploy/README.md 网关段落补一句"
+  ],
+  "verification": {
+    "scriptTests": "worker/.venv/bin/python -m pytest -q scripts/tests：350 passed；变异检查：把一处 proxy_pass 改回 oauth2-proxy:4180 字面地址，新测试失败",
+    "nginxSyntax": "nginx:1.28.0-alpine 中 nginx -t：Studio 配置；生产模板关/开可观测性两种（经实际 tls-entrypoint.sh 渲染，只读根文件系统与 compose 相同的 tmpfs，自签名证书）；三种都在后端一个都不存在的网络里通过。对照：旧写法 proxy_pass http://core:8088 在同样网络里 nginx -t 失败（host not found in upstream \"core\"）",
+    "studioGatewayEndToEnd": "沙箱 dockerd，uap-cap-mock 栈（PostgreSQL），重建 uap/studio 镜像，TEST_ONLY BUSINESS_USER 经网关向制造应用（确定性，不调用模型）提交任务，第 1～4 步全程未重启网关（启动时间前后一致）：1）基线 1/1；2）up --force-recreate core 后 3/3；3）--scale core=2 后 10/10，两个副本都接到请求（各自 /actuator/prometheus 计数：core-1 8 次，含第 2 步的 3 次，core-2 5 次）；4）缩回 1 个副本，约 10 秒后 4/4；5）停掉 Core 后重启网关：网关正常运行，静态页 200、/api 502；启动 Core 后 2/2。网关错误日志只有第 5 步预期的两行（core could not be resolved、no live upstreams）",
+    "productionGatewayFunctional": "用 nginx:1.28.0-alpine 按 tls-entrypoint.sh 起一个生产网关（不开可观测性），接入栈的 backend 网络，按容器 IP 访问：/api 401（未登录，已到达 Core）、Studio 200、身份服务 /realms/uap 200；随后 force-recreate core 和 studio，网关不重启，三项结果不变，无错误日志"
+  },
+  "observations": [
+    "#26 补测中发现的原有问题：proxy_pass 直接写服务名时只在启动时解析一次——Core 重建后返回 502、扩容后只发往旧副本；另外后端名字解析不到时 nginx 根本起不来（本次用 nginx -t 对照确认）",
+    "重试规则未改：proxy_next_upstream 保持默认，非幂等的 POST 不会被转到另一副本重试",
+    "沙箱里 docker run -p 发布端口没有生效，生产网关功能检查改为直接访问容器 IP；与本改动无关"
+  ],
+  "notCovered": [
+    "没有用 --production --observability 完整栈实测 Grafana/Jaeger/oauth2-proxy 三个 upstream 的转发（只做了 nginx -t 与静态测试）",
+    "没有在客户的非 Docker 网络环境验证：resolver 写死为 Docker 内置 DNS 127.0.0.11，交付形态只支持 Docker Compose"
+  ],
+  "changes": [
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 76733,
+      "sha256": "fd69a30979e7332c330e0fcfb25f07f631a162dde452d59054e1710770186664",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 45892,
+      "sha256": "2552f3aac7f01f184176cd63220222c8e44b7e40b206a2ad7ec5cea883c347ae",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/nginx.conf",
+      "bytes": 1285,
+      "sha256": "00f81e0e19f9658e6be2b8d9877a662c23a8168eb890ce4175b33c872f5a0580",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/nginx.observability-internal.conf",
+      "bytes": 2199,
+      "sha256": "b19841a2a61e72a8023a488e85e90d183e5e692fe8a3fbf34f4f6b42cf6fa06b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/nginx.observability-locations.conf",
+      "bytes": 1450,
+      "sha256": "80506aa94ca51165babeb96dd95ca4c3463e017edd59a0262f51616bd65dd3c4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/nginx.production.conf.template",
+      "bytes": 2846,
+      "sha256": "e6c35b1007458eb0f932eae5d112a030c87f97079e5809a81cf6dfe2e42f627c",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 41653,
+      "sha256": "59bac31e2def5dc72fe8affffc6dce7de45bade9a4ae5ff1c39a6daa48a32934",
+      "operation": "modified"
+    }
+  ]
+}

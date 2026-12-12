@@ -94,7 +94,38 @@ def capacity_fixture():
               'onlineSessions':[{'subject':str(n),'authorized':True,'startedAtMs':10,'endedAtMs':1000} for n in range(20)]}
     records = [{'sequence':n,'runId':'run-'+str(n),'subject':str(n),'status':'COMPLETED','passed':True,'latencyMs':50,
                 'startedAtMs':n//5*100,'endedAtMs':n//5*100+50} for n in range(100)]
+    samples = [{'endpoint':endpoint,'status':200,'latencyMs':40+n} for endpoint in gate.SYNC_API_ENDPOINTS for n in range(20)]
+    report['measurements'] = {'syncApi':{'p95LimitMs':3000,'samples':samples}}
     return report, records, images
+
+
+def test_capacity_requires_synchronous_api_p95_within_three_seconds_recomputed_from_samples():
+    # 2026-12-11: platform SLO, synchronous APIs p95 <= 3 s excluding model generation, per endpoint.
+    report, records, images = capacity_fixture()
+    assert gate.capacity(report,records,images) is True
+    del report['measurements']['syncApi']
+    assert gate.capacity(report,records,images) is False
+    report, records, images = capacity_fixture()
+    report['measurements']['syncApi']['p95LimitMs'] = 5000  # the limit cannot be raised in the evidence
+    assert gate.capacity(report,records,images) is False
+    report, records, images = capacity_fixture()
+    samples = report['measurements']['syncApi']['samples']
+    for row in samples:
+        if row['endpoint'] == 'POST /api/business/apps/{id}/tasks':
+            row['latencyMs'] = 3500  # the stated summary is ignored; the raw samples decide
+    report['measurements']['syncApi']['endpoints'] = {'POST /api/business/apps/{id}/tasks':{'p95Ms':10}}
+    assert gate.capacity(report,records,images) is False
+    report, records, images = capacity_fixture()
+    sync = report['measurements']['syncApi']
+    sync['samples'] = [s for s in sync['samples'] if s['endpoint'] != 'GET /api/business/tasks/{id}']
+    assert gate.capacity(report,records,images) is False  # every endpoint must be measured
+    report, records, images = capacity_fixture()
+    report['measurements']['syncApi']['samples'][0]['status'] = 503  # no failures allowed at maxFailureRate 0
+    assert gate.capacity(report,records,images) is False
+    report['profile']['maxFailureRate'] = .05
+    assert gate.capacity(report,records,images) is True
+    report['measurements']['syncApi']['samples'][1]['latencyMs'] = float('nan')
+    assert gate.capacity(report,records,images) is False
 
 
 def test_capacity_requires_actual_distinct_users_and_overlapping_intervals():
@@ -257,3 +288,30 @@ def test_suite_archive_refuses_overwriting_previous_evidence(tmp_path):
     with pytest.raises(FileExistsError):
         archive_json_input(target, b'{"replacement": true}')
     assert target.read_bytes() == b'{"preserved": true}'
+
+
+def test_capacity_check_times_every_synchronous_call_without_payloads():
+    # 2026-12-11: samples carry only endpoint template, status and latency; failed calls are counted, not hidden.
+    check = module('capacity_check','capacity-check.py')
+    recorder = check.SyncRecorder()
+
+    class Fake:
+        def __init__(self, failing=False):
+            self.failing = failing
+
+        def call(self, method, path, body=None):
+            if self.failing:
+                raise RuntimeError('Core HTTP 503; credentials and business payload omitted')
+            return {'secret-business-value': 'x'}
+    for _ in range(25):
+        recorder.call(Fake(),'GET /api/me','GET','/api/me')
+    with pytest.raises(RuntimeError):
+        recorder.call(Fake(True),'GET /api/me','GET','/api/me')
+    summary = recorder.summary(3000)
+    me = summary['endpoints']['GET /api/me']
+    assert me['count'] == 26 and me['failures'] == 1 and me['p95Ms'] is not None
+    assert summary['endpoints']['GET /api/business/tasks/{id}']['count'] == 0
+    assert {s['status'] for s in summary['samples']} == {200, 503}
+    assert 'secret-business-value' not in json.dumps(summary)
+    assert set(summary['samples'][0]) == {'endpoint','status','latencyMs','atMs'}
+    assert tuple(check.SYNC_ENDPOINTS) == gate.SYNC_API_ENDPOINTS

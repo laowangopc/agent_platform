@@ -7,8 +7,10 @@ const knownRoles=new Set<string>(platformRoles);
 export function platformAccess(identity:unknown){
  const value=identity&&typeof identity==='object'?identity as {roles?:unknown}:undefined;
  const roles:PlatformRole[]=Array.isArray(value?.roles)?value.roles.filter((role:unknown):role is PlatformRole=>typeof role==='string'&&knownRoles.has(role)):[];
- const canMaintain=roles.some(role=>role==='ADMIN'||role==='BUILDER');
- return {roles,hasPlatformRole:roles.length>0,canMaintain,canStudio:canMaintain||roles.includes('REVIEWER')};
+ const canMaintain=roles.some(role=>role==='ADMIN'||role==='BUILDER'),canReview=roles.includes('REVIEWER');
+ // OPERATOR (业务人员) may enter the construction workbench only for the strategy registry, where it activates and rolls back.
+ const strategyOnly=!canMaintain&&!canReview&&roles.includes('OPERATOR');
+ return {roles,hasPlatformRole:roles.length>0,canMaintain,canStudio:canMaintain||canReview||strategyOnly,strategyOnly};
 }
 
 export function workspaceDestination(identity:unknown,requested:unknown='business'):'unprovisioned'|'studio'|'business'{
