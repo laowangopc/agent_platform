@@ -30,7 +30,7 @@ if args.add_missing:
         if "=" not in line or line.lstrip().startswith("#") or line.split("=", 1)[0].strip() in existing:
             continue
         key, value = line.split("=", 1)
-        value = value.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32)).replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii"))
+        value = value.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32)).replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii")).replace("GENERATE_32_CHARACTER_SECRET", secrets.token_hex(16))
         added.append(key.strip() + "=" + value)
     if added:
         with target.open("a", encoding="utf-8", newline="\n") as stream:
@@ -66,6 +66,7 @@ if args.production:
 while "GENERATE_A_UNIQUE_SECRET" in content:
     content = content.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32), 1)
 content = content.replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii"))
+content = content.replace("GENERATE_32_CHARACTER_SECRET", secrets.token_hex(16))
 fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
 with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
     stream.write(content)

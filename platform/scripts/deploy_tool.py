@@ -26,15 +26,15 @@ LATER_VOLUMES = {'dsh-data'}
 LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDigest', 'agentTurnCount', 'agentTurnDigest',
                          'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
                          'workbenchTenantSchemas')
-SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY', 'UAP_GRAFANA_ADMIN_PASSWORD']
-COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.query.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.recovery.yaml']
+SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY', 'UAP_GRAFANA_ADMIN_PASSWORD', 'UAP_OBSERVABILITY_COOKIE_SECRET', 'UAP_OBSERVABILITY_CLIENT_SECRET']
+COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.query.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml', 'deploy/compose.recovery.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
 # The --observability overlay's configuration (ADR 0007), shipped with every bundle.
 OBSERVABILITY_FILES = ('collector.yaml', 'forward-none.yaml', 'forward-otlp.yaml', 'jaeger.yaml', 'prometheus.yml', 'alerts.yml',
                        'alertmanager-entrypoint.sh', 'grafana/provisioning/datasources/uap.yaml', 'grafana/provisioning/dashboards/uap.yaml',
                        'grafana/dashboards/uap-overview.json', 'grafana/dashboards/uap-runs-models.json', 'grafana/dashboards/uap-tools.json')
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
-CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'capacity-identities.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
 
@@ -123,6 +123,9 @@ def env_file(path):
     for key, value in values.items():
         if key in os.environ and os.environ[key] != value:
             fail('Unset the conflicting shell environment override for ' + key + '; validated file values must match Compose interpolation')
+    # oauth2-proxy accepts a 16/24/32-byte cookie secret; generate-env.py writes 32 hexadecimal characters.
+    if not re.fullmatch(r'[0-9a-f]{32}', values['UAP_OBSERVABILITY_COOKIE_SECRET']):
+        fail('UAP_OBSERVABILITY_COOKIE_SECRET must be 32 hexadecimal characters (generate-env.py --add-missing)')
     for key in ('UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY'):
         try:
             if len(base64.b64decode(values[key], validate=True)) != 32:
@@ -190,6 +193,12 @@ def validate_deployment(values, files, root):
     gateway = ipaddress.ip_address(values.get('UAP_GATEWAY_IP', '172.30.240.2'))
     if subnet.version != 4 or gateway not in subnet or gateway in (subnet.network_address, subnet.network_address + 1, subnet.broadcast_address):
         fail('Gateway must be a usable IPv4 address inside the backend subnet')
+    try:
+        dynamic = ipaddress.ip_network(values.get('UAP_BACKEND_DYNAMIC_RANGE', '172.30.240.128/25'))
+    except ValueError:
+        fail('UAP_BACKEND_DYNAMIC_RANGE must be an IPv4 network such as 172.30.240.128/25')
+    if dynamic.version != 4 or not dynamic.subnet_of(subnet) or gateway in dynamic:
+        fail('UAP_BACKEND_DYNAMIC_RANGE must lie inside the backend subnet and must not contain the gateway address')
     ipaddress.ip_address(values.get('UAP_HTTPS_BIND_IP', '127.0.0.1'))
     for key in TLS_KEYS:
         path = Path(values.get(key, '')).expanduser()
@@ -210,7 +219,7 @@ class Docker:
         if not re.search(r'(?:^|[-_])' + self.values.get('UAP_DATA_MODE', 'INVALID') + r'(?:$|[-_])', self.project):
             fail('Compose project must contain its mock/live mode as a complete segment; separate projects, volumes, identity and secrets are mandatory')
         self.root = Path(args.deployment_root).resolve(strict=True) if getattr(args, 'deployment_root', None) else ROOT
-        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.query.yaml'] if getattr(args, 'governed_query', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.observability.yaml'] if getattr(args, 'observability', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.query.yaml'] if getattr(args, 'governed_query', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.observability.yaml'] if getattr(args, 'observability', False) else []) + (['deploy/compose.production-observability.yaml'] if getattr(args, 'observability', False) and getattr(args, 'production', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
         validate_deployment(self.values, self.compose_files, self.root)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
@@ -729,7 +738,7 @@ def upgrade_check(docker, args):
 
 # Site overlays describe the customer's environment (network, storage), not the release: a release exported without them
 # can upgrade a deployment that uses them. --pdf, --governed-query and --production select different images and must match.
-SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml'}
+SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml'}
 
 BANKING_OVERLAY = 'deploy/compose.banking.yaml'
 

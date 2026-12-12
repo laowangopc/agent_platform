@@ -44,6 +44,7 @@ class StrategyRegistryTest {
     @BeforeEach void fixtures() {
         for (String table : List.of("strategy_activations", "strategy_versions", "agent_runs", "data_snapshots", "deployment_history", "package_deployments", "domain_packages", "access_policies", "audit_events"))
             p.db.update("DELETE FROM " + table);
+        p.db.update("DELETE FROM platform_users WHERE tenant_id IN (?,?)", TENANT, "other-tenant");
         reset(remote);
         when(remote.worker(eq("/strategies/validate"), anyMap())).thenAnswer(inv -> {
             Map<String,Object> body = inv.getArgument(1);
@@ -142,6 +143,21 @@ class StrategyRegistryTest {
         var audit = p.db.queryForList("SELECT action_name FROM audit_events WHERE tenant_id=? ORDER BY created_at", TENANT).stream().map(r -> p.text(r, "action_name")).toList();
         assertTrue(audit.containsAll(List.of("STRATEGY_REGISTERED", "STRATEGY_REVIEW", "STRATEGY_APPROVED", "STRATEGY_ACTIVATED", "STRATEGY_ROLLED_BACK")), audit.toString());
         assertEquals("CONFLICT", assertThrows(ApiException.class, () -> strategies.transition(builder, STRATEGY, "1.0.0", "retire", Map.of("expectedRevision", 3, "note", "x"))).code);
+    }
+
+    @Test void detailNamesThePeopleFromTheSameTenantDirectoryOnly() {
+        String now = PlatformService.now();
+        // Directory rows carry the same roles as the fixtures, because a directory row is the source of a subject's roles.
+        for (var row : List.of(List.of(TENANT, builder, "TEST_ONLY 作者"), List.of(TENANT, reviewer, "TEST_ONLY 复核人"), List.of("other-tenant", operator, "TEST_ONLY 其他租户"))) {
+            var who = (Identity) row.get(1);
+            p.db.update("INSERT INTO platform_users(tenant_id,subject_id,username,display_name,email,roles,enabled,source,revision,created_at,updated_at) VALUES (?,?,?,?,'',?,TRUE,'ADMIN_MANAGED',1,?,?)", row.get(0), who.subject(), who.subject(), row.get(2), json.write(new ArrayList<>(who.roles())), now, now);
+        }
+        register("1.0.0", Map.of());
+        approve("1.0.0");
+        var detail = strategies.activate(operator, STRATEGY, Map.of("version", "1.0.0", "reason", "baseline"));
+        @SuppressWarnings("unchecked") var people = (Map<String,String>) detail.get("people");
+        assertEquals(Map.of(builder.subject(), "TEST_ONLY 作者", reviewer.subject(), "TEST_ONLY 复核人"), people, "the operator is only in another tenant's directory and stays unnamed");
+        assertEquals(builder.subject(), Json.list(detail.get("versions")).getFirst().get("owner"), "record fields keep the subject");
     }
 
     @Test void rollbackToAnUnapprovedVersionIsRefused() {

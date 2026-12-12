@@ -77,4 +77,7 @@ networks:
     ipam:
       config:
         - subnet: ${UAP_BACKEND_SUBNET:-172.30.240.0/24}
+          # Dynamic addresses come only from this range; the gateway's fixed address lies outside it, so a container
+          # started earlier cannot take it.
+          ip_range: ${UAP_BACKEND_DYNAMIC_RANGE:-172.30.240.128/25}
   ingress: {}

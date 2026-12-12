@@ -7,8 +7,8 @@ const loaded={exports:{}};
 vm.runInNewContext('(function(module,exports){'+ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+'\n})')(loaded,loaded.exports);
 const {studioGroups,businessGroups,packageEditorSections,sectionForRoute,visibleWorkspaceGroups,studioRouteAllowed,businessTaskDetailStart}=loaded.exports;
 const flatten=groups=>Array.from(groups.flatMap(g=>g.routes));
-test('all 24 original construction routes remain reachable in one unambiguous task group',()=>{
- const original=['overview','packages','workbench','semantic','connections','knowledge','objects','application','runs','governance','ontologies','changes','assets','harness','system','design-assets','collaboration','analytics','metrics','schedules','assemblies','domain-profiles','semantic-mappings','execution'];
+test('all 24 original construction routes plus the strategy registry remain reachable in one unambiguous task group',()=>{
+ const original=['strategies','overview','packages','workbench','semantic','connections','knowledge','objects','application','runs','governance','ontologies','changes','assets','harness','system','design-assets','collaboration','analytics','metrics','schedules','assemblies','domain-profiles','semantic-mappings','execution'];
  const routes=flatten(studioGroups);assert.equal(new Set(routes).size,original.length);assert.deepEqual(routes.toSorted(),original.toSorted());
  assert.deepEqual(Array.from(studioGroups,g=>g.id),['start','capabilities','data','build','deliver','govern']);
  assert.ok(studioGroups.every(group=>group.routes.length<=7));
@@ -19,12 +19,22 @@ test('all business routes follow start, follow-up, review and delivery; no capab
  assert.deepEqual(Array.from(businessGroups[1].routes),['tasks','changes','reconciliation']);
  assert.deepEqual(Array.from(businessGroups[2].routes),['approvals','evidence','reports']);
 });
-test('reviewer role retains exactly its existing six construction routes and search cannot disclose other routes',()=>{
- const entries=flatten(studioGroups).filter(id=>studioRouteAllowed(id,false)).map(id=>({id,label:id}));
- assert.deepEqual(entries.map(e=>e.id).toSorted(),['ontologies','assets','execution','system','domain-profiles','semantic-mappings'].toSorted());
+test('reviewer role retains its six construction routes plus the strategy registry review page and search cannot disclose other routes',()=>{
+ const entries=flatten(studioGroups).filter(id=>studioRouteAllowed(id,{canMaintain:false,roles:['REVIEWER']})).map(id=>({id,label:id}));
+ assert.deepEqual(entries.map(e=>e.id).toSorted(),['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies'].toSorted());
  assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries,'packages')),[]);
- const visible=visibleWorkspaceGroups(studioGroups,entries);assert.equal(visible.reduce((n,g)=>n+g.entries.length,0),6);
+ const visible=visibleWorkspaceGroups(studioGroups,entries);assert.equal(visible.reduce((n,g)=>n+g.entries.length,0),7);
  assert.ok(visible.every(group=>group.entries.length>0));
+});
+test('an OPERATOR-only account sees only the strategy registry and search cannot disclose other routes',()=>{
+ const allowed=role=>flatten(studioGroups).filter(id=>studioRouteAllowed(id,{canMaintain:false,roles:role}));
+ assert.deepEqual(allowed(['OPERATOR']),['strategies']);
+ const entries=allowed(['OPERATOR']).map(id=>({id,label:id}));
+ assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries,'packages')),[]);
+ assert.deepEqual(Array.from(visibleWorkspaceGroups(studioGroups,entries),g=>g.id),['build']);
+ assert.deepEqual(allowed(['OPERATOR','REVIEWER']).toSorted(),allowed(['REVIEWER']).toSorted(),'the union adds nothing beyond the reviewer routes');
+ assert.deepEqual(allowed(['BUSINESS_USER','READER']),[]);
+ assert.equal(flatten(studioGroups).every(id=>studioRouteAllowed(id,{canMaintain:true,roles:['OPERATOR']})),true);
 });
 test('search finds an entry by purpose, name or stable route key without changing group order',()=>{
  const entries=[{id:'assets',label:'智能体与技能',description:'维护指引和权限'},{id:'execution',label:'智能体执行',description:'调试运行'},{id:'packages',label:'领域应用包'}];

@@ -1,0 +1,132 @@
+# --production together with --observability (deploy_tool adds this file automatically when both are selected):
+# Grafana and Jaeger behind https://<Studio host>/observability/, signed in with Keycloak, platform ADMIN only.
+#   gateway :8443 /observability/, /oauth2/ -> oauth2-proxy (MIT; Keycloak login with the confidential client
+#   uap-observability, session cookie, passes the access token)
+#   oauth2-proxy -> gateway :8081 (backend network only) -> auth_request to Core /api/observability/access (ADMIN of the
+#   platform user directory) -> Grafana (auth proxy, user = platform user id, Viewer) or Jaeger (base path).
+# The loopback ports of compose.observability.yaml stay as the break-glass entry (Grafana admin password).
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  labels:
+    io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
+    io.uap.data-mode: ${UAP_DATA_MODE:?required}
+    io.uap.observability: "true"
+
+services:
+  # Creates or updates the Keycloak client uap-observability on every start (new and existing deployments alike).
+  observability-client:
+    <<: *hardened
+    image: quay.io/keycloak/keycloak:26.3.4
+    restart: 'no'
+    entrypoint: [/bin/sh, /uap/secret-env.sh, KC_ADMIN_PASSWORD=UAP_KEYCLOAK_ADMIN_PASSWORD,
+                 CLIENT_SECRET=UAP_OBSERVABILITY_CLIENT_SECRET, --, /bin/bash, /uap/observability-client.sh]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${UAP_KEYCLOAK_ADMIN:-uap-admin}
+      UAP_PUBLIC_STUDIO_URL: ${UAP_PUBLIC_STUDIO_URL:?required}
+      HOME: /tmp
+    tmpfs: [/tmp:size=16m]
+    volumes:
+      - ./secret-env.sh:/uap/secret-env.sh:ro
+      - ./keycloak/observability-client.sh:/uap/observability-client.sh:ro
+    secrets: [UAP_KEYCLOAK_ADMIN_PASSWORD, UAP_OBSERVABILITY_CLIENT_SECRET]
+    mem_limit: 512m
+    networks: [backend]
+    depends_on:
+      keycloak: {condition: service_healthy}
+
+  oauth2-proxy:
+    <<: *hardened
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.12.0
+    user: '65532:65532'
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_PROVIDER: keycloak-oidc
+      OAUTH2_PROXY_PROVIDER_DISPLAY_NAME: UAP
+      # oauth2-proxy needs a confidential client; observability-client registers it with the Studio client's claims
+      # (tenant, roles, uap-core audience) and only ${UAP_PUBLIC_STUDIO_URL}/oauth2/callback as redirect URI.
+      OAUTH2_PROXY_CLIENT_ID: uap-observability
+      OAUTH2_PROXY_CLIENT_SECRET_FILE: /run/secrets/UAP_OBSERVABILITY_CLIENT_SECRET
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${UAP_PUBLIC_IDENTITY_URL:?required}/realms/uap
+      # Browser-facing login on the public identity host; token and key calls stay on the backend network.
+      OAUTH2_PROXY_SKIP_OIDC_DISCOVERY: "true"
+      OAUTH2_PROXY_LOGIN_URL: ${UAP_PUBLIC_IDENTITY_URL:?required}/realms/uap/protocol/openid-connect/auth
+      OAUTH2_PROXY_REDEEM_URL: http://keycloak:8080/realms/uap/protocol/openid-connect/token
+      OAUTH2_PROXY_OIDC_JWKS_URL: http://keycloak:8080/realms/uap/protocol/openid-connect/certs
+      OAUTH2_PROXY_REDIRECT_URL: ${UAP_PUBLIC_STUDIO_URL:?required}/oauth2/callback
+      OAUTH2_PROXY_SCOPE: openid
+      OAUTH2_PROXY_USER_ID_CLAIM: sub
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL: "true"
+      OAUTH2_PROXY_UPSTREAMS: http://gateway:8081/observability/
+      OAUTH2_PROXY_PASS_ACCESS_TOKEN: "true"
+      OAUTH2_PROXY_PASS_USER_HEADERS: "false"
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_COOKIE_NAME: __Host-uap-observability
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_SAMESITE: lax
+      OAUTH2_PROXY_COOKIE_SECRET_FILE: /run/secrets/UAP_OBSERVABILITY_COOKIE_SECRET
+      # Access tokens live 5 minutes; refresh before they expire so Core keeps accepting the passed token.
+      OAUTH2_PROXY_COOKIE_REFRESH: 4m
+      OAUTH2_PROXY_COOKIE_EXPIRE: 8h
+      OAUTH2_PROXY_SILENCE_PING_LOGGING: "true"
+    secrets: [UAP_OBSERVABILITY_COOKIE_SECRET, UAP_OBSERVABILITY_CLIENT_SECRET]
+    mem_limit: 128m
+    pids_limit: 64
+    networks: [backend]
+    depends_on:
+      keycloak: {condition: service_healthy}
+      observability-client: {condition: service_completed_successfully}
+
+  gateway:
+    environment:
+      UAP_OBSERVABILITY_GATEWAY: "on"
+    volumes:
+      - type: bind
+        source: ./nginx.observability-locations.conf
+        target: /etc/uap/observability/locations.conf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./nginx.observability-internal.conf
+        target: /etc/uap/observability/internal.conf
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      oauth2-proxy: {condition: service_started}
+      grafana: {condition: service_started}
+      jaeger: {condition: service_started}
+
+  grafana:
+    environment:
+      GF_SERVER_ROOT_URL: ${UAP_PUBLIC_STUDIO_URL:?required}/observability/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_AUTH_PROXY_ENABLED: "true"
+      GF_AUTH_PROXY_HEADER_NAME: X-WEBAUTH-USER
+      GF_AUTH_PROXY_HEADER_PROPERTY: username
+      GF_AUTH_PROXY_AUTO_SIGN_UP: "true"
+      GF_AUTH_PROXY_ENABLE_LOGIN_TOKEN: "false"
+      # Only the gateway may assert a user: Grafana checks the connection's source address (not forwarded headers), and
+      # the gateway reaches Grafana through the backend-only alias below, i.e. always from this fixed address.
+      GF_AUTH_PROXY_WHITELIST: ${UAP_GATEWAY_IP:-172.30.240.2}
+      GF_USERS_AUTO_ASSIGN_ORG_ROLE: Viewer
+      UAP_GRAFANA_JAEGER_URL: http://jaeger:16686/observability/jaeger
+    # Grafana is also on the ingress network (loopback break-glass port); "grafana" could resolve there and the request
+    # would then come from the gateway's dynamic ingress address. This alias exists on the backend network only.
+    networks:
+      backend:
+        aliases: [grafana-gateway]
+      ingress: {}
+
+  jaeger:
+    command: [--config=/etc/uap/jaeger.yaml, --set=extensions.jaeger_query.base_path=/observability/jaeger]
+
+secrets:
+  UAP_OBSERVABILITY_COOKIE_SECRET:
+    file: ${UAP_SECRETS_DIR:?required}/UAP_OBSERVABILITY_COOKIE_SECRET
+  UAP_OBSERVABILITY_CLIENT_SECRET:
+    file: ${UAP_SECRETS_DIR:?required}/UAP_OBSERVABILITY_CLIENT_SECRET
