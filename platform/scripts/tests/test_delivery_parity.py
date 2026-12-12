@@ -3,6 +3,7 @@
 Each test pins a defect that only showed up when the stack was actually built and started (2026-11-13/14), so the
 package cannot silently drift from the running system again. These are file checks, not a live qualification.
 """
+import re
 import importlib.machinery
 import importlib.util
 import json
@@ -283,11 +284,13 @@ def test_credentials_reach_containers_only_as_secret_files():
             assert key not in SECRET_NAMES and not any('${' + secret in str(value) for secret in SECRET_NAMES), (name, key)
         assert set(service.get('secrets', [])) <= set(compose['secrets']), name
     observability = yaml.safe_load((DEPLOY / 'compose.observability.yaml').read_text(encoding='utf-8'))
-    declared = {**compose['secrets'], **observability['secrets']}
+    gateway_login = yaml.safe_load((DEPLOY / 'compose.production-observability.yaml').read_text(encoding='utf-8'))
+    declared = {**compose['secrets'], **observability['secrets'], **gateway_login['secrets']}
     for secret in SECRET_NAMES:
         # Compose cannot inject environment-sourced secrets into read-only containers (found 2026-11-20): file sources.
         assert declared[secret] == {'file': '${UAP_SECRETS_DIR:?required}/' + secret}, secret
     assert set(observability['secrets']) == {'UAP_GRAFANA_ADMIN_PASSWORD', 'UAP_ALERT_WEBHOOK_URL'}
+    assert set(gateway_login['secrets']) == {'UAP_OBSERVABILITY_COOKIE_SECRET', 'UAP_OBSERVABILITY_CLIENT_SECRET'}
     mock = (DEPLOY / 'compose.mock.yaml').read_text(encoding='utf-8')
     assert 'BANKING_MOCK_TOKEN: ${' not in mock and 'file: ${UAP_SECRETS_DIR:?required}/BANKING_MOCK_TOKEN' in mock
     # Each service receives only what it consumes.
@@ -373,6 +376,7 @@ def test_add_missing_appends_new_template_keys_without_touching_existing_values(
     assert text.startswith('COMPOSE_PROJECT_NAME=uap-live\nUAP_SERVICE_TOKEN=keep-me\n')
     values = dict(line.split('=', 1) for line in text.splitlines() if '=' in line and not line.startswith('#'))
     assert len(values['UAP_WORKER_DB_PASSWORD']) == 64 and values['UAP_SERVICE_TOKEN'] == 'keep-me'
+    assert re.fullmatch(r'[0-9a-f]{32}', values['UAP_OBSERVABILITY_COOKIE_SECRET'])  # oauth2-proxy takes 16/24/32 bytes
     before = text
     subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
     assert env.read_text(encoding='utf-8') == before  # repeating adds nothing
@@ -481,3 +485,86 @@ def test_governed_query_and_pdf_overlays_are_exclusive(tmp_path):
     import pytest
     with pytest.raises(RuntimeError, match='select only one'):
         deploy_tool.Docker(argparse.Namespace(env_file=str(tmp_path / 'missing.env'), project=None, deployment_root=None, pdf=True, governed_query=True))
+
+
+def test_production_observability_puts_grafana_and_jaeger_behind_keycloak_and_platform_admin():
+    # 2026-12-11: --production --observability serves both UIs under /observability/ on the Studio host.
+    overlay = yaml.safe_load((DEPLOY / 'compose.production-observability.yaml').read_text(encoding='utf-8'))
+    proxy = overlay['services']['oauth2-proxy']
+    assert proxy['image'] == 'quay.io/oauth2-proxy/oauth2-proxy:v7.12.0' and proxy['read_only'] is True and proxy['cap_drop'] == ['ALL']
+    assert proxy['networks'] == ['backend'] and 'ports' not in proxy
+    env = proxy['environment']
+    assert env['OAUTH2_PROXY_CLIENT_ID'] == 'uap-observability' and env['OAUTH2_PROXY_CODE_CHALLENGE_METHOD'] == 'S256'
+    assert env['OAUTH2_PROXY_CLIENT_SECRET_FILE'] == '/run/secrets/UAP_OBSERVABILITY_CLIENT_SECRET'
+    assert proxy['depends_on']['observability-client'] == {'condition': 'service_completed_successfully'}
+    # The confidential client is registered by an idempotent one-shot container on every start; no realm import change.
+    client = overlay['services']['observability-client']
+    assert client['image'] == 'quay.io/keycloak/keycloak:26.3.4' and client['restart'] == 'no' and client['networks'] == ['backend']
+    assert set(client['secrets']) == {'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_OBSERVABILITY_CLIENT_SECRET'}
+    script = (DEPLOY / 'keycloak/observability-client.sh').read_text(encoding='utf-8')
+    assert '"publicClient":false' in script and '/oauth2/callback"]' in script and '"included.custom.audience":"uap-core"' in script
+    assert 'uap-observability' not in (DEPLOY / 'keycloak/uap-realm.json').read_text(encoding='utf-8')
+    assert 'keycloak/observability-client.sh' in deploy_tool.CONFIG_DEPLOY_FILES
+    assert env['OAUTH2_PROXY_COOKIE_SECURE'] == 'true' and env['OAUTH2_PROXY_COOKIE_NAME'].startswith('__Host-')
+    assert env['OAUTH2_PROXY_COOKIE_SECRET_FILE'] == '/run/secrets/UAP_OBSERVABILITY_COOKIE_SECRET'
+    assert env['OAUTH2_PROXY_UPSTREAMS'] == 'http://gateway:8081/observability/' and env['OAUTH2_PROXY_PASS_ACCESS_TOKEN'] == 'true'
+    grafana = overlay['services']['grafana']['environment']
+    assert grafana['GF_AUTH_PROXY_ENABLED'] == 'true' and grafana['GF_AUTH_PROXY_WHITELIST'] == '${UAP_GATEWAY_IP:-172.30.240.2}'
+    assert grafana['GF_USERS_AUTO_ASSIGN_ORG_ROLE'] == 'Viewer'
+    # The gateway reaches Grafana only through a backend-only alias, so its source is always the fixed gateway address.
+    assert overlay['services']['grafana']['networks']['backend'] == {'aliases': ['grafana-gateway']}
+    internal = (DEPLOY / 'nginx.observability-internal.conf').read_text(encoding='utf-8')
+    locations = (DEPLOY / 'nginx.observability-locations.conf').read_text(encoding='utf-8')
+    # Every proxied UI request is authorized by Core; the Grafana user comes from Core, never from the browser.
+    assert internal.count('auth_request /_uap_observability_access;') == 2 and 'http://core:8088/api/observability/access' in internal
+    assert 'proxy_set_header X-WEBAUTH-USER $uap_user;' in internal and '$upstream_http_x_uap_username' in internal
+    assert 'proxy_pass http://grafana-gateway:3000;' in internal and 'proxy_pass_request_headers off;' in internal
+    assert 'proxy_set_header X-WEBAUTH-USER "";' in locations and 'proxy_set_header X-Forwarded-Access-Token "";' in locations
+    assert 'listen 8081;' in internal and '8081' not in (DEPLOY / 'compose.production.yaml').read_text(encoding='utf-8')
+    template = (DEPLOY / 'nginx.production.conf.template').read_text(encoding='utf-8')
+    assert 'include /tmp/uap/observability/http.d/*.conf;' in template and 'include /tmp/uap/observability/studio.d/*.conf;' in template
+    entry = (DEPLOY / 'tls-entrypoint.sh').read_text(encoding='utf-8')
+    assert 'UAP_OBSERVABILITY_GATEWAY' in entry
+    # Selected only with both flags, shipped with every bundle, and a site overlay like --observability.
+    files = 'deploy/compose.production-observability.yaml'
+    assert files in deploy_tool.COMPOSE_FILES and files in deploy_tool.SITE_OVERLAYS
+    for name in ('compose.production-observability.yaml', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf'):
+        assert name in deploy_tool.CONFIG_DEPLOY_FILES, name
+    assert {'UAP_OBSERVABILITY_COOKIE_SECRET', 'UAP_OBSERVABILITY_CLIENT_SECRET'} <= set(deploy_tool.SECRET_KEYS)
+    assert 'UAP_OBSERVABILITY_COOKIE_SECRET=GENERATE_32_CHARACTER_SECRET' in (DEPLOY / '.env.example').read_text(encoding='utf-8')
+
+
+def test_generated_credentials_pass_validation_including_the_observability_cookie_secret(tmp_path):
+    import subprocess
+    import sys
+    env = tmp_path / 'uap.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    _, values = deploy_tool.env_file(env)
+    assert re.fullmatch(r'[0-9a-f]{32}', values['UAP_OBSERVABILITY_COOKIE_SECRET'])
+    env.write_text(env.read_text(encoding='utf-8').replace(values['UAP_OBSERVABILITY_COOKIE_SECRET'], 'z' * 40), encoding='utf-8')
+    import pytest
+    with pytest.raises(RuntimeError, match='UAP_OBSERVABILITY_COOKIE_SECRET'):
+        deploy_tool.env_file(env)
+
+
+def test_production_backend_network_keeps_the_gateway_address_out_of_dynamic_allocation(tmp_path):
+    # 2026-12-11: containers started before the gateway took its fixed address ("Address already in use").
+    production = (DEPLOY / 'compose.production.yaml').read_text(encoding='utf-8')  # uses Compose's !reset tag
+    networks = yaml.safe_load(production[production.index('\nnetworks:\n'):])
+    ipam = networks['networks']['backend']['ipam']['config'][0]
+    assert ipam['ip_range'] == '${UAP_BACKEND_DYNAMIC_RANGE:-172.30.240.128/25}'
+    assert 'UAP_BACKEND_DYNAMIC_RANGE=172.30.240.128/25' in (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    import pytest
+    certificate = tmp_path / 'tls.pem'
+    certificate.write_text('TEST_ONLY', encoding='utf-8')
+    values = {'UAP_DATA_MODE': 'mock', 'UAP_RELEASE_MODE': 'strict', 'UAP_ENVIRONMENT_ID': 'site-mock', 'UAP_EXTERNAL_WRITES_FROZEN': 'true',
+              'BANKING_MOCK_TOKEN': 'x' * 32, 'UAP_HTTPS_PORT': '443', 'UAP_STUDIO_HOSTNAME': 'studio.example.test',
+              'UAP_IDENTITY_HOSTNAME': 'id.example.test', 'UAP_PUBLIC_STUDIO_URL': 'https://studio.example.test',
+              'UAP_PUBLIC_IDENTITY_URL': 'https://id.example.test', **{key: str(certificate) for key in deploy_tool.TLS_KEYS}}
+    files = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.production.yaml']
+    deploy_tool.validate_deployment(values, files, tmp_path / 'deployment')
+    for dynamic in ('172.30.240.0/25', '10.0.0.0/25', 'not-a-network'):
+        with pytest.raises(RuntimeError, match='UAP_BACKEND_DYNAMIC_RANGE'):
+            deploy_tool.validate_deployment({**values, 'UAP_BACKEND_DYNAMIC_RANGE': dynamic}, files, tmp_path / 'deployment')
+    deploy_tool.validate_deployment({**values, 'UAP_BACKEND_SUBNET': '10.9.0.0/24', 'UAP_GATEWAY_IP': '10.9.0.2',
+                                     'UAP_BACKEND_DYNAMIC_RANGE': '10.9.0.64/26'}, files, tmp_path / 'deployment')
