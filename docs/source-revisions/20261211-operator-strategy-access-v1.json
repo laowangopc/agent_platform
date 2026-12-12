@@ -1,0 +1,95 @@
+{
+ "revisionId": "20261211-operator-strategy-access-v1",
+ "recordedAt": "2026-12-11T11:07:43.249062+00:00",
+ "baseCommit": "69b8d1c508e0a89ff6865831e1c5627c62e40724",
+ "scope": "Follow-up to PR #17 (user choice 2026-12-11): an OPERATOR-only account (业务人员) may now switch to the construction workbench, where it sees only the 推荐策略 route and can activate and roll back strategy versions (Core already allowed OPERATOR to read, activate and roll back). platformAccess gains strategyOnly and canStudio includes OPERATOR; workspaceDestination still sends OPERATOR to the business workbench by default. studioRouteAllowed now takes the access object and returns the union of role grants (maintainers all routes, REVIEWER the reviewer set, OPERATOR only 'strategies'). The startup package/run/app refresh is skipped for strategy-only access, the default tab is 'strategies', and ExecutionWorkbench keeps refusing strategy-only access. Also corrects #17's wording: OPERATOR is 业务人员 in this product (display.ts role table, manual section 6), not 运维人员; manual 3.16, page alert, page help, delivery manual and CURRENT updated. Operation manual 1.14, PDF regenerated. No backend change.",
+ "actuallyRun": [
+  "Studio npm run build: 189 script tests passed (access_model and workspace_navigation extended for OPERATOR), tsc, vite build with manual gate",
+  "Browser end-to-end in the sandbox, same setup as PR #17 (real Core jar on a TEST_ONLY local PostgreSQL 16 database, real Worker, TEST_ONLY loopback OIDC issuer in scratchpad, roles assigned via /api/users) with an added OPERATOR-only account: 22 steps passed, including OPERATOR lands in the business workbench, switches to the construction workbench, sees only the 推荐策略 entry with no error banner, cannot register, activates 1.0.0 and 2.0.0, rolls back to 1.0.0 (3 append-only records), sees no retire button; the earlier builder/reviewer/admin steps re-ran",
+  "line_endings, lint_changed, current_versions --check, pinned_actions, gitleaks on the branch range"
+ ],
+ "notRun": [
+  "Live environment (not touched); no model calls",
+  "GitHub Actions: blocked by the account billing issue"
+ ],
+ "changes": [
+  {
+   "path": "docs/CURRENT.md",
+   "bytes": 10187,
+   "sha256": "4a5a224e8cb2adfd8a67c6a1ea3e2846822feb8d77df874330d891cd02e3d993",
+   "operation": "modified"
+  },
+  {
+   "path": "docs/私有化交付手册-20261113.md",
+   "bytes": 68180,
+   "sha256": "5e5eeeac22bbc296b41e87ba505608ef9e6379c4269fb52c2fab242414965859",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/manual-downloads/manual.pdf",
+   "bytes": 1835942,
+   "sha256": "b2a297776fe1e7b58fcca9af6e39c65c0560f9f349b8c7b394b10d7b99b8a337",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/manual-downloads/pdf-manifest.json",
+   "bytes": 612,
+   "sha256": "fbd7e6566b404ee11e623898902060e81700dda0f31b41055b624b566832191c",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+   "bytes": 63898,
+   "sha256": "c9b6a65763b49d57419836ad039af18e2d2cd969f889a721b7f94dc3f1bc6e79",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/scripts/access_model.test.cjs",
+   "bytes": 4110,
+   "sha256": "30f177618a14bb8605426b35fc02b48101be29423d052cf96de3f952269e89be",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+   "bytes": 5296,
+   "sha256": "b23a8f59dfe25746535172ea3e80709e57547d555eae9536afc45f255fd5b7e2",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/App.tsx",
+   "bytes": 22732,
+   "sha256": "88d6a79c488e68160cfc7152c393e4b9c6d8b517e7e58cf64ee9d857c8c2de38",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/ExecutionWorkbench.tsx",
+   "bytes": 1511,
+   "sha256": "98a33d98e7b7baf1a482e5ea3b734d1742d28b75aa7fe57b1ad9977b2e4bf91c",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/StrategyRegistry.tsx",
+   "bytes": 13378,
+   "sha256": "7fb79803612f54746285d6ef8a51bb8983304bb9b66552a4171217bfedfae4df",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/accessModel.ts",
+   "bytes": 1914,
+   "sha256": "f31efeff35926c42f236ade2687aaba9cffdf179c6c730025de83694cc80a902",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/pageHelp.ts",
+   "bytes": 4125,
+   "sha256": "ee752e92de0c1034f8c2072adc930ac1e3080161a6cbb7b81a9894d1f2c67ca6",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/workspaceNavigation.ts",
+   "bytes": 4169,
+   "sha256": "65223b7a7325378f810bca0809201744d1d0d270ade6da4c44042054c64005b9",
+   "operation": "modified"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ export const studioGroups:readonly WorkspaceGroup[]=[
  {id:'start',label:'工作概览',description:'继续当前工作',routes:['overview']},
  {id:'capabilities',label:'员工与素材',description:'设置数字员工和工作素材，再测试使用',routes:['assets','design-assets','harness','execution']},
  {id:'data',label:'连接数据',description:'连接来源，统一语义与口径',routes:['connections','ontologies','semantic-mappings','objects','semantic','knowledge','metrics']},
- {id:'build',label:'制作应用',description:'定义业务，组合配置并试运行',routes:['packages','domain-profiles','workbench','assemblies','application']},
+ {id:'build',label:'制作应用',description:'定义业务，组合配置并试运行',routes:['packages','domain-profiles','workbench','assemblies','strategies','application']},
  {id:'deliver',label:'运行交付',description:'组织任务，跟进并核验成果',routes:['collaboration','analytics','schedules','runs']},
  {id:'govern',label:'平台管理',description:'处理变更、权限与运行问题',routes:['changes','governance','system']}
 ];
@@ -15,8 +15,13 @@ export const businessGroups:readonly WorkspaceGroup[]=[
  {id:'follow',label:'跟进事项',description:'查看进度，处理变更与对账',routes:['tasks','changes','reconciliation']},
  {id:'results',label:'审核与成果',description:'核对依据，再查看交付',routes:['approvals','evidence','reports']}
 ];
-export const reviewerStudioRoutes=new Set(['ontologies','assets','execution','system','domain-profiles','semantic-mappings']);
-export function studioRouteAllowed(id:string,canMaintain:boolean){return canMaintain||reviewerStudioRoutes.has(id);}
+export const reviewerStudioRoutes=new Set(['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies']);
+/** OPERATOR (业务人员) activates and rolls back strategies; it sees no other construction route. */
+export const operatorStudioRoutes=new Set(['strategies']);
+/** Route access is the union of what each held role allows; maintainers see every route. */
+export function studioRouteAllowed(id:string,access:{canMaintain:boolean;roles:readonly string[]}){
+ return access.canMaintain||(access.roles.includes('REVIEWER')&&reviewerStudioRoutes.has(id))||(access.roles.includes('OPERATOR')&&operatorStudioRoutes.has(id));
+}
 
 /** Filter permissions first; search must never reveal an inaccessible route. */
 export function visibleWorkspaceGroups(groups:readonly WorkspaceGroup[],entries:readonly WorkspaceEntry[],query=''){

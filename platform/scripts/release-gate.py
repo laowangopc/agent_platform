@@ -28,6 +28,9 @@ REQUIRED_OPERATIONS = {'offline-install','backup-restore','pause-restart-resume'
     'keycloak-multi-role-organization','https','upgrade-failure-rollback','queue-resource-limits','capacity-cancellation-recovery'}
 PLATFORM_STEPS = {'contracts','core','semantic','worker','scripts','studio'}
 PLATFORM_OPERATIONS = {'offline-install','admin-login','api-v1','object-storage-least-privilege','backup-restore','upgrade','rollback'}
+# Platform SLO (refactor plan phase 3): synchronous platform APIs p95 <= 3 s, excluding model generation.
+SYNC_API_P95_LIMIT_MS = 3000
+SYNC_API_ENDPOINTS = ('GET /api/me', 'GET /api/business/apps', 'GET /api/business/apps/{id}', 'POST /api/business/apps/{id}/tasks', 'GET /api/business/tasks/{id}')
 PROFILES = {'platform':'PLATFORM_RELEASE_QUALIFICATION', 'banking-mock':'MOCK_RELEASE_QUALIFICATION'}
 READY_KEY = {'PLATFORM_RELEASE_QUALIFICATION':'readyForPlatformRelease', 'MOCK_RELEASE_QUALIFICATION':'readyForMockRelease'}
 BANK_APPLICATIONS = {'bank-knowledge','bank-corporate-account','bank-credit-materials',
@@ -204,9 +207,27 @@ def capacity(report, records, images):
         return False
     failures = sum(r.get('passed') is not True or r.get('status') != 'COMPLETED' for r in records)
     latency = sorted(r['latencyMs'] for r in records)
-    return (5 <= profile.get('concurrency',0) <= 32 and all(isinstance(v,(int,float)) and math.isfinite(v) and v >= 0 for v in latency) and 0 <= profile.get('maxFailureRate',-1) <= .05
+    return (sync_api(report.get('measurements',{}).get('syncApi'), profile.get('maxFailureRate',-1))
+        and 5 <= profile.get('concurrency',0) <= 32 and all(isinstance(v,(int,float)) and math.isfinite(v) and v >= 0 for v in latency) and 0 <= profile.get('maxFailureRate',-1) <= .05
         and failures/len(records) <= profile['maxFailureRate']
         and latency[math.ceil(len(latency)*.95)-1] <= profile.get('p95LimitMs',0))
+
+
+def sync_api(sync, max_failure_rate):
+    """Recomputes the synchronous-API p95 per endpoint from the raw samples; the stated summary is not trusted."""
+    if not isinstance(sync, dict) or not isinstance(sync.get('samples'), list) or not isinstance(max_failure_rate,(int,float)):
+        return False
+    limit = sync.get('p95LimitMs')
+    if not isinstance(limit,(int,float)) or not 0 < limit <= SYNC_API_P95_LIMIT_MS:
+        return False
+    for endpoint in SYNC_API_ENDPOINTS:
+        rows = [s for s in sync['samples'] if isinstance(s,dict) and s.get('endpoint') == endpoint]
+        values = [s.get('latencyMs') for s in rows if s.get('status') == 200]
+        if len(rows) < 20 or not values or any(not isinstance(v,(int,float)) or not math.isfinite(v) or v < 0 for v in values):
+            return False
+        if len(rows) - len(values) > len(rows) * max_failure_rate or sorted(values)[math.ceil(len(values)*.95)-1] > limit:
+            return False
+    return True
 
 
 def safe_relative(root, value):

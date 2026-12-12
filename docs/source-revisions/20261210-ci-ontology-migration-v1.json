@@ -1,0 +1,56 @@
+{
+  "revisionId": "20261210-ci-ontology-migration-v1",
+  "recordedAt": "2026-12-10T09:46:56.622561+00:00",
+  "baseCommit": "7d02da88671c2a548109c86a7feaf7afcb664d52",
+  "scope": "Bring two checks that were outside CI into it (user decision 2026-12-09). (1) PostgresMigrationIT, the whole Flyway chain on PostgreSQL, ran only with UAP_TEST_POSTGRES_URL set and had gone stale unnoticed; the ci.yml java job now runs it against a PostgreSQL 16 service (digest-pinned) and fails if it is skipped. (2) Ontology validation of examples/ and banking/packages/: eval_rules.py calls the engine directly and cannot reproduce Core's seed snapshot or the china-banking-ontology release. New Core integration test PackageOntologyIT runs Core on H2 against the real semantic engine and a real Worker (validatePackage also runs Worker's executable-definition check); it releases china-banking-ontology@1.0.1 with a separate reviewer identity, registers the Mock connections as banking/install.py does (placeholder host banking-mock.invalid, never contacted; TEST_ONLY credential), then imports and validates the 9 packages and requires valid, consistent, SHACL violation-free with complete target coverage, and every rule case passing. Nothing is mocked. PackageOntologyListTest (ordinary unit test) keeps the fixed package list in step with the directories. The eval-rules job starts the Worker with the same masked TEST_ONLY service token and fails if the test is skipped; its timeout goes from 30 to 40 minutes.",
+  "actuallyRun": [
+    "PackageOntologyIT against the real semantic engine and Worker in the sandbox: all 9 packages valid (about 100 s). The first run failed before any ontology check because validatePackage calls Worker (SERVICE_UNAVAILABLE without one), which is why the CI step starts a real Worker; a second run showed the assertions were reading the wrong field (shacl instead of shapeValidation), fixed before the passing run",
+    "PostgresMigrationIT through the exact CI command and skip check, on a fresh local PostgreSQL 16 database with the CI role and password",
+    "Both integration tests reported as skipped when their environment variables are absent",
+    "Core + banking extension mvn verify: 351 + 54 tests, 0 failures (the ITs are not in the default surefire run)",
+    "scripts/tests/test_eval_rules.py: 4 passed; ci.yml parses; pinned_actions passes"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08: the new CI steps have only been exercised locally",
+    "central_verify.py has no step for PackageOntologyIT (it needs a running engine and Worker); run it as the delivery manual describes",
+    "No live server change; no model call"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 17351,
+      "sha256": "14ba285833eebc05bdcad3e7a6d07aea502b863de360b349806c6d3f8980772c",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9978,
+      "sha256": "1b04ac7cc0e35164616e87486dc3595561bbe76ae5b5ef224beaf787e8ebf83c",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 67921,
+      "sha256": "2fb9a20064df5c7da88af78d9913c0281bf15729592a78651cd14e14cdf950e3",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PackageOntologyIT.java",
+      "bytes": 7694,
+      "sha256": "6f9ba5861a5442a03fc6012272af4eab8dc11f3266eb1bc2d5d48bb3014e8ca2",
+      "operation": "add"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PackageOntologyListTest.java",
+      "bytes": 1013,
+      "sha256": "32eee90dabb0992a22b551b8b00dfdd945313c7d828963ae4444c7c5d79936a8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/eval_rules.py",
+      "bytes": 7433,
+      "sha256": "e5bff88d324881418554301b8548d7f0eaed76284ab4f5c614682ab14320a124",
+      "operation": "modify"
+    }
+  ]
+}
