@@ -34,8 +34,9 @@ public class BusinessApplicationService {
     Map<String,Object> latestSnapshot(Identity who,String packageId,String version){return p.latestBusinessSnapshot(who,packageId,version);}
 
     /** A new business command captures current authorized records; existing tasks retain their original snapshot. */
-    Map<String,Object> executionSnapshot(Identity who,String packageId,String version){
-        var snapshot=p.createSnapshot(who,packageId,version);
+    Map<String,Object> executionSnapshot(Identity who,String packageId,String version){return executionSnapshot(who,packageId,version,false);}
+    Map<String,Object> executionSnapshot(Identity who,String packageId,String version,boolean businessEntry){
+        var snapshot=p.createSnapshot(who,packageId,version,businessEntry);
         if(!"READY".equals(str(snapshot,"status"))||"CANDIDATE_EVALUATION".equals(str(snapshot,"purpose")))
             throw new ApiException(409,"READY_SNAPSHOT_REQUIRED","Current authorized application data could not be prepared; execution was not started");
         return snapshot;
@@ -56,8 +57,8 @@ public class BusinessApplicationService {
             var manifest=app(who,appId);if(!Boolean.TRUE.equals(map(manifest.get("readiness")).get("ready")))throw new ApiException(409,"BUSINESS_APP_NOT_READY","Application configuration or authorized business data is not ready");
             validateInputs(manifest.get("inputSchema"),inputs);
             if(request.containsKey("clientTurnId")||request.containsKey("expectedRevision"))throw ApiException.bad("Session turn identifiers require sessionId");
-            var snapshot=executionSnapshot(who,str(manifest,"id"),str(manifest,"version"));
-            run=runs.create(who,Map.of("packageId",manifest.get("packageId"),"version",manifest.get("version"),"snapshotId",snapshot.get("id"),"agentId",manifest.get("agentId"),"mode",manifest.get("mode"),"prompt",prompt,"inputs",inputs));
+            var snapshot=executionSnapshot(who,str(manifest,"id"),str(manifest,"version"),true);
+            run=runs.createBusinessTask(who,Map.of("packageId",manifest.get("packageId"),"version",manifest.get("version"),"snapshotId",snapshot.get("id"),"agentId",manifest.get("agentId"),"mode",manifest.get("mode"),"prompt",prompt,"inputs",inputs));
         }
         return safe(who,run);
     }

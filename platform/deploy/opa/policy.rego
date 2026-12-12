@@ -15,6 +15,24 @@ allow if {
   some role in input.context.roles
   role in {"ADMIN", "BUILDER", "OPERATOR"}
 }
+# BUSINESS_USER (业务用户) uses the business workbench only: read the actions on that path and submit a one-shot
+# task (effect "submit", action business.submit). Building, governance, packages and every manage/write stay closed.
+business_user_reads := {"business.read", "snapshot.read", "run.read"}
+allow if {
+  input.context.tenantId != ""
+  input.context.subject != ""
+  input.effect == "read"
+  "BUSINESS_USER" in input.context.roles
+  input.action in business_user_reads
+}
+allow if {
+  input.context.tenantId != ""
+  input.context.subject != ""
+  input.effect == "submit"
+  input.action == "business.submit"
+  some role in input.context.roles
+  role in {"ADMIN", "BUILDER", "OPERATOR", "BUSINESS_USER"}
+}
 allow if {
   input.context.tenantId != ""
   input.context.subject != ""
