@@ -15,12 +15,15 @@ public final class SemanticServer implements AutoCloseable {
     private final WorkerRunner runner;
     private final SnapshotStore snapshots;
     private final String token;
+    private final String build = BuildIdentity.build(System.getProperty("java.class.path"));
+    private final String store;
     private final SemanticTelemetry telemetry = SemanticTelemetry.fromEnvironment(System.getenv());
 
     public SemanticServer(int port, Path data, String token, long timeoutMillis) throws Exception {
         if (token == null || token.length() < 16) throw new IllegalArgumentException("UAP_SERVICE_TOKEN must contain at least 16 characters");
         this.token = token;
         snapshots = new SnapshotStore(data.resolve("snapshots"));
+        store = BuildIdentity.store(data);
         runner = new WorkerRunner(data.resolve("worker-temp"), timeoutMillis);
         server = HttpServer.create(new InetSocketAddress(System.getenv().getOrDefault("UAP_SEMANTIC_HOST", "127.0.0.1"), port), 64);
         server.createContext("/", exchange -> telemetry.serve(exchange, this::handle));
@@ -36,7 +39,10 @@ public final class SemanticServer implements AutoCloseable {
             String path = exchange.getRequestURI().getPath();
             if ("/health".equals(path) && "GET".equals(exchange.getRequestMethod())) {
                 // Liveness and loaded library identities only; this is not a business qualification PASS.
-                send(exchange, 200, Map.of("status", "UP", "engine", Json.engines(), "capabilities", List.of("rdf", "sparql-local", "shacl-core", "owl2-dl", "feel", "dmn"))); return;
+                // build and snapshotStore decide whether Core may reuse a snapshot projected earlier; build is null when unknown.
+                Map<String, Object> health = new LinkedHashMap<>(Map.of("status", "UP", "engine", Json.engines(), "capabilities", List.of("rdf", "sparql-local", "shacl-core", "owl2-dl", "feel", "dmn"), "snapshotStore", store));
+                health.put("build", build);
+                send(exchange, 200, health); return;
             }
             String supplied = exchange.getRequestHeaders().getFirst("X-UAP-Service-Token");
             if (supplied == null || !MessageDigest.isEqual(token.getBytes(StandardCharsets.UTF_8), supplied.getBytes(StandardCharsets.UTF_8)))
@@ -87,7 +93,7 @@ public final class SemanticServer implements AutoCloseable {
         String id = Json.string(request, "id");
         String digest = SnapshotStore.inputDigest(request);
         Map<String, Object> existing = snapshots.existing(id, digest);
-        if (existing != null) return SnapshotStore.publicView(existing);
+        if (existing != null) return withStore(SnapshotStore.publicView(existing));
         Map<String, Object> validation = run("snapshot", request);
         Map<String, Object> stored = new LinkedHashMap<>();
         stored.put("id", id); stored.put("digest", digest); stored.put("createdAt", Instant.now().toString());
@@ -96,9 +102,12 @@ public final class SemanticServer implements AutoCloseable {
         stored.put("derivedTurtle", validation.remove("derivedTurtle"));
         stored.put("assertedCount", validation.get("assertedCount")); stored.put("derivedCount", validation.get("derivedCount"));
         stored.put("consistent", validation.get("consistent")); stored.put("validation", validation); stored.put("engine", Json.engines());
+        stored.put("engineBuild", build);
         stored.put("status", Boolean.TRUE.equals(validation.get("valid")) ? "READY" : "INVALID");
-        return SnapshotStore.publicView(snapshots.put(stored));
+        return withStore(SnapshotStore.publicView(snapshots.put(stored)));
     }
+    // engineBuild (stored with the snapshot, null when unknown) and snapshotStore let Core decide whether the snapshot may be reused later.
+    private Map<String, Object> withStore(Map<String, Object> view) { view.put("snapshotStore", store); return view; }
     private Map<String,Object> ontologyQuery(Map<String,Object> request)throws Exception{
         var stored=snapshots.get(Json.string(request,"id"));
         if(!SnapshotStore.fullyVerified(stored)||!"READY".equals(stored.get("status")))throw new ServiceException(409,"SNAPSHOT_NOT_READY","Ontology queries require fully verified READY snapshot");

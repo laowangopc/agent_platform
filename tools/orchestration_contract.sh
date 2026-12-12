@@ -30,6 +30,9 @@ echo "== adapter contract tests"
 (cd "$collab" && UAP_DSH_ROOT="$work/dsh" UAP_SUPERAGENT_ROOT="$work/superagent" \
   node --import "$work/dsh/node_modules/tsx/dist/loader.mjs" --test tests/orchestration.contract.test.mjs)
 
+echo "== Team runtime on the pinned Harness (TEST_ONLY scripted model on 127.0.0.1)"
+(cd "$collab" && UAP_DSH_ROOT="$work/dsh" node --test tests/team-runtime.contract.test.mjs)
+
 echo "== Worker Harness bridge tests against the real pinned SDK (TEST_ONLY model replies)"
 export UV_PROJECT_ENVIRONMENT="$work/venv"
 (cd "$repo/platform/worker" && uv sync --frozen --python 3.12 -q && \

@@ -22,8 +22,8 @@ class PostgresMigrationIT {
         flyway.clean();
         var result = flyway.migrate();
         assertTrue(result.success);
-        // V30 (strategy registry) is the latest migration; this check only runs with UAP_TEST_POSTGRES_URL set.
-        assertEquals("30", flyway.info().current().getVersion().getVersion());
+        // V31 (snapshot digest reuse index) is the latest migration; this check only runs with UAP_TEST_POSTGRES_URL set.
+        assertEquals("31", flyway.info().current().getVersion().getVersion());
         try (var c = DriverManager.getConnection(url)) {
             try (var s = c.createStatement()) {
                 s.executeUpdate("INSERT INTO platform_assets VALUES ('t','business-agent-session','chat-pg','{\"owner\":\"u\",\"environmentId\":\"e\","

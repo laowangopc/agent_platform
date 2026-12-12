@@ -292,6 +292,9 @@ jobs:
           base="${{ github.event.pull_request.base.sha || github.event.before }}"
           docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854 git --config /repo/.gitleaks.toml \
             --log-opts="$base..HEAD" --no-banner --redact /repo
+      - name: Access policy tests (blocking)
+        # The shipped OPA policy (deploy/opa/policy.rego) against deploy/opa/policy_test.rego, with the image the deployment runs.
+        run: docker run --rm -v "$PWD/platform/deploy/opa:/policies:ro" openpolicyagent/opa:1.4.2-static@sha256:3c995dc8a59f6ddfd92eb7404d2f7ff9fe71cd025d9251199957a8a6afbfd76e test -v /policies
       - name: Critical vulnerabilities in dependency files (blocking)
         run: |
           docker run --rm -v "$PWD/platform:/src:ro" aquasec/trivy:0.63.0@sha256:6fb0646988fcd2fdf7bf123f7174945ebc2c9c72d1fa1567c8d7daeeb70f8037 fs --scanners vuln --severity CRITICAL --exit-code 1 --quiet /src
