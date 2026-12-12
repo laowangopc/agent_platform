@@ -6,7 +6,7 @@ import {FieldLabel,JsonEditor,EditorModal} from './EditorParts';
 import {errorMessage} from './display';
 import {usePageRefresh} from './PageRefresh';
 import PackageSelect from './PackageSelect';
-import {activationOperationNames,canActivate,canRegister,registerBody,requiredText,reviewBody,rollbackTarget,strategyActions,strategyStatusNames,type RegisterDraft} from './strategyRegistryModel';
+import {activationOperationNames,canActivate,personName,canRegister,registerBody,requiredText,reviewBody,rollbackTarget,strategyActions,strategyStatusNames,type RegisterDraft} from './strategyRegistryModel';
 
 const statusColor:Record<string,string>={DRAFT:'default',REVIEW:'blue',APPROVED:'green',REJECTED:'red',RETIRED:'default'};
 function Status({value}:{value:string}){return <Tag color={statusColor[value]||'default'}>{strategyStatusNames[value]||value}</Tag>;}
@@ -23,6 +23,7 @@ export default function StrategyRegistry({who}:{who:Data}){
  useEffect(()=>{void work(load);},[]);
  const pageRefreshManaged=usePageRefresh(()=>void work(refresh),busy);
  const versions:Data[]=detail?.versions||[],activations:Data[]=[...(detail?.activations||[])].reverse(),target=rollbackTarget(detail);
+ const person=(subject:unknown)=>{const name=personName(detail,subject);return name!==String(subject??'')&&subject?<span title={'平台用户编号 '+String(subject)}>{name}</span>:name;};
  const base=(version:Data)=>'/strategies/'+enc(version.strategyId)+'/versions/'+enc(version.version);
  async function register(){if(!registering)return;const created=await api<Data>('/strategies',registerBody(registering));setRegistering(undefined);await load();await open(created.strategyId);}
  async function submit(version:Data){await api<Data>(base(version)+'/submit',{expectedRevision:version.revision});await refresh();}
@@ -45,7 +46,7 @@ export default function StrategyRegistry({who}:{who:Data}){
    <Table rowKey="version" dataSource={versions} pagination={false} size="small" columns={[
     {title:'版本',dataIndex:'version'},
     {title:'状态',dataIndex:'status',render:(value:string)=><Status value={value}/>},
-    {title:'所有者',dataIndex:'owner'},
+    {title:'所有者',dataIndex:'owner',render:person},
     {title:'生效期',render:(_:unknown,row:Data)=><small>{time(row.effectiveFrom)} 至 {row.effectiveTo?time(row.effectiveTo):'不限'}</small>},
     {title:'回滚到',dataIndex:'rollbackTo',render:(value:string)=>value||'—'},
     {title:'签名',dataIndex:'signed',render:(value:boolean)=>value?<Tag color="green">已签名</Tag>:<Tag>未签名</Tag>},
@@ -57,17 +58,17 @@ export default function StrategyRegistry({who}:{who:Data}){
      {actions.includes('retire')&&<Button size="small" danger onClick={()=>setPending({kind:'retire',version:row,text:''})}>退役</Button>}
     </Space>;}}]}
     expandable={{expandedRowRender:(row:Data)=><Descriptions size="small" column={2} items={[
-     {key:'createdBy',label:'登记人',children:row.createdBy},
+     {key:'createdBy',label:'登记人',children:person(row.createdBy)},
      {key:'source',label:'来源',children:row.source?.packageId?row.source.packageId+' · '+row.source.version:'直接填写的配置'},
-     {key:'submitted',label:'提交人',children:row.review?.submittedBy||'—'},
-     {key:'approved',label:'批准人',children:row.review?.approvedBy?row.review.approvedBy+' · '+time(row.review.approvedAt):'—'},
-     {key:'rejected',label:'退回',children:row.review?.rejectedBy?row.review.rejectedBy+'：'+row.review.reason:'—'},
-     {key:'retired',label:'退役',children:row.review?.retiredBy?row.review.retiredBy+'：'+row.review.retirementNote:'—'},
+     {key:'submitted',label:'提交人',children:person(row.review?.submittedBy)},
+     {key:'approved',label:'批准人',children:row.review?.approvedBy?<>{person(row.review.approvedBy)} · {time(row.review.approvedAt)}</>:'—'},
+     {key:'rejected',label:'退回',children:row.review?.rejectedBy?<>{person(row.review.rejectedBy)}：{row.review.reason}</>:'—'},
+     {key:'retired',label:'退役',children:row.review?.retiredBy?<>{person(row.review.retiredBy)}：{row.review.retirementNote}</>:'—'},
      {key:'note',label:'复核说明',children:row.review?.note||'—'},
      {key:'digest',label:'完整配置摘要',children:<span className="mono">{row.configDigest}</span>}
     ]}/>}}/>
    <h3 className="bottom-card">启用记录</h3>
-   <Table rowKey="id" dataSource={activations} pagination={false} size="small" locale={{emptyText:'尚无启用记录'}} columns={[{title:'序号',dataIndex:'seq'},{title:'操作',dataIndex:'operation',render:(value:string)=>activationOperationNames[value]||value},{title:'启用版本',dataIndex:'version'},{title:'上一版本',dataIndex:'previousVersion',render:(value:string)=>value||'—'},{title:'操作人',dataIndex:'actor'},{title:'原因',dataIndex:'reason'},{title:'时间',dataIndex:'createdAt',render:time}]}/>
+   <Table rowKey="id" dataSource={activations} pagination={false} size="small" locale={{emptyText:'尚无启用记录'}} columns={[{title:'序号',dataIndex:'seq'},{title:'操作',dataIndex:'operation',render:(value:string)=>activationOperationNames[value]||value},{title:'启用版本',dataIndex:'version'},{title:'上一版本',dataIndex:'previousVersion',render:(value:string)=>value||'—'},{title:'操作人',dataIndex:'actor',render:person},{title:'原因',dataIndex:'reason'},{title:'时间',dataIndex:'createdAt',render:time}]}/>
   </Card>}
   <EditorModal title="登记策略版本" feedback={error} open={!!registering} width={850} confirmLoading={busy} okText="登记为草稿" onCancel={()=>setRegistering(undefined)} onOk={()=>work(register)}>
    <FieldLabel name="策略来源" help="从已发布应用导入时，使用应用中固定的推荐策略及其摘要；直接填写时由服务端校验配置。"><Radio.Group value={registering?.source} onChange={event=>setRegistering({...registering!,source:event.target.value})} options={[{value:'package',label:'从已发布应用导入'},{value:'config',label:'直接填写策略配置'}]}/></FieldLabel>

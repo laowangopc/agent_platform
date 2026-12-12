@@ -65,3 +65,13 @@ test('review body: rejection requires a reason, approval note is optional',()=>{
  assert.throws(()=>m.reviewBody('maybe','',3),/批准或退回/);
  assert.throws(()=>m.requiredText(' ','启用原因'),/请填写启用原因/);
 });
+
+test('person names come only from the detail people map; unknown subjects stay as recorded',()=>{
+ const detail={people:{'usr-1':'TEST_ONLY 作者','usr-2':'  '}};
+ assert.equal(m.personName(detail,'usr-1'),'TEST_ONLY 作者');
+ assert.equal(m.personName(detail,'usr-2'),'usr-2');
+ assert.equal(m.personName(detail,'free-text owner'),'free-text owner');
+ assert.equal(m.personName(undefined,'usr-1'),'usr-1');
+ assert.equal(m.personName(detail,''),'—');
+ assert.equal(m.personName({people:{toString:'x'}},'toString'),'x');
+});

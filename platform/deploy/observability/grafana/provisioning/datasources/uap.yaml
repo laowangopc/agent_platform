@@ -11,5 +11,6 @@ datasources:
     uid: uap-jaeger
     type: jaeger
     access: proxy
-    url: http://jaeger:16686
+    # compose.production-observability.yaml serves Jaeger under its gateway sub-path.
+    url: ${UAP_GRAFANA_JAEGER_URL}
     editable: false

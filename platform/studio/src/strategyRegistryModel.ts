@@ -88,3 +88,11 @@ export function requiredText(value: string | undefined, label: string): string {
  if (!text) throw new Error('请填写' + label);
  return text;
 }
+
+/** Display name from the detail's same-tenant people map; unknown subjects (e.g. a free-text owner) stay as recorded. */
+export function personName(detail: Row | undefined, subject: unknown): string {
+ const key = String(subject ?? '');
+ if (!key) return '—';
+ const name = detail?.people && typeof detail.people === 'object' ? detail.people[key] : undefined;
+ return typeof name === 'string' && name.trim() ? name : key;
+}
