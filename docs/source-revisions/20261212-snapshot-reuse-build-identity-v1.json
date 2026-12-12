@@ -1,6 +1,6 @@
 {
   "revisionId": "20261212-snapshot-reuse-build-identity-v1",
-  "recordedAt": "2026-12-12T05:47:49.759178+00:00",
+  "recordedAt": "2026-12-12T09:33:44.872512+00:00",
   "baseCommit": "b4bb8510ec5a16584580ae87a3fe9de79fc53dc7",
   "scope": "业务任务提交的快照复用从“只复用本次 Core 启动后建的快照”改为按构建标识复用：Core 重启、同版本的多个 Core 实例之间也能复用。用户 2026-12-12 选定（快照复用跨重启和多实例）。",
   "changes_summary": [
@@ -14,26 +14,29 @@
   "verification": {
     "semanticTests": "BuildIdentityTest 3/3（jar 得到摘要，目录、多项 classpath、缺失文件为 null；存储标识跨重启不变、换目录变化、内容被改则拒绝；/health 与 /snapshot 带上标识，重启后不变）。语义引擎全量 105 通过",
     "coreTests": "SnapshotReuseTest 13/13（原 7 项保留，另加：同构建跨重启和实例复用；Core 构建、引擎构建、引擎存储任一不同都不复用；已知不同的标识即使在本进程内也不复用；标识未知时只复用本进程建的；没有记录标识的旧快照按进程规则；新快照记录引擎报告的标识且不进入内容摘要）。SnapshotReuseIdentityTest 3/3（扩展 jar 增加或变化会改变 coreBuild；非 jar 运行为未知；/health 读取、60 秒缓存、格式校验、不可达为未知）。变异检查：去掉标识比较 2 项失败，记录缺失时仍按构建判定 1 项失败。Core 全量 383、core-banking 54 通过",
-    "endToEnd": "沙箱用实际构建的 jar（java -jar）运行语义引擎、Worker、两个 Core 进程（共用 H2 文件库，AUTO_SERVER），TEST_ONLY 令牌，finance 示例包（确定性应用，不调用模型）：1）Core A 提交，复用已有快照（matchedBy=build），引擎无新投影；2）重启 Core A 后提交，复用同一快照（build），无新投影；3）第二个实例 Core B 提交，复用同一快照（build），无新投影；4）重启语义引擎（同一 jar 和数据目录）后经 Core B 提交，复用同一快照（build）；此步引擎多出的一次投影来自 Core 的 outbox 投影任务（system:outbox，显式快照），与任务提交无关；5）给 Core B 增加一个扩展 jar（模拟不同构建）后提交：outbox 投影把对象标为已投影，内容摘要已变，新建快照；6）Core A（原构建）提交：存在与之摘要相同、但由 Core B 新构建投影的快照，Core A 不复用，自己新建一份。6 次任务都 COMPLETED"
+    "endToEnd": "沙箱用实际构建的 jar（java -jar）运行语义引擎、Worker、两个 Core 进程（共用 H2 文件库，AUTO_SERVER），TEST_ONLY 令牌，finance 示例包（确定性应用，不调用模型）：1）Core A 提交，复用已有快照（matchedBy=build），引擎无新投影；2）重启 Core A 后提交，复用同一快照（build），无新投影；3）第二个实例 Core B 提交，复用同一快照（build），无新投影；4）重启语义引擎（同一 jar 和数据目录）后经 Core B 提交，复用同一快照（build）；此步引擎多出的一次投影来自 Core 的 outbox 投影任务（system:outbox，显式快照），与任务提交无关；5）给 Core B 增加一个扩展 jar（模拟不同构建）后提交：outbox 投影把对象标为已投影，内容摘要已变，新建快照；6）Core A（原构建）提交：存在与之摘要相同、但由 Core B 新构建投影的快照，Core A 不复用，自己新建一份。6 次任务都 COMPLETED",
+    "composeStack": "2026-12-12 补测：沙箱 dockerd 上用本分支重建的 uap/core-banking 和 uap/semantic 镜像起完整 Mock 栈（PostgreSQL，其余镜像沿用），TEST_ONLY 的 BUSINESS_USER 账号 load-001 经网关向制造应用（确定性应用，不调用模型）提交任务。镜像内 Core 记录的 coreBuild、engineBuild、snapshotStore 都不为空。1）首次提交新建快照 8eb3feb3（此前的快照由旧镜像投影，构建不同）；同进程再提交复用（build）；2）docker compose restart core 后提交，复用同一快照（build）；3）--scale core=2 起第二个副本并重启网关，连续提交 6 次，两个副本都处理了请求（按各自 /actuator/prometheus 的计数，core-1 1 次、core-2 5 次），全部复用 core-1 投影的快照（build）；4）重启语义引擎（同一镜像和数据卷，前后启动时间不同）后提交 5 次，复用同一快照（build）。全程 14 次提交：1 次 SNAPSHOT_CREATED，13 次 SNAPSHOT_REUSED 全部 matchedBy=build；引擎快照目录文件数始终为 138，没有新投影；projection_outbox 没有 PENDING/RETRY。14 个运行中 11 个 COMPLETED、3 个 FAILED，失败原因见 observations"
   },
   "observations": [
-    "outbox 投影任务更新对象的投影状态后，业务快照的内容摘要会变，下一次提交会新建一份快照；这是改动前就有的行为，本次未改"
+    "outbox 投影任务更新对象的投影状态后，业务快照的内容摘要会变，下一次提交会新建一份快照；这是改动前就有的行为，本次未改",
+    "补测中有 3 个运行 FAILED（WORKFLOW_RULE_FAILED，Internal service rejected request (HTTP 502)），都发生在重启语义引擎的那一刻（09:24:48、09:31:46），是正在执行的运行调用引擎失败，平台如实记为失败；由测试步骤引起，与快照复用无关，本次未改",
+    "网关（studio 容器的 nginx，proxy_pass http://core:8088）只在启动时解析 core 的地址：重建 Core 容器后请求仍发往旧地址并返回 502，扩容后也只发往启动时已有的副本；需重启网关容器。这是原有行为，本次只在交付手册 §11 第 1 条写明，未改配置"
   ],
   "notCovered": [
-    "没有用 Docker 镜像起完整 Compose 栈复测，也没有重跑 100 用户容量测试；复用条件变宽只会减少新建快照，不会增加提交耗时",
-    "多个 Core 实例使用 PostgreSQL 的情形未实测（本次用 H2 文件库共享）"
+    "没有重跑 100 用户容量测试；复用条件变宽只会减少新建快照，不会增加提交耗时",
+    "Compose 补测中没有模拟“换构建”（不同镜像）的情形；这一项只在 jar 端到端中实测（见 endToEnd 第 5、6 步）"
   ],
   "changes": [
     {
       "path": "docs/CURRENT.md",
-      "bytes": 12768,
-      "sha256": "12cbf55b72f1d451ecec3e9eafed9c8f010727f5518edc12f0404593369615f2",
+      "bytes": 13031,
+      "sha256": "eb9862a67be022d0fed2d9991eb8a10712ae3738905e1821fd2f7a7681ea125a",
       "operation": "modified"
     },
     {
       "path": "docs/私有化交付手册-20261113.md",
-      "bytes": 76304,
-      "sha256": "a5c5c6e1476b91cbe2fcae37497364813208e54757ed6149dfceb6fc95c6515b",
+      "bytes": 76605,
+      "sha256": "b5e61502da990ab3e0e636a128fc88fd231f58443420e9a2457c6c95622a32a5",
       "operation": "modified"
     },
     {
