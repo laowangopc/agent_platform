@@ -1,0 +1,79 @@
+{
+  "revisionId": "20261209-spring-boot-35-v1",
+  "recordedAt": "2026-12-09T09:12:50.448523+00:00",
+  "baseCommit": "a2b6878bf09b261c6fba2bfd97b1f257c13bacc4",
+  "scope": "Upgrade Core and the banking extension from Spring Boot 3.4.6 to 3.5.16 (user decision 2026-12-09), clearing the 4 HIGH Actuator findings (CVE-2026-22731, CVE-2026-22733; counted once in core/pom.xml and once in the aggregator pom.xml) deferred in 20261209-dependency-vulns-v1. The open-source fix is in 3.5.12+; 3.4.x fixes are commercial only. Alongside: springdoc-openapi 2.8.8 -> 2.8.17 (the line built for Boot 3.5); the BOM moves OpenTelemetry 1.43.0 -> 1.49.0, and Semantic's otel.version follows so both Java services keep one version (ADR 0007); Flyway 10.20.1 -> 11.7.2; pgjdbc stays overridden to 42.7.12 (3.5.16 default is 42.7.11). No configuration property used by Core is deprecated or renamed in 3.5. PostgresMigrationIT asserted the latest migration was 29, stale since V30 (strategy registry) was added in phase 4 slice 3; it only runs with UAP_TEST_POSTGRES_URL set, so it had not been run since. Expected value updated to 30.",
+  "scans": {
+    "before": {
+      "trivyHighCritical": "8 HIGH, 0 CRITICAL"
+    },
+    "after": {
+      "trivyHighCritical": "4 HIGH, 0 CRITICAL: undici 8.11.2 in the DSH runtime lock (needs a DeepSeek Harness upgrade)"
+    },
+    "tools": "trivy 0.63.0 (same digest as CI), .venv and node_modules skipped as in CI, sandbox proxy CA mounted read-only"
+  },
+  "actuallyRun": [
+    "Core + banking extension: mvn verify -pl core-banking -am, 350 + 54 tests, 0 failures",
+    "PostgresMigrationIT on a disposable PostgreSQL 16 database: whole Flyway 11 migration chain to V30 plus the V29 data copy; it failed first on the stale expected version 29 (actual 30, migration succeeded), passed after the update",
+    "Core exec jar started on H2: management port /actuator/health UP, /actuator/prometheus serves JVM metrics, /actuator/env and /v3/api-docs answer 401 without a token",
+    "Semantic mvn verify with OpenTelemetry 1.49.0: 102 tests, 0 failures",
+    "Regenerating example, banking and domain packages through the rebuilt semantic jar: no diff",
+    "eval_rules.py against the rebuilt semantic jar: 17 packages, 352/352 cases"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08",
+    "Full Compose stack and delivery drill not rerun in the sandbox",
+    "Worker and Studio not rerun: their dependencies did not change",
+    "No live server change; no model call"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9986,
+      "sha256": "f07ae2da86f65a249ed33245e8f7ca9f9f98ce353a96edff367585048a493d2f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/adr/0007-可观测性.md",
+      "bytes": 3973,
+      "sha256": "4fe2bdfa41bde3b026451c768ce09477ac63c1cdb2ed1712323156b944e25ecb",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 66855,
+      "sha256": "982c0103185aa91c0a23c2a81f57685f7c4d7c23f5d6787c201ca0367fa901af",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core-banking/pom.xml",
+      "bytes": 2337,
+      "sha256": "591f98caecea2b45ee42680de9b28a5c116468d946e550e3af883600594a31d4",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/README.md",
+      "bytes": 9482,
+      "sha256": "82e1ad5338cd2261ab693a846fc634c150146390fbdd7ffbba9e5a58ff227c13",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/pom.xml",
+      "bytes": 3309,
+      "sha256": "c8cb9300105b8b7bb9c8105fb82ce10a70656b46394c2a4a4444d1552e9e91e0",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PostgresMigrationIT.java",
+      "bytes": 3015,
+      "sha256": "72ce0420512aac486484dfdede70b9184b93b7b9e5e4984a29c36411b455910c",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/semantic/pom.xml",
+      "bytes": 6627,
+      "sha256": "a066930224ac657ae4dcf3437c586f53d7b2960a5f59d83b3b21d59f22fe899f",
+      "operation": "modify"
+    }
+  ]
+}

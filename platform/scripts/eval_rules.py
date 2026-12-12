@@ -9,8 +9,9 @@ expectedDecisions is non-empty and every expected decision has exactly that stat
 
 Ontology validation is not part of this layer: every package here carries seedObjects, and Core validates the
 ontology against the seed snapshot it builds (OntologyBundleService), which plain /validate cannot reproduce (target
-coverage would be incomplete). Core runs that validation for the domain applications in layer 2 (the delivery
-drill's --evaluate-domains); for examples/ and banking/packages/ it is not run in CI.
+coverage would be incomplete). For examples/ and banking/packages/ the Core integration test PackageOntologyIT does it
+in the same CI job, on the real engine and Worker; for the domain applications Core does it in layer 2 (the delivery
+drill's --evaluate-domains).
 
 No model is called. The report records package digests, every expected/actual pair and the commit; never the token.
 Classification SYNTHETIC_GOLDEN_REAL_ENGINE: synthetic rule cases, not business acceptance.
@@ -36,14 +37,14 @@ PACKAGES = [
     'banking/packages/bank-corporate-account.json', 'banking/packages/bank-credit-exposure.json',
     'banking/packages/bank-credit-materials.json', 'banking/packages/bank-knowledge.json',
     'banking/packages/bank-sme-presign.json', 'banking/packages/bank-wealth-suitability.json',
-    'domains/banking/1.1.1/applications/bank-corporate-account.json',
-    'domains/banking/1.1.1/applications/bank-credit-exposure.json',
-    'domains/banking/1.1.1/applications/bank-credit-materials.json',
-    'domains/banking/1.1.1/applications/bank-knowledge.json',
-    'domains/banking/1.1.1/applications/bank-sme-presign.json',
-    'domains/banking/1.1.1/applications/bank-wealth-suitability.json',
-    'domains/human-resources/1.1.1/applications/human-resources.json',
-    'domains/manufacturing/1.1.1/applications/manufacturing.json',
+    'domains/banking/1.1.2/applications/bank-corporate-account.json',
+    'domains/banking/1.1.2/applications/bank-credit-exposure.json',
+    'domains/banking/1.1.2/applications/bank-credit-materials.json',
+    'domains/banking/1.1.2/applications/bank-knowledge.json',
+    'domains/banking/1.1.2/applications/bank-sme-presign.json',
+    'domains/banking/1.1.2/applications/bank-wealth-suitability.json',
+    'domains/human-resources/1.1.2/applications/human-resources.json',
+    'domains/manufacturing/1.1.2/applications/manufacturing.json',
 ]
 SEARCHED = ['examples', 'banking/packages', 'domains']  # under domains/ only the current version (domains/manifest.json)
 

@@ -1,0 +1,120 @@
+{
+  "revisionId": "20261212-business-user-access-v1",
+  "recordedAt": "2026-12-12T00:56:44.941374+00:00",
+  "baseCommit": "6d6c0f1de43c96b67ba3dd5524fa10802b727916",
+  "scope": "业务用户（BUSINESS_USER）可以使用业务工作台：查看已授权应用、提交一次性事项、跟进本人事项并下载成果；建设、治理、通用运行与数据接口仍对其关闭。用户 2026-12-12 决定（Allow business reads）。",
+  "changes_summary": [
+    "Core：业务入口单独放行，任务提交走 createBusinessTask 和 executionSnapshot(...,true)，运行请求带服务端写入的 _businessEntry 标记（客户端带此字段报 400）；创建、执行开始（RunService.execute）、执行回调授权按标记接受 BUSINESS_USER，受控操作与流程不变",
+    "Core：新增 business.submit 治理动作（OPA 效果 submit）",
+    "Core：新增 BusinessUserSurface 接口白名单，有效角色只有 BUSINESS_USER 的账号只能调用 /api/me、业务应用列表/详情/提交、本人事项列表/详情、/api/data/business-apps|business-tasks、本人成果 HTML/证据/PDF，其余返回 403 BUSINESS_SURFACE_ONLY",
+    "OPA 默认策略：BUSINESS_USER 读取限定为 business_user_reads 8 项（business、package、domain、data、snapshot、run、execution、capability 的 read）；submit 效果只允许 business.submit；Worker 的只读工具调用（带 capabilityId、无 action）；manage/write 一律不放开",
+    "新增 deploy/opa/policy_test.rego（9 项），CI security job 用按 digest 固定的 opa 1.4.2 运行 opa test，挡合并",
+    "capacity-check.py 和 release-gate.py：任务状态轮询改为业务工作台实际使用的 GET /api/business/tasks/{id}（白名单关闭了 /api/runs/{id}）"
+  ],
+  "policyReadsTrace": "沙箱 Mock 栈（opa 决策日志 decision_logs.console=true），BUSINESS_USER 账号逐次提交制造领域确定性应用任务，按被拒绝的决策逐项补齐：package.read → data.read → domain.read → execution.read → capability.read → Worker 只读工具调用；补齐后任务 COMPLETED，无其他拒绝",
+  "verification": {
+    "coreTests": "BusinessUserAccessTest 7/7（含执行开始的正反两面与变异检查：去掉 RunService.execute 的修改后该测试失败）、BusinessUserSurfaceTest 4/4；Core + core-banking 全量 mvn test 通过",
+    "opaTests": "opa test 9/9；变异检查：去掉工具规则的 not input.action 后 8/9，business_user_reads 加入 governance.read 后 6/9",
+    "opsTests": "scripts/tests 349 passed",
+    "sandboxEndToEnd": "沙箱 Mock 栈（重建 core-banking 镜像），BUSINESS_USER 账号：/api/me 角色 BUSINESS_USER；应用列表 200、详情 200（READY）；提交 200，事项 COMPLETED 并生成成果，成果 200；/api/packages、/api/data/packages、/api/data/runs、/api/runs/{id} 均 403"
+  },
+  "notCovered": "业务工作台的项目协作、自助查询、智能助理、变更与工单、待对账、应用内业务页面（对象维护、受控操作）对只有 BUSINESS_USER 的账号仍关闭；Studio 界面未改（这些页签对此类账号会显示拒绝），是否开放待用户决定。没有用浏览器走一遍业务工作台界面，只做了接口级验证。",
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 17722,
+      "sha256": "ace7728fa5f5591b6f697a2a206ef2ea5fb40336bd1799527c76498662c8d395",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 11974,
+      "sha256": "0f4c9a2f311193d765dd33194c5a37f27392819747937a4a2f08006eb69ff8ef",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 74707,
+      "sha256": "e2208c4edbc1690524faaf0c06bf8d6196e2bb01860dca2c0e72a406248d3e9d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessApplicationService.java",
+      "bytes": 29883,
+      "sha256": "59c490ec1084001ffeef01e8aee754ba9568aced64ce2930ef84f0481eb4d7af",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessUserSurface.java",
+      "bytes": 3101,
+      "sha256": "5815dedf81271d739d08b9502c6d5e5909aa36a5407676692d870b1c43625a6e",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 14550,
+      "sha256": "9e906e7d2942ebbbc643b253b7264f5268e9e15d7078bf8c8671ba160b3a90db",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/GovernanceService.java",
+      "bytes": 8145,
+      "sha256": "95bdef039adaa742256c6556183082dd8fbbb7b91d25b95021d08c6b0d7955cf",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformService.java",
+      "bytes": 47315,
+      "sha256": "812ae9b27e01c782c0215e6e6aea66213bacd1a537c0d53a77ab3ad3cf40aa5a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 59225,
+      "sha256": "a1ff7c3f922d54b42138f944d392192c389b04d85cd0940dcc184c5fbe1e6cbe",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserAccessTest.java",
+      "bytes": 7965,
+      "sha256": "bd7311e7c4961d6d589164c52704ab2bff4c68a693266d36795b25bcdad50bae",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserSurfaceTest.java",
+      "bytes": 4728,
+      "sha256": "3148438462cff32bc2ae685cc43fdef39d0ded2bf72dbff31683aeb43151423c",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/opa/policy.rego",
+      "bytes": 2901,
+      "sha256": "b7422169f08169fc58d39daeada2fb7e4a7fc86dbdea4a65d5dbf6f413cb4ffc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy_test.rego",
+      "bytes": 3175,
+      "sha256": "2eb05f08f890dfe26b4bf4edeefe56cc98d11b525f25db122bc6d247096314a7",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/capacity-check.py",
+      "bytes": 17421,
+      "sha256": "26391ad25b1743eee86d12dc89f15d9f883e0c8691bc72a4138bbb8df874bf96",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/release-gate.py",
+      "bytes": 29730,
+      "sha256": "da6e1ccfc63176f0dac14c20cb4dd5398dbac472c6d4a76c10e6912e9036dc55",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_release_guards.py",
+      "bytes": 16918,
+      "sha256": "ef59a8143b8fd8bfc4179a30879501240907c041c102ed60e47c91196ec1c605",
+      "operation": "modified"
+    }
+  ]
+}

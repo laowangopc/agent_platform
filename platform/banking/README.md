@@ -91,6 +91,6 @@ python banking/install.py --stage apps --core-url http://127.0.0.1:8080 --mock-u
 - `local/verify_banking_workflow.py`：实际Temporal签前起草／复核、阻断问题、正文变化、缺模板字段专项；`--exercise-restart` 在人工待办期间实际重启HTTP和Temporal Worker并继续。该夹具使用本地headless Temporal及合成RSA身份，不替代生产Temporal、Keycloak或正式客户验收。
 - `audit_assets.py`：只做 Schema、来源标记、共享定义、不同向量、映射及摘要静态检查。RDF 语法仅在 rdflib 可用时检查；完整 Jena/HermiT 和 FEEL 要等集中验证。
 
-生成顺序为 `python banking/generate_packages.py`，然后 `python -m banking.generate_business_cases`；`manifest.json` 保留各资产 SHA256、来源和未运行边界。没有实测结果时不把生成数、静态 PASS 或编译通过替代业务验收。
+生成顺序为 `python banking/generate_packages.py`，然后 `python -m banking.generate_business_cases`，再由 `python scripts/build_domain_assets.py` 生成领域资产。包内本体和形状由语义引擎的唯一生成器产生（`scripts/model_generate.py` 调用已构建的引擎 jar，需先 `mvn -B -ntp -f semantic/pom.xml package -DskipTests`，或用 `UAP_SEMANTIC_JAR` 指定），手写部分只有与银行参考本体的对齐（`subClassOf core:Entity`）；CI 会重新生成并要求与提交的字节一致。`manifest.json` 保留各资产 SHA256、来源和未运行边界。没有实测结果时不把生成数、静态 PASS 或编译通过替代业务验收。
 
 验收工具对输入用例集执行单次读取，并按原字节归档及校验SHA256；不会因重排JSON、换行或BOM变更输入身份。历史重新序列化副本及失败发行校验保留，原154条结果未改写；修复后的六应用专项另行记录。

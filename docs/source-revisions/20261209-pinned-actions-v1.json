@@ -1,0 +1,76 @@
+{
+  "revisionId": "20261209-pinned-actions-v1",
+  "recordedAt": "2026-12-09T08:17:50.105783+00:00",
+  "baseCommit": "451e3608d39084d047716c2e35cf513424a7e10f",
+  "scope": "Pin every GitHub Actions reference in the 4 workflows to an immutable reference (user decision 2026-12-09). Actions are pinned to the commit SHA of the latest patch tag of the major version already in use, with the version as a comment (all six are lightweight tags, so the tag object is the commit). The images run by CI (services postgres, docker run gitleaks and trivy) are pinned by their registry index digest while keeping the tag for readability. New guard platform/scripts/ci/pinned_actions.py in the lint-changed job: uses must be owner/repo@<40 hex> followed by a version comment, local ./ actions are exempt, docker:// actions, services/container images and the image of each docker run (shell continuations joined, options parsed; unknown options make the run unparsable and fail) must carry @sha256 digests. Delivery manual 7.1.1 explains how to move a pin; the CURRENT gap row is removed. Out of scope: Dependabot, and digest pinning of the delivery images under deploy/.",
+  "pins": {
+    "actions/checkout": "v4.4.0 11d5960a326750d5838078e36cf38b85af677262",
+    "actions/setup-java": "v4.9.1 cf277c60eb25467037889841efdb72551f06f6c3",
+    "actions/setup-node": "v4.4.0 49933ea5288caeca8642d1e84afbd3f7d6820020",
+    "actions/setup-python": "v5.6.0 a26af69be951a213d495a4c3e4e4022e16d87065",
+    "actions/upload-artifact": "v4.6.2 ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "astral-sh/setup-uv": "v6.8.0 d0cc045d04ccac9d8b7881df0226f9e82c39688e",
+    "postgres:16": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "zricethezav/gitleaks:v8.28.0": "sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854",
+    "aquasec/trivy:0.63.0": "sha256:6fb0646988fcd2fdf7bf123f7174945ebc2c9c72d1fa1567c8d7daeeb70f8037"
+  },
+  "resolution": "Action SHAs from git ls-remote --tags against the public action repositories (the GitHub API in this session is scoped to this repository); image digests from the Docker Hub registry manifest HEAD (docker-content-digest); the gitleaks digest matches the id of the image already pulled in the sandbox.",
+  "actuallyRun": [
+    "CI guard tests 5 passed (3 new: accepted pins, 8 kinds of rejected references, repository workflows pinned)",
+    "pinned_actions.py on the 4 workflows: 42 unpinned references before the change, none after"
+  ],
+  "notRun": [
+    "GitHub Actions blocked by account billing since 2026-12-08, so the pinned workflows have not run on GitHub; a wrong SHA would only show there",
+    "actionlint is not installed in the sandbox"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 14758,
+      "sha256": "7587b95b3a75622cba386f0cfc6fdde8b1e78190435f551e088bd8b8bec3bbdf",
+      "operation": "modify"
+    },
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 6689,
+      "sha256": "479a2b0a86bb8137320959de22a493199c255db994e779001be5051918dc2c41",
+      "operation": "modify"
+    },
+    {
+      "path": ".github/workflows/orchestration-contract.yml",
+      "bytes": 2161,
+      "sha256": "95d89a6dbcf1ec1fa4e5d4400c263b75efd5f109a519d30837074a74c00fafff",
+      "operation": "modify"
+    },
+    {
+      "path": ".github/workflows/orchestration-upstream.yml",
+      "bytes": 4936,
+      "sha256": "2af46880e4741969f2b28a5f2ffc1bbc134d054d74e5123c4a9ae298720c28e6",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 9769,
+      "sha256": "1030f878c59fa271ab7a85f499dd6bfdbea9a69356883a415bed64cc5684b42f",
+      "operation": "modify"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 64129,
+      "sha256": "82022c138ac11665a471d263a92b2db0c7b196f0fdc109215e287f07404d481a",
+      "operation": "modify"
+    },
+    {
+      "path": "platform/scripts/ci/pinned_actions.py",
+      "bytes": 5546,
+      "sha256": "f0d28aa476d69fcde20717d8cca4eb8e447925a9ed7394c034601e7d121c0cd8",
+      "operation": "add"
+    },
+    {
+      "path": "platform/scripts/tests/test_ci_checks.py",
+      "bytes": 4661,
+      "sha256": "278e86833cd3baeabdee7183e8948b7a192464e23d6a7e488264a39a461377f9",
+      "operation": "modify"
+    }
+  ]
+}

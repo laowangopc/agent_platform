@@ -1,0 +1,115 @@
+{
+ "revisionId": "20261211-strategy-registry-studio-v1",
+ "recordedAt": "2026-12-11T10:04:01.503680+00:00",
+ "baseCommit": "7a93ac700ec7d7ceeb27ed46479e2a3011640293",
+ "scope": "Studio page for the phase 4 slice 3 strategy registry, which until now had only the /api/strategies endpoints (user choice 2026-12-11). New construction-workbench route 'strategies' (推荐策略) in the build group, also open to reviewers: list strategies with active version; per-strategy versions (status, owner, effective period, rollbackTo, signed flag, config digest, review history) and the append-only activation log; register a version from a published package or a pasted config with effective period, rollbackTo and owner; submit, independent review (approve with optional note, reject with required reason), activate, roll back and retire with required reasons, each sending expectedRevision. Button availability mirrors StrategyRegistryService (ADMIN satisfies any role check; owner, creator and submitter never review); the server remains the authority. Chinese messages for STRATEGY_* error codes and audit labels, page help, manual chapter binding 3.16. No backend change. Operation manual 1.13 adds section 3.16 (text only, no new screenshot: existing figures are real cloud captures and the live environment was not touched); PDF regenerated with WenQuanYi Zen Hei. Known limit documented: OPERATOR-only accounts cannot enter the construction workbench (platformAccess unchanged), and owner/actor columns show platform user ids.",
+ "actuallyRun": [
+  "Studio npm run build: 187 script tests passed (incl. new strategy_registry_model.test.cjs and updated workspace_navigation.test.cjs), tsc, vite build with the manual gate after PDF regeneration",
+  "Browser end-to-end in the sandbox (Playwright Chromium, Vite dev server): real Core jar on a TEST_ONLY local PostgreSQL 16 database, real Worker (/strategies/validate), TEST_ONLY loopback OIDC issuer written for this check (scratchpad, not committed); roles assigned through the real /api/users admin API after bootstrap admin; 18 steps passed: builder registers 1.0.0, 2.0.0 (rollbackTo 1.0.0) and 3.0.0 and submits; owner sees no review button; reviewer cannot register; second person approves and signs 1.0.0 and 2.0.0; rejection without reason blocked, then rejected with reason; reviewer cannot activate; admin activates 1.0.0 then 2.0.0, rollback dialog names 1.0.0, rollback makes 1.0.0 active; activation log has 3 append-only records newest first; active version has no retire; 2.0.0 retired",
+  "line_endings, lint_changed, current_versions --check, pinned_actions, gitleaks on the branch range"
+ ],
+ "notRun": [
+  "Live environment (not touched); no model calls",
+  "Registration from a published package through the browser (the package path is covered by Core StrategyRegistry tests; the browser run used pasted configs)",
+  "Server-side self-review denial through the browser (the button is hidden for the owner; the server rule is covered by Core tests)",
+  "GitHub Actions: blocked by the account billing issue"
+ ],
+ "changes": [
+  {
+   "path": "docs/CURRENT.md",
+   "bytes": 10176,
+   "sha256": "91a266adb10ec2d176b146eb3b8295b5c79d64868aac3f9b852f492ac4f4b580",
+   "operation": "modified"
+  },
+  {
+   "path": "docs/私有化交付手册-20261113.md",
+   "bytes": 68160,
+   "sha256": "0b8c7de7e8dcfc70b70032ae73fe2fffb28d8aab12e81197b217aa099da44334",
+   "operation": "modified"
+  },
+  {
+   "path": "docs/重构总体方案-20261113.md",
+   "bytes": 23570,
+   "sha256": "d7d984bf1cb8c5d7a68139a117e01d2ec0289603a1cce4764c6e358cad0ed5d4",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/manual-downloads/manual.pdf",
+   "bytes": 1836388,
+   "sha256": "522cceef0e979ed8ce544dbdb9dcfd6650f06b4d0181426c5dde0256784b0320",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/manual-downloads/pdf-manifest.json",
+   "bytes": 612,
+   "sha256": "109ab85fd73f2f8f2ec91ccf74215c8451aa076b6e413f5bf069250a034c59c2",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+   "bytes": 63949,
+   "sha256": "024c94c42e612b25c5fd5ff5d6e95f1d9019bb91cc9529a4503b4c1c9cc7e4e9",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/manualSections.mjs",
+   "bytes": 1256,
+   "sha256": "6fd3c7b2b6650f595b01df856cef04772f753f94e4d5604e21cbb89d72e89d96",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/scripts/strategy_registry_model.test.cjs",
+   "bytes": 5410,
+   "sha256": "bebc9aba93f41e5b39106b312604d7c81261fae66dbfec566a94b11de8b71d2c",
+   "operation": "added"
+  },
+  {
+   "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+   "bytes": 4410,
+   "sha256": "275323e9f9f1974570bfb81784b2e1abad8144c19c9f2cd0cd31152c1a949301",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/App.tsx",
+   "bytes": 22699,
+   "sha256": "d2121ca341733146d44530d02d85df8cc6295ca9e46a03484a1380989ea28363",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/StrategyRegistry.tsx",
+   "bytes": 13364,
+   "sha256": "dbe83f9363fb2af10575060c89aed8051ef8796f457dccaa80deab0d1928c906",
+   "operation": "added"
+  },
+  {
+   "path": "platform/studio/src/auditLabels.ts",
+   "bytes": 6403,
+   "sha256": "66953174e2fe9081fbdb1248d9bbffbc631dd28c46e0d94088c1c044dc45eed8",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/display.ts",
+   "bytes": 52117,
+   "sha256": "6535812415c940ca439cd63d4b5cc6e60756c9951d8c1aaa6b9c9b56f853c8fe",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/pageHelp.ts",
+   "bytes": 4111,
+   "sha256": "81930ba1fbc943ef623193d43350cb1d4dd625b335333c8f70d0ad934669283c",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/studio/src/strategyRegistryModel.ts",
+   "bytes": 5155,
+   "sha256": "343b0e895fa66554dacab516c65ae5cdccf7ad9ca314b3deee7ff8589ae0e897",
+   "operation": "added"
+  },
+  {
+   "path": "platform/studio/src/workspaceNavigation.ts",
+   "bytes": 3760,
+   "sha256": "30af8620506f34d911f99e5f9abbd481903f6cea1bdf79fc78628524586e02b1",
+   "operation": "modified"
+  }
+ ]
+}

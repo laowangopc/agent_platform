@@ -97,6 +97,7 @@ services:
       GF_PLUGINS_PREINSTALL_DISABLED: "true"
       GF_NEWS_NEWS_FEED_ENABLED: "false"
       GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+      UAP_GRAFANA_JAEGER_URL: http://jaeger:16686
     volumes:
       - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./observability/grafana/dashboards:/etc/grafana/dashboards:ro

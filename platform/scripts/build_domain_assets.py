@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 OUT = ROOT / 'domains'
-VERSION = '1.1.1'
+VERSION = '1.1.2'
 RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 OWL = 'http://www.w3.org/2002/07/owl#'
 FIBO = 'https://spec.edmcouncil.org/fibo/ontology/'
