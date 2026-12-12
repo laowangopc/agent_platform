@@ -1,6 +1,6 @@
 # Core service
 
-Java 21 / Spring Boot 3.4.6. Local storage uses H2 file persistence; the production profile uses an explicitly configured PostgreSQL URL and JWT issuer. `UAP_DEV_TOKEN` is required for local authenticated access. Identity and tenant are server-owned locally; production accepts signed JWT identity claims, never caller identity headers. Internal service calls use `UAP_SERVICE_TOKEN`.
+Java 21 / Spring Boot 3.5.16. Local storage uses H2 file persistence; the production profile uses an explicitly configured PostgreSQL URL and JWT issuer. `UAP_DEV_TOKEN` is required for local authenticated access. Identity and tenant are server-owned locally; production accepts signed JWT identity claims, never caller identity headers. Internal service calls use `UAP_SERVICE_TOKEN`.
 
 The service binds to `127.0.0.1:8088` by default. Set `UAP_CORE_HOST=0.0.0.0` for a container network and expose only the intended ingress. `UAP_CORE_PORT`, `UAP_SEMANTIC_URL`, `UAP_WORKER_URL`, database settings and allowed origins are environment-configurable. No credentials are embedded in source.
 
