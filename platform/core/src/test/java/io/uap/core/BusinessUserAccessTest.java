@@ -93,5 +93,20 @@ class BusinessUserAccessTest {
   p.db.update("UPDATE agent_runs SET request_payload=? WHERE id=?",p.json.write(withoutMarker(stored(id))),id);
   assertEquals(false,authorization.authorize(id,inspect).get("allowed"));
  }
+ @Test void executionStartAcceptsABusinessOwnerOnlyForBusinessEntryRuns(){
+  String id=str(submit(customer),"id");
+  assertTrue(RunService.businessEntry(stored(id)));
+  var action=new LinkedHashMap<>(stored(id));action.put("kind","action");
+  assertFalse(RunService.businessEntry(action),"the marker never opens controlled actions");
+  assertFalse(RunService.businessEntry(withoutMarker(stored(id))));
+  p.db.update("UPDATE agent_runs SET request_payload=? WHERE id=?",p.json.write(withoutMarker(stored(id))),id);
+  var refused=assertThrows(ApiException.class,()->runs.execute(customer,id,false));
+  assertEquals(403,refused.status);assertEquals("FORBIDDEN",refused.code);
+  assertEquals("CREATED",p.text(p.one("SELECT status FROM agent_runs WHERE id=?",id),"status"),"a refused start leaves the run untouched");
+  // A marked business run passes the role gate and starts (the mocked worker then decides the outcome).
+  String marked=str(submit(customer),"id");
+  try{runs.execute(customer,marked,false);}catch(ApiException e){assertNotEquals("FORBIDDEN",e.code);}
+  assertNotEquals("CREATED",p.text(p.one("SELECT status FROM agent_runs WHERE id=?",marked),"status"),"the business owner's run started");
+ }
  static Map<String,Object> withoutMarker(Map<String,Object> request){var copy=new LinkedHashMap<>(request);copy.remove("_businessEntry");return copy;}
 }

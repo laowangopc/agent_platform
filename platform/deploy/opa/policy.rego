@@ -15,15 +15,30 @@ allow if {
   some role in input.context.roles
   role in {"ADMIN", "BUILDER", "OPERATOR"}
 }
-# BUSINESS_USER (业务用户) uses the business workbench only: read the actions on that path and submit a one-shot
-# task (effect "submit", action business.submit). Building, governance, packages and every manage/write stay closed.
-business_user_reads := {"business.read", "snapshot.read", "run.read"}
+# BUSINESS_USER (业务用户) uses the business workbench only: submit a one-shot task (effect "submit", action
+# business.submit) and follow it. Core and the Worker check these reads while they load the published application,
+# capture its authorized objects into a snapshot and execute the task for that user. They are internal checks: Core's
+# business-user surface guard (BusinessUserSurface) keeps the package, domain, data, run, capability, build and
+# governance endpoints closed to accounts that hold only this role. Every manage and write stays closed here.
+business_user_reads := {
+  "business.read", "package.read", "domain.read", "data.read",
+  "snapshot.read", "run.read", "execution.read", "capability.read",
+}
 allow if {
   input.context.tenantId != ""
   input.context.subject != ""
   input.effect == "read"
   "BUSINESS_USER" in input.context.roles
   input.action in business_user_reads
+}
+# Read-only tool calls of a task Core already authorized for this user (Worker capability check: capabilityId, no action).
+allow if {
+  input.context.tenantId != ""
+  input.context.subject != ""
+  input.effect == "read"
+  not input.action
+  input.capabilityId != ""
+  "BUSINESS_USER" in input.context.roles
 }
 allow if {
   input.context.tenantId != ""

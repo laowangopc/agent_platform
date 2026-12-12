@@ -4,7 +4,7 @@
 Two measurements (2026-12-11, platform SLO: synchronous platform APIs p95 <= 3 s, excluding model generation):
   * syncApi    every synchronous call, timed per endpoint: the 20 online users' workbench reads (/api/me, the
                application list and detail) for the whole duration of the task phase, task submission counted up to
-               "accepted" (the POST response), and run status reads while tasks are polled;
+               "accepted" (the POST response), and business task status reads (GET /api/business/tasks/{id}, what the workbench polls) while tasks are polled;
   * tasks      end-to-end time of each submitted task up to its terminal status (reported separately; includes
                model time when the application is in model mode, none in deterministic mode).
 
@@ -28,7 +28,7 @@ import threading
 import time
 from release_common import Client, image_ids, new_output, quote, save, utc
 
-SYNC_ENDPOINTS = ('GET /api/me', 'GET /api/business/apps', 'GET /api/business/apps/{id}', 'POST /api/business/apps/{id}/tasks', 'GET /api/runs/{id}')
+SYNC_ENDPOINTS = ('GET /api/me', 'GET /api/business/apps', 'GET /api/business/apps/{id}', 'POST /api/business/apps/{id}/tasks', 'GET /api/business/tasks/{id}')
 TERMINAL_WAIT = {'CREATED', 'RUNNING', 'APPROVED'}
 
 
@@ -226,7 +226,7 @@ def run(args, configuration, client_for, pool):
             deadline = time.monotonic() + args.timeout_seconds
             while run.get('status') in TERMINAL_WAIT and time.monotonic() < deadline:
                 time.sleep(.5)
-                run = recorder.call(local,'GET /api/runs/{id}','GET','/api/runs/'+quote(run['id']))
+                run = recorder.call(local,'GET /api/business/tasks/{id}','GET','/api/business/tasks/'+quote(run['id']))
             record.update(runId=run['id'],status=run.get('status'),passed=run.get('status') == 'COMPLETED' and bool(run.get('artifactId')) and not run.get('reportGenerationFailed'))
         except Exception as failure:
             record.update(passed=False,errorType=type(failure).__name__,status='UNVERIFIED_REQUEST_FAILURE')
