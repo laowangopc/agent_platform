@@ -117,7 +117,7 @@ def test_capacity_requires_synchronous_api_p95_within_three_seconds_recomputed_f
     assert gate.capacity(report,records,images) is False
     report, records, images = capacity_fixture()
     sync = report['measurements']['syncApi']
-    sync['samples'] = [s for s in sync['samples'] if s['endpoint'] != 'GET /api/runs/{id}']
+    sync['samples'] = [s for s in sync['samples'] if s['endpoint'] != 'GET /api/business/tasks/{id}']
     assert gate.capacity(report,records,images) is False  # every endpoint must be measured
     report, records, images = capacity_fixture()
     report['measurements']['syncApi']['samples'][0]['status'] = 503  # no failures allowed at maxFailureRate 0
@@ -310,7 +310,7 @@ def test_capacity_check_times_every_synchronous_call_without_payloads():
     summary = recorder.summary(3000)
     me = summary['endpoints']['GET /api/me']
     assert me['count'] == 26 and me['failures'] == 1 and me['p95Ms'] is not None
-    assert summary['endpoints']['GET /api/runs/{id}']['count'] == 0
+    assert summary['endpoints']['GET /api/business/tasks/{id}']['count'] == 0
     assert {s['status'] for s in summary['samples']} == {200, 503}
     assert 'secret-business-value' not in json.dumps(summary)
     assert set(summary['samples'][0]) == {'endpoint','status','latencyMs','atMs'}
