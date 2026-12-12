@@ -18,6 +18,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 class SnapshotReuseTest {
  @Autowired PlatformService p;@Autowired BusinessApplicationService business;
  @MockitoBean RemoteServices remote;
+ // Unknown identities by default (current() and record() return null), as in development: only same-process reuse.
+ @MockitoBean SnapshotReuseIdentity identity;
  Identity admin,operator,customer;
  static final String PACKAGE="snapshot-reuse-sample",VERSION="1.0.0",AGENT="assistant";
 
@@ -25,7 +27,7 @@ class SnapshotReuseTest {
   String tenant="snapshot-reuse-"+UUID.randomUUID();
   admin=new Identity(tenant,"admin",Set.of("ADMIN"));operator=new Identity(tenant,"operator",Set.of("OPERATOR"));
   customer=new Identity(tenant,"customer",Set.of("BUSINESS_USER"));
-  reset(remote);
+  reset(remote);reset(identity);unknownIdentity();
   when(remote.worker(eq("/contracts/validate-business-input"),anyMap())).thenReturn(Map.of("valid",true));
   when(remote.semantic(eq("/validate"),anyMap())).thenReturn(Map.of("valid",true,"consistent",true,"engine","MOCK_SNAPSHOT_REUSE_FIXTURE"));
   when(remote.semantic(eq("/decide"),anyMap())).thenReturn(Map.of("decisions",List.of(),"engine",Map.of("name","MOCK_SNAPSHOT_REUSE_FIXTURE")));
@@ -60,8 +62,8 @@ class SnapshotReuseTest {
   projections(0);
   assertEquals(3,reusedAudits(baseline));
   var audit=p.json.read(p.text(p.one("SELECT details FROM audit_events WHERE resource_id=? AND action_name='SNAPSHOT_REUSED' ORDER BY created_at LIMIT 1",baseline),"details"));
-  assertEquals(Set.of("digest"),audit.keySet(),"the audit records the digest only");
-  assertEquals(digest(baseline),audit.get("digest"));
+  assertEquals(Set.of("digest","matchedBy"),audit.keySet(),"the audit records the digest and how the snapshot qualified only");
+  assertEquals(digest(baseline),audit.get("digest"));assertEquals("process",audit.get("matchedBy"));
   assertEquals("READY",str(p.snapshot(customer,baseline),"status"));
  }
 
@@ -94,6 +96,7 @@ class SnapshotReuseTest {
  }
 
  @Test void snapshotsProjectedBeforeThisCoreStartedAreNotReused(){
+  // Identities unknown (the default here): a snapshot from before this process is not reused.
   p.db.update("UPDATE data_snapshots SET created_at='2000-01-01T00:00:00Z' WHERE tenant_id=? AND digest=?",customer.tenantId(),digest(baseline));
   String fresh=submit(customer);assertNotEquals(baseline,fresh);projections(1);
   assertEquals(fresh,submit(customer));projections(1);
@@ -102,5 +105,62 @@ class SnapshotReuseTest {
   String explicit=str(p.createSnapshot(operator,PACKAGE,VERSION),"id");
   assertNotEquals(baseline,explicit);assertEquals(digest(baseline),digest(explicit));projections(1);
   assertEquals(0,reusedAudits(explicit));
+ }
+
+ // Mockito would answer an empty map; null is what SnapshotReuseIdentity returns for unknown identities.
+ void unknownIdentity(){when(identity.current()).thenReturn(null);when(identity.record(anyMap())).thenReturn(null);}
+ static final String CORE="sha256:"+"1".repeat(64),ENGINE="sha256:"+"2".repeat(64),STORE="00000000-0000-4000-8000-000000000001";
+ static Map<String,Object> ids(String core,String engine,String store){var m=new LinkedHashMap<String,Object>();m.put("coreBuild",core);m.put("engineBuild",engine);m.put("snapshotStore",store);return m;}
+ void projectedBefore(Map<String,Object> recorded){
+  editPayloads(payload->payload.put("reuseIdentity",recorded));
+  p.db.update("UPDATE data_snapshots SET created_at='2000-01-01T00:00:00Z' WHERE tenant_id=? AND digest=?",customer.tenantId(),digest(baseline));
+ }
+ String lastReuseMatch(String sid){return str(p.json.read(p.text(p.one("SELECT details FROM audit_events WHERE resource_id=? AND action_name='SNAPSHOT_REUSED' ORDER BY created_at DESC LIMIT 1",sid),"details")),"matchedBy");}
+
+ @Test void sameBuildsReuseAcrossRestartsAndInstances(){
+  // Projected by an earlier Core process (or another Core instance) of the same Core build, engine build and engine store.
+  projectedBefore(ids(CORE,ENGINE,STORE));when(identity.current()).thenReturn(ids(CORE,ENGINE,STORE));
+  assertEquals(baseline,submit(customer));assertEquals(baseline,submit(operator));projections(0);
+  assertEquals("build",lastReuseMatch(baseline));
+ }
+
+ @Test void anyChangedBuildOrEngineStoreProjectsAgain(){
+  for(var now:List.of(ids("sha256:"+"9".repeat(64),ENGINE,STORE),ids(CORE,"sha256:"+"9".repeat(64),STORE),ids(CORE,ENGINE,"00000000-0000-4000-8000-000000000009"))){
+   unknownIdentity();projectedBefore(ids(CORE,ENGINE,STORE));when(identity.current()).thenReturn(now);
+   var before=sameContent();String fresh=submit(customer);assertFalse(before.contains(fresh),"changed identity "+now+" must not reuse");
+  }
+  projections(3);
+ }
+
+ @Test void aKnownDifferentIdentityIsNotReusedEvenWithinThisProcess(){
+  // The engine was replaced while this Core kept running: same process, but the recorded engine build differs.
+  editPayloads(payload->payload.put("reuseIdentity",ids(CORE,ENGINE,STORE)));
+  when(identity.current()).thenReturn(ids(CORE,"sha256:"+"9".repeat(64),STORE));
+  assertNotEquals(baseline,submit(customer));projections(1);
+ }
+
+ @Test void unknownCurrentIdentityFallsBackToThisProcessOnly(){
+  // Engine health unreachable or Core not running from the delivery jar: current() is null.
+  projectedBefore(ids(CORE,ENGINE,STORE));
+  assertNotEquals(baseline,submit(customer));projections(1);
+  editPayloads(payload->payload.put("reuseIdentity",ids(CORE,ENGINE,STORE)));
+  p.db.update("UPDATE data_snapshots SET created_at=? WHERE id=?",PlatformService.now(),baseline);
+  assertEquals(baseline,submit(customer));assertEquals("process",lastReuseMatch(baseline));projections(1);
+ }
+
+ @Test void snapshotsWithoutRecordedIdentityUseTheProcessRule(){
+  when(identity.current()).thenReturn(ids(CORE,ENGINE,STORE));
+  assertEquals(baseline,submit(customer),"created in this process before identities were recorded");assertEquals("process",lastReuseMatch(baseline));
+  p.db.update("UPDATE data_snapshots SET created_at='2000-01-01T00:00:00Z' WHERE tenant_id=? AND digest=?",customer.tenantId(),digest(baseline));
+  var before=sameContent();assertFalse(before.contains(submit(customer)),"older and without identity: not reused");projections(1);
+ }
+
+ @Test void newSnapshotsRecordTheIdentityTheEngineReported(){
+  when(remote.semantic(eq("/snapshot"),anyMap())).thenAnswer(inv->{Map<String,Object> input=inv.getArgument(1);return Map.of("id",input.get("id"),"status","READY","consistent",true,"validation",Map.of("valid",true),"engineBuild",ENGINE,"snapshotStore",STORE);});
+  when(identity.record(anyMap())).thenAnswer(inv->{Map<String,Object> projected=inv.getArgument(0);return ENGINE.equals(projected.get("engineBuild"))?ids(CORE,ENGINE,str(projected,"snapshotStore")):null;});
+  p.updateObject(admin,PACKAGE,VERSION,"Record","record-1",Map.of("expectedVersion",1,"values",Map.of("amount",3)),false);
+  String fresh=submit(customer);
+  assertEquals(ids(CORE,ENGINE,STORE),map(p.json.read(p.text(p.one("SELECT payload FROM data_snapshots WHERE id=?",fresh),"payload")).get("reuseIdentity")));
+  assertEquals(digest(fresh),p.text(p.one("SELECT digest FROM data_snapshots WHERE id=?",fresh),"digest"),"the recorded identity is outside the content digest");
  }
 }
