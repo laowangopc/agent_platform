@@ -23,7 +23,9 @@ COPY --from=build /build/core/target/core-1.0.0-exec.jar /app/core.jar
 ENV LOADER_PATH=/app/extensions
 USER 10001:10001
 EXPOSE 8088
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]
+# Heap cap 60% of the container limit (about 900 MiB at compose's 1500m): metaspace, code cache, threads and direct
+# buffers need the remaining room; at 70% a fully grown heap left about 50 MB and the kernel could kill Core outright.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=60", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]
 
 # Banking deployments (uap/core-banking, compose.banking.yaml): the same Core plus the banking extension.
 FROM core AS core-banking

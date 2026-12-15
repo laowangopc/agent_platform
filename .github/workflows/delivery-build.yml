@@ -83,7 +83,11 @@ jobs:
       - name: Logs on failure
         if: failure()
         working-directory: platform
-        run: ./uapctl logs --env-file "$ENV_FILE" || true
+        run: |
+          # Container state first: a memory kill leaves no log line, only OOMKilled / exit 137 / a restart count.
+          docker ps -aq --filter label=com.docker.compose.project | xargs -r docker inspect -f '{{.Name}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restarts={{.RestartCount}} started={{.State.StartedAt}}' || true
+          sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -50 || true
+          ./uapctl logs --env-file "$ENV_FILE" || true
 
   domain-evaluation:
     # Evaluation layer 2: the domain applications' deterministic execution cases through Core's assembly evaluation,
@@ -136,4 +140,8 @@ jobs:
       - name: Logs on failure
         if: failure()
         working-directory: platform
-        run: ./uapctl logs --env-file "$ENV_FILE" || true
+        run: |
+          # Container state first: a memory kill leaves no log line, only OOMKilled / exit 137 / a restart count.
+          docker ps -aq --filter label=com.docker.compose.project | xargs -r docker inspect -f '{{.Name}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restarts={{.RestartCount}} started={{.State.StartedAt}}' || true
+          sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -50 || true
+          ./uapctl logs --env-file "$ENV_FILE" || true
