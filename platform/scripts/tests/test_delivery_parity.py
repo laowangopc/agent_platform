@@ -595,3 +595,27 @@ def test_production_backend_network_keeps_the_gateway_address_out_of_dynamic_all
             deploy_tool.validate_deployment({**values, 'UAP_BACKEND_DYNAMIC_RANGE': dynamic}, files, tmp_path / 'deployment')
     deploy_tool.validate_deployment({**values, 'UAP_BACKEND_SUBNET': '10.9.0.0/24', 'UAP_GATEWAY_IP': '10.9.0.2',
                                      'UAP_BACKEND_DYNAMIC_RANGE': '10.9.0.64/26'}, files, tmp_path / 'deployment')
+
+
+def test_worker_replicas_are_set_by_one_bounded_value_and_core_reaches_each(tmp_path):
+    import pytest
+    compose = json.loads((DEPLOY / 'compose.yaml').read_text(encoding='utf-8'))
+    worker = compose['services']['worker']
+    assert worker['scale'] == '${UAP_WORKER_REPLICAS:-1}' and 'container_name' not in worker
+    assert 'worker-data:/var/lib/uap/worker' in worker['volumes']  # replicas on one host share the tenant files
+    assert worker['environment']['UAP_WORKER_STATE_DSN'].startswith('postgresql://')  # and the state database
+    assert 'UAP_WORKER_REPLICAS=1' in (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    values = {'UAP_DATA_MODE': 'mock', 'UAP_RELEASE_MODE': 'strict', 'UAP_ENVIRONMENT_ID': 'site-mock',
+              'UAP_EXTERNAL_WRITES_FROZEN': 'true', 'BANKING_MOCK_TOKEN': 'x' * 32}
+    files = ['deploy/compose.yaml', 'deploy/compose.mock.yaml']
+    for count in ('1', '2', '8'):
+        deploy_tool.validate_deployment({**values, 'UAP_WORKER_REPLICAS': count}, files, tmp_path / 'deployment')
+    deploy_tool.validate_deployment(values, files, tmp_path / 'deployment')  # absent: one replica
+    for count in ('0', '9', '10', '-1', 'two', ''):
+        with pytest.raises(RuntimeError, match='UAP_WORKER_REPLICAS'):
+            deploy_tool.validate_deployment({**values, 'UAP_WORKER_REPLICAS': count}, files, tmp_path / 'deployment')
+    # Core re-resolves the Worker name and does not keep a connection to one replica for long.
+    dockerfile = (DEPLOY / 'Dockerfile.core').read_text(encoding='utf-8')
+    options = re.search(r'^ENV JDK_JAVA_OPTIONS="([^"]*)"$', dockerfile, re.M)
+    assert options and '-Dsun.net.inetaddr.ttl=10' in options[1].split()
+    assert '-Djdk.httpclient.keepalive.timeout=15' in options[1].split()

@@ -25,6 +25,7 @@ from .configuration import preflight_asset
 from .diagnostics import search_runs, event_matches, diagnose, confirm_diagnosis
 from .protocols import install_protocol_routes
 from .retention import install_retention_routes
+from .cluster_lock import AdmissionLock
 from .gateway import OpenGateway, OpenAuditMiddleware, install_open_routes, is_open_path, REPORT_CAPABILITIES
 
 KINDS = {'model', 'connection', 'tool', 'skill', 'ontology', 'agent', 'network'}
@@ -73,7 +74,8 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
     managed_holders = {}
     cancellation_requests = set()
     cancellation_operations = {}
-    submission_lock = asyncio.Lock()
+    submission_lock = AdmissionLock(store, 'submission')  # also across Worker replicas (cluster_lock)
+    cancel_watcher = None
 
     @asynccontextmanager
     async def lifespan(app):
@@ -83,6 +85,7 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
                 task.cancel()
         if active:
             await asyncio.gather(*active, return_exceptions=True)
+        submission_lock.close()
 
     app = FastAPI(title='智能体联调工作台', version='0.1.0', lifespan=lifespan)
     app.state.store, app.state.engine, app.state.active = store, engine, active
@@ -216,6 +219,7 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
         task = asyncio.create_task(selected())
         run_tasks[run_id] = task
         active.add(task)
+        watch_cancel_requests()
         def finished(value):
             active.discard(value)
             if run_tasks.get(run_id) is value:
@@ -226,12 +230,26 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
                 value.exception()
         task.add_done_callback(finished)
 
+    async def remote_cancel(run_id):
+        """Another live Worker replica executes the run: it picks the recorded request up within about a second
+        (watch_cancel_requests) and ends the run itself. Same 15 s bound as a local cancel."""
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + 15
+        while loop.time() < deadline:
+            run = store.get_run(run_id)
+            if run['status'] not in {'CREATED', 'RUNNING'}:
+                return run
+            await asyncio.sleep(0.2)
+        return store.interrupt_run(run_id, message='取消尚未取得执行器结束回执，请稍后核对。')
+
     async def cancel_once(run_id):
         run = store.get_run(run_id)
         if run['status'] not in {'CREATED', 'RUNNING'}:
             return run
         task = run_tasks.get(run_id)
         if task is None:
+            if store.request_cancel(run_id):
+                return await remote_cancel(run_id)
             return store.interrupt_run(run_id, message='无法确认执行进程已停止，请联系管理员核对。')
         cancellation_requests.add(run_id)
         try:
@@ -268,9 +286,33 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
             operation.add_done_callback(finished)
         return await asyncio.shield(operation)
 
+    async def cancel_requested_runs():
+        while run_tasks:
+            await asyncio.sleep(1)
+            try:
+                requested = await asyncio.to_thread(store.cancel_requests)
+            except Exception:  # noqa: BLE001 - the next poll retries
+                continue
+            for run_id in requested:
+                if run_id not in cancellation_operations:
+                    try:
+                        await cancel_run(run_id)
+                    except Exception:  # noqa: BLE001 - the requester reports an unconfirmed cancel after 15 s
+                        pass
+
+    def watch_cancel_requests():
+        """PostgreSQL: while this process executes runs, poll for cancel requests that reached another replica."""
+        nonlocal cancel_watcher
+        if not getattr(store, '_pg', False) or (cancel_watcher is not None and not cancel_watcher.done()):
+            return
+        cancel_watcher = asyncio.create_task(cancel_requested_runs())
+        active.add(cancel_watcher)
+        cancel_watcher.add_done_callback(active.discard)
+
     def observe_run(run_id, task):
         if task is not None:
             run_tasks[run_id] = task
+            watch_cancel_requests()
             if task in managed_holders:
                 managed_holders[task]['runId'] = run_id
 

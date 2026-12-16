@@ -173,6 +173,9 @@ def validate_deployment(values, files, root):
         fail('Explicit egress requires an administrator-provisioned UAP_EGRESS_NETWORK')
     if 'deploy/compose.external-s3.yaml' in files:
         validate_external_storage(values)
+    replicas = values.get('UAP_WORKER_REPLICAS', '1')
+    if not re.fullmatch(r'[1-8]', replicas):
+        fail('UAP_WORKER_REPLICAS must be 1..8 (Worker replicas on this host)')
     if 'deploy/compose.production.yaml' not in files:
         return
     port_text = values.get('UAP_HTTPS_PORT', '443')

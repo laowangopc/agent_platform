@@ -57,8 +57,14 @@
   live Workers are untouched. Earlier releases marked every unfinished run UNKNOWN as soon as a Worker started.
 * The recovery check gains `workbenchTenantSchemas`; the delivery drill writes a workbench asset and an encrypted
   credential before the upgrade and reads both back afterwards.
-* Not done yet for running several Worker replicas: cancel requests reach only the process executing the run, span
-  durations use an in-process clock, and Compose replicas / Core-to-Worker routing are not configured.
+* Several Worker replicas on one host (2026-12-16): set `UAP_WORKER_REPLICAS` (1..8, default 1; `uapctl check` rejects
+  other values). Replicas share the `worker-data` volume and the Worker state database. Core re-resolves `worker`
+  every 10 s and closes idle connections after 15 s, so added or recreated replicas get new requests; a request that
+  was already sent is never retried on another replica. A cancel request may reach any replica: for a run that another
+  live replica executes it is recorded in the database, and the owner picks it up within about a second and ends the
+  run itself. Admission checks (request numbers, one pending turn per conversation, protocol and media request ids)
+  are serialized across replicas by PostgreSQL advisory locks. A call node finished by another replica is timed on
+  the database clock. Running replicas on several hosts would also need shared file storage and is not supported.
 
 ## Per-release image tags
 

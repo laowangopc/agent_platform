@@ -131,7 +131,8 @@ async def _read_rpc(request, store, *, notifications=False, a2a=False):
 class Protocols:
     def __init__(self, gateway, caller, cancel_run):
         self.gateway, self.store, self.caller, self.cancel_run = gateway, gateway.store, caller, cancel_run
-        self.admission = asyncio.Lock()
+        from .cluster_lock import AdmissionLock
+        self.admission = AdmissionLock(self.store, 'protocol-admission')  # also across Worker replicas
 
     async def identity(self, request):
         identity = await _await(self.caller(request))
