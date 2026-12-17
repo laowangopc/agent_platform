@@ -9,7 +9,8 @@ import org.springframework.web.servlet.config.annotation.*;
 import org.springframework.web.util.pattern.*;
 /**
  * Accounts whose effective roles are only BUSINESS_USER may call the business-workbench surface and nothing else.
- * The access policy grants those accounts the internal reads that path needs (package, snapshot, run); this guard
+ * The access policy grants those accounts the internal reads that path needs (package, snapshot, run, analytics,
+ * collaboration); this guard
  * keeps the build, governance and generic run endpoints closed to them, whatever the policy says.
  */
 @Configuration
@@ -22,15 +23,31 @@ public class BusinessUserSurface implements WebMvcConfigurer {
    "GET /api/business/tasks","GET /api/business/tasks/{id}","GET /api/data/business-apps","GET /api/data/business-tasks",
    "GET /api/business/agent-chat/agents","GET /api/business/agent-chat/sessions","POST /api/business/agent-chat/sessions",
    "GET /api/business/agent-chat/sessions/{id}","POST /api/business/agent-chat/sessions/{id}/turns","GET /api/business/agent-chat/sessions/{id}/process",
-   "GET /api/artifacts/{id}","GET /api/artifacts/{id}/evidence","GET /api/artifacts/{id}/pdf")){
+   "GET /api/artifacts/{id}","GET /api/artifacts/{id}/evidence","GET /api/artifacts/{id}/pdf",
+   // Read-only 自助查询: queries and card runs only record an audit event; metric and card writes stay closed.
+   "GET /api/analytics/snapshots","GET /api/analytics/catalog","POST /api/analytics/query","GET /api/analytics/metrics",
+   "GET /api/analytics/metrics/{id}/versions/{version}","GET /api/analytics/cards","GET /api/analytics/cards/{id}","POST /api/analytics/cards/{id}/execute",
+   // Read-only 业务页面 inside an application; object writes, actions and workflows stay closed.
+   "GET /api/business/apps/{id}/runtime","GET /api/business/apps/{id}/objects/{type}",
+   // Read-only 项目协作 for projects an ADMIN added the account to; project, task, member and answer writes stay closed.
+   "GET /api/collaboration/projects","GET /api/collaboration/projects/{project}/tasks","GET /api/collaboration/projects/{project}/decisions",
+   "GET /api/collaboration/tasks/{task}","GET /api/collaboration/tasks/{task}/events","GET /api/collaboration/tasks/{task}/runs/{run}",
+   "GET /api/collaboration/tasks/{task}/files/{file}")){
    String[] part=route.split(" ",2);out.add(Map.entry(part[0],parser.parse(part[1])));}
   ALLOWED=List.copyOf(out);
  }
+ /** 业务页面 lists and statistics: the generic object collection, only in its business form, which first requires the
+  * application to be released to the caller; without business=true it reads any package version and stays closed. */
+ static final Set<String> BUSINESS_FLAG_ROUTES=Set.of("/api/data/objects","/api/data/objects/statistic");
  final org.springframework.beans.factory.ObjectProvider<GovernanceService> governance;
  /** Web-layer test slices run without the governance service and register no guard; the application always has it. */
  public BusinessUserSurface(org.springframework.beans.factory.ObjectProvider<GovernanceService> governance){this.governance=governance;}
  static boolean businessOnly(Set<String> roles){return roles.contains("BUSINESS_USER")&&Collections.disjoint(roles,STAFF);}
  static boolean allowed(String method,String path){var container=PathContainer.parsePath(path);for(var entry:ALLOWED)if(entry.getKey().equals(method)&&entry.getValue().matches(container))return true;return false;}
+ static boolean allowed(String method,String path,String[] businessFlag){
+  if(allowed(method,path))return true;
+  return method.equals("GET")&&BUSINESS_FLAG_ROUTES.contains(path)&&businessFlag!=null&&businessFlag.length==1&&businessFlag[0].equals("true");
+ }
  @Override public void addInterceptors(InterceptorRegistry registry){
   var governance=this.governance.getIfAvailable();if(governance==null)return;
   registry.addInterceptor(new HandlerInterceptor(){
@@ -39,7 +56,7 @@ public class BusinessUserSurface implements WebMvcConfigurer {
     if(!path.startsWith("/api/")||path.startsWith("/api/internal/"))return true;
     var auth=SecurityContextHolder.getContext().getAuthentication();
     if(auth==null||!(auth.getPrincipal() instanceof Identity who))return true;
-    if(!businessOnly(governance.effective(who).roles())||allowed(request.getMethod(),path))return true;
+    if(!businessOnly(governance.effective(who).roles())||allowed(request.getMethod(),path,request.getParameterValues("business")))return true;
     throw new ApiException(403,"BUSINESS_SURFACE_ONLY","Business users can only use the business workbench");
    }
   });

@@ -56,9 +56,10 @@ test('task detail opens the relevant view without representing unknown or partia
  for(const status of ['RUNNING','FAILED','UNKNOWN_EFFECT','PARTIAL','CREATED'])assert.equal(businessTaskDetailStart({status}),'progress');
  assert.equal(businessTaskDetailStart(undefined),'progress');
 });
-test('a BUSINESS_USER-only account sees apps, the assistant, its tasks and reports; closed routes are hidden, not refused',()=>{
+test('a BUSINESS_USER-only account sees apps, the assistant, read-only projects and self-service queries, its tasks and reports; closed routes are hidden, not refused',()=>{
  const allowed=roles=>flatten(businessGroups).filter(id=>businessRouteAllowed(id,roles));
- assert.deepEqual(allowed(['BUSINESS_USER']),['apps','assistant','tasks','reports']);
+ assert.deepEqual(allowed(['BUSINESS_USER']),['apps','assistant','collaboration','analytics','tasks','reports']);
+ for(const closed of ['changes','reconciliation','approvals','evidence'])assert.equal(businessRouteAllowed(closed,['BUSINESS_USER']),false,closed);
  const entries=allowed(['BUSINESS_USER']).map(id=>({id,label:id}));
  assert.deepEqual(Array.from(visibleWorkspaceGroups(businessGroups,entries),g=>g.id),['start','follow','results']);
  assert.ok(visibleWorkspaceGroups(businessGroups,entries).every(group=>group.entries.length>0));

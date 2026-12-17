@@ -22,7 +22,13 @@ public class CollaborationService {
  }
  Map<String,Object> taskRow(String task){return p.one("SELECT * FROM collaboration_tasks WHERE id=?",task);}
  Map<String,Object> authorized(Identity who,String task,boolean write){var r=taskRow(task);if(!who.tenantId().equals(p.text(r,"tenant_id")))throw ApiException.missing();check(who,p.text(r,"project_id"),write);return r;}
- public List<Map<String,Object>> projects(Identity who){return registry.list(who,"project").stream().filter(r->{try{check(who,str(r,"id"),false);return true;}catch(ApiException e){if(e.status==403||e.status==404)return false;throw e;}}).toList();}
+ /** Business-only accounts hold no registry read; they list just the projects an ADMIN made them a member of. */
+ List<Map<String,Object>> candidates(Identity who){
+  if(!BusinessUserSurface.businessOnly(governance.effective(who).roles()))return registry.list(who,"project");
+  governance.check(who,"collaboration.read",null,null);
+  return p.db.queryForList("SELECT a.* FROM platform_assets a JOIN collaboration_members m ON m.tenant_id=a.tenant_id AND m.project_id=a.id WHERE a.tenant_id=? AND a.kind='project' AND m.subject_id=? ORDER BY a.updated_at DESC",who.tenantId(),who.subject()).stream().map(registry::view).toList();
+ }
+ public List<Map<String,Object>> projects(Identity who){return candidates(who).stream().filter(r->{try{check(who,str(r,"id"),false);return true;}catch(ApiException e){if(e.status==403||e.status==404)return false;throw e;}}).toList();}
  public Map<String,Object> project(Identity who,Map<String,Object> body){
   return p.tx.execute(tx->{var r=registry.save(who,"project",null,body);p.db.update("INSERT INTO collaboration_members VALUES (?,?,?,'OWNER')",who.tenantId(),str(r,"id"),who.subject());return r;});
  }
