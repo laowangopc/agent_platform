@@ -1,0 +1,125 @@
+{
+  "revisionId": "20261216-business-user-assistant-v1",
+  "recordedAt": "2026-12-17T14:19:31.568356+00:00",
+  "baseCommit": "fab2de5aa1d17746a375b0d8739a9b920dca7c88",
+  "scope": "只有 BUSINESS_USER 角色的账号可以使用业务工作台的智能助理；其余未开放页签从这类账号的业务导航中隐藏。用户 2026-12-16 决定（只开放智能助理）。",
+  "changes_summary": [
+    "Core：HarnessService.create/turn 增加业务入口变体（authorizeEntry）：BUSINESS_USER 按 business.submit 检查，平台人员仍加查 harness.manage；发问经 RunService.createHarnessBusinessTurn 创建运行，带服务端 _businessEntry 标记；/api/harness 原入口不变（仍要求 OPERATOR/BUILDER）",
+    "Core：HarnessAgentAdapter 只在业务工作台渠道、且账号只有 BUSINESS_USER 时走业务入口；平台人员的会话路径不变",
+    "Core：BusinessUserSurface 白名单加入 /api/business/agent-chat 的 6 个接口；/api/harness、/api/v1 仍返回 403 BUSINESS_SURFACE_ONLY",
+    "OPA 默认策略：business_user_reads 加入 harness.read（9 项）；harness.manage 不放开；policy_test.rego 新增 1 项",
+    "Studio：只有 BUSINESS_USER 的账号业务导航只显示业务应用、智能助理、我的任务、我的成果；应用内“业务页面”隐藏，打开应用直接进入“提交事项”（原先该页调用的 runtime 接口对其返回 403）",
+    "文档：操作手册 1.16（第 2 章、2.3、角色表，PDF 重新生成，截图数量不变）；交付手册 §8.9；CURRENT.md"
+  ],
+  "verification": {
+    "coreTests": "新增 BusinessUserAssistantTest 5 项、BusinessUserSurfaceTest 路由表与 HTTP 嵌套用例扩充；Core 全量 mvn test 380 项通过。变异检查：去掉白名单中的发问接口、去掉 canRun 的业务入口、发问不走业务入口，各自对应的测试失败",
+    "opaTests": "opa test 10/10（opa 1.4.2，按 CI 固定的 digest）",
+    "studioTests": "node --test 191 项通过（新增业务用户导航用例）；npm run build 通过（含手册章节绑定与 PDF 摘要检查）",
+    "sandboxEndToEnd": "沙箱 Mock 栈（本分支重建 core-banking、studio、worker 镜像，真实 OPA 与 Worker），在 ci-eval 租户部署已发布的 manufacturing、human-resources 1.1.2；TEST_ONLY 账号 bauser-001（只有 BUSINESS_USER）：智能助理列出 2 个助手均可使用；两个助手各新建会话并发问，运行 COMPLETED（确定性模式，未调用语言模型），工作过程 200（20 条），本轮报告 200；另一业务用户读取该会话 404；/api/harness/sessions（GET/POST）、/api/packages、/api/v1/agents、/api/data/runs、/api/business/apps/{id}/runtime 均 403 BUSINESS_SURFACE_ONLY。临时从 OPA 策略去掉 harness.read 后新建会话被拒（403 ACCESS_SCOPE_DENIED，External policy denied access），恢复后通过——该规则是必要的，且没有发现其他缺失的读取",
+    "browser": "Playwright 以 bauser-002 登录：业务导航只有业务应用、智能助理、我的任务、我的成果；智能助理显示 2 张可使用的助手卡片；打开业务应用只有“提交事项”页签，无错误提示"
+  },
+  "notCovered": "模型模式（mode=model）的应用未在沙箱验证（只验证确定性应用，未调用真实模型）。银行扩展的理财与贷款助手仍按 run.manage 检查，未对业务用户开放。项目协作、自助查询、变更与工单、待对账、应用内业务页面仍对这类账号关闭，是否开放待定。平台人员账号的界面未在浏览器中复核，只有单元测试覆盖。",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 13275,
+      "sha256": "fadf22326c0860d64a6d54b90d55bebdda62a3bfe1796a0a9b197998a77efaa2",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 77990,
+      "sha256": "fbb34b06eb0a802d6315391febea29fa4ab275dfa4de1f3bf7b957d261848e62",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessUserSurface.java",
+      "bytes": 3378,
+      "sha256": "9ab021019b993e0fbab78b5b4539a77cca6a56be89c9a1defbfef0269f03e65d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/HarnessAgentAdapter.java",
+      "bytes": 6114,
+      "sha256": "90914c99c13e2d0cc22104cd8755c3d1667b1359115cbca5141a117c2c38d21e",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/HarnessService.java",
+      "bytes": 26359,
+      "sha256": "af714a9f7802e370f6e72c895899b141d2bdfbc07795a4dc044ce47ad6e23d1f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 59720,
+      "sha256": "9da19c790662412683d354cb047ef3dc6a0e3d4f32d0f2a3372a0567d5c6f3ec",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserAssistantTest.java",
+      "bytes": 7475,
+      "sha256": "88d58ebf49e8ba48526155ecac6551d45037fdd5bdaf88cc091a9c491c713332",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserSurfaceTest.java",
+      "bytes": 5579,
+      "sha256": "74abde9535bf7af8010553976b5105e4cc0d660845de63ce39e25b587e7012dd",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy.rego",
+      "bytes": 3136,
+      "sha256": "8029b05d1758828784d5dc966dfe859e8a832267841b0fd71dd1c86c9e6d1e82",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy_test.rego",
+      "bytes": 3482,
+      "sha256": "b57e9d4a2400863e0895a433e953f17db4c987083f753dd5ca3c106213251632",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1837484,
+      "sha256": "2f23b4d7cd4472fe769fc1ad17050d4061f948d46fa812f261356f893d5eb813",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 600,
+      "sha256": "97346836647a5573a2207de0e6fc194f0ef7ed66de88011ae534c78e97395df2",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 64798,
+      "sha256": "d09298f29da2ab2b1136618f6af7d4d2f7c501675e9740fdfe707505767bceb4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+      "bytes": 6276,
+      "sha256": "730177ba1e47e4bb7acf4946fdb8837ae4feef861a7e3e371f95fb7127974754",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/BusinessPortal.tsx",
+      "bytes": 24817,
+      "sha256": "9af91b24389a1d8f67d23d2b5106d9b525957c68aef681b2dd3bc6ed2855a9a4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/workspaceNavigation.ts",
+      "bytes": 4779,
+      "sha256": "ebb198e19d5985b35430988c7d5f4f5c6ce85a203eeeb8fd5306ce5aa0127412",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/source-revisions/20261216-business-user-assistant-v1.json",
+      "operation": "added",
+      "note": "本记录"
+    }
+  ]
+}
