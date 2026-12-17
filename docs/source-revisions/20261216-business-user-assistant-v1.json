@@ -88,8 +88,8 @@
     },
     {
       "path": "platform/docs/manual-downloads/pdf-manifest.json",
-      "bytes": 600,
-      "sha256": "97346836647a5573a2207de0e6fc194f0ef7ed66de88011ae534c78e97395df2",
+      "bytes": 612,
+      "sha256": "d98d60ab78f9946fd606101473055ee70d47eb322d1c844e594042b2ba22705f",
       "operation": "modified"
     },
     {
