@@ -25,19 +25,29 @@ test_business_user_reads_the_workbench_path if {
 }
 
 test_business_user_cannot_read_building_or_governance_data if {
-	every action in ["governance.read", "audit.read", "connection.read", "registry.read", "knowledge.read", "analytics.read", "approval.read", "user.read"] {
+	every action in ["governance.read", "audit.read", "connection.read", "registry.read", "knowledge.read", "approval.read", "user.read"] {
 		not uap.allow with input as req(["BUSINESS_USER"], "read", action)
 	}
 }
 
 test_business_user_reads_are_exactly_the_task_path if {
-	uap.business_user_reads == {"business.read", "package.read", "domain.read", "data.read", "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read"}
+	uap.business_user_reads == {"business.read", "package.read", "domain.read", "data.read", "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read", "analytics.read", "analytics.query", "collaboration.read"}
 }
 
 test_business_user_reads_but_never_manages_assistant_sessions if {
 	uap.allow with input as req(["BUSINESS_USER"], "read", "harness.read")
 	not uap.allow with input as req(["BUSINESS_USER"], "manage", "harness.manage")
 	not uap.allow with input as req(["READER"], "read", "harness.read")
+}
+
+test_business_user_reads_but_never_manages_analytics_or_projects if {
+	every action in ["analytics.read", "analytics.query", "collaboration.read"] {
+		uap.allow with input as req(["BUSINESS_USER"], "read", action)
+		not uap.allow with input as req(["READER"], "read", action)
+	}
+	every action in ["analytics.manage", "analytics.card.manage", "collaboration.manage", "package.manage"] {
+		not uap.allow with input as req(["BUSINESS_USER"], "manage", action)
+	}
 }
 
 test_business_user_runs_read_only_tools if {

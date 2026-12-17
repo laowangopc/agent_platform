@@ -25,15 +25,38 @@ class BusinessUserSurfaceTest {
    "GET /api/business/tasks","GET /api/business/tasks/t","GET /api/data/business-apps","GET /api/data/business-tasks",
    "GET /api/artifacts/x","GET /api/artifacts/x/evidence","GET /api/artifacts/x/pdf",
    "GET /api/business/agent-chat/agents","GET /api/business/agent-chat/sessions","POST /api/business/agent-chat/sessions",
-   "GET /api/business/agent-chat/sessions/s","POST /api/business/agent-chat/sessions/s/turns","GET /api/business/agent-chat/sessions/s/process"}){
+   "GET /api/business/agent-chat/sessions/s","POST /api/business/agent-chat/sessions/s/turns","GET /api/business/agent-chat/sessions/s/process",
+   "GET /api/analytics/snapshots","GET /api/analytics/catalog","POST /api/analytics/query","GET /api/analytics/metrics",
+   "GET /api/analytics/metrics/m/versions/1.0.0","GET /api/analytics/cards","GET /api/analytics/cards/c","POST /api/analytics/cards/c/execute",
+   "GET /api/business/apps/a/runtime","GET /api/business/apps/a/objects/Order",
+   "GET /api/collaboration/projects","GET /api/collaboration/projects/p/tasks","GET /api/collaboration/projects/p/decisions",
+   "GET /api/collaboration/tasks/t","GET /api/collaboration/tasks/t/events","GET /api/collaboration/tasks/t/runs/r","GET /api/collaboration/tasks/t/files/f"}){
    String[] part=route.split(" ");assertTrue(BusinessUserSurface.allowed(part[0],part[1]),route);}
   for(String route:new String[]{"GET /api/packages","POST /api/packages","GET /api/data/packages","GET /api/data/runs","POST /api/snapshots",
    "POST /api/runs","GET /api/runs/r","GET /api/audit","POST /api/business/tasks/t/approve","POST /api/business/tasks/t/resume",
-   "GET /api/business/apps/a/runtime","POST /api/business/apps/a/actions/x/execute","DELETE /api/business/apps/a","GET /api/business/apps/a/tasks",
+   "POST /api/business/apps/a/actions/x/execute","POST /api/business/apps/a/workflows/w/start","POST /api/business/apps/a/change-requests",
+   "POST /api/business/apps/a/objects/Order","PUT /api/business/apps/a/objects/Order/o","DELETE /api/business/apps/a/objects/Order/o",
+   "POST /api/analytics/metrics","PUT /api/analytics/metrics/m/versions/1.0.0","POST /api/analytics/metrics/m/versions/1.0.0/publish",
+   "POST /api/analytics/cards","PUT /api/analytics/cards/c",
+   "POST /api/collaboration/projects","PUT /api/collaboration/projects/p/members","POST /api/collaboration/projects/p/tasks",
+   "POST /api/collaboration/projects/p/decisions","POST /api/collaboration/tasks/t/actions",
+   "GET /api/change-requests","GET /api/business/change-requests","GET /api/registry/project","DELETE /api/business/apps/a","GET /api/business/apps/a/tasks",
    "POST /api/artifacts/x/revisions","GET /api/strategies","GET /api/events",
    "GET /api/harness/sessions","POST /api/harness/sessions","POST /api/harness/sessions/s/turns","POST /api/harness/sessions/s/cancel",
    "GET /api/harness/sessions/s/memories","DELETE /api/business/agent-chat/sessions/s","GET /api/v1/agents"}){
    String[] part=route.split(" ");assertFalse(BusinessUserSurface.allowed(part[0],part[1]),route);}
+ }
+
+ @Test void objectCollectionsOnlyInTheirBusinessForm(){
+  for(String path:new String[]{"/api/data/objects","/api/data/objects/statistic"}){
+   assertTrue(BusinessUserSurface.allowed("GET",path,new String[]{"true"}),path);
+   assertFalse(BusinessUserSurface.allowed("GET",path,null),path);
+   assertFalse(BusinessUserSurface.allowed("GET",path,new String[]{"false"}),path);
+   assertFalse(BusinessUserSurface.allowed("GET",path,new String[]{"true","false"}),path);
+   assertFalse(BusinessUserSurface.allowed("POST",path,new String[]{"true"}),path);
+  }
+  for(String path:new String[]{"/api/data/runs","/api/data/packages","/api/data/snapshots","/api/data/audit"})
+   assertFalse(BusinessUserSurface.allowed("GET",path,new String[]{"true"}),path);
  }
 
  @Nested
@@ -48,7 +71,9 @@ class BusinessUserSurfaceTest {
    for(var request:new org.springframework.test.web.servlet.RequestBuilder[]{get("/api/packages"),get("/api/data/packages"),get("/api/data/runs"),
     get("/api/runs/any"),get("/api/strategies"),post("/api/snapshots").contentType("application/json").content("{}"),
     post("/api/runs").contentType("application/json").content("{}"),get("/api/harness/sessions"),
-    post("/api/harness/sessions").contentType("application/json").content("{}"),post("/api/business/tasks/any/approve").contentType("application/json").content("{}")})
+    post("/api/harness/sessions").contentType("application/json").content("{}"),post("/api/business/tasks/any/approve").contentType("application/json").content("{}"),
+    post("/api/analytics/cards").contentType("application/json").content("{}"),post("/api/collaboration/projects").contentType("application/json").content("{}"),
+    post("/api/collaboration/tasks/any/actions").contentType("application/json").content("{}")})
     http.perform(withAuth(request)).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("BUSINESS_SURFACE_ONLY"));
   }
   @Test void workbenchEndpointsPassTheGuard() throws Exception {
@@ -57,6 +82,13 @@ class BusinessUserSurfaceTest {
    http.perform(get("/api/data/business-tasks").header("Authorization",AUTH)).andExpect(status().isOk());
    http.perform(get("/api/business/agent-chat/agents").header("Authorization",AUTH)).andExpect(status().isOk());
    http.perform(get("/api/business/agent-chat/sessions").header("Authorization",AUTH)).andExpect(status().isOk());
+   http.perform(get("/api/analytics/snapshots").header("Authorization",AUTH)).andExpect(status().isOk());
+   http.perform(get("/api/analytics/cards").header("Authorization",AUTH)).andExpect(status().isOk());
+   http.perform(get("/api/collaboration/projects").header("Authorization",AUTH)).andExpect(status().isOk());
+   http.perform(get("/api/data/objects").param("type","x").header("Authorization",AUTH)).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("BUSINESS_SURFACE_ONLY"));
+   // The business form passes the guard; the service then rejects the unknown application (not the guard's 403).
+   http.perform(get("/api/data/objects").param("business","true").param("packageId","missing").param("version","1.0.0").param("type","x").header("Authorization",AUTH))
+    .andExpect(result->assertNotEquals("BUSINESS_SURFACE_ONLY",com.jayway.jsonpath.JsonPath.read(result.getResponse().getContentAsString(),"$.code")));
   }
   org.springframework.test.web.servlet.RequestBuilder withAuth(org.springframework.test.web.servlet.RequestBuilder request){
    return servletContext->{var built=request.buildRequest(servletContext);built.addHeader("Authorization",AUTH);return built;};

@@ -1,0 +1,131 @@
+{
+  "revisionId": "20261217-business-user-readonly-v1",
+  "recordedAt": "2026-12-17T16:10:40.146580+00:00",
+  "baseCommit": "e6515a8f222ceebbf2c0af9a1692b28414dd407c",
+  "scope": "只有 BUSINESS_USER 角色的账号可以只读使用业务工作台的自助查询、应用内业务页面和项目协作；所有写操作保持关闭。用户 2026-12-17 决定（只读开放这三项；变更与工单、待对账这次不开）。",
+  "changes_summary": [
+    "Core：BusinessUserSurface 白名单加入只读接口——自助查询的数据版本、字段目录、指标、查询卡片读取以及 POST /api/analytics/query、POST /api/analytics/cards/{id}/execute（只执行查询并记审计）；业务页面的 runtime、objects 读取；项目协作的项目、任务、待确认问题、事件、历史运行、成果文件读取。GET /api/data/objects 与 /api/data/objects/statistic 只在带 business=true（先核对应用已对本人发布）时放行",
+    "Core：CollaborationService.projects 对只有 BUSINESS_USER 的账号改为按 collaboration_members 只列出本人所在项目，不再经过需要 registry.read 的通用登记接口；其余协作读取仍按 collaboration.read 与项目成员关系检查",
+    "OPA 默认策略：business_user_reads 加入 analytics.read、analytics.query、collaboration.read（共 12 项）；analytics.manage、analytics.card.manage、collaboration.manage 不放开；policy_test.rego 新增 1 项并更新精确列表",
+    "Studio：业务导航对这类账号显示业务应用、智能助理、项目协作、自助查询、我的任务、我的成果；应用内“业务页面”恢复显示并以只读方式呈现（Objects、BusinessApplication 新增 readOnly，隐藏新建、编辑、删除、保存和业务操作按钮及空的操作列）；ProjectCollaboration 新增 readOnly，隐藏新建项目、创建任务、回答问题、验收、重试、取消，空列表提示联系平台管理员加入项目；自助查询对无保存权限的账号隐藏“保存查询”“另存为”",
+    "文档：操作手册 1.17（第 2 章、2.1、2.7、2.8、角色表，PDF 重新生成，截图数量不变）；交付手册 §8.9；CURRENT.md"
+  ],
+  "verification": {
+    "coreTests": "新增 BusinessUserReadOnlyTest 3 项（自助查询读与卡片执行、业务页面读、项目协作按成员可见，以及各自的写操作 403/404 且数据不变）；BusinessUserSurfaceTest 路由表、business=true 条件路由与 HTTP 嵌套用例扩充；Core 与 core-banking 全量 mvn test 446 项通过。变异检查：去掉白名单中的项目列表接口，路由表与 HTTP 用例失败",
+    "opaTests": "opa test 11/11（opa 1.4.2，按 CI 固定的 digest）；去掉 collaboration.read 后 2 项失败",
+    "studioTests": "node --test 191 项通过（业务用户导航用例更新）；tsc 与 npm run build 通过（含手册章节绑定与 PDF 摘要检查）",
+    "sandboxEndToEnd": "沙箱 Mock 栈（Docker Hub 限流导致镜像无法重新构建，改为把本分支本地构建的 core/core-banking jar 与 Studio 前端包放入现有镜像；真实 OPA 挂载本分支策略），ci-eval 租户已部署 manufacturing、human-resources 1.1.2。TEST_ONLY 账号 bauser-001（只有 BUSINESS_USER）：自助查询数据版本 200、字段目录 200、查询 200、指标 200、ci-builder 建的共享卡片可见（canEdit=false）且执行 200；两个应用 runtime 200、objects 200；协作项目在 ADMIN 加为 VIEWER 前列表为空、任务 404，加入后项目、任务、待确认问题、任务详情、事件均 200；bauser-002 仍看不到该项目（列表空、任务 404）。所有写操作（卡片新建与修改、指标新建、对象新建/修改/删除、项目与任务新建、任务操作、回答、成员）以及 /api/change-requests、/api/registry/assets 均 403 BUSINESS_SURFACE_ONLY。线上 OPA 对业务用户 registry.read 判定 false（因此项目列表必须走成员表），analytics.read、analytics.query、collaboration.read 为 true，三项 manage 为 false。临时从策略去掉三项新读取后，项目列表、数据版本、查询卡片均 403 ACCESS_SCOPE_DENIED，恢复后 200",
+    "browser": "Playwright 以 bauser-001、bauser-002 登录：业务导航为业务应用、智能助理、项目协作、自助查询、我的任务、我的成果；遍历项目协作、自助查询、智能助理和两个应用的全部 13 个业务页面，没有写按钮、没有错误提示、没有被拒的接口请求。首轮浏览发现业务页面列表调用 GET /api/data/objects?business=true 被拒，补上条件路由后复核通过。bauser-002 的项目协作显示“暂无可查看的项目，请联系平台管理员把你加入项目。”"
+  },
+  "notCovered": "变更与工单、待对账仍对这类账号关闭（变更申请只对创建人可见，只读用户不能创建），是否开放要和“发起变更”一起决定。沙箱镜像是在现有镜像上替换 jar 与前端包，不是按 Dockerfile 全量重建；CI 会按 Dockerfile 构建。指标草稿与私人查询卡片对业务用户不可见只有单元测试覆盖。平台人员账号的界面未在浏览器中复核，只有单元测试覆盖。",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 13777,
+      "sha256": "e2d2712ed38322ad00ef18adb8a0cface6464fa5f92f52c0ebd713a205d6f48c",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 81561,
+      "sha256": "0b4f3a62c2493f8810f069d6750dacbffa2edad733d5bd7855806f73c6dd23a1",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessUserSurface.java",
+      "bytes": 5095,
+      "sha256": "7b12ac925faaa3a583f742e6bec2d39a1e9bb5f6668da0e0e7909f53da38cb9b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/CollaborationService.java",
+      "bytes": 23008,
+      "sha256": "ed27ab1d203898fa6ef09fd9f1a9bdfbe2acd50cc70fe064fcd8f79518019990",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserReadOnlyTest.java",
+      "bytes": 12135,
+      "sha256": "63ef1d516895cf681c2f152249336a4c9d519afc68c024543ca4247efda06254",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserSurfaceTest.java",
+      "bytes": 8852,
+      "sha256": "97c75f1cfad35a1f8608d253c1dadae3ee86d1a2be357a30e7b295903c4a0316",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy.rego",
+      "bytes": 3513,
+      "sha256": "d0a8ba6a8856a24969f5d0502c1b884b0d625480c7cd1c79a711f83427d0fc76",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy_test.rego",
+      "bytes": 3986,
+      "sha256": "927fcadbda958e5252108d3ff572f81b1cc2536c5fef6513365ae22eab95b89b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1838495,
+      "sha256": "69b978d9517fea49de0a268fe1023093fa50a4a83a5ad2e944040f56d1b8216f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "444569ec81061f4671e458d9b29ad9eb8dee2cdbdfdb067fc92af582c7c8f43d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 65923,
+      "sha256": "05cab21eb61a210db689d6e2db851e14fe40208705dd8f617d73b215a4720a03",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+      "bytes": 6497,
+      "sha256": "0d40d3a889c55676cd3c56232e6a383b44e44537ee46cbc95341f053d11c6f22",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/Analytics.tsx",
+      "bytes": 32853,
+      "sha256": "c71868157b9e0f4e68a2ed12b637be1e3611f24f149c65e647b140d7be2597fa",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/BusinessApplication.tsx",
+      "bytes": 14054,
+      "sha256": "aa5ee565e517897b4682bda05cc45db9b6034a8bc688311284f49e3673aa2d79",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/BusinessPortal.tsx",
+      "bytes": 24774,
+      "sha256": "de2a38a230d6268d85d5bd0f3572b1ce05b2a95a68215f99b24a3ba4eb74a78d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/Objects.tsx",
+      "bytes": 15304,
+      "sha256": "5fe75c1aff9542226b28a9208f6d353cf7e03b99250804cd9acb1764ba9e3fd9",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/ProjectCollaboration.tsx",
+      "bytes": 13659,
+      "sha256": "87a5bab2c88b6c637c537023a4df0d6b50bab777e661c1f038cf5439b77c7ef3",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/workspaceNavigation.ts",
+      "bytes": 4863,
+      "sha256": "c8258cbf6f8c87c56128d43e34daebea9e1288a5de8ced7616732f14bf321cdd",
+      "operation": "modified"
+    }
+  ]
+}
