@@ -74,6 +74,10 @@ DDL = [
     'CREATE INDEX IF NOT EXISTS open_turns_by_conversation ON open_conversation_turns(conversation_id,id)',
     '''CREATE TABLE IF NOT EXISTS public_reports (
         file TEXT PRIMARY KEY, artifact_id TEXT NOT NULL UNIQUE REFERENCES artifacts(id), created_at TEXT NOT NULL)''',
+    # Several Worker replicas: a cancel request recorded for the run's owner (who polls for it), and a span's start on
+    # the database clock, so another process can still compute its duration. Added to existing schemas in place.
+    'ALTER TABLE runs ADD COLUMN IF NOT EXISTS cancel_requested_at DOUBLE PRECISION',
+    'ALTER TABLE spans ADD COLUMN IF NOT EXISTS started_epoch DOUBLE PRECISION',
 ]
 
 ORDERED = ('assets', 'runs', 'spans', 'artifacts')

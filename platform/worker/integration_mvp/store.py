@@ -305,7 +305,31 @@ class Store:
         for row in db.execute("SELECT data FROM spans WHERE run_id=?", (run["runId"],)).fetchall():
             if json.loads(row["data"])["status"] == "STARTED":
                 return
-        db.execute("UPDATE runs SET owner_instance=NULL,lease_until=NULL WHERE id=?", (run["runId"],))
+        db.execute("UPDATE runs SET owner_instance=NULL,lease_until=NULL,cancel_requested_at=NULL WHERE id=?",
+                   (run["runId"],))
+
+    def request_cancel(self, run_id):
+        """PostgreSQL: record a cancel request for a run that another live Worker executes (it polls for it, see
+        `cancel_requests`). False when no live owner other than this process holds the run."""
+        if not self._pg:
+            return False
+        with self._transaction() as db:
+            run = self._run(db, run_id)
+            if run["status"] not in _ACTIVE:
+                return False
+            now = db.now()
+            row = db.execute("UPDATE runs SET cancel_requested_at=COALESCE(cancel_requested_at,?) WHERE id=? AND "
+                             "owner_instance IS NOT NULL AND owner_instance<>? AND lease_until>=? RETURNING id",
+                             (now, run_id, self._owner, now)).fetchone()
+        return row is not None
+
+    def cancel_requests(self):
+        """PostgreSQL: runs this process owns that another Worker has asked to cancel."""
+        if not self._pg:
+            return []
+        rows = self._db.execute("SELECT id FROM runs WHERE owner_instance=? AND cancel_requested_at IS NOT NULL "
+                                "ORDER BY row_order", (self._owner,)).fetchall()
+        return [row["id"] for row in rows]
 
     def _load_key(self):
         path = self.root / "private" / "credential-key.bin"
@@ -1126,7 +1150,11 @@ class Store:
                     "startedAt": _now(), "endedAt": None, "attemptNo": int(inputs.get("attemptNo", 1)),
                     "input": clean, "inputDigest": _digest(clean), "redaction": redaction,
                     "implementationRef": self.safe(implementation)}
-            db.execute("INSERT INTO spans VALUES (?,?,?)", (span_id, run_id, _dump(span)))
+            if self._pg:  # the database clock: another Worker process can finish this span and still time it
+                db.execute("INSERT INTO spans(id,run_id,data,started_epoch) VALUES (?,?,?,?)",
+                           (span_id, run_id, _dump(span), db.now()))
+            else:
+                db.execute("INSERT INTO spans VALUES (?,?,?)", (span_id, run_id, _dump(span)))
             self._lease(db, run_id)
             self._append_event(db, run, stage, "STARTED", span, span_id,
                                parent_span_id, call_id, caller_type)
@@ -1150,6 +1178,10 @@ class Store:
             ended = _now()
             start_clock = self._span_clocks.pop(span_id, None)
             duration = (time.monotonic() - start_clock)*1000 if start_clock is not None else None
+            if duration is None and self._pg:  # started by another Worker process (or before a restart)
+                started = db.execute("SELECT started_epoch FROM spans WHERE id=?", (span_id,)).fetchone()
+                if started is not None and started["started_epoch"] is not None:
+                    duration = max(0.0, (db.now() - started["started_epoch"]) * 1000)
             span.update({"status": status, "endedAt": ended,
                          "durationMs": round(duration, 3) if duration is not None else None,
                          "output": clean_output, "outputDigest": _digest(clean_output), "error": clean_error,

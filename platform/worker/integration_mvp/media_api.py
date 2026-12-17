@@ -15,7 +15,9 @@ from .store import MVPError
 from .siliconflow import SiliconFlow,audio_input
 
 def install_media_routes(app,settings):
-    store=app.state.store;gateway=app.state.gateway;active={};lock=asyncio.Lock()
+    store=app.state.store;gateway=app.state.gateway;active={}
+    from .cluster_lock import AdmissionLock
+    lock=AdmissionLock(store,'media')  # also across Worker replicas
     def config():
         return settings.get('siliconflow') or {}
     def binding(kind):
