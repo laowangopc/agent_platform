@@ -1,0 +1,121 @@
+{
+  "revisionId": "20261216-worker-replicas-v1",
+  "recordedAt": "2026-12-16T06:48:28.434392+00:00",
+  "baseCommit": "fab2de5aa1d17746a375b0d8739a9b920dca7c88",
+  "scope": "Worker 多实例（同一台主机）：UAP_WORKER_REPLICAS 设定副本数；补齐取消请求跨副本、防重复检查跨副本、调用节点耗时跨进程、Core 到 Worker 的地址重新解析",
+  "changes_summary": [
+    "deploy/compose.yaml：worker 服务 scale 取 ${UAP_WORKER_REPLICAS:-1}；.env.example 增加 UAP_WORKER_REPLICAS=1；scripts/deploy_tool.py 的 check 只接受 1～8",
+    "worker/integration_mvp/cluster_lock.py（新）：AdmissionLock，进程内 asyncio 锁之外，在 PostgreSQL 上按租户 schema 和锁名持有会话级咨询锁（独立连接，不占连接池）；替换 app.py 的 submission_lock、protocols.py 的 admission、media_api.py 的 lock",
+    "worker/integration_mvp/store.py + postgres_state.py：runs.cancel_requested_at、spans.started_epoch 两列（ALTER TABLE ... ADD COLUMN IF NOT EXISTS，已有 schema 原地补列）；request_cancel 只对另一个仍在续约的副本记录取消请求；cancel_requests 供执行副本查询；运行结束释放租约时清除请求；finish_span 在本进程没有起始时钟时按数据库时钟计算耗时",
+    "worker/integration_mvp/app.py：本进程没有该运行的任务且另一副本在执行时，记录请求并等待其结束（15 秒上限，与本地取消相同）；本进程执行运行期间每秒查询一次针对自己的取消请求，按本地取消处理，结果仍为 CANCELED",
+    "deploy/Dockerfile.core：ENV JDK_JAVA_OPTIONS=-Dsun.net.inetaddr.ttl=10 -Djdk.httpclient.keepalive.timeout=15（没有改 ENTRYPOINT 行，避免与 PR #28 冲突）；不对已发出的请求重试",
+    "文档：交付手册 §8.3 新增多副本说明、§11 第 4 条改为只剩跨主机；deploy/README.md、docs/CURRENT.md 同步"
+  ],
+  "verification": {
+    "unitTests": "integration_mvp/tests/test_worker_replicas.py 4 条（PostgreSQL）：跨副本取消得到 CANCELED 且由执行方清理、租约与请求清除；只对仍在续约的其他副本记录取消请求；另一 Store 结束的调用节点有耗时；两个应用实例在两个线程同时提交同一请求编号只建一个运行。变异检查：分别去掉远程取消、数据库时钟回退、跨进程锁（换回 asyncio.Lock），对应测试各自失败",
+    "suites": "本机 PostgreSQL 16：integration_mvp/tests 250 passed、3 skipped；tests 1569 passed、3 failed（tests/test_harness.py 三条 Harness 租约用例，在 main 的代码上单独运行同样失败，属本机环境，与本改动无关；CI 的 python-postgres 在 main 上通过）；SQLite：tests + integration_mvp/tests 1813 passed；scripts/tests 351 passed（新增副本数与 Core 选项检查）",
+    "composeStack": "沙箱 dockerd，mock 栈，重建 core-banking 与 worker 镜像，UAP_WORKER_REPLICAS=2，uapctl check 通过，两个 worker 容器运行。在两个容器内各起真实进程（共享卷 + 同一 PostgreSQL）：1）副本 1 执行的运行由副本 2 取消，0.83 秒返回 CANCELED、RUN_CANCELED、cleanupCompleted=true，副本 1 自己做了清理；2）副本 1 开始、副本 2 结束的调用节点耗时 3030 毫秒；3）两副本同一时刻提交同一请求编号，一个 202 一个 200，同一个运行；4）docker kill 执行运行的副本 1，副本 2 约 42 秒后标记 UNKNOWN（PROCESS_INTERRUPTED）。经 Core 跑 eval_domains 8/8 通过，期间两个副本分别收到 22 和 25 个请求，均无重启、无 OOM。Core 镜像内实测 sun.net.inetaddr.ttl=10、jdk.httpclient.keepalive.timeout=15 生效"
+  },
+  "observations": [
+    "多模态任务并发上限 2 按副本计算",
+    "银行推荐工具门禁的 SQLite 文件在共享卷上，同一主机多个进程靠 SQLite 文件锁共用",
+    "Core 的 JDK_JAVA_OPTIONS 会在启动时向标准错误打印一行 NOTE: Picked up JDK_JAVA_OPTIONS"
+  ],
+  "notCovered": [
+    "跨主机多副本：需要共享文件存储（对象存储），未做",
+    "没有经 Studio 界面在多副本下实测取消按钮（取消路径在容器内进程和单元测试中验证）",
+    "副本数 8 只做了配置校验，实测为 2"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 13261,
+      "sha256": "356f056fd90468aec73952c79e765155cd657c277c89737ccb4e775d006d0c40",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 77829,
+      "sha256": "a2ee01b8ee2a162a64fc3d2e6d1fa5525364de8e8d71973d55d822f7ca293c4a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 5461,
+      "sha256": "8fafecdd9c80f568961ed9625ffd46c08355b3c2e039fd894ec7f68050b14519",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.core",
+      "bytes": 2155,
+      "sha256": "1ef4aa33eae6bb23f7daeb996b3a7cdfba63c1fe1484d037255872e9cec7c944",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 46605,
+      "sha256": "896a1403f5335c2f577bb92f3760067e81b6f02413f849dfb27380dff300aa7b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 27958,
+      "sha256": "37c15fedefa093b8280989b5b7d03036dc893129951931ba73fb274b7165dcad",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 65534,
+      "sha256": "927d12b33de0fce0001727547f7b7e21ba91cd021a87c6c24c87c44b2eea74c2",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 43426,
+      "sha256": "388afd46ba4e6d6e8abf06647e2d94def99c51fa869d88ca701e912c9cf6c2cc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/app.py",
+      "bytes": 31658,
+      "sha256": "96082a0d586adc09416be923e578f892741f8ec8dc36dd4eee7ee28cf42fb46a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/cluster_lock.py",
+      "bytes": 3714,
+      "sha256": "17ad3bd2fd6e64a6afcdc4f09dbac0d438b82f6750c3ee48fb7516dfe50530fd",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/integration_mvp/media_api.py",
+      "bytes": 10937,
+      "sha256": "81e7d458a7a203aef1324e627ff0bb7e3d7aaf10b7447c4871c94e3907365f2b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/postgres_state.py",
+      "bytes": 10965,
+      "sha256": "e919403047df7f6cf55ee6c0f876df6e791f8c4e95af7bcf929711988a8d208b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/protocols.py",
+      "bytes": 34054,
+      "sha256": "84ba23aa5523c564604990ad90d1e562578bae52eb0bccd43813a16c6d829b2e",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/store.py",
+      "bytes": 81146,
+      "sha256": "5c6c87e291deb856891646cf0c77bb6522af483723289c45c6b4466012b3bc96",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_worker_replicas.py",
+      "bytes": 7546,
+      "sha256": "7fa61c182b1256f720df1488ef825890dfecd4b02b8ef4be5821db35a8d25ba7",
+      "operation": "added"
+    }
+  ]
+}
