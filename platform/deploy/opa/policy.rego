@@ -20,9 +20,11 @@ allow if {
 # capture its authorized objects into a snapshot and execute the task for that user. They are internal checks: Core's
 # business-user surface guard (BusinessUserSurface) keeps the package, domain, data, run, capability, build and
 # governance endpoints closed to accounts that hold only this role. Every manage and write stays closed here.
+# harness.read: the same user opens their own assistant sessions (智能助理, /api/business/agent-chat); Core keeps
+# /api/harness closed to them and turns are submitted through business.submit, never harness.manage.
 business_user_reads := {
   "business.read", "package.read", "domain.read", "data.read",
-  "snapshot.read", "run.read", "execution.read", "capability.read",
+  "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read",
 }
 allow if {
   input.context.tenantId != ""

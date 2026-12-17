@@ -46,10 +46,17 @@ public class HarnessService {
   }
   out.put("messages",messages);out.put("olderMessagesArchived",p.db.queryForObject("SELECT COUNT(*) FROM harness_messages WHERE tenant_id=? AND session_id=?",Long.class,who.tenantId(),session)>messages.size());out.put("memoryPolicy","explicit-user-notes-only; never authoritative business facts");return out;
  }
- public Map<String,Object> create(Identity who,Map<String,Object> input){
+ public Map<String,Object> create(Identity who,Map<String,Object> input){return create(who,input,false);}
+ /** businessEntry: opened from the business workbench assistant (/api/business/agent-chat). BUSINESS_USER may then open and
+  * drive its own sessions through business.submit, as with a one-shot business task; /api/harness stays OPERATOR/BUILDER. */
+ void authorizeEntry(Identity who,String pkg,boolean businessEntry){var effective=governance.effective(who);
+  if(!businessEntry){effective.require("OPERATOR","BUILDER");governance.check(who,"harness.manage",pkg,null);return;}
+  effective.require("OPERATOR","BUILDER","BUSINESS_USER");governance.check(who,"business.submit",pkg,null);
+  if(!Collections.disjoint(effective.roles(),Set.of("ADMIN","OPERATOR","BUILDER")))governance.check(who,"harness.manage",pkg,null);}
+ Map<String,Object> create(Identity who,Map<String,Object> input,boolean businessEntry){
   if(!Set.of("packageId","version","agentId","snapshotId","title","contextPolicy").containsAll(input.keySet()))throw ApiException.bad("Session creation rejects identity and environment overrides");
-  governance.effective(who).require("OPERATOR","BUILDER");String pkg=id(required(input,"packageId")),version=version(required(input,"version"));
-  governance.check(who,"harness.manage",pkg,null);p.requirePublished(who,pkg,version);var definition=p.rawPackage(who,pkg,version);String agent=id(required(input,"agentId"));
+  String pkg=id(required(input,"packageId")),version=version(required(input,"version"));
+  authorizeEntry(who,pkg,businessEntry);p.requirePublished(who,pkg,version);var definition=p.rawPackage(who,pkg,version);String agent=id(required(input,"agentId"));
   if(Json.list(definition.get("agents")).stream().noneMatch(a->str(a,"id").equals(agent)))throw ApiException.bad("Unknown Agent");
   String primary=str(map(definition.get("businessApp")),"agentId");if(primary.isBlank()&&!Json.list(definition.get("agents")).isEmpty())primary=str(Json.list(definition.get("agents")).getFirst(),"id");
   if(environments.strict()&&!agent.equals(primary))throw ApiException.bad("Strict application sessions must use their published primary Agent");
@@ -70,9 +77,10 @@ public class HarnessService {
   throw new ApiException(409,"READY_SNAPSHOT_REQUIRED","Application data is not ready; ask its maintainer to synchronize and validate data");
  }
  int bounded(Map<String,Object> values,String key,int fallback,int low,int high){Object value=values.getOrDefault(key,fallback);if(!(value instanceof Number n)||n.doubleValue()!=n.intValue()||n.intValue()<low||n.intValue()>high)throw ApiException.bad(key+" is outside its supported range");return ((Number)value).intValue();}
- public Map<String,Object> turn(Identity who,String session,Map<String,Object> input){
+ public Map<String,Object> turn(Identity who,String session,Map<String,Object> input){return turn(who,session,input,false);}
+ Map<String,Object> turn(Identity who,String session,Map<String,Object> input,boolean businessEntry){
   if(!Set.of("prompt","inputs","expectedRevision","clientTurnId").containsAll(input.keySet()))throw ApiException.bad("Session turns reject trusted binding and identity overrides");
-  governance.effective(who).require("OPERATOR","BUILDER");var current=row(who,session);governance.check(who,"harness.manage",p.text(current,"package_id"),null);
+  var current=row(who,session);authorizeEntry(who,p.text(current,"package_id"),businessEntry);
   String prompt=required(input,"prompt"),client=id(required(input,"clientTurnId"));if(prompt.length()>16000)throw ApiException.bad("Prompt exceeds 16000 characters");
   if(input.containsKey("inputs")&&!(input.get("inputs") instanceof Map))throw ApiException.bad("inputs must be an object");
   var incoming=Map.of("prompt",prompt,"inputs",map(input.get("inputs")));String digest=json.hash(json.write(incoming));
@@ -94,7 +102,7 @@ public class HarnessService {
    p.db.update("INSERT INTO harness_turns VALUES (?,?,?,?,?,?,'RUNNING',NULL,?,?)",turn,who.tenantId(),session,client,digest,json.write(request),now,now);
    p.db.update("INSERT INTO harness_messages VALUES (?,?,?,?,?,?,NULL,?)",PlatformService.uuid(),who.tenantId(),session,turn,"user",prompt,now);return null;
   });
-  try{var run=runs.create(who,request);complete(who,session,turn,run);return Map.of("session",get(who,session),"run",run);}
+  try{var run=businessEntry?runs.createHarnessBusinessTurn(who,request):runs.create(who,request);complete(who,session,turn,run);return Map.of("session",get(who,session),"run",run);}
   catch(RuntimeException e){p.db.update("UPDATE harness_sessions SET status='OPEN',revision=revision+1,updated_at=? WHERE id=? AND tenant_id=? AND status='BUSY' AND revision=? AND active_run_id IS NULL",PlatformService.now(),session,who.tenantId(),expected+1);p.db.update("UPDATE harness_turns SET status='FAILED',updated_at=? WHERE id=? AND run_id IS NULL",PlatformService.now(),turn);throw e;}
  }
  void validateRequest(Identity who,Map<String,Object> request){

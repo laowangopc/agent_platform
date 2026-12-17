@@ -15,6 +15,11 @@ export const businessGroups:readonly WorkspaceGroup[]=[
  {id:'follow',label:'跟进事项',description:'查看进度，处理变更与对账',routes:['tasks','changes','reconciliation']},
  {id:'results',label:'审核与成果',description:'核对依据，再查看交付',routes:['approvals','evidence','reports']}
 ];
+/** An account holding only BUSINESS_USER uses these business routes; Core (BusinessUserSurface) answers 403 for the rest, so they are hidden rather than shown and refused. */
+export const businessUserRoutes=new Set(['apps','assistant','tasks','reports']);
+const staffRoles=['ADMIN','BUILDER','OPERATOR','REVIEWER','READER'];
+export function businessUserOnly(roles:readonly string[]){return roles.includes('BUSINESS_USER')&&!roles.some(role=>staffRoles.includes(role));}
+export function businessRouteAllowed(id:string,roles:readonly string[]){return !businessUserOnly(roles)||businessUserRoutes.has(id);}
 export const reviewerStudioRoutes=new Set(['ontologies','assets','execution','system','domain-profiles','semantic-mappings','strategies']);
 /** OPERATOR (业务人员) activates and rolls back strategies; it sees no other construction route. */
 export const operatorStudioRoutes=new Set(['strategies']);

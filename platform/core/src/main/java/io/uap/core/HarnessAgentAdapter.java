@@ -26,8 +26,15 @@ public class HarnessAgentAdapter implements AgentAdapter {
         return ID;
     }
 
-    boolean canRun(Identity who) {
-        return !Collections.disjoint(p.governance.effective(who).roles(), Set.of("ADMIN", "BUILDER", "OPERATOR"));
+    /** Staff run Harness agents on any channel; a business-only account (BUSINESS_USER) only through the business workbench
+     *  assistant, as a business entry (business.submit, server-set run marker). Staff keep the Harness manage path unchanged. */
+    boolean canRun(AgentCaller caller) {
+        return !Collections.disjoint(p.governance.effective(caller.who()).roles(), Set.of("ADMIN", "BUILDER", "OPERATOR"))
+                || businessEntry(caller);
+    }
+
+    boolean businessEntry(AgentCaller caller) {
+        return caller.workbench() && BusinessUserSurface.businessOnly(p.governance.effective(caller.who()).roles());
     }
 
     /** The skill names an agent of {@code pkg} declares; shared by agent adapters. */
@@ -53,7 +60,7 @@ public class HarnessAgentAdapter implements AgentAdapter {
             var entry = map(pkg.get("businessApp"));
             boolean configured = !str(entry, "mode").isBlank() && !str(entry, "agentId").isBlank();
             boolean ready = Boolean.TRUE.equals(map(app.get("readiness")).get("ready"));
-            boolean runnable = canRun(who);
+            boolean runnable = canRun(caller);
             var row = new LinkedHashMap<String, Object>();
             row.put("key", "app:" + str(app, "id"));
             row.put("adapter", ID);
@@ -87,7 +94,7 @@ public class HarnessAgentAdapter implements AgentAdapter {
         body.put("agentId", agent.get("agentId"));
         body.put("title", str(agent, "name"));
         body.put("contextPolicy", Map.of("memoryEnabled", false));
-        return str(harness.create(caller.who(), body), "id");
+        return str(harness.create(caller.who(), body, businessEntry(caller)), "id");
     }
 
     @Override
@@ -104,7 +111,7 @@ public class HarnessAgentAdapter implements AgentAdapter {
     public String submit(AgentCaller caller, Map<String, Object> session, Map<String, Object> source, String clientTurnId,
                          long expectedRevision, String prompt, Map<String, Object> inputs, List<String> pendingPrompts) {
         var body = Map.<String, Object>of("clientTurnId", clientTurnId, "expectedRevision", expectedRevision, "prompt", prompt, "inputs", inputs);
-        return str(map(harness.turn(caller.who(), required(session, "sourceId"), body).get("run")), "id");
+        return str(map(harness.turn(caller.who(), required(session, "sourceId"), body, businessEntry(caller)).get("run")), "id");
     }
 
     @Override
