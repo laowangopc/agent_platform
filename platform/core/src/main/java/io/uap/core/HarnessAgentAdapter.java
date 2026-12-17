@@ -94,7 +94,7 @@ public class HarnessAgentAdapter implements AgentAdapter {
         body.put("agentId", agent.get("agentId"));
         body.put("title", str(agent, "name"));
         body.put("contextPolicy", Map.of("memoryEnabled", false));
-        return str(harness.create(caller.who(), body, businessEntry(caller)), "id");
+        return str(businessEntry(caller) ? harness.create(caller.who(), body, true) : harness.create(caller.who(), body), "id");
     }
 
     @Override
@@ -111,7 +111,9 @@ public class HarnessAgentAdapter implements AgentAdapter {
     public String submit(AgentCaller caller, Map<String, Object> session, Map<String, Object> source, String clientTurnId,
                          long expectedRevision, String prompt, Map<String, Object> inputs, List<String> pendingPrompts) {
         var body = Map.<String, Object>of("clientTurnId", clientTurnId, "expectedRevision", expectedRevision, "prompt", prompt, "inputs", inputs);
-        return str(map(harness.turn(caller.who(), required(session, "sourceId"), body, businessEntry(caller)).get("run")), "id");
+        String sourceId = required(session, "sourceId");
+        var turn = businessEntry(caller) ? harness.turn(caller.who(), sourceId, body, true) : harness.turn(caller.who(), sourceId, body);
+        return str(map(turn.get("run")), "id");
     }
 
     @Override
