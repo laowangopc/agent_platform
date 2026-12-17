@@ -12,7 +12,7 @@
     "文档：操作手册 1.16（第 2 章、2.3、角色表，PDF 重新生成，截图数量不变）；交付手册 §8.9；CURRENT.md"
   ],
   "verification": {
-    "coreTests": "新增 BusinessUserAssistantTest 5 项、BusinessUserSurfaceTest 路由表与 HTTP 嵌套用例扩充；Core 全量 mvn test 380 项通过。变异检查：去掉白名单中的发问接口、去掉 canRun 的业务入口、发问不走业务入口，各自对应的测试失败",
+    "coreTests": "新增 BusinessUserAssistantTest 5 项、BusinessUserSurfaceTest 路由表与 HTTP 嵌套用例扩充；Core 与 core-banking 全量 mvn test 434 项通过（首次推送时 CI 发现 core-banking 的 BusinessAgentChatTest 按原签名打桩 HarnessService 而失败；改为平台人员仍调用原签名后通过）。变异检查：去掉白名单中的发问接口、去掉 canRun 的业务入口、发问不走业务入口，各自对应的测试失败",
     "opaTests": "opa test 10/10（opa 1.4.2，按 CI 固定的 digest）",
     "studioTests": "node --test 191 项通过（新增业务用户导航用例）；npm run build 通过（含手册章节绑定与 PDF 摘要检查）",
     "sandboxEndToEnd": "沙箱 Mock 栈（本分支重建 core-banking、studio、worker 镜像，真实 OPA 与 Worker），在 ci-eval 租户部署已发布的 manufacturing、human-resources 1.1.2；TEST_ONLY 账号 bauser-001（只有 BUSINESS_USER）：智能助理列出 2 个助手均可使用；两个助手各新建会话并发问，运行 COMPLETED（确定性模式，未调用语言模型），工作过程 200（20 条），本轮报告 200；另一业务用户读取该会话 404；/api/harness/sessions（GET/POST）、/api/packages、/api/v1/agents、/api/data/runs、/api/business/apps/{id}/runtime 均 403 BUSINESS_SURFACE_ONLY。临时从 OPA 策略去掉 harness.read 后新建会话被拒（403 ACCESS_SCOPE_DENIED，External policy denied access），恢复后通过——该规则是必要的，且没有发现其他缺失的读取",
@@ -40,8 +40,8 @@
     },
     {
       "path": "platform/core/src/main/java/io/uap/core/HarnessAgentAdapter.java",
-      "bytes": 6114,
-      "sha256": "90914c99c13e2d0cc22104cd8755c3d1667b1359115cbca5141a117c2c38d21e",
+      "bytes": 6271,
+      "sha256": "965ac68771b20b1738e7cb70ef2dae74dde702c15f58cc7f601efd9aa3a502d6",
       "operation": "modified"
     },
     {
