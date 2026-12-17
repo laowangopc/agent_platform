@@ -106,6 +106,9 @@ public class RunService {
  /** A one-shot task submitted through the business workbench (/api/business/apps/{id}/tasks). The marker is set here only, so
   * BUSINESS_USER may submit and its execution callbacks are accepted; the generic /api/runs entry stays OPERATOR/BUILDER. */
  Map<String,Object> createBusinessTask(Identity who,Map<String,Object> request){return createKind(who,request,"agent",null,Map.of(),Map.of(),true);}
+ /** A turn of the business workbench assistant: the persisted Harness turn ({@code _harness}) runs with the same server-set
+  * business entry marker, so BUSINESS_USER may drive its own assistant session without run.manage. */
+ Map<String,Object> createHarnessBusinessTurn(Identity who,Map<String,Object> request){if(!request.containsKey("_harness"))throw ApiException.bad("Assistant turns require a persisted Harness turn");return createKind(who,request,"agent",null,Map.of(),Map.of(),true);}
  Map<String,Object> createKind(Identity who,Map<String,Object> request,String kind,BusinessActionCommands.Binding command,Map<String,Object> businessSubject,Map<String,Object> clarification,boolean businessEntry){
   // End-user context (for example the preceding clarifying question) is set by the server only. "_bankClarification" is the
   // key runs stored before 2026-11-22; it is still read from those rows but never accepted from a client.

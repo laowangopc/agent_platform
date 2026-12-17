@@ -20,6 +20,8 @@ public class BusinessUserSurface implements WebMvcConfigurer {
   var parser=new PathPatternParser();var out=new ArrayList<Map.Entry<String,PathPattern>>();
   for(String route:List.of("GET /api/me","GET /api/business/apps","GET /api/business/apps/{id}","POST /api/business/apps/{id}/tasks",
    "GET /api/business/tasks","GET /api/business/tasks/{id}","GET /api/data/business-apps","GET /api/data/business-tasks",
+   "GET /api/business/agent-chat/agents","GET /api/business/agent-chat/sessions","POST /api/business/agent-chat/sessions",
+   "GET /api/business/agent-chat/sessions/{id}","POST /api/business/agent-chat/sessions/{id}/turns","GET /api/business/agent-chat/sessions/{id}/process",
    "GET /api/artifacts/{id}","GET /api/artifacts/{id}/evidence","GET /api/artifacts/{id}/pdf")){
    String[] part=route.split(" ",2);out.add(Map.entry(part[0],parser.parse(part[1])));}
   ALLOWED=List.copyOf(out);

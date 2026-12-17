@@ -5,7 +5,7 @@ const ts=require('../node_modules/typescript');
 const source=fs.readFileSync(path.resolve(__dirname,'../src/workspaceNavigation.ts'),'utf8');
 const loaded={exports:{}};
 vm.runInNewContext('(function(module,exports){'+ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+'\n})')(loaded,loaded.exports);
-const {studioGroups,businessGroups,packageEditorSections,sectionForRoute,visibleWorkspaceGroups,studioRouteAllowed,businessTaskDetailStart}=loaded.exports;
+const {studioGroups,businessGroups,packageEditorSections,sectionForRoute,visibleWorkspaceGroups,studioRouteAllowed,businessTaskDetailStart,businessRouteAllowed,businessUserOnly}=loaded.exports;
 const flatten=groups=>Array.from(groups.flatMap(g=>g.routes));
 test('all 24 original construction routes plus the strategy registry remain reachable in one unambiguous task group',()=>{
  const original=['strategies','overview','packages','workbench','semantic','connections','knowledge','objects','application','runs','governance','ontologies','changes','assets','harness','system','design-assets','collaboration','analytics','metrics','schedules','assemblies','domain-profiles','semantic-mappings','execution'];
@@ -55,4 +55,15 @@ test('task detail opens the relevant view without representing unknown or partia
  assert.equal(businessTaskDetailStart({status:'COMPLETED',artifactId:'a'}),'result');
  for(const status of ['RUNNING','FAILED','UNKNOWN_EFFECT','PARTIAL','CREATED'])assert.equal(businessTaskDetailStart({status}),'progress');
  assert.equal(businessTaskDetailStart(undefined),'progress');
+});
+test('a BUSINESS_USER-only account sees apps, the assistant, its tasks and reports; closed routes are hidden, not refused',()=>{
+ const allowed=roles=>flatten(businessGroups).filter(id=>businessRouteAllowed(id,roles));
+ assert.deepEqual(allowed(['BUSINESS_USER']),['apps','assistant','tasks','reports']);
+ const entries=allowed(['BUSINESS_USER']).map(id=>({id,label:id}));
+ assert.deepEqual(Array.from(visibleWorkspaceGroups(businessGroups,entries),g=>g.id),['start','follow','results']);
+ assert.ok(visibleWorkspaceGroups(businessGroups,entries).every(group=>group.entries.length>0));
+ for(const roles of [['BUSINESS_USER','OPERATOR'],['BUSINESS_USER','READER'],['ADMIN'],['REVIEWER'],['OPERATOR']])assert.deepEqual(allowed(roles),flatten(businessGroups),roles.join());
+ assert.equal(businessUserOnly(['BUSINESS_USER']),true);
+ assert.equal(businessUserOnly(['BUSINESS_USER','READER']),false);
+ assert.equal(businessUserOnly([]),false);
 });
