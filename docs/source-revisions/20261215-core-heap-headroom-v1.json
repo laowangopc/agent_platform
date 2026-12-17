@@ -1,0 +1,38 @@
+{
+  "revisionId": "20261215-core-heap-headroom-v1",
+  "recordedAt": "2026-12-15T12:48:20.691670+00:00",
+  "baseCommit": "fab2de5aa1d17746a375b0d8739a9b920dca7c88",
+  "scope": "delivery-build 的 domain-evaluation 偶发失败：Core 评测中途无日志重启，疑为容器内存超限被内核强杀。Core 堆上限由容器内存的 70% 降到 60%，并在失败日志里记录容器 OOM 状态",
+  "changes_summary": [
+    "deploy/Dockerfile.core：-XX:MaxRAMPercentage=70 改为 60（compose 的 1500m 下堆上限约 1050 MiB → 900 MiB），附一行原因注释；Core 与 core-banking 两个镜像目标共用此入口",
+    ".github/workflows/delivery-build.yml：两个 Logs on failure 步骤先打印每个容器的 OOMKilled、退出码、重启次数、启动时间，以及内核日志中的 OOM 记录，再输出原有日志"
+  ],
+  "verification": {
+    "ciPattern": "同一代码树 67a45c3d 的 10 次 domain-evaluation：6 次通过、4 次失败（运行 48973952970、48974594171、48974413108、48974272287）；失败时 Core 日志出现两次 Starting CoreApplication，之前无异常和正常关闭记录，此后安装全部 502；其他服务未重启",
+    "before70": "沙箱（4 vCPU、15 GB，cgroup v1）mock 栈，Core 以 JAVA_TOOL_OPTIONS=-XX:InitialRAMPercentage=70 -XX:+AlwaysPreTouch 启动让堆一开始就占满：空闲 1.209 GiB；跑完 eval_domains（8/8 通过）cgroup memory.max_usage_in_bytes 1445232640，距上限 1572864000 约 128 MB；未被强杀",
+    "after60": "重建镜像后 MaxHeapSize=943718400（PrintFlagsFinal，-m 1500m）；全新 mock 栈同样占满堆（InitialRAMPercentage=60 由镜像上限约束）：空闲 1.07 GiB；eval_domains 8/8 通过，max_usage_in_bytes 1282293760，距上限约 290 MB；OOMKilled=false、重启 0、failcnt 0",
+    "repoChecks": "line_endings、current_versions --check、pinned_actions 通过；workflow YAML 可解析"
+  },
+  "observations": [
+    "实测存活堆约 220–760 MB，900 MiB 上限仍有余量",
+    "沙箱没有复现强杀（硬件比 2 核 runner 宽裕），内存超限是推断而非直接证据；本次补的失败日志用于下次失败时确认"
+  ],
+  "notCovered": [
+    "没有在 GitHub 2 核 runner 上直接复现；需要观察多次 CI 运行确认不再偶发失败",
+    "Core 的 mem_limit 未调整；其他服务的堆比例未调整"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 7565,
+      "sha256": "01af29c7fd0927e90f3ab1f59a5430393bb60a86d66e84612c4f2a7a189b937d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.core",
+      "bytes": 2110,
+      "sha256": "abd41bb2544062006e910749b00a6125632e1461c49f6d1e4e8649ec5916c47d",
+      "operation": "modified"
+    }
+  ]
+}
