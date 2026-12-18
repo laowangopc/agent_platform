@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "runtimeId": "deepseek-harness@0.2.3-alpha.4/uap-v1",
+  "runtimeId": "deepseek-harness@0.3.0-rc.4/uap-v1",
   "node": "24.11.1",
   "harness": {
     "adapter": "dsh-0.2.3",
     "protocol": "uap-harness-protocol/v1",
     "packages": {
-      "@deepseek-ai/dsh-sdk-minimal": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-agent-team": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-tool-agent-team": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-llm-pi-ai": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-subagent-fork-in-process": "0.2.3-alpha.4",
+      "@deepseek-ai/dsh-sdk-minimal": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-agent-team": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-tool-agent-team": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-llm-pi-ai": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-subagent-spawn-in-process": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-subagent-fork-in-process": "0.3.0-rc.4",
       "tsx": "4.20.6",
       "zod": "4.6.6",
-      "@deepseek-ai/dsh-tool-subagent": "0.2.3-alpha.4",
-      "@deepseek-ai/dsh-tool-subagent-control": "0.2.3-alpha.4"
+      "@deepseek-ai/dsh-tool-subagent": "0.3.0-rc.4",
+      "@deepseek-ai/dsh-tool-subagent-control": "0.3.0-rc.4"
     },
     "referenceSource": {
       "repo": "deepseek-ai/deepseek-harness",
