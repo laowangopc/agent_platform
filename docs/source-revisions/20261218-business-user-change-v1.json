@@ -1,0 +1,126 @@
+{
+  "revisionId": "20261218-business-user-change-v1",
+  "recordedAt": "2026-12-18T00:36:32.024376+00:00",
+  "baseCommit": "1972f3e11f878b8e1b4435200dc5867f1885cfeb",
+  "scope": "只有 BUSINESS_USER 角色的账号可以在业务工作台“变更与工单”发起本人的事项，经他人审核后由本人执行，并在“待对账”跟进。用户 2026-12-17 决定（开放发起变更；批准后由业务用户本人执行）。基于 PR #31 分支（claude/business-readonly-tabs）。",
+  "changes_summary": [
+    "Core：CustomerChangeService 新增 requester：只有 BUSINESS_USER 的账号按 business.submit 检查新建、改草稿、提交、执行、对账（本人或 ADMIN），员工仍按 OPERATOR/BUILDER 加 run.manage；业务用户的事项在模板对本次修改没有审核环节时提交返回 409 CHANGE_REVIEW_REQUIRED（员工仍可自动批准）；执行改走 RunService.createChangeAction；对账先按运行回执收敛，运行仍在进行时返回当前状态，否则返回 409 SOURCE_QUERY_REQUIRES_STAFF（查询源系统需要读取连接，只对员工开放）",
+    "Core：RunService.createChangeAction 只接受带 _changeRequestId 的动作命令，以业务入口创建（服务端标记 _businessEntry）；静态 businessEntry 扩展为 agent 任务或带 _changeRequestId 的 action；ExecutionAuthorizationService 角色检查改用该判断，业务用户的已核验变更动作写入在 Core 侧按 business.submit 检查，其余写入仍按 capability.write",
+    "Core：BusinessUserSurface 白名单加入事项模板、材料、变更申请的读取，PUT 改草稿，submit、execute、reconcile，以及 POST /api/business/apps/{id}/change-requests；通用新建 POST /api/change-requests、审核、模板写入、材料登记与撤销保持关闭",
+    "OPA 默认策略：新增写入规则——效果 write、带 capabilityId、不带 action、approvalState=APPROVED、changeRequestVerified=true、角色含 BUSINESS_USER；business_user_reads 不变；policy_test.rego 新增 1 项",
+    "Studio：业务导航对这类账号加入“变更与工单”“待对账”（共 8 个入口）；ChangeRequests 的“新建事项”对这类账号可用，审核与模板管理仍按原角色；CHANGE_REVIEW_REQUIRED、SOURCE_QUERY_REQUIRES_STAFF 显示中文提示",
+    "文档：操作手册 1.18（第 2 章、2.6、角色表，PDF 重新生成，截图数量不变）；交付手册 §8.9（白名单、写入规则、附加规则、自定义策略、引用受限本体的应用）；CURRENT.md"
+  ],
+  "verification": {
+    "coreTests": "新增 BusinessUserChangeTest 7 项（业务用户新建、改草稿、提交、他人审核、本人完成工单；他人或员工不能执行其事项；业务用户不能审核；无审核环节返回 CHANGE_REVIEW_REQUIRED 而员工仍自动批准；外部变更经 createChangeAction 执行且不走通用 action，员工仍走通用 action；createChangeAction 无 _changeRequestId 返回 400、未派发返回 CHANGE_CONTROL_REQUIRED、他人返回 404、通用 action 返回 403 且不落运行；业务入口标记与 Core 写入判定；运行中对账返回当前状态、未确认时返回 SOURCE_QUERY_REQUIRES_STAFF）；BusinessUserSurfaceTest 路由表与 HTTP 用例扩充；Core 与 core-banking 全量 mvn test 453 项通过（399+54）。变异检查：去掉至少一级审核、改回通用 action 执行，各有用例失败",
+    "opaTests": "opa test 12/12（opa 1.4.2）；把新写入规则的角色改成不存在的角色后 1 项失败",
+    "studioTests": "node --test 191 项通过（业务用户导航用例更新）；tsc 与 npm run build 通过（含手册章节绑定与 PDF 摘要检查）",
+    "sandboxEndToEnd": "沙箱 Mock 栈（Docker Hub 限流，改为把本分支构建的 core/core-banking jar 与 Studio 前端包放入现有镜像；OPA 挂载本分支策略）。TEST_ONLY 账号 bauser-001（只有 BUSINESS_USER）、bauser-002、rvuser-001（由 capacity-identities.py 创建后由 ADMIN 改为只有 REVIEWER）。工单：业务用户经业务入口新建 200、改草稿 200、提交 IN_REVIEW、批准前执行 409、REVIEWER 批准后本人执行 COMPLETED（PLATFORM_WORK_ITEM）；无审核环节模板提交 409 CHANGE_REVIEW_REQUIRED，同一模板 ADMIN 提交直接 APPROVED。外部资料变更（银行对公开户应用，合成模板）：新建、提交、他人审核通过；业务用户审核 403 BUSINESS_SURFACE_ONLY，bauser-002 读取和执行均 404；本人执行在创建运行时被拒 403 ACCESS_SCOPE_DENIED，事项进入待对账、未创建运行、未写入源系统，业务用户对账 409 SOURCE_QUERY_REQUIRES_STAFF，ADMIN 对账查询源系统无回执（RECONCILIATION_PENDING，未重放写入）。原因核对：同一账号在该银行应用提交普通事项同样 403，在制造应用提交 200；临时给策略加 ontology.read 后变为 403 ONTOLOGY_SCOPE_DENIED（银行参考本体只授权 BUILDER、REVIEWER、OPERATOR），随后恢复策略。通用 POST /api/change-requests、模板新建与发布、材料登记与撤销、POST /api/runs、GET /api/connections 均 403 BUSINESS_SURFACE_ONLY",
+    "browser": "Playwright 以 bauser-001 登录：业务导航 8 个入口（业务应用、智能助理、项目协作、自助查询、我的任务、变更与工单、待对账、我的成果）；“新建事项”可打开五步表单；打开 4 个事项（待对账 2、草稿 1、已完成 1）均无“审核通过/驳回”按钮；待对账点击“查询源系统回执”显示“执行尚未返回确认回执；查询源系统回执需平台管理员处理，请联系管理员核对此事项”；全程无 403 接口请求"
+  },
+  "notCovered": "业务用户执行外部资料变更时 Worker 侧的真实写入（新 OPA 写入规则在 Worker 调用中的生效）未在沙箱跑通：唯一的合成外部变更样例是银行应用，其参考本体不授权业务用户，运行在创建时即被拒；该规则只有 OPA 单元测试覆盖，Core 侧 business.submit 写入判定只有单元测试覆盖。是否让业务用户使用银行应用（本体授权与策略）属于领域资产决定，本版未改。沙箱镜像是在现有镜像上替换 jar 与前端包，不是按 Dockerfile 全量重建；CI 会按 Dockerfile 构建。平台人员账号的界面未在浏览器中复核。",
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 14249,
+      "sha256": "920c2c71a1a4267d7c1ad8f16b7808c9977351dc521cf6e6a0de6004cd004703",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 85000,
+      "sha256": "a7377fdae0a9bf07cb150ce9d07bbe64aa6c361743d9277e850506c3d601e58f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/BusinessUserSurface.java",
+      "bytes": 5771,
+      "sha256": "a141615f0c01452ba1b6d145bfe35191b4879320302036f43235683cc176953f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/CustomerChangeService.java",
+      "bytes": 56139,
+      "sha256": "559944b9a39700e2df80b14b01e25ae1073b97b17ac6cf2d6670acbc37acea00",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ExecutionAuthorizationService.java",
+      "bytes": 15129,
+      "sha256": "97a39776bfbe27806e4ee209fb84a2b61a84fe9c6bed36c04e3193b80eb29010",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RunService.java",
+      "bytes": 60466,
+      "sha256": "2fcad2c6010ad904200c4814a64c36ee4c2e76e66f947de29d6be6d3ef9c3810",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserChangeTest.java",
+      "bytes": 15817,
+      "sha256": "e433084dbfd4a3c30549b711328086c214e2d02d4b370b913f3086cfe8625acc",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserSurfaceTest.java",
+      "bytes": 10032,
+      "sha256": "a9e257157a8300ad443be4b82b766a416a23ce8f5359b570b0f76b34b86560f6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy.rego",
+      "bytes": 4156,
+      "sha256": "827a6f022cce0c89f8751823cf9e6acd490e5b17e2517137413469e3f3a4a5d5",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/opa/policy_test.rego",
+      "bytes": 5069,
+      "sha256": "10cf42eb1d5198086717c4c8b0f52c69b114f73c96da8190348c6d5eec307c29",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1838990,
+      "sha256": "dfab6bc754e6fbbd2699fe8b5e210247909a879b57e8fa76f39a693f0fa0bbcc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "f39e76d461274768aa2717f92dc7dee76f180764d6fb5c1eacc20b5d213e1989",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 66622,
+      "sha256": "014d18c8db0d669d62ee84c3c6e0d4b868d65b56810955f4fe53e54ee3fd7253",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/workspace_navigation.test.cjs",
+      "bytes": 6518,
+      "sha256": "1d0fb617464523ced80cdecb0a81fe857bb0438a0242a70a8d901342edd553a5",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/ChangeRequests.tsx",
+      "bytes": 28967,
+      "sha256": "1fecee09007bf3a607b5d4e2786e1630b1a1a87afc33dd276e2f9318087de14c",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/display.ts",
+      "bytes": 52441,
+      "sha256": "e9ab22f32dfcee796be5b19624783adf3023cf8019bee63e36b391399b3ea9b6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/workspaceNavigation.ts",
+      "bytes": 4970,
+      "sha256": "9b8b0bce7fb7c9848346259f0283b6a0ccc45b7db97e8e96342e5505cd305f67",
+      "operation": "modified"
+    }
+  ]
+}
