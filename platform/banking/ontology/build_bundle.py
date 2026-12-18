@@ -123,15 +123,48 @@ def derive_test_only_abox(previous: Path, destination: Path, abox: Path, version
                       'previousModified': False}, ensure_ascii=False))
 
 
+def derive_read_roles(previous: Path, destination: Path, version: str, read_roles: list):
+    """A new bundle version that only changes who may read the knowledge space (accessPolicy.readRoles): every file,
+    projection, validation plan and source status of the previous version is kept byte for byte, and the previous
+    version is never modified. Reading the bundle approves nothing; the source review status is unchanged."""
+    previous, destination = previous.resolve(strict=True), destination.absolute()
+    if destination.exists():
+        raise ValueError('Output must be a new directory; prior versions are immutable')
+    if not read_roles or len(set(read_roles)) != len(read_roles):
+        raise ValueError('Give each read role once')
+    bundle = json.loads((previous / 'bundle.json').read_text(encoding='utf-8'))
+    before = list(bundle['definition']['accessPolicy']['readRoles'])
+    if before == read_roles:
+        raise ValueError('The read roles are unchanged; no new version is needed')
+    bundle['definition']['accessPolicy']['readRoles'] = read_roles
+    bundle['version'] = version
+    destination.mkdir(parents=True)
+    shutil.copytree(previous / 'originals', destination / 'originals')
+    for f in bundle['definition']['files']:
+        assert hashlib.sha256((destination / 'originals' / f['path']).read_bytes()).hexdigest() == f['sha256'], f['path']
+    (destination / 'bundle.json').write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    manifest = json.loads((previous / 'source-manifest.json').read_text(encoding='utf-8'))
+    manifest['derivedFrom'] = {'version': json.loads((previous / 'bundle.json').read_text(encoding='utf-8'))['version'],
+                               'bundleSha256': hashlib.sha256((previous / 'bundle.json').read_bytes()).hexdigest(), 'addedFiles': [],
+                               'changedAccessPolicy': {'readRolesBefore': before, 'readRoles': read_roles}}
+    (destination / 'source-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'bundle': str(destination / 'bundle.json'), 'version': version, 'readRoles': read_roles,
+                      'lockedFiles': len(bundle['definition']['files']), 'previousModified': False}, ensure_ascii=False))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, help='Original ontology root (build the first version)')
     parser.add_argument('--derive-from', type=Path, help='Previous bundle directory (derive a new version with a TEST_ONLY ABox)')
     parser.add_argument('--abox', type=Path, help='With --derive-from: the TEST_ONLY TriG file to add and select')
+    parser.add_argument('--read-roles', help='With --derive-from: comma-separated roles; derive a version that only changes accessPolicy.readRoles')
     parser.add_argument('--version', help='With --derive-from: the new bundle version')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if args.derive_from:
+    if args.derive_from and args.read_roles:
+        if args.abox or not args.version:
+            parser.error('--read-roles needs --version and no --abox')
+        derive_read_roles(args.derive_from, args.output, args.version, args.read_roles.split(','))
+    elif args.derive_from:
         if not args.abox or not args.version:
             parser.error('--derive-from needs --abox and --version')
         derive_test_only_abox(args.derive_from, args.output, args.abox, args.version)

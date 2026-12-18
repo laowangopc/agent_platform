@@ -1,0 +1,10 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix boc: <urn:china-banking:boc:> .
+@prefix ev: <urn:china-banking:evidence:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ev:curation-codex-20261024 a prov:Activity ; rdfs:label "BOC公开事实候选结构化"@zh ; rdfs:comment "Codex按现有官方正文结构化；未调用业务提炼模型；待银行业务审阅。"@zh .
+ev:abox-boc-public-v01 a prov:Entity ; prov:wasGeneratedBy ev:curation-codex-20261024 ; cb:scope "BOC only" ; cb:reviewStatus "pending_business_review" .

@@ -1,0 +1,11 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cb:distributionMode a owl:DatatypeProperty ; rdfs:label "销售模式"@zh ; rdfs:comment "来源所述的销售模式文字；不自动推出发行、管理或保本。"@zh ; rdfs:range xsd:string .
+cb:underlyingProductRiskDescription a owl:DatatypeProperty ; rdfs:label "底层产品风险说明"@zh ; rdfs:comment "来源所述产品风险原文，不替代风险测评或投资建议。"@zh ; rdfs:range xsd:string .
+cb:changeDescription a owl:DatatypeProperty ; rdfs:label "变化原文说明"@zh ; rdfs:comment "治理等变化的来源文字，适用scope和时间由声明保存。"@zh ; rdfs:range xsd:string .
+cb:publicationDate a owl:DatatypeProperty ; rdfs:subPropertyOf cb:publishedAt ; rdfs:label "可核对的文档发布日期"@zh ; rdfs:comment "来源版本记载的文档发布日期，不是业务生效日。"@zh ; rdfs:range xsd:date .
+cb:documentDate a owl:DatatypeProperty ; rdfs:label "文档记载日期"@zh ; rdfs:comment "文档内容记载的修订或批准日期，不能直接作为实际公开发布日期。"@zh ; rdfs:range xsd:date .
+cb:documentVersion a owl:DatatypeProperty ; rdfs:label "文档版本描述"@zh ; rdfs:comment "来源载明的年度或修订版标识，区别于采集日期。"@zh ; rdfs:range xsd:string .

@@ -1,0 +1,97 @@
+{
+  "id": "validate-input-completeness",
+  "name": "通用输入完整性核验",
+  "version": "1.1.3",
+  "instructions": "检查已绑定记录的字段是否缺失；信息不足不等于业务拒绝，不赋予任何业务批准。",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "record"
+    ],
+    "properties": {
+      "record": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "enum": [
+          "complete",
+          "information_insufficient"
+        ]
+      }
+    }
+  },
+  "toolIds": [],
+  "dependencies": [],
+  "skillSpec": {
+    "schemaVersion": "1.0",
+    "entryStepId": "input",
+    "steps": [
+      {
+        "id": "input",
+        "type": "validate",
+        "schema": {
+          "type": "object",
+          "required": [
+            "record"
+          ],
+          "properties": {
+            "record": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "value": {
+          "$path": "input"
+        },
+        "next": "check"
+      },
+      {
+        "id": "check",
+        "type": "condition",
+        "inputs": {
+          "record": {
+            "$path": "input.record"
+          }
+        },
+        "expression": "if record = null or count(get entries(record)) = 0 then null else if some item in get entries(record) satisfies item.value = null or item.value = \"\" then null else true",
+        "onTrue": "complete",
+        "onFalse": "missing",
+        "onUnknown": "missing"
+      },
+      {
+        "id": "complete",
+        "type": "return",
+        "value": {
+          "$literal": {
+            "status": "complete"
+          }
+        }
+      },
+      {
+        "id": "missing",
+        "type": "return",
+        "value": {
+          "$literal": {
+            "status": "information_insufficient"
+          }
+        }
+      }
+    ]
+  }
+}

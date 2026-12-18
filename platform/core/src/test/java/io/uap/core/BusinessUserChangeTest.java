@@ -20,7 +20,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
  "uap.dev-token=business-change-not-production","uap.service-token=business-change-service-not-production",
  "uap.secret-key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","uap.outbox-enabled=false","uap.async-enabled=false"})
 class BusinessUserChangeTest {
- @Autowired CustomerChangeService changes;@Autowired PlatformService p;
+ @Autowired CustomerChangeService changes;@Autowired PlatformService p;@Autowired CapabilityResolver capabilities;
+ @MockitoSpyBean GovernanceService governance;
  @MockitoSpyBean RunService runs;
  @MockitoBean RemoteServices remote;
  final Identity builder=new Identity("change-tenant","builder",Set.of("ADMIN"));
@@ -127,6 +128,23 @@ class BusinessUserChangeTest {
   assertFalse(ExecutionAuthorizationService.changeOwnedByBusinessUser(business,Map.of("_businessEntry",true,"kind","agent"),Map.of("changeRequestVerified",true)));
  }
  Map<String,Object> dispatched(String runStatus){var approved=approved(true);String id=str(approved,"id"),run="run-"+id;var body=new LinkedHashMap<>(changes.command(changes.row(business,id),definition(true,true)));body.put("kind","action");body.put("_businessEntry",true);String now=PlatformService.now();p.db.update("INSERT INTO agent_runs(id,tenant_id,subject_id,package_id,package_version,snapshot_id,status,revision,request_payload,result_payload,created_at,updated_at) VALUES (?,?,?,'change-fixture','1.0.0','change-snapshot',?,1,?,'{}',?,?)",run,business.tenantId(),business.subject(),runStatus,p.storeRunRequest(business,run,body),now,now);p.db.update("UPDATE change_requests SET status='EXECUTING',run_id=?,revision=revision+1 WHERE id=?",run,id);return changes.get(business,id);}
+ @Test void businessRunsResolveTheirApplicationsBindingsWithoutConnectionRead(){
+  // An access policy that keeps connection.read closed to both accounts (the default policy opens it to staff only).
+  var denied=new ApiException(403,"ACCESS_SCOPE_DENIED","External policy denied access");
+  doThrow(denied).when(governance).check(eq(business),eq("connection.read"),any(),any());
+  doThrow(denied).when(governance).check(eq(operator),eq("connection.read"),any(),any());
+  var binding=Map.<String,Object>of("id","fixture.update","connectionId","fixture-source","connectionRevision",1,"effect","write");
+  assertEquals("write",str(capabilities.resolveRunBinding(business,binding,false),"effect"));
+  assertEquals("ACCESS_SCOPE_DENIED",code(()->capabilities.resolveBinding(business,binding,false)));
+  assertEquals("ACCESS_SCOPE_DENIED",code(()->capabilities.resolveRunBinding(operator,binding,false)));
+  // Executing the authorized run re-checks the action's write source the same way (RunService.execute).
+  var pkg=p.rawPackage(builder,"change-fixture","1.0.0");var snap=p.snapshot(builder,"change-snapshot");
+  assertDoesNotThrow(()->runs.checkActionSource(business,Map.of("actionId","update-record"),pkg,snap));
+  assertEquals("ACCESS_SCOPE_DENIED",code(()->runs.checkActionSource(operator,Map.of("actionId","update-record"),pkg,snap)));
+  // The connection's own scope still applies: another owner's personal connection stays out of reach.
+  p.db.update("UPDATE data_connections SET scope='personal' WHERE id='fixture-source'");
+  assertEquals("CONNECTION_SCOPE_REVOKED",code(()->capabilities.resolveRunBinding(business,binding,false)));
+ }
  @Test void runningChangeStaysPendingAndSourceQueriesStayWithStaff(){
   var running=dispatched("RUNNING");
   assertEquals("EXECUTING",changes.reconcile(business,str(running,"id"),rev(running)).get("status"));

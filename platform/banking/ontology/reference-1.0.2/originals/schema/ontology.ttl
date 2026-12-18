@@ -1,0 +1,11 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:china-banking:ontology> a owl:Ontology ;
+  owl:versionIRI <urn:china-banking:ontology:0.1.0> ;
+  owl:versionInfo "0.1.0-technical-candidate" ;
+  dct:created "2026-10-24"^^xsd:date ;
+  rdfs:label "中国银行通用本体技术候选模式"@zh ;
+  rdfs:comment "通用银行概念，具体银行实例仅BOC；零外部imports。技术校验不等于业务审阅。"@zh .

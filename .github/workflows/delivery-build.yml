@@ -123,6 +123,11 @@ jobs:
           wait_up
           ./uapctl create-admin --env-file "$ENV_FILE" --username ci-builder --tenant ci-eval --first-name CI --last-name Builder
           wait_up
+      - name: Record Core's memory during the evaluation (diagnostics only)
+        working-directory: platform
+        # Core was killed at its 1500m container limit here while the same evaluation peaked near 700 MB in a sandbox
+        # (2026-12-18); the record shows which part grows on this runner. Uploaded with the evaluation output.
+        run: setsid nohup scripts/ci/core_memory.sh uap-eval-mock-core-1 "$RUNNER_TEMP/eval-domains/core-memory.log" 15 >/dev/null 2>&1 &
       - name: Domain execution cases (assembly evaluation, publish gates, separate reviewer)
         working-directory: platform
         run: |
@@ -144,4 +149,5 @@ jobs:
           # Container state first: a memory kill leaves no log line, only OOMKilled / exit 137 / a restart count.
           docker ps -aq --filter label=com.docker.compose.project | xargs -r docker inspect -f '{{.Name}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restarts={{.RestartCount}} started={{.State.StartedAt}}' || true
           sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -50 || true
+          cat "$RUNNER_TEMP/eval-domains/core-memory.log" 2>/dev/null || true
           ./uapctl logs --env-file "$ENV_FILE" || true

@@ -1,0 +1,7 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+tst:execution1 a cb:AgentExecution ; cb:executionStatus "completed" .
+tst:decision1 a cb:ApprovalDecision ; cb:decisionOutcome "approved" .
+tst:agreement1 a cb:Agreement ; cb:agreementStatus "effective" .
+tst:disbursement1 a cb:DisbursementEvent ; cb:disbursedAt "2025-10-01" .

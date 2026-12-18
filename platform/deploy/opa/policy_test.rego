@@ -31,7 +31,7 @@ test_business_user_cannot_read_building_or_governance_data if {
 }
 
 test_business_user_reads_are_exactly_the_task_path if {
-	uap.business_user_reads == {"business.read", "package.read", "domain.read", "data.read", "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read", "analytics.read", "analytics.query", "collaboration.read"}
+	uap.business_user_reads == {"business.read", "package.read", "domain.read", "data.read", "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read", "analytics.read", "analytics.query", "collaboration.read", "ontology.read"}
 }
 
 test_business_user_reads_but_never_manages_assistant_sessions if {
@@ -48,6 +48,12 @@ test_business_user_reads_but_never_manages_analytics_or_projects if {
 	every action in ["analytics.manage", "analytics.card.manage", "collaboration.manage", "package.manage"] {
 		not uap.allow with input as req(["BUSINESS_USER"], "manage", action)
 	}
+}
+
+test_business_user_reads_but_never_manages_ontologies if {
+	uap.allow with input as req(["BUSINESS_USER"], "read", "ontology.read")
+	not uap.allow with input as req(["READER"], "read", "ontology.read")
+	not uap.allow with input as req(["BUSINESS_USER"], "manage", "ontology.manage")
 }
 
 test_business_user_runs_read_only_tools if {

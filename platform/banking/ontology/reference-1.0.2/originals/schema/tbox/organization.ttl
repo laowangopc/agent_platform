@@ -1,0 +1,45 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:LegalEntity a owl:Class ; rdfs:label "法律实体"@zh, "LegalEntity"@en ; rdfs:comment "在适用法律下具有独立法律身份的组织；不得由名称推断。"@zh ; rdfs:subClassOf cb:Organization .
+
+cb:CommercialBank a owl:Class ; rdfs:label "商业银行法律实体"@zh, "CommercialBank"@en ; rdfs:comment "依法设立经营商业银行业务的法律实体；具体银行实例仅BOC。"@zh ; rdfs:subClassOf cb:LegalEntity .
+
+cb:BankingGroup a owl:Class ; rdfs:label "银行集团口径"@zh, "BankingGroup"@en ; rdfs:comment "按集团或合并口径表达的组织集合，与母行法律实体分别设身份。"@zh ; rdfs:subClassOf cb:Organization .
+
+cb:OperatingUnit a owl:Class ; rdfs:label "经营或内部组织单元"@zh, "OperatingUnit"@en ; rdfs:comment "总行、分支或部门等组织单元的上位类，不自动是法律实体。"@zh ; rdfs:subClassOf cb:Organization .
+
+cb:HeadOffice a owl:Class ; rdfs:label "总行经营机构"@zh, "HeadOffice"@en ; rdfs:comment "作为经营或管理单元的总行，与银行法律实体分别建模。"@zh ; rdfs:subClassOf cb:OperatingUnit .
+
+cb:BankingBranch a owl:Class ; rdfs:label "不具独立法人资格的银行分支机构"@zh, "BankingBranch"@en ; rdfs:comment "明确采用不具独立法人资格分支口径的机构；仅名称不足以赋型。"@zh ; rdfs:subClassOf cb:OperatingUnit .
+
+cb:Department a owl:Class ; rdfs:label "内部部门"@zh, "Department"@en ; rdfs:comment "承担内部分工的组织单元，不等同职能、条线或能力。"@zh ; rdfs:subClassOf cb:OperatingUnit .
+
+cb:GovernanceBody a owl:Class ; rdfs:label "治理机构"@zh, "GovernanceBody"@en ; rdfs:comment "承担组织治理职责的机构，区别于经营部门及法律实体。"@zh ; rdfs:subClassOf cb:Organization .
+
+cb:Board a owl:Class ; rdfs:label "董事会"@zh, "Board"@en ; rdfs:comment "在指定组织和时期承担董事会职责的治理机构。"@zh ; rdfs:subClassOf cb:GovernanceBody .
+
+cb:AuditCommittee a owl:Class ; rdfs:label "审计委员会"@zh, "AuditCommittee"@en ; rdfs:comment "在指定组织和时期履行审计委员会职责的治理机构。"@zh ; rdfs:subClassOf cb:GovernanceBody .
+
+cb:SupervisoryBoard a owl:Class ; rdfs:label "监事会"@zh, "SupervisoryBoard"@en ; rdfs:comment "监事会类型；BOC特定时期不再设置不否定全行业此类存在。"@zh ; rdfs:subClassOf cb:GovernanceBody .
+
+cb:Position a owl:Class ; rdfs:label "岗位"@zh, "Position"@en ; rdfs:comment "组织上下文的岗位定义，不等于任职人或业务角色。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BusinessFunction a owl:Class ; rdfs:label "职能"@zh, "BusinessFunction"@en ; rdfs:comment "组织或岗位承担的职责内容，不是部门实体。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BusinessLine a owl:Class ; rdfs:label "业务条线"@zh, "BusinessLine"@en ; rdfs:comment "业务管理条线维度，与机构隶属和部门汇报分别表达。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Capability a owl:Class ; rdfs:label "业务能力"@zh, "Capability"@en ; rdfs:comment "组织或系统的业务能力；服务目录不证明存在同名部门。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:OrganizationRelationAssignment a owl:Class ; rdfs:label "带上下文的组织关系"@zh, "OrganizationRelationAssignment"@en ; rdfs:comment "保存关系两端、类型、scope、时间及证据；先选asOf快照再推理。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:GovernanceChange a owl:Class ; rdfs:label "治理变化"@zh, "GovernanceChange"@en ; rdfs:comment "指定组织及时间精度的治理变化描述，月份不补为某一天。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BankingBranch owl:disjointWith cb:LegalEntity .
+cb:Department owl:disjointWith cb:GovernanceBody, cb:BusinessLine, cb:BusinessFunction, cb:Capability .

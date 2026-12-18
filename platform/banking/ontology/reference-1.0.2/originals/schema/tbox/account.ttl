@@ -1,0 +1,22 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:Agreement a owl:Class ; rdfs:label "协议或合同"@zh, "Agreement"@en ; rdfs:comment "有关各方之间有独立身份的协议；生效状态另行表达。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Account a owl:Class ; rdfs:label "账户安排"@zh, "Account"@en ; rdfs:comment "业务关系中的账户，不是账户产品或余额观察。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BalanceObservation a owl:Class ; rdfs:label "余额观察"@zh, "BalanceObservation"@en ; rdfs:comment "带观察时点、币种和口径的金额记录；不同时间分别保存。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BalanceBasis a owl:Class ; rdfs:label "余额口径"@zh, "BalanceBasis"@en ; rdfs:comment "金额的业务口径；授信额度、已用信和账面余额不可互换。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Currency a owl:Class ; rdfs:label "币种"@zh, "Currency"@en ; rdfs:comment "货币概念对象；首版余额currency属性使用明确代码字符串。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:AccountAgreement a owl:Class ; rdfs:label "账户协议"@zh, "AccountAgreement"@en ; rdfs:comment "账户相关权利义务的协议，与账户本身区分。"@zh ; rdfs:subClassOf cb:Agreement .
+
+[] a owl:AllDisjointClasses ; owl:members ( cb:ProductSpecification cb:ProductOffering cb:Agreement cb:Account cb:CreditFacility cb:LoanExposure cb:BalanceObservation ) .

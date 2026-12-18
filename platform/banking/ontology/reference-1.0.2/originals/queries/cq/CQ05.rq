@@ -1,0 +1,1 @@
+SELECT DISTINCT ?catalogue ?family ?familyLabel WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { VALUES ?catalogue { <urn:china-banking:boc:CorporateServiceCatalogue> } ?catalogue a <urn:china-banking:core:ServiceCatalogue> ; <urn:china-banking:core:hasBusinessFamily> ?family . OPTIONAL { ?family <http://www.w3.org/2000/01/rdf-schema#label> ?familyLabel . } } }

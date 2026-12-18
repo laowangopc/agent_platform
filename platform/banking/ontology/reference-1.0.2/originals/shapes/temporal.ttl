@@ -1,0 +1,33 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cb:TemporalEvidenceShape a sh:NodeShape ;
+  sh:targetClass cb:Assertion ;
+  sh:property [ sh:path cb:factualTimePrecision ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "day" "month" "year" "unknown" ) ] ;
+  sh:property [ sh:path cb:temporalStatus ;
+    sh:in ( "bounded-start-known" "bounded-interval-known" "event-day" "event-month" "event-year"
+            "snapshot-only" "historical-event-context" "unknown" "publication-and-validity-unknown" ) ] ;
+  sh:sparql [
+    sh:message "已知事实时间必须存在，且文字值与声明的年/月/日精度一致。"@zh ;
+    sh:select """PREFIX cb: <urn:china-banking:core:>
+      SELECT $this WHERE {
+        $this cb:factualTimePrecision ?precision .
+        FILTER (?precision != "unknown")
+        OPTIONAL { $this cb:factualTime ?factual }
+        FILTER (!BOUND(?factual) ||
+          (?precision = "year" && !regex(str(?factual), "^[0-9]{4}$")) ||
+          (?precision = "month" && !regex(str(?factual), "^[0-9]{4}-(0[1-9]|1[0-2])$")) ||
+          (?precision = "day" && !regex(str(?factual), "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}$")))
+      }"""
+  ] ;
+  sh:sparql [
+    sh:message "有效起点不得比本声明事实时间证据更精确；需另建有独立精度依据的声明。"@zh ;
+    sh:select """PREFIX cb: <urn:china-banking:core:>
+      SELECT $this WHERE {
+        $this cb:factualTimePrecision ?precision ; cb:validFrom ?start .
+        FILTER ((?precision = "year" && STRLEN(str(?start)) > 4) ||
+                (?precision = "month" && STRLEN(str(?start)) > 7))
+      }"""
+  ] .

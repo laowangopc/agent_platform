@@ -1,0 +1,1 @@
+SELECT DISTINCT ?entity ?type WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { ?entity a ?type . FILTER(STRSTARTS(STR(?entity), "urn:china-banking:boc:")) } }

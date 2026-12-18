@@ -1,0 +1,12 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# 对选定scope/asOf的组织结构图运行；不得合并全部年份后做无环检查。
+cb:OrganizationCycleShape a sh:NodeShape ;
+  sh:targetSubjectsOf cb:structuralPartOf ;
+  sh:targetSubjectsOf cb:directUnitOf ;
+  sh:sparql [
+    sh:message "选定快照中的组织结构隶属存在环；不以OWL传递性替代质量检查。"@zh ;
+    sh:select """PREFIX cb: <urn:china-banking:core:>
+      SELECT $this WHERE { $this (cb:structuralPartOf|cb:directUnitOf)+ $this . }"""
+  ] .

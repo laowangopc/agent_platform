@@ -1,0 +1,6 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 供给、协议和余额身份不能合并；余额缺币种，SHACL应报数据质量问题而非业务否决。
+tst:wronglySame a cb:ProductOffering, cb:Agreement .
+tst:badBalance a cb:BalanceObservation ; cb:amount "100.00" ; cb:observedAt "2025-09-30" ; cb:balanceBasis "账面余额" .

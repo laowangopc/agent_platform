@@ -25,11 +25,13 @@ allow if {
 # /api/harness closed to them and turns are submitted through business.submit, never harness.manage.
 # analytics.read, analytics.query: read-only 自助查询 over snapshots, still filtered by data.read and field read roles;
 # metric and card writes keep their manage actions. collaboration.read: read-only 项目协作, limited by Core to projects
-# an ADMIN added the account to; collaboration.manage stays closed.
+# an ADMIN added the account to; collaboration.manage stays closed. ontology.read: Core checks it when a task or an
+# approved change runs on an application that references an ontology bundle; the bundle's own readRoles must also list
+# BUSINESS_USER (bank ontology 1.0.2, banking-standard-alignment 1.1.3). ontology.manage stays closed.
 business_user_reads := {
   "business.read", "package.read", "domain.read", "data.read",
   "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read",
-  "analytics.read", "analytics.query", "collaboration.read",
+  "analytics.read", "analytics.query", "collaboration.read", "ontology.read",
 }
 allow if {
   input.context.tenantId != ""
