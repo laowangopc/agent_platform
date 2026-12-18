@@ -1,0 +1,8 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix ev: <urn:china-banking:evidence:> .
+@prefix tst: <urn:china-banking:test:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tst:source a cb:SourceDocumentVersion ; cb:localPath "fixtures/source.pdf" ; cb:bodySha256 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ; cb:rawPath "fixtures/source.pdf" ; cb:rawSha256 "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" ; cb:sourceUrl "https://example.invalid/source" ; cb:acquiredAt "2025-10-23T00:00:00Z"^^xsd:dateTime ; cb:publicationStatus "published" .
+ev:assertion-test-month a cb:Assertion ; cb:assertedSubject tst:governanceChange ; cb:assertedPredicate cb:changeMonth ; cb:assertedObject "2025-09" ; cb:sourceDocument tst:source ; cb:sourceLocator "PDF p.90 / printed p.89" ; cb:quote "2025年9月起" ; cb:scope "BOC only" ; cb:reviewStatus "pending_business_review" ; cb:technicalStatus "source_checked" ; cb:temporalStatus "bounded-start-known" ; cb:rightsStatus "research-reference" ; cb:validFrom "2025-09"^^xsd:gYearMonth ; cb:factualTime "2025-09"^^xsd:gYearMonth ; cb:factualTimePrecision "month" ; cb:changeMonth "2025-09" ; cb:generatedBy tst:extractor ; cb:sourceGraph <urn:china-banking:graph:candidates:boc:v0.1> .
+tst:governanceChange a cb:GovernanceChange .

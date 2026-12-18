@@ -1,0 +1,75 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:assertedSubject a owl:ObjectProperty ; rdfs:label "声明主语"@zh ; rdfs:comment "声明主语IRI，仅描述声明。"@zh ; rdfs:domain cb:Assertion .
+
+cb:assertedPredicate a owl:ObjectProperty ; rdfs:label "声明谓语"@zh ; rdfs:comment "声明谓语IRI，不自动断言业务关系。"@zh ; rdfs:domain cb:Assertion .
+
+cb:assertedObject a rdf:Property ; rdfs:label "声明宾语"@zh ; rdfs:comment "可为IRI或literal；普通rdf:Property避免强制一种类型。"@zh ; rdfs:domain cb:Assertion .
+
+cb:sourceDocument a owl:ObjectProperty ; rdfs:label "来源文档版本"@zh ; rdfs:comment "支持声明的固定来源文档版本。"@zh ; rdfs:domain cb:Assertion ; rdfs:range cb:SourceDocumentVersion .
+
+cb:sourceLocator a owl:DatatypeProperty ; rdfs:label "来源定位"@zh ; rdfs:comment "文档内部页、印刷页、行或锚点，不仅文件名。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:quote a owl:DatatypeProperty ; rdfs:label "逐字摘录"@zh ; rdfs:comment "可核对逐字证据，匹配不等于含义已业务审阅。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:scope a owl:DatatypeProperty ; rdfs:label "适用范围"@zh ; rdfs:comment "主体、业务、地域范围，BOC事实不外推行业。"@zh ; rdfs:range xsd:string .
+
+cb:reviewStatus a owl:DatatypeProperty ; rdfs:label "业务审阅状态"@zh ; rdfs:comment "技术候选为pending_business_review，与技术检查分开。"@zh ; rdfs:range xsd:string .
+
+cb:technicalStatus a owl:DatatypeProperty ; rdfs:label "技术状态"@zh ; rdfs:comment "source_checked只表示来源技术检查，不是业务批准。"@zh ; rdfs:range xsd:string .
+
+cb:temporalStatus a owl:DatatypeProperty ; rdfs:label "事实时间状态"@zh ; rdfs:comment "已知、部分精度或未知，采集时间不作有效时间。"@zh ; rdfs:range xsd:string .
+
+cb:rightsStatus a owl:DatatypeProperty ; rdfs:label "权利用途状态"@zh ; rdfs:comment "官方公开可读不等于开源许可。"@zh ; rdfs:range xsd:string .
+
+cb:generatedBy a owl:ObjectProperty ; rdfs:label "生成活动"@zh ; rdfs:comment "生成活动，不冒称人工审阅。"@zh ; rdfs:range cb:GenerationActivity .
+
+cb:sourceGraph a owl:ObjectProperty ; rdfs:label "来源命名图"@zh ; rdfs:comment "来源图IRI，不是物理路径。"@zh ; rdfs:domain cb:Assertion .
+
+cb:sourceUrl a rdf:Property ; rdfs:label "来源URL"@zh ; rdfs:comment "取得该版本的URL，可为IRI或明确URL字面量；格式由SHACL检查，URL日期不自动作事实时间。"@zh ; rdfs:domain cb:SourceDocumentVersion .
+
+cb:localPath a owl:DatatypeProperty ; rdfs:label "规范正文路径"@zh ; rdfs:comment "相对项目根的正文路径，迁移不改变IRI。"@zh ; rdfs:domain cb:SourceDocumentVersion ; rdfs:range xsd:string .
+
+cb:rawPath a owl:DatatypeProperty ; rdfs:label "原件路径"@zh ; rdfs:comment "相对项目根的原件路径，原件字节不改。"@zh ; rdfs:domain cb:SourceDocumentVersion ; rdfs:range xsd:string .
+
+cb:bodySha256 a owl:DatatypeProperty ; rdfs:label "正文SHA256"@zh ; rdfs:comment "规范正文原字节SHA256。"@zh ; rdfs:domain cb:SourceDocumentVersion ; rdfs:range xsd:string .
+
+cb:rawSha256 a owl:DatatypeProperty ; rdfs:label "原件SHA256"@zh ; rdfs:comment "原件原字节SHA256。"@zh ; rdfs:domain cb:SourceDocumentVersion ; rdfs:range xsd:string .
+
+cb:acquiredAt a owl:DatatypeProperty ; rdfs:label "采集时间"@zh ; rdfs:comment "来源版本的实际采集时间，也可在声明上重复记录同源采集时间；不据此把声明推成来源文档。区别文档发布及事实时间。"@zh ; rdfs:range xsd:dateTime .
+
+cb:publishedAt a owl:DatatypeProperty ; rdfs:label "文档发布时间"@zh ; rdfs:comment "可证实发布时间，保留日期、月份或年份精度；未知不补造。"@zh ; rdfs:domain cb:SourceDocumentVersion .
+
+cb:publicationStatus a owl:DatatypeProperty ; rdfs:label "发布时间状态"@zh ; rdfs:comment "发布时间已知或未知及依据。"@zh ; rdfs:domain cb:SourceDocumentVersion ; rdfs:range xsd:string .
+
+cb:factualTime a owl:DatatypeProperty ; rdfs:label "事实时间"@zh ; rdfs:comment "事实发生时间，允许部分精度。"@zh .
+
+cb:factualTimePrecision a owl:DatatypeProperty ; rdfs:label "事实时间精度"@zh ; rdfs:comment "例如month、day、unknown，不能靠采集时间补造。"@zh ; rdfs:range xsd:string .
+
+cb:validFrom a owl:DatatypeProperty ; rdfs:label "有效起点"@zh ; rdfs:comment "有证据的有效起点，允许月份精度。"@zh .
+
+cb:validThrough a owl:DatatypeProperty ; rdfs:label "有效终点"@zh ; rdfs:comment "有证据的有效终点，缺失不代表永久有效。"@zh .
+
+cb:supersededBy a owl:ObjectProperty ; rdfs:label "被后版本替代"@zh ; rdfs:comment "指定范围的版本替代，保留旧证据。"@zh .
+
+cb:conflictsWith a owl:ObjectProperty ; rdfs:label "与其冲突"@zh ; rdfs:comment "保留冲突两端，不自动用较新采集日期消解。"@zh .
+
+cb:reviewedBy a owl:ObjectProperty ; rdfs:label "审阅决定"@zh ; rdfs:comment "独立业务审阅记录，技术生成不等于审阅。"@zh ; rdfs:range cb:ReviewDecision .
+
+cb:sourceSha256 a owl:DatatypeProperty ; rdfs:label "声明所引原件SHA256"@zh ; rdfs:comment "声明信封中重复保存所引来源原件的SHA256；应与sourceDocument的rawSha256一致，不将声明推成文档。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:sourceBodySha256 a owl:DatatypeProperty ; rdfs:label "声明所引正文SHA256"@zh ; rdfs:comment "声明信封中重复保存所引规范正文的SHA256；应与sourceDocument的bodySha256一致，不将声明推成文档。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:assertionStatus a owl:DatatypeProperty ; rdfs:label "声明生命周期状态"@zh ; rdfs:comment "声明的candidate等生命周期状态；不替代业务审阅、技术检查和权利状态。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:curationNote a owl:DatatypeProperty ; rdfs:label "声明整理说明"@zh ; rdfs:comment "关于声明转录、名称范围、语义边界或证据缺口的整理说明，不冒充来源逐字摘录或审阅结论。"@zh ; rdfs:domain cb:Assertion ; rdfs:range xsd:string .
+
+cb:sourceDocument rdfs:subPropertyOf prov:wasDerivedFrom .
+cb:generatedBy rdfs:subPropertyOf prov:wasGeneratedBy .

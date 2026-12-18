@@ -1,0 +1,10 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+tst:bank a cb:Organization .
+tst:headOffice a cb:HeadOffice ; cb:structuralPartOf tst:bank .
+tst:branch a cb:BankingBranch ; cb:structuralPartOf tst:headOffice .
+tst:department a cb:Department ; cb:directUnitOf tst:headOffice ; cb:belongsToLine tst:line1 ; cb:performsFunction tst:function1 .
+tst:subsidiary a cb:LegalEntity ; cb:controlledBy tst:bank .
+tst:line1 a cb:BusinessLine .
+tst:function1 a cb:BusinessFunction .

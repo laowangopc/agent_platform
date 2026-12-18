@@ -1,0 +1,32 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:Application a owl:Class ; rdfs:label "业务申请"@zh, "Application"@en ; rdfs:comment "业务申请对象，不表示已审批或合同生效。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:CreditApplication a owl:Class ; rdfs:label "授信或贷款申请"@zh, "CreditApplication"@en ; rdfs:comment "针对授信或贷款的申请。"@zh ; rdfs:subClassOf cb:Application .
+
+cb:CreditFacility a owl:Class ; rdfs:label "授信安排"@zh, "CreditFacility"@en ; rdfs:comment "指定范围、期限和条件的授信安排，额度不是贷款余额。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:LoanAgreement a owl:Class ; rdfs:label "借款合同"@zh, "LoanAgreement"@en ; rdfs:comment "借款权利义务的合同，不是产品、授信额度或放款事件。"@zh ; rdfs:subClassOf cb:Agreement .
+
+cb:LoanExposure a owl:Class ; rdfs:label "贷款敞口"@zh, "LoanExposure"@en ; rdfs:comment "特定贷款关系的敞口对象；金额用余额观察表达。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:GuaranteeContract a owl:Class ; rdfs:label "保证合同"@zh, "GuaranteeContract"@en ; rdfs:comment "保证关系的合同，与抵押、质押及银行保函区分。"@zh ; rdfs:subClassOf cb:Agreement .
+
+cb:Collateral a owl:Class ; rdfs:label "担保财产"@zh, "Collateral"@en ; rdfs:comment "担保关系中的财产；财产存在不表示担保权已有效设立。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:SecurityInterest a owl:Class ; rdfs:label "担保物权"@zh, "SecurityInterest"@en ; rdfs:comment "以财产保障债权的权利安排，与保证义务区分。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:MortgageInterest a owl:Class ; rdfs:label "抵押权"@zh, "MortgageInterest"@en ; rdfs:comment "适用法律和合同下的抵押权类型，具体效力需证据。"@zh ; rdfs:subClassOf cb:SecurityInterest .
+
+cb:PledgeInterest a owl:Class ; rdfs:label "质权"@zh, "PledgeInterest"@en ; rdfs:comment "适用法律和合同下的质权类型，具体效力需证据。"@zh ; rdfs:subClassOf cb:SecurityInterest .
+
+cb:DisbursementEvent a owl:Class ; rdfs:label "放款事件"@zh, "DisbursementEvent"@en ; rdfs:comment "有独立时间和证据的放款事件，不能从Agent完成或合同有效推得。"@zh ; rdfs:subClassOf cb:BusinessEvent .
+
+cb:BankGuarantee owl:disjointWith cb:LoanAgreement .

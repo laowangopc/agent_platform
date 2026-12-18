@@ -1,0 +1,20 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cb:ParticipationShape a sh:NodeShape ;
+  sh:targetClass cb:Participation ;
+  sh:property [ sh:path cb:participant ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class cb:Party ] ;
+  sh:property [ sh:path cb:participationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path cb:roleType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+cb:BalanceObservationShape a sh:NodeShape ;
+  sh:targetClass cb:BalanceObservation ;
+  sh:property [ sh:path cb:amount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path cb:currency ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path cb:observedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path cb:balanceBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+cb:GovernanceChangeShape a sh:NodeShape ;
+  sh:targetClass cb:GovernanceChange ;
+  sh:property [ sh:path cb:changeMonth ; sh:datatype xsd:string ; sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])$" ] .

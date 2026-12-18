@@ -1,0 +1,7 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?term ?label ?definition WHERE {
+  VALUES ?label { "对私"@zh "个人金融"@zh "零售金融"@zh "私人银行"@zh }
+  GRAPH <urn:china-banking:graph:vocabulary:v0.1> {
+    ?term a skos:Concept ; skos:prefLabel ?label ; skos:definition ?definition .
+  }
+}

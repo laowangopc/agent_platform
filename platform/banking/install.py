@@ -17,6 +17,9 @@ import httpx
 ROOT = Path(__file__).resolve().parent
 # The ontology version the application packages reference (see generate_packages.ONTOLOGY_VERSION).
 ONTOLOGY_VERSION = '1.0.1'
+# Same knowledge space and files as 1.0.1, readable by business users as well (build_bundle.py --read-roles). The
+# domain applications (scripts/build_domain_assets.py) reference it; the legacy packages above keep 1.0.1.
+ACCESS_ONTOLOGY_VERSION = '1.0.2'
 
 
 class InstallationError(RuntimeError):
@@ -48,11 +51,23 @@ def load(name):
 
 
 def ontology(client, review_token, core_url):
-    bundle = load('ontology/reference-'+ONTOLOGY_VERSION+'/bundle.json')
+    """Releases every bank ontology version the packages reference; released versions are reused, never changed."""
+    results = [ontology_version(client, review_token, core_url, version) for version in (ONTOLOGY_VERSION, ACCESS_ONTOLOGY_VERSION)]
+    return {'bundleId':results[0]['bundleId'],'versions':results,'status':'RELEASED' if all(r['status']=='RELEASED' for r in results) else 'PENDING',
+            'pending':[p for r in results for p in r['pending']]}
+
+
+def ontology_version(client, review_token, core_url, version):
+    bundle = load('ontology/reference-'+version+'/bundle.json')
     route = '/api/ontology-bundles/'+quote(bundle['id'], safe='')+'/versions/'+bundle['version']
     current = client.call('GET', route, missing=True)
     if current is None:
-        current = client.call('POST', '/api/ontology-bundles', bundle)
+        # A later version of an existing bundle is added under that bundle; only the first version creates it.
+        if client.call('GET', '/api/ontology-bundles/'+quote(bundle['id'], safe=''), missing=True) is None:
+            current = client.call('POST', '/api/ontology-bundles', bundle)
+        else:
+            current = client.call('POST', '/api/ontology-bundles/'+quote(bundle['id'], safe='')+'/versions',
+                                  {'version': bundle['version'], 'definition': bundle['definition']})
     if current['status'] == 'DRAFT':
         current = client.call('POST', route+'/validate', {'expectedRevision': current['revision']})
         if current.get('validation', {}).get('valid') is not True:

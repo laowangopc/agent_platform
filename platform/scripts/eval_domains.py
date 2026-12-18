@@ -242,7 +242,7 @@ class Evaluation:
             # The banking foundation references the banking reference ontology: validated by Core, reviewed by the
             # separate reviewer identity, released (banking/install.py --stage ontology).
             result = self.tool('banking-ontology', [PLATFORM / 'banking/install.py', '--stage', 'ontology'], tokens)
-            self.step('banking-ontology-validated-and-released-by-the-reviewer', result.returncode == 0 and '"status": "RELEASED"' in result.stdout)
+            self.step('banking-ontology-validated-and-released-by-the-reviewer', result.returncode == 0 and json.loads(result.stdout).get('status') == 'RELEASED')
         result = self.tool('mock-connections', [PLATFORM / 'banking/install.py', '--stage', 'connections'], tokens)
         self.step('mock-connections-created', result.returncode == 0)
         # One installer run per application. Access tokens live five minutes and one application can take longer on a

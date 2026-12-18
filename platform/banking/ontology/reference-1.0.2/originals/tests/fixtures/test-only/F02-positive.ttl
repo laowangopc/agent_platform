@@ -1,0 +1,12 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tst:productSpec a cb:ProductSpecification .
+tst:offering a cb:ProductOffering ; cb:realizesProductSpecification tst:productSpec .
+tst:agreement a cb:Agreement .
+tst:account a cb:Account ; cb:hasBalance tst:balance1, tst:balance2 .
+tst:facility a cb:CreditFacility .
+tst:exposure a cb:LoanExposure .
+tst:balance1 a cb:BalanceObservation ; cb:amount "100.00"^^xsd:decimal ; cb:currency "CNY" ; cb:observedAt "2025-09-30T00:00:00Z"^^xsd:dateTime ; cb:balanceBasis cb:BookBalance .
+tst:balance2 a cb:BalanceObservation ; cb:amount "80.00"^^xsd:decimal ; cb:currency "CNY" ; cb:observedAt "2025-10-31T00:00:00Z"^^xsd:dateTime ; cb:balanceBasis cb:BookBalance .

@@ -1,0 +1,1 @@
+SELECT DISTINCT ?bocConcept ?externalConcept ?mappingType ?status WHERE { GRAPH <urn:china-banking:graph:research:boc:v0.1> { ?bocConcept <urn:china-banking:core:mapsTo> ?externalConcept ; <urn:china-banking:core:mappingType> ?mappingType . OPTIONAL { ?bocConcept <urn:china-banking:core:reviewStatus> ?status . } } }

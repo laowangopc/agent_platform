@@ -1,0 +1,9 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# 仅用于演示危险公理：把自然人账户所有者错误设为Functional，会迫使两个IRI变成同一对象。
+cb:unsafeOwner a owl:FunctionalProperty .
+tst:account1 cb:unsafeOwner tst:person1, tst:person2 .
+tst:person1 a cb:Person .
+tst:person2 a cb:Person .

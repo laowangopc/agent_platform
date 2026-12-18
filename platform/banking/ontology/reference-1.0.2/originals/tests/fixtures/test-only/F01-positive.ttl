@@ -1,0 +1,10 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+tst:person1 a cb:Person ; cb:hasParticipation tst:borrowerRole, tst:agentRole .
+tst:organization1 a cb:Organization ; cb:hasParticipation tst:guarantorRole .
+tst:agreement1 a cb:Agreement .
+tst:agreement2 a cb:Agreement .
+tst:borrowerRole a cb:Participation ; cb:participant tst:person1 ; cb:participationContext tst:agreement1 ; cb:roleType tst:BorrowerRole .
+tst:agentRole a cb:Participation ; cb:participant tst:person1 ; cb:participationContext tst:agreement2 ; cb:roleType tst:AuthorizedAgentRole .
+tst:guarantorRole a cb:Participation ; cb:participant tst:organization1 ; cb:participationContext tst:agreement2 ; cb:roleType tst:GuarantorRole .

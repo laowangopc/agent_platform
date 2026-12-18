@@ -1,0 +1,8 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 这些边彼此独立；错误来源数据将关系混成同一条“隶属”并反向推汇报/控制。
+tst:branch a cb:BankingBranch ; cb:structuralPartOf tst:headOffice .
+tst:department a cb:Department ; cb:belongsToLine tst:line1 .
+tst:subsidiary a cb:LegalEntity ; cb:controlledBy tst:bank .
+# 未声明reportsTo或sameAs：负例检查闭包不得凭结构隶属补出。

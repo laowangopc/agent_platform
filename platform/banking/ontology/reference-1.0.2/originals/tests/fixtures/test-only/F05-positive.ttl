@@ -1,0 +1,7 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+tst:unit1 a cb:OperatingUnit ; cb:directUnitOf tst:unit2 .
+tst:unit2 a cb:OperatingUnit ; cb:directUnitOf tst:unit3 .
+tst:policy1 a cb:PolicyStatement ; cb:approvalAuthority tst:authority1 ; cb:policyThreshold "1000000" ; cb:scope "TEST_ONLY:地区A/2025" .
+tst:authority1 a cb:Organization .
