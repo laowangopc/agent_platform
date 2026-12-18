@@ -24,6 +24,10 @@ ENV LOADER_PATH=/app/extensions
 # Several Worker replicas (UAP_WORKER_REPLICAS) answer to one name: re-resolve it every 10 s and close idle connections
 # after 15 s, so new connections reach replicas that were added or recreated.
 ENV JDK_JAVA_OPTIONS="-Dsun.net.inetaddr.ttl=10 -Djdk.httpclient.keepalive.timeout=15"
+# glibc gives busy threads their own 64 MiB malloc arenas; Core's native memory outside the JVM's own accounting grew past
+# 200 MB during domain evaluation, on top of a heap that may reach its 60% cap, and the 1500m container limit killed
+# the JVM (CI, 2026-12-18). Two arenas bound that growth; JVM-managed memory (heap, metaspace, code) is unaffected.
+ENV MALLOC_ARENA_MAX=2
 USER 10001:10001
 EXPOSE 8088
 # Heap cap 60% of the container limit (about 900 MiB at compose's 1500m): metaspace, code cache, threads and direct
