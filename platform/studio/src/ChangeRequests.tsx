@@ -7,6 +7,7 @@ import {uiLabel,statusLabel,fieldLabel,valueLabel,errorMessage} from './display'
 import BusinessForm,{resolveSchemaDefaults,schemaDefaults,unsupportedFields,validateBusinessInputs} from './BusinessForm';
 import {FieldLabel,JsonEditor,EditorModal} from './EditorParts';
 import SourceModeBadge from './SourceModeBadge';
+import {businessUserOnly} from './workspaceNavigation';
 
 const states:Record<string,string>={DRAFT:'草稿',IN_REVIEW:'审核中',APPROVED:'已批准',REJECTED:'已拒绝',EXECUTING:'处理中',COMPLETED:'已完成',RECONCILIATION_REQUIRED:'待对账'};
 const date=(value:unknown)=>value?new Date(String(value)).toLocaleString('zh-CN',{hour12:false}):'—';
@@ -34,7 +35,7 @@ export default function ChangeRequests({who,apps=[],builder=false,reconcileOnly=
  const [requests,setRequests]=useState<Data[]>([]),[templates,setTemplates]=useState<Data[]>([]),[evidence,setEvidence]=useState<Data[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState(evidenceOnly?'evidence':'requests'),[filter,setFilter]=useState('all');
  const [selected,setSelected]=useState<Data>(),[history,setHistory]=useState<Data[]>([]),[creating,setCreating]=useState<Data>(),[runtime,setRuntime]=useState<Data>(),[objects,setObjects]=useState<Data[]>([]),[review,setReview]=useState<Data>(),[template,setTemplate]=useState<Data>(),[material,setMaterial]=useState<Data>(),[snapshots,setSnapshots]=useState<Data[]>([]),[documents,setDocuments]=useState<Data[]>([]);
  const openTicket=useRef(0),runtimeTicket=useRef(0),materialTicket=useRef(0);
- const roles:string[]=who.roles||[],canReview=roles.some(role=>['ADMIN','REVIEWER'].includes(role)),canCreate=roles.some(role=>['ADMIN','OPERATOR','BUILDER'].includes(role)),app=apps.find(item=>item.id===creating?.appId),chosen=templates.find(item=>item.id===creating?.templateId&&item.version===creating?.templateVersion),schema=fieldsSchema(chosen?.definition||{});
+ const roles:string[]=who.roles||[],canReview=roles.some(role=>['ADMIN','REVIEWER'].includes(role)),canCreate=roles.some(role=>['ADMIN','OPERATOR','BUILDER'].includes(role))||businessUserOnly(roles),app=apps.find(item=>item.id===creating?.appId),chosen=templates.find(item=>item.id===creating?.templateId&&item.version===creating?.templateVersion),schema=fieldsSchema(chosen?.definition||{});
  async function work(fn:()=>Promise<unknown>){setBusy(true);setError('');try{await fn();}catch(e){setError(errorMessage(e));}finally{setBusy(false);}}
  async function load(){const results=await Promise.allSettled([api<Data[]>('/change-requests'),api<Data[]>('/change-templates'),api<Data[]>('/change-evidence')]);const errors:string[]=[];results.forEach((result,index)=>{if(result.status==='rejected')errors.push(errorMessage(result.reason));else [setRequests,setTemplates,setEvidence][index](result.value);});if(errors.length)throw new Error(errors.join('；'));}
  useEffect(()=>{void work(load);return ()=>{openTicket.current++;runtimeTicket.current++;materialTicket.current++;onDirty?.(false);};},[]);

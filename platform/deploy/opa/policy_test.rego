@@ -59,6 +59,17 @@ test_business_user_runs_read_only_tools if {
 	not uap.allow with input as {"context": ctx(["BUSINESS_USER"]), "capabilityId": "decision.results", "action": "governance.read", "effect": "read", "arguments": {}}
 }
 
+test_business_user_writes_only_a_verified_approved_change if {
+	approved := object.union(ctx(["BUSINESS_USER"]), {"approvalState": "APPROVED", "changeRequestVerified": true})
+	uap.allow with input as {"context": approved, "capabilityId": "erp.update", "effect": "write", "arguments": {}}
+	not uap.allow with input as {"context": object.union(approved, {"changeRequestVerified": false}), "capabilityId": "erp.update", "effect": "write", "arguments": {}}
+	not uap.allow with input as {"context": object.union(ctx(["BUSINESS_USER"]), {"changeRequestVerified": true}), "capabilityId": "erp.update", "effect": "write", "arguments": {}}
+	not uap.allow with input as {"context": object.union(approved, {"roles": ["READER"]}), "capabilityId": "erp.update", "effect": "write", "arguments": {}}
+	not uap.allow with input as {"context": approved, "effect": "manage", "action": "run.manage"}
+	not uap.allow with input as {"context": approved, "effect": "manage", "action": "approval.manage"}
+	not uap.allow with input as {"context": approved, "effect": "write", "action": "capability.write"}
+}
+
 test_business_user_submits_only_business_tasks if {
 	uap.allow with input as req(["BUSINESS_USER"], "submit", "business.submit")
 	not uap.allow with input as req(["BUSINESS_USER"], "submit", "run.manage")
