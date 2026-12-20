@@ -94,7 +94,7 @@ jobs:
     # on a mock-mode deployment (Mock bank source, banking extension). No model is called. Layer 1 (rule golden
     # cases) runs in ci.yml (job eval-rules).
     runs-on: ubuntu-latest
-    timeout-minutes: 100  # eight applications; on the 2-core runner each banking one takes five to six minutes
+    timeout-minutes: 100  # eight applications; each banking one takes about five minutes on the hosted runner
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -125,9 +125,9 @@ jobs:
           wait_up
       - name: Record Core's memory during the evaluation (diagnostics only)
         working-directory: platform
-        # Core was killed at its 1500m container limit here while the same evaluation peaked near 700 MB in a sandbox
-        # (2026-12-18); the record shows which part grows on this runner. Uploaded with the evaluation output.
-        run: setsid nohup scripts/ci/core_memory.sh uap-eval-mock-core-1 "$RUNNER_TEMP/eval-domains/core-memory.log" 15 >/dev/null 2>&1 &
+        # Core was killed at its 1500m container limit here (2026-12-18): this runner's JDK did not detect the limit and
+        # sized the heap from the host. The record shows the JVM's view and Core's memory; uploaded with the evaluation.
+        run: setsid nohup scripts/ci/core_memory.sh uap-eval-mock-core-1 "$RUNNER_TEMP/core-memory.log" 15 >/dev/null 2>&1 &
       - name: Domain execution cases (assembly evaluation, publish gates, separate reviewer)
         working-directory: platform
         run: |
@@ -141,6 +141,7 @@ jobs:
           path: |
             ${{ runner.temp }}/eval-domains/domain-evaluation.json
             ${{ runner.temp }}/eval-domains/*.log
+            ${{ runner.temp }}/core-memory.log
           if-no-files-found: warn
       - name: Logs on failure
         if: failure()
@@ -149,5 +150,5 @@ jobs:
           # Container state first: a memory kill leaves no log line, only OOMKilled / exit 137 / a restart count.
           docker ps -aq --filter label=com.docker.compose.project | xargs -r docker inspect -f '{{.Name}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restarts={{.RestartCount}} started={{.State.StartedAt}}' || true
           sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -50 || true
-          cat "$RUNNER_TEMP/eval-domains/core-memory.log" 2>/dev/null || true
+          cat "$RUNNER_TEMP/core-memory.log" 2>/dev/null || true
           ./uapctl logs --env-file "$ENV_FILE" || true

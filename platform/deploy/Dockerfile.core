@@ -24,15 +24,14 @@ ENV LOADER_PATH=/app/extensions
 # Several Worker replicas (UAP_WORKER_REPLICAS) answer to one name: re-resolve it every 10 s and close idle connections
 # after 15 s, so new connections reach replicas that were added or recreated.
 ENV JDK_JAVA_OPTIONS="-Dsun.net.inetaddr.ttl=10 -Djdk.httpclient.keepalive.timeout=15"
-# glibc gives busy threads their own 64 MiB malloc arenas; Core's native memory outside the JVM's own accounting grew past
-# 200 MB during domain evaluation, on top of a heap that may reach its 60% cap, and the 1500m container limit killed
-# the JVM (CI, 2026-12-18). Two arenas bound that growth; JVM-managed memory (heap, metaspace, code) is unaffected.
-ENV MALLOC_ARENA_MAX=2
+# The JDK does not detect the container's memory limit on every host (cgroup v2 CI runner, 2026-12-18: heap sized from
+# the host's 16 GB); the entrypoint passes the limit as -XX:MaxRAM so the heap percentage below applies to it.
+COPY deploy/jvm-entrypoint.sh /usr/local/bin/uap-jvm-entrypoint.sh
 USER 10001:10001
 EXPOSE 8088
 # Heap cap 60% of the container limit (about 900 MiB at compose's 1500m): metaspace, code cache, threads and direct
 # buffers need the remaining room; at 70% a fully committed heap peaked within about 130 MB of the limit during evaluation.
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=60", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]
+ENTRYPOINT ["sh", "/usr/local/bin/uap-jvm-entrypoint.sh", "-XX:MaxRAMPercentage=60", "-Dfile.encoding=UTF-8", "-jar", "/app/core.jar"]
 
 # Banking deployments (uap/core-banking, compose.banking.yaml): the same Core plus the banking extension.
 FROM core AS core-banking

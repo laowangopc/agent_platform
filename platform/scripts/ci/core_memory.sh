@@ -25,9 +25,13 @@ done
   docker info --format 'docker {{.ServerVersion}} cgroup {{.CgroupVersion}} {{.CgroupDriver}}' 2>/dev/null
   echo "== container limit and JVM ergonomics (a second JVM in the same container)"
   docker exec "$container" sh -c 'cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes' 2>&1
-  docker exec "$container" java -XX:MaxRAMPercentage=60 -XX:+PrintFlagsFinal -Xlog:os+container=info -version 2>&1 \
-    | grep -E 'os,container|MaxHeapSize|InitialHeapSize| Use(Serial|G1|Parallel|Z)GC |ActiveProcessorCount' \
-    | grep -vE 'Use(Serial|G1|Parallel|Z)GC +=? *false'
+  flags='MaxHeapSize|InitialHeapSize|MaxRAM | Use(Serial|G1|Parallel|Z)GC '
+  echo "-- the JDK's own detection"
+  docker exec "$container" java -XX:MaxRAMPercentage=60 -XX:+PrintFlagsFinal -Xlog:os+container=debug -version 2>&1 \
+    | grep -E "os,container|$flags" | grep -vE 'GC +=? *false'
+  echo "-- through the image's entrypoint (limit passed as -XX:MaxRAM)"
+  docker exec "$container" sh /usr/local/bin/uap-jvm-entrypoint.sh -XX:MaxRAMPercentage=60 -XX:+PrintFlagsFinal -version 2>&1 \
+    | grep -E "$flags" | grep -vE 'GC +=? *false'
   echo "jcmd: ${jcmd_bin:-none}"
   echo "== samples"
 } >>"$out" 2>&1
