@@ -19,10 +19,10 @@
     "worker": "test_strategy_grants：RFC 8032 第 7.1 节 TEST 1、TEST 2 向量（只用公钥、消息、签名）通过并对篡改拒绝；由种子推导公钥与 openssl pkey 输出一致；测试签名与 openssl pkeyutl -sign 字节相同，openssl pkeyutl -verify 输出 Signature Verified Successfully；keyId 不符、错误签名者、非 Base64、非 JSON、旧协议、缺少或格式错误的公钥、只给私钥种子均拒绝；两份 ed25519 模块字节一致。Worker 全部 1578 项通过（16 项按原有条件跳过）",
     "scripts": "scripts/tests 353 项通过：新建凭据文件的公钥与 openssl 推导一致且通过 deploy_tool 校验，换成别的公钥被拒；--add-missing 对旧文件新增种子与公钥，对已有种子保留原值并推导公钥；compose 中私钥只给 core",
     "crossCheck": "沙箱中用 jshell 按 Core 同样方式（KeyPairGenerator + 固定种子）签署含中文的 claim，openssl pkeyutl -verify 通过，openssl 由种子推导的公钥 PEM 与 JDK 输出相同，Worker 模块验签通过",
-    "studio": "npm test 192 项通过（新增旧签名标识与不可启用）；tsc 与 vite 构建（手册与 PDF 摘要一致）通过"
+    "studio": "npm test 192 项通过（新增旧签名标识与不可启用）；tsc 与 vite 构建（手册与 PDF 摘要一致）通过",
+    "postgres": "PostgresMigrationIT（CI 与沙箱 PostgreSQL 16）：迁移到 V32，strategy_versions.signature 宽度 128；CI 首轮因该测试固定迁移号 31 而失败，已改为 32 并核对列宽"
   },
   "notCovered": [
-    "V32 迁移只在 H2 上执行；ALTER COLUMN ... SET DATA TYPE 是 PostgreSQL 支持的语法，但本次没有在 PostgreSQL 上实际运行",
     "没有部署到服务器，也没有银行侧的实际离线核验；离线核验只在沙箱用 OpenSSL 3.0.13 演示",
     "更换签名种子没有自动重签：换种子后已签版本的 keyId 不符，须重新登记审批（交付手册 §8.6 已写明）"
   ],
@@ -218,6 +218,12 @@
       "bytes": 34212,
       "sha256": "5faf452aba78211d693ca4977e6807265ff30f31a8e809350c799ced02bf7421",
       "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PostgresMigrationIT.java",
+      "bytes": 3406,
+      "sha256": "ee6a273e7dccd48d5dc0b69b23e8bb4e4d2161ab844d45d44677863b0bf88444",
+      "operation": "modified"
     },
     {
       "path": "docs/source-revisions/20261221-strategy-ed25519-v1.json",

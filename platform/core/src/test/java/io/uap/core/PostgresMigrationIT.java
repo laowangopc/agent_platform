@@ -22,9 +22,14 @@ class PostgresMigrationIT {
         flyway.clean();
         var result = flyway.migrate();
         assertTrue(result.success);
-        // V31 (snapshot digest reuse index) is the latest migration; this check only runs with UAP_TEST_POSTGRES_URL set.
-        assertEquals("31", flyway.info().current().getVersion().getVersion());
+        // V32 (Ed25519 strategy signatures) is the latest migration; this check only runs with UAP_TEST_POSTGRES_URL set.
+        assertEquals("32", flyway.info().current().getVersion().getVersion());
         try (var c = DriverManager.getConnection(url)) {
+            try (var s = c.createStatement(); var rows = s.executeQuery(
+                    "SELECT character_maximum_length FROM information_schema.columns WHERE table_name='strategy_versions' AND column_name='signature'")) {
+                assertTrue(rows.next());
+                assertEquals(128, rows.getInt(1)); // a Base64 Ed25519 signature is 88 characters
+            }
             try (var s = c.createStatement()) {
                 s.executeUpdate("INSERT INTO platform_assets VALUES ('t','business-agent-session','chat-pg','{\"owner\":\"u\",\"environmentId\":\"e\","
                         + "\"agentKey\":\"app:x\",\"adapter\":\"harness\",\"packageId\":\"x\",\"version\":\"1.0.0\",\"agentId\":\"a\",\"sourceId\":\"h\","
