@@ -29,7 +29,7 @@ main = json.loads((DEPLOY / 'compose.yaml').read_text(encoding='utf-8'))
 overlay = yaml.safe_load((DEPLOY / 'compose.multi-host.yaml').read_text(encoding='utf-8'))
 secondary = json.loads((DEPLOY / 'compose.worker-host.yaml').read_text(encoding='utf-8'))
 MAIN = '${UAP_CLUSTER_BIND_IP:?required}'
-TLS = '?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem'
+TLS = '?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem'
 # The only Worker settings that differ on a secondary host: the main host's services, reached through the local TLS
 # gateway, and PostgreSQL directly with TLS (verify-full against the main host's address) and this host's certificate.
 REMOTE = {'UAP_TEMPORAL_ADDRESS': 'cluster-gateway:7233',
@@ -41,7 +41,8 @@ REMOTE = {'UAP_TEMPORAL_ADDRESS': 'cluster-gateway:7233',
           'UAP_HARNESS_POSTGRES_DSN': 'postgresql://worker_app@' + MAIN + ':5432/uap_worker' + TLS}
 CLUSTER_MOUNTS = ['${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro',
                   '${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro',
-                  '${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro']
+                  '${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro',
+                  '${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro']
 
 
 def test_secondary_host_runs_the_same_worker_against_the_main_host():
@@ -80,8 +81,21 @@ def test_secondary_host_gateway_is_the_only_way_in_or_out():
     for port in ('7233', '9000', '8088', '8091'):
         assert f'listen {port};' in outbound and f'{port} ${{UAP_CLUSTER_BIND_IP}}:{port};' in outbound
     for directive in ('proxy_ssl on;', 'proxy_ssl_verify on;', 'proxy_ssl_certificate /run/uap-cluster/cert.pem;',
-                      'proxy_ssl_trusted_certificate /run/uap-cluster/ca.pem;', 'proxy_ssl_name ${UAP_CLUSTER_TLS_NAME};'):
+                      'proxy_ssl_trusted_certificate /run/uap-cluster/ca.pem;', 'proxy_ssl_crl /run/uap-cluster/crl.pem;',
+                      'proxy_ssl_session_reuse off;', 'proxy_ssl_name ${UAP_CLUSTER_TLS_NAME};'):
         assert directive in outbound, directive
+
+
+def test_gateways_check_the_crl_on_every_connection():
+    for name in ('main', 'worker-host'):
+        template = (DEPLOY / f'cluster-gateway.{name}.conf.template').read_text(encoding='utf-8')
+        # a resumed session would skip the check, and a shared session cache even survives the reload
+        for directive in ('ssl_crl /run/uap-cluster/crl.pem;', 'ssl_session_cache off;', 'ssl_session_tickets off;', 'worker_shutdown_timeout 5m;'):
+            assert directive in template, (name, directive)
+    assert 'ssl_crl_file=/var/lib/postgresql/cluster-crl.pem' in overlay['services']['postgres']['command']
+    assert overlay['services']['core']['environment']['UAP_WORKER_TLS_CRL_FILE'] == '/run/uap-cluster/crl.pem'
+    assert set(CLUSTER_MOUNTS) <= set(overlay['services']['postgres']['volumes'])
+    assert set(CLUSTER_MOUNTS) <= set(overlay['services']['core']['volumes'])
 
 
 def test_main_host_publishes_services_only_behind_mutual_tls_on_its_private_address():
@@ -141,7 +155,7 @@ def test_files_ship_with_every_bundle_and_upgrades_keep_the_site_overlay():
     example = (DEPLOY / '.env.example').read_text(encoding='utf-8')
     for key in ('UAP_CLUSTER_BIND_IP', 'UAP_CLUSTER_NETWORK', 'UAP_SHARED_NFS_SERVER', 'UAP_SHARED_NFS_PATH', 'UAP_REMOTE_WORKER_URLS',
                 'UAP_REMOTE_WORKER_PROCESSES', 'UAP_CLUSTER_FINGERPRINT', 'UAP_WORKER_HOST_BIND_IP', 'UAP_WORKER_HOST_S3_ENDPOINT',
-                'UAP_CLUSTER_TLS_NAME', 'UAP_CLUSTER_CA_FILE', 'UAP_CLUSTER_TLS_CERT_FILE', 'UAP_CLUSTER_TLS_KEY_FILE'):
+                'UAP_CLUSTER_TLS_NAME', 'UAP_CLUSTER_CA_FILE', 'UAP_CLUSTER_TLS_CERT_FILE', 'UAP_CLUSTER_TLS_KEY_FILE', 'UAP_CLUSTER_CRL_FILE'):
         assert '\n' + key + '=' in example or '\n# ' + key + '=' in example, key
 
 
@@ -163,6 +177,17 @@ def issue(directory, name, sans, ca='ca', usage='serverAuth,clientAuth'):
             '-days', '2', '-extfile', name + '.ext', '-out', name + '.pem', cwd=directory)
 
 
+def crl(directory, name, ca='ca', revoke=(), dates=('-crldays', '30')):
+    """A CRL signed by the CA; each call starts from an empty revocation database."""
+    (directory / (name + '.index')).write_text('')
+    (directory / (name + '.number')).write_text('01\n')
+    (directory / (name + '.cnf')).write_text(f'[ca]\ndefault_ca=d\n[d]\ndatabase={name}.index\ncrlnumber={name}.number\ndefault_md=sha256\n')
+    base = ['ca', '-config', name + '.cnf', '-cert', ca + '.pem', '-keyfile', ca + '.key']
+    for certificate in revoke:
+        openssl(*base, '-revoke', certificate + '.pem', cwd=directory)
+    openssl(*base, '-gencrl', *dates, '-out', name + '.pem', cwd=directory)
+
+
 @pytest.fixture(scope='module')
 def pki(tmp_path_factory):
     if OPENSSL is None:
@@ -177,12 +202,19 @@ def pki(tmp_path_factory):
     issue(directory, 'main-other-ca', 'IP:10.20.0.11,DNS:uap-main.bank.internal', ca='other-ca')
     issue(directory, 'main-server-only', 'IP:10.20.0.11,DNS:uap-main.bank.internal', usage='serverAuth')
     openssl('ec', '-in', 'main.key', '-out', 'main-sec1.key', cwd=directory)  # the traditional EC format, not PKCS#8
+    crl(directory, 'crl')
+    crl(directory, 'crl-other-ca', ca='other-ca')
+    crl(directory, 'crl-main-revoked', revoke=['main'])
+    crl(directory, 'crl-worker-revoked', revoke=['worker'])
+    crl(directory, 'crl-expired', dates=('-crl_lastupdate', '20200101000000Z', '-crl_nextupdate', '20200102000000Z'))
+    crl(directory, 'crl-soon', dates=('-crldays', '2'))
     return directory
 
 
 def tls(pki, name, ca='ca', key=None):
     return {'UAP_CLUSTER_CA_FILE': str(pki / (ca + '.pem')), 'UAP_CLUSTER_TLS_CERT_FILE': str(pki / (name + '.pem')),
-            'UAP_CLUSTER_TLS_KEY_FILE': str(pki / ((key or name) + '.key'))}
+            'UAP_CLUSTER_TLS_KEY_FILE': str(pki / ((key or name) + '.key')),
+            'UAP_CLUSTER_CRL_FILE': str(pki / ('crl.pem' if ca == 'ca' else 'crl-other-ca.pem'))}
 
 
 def cluster(pki, **changes):
@@ -234,6 +266,7 @@ def test_main_host_check_accepts_a_private_cluster_and_counts_remote_workers(pki
     ({'UAP_CLUSTER_TLS_NAME': 'localhost'}, 'UAP_CLUSTER_TLS_NAME'),
     ({'UAP_CLUSTER_CA_FILE': None}, 'UAP_CLUSTER_CA_FILE'),
     ({'UAP_CLUSTER_CA_FILE': 'ca.pem'}, 'UAP_CLUSTER_CA_FILE'),
+    ({'UAP_CLUSTER_CRL_FILE': None}, 'UAP_CLUSTER_CRL_FILE'),
     ({'UAP_CLUSTER_TLS_KEY_FILE': '/nonexistent/key.pem'}, 'UAP_CLUSTER_TLS_KEY_FILE'),
     ({'UAP_CLUSTER_TLS_KEY_FILE': str(DEPLOY / 'compose.worker-host.yaml')}, 'outside the deployment'),
 ])
@@ -254,6 +287,28 @@ def test_main_host_check_refuses_an_unsafe_or_incomplete_cluster(pki, tmp_path, 
 def test_main_host_certificate_must_chain_match_and_name_this_host(pki, tmp_path, certificate, message):
     with pytest.raises(RuntimeError, match=message):
         deploy_tool.validate_deployment(cluster(pki, **tls(pki, **certificate)), FILES, tmp_path)
+
+
+@needs_openssl
+@pytest.mark.parametrize('name, message', [
+    ('crl-other-ca', 'Cluster TLS check failed'),
+    ('crl-expired', 'CRL has expired'),
+    ('crl-main-revoked', 'certificate revoked'),
+    ('ca', 'Cluster TLS check failed'),  # a PEM file without any CRL
+])
+def test_check_refuses_an_unusable_crl_and_a_revoked_host(pki, tmp_path, name, message):
+    with pytest.raises(RuntimeError, match=message):
+        deploy_tool.validate_deployment(cluster(pki, UAP_CLUSTER_CRL_FILE=str(pki / (name + '.pem'))), FILES, tmp_path)
+
+
+@needs_openssl
+def test_check_warns_before_the_crl_expires_and_accepts_revoked_other_hosts(pki, tmp_path, capsys):
+    revoked = cluster(pki, UAP_CLUSTER_CRL_FILE=str(pki / 'crl-worker-revoked.pem'))
+    deploy_tool.validate_deployment(revoked, FILES, tmp_path)
+    assert capsys.readouterr().err == ''
+    deploy_tool.validate_deployment(cluster(pki, UAP_CLUSTER_CRL_FILE=str(pki / 'crl-soon.pem')), FILES, tmp_path)
+    assert 'cluster-refresh' in capsys.readouterr().err
+    assert deploy_tool.cluster_fingerprint(revoked) == deploy_tool.cluster_fingerprint(cluster(pki))  # each host refreshes on its own
 
 
 @needs_openssl
@@ -325,6 +380,37 @@ def test_cluster_files_are_copied_next_to_the_secret_files(pki, tmp_path):
     assert (directory / 'cluster-key.pem').read_bytes() == (pki / 'main.key').read_bytes()
     assert (directory / 'cluster-ca.pem').read_bytes() == (pki / 'ca.pem').read_bytes()
     assert oct((directory / 'cluster-cert.pem').stat().st_mode & 0o777) == '0o644'
+    # A new CRL reaches running containers: they mount the file itself, so it must keep its inode.
+    before = (directory / 'cluster-crl.pem').stat().st_ino
+    deploy_tool.materialize_cluster_tls(cluster(pki, UAP_CLUSTER_CRL_FILE=str(pki / 'crl-worker-revoked.pem')), directory)
+    assert (directory / 'cluster-crl.pem').read_bytes() == (pki / 'crl-worker-revoked.pem').read_bytes()
+    assert (directory / 'cluster-crl.pem').stat().st_ino == before
+
+
+@pytest.mark.parametrize('multi_host', [True, False])
+def test_cluster_refresh_reloads_without_recreating_containers(multi_host):
+    calls = []
+
+    class Host:
+        def multi_host(self):
+            return multi_host
+
+        def compose(self, args):
+            calls.append(args)
+
+    deploy_tool.cluster_refresh(Host(), None)
+    assert all(call[:2] == ['exec', '-T'] for call in calls)
+    assert [call[2] for call in calls] == ['cluster-gateway', 'cluster-gateway'] + (['postgres', 'postgres'] if multi_host else [])
+    assert calls[0][3:5] == ['nginx', '-t'] and calls[1][-2:] == ['-s', 'reload']
+    if multi_host:
+        assert calls[2][-1] == '--copy-only' and calls[3][-1] == 'SELECT pg_reload_conf()'
+
+
+def test_cluster_refresh_needs_a_cross_host_mode(monkeypatch, tmp_path):
+    assert uapctl.DEPLOY_TOOL['cluster-refresh'] == 'cluster-refresh'
+    monkeypatch.setattr(sys, 'argv', ['deploy_tool.py', '--env-file', str(tmp_path / 'missing.env'), 'cluster-refresh'])
+    with pytest.raises(RuntimeError, match='cross-host deployments'):
+        deploy_tool.main()
 
 
 @pytest.mark.parametrize('command', ['backup', 'restore', 'upgrade', 'rollback', 'recovery-check', 'images-export'])

@@ -2,9 +2,17 @@
 # PostgreSQL on the main host of a cross-host deployment (compose.multi-host.yaml; delivery manual §8.3.2).
 # 1. Writes cluster-hba.conf with the subnet of the postgres-publish network: the only network of this container with a
 #    default route (backend is internal). Without one PostgreSQL does not start.
-# 2. Copies the cluster CA, certificate and key with the owner and mode PostgreSQL requires.
+# 2. Copies the cluster CA, certificate, key and CRL with the owner and mode PostgreSQL requires.
 # 3. Hands over to the image's own entrypoint.
+# With --copy-only it repeats step 2 alone: uapctl cluster-refresh runs that in the live container, then reloads PostgreSQL.
 set -eu
+copy_tls_files() {
+  install -o postgres -g postgres -m 0600 /run/uap-cluster/key.pem /var/lib/postgresql/cluster-key.pem
+  install -o postgres -g postgres -m 0644 /run/uap-cluster/cert.pem /var/lib/postgresql/cluster-cert.pem
+  install -o postgres -g postgres -m 0644 /run/uap-cluster/ca.pem /var/lib/postgresql/cluster-ca.pem
+  install -o postgres -g postgres -m 0644 /run/uap-cluster/crl.pem /var/lib/postgresql/cluster-crl.pem
+}
+if [ "${1:-}" = --copy-only ]; then copy_tls_files; exit 0; fi
 # /proc/net/route holds IPv4 addresses and masks as little-endian hex.
 subnet=$(awk '
   function byte(s, i,   d) { d = "0123456789ABCDEF"; return (index(d, substr(s, i, 1)) - 1) * 16 + index(d, substr(s, i + 1, 1)) - 1 }
@@ -24,8 +32,6 @@ esac
 sed "s#@POSTGRES_PUBLISH_SUBNET@#$subnet#g" /etc/uap/cluster-hba.conf > /var/lib/postgresql/cluster-hba.conf
 chown postgres:postgres /var/lib/postgresql/cluster-hba.conf
 chmod 0644 /var/lib/postgresql/cluster-hba.conf
-install -o postgres -g postgres -m 0600 /run/uap-cluster/key.pem /var/lib/postgresql/cluster-key.pem
-install -o postgres -g postgres -m 0644 /run/uap-cluster/cert.pem /var/lib/postgresql/cluster-cert.pem
-install -o postgres -g postgres -m 0644 /run/uap-cluster/ca.pem /var/lib/postgresql/cluster-ca.pem
+copy_tls_files
 echo "Cluster TLS: clients in $subnet (postgres-publish) and outside the container networks need TLS and a cluster certificate"
 exec docker-entrypoint.sh "$@"

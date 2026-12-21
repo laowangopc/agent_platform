@@ -236,9 +236,10 @@ def private_ipv4(values, key, purpose):
 
 # Customer-supplied PEM files: the cluster CA (the same on every host) and this host's own certificate and key, which
 # serve as TLS server and client certificate (extended key usage serverAuth and clientAuth). deploy_tool copies them next
-# to the secret files, where the containers read them (cluster-ca.pem, cluster-cert.pem, cluster-key.pem).
+# to the secret files, where the containers read them (cluster-*.pem). The CRL file holds
+# the current CRL of every CA in the chain; all endpoints check it, so an expired CRL stops cross-host traffic.
 CLUSTER_TLS_FILES = {'UAP_CLUSTER_CA_FILE': 'cluster-ca.pem', 'UAP_CLUSTER_TLS_CERT_FILE': 'cluster-cert.pem',
-                     'UAP_CLUSTER_TLS_KEY_FILE': 'cluster-key.pem'}
+                     'UAP_CLUSTER_TLS_KEY_FILE': 'cluster-key.pem', 'UAP_CLUSTER_CRL_FILE': 'cluster-crl.pem'}
 
 def cluster_file(values, key):
     path = Path(values.get(key, '')).expanduser()
@@ -269,8 +270,8 @@ def cluster_handshake(server, client, name):
     fail('Cluster TLS handshake did not complete')
 
 def verify_cluster_tls(values, names):
-    """This host's certificate chains to the cluster CA, matches its key, names this host and serves both directions."""
-    ca, certificate, key = (str(cluster_file(values, item)) for item in CLUSTER_TLS_FILES)
+    """This host's certificate chains to the cluster CA, is not revoked, matches its key, names this host and serves both directions."""
+    ca, certificate, key, crl = (str(cluster_file(values, item)) for item in CLUSTER_TLS_FILES)
     if not Path(key).read_text(encoding='utf-8', errors='replace').lstrip().startswith('-----BEGIN PRIVATE KEY-----'):
         fail('UAP_CLUSTER_TLS_KEY_FILE must be an unencrypted PKCS#8 PEM key (openssl pkcs8 -topk8 -nocrypt -in key.pem)')
     try:
@@ -282,20 +283,47 @@ def verify_cluster_tls(values, names):
         client = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         client.load_verify_locations(ca)
         client.load_cert_chain(certificate, key)
+        for context in (server, client):
+            context.load_verify_locations(crl)
+            context.verify_flags |= ssl.VERIFY_CRL_CHECK_CHAIN
         for name in names:
             cluster_handshake(server, client, name)
     except (ssl.SSLError, ssl.CertificateError, OSError) as error:
         fail('Cluster TLS check failed for ' + ', '.join(names) + ': ' + (getattr(error, 'verify_message', '') or error.__class__.__name__ + ' ' + str(error).split(' (_ssl')[0]))
+    warn_crl_expiry(crl)
+
+def warn_crl_expiry(path, days=7):
+    """An expired CRL already failed the handshake; warn while there is time to replace one (needs the openssl command)."""
+    if not shutil.which('openssl'):
+        return
+    for block in re.findall(r'-----BEGIN X509 CRL-----.+?-----END X509 CRL-----', Path(path).read_text(encoding='utf-8', errors='replace'), re.S):
+        result = subprocess.run(['openssl', 'crl', '-noout', '-nextupdate'], input=block + '\n', capture_output=True, text=True, env=dict(os.environ, LC_ALL='C'))
+        match = re.fullmatch(r'nextUpdate=(.+) GMT', result.stdout.strip())
+        if match:
+            expires = datetime.strptime(match.group(1), '%b %d %H:%M:%S %Y').replace(tzinfo=timezone.utc)
+            if (expires - datetime.now(timezone.utc)).total_seconds() < days * 86400:
+                print('WARNING: a cluster CRL expires at ' + expires.isoformat() + '; replace UAP_CLUSTER_CRL_FILE and run uapctl cluster-refresh on every host before then, or cross-host traffic stops', file=sys.stderr)
 
 def materialize_cluster_tls(values, directory):
     for key, name in CLUSTER_TLS_FILES.items():
         target = Path(directory) / name
         if is_link(target):
             fail('Secret files must not be links')
-        temporary = Path(directory) / ('.' + name + '.tmp')
-        shutil.copyfile(cluster_file(values, key), temporary)
-        os.chmod(temporary, 0o644)  # readable by the container's own user; the 0700 directory protects it on the host
-        os.replace(temporary, target)
+        content = cluster_file(values, key).read_bytes()
+        # Written in place: containers bind-mount the file itself, so a replaced file would stay invisible to them.
+        if not target.is_file() or target.read_bytes() != content:
+            target.write_bytes(content)
+        os.chmod(target, 0o644)  # readable by the container's own user; the 0700 directory protects it on the host
+
+def cluster_refresh(docker, args):
+    """Apply the current CRL to the running containers. Docker() has already checked the files and written them."""
+    docker.compose(['exec', '-T', 'cluster-gateway', 'nginx', '-t', '-c', '/tmp/cluster-gateway.conf'])
+    docker.compose(['exec', '-T', 'cluster-gateway', 'nginx', '-c', '/tmp/cluster-gateway.conf', '-s', 'reload'])
+    if docker.multi_host():
+        docker.compose(['exec', '-T', 'postgres', 'sh', '/etc/uap/cluster-entrypoint.sh', '--copy-only'])
+        docker.compose(['exec', '-T', 'postgres', 'psql', '-U', 'uap_admin', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-qAtc', 'SELECT pg_reload_conf()'])
+    print('Cluster TLS files refreshed on this host; new connections use the new CRL. Open gateway connections close within 5 minutes, '
+          'open PostgreSQL sessions when the client reconnects. A new certificate, key or CA also needs: uapctl up --force-recreate')
 
 def cluster_fingerprint(values):
     """Digest of the values every host must share; printed by the main host, required on each secondary host."""
@@ -1085,9 +1113,10 @@ def main():
     parser.add_argument('--egress', action='store_true', help='Explicitly attach execution workers to outbound bridge; requires administrator firewall rules')
     parser.add_argument('--recovery', action='store_true', help='Force Core and Workers to reject external writes during restored/upgrade acceptance')
     parser.add_argument('--multi-host', action='store_true', help='Main host of a cross-host deployment (compose.multi-host.yaml): worker-data on NFS, services published on UAP_CLUSTER_BIND_IP, Core also uses UAP_REMOTE_WORKER_URLS')
-    parser.add_argument('--worker-host', action='store_true', help='Secondary host: only the Worker (compose.worker-host.yaml) against the main host; config-check and offline-import only')
+    parser.add_argument('--worker-host', action='store_true', help='Secondary host: only the Worker (compose.worker-host.yaml) against the main host; config-check, cluster-refresh and offline-import only')
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('config-check', help='Validate selected environment and Compose configuration without starting services')
+    sub.add_parser('cluster-refresh', help='Cross-host deployments: check the cluster TLS files and apply a new CRL to the running containers')
     export = sub.add_parser('images-export'); export.add_argument('--output', required=True); export.add_argument('--inventory',required=True); export.add_argument('--qualification',required=True,help='Verified release-gate.json from the exact image qualification')
     candidate_export = sub.add_parser('images-export-candidate'); candidate_export.add_argument('--output',required=True); candidate_export.add_argument('--inventory',required=True)
     for exporter in (export, candidate_export):
@@ -1107,8 +1136,10 @@ def main():
         return
     if not args.env_file:
         fail('--env-file is required for Docker operations')
-    if args.worker_host and args.command not in ('config-check', 'images-import'):
-        fail('A secondary host (--worker-host) supports check and offline-import; back up, restore and upgrade on the main host')
+    if args.worker_host and args.command not in ('config-check', 'images-import', 'cluster-refresh'):
+        fail('A secondary host (--worker-host) supports check, cluster-refresh and offline-import; back up, restore and upgrade on the main host')
+    if args.command == 'cluster-refresh' and not (args.multi_host or args.worker_host):
+        fail('cluster-refresh applies to cross-host deployments: add --multi-host or --worker-host')
     if args.command in ('images-import', 'restore', 'rollback'):
         root, data = verify_bundle(args.bundle, ('uap-offline-candidate-images' if args.candidate else 'uap-offline-images') if args.command == 'images-import' else 'uap-backup')
         args.compose_files = data.get('composeFiles', ['deploy/compose.yaml'])
@@ -1124,7 +1155,7 @@ def main():
             print('UAP_CLUSTER_FINGERPRINT=' + cluster_fingerprint(docker.values) + '  (copy into each secondary host environment file)')
         print('Environment and selected Compose configuration validated. No services started; TLS parsing/handshake and firewall enforcement require runtime acceptance.')
         return
-    {'images-export': export_images, 'images-export-candidate':export_images, 'images-import': import_images, 'backup': backup, 'restore': restore, 'recovery-check':recovery_check, 'upgrade-check': upgrade_check, 'upgrade': upgrade, 'rollback': rollback}[args.command](docker, args)
+    {'cluster-refresh': cluster_refresh, 'images-export': export_images, 'images-export-candidate':export_images, 'images-import': import_images, 'backup': backup, 'restore': restore, 'recovery-check':recovery_check, 'upgrade-check': upgrade_check, 'upgrade': upgrade, 'rollback': rollback}[args.command](docker, args)
 
 if __name__ == '__main__':
     try:

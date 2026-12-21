@@ -4,6 +4,8 @@
 worker_processes 2;
 pid /tmp/cluster-gateway.pid;
 error_log stderr warn;
+# After a reload (uapctl cluster-refresh) connections accepted under the old CRL are closed within this time.
+worker_shutdown_timeout 5m;
 events { worker_connections 1024; }
 stream {
     # Docker's DNS: services are looked up per connection, so a recreated container (new address) is still reached,
@@ -18,10 +20,13 @@ stream {
     ssl_certificate /run/uap-cluster/cert.pem;
     ssl_certificate_key /run/uap-cluster/key.pem;
     ssl_client_certificate /run/uap-cluster/ca.pem;
+    ssl_crl /run/uap-cluster/crl.pem;
     ssl_verify_client on;
     ssl_verify_depth 3;
     ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_session_cache shared:cluster:10m;
+    # No session resumption: a resumed session is not checked against the CRL again.
+    ssl_session_cache off;
+    ssl_session_tickets off;
     log_format cluster '$remote_addr $server_port $status $bytes_sent $bytes_received $session_time $ssl_client_s_dn';
     access_log /dev/stdout cluster;
     server {

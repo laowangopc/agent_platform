@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManagerFactory;
+import javax.net.ssl.TrustManager;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.ConnectException;
@@ -39,7 +39,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * <p>Workers on other hosts are reached over https with mutual TLS (delivery manual 8.3.2): {@code uap.worker-tls-ca-file}
  * is the only trusted CA, and Core presents {@code uap.worker-tls-cert-file} with its unencrypted PKCS#8
- * {@code uap.worker-tls-key-file}. An https address without these files stops Core at startup.
+ * {@code uap.worker-tls-key-file}; certificates revoked in {@code uap.worker-tls-crl-file} are refused. An https address without these files stops Core at startup.
  */
 @Component
 public class WorkerEndpoints {
@@ -57,7 +57,7 @@ public class WorkerEndpoints {
     public WorkerEndpoints(Environment env) {
         this(parse(env.getProperty("uap.worker-urls", ""), env.getProperty("uap.worker-url", "http://127.0.0.1:8092")),
                 tls(env.getProperty("uap.worker-tls-ca-file", ""), env.getProperty("uap.worker-tls-cert-file", ""),
-                        env.getProperty("uap.worker-tls-key-file", "")));
+                        env.getProperty("uap.worker-tls-key-file", ""), env.getProperty("uap.worker-tls-crl-file", "")));
     }
 
     WorkerEndpoints(List<String> urls) {
@@ -69,25 +69,26 @@ public class WorkerEndpoints {
             throw new IllegalArgumentException("uap.worker-urls must name at least one Worker");
         }
         if (tls == null && urls.stream().anyMatch(url -> url.startsWith("https:"))) {
-            throw new IllegalArgumentException("https Worker addresses require uap.worker-tls-ca-file, uap.worker-tls-cert-file"
-                    + " and uap.worker-tls-key-file");
+            throw new IllegalArgumentException("https Worker addresses require uap.worker-tls-ca-file, uap.worker-tls-cert-file,"
+                    + " uap.worker-tls-key-file and uap.worker-tls-crl-file");
         }
         this.urls = List.copyOf(urls);
         this.tls = tls;
     }
 
     /**
-     * The TLS context for Workers on other hosts, or null when none of the three files is configured. Only the given CA
+     * The TLS context for Workers on other hosts, or null when none of the four files is configured. Only the given CA
      * is trusted (not the JDK's public CAs); the client certificate is offered to every Worker that asks for one.
+     * Certificates revoked in the CRL file are refused; see {@link ClusterTrustManager}.
      */
-    static SSLContext tls(String caFile, String certFile, String keyFile) {
-        List<String> files = List.of(caFile.strip(), certFile.strip(), keyFile.strip());
+    static SSLContext tls(String caFile, String certFile, String keyFile, String crlFile) {
+        List<String> files = List.of(caFile.strip(), certFile.strip(), keyFile.strip(), crlFile.strip());
         if (files.stream().allMatch(String::isEmpty)) {
             return null;
         }
         if (files.stream().anyMatch(String::isEmpty)) {
-            throw new IllegalArgumentException("uap.worker-tls-ca-file, uap.worker-tls-cert-file and uap.worker-tls-key-file"
-                    + " must be configured together");
+            throw new IllegalArgumentException("uap.worker-tls-ca-file, uap.worker-tls-cert-file, uap.worker-tls-key-file"
+                    + " and uap.worker-tls-crl-file must be configured together");
         }
         try {
             CertificateFactory factory = CertificateFactory.getInstance("X.509");
@@ -109,12 +110,12 @@ public class WorkerEndpoints {
             KeyStore identity = KeyStore.getInstance("PKCS12");
             identity.load(null, null);
             identity.setKeyEntry("core", privateKey(Files.readString(Path.of(files.get(2)), StandardCharsets.US_ASCII)), password, chain);
-            TrustManagerFactory trustManagers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
-            trustManagers.init(trust);
             KeyManagerFactory keyManagers = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
             keyManagers.init(identity, password);
             SSLContext context = SSLContext.getInstance("TLS");
-            context.init(keyManagers.getKeyManagers(), trustManagers.getTrustManagers(), null);
+            context.init(keyManagers.getKeyManagers(), new TrustManager[] {new ClusterTrustManager(trust, Path.of(files.get(3)))}, null);
+            // A resumed session skips the certificate check, so a revoked Worker must not be resumed (0 would mean no limit).
+            context.getClientSessionContext().setSessionTimeout(1);
             return context;
         } catch (IOException | GeneralSecurityException e) {
             throw new IllegalArgumentException("Worker TLS files could not be loaded: " + e.getClass().getSimpleName());

@@ -91,6 +91,8 @@ uap:
   worker-tls-ca-file: ${UAP_WORKER_TLS_CA_FILE:}
   worker-tls-cert-file: ${UAP_WORKER_TLS_CERT_FILE:}
   worker-tls-key-file: ${UAP_WORKER_TLS_KEY_FILE:}
+  # CRLs of the cluster CA; re-read when the file changes, no restart needed.
+  worker-tls-crl-file: ${UAP_WORKER_TLS_CRL_FILE:}
   allowed-origins: ${UAP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   outbox-enabled: ${UAP_OUTBOX_ENABLED:true}
   secret-key: ${UAP_SECRET_KEY:}

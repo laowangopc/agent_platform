@@ -3,7 +3,7 @@
 #   main         this host's Temporal, MinIO, Core and semantic service, for the Workers on secondary hosts
 #   worker-host  this secondary host: Core's calls to its Worker, and its Workers' calls to the main host
 set -eu
-for path in /run/uap-cluster/ca.pem /run/uap-cluster/cert.pem /run/uap-cluster/key.pem; do
+for path in /run/uap-cluster/ca.pem /run/uap-cluster/cert.pem /run/uap-cluster/key.pem /run/uap-cluster/crl.pem; do
   [ -s "$path" ] && [ -r "$path" ] || { echo "Cluster TLS file missing or unreadable by the gateway: $path" >&2; exit 1; }
 done
 case "${UAP_CLUSTER_GATEWAY_ROLE:-}" in

@@ -6,6 +6,8 @@
 worker_processes 2;
 pid /tmp/cluster-gateway.pid;
 error_log stderr warn;
+# After a reload (uapctl cluster-refresh) connections accepted under the old CRL are closed within this time.
+worker_shutdown_timeout 5m;
 events { worker_connections 1024; }
 stream {
     resolver 127.0.0.11 valid=10s ipv6=off;
@@ -16,6 +18,10 @@ stream {
         ssl_certificate /run/uap-cluster/cert.pem;
         ssl_certificate_key /run/uap-cluster/key.pem;
         ssl_client_certificate /run/uap-cluster/ca.pem;
+        ssl_crl /run/uap-cluster/crl.pem;
+        # No session resumption (either direction): a resumed session is not checked against the CRL again.
+        ssl_session_cache off;
+        ssl_session_tickets off;
         ssl_verify_client on;
         ssl_verify_depth 3;
         ssl_protocols TLSv1.2 TLSv1.3;
@@ -42,11 +48,12 @@ stream {
         proxy_ssl_certificate /run/uap-cluster/cert.pem;
         proxy_ssl_certificate_key /run/uap-cluster/key.pem;
         proxy_ssl_trusted_certificate /run/uap-cluster/ca.pem;
+        proxy_ssl_crl /run/uap-cluster/crl.pem;
         proxy_ssl_verify on;
         proxy_ssl_verify_depth 3;
         proxy_ssl_name ${UAP_CLUSTER_TLS_NAME};
         proxy_ssl_server_name on;
         proxy_ssl_protocols TLSv1.2 TLSv1.3;
-        proxy_ssl_session_reuse on;
+        proxy_ssl_session_reuse off;
     }
 }
