@@ -1,6 +1,8 @@
 # 产品推荐受控工具链
 
-2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.6`，可导入文件在`patch-1.1.6/package.json`。与 1.1.5 相比只换了执行器：多样性约束所用的发行机构改为按银行数据契约读取（先取登记产品 `registered_product.issuer_id`，没有再取产品的 `issuer`），最终快照随之多读 `registered_product`；条件绑定、策略配置和排序规则不变，1.1.5 保留原文件。
+2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.7`，可导入文件在`patch-1.1.7/package.json`。与 1.1.6 相比只换了执行器：工具门禁回执（`tool_gates.py`）从 Worker 数据卷上的 SQLite 文件改存 Worker 状态库（Compose 交付中是 PostgreSQL），为的是 Worker 可以跨主机运行；表结构、加密、绑定摘要和错误码不变，已有的 `tool-gates.sqlite3` 在升级后第一次启动时一次性导入。条件绑定、策略配置和排序规则不变，1.1.6 保留原文件，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`。
+
+同日稍早的 1.1.6：与 1.1.5 相比只换了执行器：多样性约束所用的发行机构改为按银行数据契约读取（先取登记产品 `registered_product.issuer_id`，没有再取产品的 `issuer`），最终快照随之多读 `registered_product`；条件绑定、策略配置和排序规则不变，1.1.5 保留原文件。
 
 同日稍早的 1.1.5：与 1.1.4 相比只换了执行器：策略授权的签名从 HMAC 改为 Ed25519，Worker 只用公钥验签，并支持密钥轮换后的过渡期（旧公钥列在 `UAP_STRATEGY_RETIRED_VERIFY_KEYS` 时仍被信任）；新增固定 `ed25519.py`（标准库实现），并重新固定 `strategy_grants.py`；条件绑定、策略配置和排序规则不变。1.1.4 与旧执行器绑定，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`，保留原文件不改。
 
@@ -39,7 +41,7 @@
 2. 运行以下命令，生成新的包版本：
 
 ```
-python build_rule_bindings_version.py --source-package patch-1.1.6/package.json --bindings 新绑定.json --package-version 1.1.7 --output 新域包-v1.1.7.json
+python build_rule_bindings_version.py --source-package patch-1.1.7/package.json --bindings 新绑定.json --package-version 1.1.8 --output 新域包-v1.1.8.json
 ```
 
 生成器会做这些检查：
@@ -57,7 +59,7 @@ python build_rule_bindings_version.py --source-package patch-1.1.6/package.json 
 编辑一份新策略配置，增加配置版本及相关profile版本，然后运行：
 
 ```powershell
-python build_strategy_version.py --source-package patch-1.1.6/package.json --strategy-config 新策略.json --package-version 1.1.7 --output 新域包-v1.1.7.json
+python build_strategy_version.py --source-package patch-1.1.7/package.json --strategy-config 新策略.json --package-version 1.1.8 --output 新域包-v1.1.8.json
 ```
 
 生成器检查配置并写新文件，不访问网络、不发布、不覆盖旧包；保持Skill、执行器和SHACL资产不变。通过平台原`POST /packages`导入，发布新固定版本，再按现有环境部署接口切换；生产策略仍需业务确认。包内strategy的id、version、sha256、参数、灰度比例及稳定主体分桶记录随每次执行保存。百分比0为默认策略、100为候选策略，1到99按固定分桶选择；同一主体固定落桶。
@@ -85,7 +87,7 @@ python build_strategy_version.py --source-package patch-1.1.6/package.json --str
 - 包里的策略配置只是注册来源。运行时，Core 从策略注册表取当前启用的版本，作为签名授权放进运行上下文；Worker 先核对签名、租户、策略 id、配置摘要和生效期，再用授权里的配置排序。没有授权或任何一项不符，排序拒绝执行。
 - 一个策略版本要经过"注册 → 提交 → 另一位复核人审批（审批时签名）→ 启用"才会生效。回滚就是启用当前版本 `rollbackTo` 所指的已审批版本；启用记录只追加。操作步骤见交付手册 §8.6。
 - 所以从此以后，**改策略不必发新包**：注册一个新的策略版本，审批、启用即可。只有执行器代码或条件绑定变化时才需要新包。
-- 1.1.4 由 `build_rule_bindings_version.py` 从 1.1.3 生成（条件绑定不变，只重新固定执行器文件），新增固定 `strategy_grants.py`。1.1.5（2026-12-21）同样由它从 1.1.4 生成，执行器文件新增 `ed25519.py`。`build_strategy_version.py` 改用执行器的 `validate_config`，与注册表注册时用的是同一个校验。
+- 1.1.4 由 `build_rule_bindings_version.py` 从 1.1.3 生成（条件绑定不变，只重新固定执行器文件），新增固定 `strategy_grants.py`。1.1.5（2026-12-21）同样由它从 1.1.4 生成，执行器文件新增 `ed25519.py`。1.1.6、1.1.7（2026-12-21）同样由它依次生成，条件绑定不变，只重新固定执行器文件。`build_strategy_version.py` 改用执行器的 `validate_config`，与注册表注册时用的是同一个校验。
 
 ## 已运行验证与待完成项
 
