@@ -1,0 +1,30 @@
+{
+  "revisionId": "20261221-product-studio-endpoints-v1",
+  "recordedAt": "2026-12-21T23:55:30.266779+00:00",
+  "baseCommit": "2becd99f2fd2ce3fcbb3b713a2c5f8d1ebfc0187",
+  "baseNote": "PR #43 分支合并已含 PR #40 的 main 之后",
+  "scope": "产研适配器接入 Worker 地址列表（跨主机方案中约定：#40 先合并时补上）",
+  "changes_summary": [
+    "ProductStudioAgentAdapter 改用 WorkerEndpoints：轮流分发到各 Worker，只在连接没建立时换下一台；单机部署行为不变"
+  ],
+  "verification": {
+    "core": "ProductStudioAgentAdapterTest 5 项通过，其中新增 1 项：地址列表里有一个拒绝连接时，两种轮询起点都由另一台完成"
+  },
+  "notCovered": [
+    "没有在真实多主机上演练"
+  ],
+  "changes": [
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ProductStudioAgentAdapter.java",
+      "bytes": 16340,
+      "sha256": "8a41054e399b46b5e554ba156229c12c71d08cefcfd84aa60102968b95fddb0c",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ProductStudioAgentAdapterTest.java",
+      "bytes": 15969,
+      "sha256": "f1dcf43b15bb9ea6a199dea7734a163cb94431d73d7054a676290dbb1d1bf68b",
+      "operation": "modified"
+    }
+  ]
+}
