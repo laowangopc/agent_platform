@@ -173,12 +173,13 @@ def validate_external_storage(values):
         fail('UAP_S3_CA_FILE must be an absolute path to a PEM file')
 
 
-# PostgreSQL connection budget (phase 3, 2026-12-21): every service on the shared server has an explicit pool; the
-# sum, with one pool per Worker replica and an allowance for unpooled connections (one per running Harness turn and
-# knowledge request, backup and administration), must stay inside max_connections. Defaults match compose.yaml.
-CONNECTION_BUDGET_DEFAULTS = {'UAP_POSTGRES_MAX_CONNECTIONS': 200, 'UAP_CORE_DB_POOL_SIZE': 10, 'UAP_WORKER_DB_POOL_SIZE': 10,
+# PostgreSQL connection budget (phase 3, 2026-12-21): every service on the shared server has an explicit pool. Each
+# Worker replica and temporal-worker has three (state, knowledge, Harness checkpoints); the sum plus a small allowance
+# for backup and administration must stay inside max_connections. Defaults match compose.yaml.
+CONNECTION_BUDGET_DEFAULTS = {'UAP_POSTGRES_MAX_CONNECTIONS': 250, 'UAP_CORE_DB_POOL_SIZE': 10, 'UAP_WORKER_DB_POOL_SIZE': 10,
+                              'UAP_KNOWLEDGE_DB_POOL_SIZE': 4, 'UAP_HARNESS_DB_POOL_SIZE': 4,
                               'UAP_TEMPORAL_DB_MAX_CONNS': 20, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': 20}
-UNPOOLED_CONNECTION_ALLOWANCE = 40
+UNPOOLED_CONNECTION_ALLOWANCE = 10
 
 
 def connection_budget(values):
@@ -189,7 +190,8 @@ def connection_budget(values):
             fail(key + ' must be a positive integer')
         sizes[key] = int(text)
     replicas = int(values.get('UAP_WORKER_REPLICAS', '1') or '1')
-    used = (sizes['UAP_CORE_DB_POOL_SIZE'] + (replicas + 1) * sizes['UAP_WORKER_DB_POOL_SIZE']  # worker replicas + temporal-worker
+    per_worker = sizes['UAP_WORKER_DB_POOL_SIZE'] + sizes['UAP_KNOWLEDGE_DB_POOL_SIZE'] + sizes['UAP_HARNESS_DB_POOL_SIZE']
+    used = (sizes['UAP_CORE_DB_POOL_SIZE'] + (replicas + 1) * per_worker  # worker replicas + temporal-worker
             + 2 * sizes['UAP_TEMPORAL_DB_MAX_CONNS'] + sizes['UAP_KEYCLOAK_DB_POOL_MAX_SIZE'] + UNPOOLED_CONNECTION_ALLOWANCE)
     return used, sizes['UAP_POSTGRES_MAX_CONNECTIONS']
 

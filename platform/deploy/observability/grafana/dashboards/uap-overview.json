@@ -245,8 +245,8 @@
     },
     {
      "refId": "C",
-     "expr": "max(uap_worker_db_pool{state=\"waiting\"})",
-     "legendFormat": "Worker 等待"
+     "expr": "max by (pool) (uap_worker_db_pool{state=\"waiting\"})",
+     "legendFormat": "Worker 等待（{{pool}}）"
     }
    ]
   },

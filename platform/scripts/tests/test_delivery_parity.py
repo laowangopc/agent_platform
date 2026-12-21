@@ -753,6 +753,8 @@ def test_database_connection_budget_fits_postgres_max_connections(tmp_path):
                   default(services['core']['environment']['UAP_DATABASE_POOL_SIZE']),
                   default(services['worker']['environment']['UAP_WORKER_DB_POOL_SIZE']),
                   default(services['temporal-worker']['environment']['UAP_WORKER_DB_POOL_SIZE']),
+                  default(services['worker']['environment']['UAP_KNOWLEDGE_DB_POOL_SIZE']),
+                  default(services['worker']['environment']['UAP_HARNESS_DB_POOL_SIZE']),
                   default(services['temporal']['environment']['SQL_MAX_CONNS']),
                   default(services['keycloak']['environment']['KC_DB_POOL_MAX_SIZE'])])
     # compose, .env.example and the deploy check agree on the names and default values
@@ -760,19 +762,23 @@ def test_database_connection_budget_fits_postgres_max_connections(tmp_path):
     example = (DEPLOY / '.env.example').read_text(encoding='utf-8')
     for key, value in wired.items():
         assert f'\n{key}={value}\n' in example, key
-    # defaults fit even at the largest allowed number of Worker replicas
+    for key in ('UAP_WORKER_DB_POOL_SIZE', 'UAP_KNOWLEDGE_DB_POOL_SIZE', 'UAP_HARNESS_DB_POOL_SIZE'):
+        assert services['worker']['environment'][key] == services['temporal-worker']['environment'][key], key
+    # defaults fit even at the largest allowed number of Worker replicas: 10 + 9 x (10 + 4 + 4) + 40 + 20 + 10
     used, limit = deploy_tool.connection_budget({'UAP_WORKER_REPLICAS': '8'})
-    assert (used, limit) == (200, 200)
+    assert (used, limit) == (242, 250)
     values = {'UAP_DATA_MODE': 'mock', 'UAP_RELEASE_MODE': 'strict', 'UAP_ENVIRONMENT_ID': 'site-mock',
               'UAP_EXTERNAL_WRITES_FROZEN': 'true', 'BANKING_MOCK_TOKEN': 'x' * 32, 'UAP_WORKER_REPLICAS': '8'}
     files = ['deploy/compose.yaml', 'deploy/compose.mock.yaml']
     deploy_tool.validate_deployment(values, files, tmp_path / 'deployment')
-    with pytest.raises(RuntimeError, match='UAP_POSTGRES_MAX_CONNECTIONS is 100'):
-        deploy_tool.validate_deployment({**values, 'UAP_POSTGRES_MAX_CONNECTIONS': '100'}, files, tmp_path / 'deployment')
-    with pytest.raises(RuntimeError, match='needs up to 230|need up to 230'):
-        deploy_tool.validate_deployment({**values, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': '50'}, files, tmp_path / 'deployment')
-    deploy_tool.validate_deployment({**values, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': '50', 'UAP_POSTGRES_MAX_CONNECTIONS': '230'},
+    with pytest.raises(RuntimeError, match='UAP_POSTGRES_MAX_CONNECTIONS is 200'):
+        deploy_tool.validate_deployment({**values, 'UAP_POSTGRES_MAX_CONNECTIONS': '200'}, files, tmp_path / 'deployment')
+    with pytest.raises(RuntimeError, match='need up to 260'):  # knowledge pool 6 instead of 4, on 9 Worker processes
+        deploy_tool.validate_deployment({**values, 'UAP_KNOWLEDGE_DB_POOL_SIZE': '6'}, files, tmp_path / 'deployment')
+    deploy_tool.validate_deployment({**values, 'UAP_KNOWLEDGE_DB_POOL_SIZE': '6', 'UAP_POSTGRES_MAX_CONNECTIONS': '260'},
                                     files, tmp_path / 'deployment')
+    deploy_tool.validate_deployment({**values, 'UAP_WORKER_REPLICAS': '1', 'UAP_POSTGRES_MAX_CONNECTIONS': '120'},
+                                    files, tmp_path / 'deployment')  # one replica: 10 + 2 x 18 + 40 + 20 + 10 = 116
     for bad in ('0', '-1', 'ten', '10000'):
         with pytest.raises(RuntimeError, match='UAP_CORE_DB_POOL_SIZE must be a positive integer'):
             deploy_tool.validate_deployment({**values, 'UAP_CORE_DB_POOL_SIZE': bad}, files, tmp_path / 'deployment')

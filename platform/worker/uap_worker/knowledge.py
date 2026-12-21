@@ -6,12 +6,16 @@ import json
 import math
 import os
 import re
+import weakref
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
 import httpx
 import psycopg
+from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
+from . import state_db
 from .authorization import reauthorize
 from .common import WorkerError, canonical, digest, redact
 from .documents import MAX_BYTES, extract
@@ -66,11 +70,32 @@ async def embed(texts: list[str]) -> tuple[list[list[float]], str]:
     return vectors, model
 
 
+_initialized: weakref.WeakSet = weakref.WeakSet()  # pools whose tables have been created in a committed transaction
+
+
+@asynccontextmanager
 async def database():
+    """One transaction on a pooled knowledge-database connection (commit on success, rollback on error).
+
+    The pool (UAP_KNOWLEDGE_DB_POOL_SIZE, default 4, per process) replaces a new connection per request; the tables are
+    created once per pool instead of on every request. Failing to get a connection is KNOWLEDGE_DATABASE_UNAVAILABLE.
+    """
     config = configuration()
+    conninfo = make_conninfo(config['UAP_KNOWLEDGE_DSN'], password=os.getenv('UAP_KNOWLEDGE_DB_PASSWORD') or None, connect_timeout=5)
+    acquired = False
     try:
-        return await psycopg.AsyncConnection.connect(config['UAP_KNOWLEDGE_DSN'], password=os.getenv('UAP_KNOWLEDGE_DB_PASSWORD') or None, connect_timeout=5, row_factory=dict_row)
+        pool = await state_db.async_pool('uap-knowledge', conninfo, state_db.pool_size('UAP_KNOWLEDGE_DB_POOL_SIZE', 4), row_factory=dict_row)
+        async with pool.connection() as db:
+            acquired = True
+            fresh = pool not in _initialized
+            if fresh:
+                await initialize(db)
+            yield db
+        if fresh:
+            _initialized.add(pool)
     except psycopg.Error as exc:
+        if acquired:
+            raise
         raise WorkerError('KNOWLEDGE_DATABASE_UNAVAILABLE', 'Knowledge database is unavailable', 503) from exc
 
 
@@ -151,8 +176,7 @@ async def ingest(body: dict, original: bytes | None = None, extracted: dict | No
     except Exception as exc:
         raise WorkerError('KNOWLEDGE_STORAGE_FAILED', 'Original/evidence storage failed; no indexed document was committed', 503) from exc
     try:
-        async with await database() as db:
-            await initialize(db)
+        async with database() as db:
             lock_key = int(digest([context['tenantId'], dataset, document])[:16], 16) - 2**63
             await db.execute('SELECT pg_advisory_xact_lock(%s)', (lock_key,))
             prior = await (await db.execute('SELECT owner_subject,source_digest FROM uap_knowledge_documents WHERE tenant_id=%s AND dataset_id=%s AND document_id=%s FOR UPDATE', (context['tenantId'], dataset, document))).fetchone()
@@ -195,8 +219,7 @@ async def search(body: dict) -> dict:
     vectors, model = await embed([query])
     vector = json.dumps(vectors[0])
     try:
-        async with await database() as db:
-            await initialize(db)
+        async with database() as db:
             cursor = await db.execute("WITH permitted AS MATERIALIZED (SELECT c.*,d.name,d.source_digest,d.metadata,d.original_key,d.evidence_key,d.created_at FROM uap_knowledge_chunks c JOIN uap_knowledge_documents d USING(tenant_id,dataset_id,document_id) WHERE c.tenant_id=%s AND (%s=ANY(d.allowed_subjects) OR '*'=ANY(d.allowed_subjects)) AND c.embedding_model=%s AND c.embedding_dimensions=%s AND (%s OR c.dataset_id=ANY(%s))) SELECT *,1-(embedding <=> %s::vector) AS score FROM permitted WHERE 1-(embedding <=> %s::vector)>=%s ORDER BY embedding <=> %s::vector LIMIT %s", (context['tenantId'], context['subject'], model, len(vectors[0]), not datasets, datasets, vector, vector, min_score, vector, top_k))
             rows = await cursor.fetchall()
     except psycopg.Error as exc:

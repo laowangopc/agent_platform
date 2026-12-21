@@ -15,10 +15,12 @@ Worker volume still has one) are imported once; the SQLite file is left in place
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import os
 import sqlite3
 import threading
+import weakref
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -170,6 +172,50 @@ def pool():
                                      max_size=int(os.getenv('UAP_WORKER_DB_POOL_SIZE', '10')), open=True, name='uap-worker-state')
             _pools[info] = current
         return current
+
+
+_async_pools: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, dict[tuple, object]] = weakref.WeakKeyDictionary()
+POOL_TIMEOUT_SECONDS = 10.0
+
+
+async def async_pool(name: str, conninfo: str, size: int, **kwargs):
+    """An opened psycopg AsyncConnectionPool for this event loop (asyncio pools are bound to one loop).
+
+    One per (loop, name, conninfo): the Worker and temporal-worker processes each run one loop, so this is one pool per
+    process; tests that start a new loop per case get a fresh pool. Waiting longer than POOL_TIMEOUT_SECONDS for a
+    connection raises psycopg_pool.PoolTimeout, which callers map to their own "database unavailable" error.
+    """
+    from psycopg_pool import AsyncConnectionPool
+    loop = asyncio.get_running_loop()
+    key = (name, conninfo)
+    with _pool_lock:
+        pools = _async_pools.setdefault(loop, {})
+        current = pools.get(key)
+        if current is None:
+            current = AsyncConnectionPool(conninfo, kwargs=kwargs, min_size=1, max_size=max(1, size), open=False,
+                                          name=name, timeout=POOL_TIMEOUT_SECONDS)
+            pools[key] = current
+            opening = True
+        else:
+            opening = False
+    if opening:
+        await current.open(wait=False)
+    return current
+
+
+def async_pools() -> list:
+    """Every async pool of every open loop in this process (for metrics); pools of closed loops are dropped."""
+    with _pool_lock:
+        for loop in [loop for loop in list(_async_pools.keys()) if loop.is_closed()]:
+            del _async_pools[loop]
+        return [pool for pools in list(_async_pools.values()) for pool in pools.values()]
+
+
+def pool_size(variable: str, default: int) -> int:
+    text = os.getenv(variable, '') or str(default)
+    if not text.isdigit() or not 1 <= int(text) <= 1000:
+        raise ValueError(variable + ' must be an integer 1..1000')
+    return int(text)
 
 
 def quoted_schema(name: str) -> str:
