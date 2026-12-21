@@ -262,8 +262,8 @@ public class AgentInvocationService {
         var session = load(caller, sid);
         var adapter = adapter(str(session, "adapter"));
         String key = id(required(body, "clientTurnId")), prompt = required(body, "prompt");
-        if (prompt.length() > MAX_PROMPT) {
-            throw ApiException.bad("问题不能超过16000字");
+        if (prompt.length() > adapter.maxPrompt()) {
+            throw ApiException.bad("问题不能超过" + adapter.maxPrompt() + "字");
         }
         if (body.containsKey("inputs") && !(body.get("inputs") instanceof Map)) {
             throw ApiException.bad("表单资料格式无效");
@@ -323,6 +323,10 @@ public class AgentInvocationService {
     // ------------------------------------------------------------------ reads
 
     Map<String, Object> runSummary(AgentCaller caller, Map<String, Object> session, String runId) {
+        var owner = adapter(str(session, "adapter"));
+        if (owner.ownsRuns()) {
+            return owner.runSummary(caller, session, runId);
+        }
         var run = runs.get(caller.who(), runId);
         if (!caller.who().subject().equals(p.text(runs.row(caller.who(), runId), "subject_id"))) {
             throw ApiException.missing();
@@ -412,6 +416,27 @@ public class AgentInvocationService {
         throw ApiException.missing();
     }
 
+    /** A file of a run reached through one of the caller's sessions; only adapters that own their runs serve files. */
+    public org.springframework.http.ResponseEntity<org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody> download(
+            AgentCaller caller, String runId, String file) {
+        for (var row : p.db.queryForList("SELECT session_id FROM agent_turns WHERE tenant_id=? AND run_id=?", caller.who().tenantId(), runId)) {
+            Map<String, Object> session;
+            try {
+                session = load(caller, p.text(row, "session_id"));
+            } catch (ApiException e) {
+                if (e.status != 403 && e.status != 404) {
+                    throw e;
+                }
+                continue;
+            }
+            var owner = adapter(str(session, "adapter"));
+            if (owner.ownsRuns()) {
+                return owner.download(caller, session, runId, file);
+            }
+        }
+        throw ApiException.missing();
+    }
+
     static Map<String, Object> safeEvent(Map<String, Object> event) {
         var value = new LinkedHashMap<String, Object>();
         for (String k : List.of("seq", "type", "node", "createdAt")) {
@@ -449,6 +474,10 @@ public class AgentInvocationService {
         }
         if (!ids.contains(runId)) {
             throw ApiException.missing();
+        }
+        var owner = adapter(str(session, "adapter"));
+        if (owner.ownsRuns()) {
+            return owner.process(caller, session, runId, after);
         }
         Identity who = caller.who();
         var run = runs.get(who, runId);
