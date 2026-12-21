@@ -1,0 +1,138 @@
+{
+  "revisionId": "20261221-cluster-tls-v1",
+  "recordedAt": "2026-12-21T14:47:02.839251+00:00",
+  "baseCommit": "707da448a2ca795d7004952279c470839fd11a36",
+  "baseNote": "PR #43（claude/worker-multi-host，707da448）的分支头；其下依次为 #42、#41，并合入 #38；均尚未合并",
+  "scope": "跨主机流量加密（用户 2026-12-21 的选择“主机之间加密”）：PostgreSQL、MinIO 走 TLS，Temporal 走 mTLS，副主机校验主机证书；证书由客户提供，check 核对；只在 --multi-host / --worker-host 下生效",
+  "changes_summary": [
+    "新增 cluster-gateway（nginx:1.28.0-alpine stream 模块，uid 101、只读根文件系统、tmpfs、去掉全部能力）：主机角色在 UAP_CLUSTER_BIND_IP 上以双向 TLS 发布 Temporal 7233、MinIO 9000、Core 8088、语义服务 8091；副主机角色在 8443 以双向 TLS 接收 Core 对本机 Worker 的请求，并把本机 Worker 对主机这四个服务的明文请求以 TLS 加客户端证书转发到主机，按 UAP_CLUSTER_TLS_NAME 校验主机证书",
+    "PostgreSQL（主机）：ssl=on、TLS 1.2 起；改由一个只有它自己的 postgres-publish 网络发布 5432。postgres/cluster-entrypoint.sh 从容器路由表读出该网络的子网写入 cluster-hba.conf，该子网和容器网络以外的来源都必须 TLS 加集群证书（clientcert=verify-ca），明文拒绝；主机内部服务经 backend 照旧口令登录。起因：本机 Docker 实测中跨网桥流量被伪装成网桥地址，落入 samenet 规则后明文和无证书 TLS 都能登录，已改正并复测",
+    "副主机 compose.worker-host.yaml：worker、temporal-worker 不再直连主机端口，Temporal、Core、语义服务、MinIO 改走本机 cluster-gateway；数据库 DSN 用 sslmode=verify-full 加本机证书（入口把私钥复制成 0600 放到 /tmp 供 libpq 使用）；Worker 端口不再直接发布",
+    "Core：WorkerEndpoints 读 uap.worker-tls-ca-file / cert-file / key-file（UAP_WORKER_TLS_*），只信任集群 CA，出示本机证书（PKCS#8，EC/RSA/Ed25519）；https 地址缺 TLS 配置或配置不全时启动失败；RemoteServices 的 Worker 调用和健康检查、WorkbenchService 代理都使用该 TLS 上下文；主机叠加层把三份证书挂到 /run/uap-cluster/（不放 /run/secrets，避免被 configtree 当配置导入）",
+    "deploy_tool：UAP_REMOTE_WORKER_URLS 只接受 https://<私有地址>:8443；新增 UAP_CLUSTER_TLS_NAME（含点的 DNS 名称）与 UAP_CLUSTER_CA_FILE、UAP_CLUSTER_TLS_CERT_FILE、UAP_CLUSTER_TLS_KEY_FILE（绝对路径、普通文件、非空、在发行与归档目录之外）；用 ssl.MemoryBIO 在内存中做服务端与客户端双向握手，核对证书链、私钥匹配、serverAuth+clientAuth、PKCS#8、主机证书含主机地址和 TLS 名称、副主机证书含本机地址；指纹加入 TLS 名称和集群 CA 内容；三份文件复制到环境文件旁的私密目录；副主机 S3 地址只接受 http://cluster-gateway:9000 或 https://；新增配置文件进入发行包",
+    ".env.example、交付手册 §8.3.2（加密方式表、证书要求、限制）与 §11 第 4 条、deploy/README、CURRENT 同步；CURRENT 镜像表因新文件使用 nginx 镜像重新生成"
+  ],
+  "verification": {
+    "scripts": "platform/scripts/tests 418 通过。test_multi_host.py 61 项：用 openssl 在运行时生成测试 CA 与证书（不入库），覆盖正常主机与副主机、换 CA、缺 DNS 名称、只有 serverAuth、证书与私钥不配、传统 EC 私钥、拿错其他主机证书、副主机用了主机证书、明文 Worker 地址、副主机 S3 走明文等拒绝情形，以及 PostgreSQL 入口从路由表算子网（含无默认路由时拒绝启动）",
+    "core": "Maven 全量（含 PostgreSQL 16 迁移检查）475 项通过（原 470 项加新增 5 项），0 失败；新增 WorkerTlsTest 5 项：HttpsServer 要求客户端证书时 Core 能调用并出示证书；Worker 证书地址不符、来自其他 CA 时拒绝且请求未到达；Core 证书来自其他 CA 时被 Worker 拒绝；https 地址缺 TLS 配置、配置不全、非 PKCS#8 私钥、文件缺失或不是证书时启动失败",
+    "docker": "本机 Docker 29.9.3 真实启动：两个网桥分别模拟主机地址 10.20.0.1 与副主机地址 10.30.0.1；主机用 compose.yaml + compose.multi-host.yaml 起 cluster-gateway 与 PostgreSQL（pgvector 0.8.0-pg16，含 10-init.sh 建库建角色），Temporal/MinIO/Core/语义服务用测试桩代替；副主机用 compose.worker-host.yaml 起 cluster-gateway，并用 compose run 以 worker 服务自身的入口、环境变量和网络运行探测脚本（NFS 卷用暂存目录覆盖文件替换为本地目录）。结果：副主机 Worker 经本机网关到主机四个服务均成功；按 UAP_WORKER_STATE_DSN 连 PostgreSQL 成功（TLSv1.3，客户端证书 CN=worker）；明文、无客户端证书 TLS、其他 CA 证书、名称不符均被拒绝；主机 backend 网络内明文口令登录仍正常。主机侧容器用主机证书访问副主机 8443 成功，无证书、其他 CA 证书被拒绝，服务端证书来自其他 CA 时客户端拒绝；无证书访问主机网关四个端口均被拒绝；Core 编译后的 WorkerEndpoints TLS 上下文经 Java HttpClient 访问副主机网关成功（HTTP/1.1 200）。两台主机的 deploy_tool config-check 均通过（真实 docker compose config）",
+    "checks": "line_endings、lint_changed、current_versions --check、gitleaks（相对 origin/claude/worker-multi-host）在提交后运行，结果见 PR 说明"
+  },
+  "notCovered": [
+    "没有真实的两台主机和 NFS 服务器；跨主机用同一 Docker 守护进程上的两个网桥模拟，Temporal、MinIO、Core、语义服务、Worker 用测试桩，没有用真实 Temporal gRPC 和 MinIO 走一遍网关（网关是逐字节的 TCP 转发，协议无关）",
+    "本机模拟中副主机流量被 Docker 伪装成网桥地址，所以只实测了“来源在 postgres-publish 子网”这条规则；保留真实来源地址（iptables DNAT）时走最后一条 hostssl 规则，同样要求证书，但没有在真实主机上实测",
+    "证书不检查吊销（CRL、OCSP）；集群 CA 签发的任何主机证书都被所有主机接受，不区分主机与副主机",
+    "Core 镜像没有在本次重新构建，Core 的 TLS 只在单元测试和编译后的类上验证，没有以容器方式连真实网关",
+    "没有重跑容量测试"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 17774,
+      "sha256": "e710922719576ae67477c511190de12debe3945b3fa1953f6e881352e2b1c632",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 104783,
+      "sha256": "01b77e3b4b5959c9ae45dcc4cf5b3d4091ec16147476ac36a0dc62f643cc7192",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/RemoteServices.java",
+      "bytes": 7107,
+      "sha256": "819d843f67dc71c9814cf5905eed1359e4a8405d2af39175016c5dd9b5ec7e69",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/WorkbenchService.java",
+      "bytes": 7328,
+      "sha256": "2c8f5dc8da036af0dafec4e9cd036bfe08c7c6f145196d740ffde41f843de25a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/WorkerEndpoints.java",
+      "bytes": 9901,
+      "sha256": "921469741ba52880ccd4e7b50c4df01b69ddd1962c0b96b1ce9b9386e12218cb",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 4285,
+      "sha256": "09aa427541657fad9c3282a6f84bcc2dd7ee7e61ed5baffd1bcea32e71f88845",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/WorkerTlsTest.java",
+      "bytes": 8335,
+      "sha256": "7cb2542351f48e222500133bd33a3f10aba0a1524cc55d5df0a573bdcdc59915",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 7732,
+      "sha256": "988246c02c17e9e7347022ffc8b97a6c029aa5befa70a09ab99dd4f4c8d69d75",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 49014,
+      "sha256": "89ef3b8a7ae98578de60a54440f106ae2f381cdab13520560d64cb813bad2228",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway-entrypoint.sh",
+      "bytes": 1257,
+      "sha256": "36573696def27e6559656687610257f11d35f655563304400e76eb09cd981eb1",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway.main.conf.template",
+      "bytes": 1490,
+      "sha256": "680a0fab760113657c5880ccc231ca1aaea34b5c808908d1073abf35f5b93523",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway.worker-host.conf.template",
+      "bytes": 2122,
+      "sha256": "15dc5ab38889053234871bbecc8a7a808f10c671d56a862aa40d9e73356c332b",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/compose.multi-host.yaml",
+      "bytes": 5130,
+      "sha256": "57af04c3193fc685ac4f1b550fdaa4b5e5fe3eea41e94509f8fbca9d18f26e9f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.worker-host.yaml",
+      "bytes": 14891,
+      "sha256": "75dcf632e185915e1f8d2ba08c5f0378bba10017f9937ce61d07347a35746168",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/postgres/cluster-entrypoint.sh",
+      "bytes": 2197,
+      "sha256": "616fa3ddfb703ce70a06cfe20cc836e236abab6e229a1731ba02d27db4ab1415",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/postgres/cluster-hba.conf",
+      "bytes": 1532,
+      "sha256": "9739c8e4fa1a4de55fdd406fd2a4f953eb12481b91d72399b7bd29e082623da5",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 83588,
+      "sha256": "df9a73ebe8fed71457a7cae651d39b9a7b9d7bc68df1c5d1a24833904b80b183",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_multi_host.py",
+      "bytes": 25639,
+      "sha256": "9aea7744ced3c5f3ce9bd2dbb4d6382ead9e7cc6919c807de3aec81d35fc9904",
+      "operation": "modified"
+    }
+  ]
+}

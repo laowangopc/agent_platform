@@ -1,0 +1,36 @@
+# Main host's cross-host TLS gateway (compose.multi-host.yaml). Only clients with a certificate from the cluster CA
+# (UAP_CLUSTER_CA_FILE) get through; Compose publishes these ports only on UAP_CLUSTER_BIND_IP.
+# PostgreSQL is not here: it negotiates TLS itself (ssl=on, client certificate required from other hosts).
+worker_processes 2;
+pid /tmp/cluster-gateway.pid;
+error_log stderr warn;
+events { worker_connections 1024; }
+stream {
+    # Docker's DNS: services are looked up per connection, so a recreated container (new address) is still reached,
+    # and a service that is not running (MinIO with external S3) fails only that connection.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    map $server_port $cluster_backend {
+        7233 temporal:7233;
+        9000 minio:9000;
+        8088 core:8088;
+        8091 semantic:8091;
+    }
+    ssl_certificate /run/uap-cluster/cert.pem;
+    ssl_certificate_key /run/uap-cluster/key.pem;
+    ssl_client_certificate /run/uap-cluster/ca.pem;
+    ssl_verify_client on;
+    ssl_verify_depth 3;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:cluster:10m;
+    log_format cluster '$remote_addr $server_port $status $bytes_sent $bytes_received $session_time $ssl_client_s_dn';
+    access_log /dev/stdout cluster;
+    server {
+        listen 7233 ssl;
+        listen 9000 ssl;
+        listen 8088 ssl;
+        listen 8091 ssl;
+        proxy_connect_timeout 5s;
+        proxy_timeout 1h;
+        proxy_pass $cluster_backend;
+    }
+}

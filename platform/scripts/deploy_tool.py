@@ -13,6 +13,7 @@ import re
 import secrets
 import shutil
 import sqlite3
+import ssl
 import subprocess
 import sys
 import tarfile
@@ -33,7 +34,7 @@ TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY
 OBSERVABILITY_FILES = ('collector.yaml', 'forward-none.yaml', 'forward-otlp.yaml', 'jaeger.yaml', 'prometheus.yml', 'alerts.yml',
                        'alertmanager-entrypoint.sh', 'grafana/provisioning/datasources/uap.yaml', 'grafana/provisioning/dashboards/uap.yaml',
                        'grafana/dashboards/uap-overview.json', 'grafana/dashboards/uap-runs-models.json', 'grafana/dashboards/uap-tools.json')
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'compose.multi-host.yaml', 'compose.worker-host.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'compose.multi-host.yaml', 'compose.worker-host.yaml', 'cluster-gateway-entrypoint.sh', 'cluster-gateway.main.conf.template', 'cluster-gateway.worker-host.conf.template', 'postgres/cluster-hba.conf', 'postgres/cluster-entrypoint.sh', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'ed25519_stdlib.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'capacity-identities.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
@@ -220,7 +221,7 @@ WORKER_HOST = 'deploy/compose.worker-host.yaml'
 CLUSTER_SHARED_KEYS = ('UAP_SERVICE_TOKEN', 'UAP_SECRET_KEY', 'UAP_WORKER_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_S3_ACCESS_KEY',
                        'UAP_S3_SECRET_KEY', 'UAP_DSH_GATEWAY_SECRET', 'UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY',
                        'UAP_STRATEGY_VERIFY_KEY', 'UAP_STRATEGY_RETIRED_VERIFY_KEYS', 'UAP_ENVIRONMENT_ID', 'UAP_DATA_MODE',
-                       'UAP_SHARED_NFS_SERVER', 'UAP_SHARED_NFS_PATH', 'UAP_CLUSTER_BIND_IP')
+                       'UAP_SHARED_NFS_SERVER', 'UAP_SHARED_NFS_PATH', 'UAP_CLUSTER_BIND_IP', 'UAP_CLUSTER_TLS_NAME')
 
 RFC1918 = tuple(ipaddress.ip_network(network) for network in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'))
 
@@ -233,9 +234,74 @@ def private_ipv4(values, key, purpose):
         fail(key + ' must be ' + purpose + ' (a private IPv4 address: 10/8, 172.16/12 or 192.168/16)')
     return address
 
+# Customer-supplied PEM files: the cluster CA (the same on every host) and this host's own certificate and key, which
+# serve as TLS server and client certificate (extended key usage serverAuth and clientAuth). deploy_tool copies them next
+# to the secret files, where the containers read them (cluster-ca.pem, cluster-cert.pem, cluster-key.pem).
+CLUSTER_TLS_FILES = {'UAP_CLUSTER_CA_FILE': 'cluster-ca.pem', 'UAP_CLUSTER_TLS_CERT_FILE': 'cluster-cert.pem',
+                     'UAP_CLUSTER_TLS_KEY_FILE': 'cluster-key.pem'}
+
+def cluster_file(values, key):
+    path = Path(values.get(key, '')).expanduser()
+    if not values.get(key) or not path.is_absolute() or not path.is_file() or path.stat().st_size == 0 or is_link(path):
+        fail('Cross-host Workers require ' + key + ': an existing, nonempty absolute path to a PEM file (not a link)')
+    if path.resolve().is_relative_to(ROOT.resolve()):
+        fail(key + ' must stay outside the deployment source and archive trees')
+    return path
+
+def cluster_handshake(server, client, name):
+    """One TLS handshake in memory: the client checks the server certificate against the CA and the name."""
+    server_in, server_out, client_in, client_out = ssl.MemoryBIO(), ssl.MemoryBIO(), ssl.MemoryBIO(), ssl.MemoryBIO()
+    server_side = server.wrap_bio(server_in, server_out, server_side=True)
+    client_side = client.wrap_bio(client_in, client_out, server_hostname=name)
+    done = {'server': False, 'client': False}
+    for _ in range(20):
+        for label, side in (('client', client_side), ('server', server_side)):
+            if not done[label]:
+                try:
+                    side.do_handshake()
+                    done[label] = True
+                except ssl.SSLWantReadError:
+                    pass
+        server_in.write(client_out.read())
+        client_in.write(server_out.read())
+        if all(done.values()):
+            return
+    fail('Cluster TLS handshake did not complete')
+
+def verify_cluster_tls(values, names):
+    """This host's certificate chains to the cluster CA, matches its key, names this host and serves both directions."""
+    ca, certificate, key = (str(cluster_file(values, item)) for item in CLUSTER_TLS_FILES)
+    if not Path(key).read_text(encoding='utf-8', errors='replace').lstrip().startswith('-----BEGIN PRIVATE KEY-----'):
+        fail('UAP_CLUSTER_TLS_KEY_FILE must be an unencrypted PKCS#8 PEM key (openssl pkcs8 -topk8 -nocrypt -in key.pem)')
+    try:
+        server = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server.minimum_version = ssl.TLSVersion.TLSv1_2
+        server.load_cert_chain(certificate, key)
+        server.load_verify_locations(ca)
+        server.verify_mode = ssl.CERT_REQUIRED  # this host also presents the certificate as a client
+        client = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        client.load_verify_locations(ca)
+        client.load_cert_chain(certificate, key)
+        for name in names:
+            cluster_handshake(server, client, name)
+    except (ssl.SSLError, ssl.CertificateError, OSError) as error:
+        fail('Cluster TLS check failed for ' + ', '.join(names) + ': ' + (getattr(error, 'verify_message', '') or error.__class__.__name__ + ' ' + str(error).split(' (_ssl')[0]))
+
+def materialize_cluster_tls(values, directory):
+    for key, name in CLUSTER_TLS_FILES.items():
+        target = Path(directory) / name
+        if is_link(target):
+            fail('Secret files must not be links')
+        temporary = Path(directory) / ('.' + name + '.tmp')
+        shutil.copyfile(cluster_file(values, key), temporary)
+        os.chmod(temporary, 0o644)  # readable by the container's own user; the 0700 directory protects it on the host
+        os.replace(temporary, target)
+
 def cluster_fingerprint(values):
     """Digest of the values every host must share; printed by the main host, required on each secondary host."""
     parts = {key: hashlib.sha256(values.get(key, '').encode('utf-8')).hexdigest() for key in CLUSTER_SHARED_KEYS}
+    ca = Path(values.get('UAP_CLUSTER_CA_FILE', '')).expanduser()
+    parts['UAP_CLUSTER_CA_FILE:content'] = hashlib.sha256(ca.read_bytes()).hexdigest() if values.get('UAP_CLUSTER_CA_FILE') and ca.is_file() else ''
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode('utf-8')).hexdigest()
 
 def validate_cluster(values):
@@ -256,17 +322,21 @@ def validate_cluster(values):
     if not 1 <= len(urls) <= 16 or len(set(urls)) != len(urls):
         fail('UAP_REMOTE_WORKER_URLS must list 1..16 distinct secondary-host Workers')
     for url in urls:
-        match = re.fullmatch(r'http://(\d{1,3}(?:\.\d{1,3}){3}):8092', url)
+        match = re.fullmatch(r'https://(\d{1,3}(?:\.\d{1,3}){3}):8443', url)
         if not match:
-            fail('UAP_REMOTE_WORKER_URLS entries must be http://<private IPv4 of a secondary host>:8092')
+            fail('UAP_REMOTE_WORKER_URLS entries must be https://<private IPv4 of a secondary host>:8443 (its TLS gateway)')
         private_ipv4({'address': match.group(1)}, 'address', 'a secondary host in UAP_REMOTE_WORKER_URLS')
         if match.group(1) == values['UAP_CLUSTER_BIND_IP']:
             fail('UAP_REMOTE_WORKER_URLS must not name the main host; its own Workers are always included')
     if remote_worker_processes(values) < len(urls):
         fail('UAP_REMOTE_WORKER_PROCESSES must count every secondary-host Worker process (2 per host) for the connection budget')
+    if not re.fullmatch(r'(?=.{1,253}$)[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+', values.get('UAP_CLUSTER_TLS_NAME', '')):
+        fail('Cross-host Workers require UAP_CLUSTER_TLS_NAME: the DNS name in the main host certificate, such as uap-main.bank.internal')
+    for key in CLUSTER_TLS_FILES:
+        cluster_file(values, key)
     expected = values.get('UAP_CLUSTER_FINGERPRINT', '')
     if expected and expected != cluster_fingerprint(values):
-        fail('UAP_CLUSTER_FINGERPRINT differs: this environment file does not share the main host\'s keys, NFS share and address')
+        fail('UAP_CLUSTER_FINGERPRINT differs: this environment file does not share the main host\'s keys, NFS share, address and cluster CA')
 
 def validate_worker_host(values):
     """A secondary host: only the Worker, against the main host's services (compose.worker-host.yaml)."""
@@ -276,10 +346,12 @@ def validate_worker_host(values):
     own = private_ipv4(values, 'UAP_WORKER_HOST_BIND_IP', "this secondary host's private address")
     if str(own) == values['UAP_CLUSTER_BIND_IP']:
         fail('UAP_WORKER_HOST_BIND_IP is the main host address; a secondary host needs its own')
-    if 'http://' + str(own) + ':8092' not in [item.strip() for item in values['UAP_REMOTE_WORKER_URLS'].split(',')]:
-        fail('Add http://' + str(own) + ':8092 to UAP_REMOTE_WORKER_URLS on the main host (and here), or Core never sends this host requests')
-    if not re.fullmatch(r'https?://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::\d{1,5})?/?', values.get('UAP_WORKER_HOST_S3_ENDPOINT', '')):
-        fail('Set UAP_WORKER_HOST_S3_ENDPOINT: http://<main host address>:9000 for the built-in MinIO, or the customer S3 endpoint')
+    if 'https://' + str(own) + ':8443' not in [item.strip() for item in values['UAP_REMOTE_WORKER_URLS'].split(',')]:
+        fail('Add https://' + str(own) + ':8443 to UAP_REMOTE_WORKER_URLS on the main host (and here), or Core never sends this host requests')
+    endpoint = values.get('UAP_WORKER_HOST_S3_ENDPOINT', '')
+    if endpoint != 'http://cluster-gateway:9000' and not re.fullmatch(r'https://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::\d{1,5})?/?', endpoint):
+        fail('Set UAP_WORKER_HOST_S3_ENDPOINT: http://cluster-gateway:9000 for the built-in MinIO (carried to the main host over TLS), or the customer https:// S3 endpoint')
+    verify_cluster_tls(values, [str(own)])
 
 def validate_deployment(values, files, root):
     if files == [WORKER_HOST]:
@@ -298,6 +370,7 @@ def validate_deployment(values, files, root):
         if values.get('UAP_DATA_MODE') != 'live':
             fail('Cross-host Workers run live deployments only; the synthetic banking mock is reachable on the main host alone')
         validate_cluster(values)
+        verify_cluster_tls(values, [values['UAP_CLUSTER_BIND_IP'], values['UAP_CLUSTER_TLS_NAME']])
     mode = values.get('UAP_DATA_MODE', '')
     if ('deploy/compose.mock.yaml' in files) != (mode == 'mock'):
         fail('Mock overlay is required only in mock environments; it cannot be attached to live')
@@ -378,6 +451,8 @@ class Docker:
                 fail('--worker-host takes no other mode flags; a secondary host runs only the standard Worker')
             self.compose_files = [WORKER_HOST]
         validate_deployment(self.values, self.compose_files, self.root)
+        if MULTI_HOST in self.compose_files or self.compose_files == [WORKER_HOST]:
+            materialize_cluster_tls(self.values, self.secrets_dir)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
         run(self.base + ['--profile', 'maintenance', 'config', '--quiet'])
