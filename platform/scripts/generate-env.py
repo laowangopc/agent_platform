@@ -28,7 +28,36 @@ parser.add_argument("--identity-hostname")
 parser.add_argument("--https-port", type=int, default=443)
 parser.add_argument("--add-missing", action="store_true",
                     help="Append keys that later releases added to the template (new credentials are generated); existing values stay")
+parser.add_argument("--rotate-strategy-key", action="store_true",
+                    help="Replace the strategy signing seed in the existing credential file; the old public key stays trusted in UAP_STRATEGY_RETIRED_VERIFY_KEYS until removed")
 args = parser.parse_args()
+if args.add_missing and args.rotate_strategy_key:
+    raise SystemExit("Run --add-missing and --rotate-strategy-key separately")
+if args.rotate_strategy_key:
+    target = Path(args.output).expanduser().absolute()
+    if target.is_symlink() or not target.is_file():
+        raise SystemExit("--rotate-strategy-key needs the existing credential file as --output")
+    lines = target.read_text(encoding="utf-8").splitlines()
+    values = dict((line.split("=", 1)[0].strip(), line.split("=", 1)[1].strip()) for line in lines if "=" in line and not line.lstrip().startswith("#"))
+    if "UAP_STRATEGY_SIGNING_KEY" not in values or "UAP_STRATEGY_VERIFY_KEY" not in values:
+        raise SystemExit("Run --add-missing first: the file has no strategy signing key pair to rotate")
+    old_public = verify_key(values["UAP_STRATEGY_SIGNING_KEY"])  # what Core actually signed with, whatever the file claims
+    retired = [item.strip() for item in values.get("UAP_STRATEGY_RETIRED_VERIFY_KEYS", "").split(",") if item.strip()]
+    retired = [item for item in retired if item != old_public] + [old_public]
+    if len(retired) > 8:
+        raise SystemExit("At most 8 retired strategy keys: remove keys whose transition has ended from UAP_STRATEGY_RETIRED_VERIFY_KEYS first")
+    seed = base64.b64encode(secrets.token_bytes(32)).decode("ascii")
+    replacements = {"UAP_STRATEGY_SIGNING_KEY": seed, "UAP_STRATEGY_VERIFY_KEY": verify_key(seed), "UAP_STRATEGY_RETIRED_VERIFY_KEYS": ",".join(retired)}
+    out = [key + "=" + replacements[key] if "=" in line and not line.lstrip().startswith("#") and (key := line.split("=", 1)[0].strip()) in replacements else line for line in lines]
+    if "UAP_STRATEGY_RETIRED_VERIFY_KEYS" not in values:
+        out.append("UAP_STRATEGY_RETIRED_VERIFY_KEYS=" + replacements["UAP_STRATEGY_RETIRED_VERIFY_KEYS"])
+    temporary = target.with_name("." + target.name + ".rotate")
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write("\n".join(out) + "\n")
+    os.replace(temporary, target)
+    print("Strategy signing key rotated; " + str(len(retired)) + " retired public key(s) stay trusted until removed. Restart core, worker and temporal-worker. No values printed.")
+    raise SystemExit(0)
 if args.add_missing:
     target = Path(args.output).expanduser().absolute()
     if target.is_symlink() or not target.is_file():

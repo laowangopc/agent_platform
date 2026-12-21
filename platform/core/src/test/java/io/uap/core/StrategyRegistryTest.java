@@ -144,6 +144,35 @@ class StrategyRegistryTest {
         assertThrows(ApiException.class, () -> strategies.signingKey(outsider));
     }
 
+    @SuppressWarnings("unchecked")
+    @Test void afterARotationTheOldKeyStaysTrustedWhileRetiredAndIsRefusedOnceRemoved() {
+        register("2.0.0", Map.of());
+        approve("2.0.0");
+        assertEquals("current", strategies.getVersion(reviewer, STRATEGY, "2.0.0").get("keyStatus"));
+        String oldKey = str(strategies.signingKey(reviewer), "publicKey");
+        String oldKeyId = str(strategies.signingKey(reviewer), "keyId");
+        // TEST_ONLY rotated seed, derived at run time.
+        String newSeed = Base64.getEncoder().encodeToString("TEST_ONLY-strategy-rotated-seed1".getBytes(StandardCharsets.US_ASCII));
+        var rotated = new StrategyRegistryService(p, json, governance, remote, newSeed, " " + oldKey + " ,");
+        assertEquals("retired", rotated.getVersion(reviewer, STRATEGY, "2.0.0").get("keyStatus"));
+        assertEquals("retired", rotated.signedGrant(reviewer, STRATEGY, "2.0.0").get("keyStatus"));
+        var published = rotated.signingKey(reviewer);
+        assertNotEquals(oldKeyId, published.get("keyId"));
+        var retired = (List<Map<String,Object>>) published.get("retiredKeys");
+        assertEquals(1, retired.size());
+        assertEquals(oldKeyId, retired.getFirst().get("keyId"));
+        assertEquals(oldKey, retired.getFirst().get("publicKey"));
+        assertEquals(strategies.signingKey(reviewer).get("publicKeyPem"), retired.getFirst().get("publicKeyPem"));
+        rotated.activate(operator, STRATEGY, Map.of("version", "2.0.0", "reason", "still trusted during the transition"));
+
+        var ended = new StrategyRegistryService(p, json, governance, remote, newSeed, "");
+        assertEquals("untrusted", ended.getVersion(reviewer, STRATEGY, "2.0.0").get("keyStatus"));
+        assertEquals(List.of(), ended.signingKey(reviewer).get("retiredKeys"));
+        assertEquals("STRATEGY_RESIGN_REQUIRED", assertThrows(ApiException.class, () -> ended.activate(operator, STRATEGY, Map.of("version", "2.0.0", "reason", "after the transition"))).code);
+        for (String bad : List.of("not-base64!", Base64.getEncoder().encodeToString(new byte[31])))
+            assertThrows(IllegalStateException.class, () -> new StrategyRegistryService(p, json, governance, remote, newSeed, bad));
+    }
+
     @Test void aLegacyHmacVersionStaysReadableButCannotBeActivated() {
         register("1.9.0", Map.of());
         String legacyClaim = json.write(Map.of("protocol", "uap.strategy-grant/1", "tenantId", TENANT, "strategyId", STRATEGY, "strategyVersion", "1.9.0"));

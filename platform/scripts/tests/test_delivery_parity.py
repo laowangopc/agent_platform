@@ -483,6 +483,11 @@ def test_strategy_signing_seed_stays_in_core_and_the_workers_get_only_the_public
     application = (DEPLOY.parent / 'core/src/main/resources/application.yml').read_text(encoding='utf-8')
     assert 'strategy-signing-key: ${UAP_STRATEGY_SIGNING_KEY:}' in application
     assert 'ed25519_stdlib.py' in deploy_tool.CONFIG_SCRIPT_FILES
+    for name in ('core', 'worker', 'temporal-worker'):  # key rotation: earlier public keys still trusted, may be empty
+        assert services[name]['environment']['UAP_STRATEGY_RETIRED_VERIFY_KEYS'] == '${UAP_STRATEGY_RETIRED_VERIFY_KEYS:-}', name
+    assert '\nUAP_STRATEGY_RETIRED_VERIFY_KEYS=\n' in template
+    application = (DEPLOY.parent / 'core/src/main/resources/application.yml').read_text(encoding='utf-8')
+    assert 'strategy-retired-verify-keys: ${UAP_STRATEGY_RETIRED_VERIFY_KEYS:}' in application
 
 
 def _env_values(path):
@@ -530,6 +535,50 @@ def test_uapctl_loads_deploy_tool_by_path_and_the_key_check_still_works(tmp_path
              "spec.loader.exec_module(tool); tool.env_file(sys.argv[2]); print('ok')")
     result = subprocess.run([sys.executable, '-I', '-c', probe, str(SCRIPTS / 'deploy_tool.py'), str(env)], capture_output=True, text=True, cwd=tmp_path)
     assert result.stdout.strip() == 'ok', result.stderr
+
+
+def test_rotating_the_strategy_key_keeps_the_old_public_key_trusted_and_everything_else(tmp_path):
+    import subprocess
+    import sys
+    env = tmp_path / 'uap.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    before = env.read_text(encoding='utf-8')
+    first = _env_values(env)
+    assert first['UAP_STRATEGY_RETIRED_VERIFY_KEYS'] == ''
+    rotate = [sys.executable, SCRIPTS.parent / 'uapctl', 'init', '--rotate-strategy-key', '--output', str(env)]
+    done = subprocess.run(rotate, check=True, capture_output=True, text=True)
+    second = _env_values(env)
+    assert second['UAP_STRATEGY_SIGNING_KEY'] != first['UAP_STRATEGY_SIGNING_KEY']
+    assert second['UAP_STRATEGY_VERIFY_KEY'] == _public_key_by_openssl(tmp_path, second['UAP_STRATEGY_SIGNING_KEY'])
+    assert second['UAP_STRATEGY_RETIRED_VERIFY_KEYS'] == first['UAP_STRATEGY_VERIFY_KEY']
+    for key in ('UAP_STRATEGY_SIGNING_KEY', 'UAP_STRATEGY_VERIFY_KEY', 'UAP_STRATEGY_RETIRED_VERIFY_KEYS'):
+        assert second[key] not in done.stdout + done.stderr  # no key value printed
+    unchanged = {k: v for k, v in first.items() if not k.startswith('UAP_STRATEGY_')}
+    assert {k: v for k, v in second.items() if not k.startswith('UAP_STRATEGY_')} == unchanged
+    assert len(env.read_text(encoding='utf-8').splitlines()) == len(before.splitlines())
+    deploy_tool.env_file(env)  # the rotated file validates
+    subprocess.run(rotate, check=True, capture_output=True)
+    third = _env_values(env)
+    assert third['UAP_STRATEGY_RETIRED_VERIFY_KEYS'].split(',') == [first['UAP_STRATEGY_VERIFY_KEY'], second['UAP_STRATEGY_VERIFY_KEY']]
+    deploy_tool.env_file(env)
+
+
+def test_the_retired_key_list_is_validated(tmp_path):
+    import base64
+    import pytest
+    import subprocess
+    import sys
+    env = tmp_path / 'uap.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    values = _env_values(env)
+    text = env.read_text(encoding='utf-8')
+    other = lambda n: deploy_tool.strategy_verify_key(base64.b64encode(bytes([n]) * 32).decode('ascii'))
+    for retired in ['c2hvcnQ=', 'not-base64!', other(1) + ',' + other(1), values['UAP_STRATEGY_VERIFY_KEY'], ','.join(other(n) for n in range(1, 10))]:
+        env.write_text(text.replace('UAP_STRATEGY_RETIRED_VERIFY_KEYS=\n', 'UAP_STRATEGY_RETIRED_VERIFY_KEYS=' + retired + '\n'), encoding='utf-8')
+        with pytest.raises(RuntimeError, match='UAP_STRATEGY_RETIRED_VERIFY_KEYS'):
+            deploy_tool.env_file(env)
+    env.write_text(text.replace('UAP_STRATEGY_RETIRED_VERIFY_KEYS=\n', 'UAP_STRATEGY_RETIRED_VERIFY_KEYS=' + ','.join(other(n) for n in range(1, 9)) + '\n'), encoding='utf-8')
+    deploy_tool.env_file(env)
 
 
 def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):

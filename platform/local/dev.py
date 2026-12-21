@@ -96,7 +96,7 @@ def start(names):
     env.setdefault('LANGSMITH_TRACING', 'false')
     env.setdefault('LANGCHAIN_TRACING_V2', 'false')
     for k in ('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):env.pop(k,None)
-    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state['strategySigningKey'],UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state['strategySigningKey']),
+    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state['strategySigningKey'],UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state['strategySigningKey']),UAP_STRATEGY_RETIRED_VERIFY_KEYS='',
                UAP_CORE_BASE_URL='http://127.0.0.1:8088',UAP_SEMANTIC_BASE_URL='http://127.0.0.1:8091',UAP_LOCAL_MODE='false',
                UAP_LOCAL_OIDC_ENABLED=os.getenv('UAP_LOCAL_OIDC_ENABLED','true'),
                UAP_LOCAL_OIDC_ISSUER=os.getenv('UAP_LOCAL_OIDC_ISSUER','http://localhost:8180/realms/uap'),

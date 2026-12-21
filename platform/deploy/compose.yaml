@@ -161,7 +161,8 @@
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
         "OTEL_SERVICE_NAME": "uap-worker",
-        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}"
+        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}",
+        "UAP_STRATEGY_RETIRED_VERIFY_KEYS": "${UAP_STRATEGY_RETIRED_VERIFY_KEYS:-}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -267,7 +268,8 @@
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
         "OTEL_SERVICE_NAME": "uap-temporal-worker",
-        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}"
+        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}",
+        "UAP_STRATEGY_RETIRED_VERIFY_KEYS": "${UAP_STRATEGY_RETIRED_VERIFY_KEYS:-}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -408,7 +410,8 @@
         "UAP_BOOTSTRAP_ADMIN_SUBJECT": "${UAP_BOOTSTRAP_ADMIN_SUBJECT:-}",
         "SPRING_CONFIG_IMPORT": "optional:configtree:/run/secrets/",
         "UAP_MANAGEMENT_HOST": "0.0.0.0",
-        "UAP_MANAGEMENT_PORT": "9464"
+        "UAP_MANAGEMENT_PORT": "9464",
+        "UAP_STRATEGY_RETIRED_VERIFY_KEYS": "${UAP_STRATEGY_RETIRED_VERIFY_KEYS:-}"
       },
       "depends_on": {
         "postgres": {

@@ -135,6 +135,16 @@ def env_file(path):
     # The Workers verify strategy grants with the public key only; it must match Core's signing seed.
     if values.get('UAP_STRATEGY_VERIFY_KEY', '') != strategy_verify_key(values['UAP_STRATEGY_SIGNING_KEY']):
         fail('UAP_STRATEGY_VERIFY_KEY must be the Ed25519 public key of UAP_STRATEGY_SIGNING_KEY (generate-env.py --add-missing derives it)')
+    retired = [item.strip() for item in values.get('UAP_STRATEGY_RETIRED_VERIFY_KEYS', '').split(',') if item.strip()]
+    for item in retired:
+        try:
+            valid = len(base64.b64decode(item, validate=True)) == 32
+        except ValueError:
+            valid = False
+        if not valid:
+            fail('UAP_STRATEGY_RETIRED_VERIFY_KEYS entries must be Base64 encoded 32-byte public keys')
+    if len(retired) != len(set(retired)) or values['UAP_STRATEGY_VERIFY_KEY'] in retired or len(retired) > 8:
+        fail('UAP_STRATEGY_RETIRED_VERIFY_KEYS must hold at most 8 distinct earlier public keys, not the current one')
     return resolved, values
 
 def strategy_verify_key(seed_value):

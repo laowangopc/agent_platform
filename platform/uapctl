@@ -4,6 +4,7 @@
 It adds no behaviour of its own: every command runs the existing, tested tooling with a consistent name.
 
   uapctl init         --output ENV --project P --environment-id E --data-mode live|mock [--production ...]
+  uapctl init         --rotate-strategy-key --output ENV   new strategy signing seed; the old public key stays trusted until removed
   uapctl check        --env-file ENV [MODE]          validate environment and Compose selection; starts nothing
   uapctl pull         --env-file ENV [MODE]          pull infrastructure images (online installs only)
   uapctl build        --env-file ENV [MODE] [SERVICE ...]

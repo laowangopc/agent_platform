@@ -280,7 +280,7 @@ def runtime_environment(tree, source_digest):
     if not (DATA / 'core.mv.db').is_file() or not (LEGACY / 'state.sqlite3').is_file() or not (LEGACY / 'private/credential-key.bin').is_file():
         raise RuntimeError('Preserved database/key roots are incomplete; no empty replacement created')
     env = build_env()
-    env.update(UAP_DEV_TOKEN=config['devToken'], UAP_SERVICE_TOKEN=config['serviceToken'], UAP_SECRET_KEY=config['secretKey'], UAP_STRATEGY_SIGNING_KEY=config.get('strategySigningKey', ''), UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(config.get('strategySigningKey', '')),
+    env.update(UAP_DEV_TOKEN=config['devToken'], UAP_SERVICE_TOKEN=config['serviceToken'], UAP_SECRET_KEY=config['secretKey'], UAP_STRATEGY_SIGNING_KEY=config.get('strategySigningKey', ''), UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(config.get('strategySigningKey', '')), UAP_STRATEGY_RETIRED_VERIFY_KEYS='',
                SPRING_PROFILES_ACTIVE='local', UAP_RELEASE_MODE='local', UAP_LOCAL_MODE='false',
                UAP_LOCAL_OIDC_ENABLED='true', UAP_LOCAL_OIDC_ISSUER=ISSUER, UAP_JWT_AUDIENCE='uap-core',
                UAP_CORE_HOST='127.0.0.1', UAP_CORE_PORT='18088', UAP_SEMANTIC_PORT='18091',

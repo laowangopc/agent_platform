@@ -250,7 +250,7 @@
           "bank_intent.py": "6981decf3d28dfc45258e54c53411fdbc6f96e5091c26f1cfe5ed6aee62efa30",
           "ranking.py": "eed484e706870cc6b30560fa730d48880521a40e9d8439f34490434fb07739f6",
           "tool_gates.py": "48e7720b1594b73f4e14a7d822899a422a1c0f7b256d7ff4acce0a9d1ad81e64",
-          "strategy_grants.py": "f81389ae64cb3dfce3694adea464f5b7129b7d2eea9d9e5706df5b7f4c163682",
+          "strategy_grants.py": "7218bea00a24da6a7843d8b7d98c838aeb8acc4af7faa31156d004ef42638bc3",
           "ed25519.py": "c4cabbed0fda89409821e13305c206cb8d7153a71be5484692f4c55a02d4e5b8"
         }
       },

@@ -1,6 +1,6 @@
 # 产品推荐受控工具链
 
-2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.5`，可导入文件在`patch-1.1.5/package.json`。与 1.1.4 相比只换了执行器：策略授权的签名从 HMAC 改为 Ed25519，Worker 只用公钥验签，新增固定 `ed25519.py`（标准库实现）并重新固定 `strategy_grants.py`；条件绑定、策略配置和排序规则不变。1.1.4 与旧执行器绑定，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`，保留原文件不改。
+2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.5`，可导入文件在`patch-1.1.5/package.json`。与 1.1.4 相比只换了执行器：策略授权的签名从 HMAC 改为 Ed25519，Worker 只用公钥验签，并支持密钥轮换后的过渡期（旧公钥列在 `UAP_STRATEGY_RETIRED_VERIFY_KEYS` 时仍被信任）；新增固定 `ed25519.py`（标准库实现），并重新固定 `strategy_grants.py`；条件绑定、策略配置和排序规则不变。1.1.4 与旧执行器绑定，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`，保留原文件不改。
 
 2026-12-02 第 4 期第 3 块：当时业务能力包为`wealth-loan-recommendation-runtime@1.1.4`，可导入文件在`patch-1.1.4/package.json`。与 1.1.3 相比：排序只使用 Core 策略注册表中经独立复核人审批、签名并已启用的策略版本，没有就拒绝排序（见下文"策略注册表"）；策略配置 2.0.0 和排序规则本身不变。1.1.3 及更早的包与执行器绑定，新版执行器不再接受它们。
 

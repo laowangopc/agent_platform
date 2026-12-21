@@ -82,6 +82,7 @@ uap:
   outbox-enabled: ${UAP_OUTBOX_ENABLED:true}
   secret-key: ${UAP_SECRET_KEY:}
   strategy-signing-key: ${UAP_STRATEGY_SIGNING_KEY:}
+  strategy-retired-verify-keys: ${UAP_STRATEGY_RETIRED_VERIFY_KEYS:}
   opa-decision-url: ${UAP_OPA_DECISION_URL:}
   jwt-audience: ${UAP_JWT_AUDIENCE:uap-core}
   bootstrap-admin-issuer: ${UAP_BOOTSTRAP_ADMIN_ISSUER:}
