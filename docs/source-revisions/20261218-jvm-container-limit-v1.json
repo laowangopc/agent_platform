@@ -1,0 +1,62 @@
+{
+  "revisionId": "20261218-jvm-container-limit-v1",
+  "recordedAt": "2026-12-21T06:35:03.165123+00:00",
+  "baseCommit": "a568f0f6f0b46ca6478881bc2f9a30b9a22f0118",
+  "scope": "delivery-build 的 domain-evaluation 反复失败：Core 被 1500m 容器内存上限强杀。根因是 Ubuntu 26.04 运行器（内核 7.0、cgroup v2）上 JDK 21.0.9 未识别容器上限，按整机内存定堆上限。改为由入口脚本把容器上限作为 -XX:MaxRAM 传给 Core 与语义服务的 JVM",
+  "changes_summary": [
+    "platform/deploy/jvm-entrypoint.sh（新增）：读取 cgroup v2 memory.max，没有则读 v1 memory.limit_in_bytes；值为数字且小于主机 MemTotal 时加 -XX:MaxRAM=<上限>，否则不加任何参数；exec java \"$@\"",
+    "platform/deploy/Dockerfile.core：经该脚本启动，-XX:MaxRAMPercentage=60 不变；删除 49a6f956 加的 ENV MALLOC_ARENA_MAX=2（测量否定了堆外内存的判断）；core 与 core-banking 两个镜像目标共用",
+    "platform/deploy/Dockerfile.semantic：经该脚本启动，-XX:MaxRAMPercentage=20 不变",
+    "platform/scripts/ci/core_memory.sh（新增）与 .github/workflows/delivery-build.yml：domain-evaluation 记录主机信息、JVM 自己识别与经入口脚本两种情况下的堆上限和回收器（含 -Xlog:os+container=debug），并每 15 秒采样 Core 的容器用量、RSS、堆提交与使用量；写到 $RUNNER_TEMP/core-memory.log，随评测产物上传，失败时打印；仅诊断，不改测试与门禁"
+  ],
+  "verification": {
+    "ciBefore": "a568f0f6 第 1 次（job 155195717297）与 49a6f956（run 50341587637 / job 155295278827）：Memory cgroup out of memory: Killed process (java)，anon-rss 1501108kB 与 1486996kB；core restarts=1，此后安装全部 502",
+    "ciDiagnosis": "43765157（job 155307040819）：运行器 Ubuntu 26.04、内核 7.0.0-1024-azure、4 核、16 GB、Docker 29.4.2、cgroup 2 + systemd；容器内 memory.max=1572864000，但同容器内 JVM MaxHeapSize=10057940992、UseG1GC=true。os+container 日志：controller memory is not enabled / One or more required controllers disabled at kernel level",
+    "ciAfter": "48b86547（run 50614293047）：13 项检查全部通过；domain-evaluation 8/8 用例通过；经入口脚本 MaxRAM=1572864000、MaxHeapSize=943718400（G1）；69 个样本同一进程（未重启），Core RSS 峰值 972 MB（上限的 65%），堆提交峰值 605 MB",
+    "sandboxSimulation": "沙箱为 cgroup v1（JDK 能识别上限，Serial、堆上限 900 MiB，此前完整评测 RSS 约 700 MB，复现不出）。以 -XX:-UseContainerSupport 模拟未识别：MaxHeapSize=10125049856、G1；全新 mock 栈完整 eval_domains 8/8 通过但 RSS 峰值 1350 MB（上限的 92%），堆提交 1008 MB、GC 61 MB；同样模拟下经入口脚本 MaxHeapSize=943718400，装完第 1 个应用时 RSS 743 MB（修复前同一时点 966 MB），此后沙箱容器重启，该轮中断未完成",
+    "entrypointUnit": "docker run --memory 1500m：MaxRAM=1572864000（command line）、MaxHeapSize=943718400；不设上限时入口不加参数，MaxHeapSize 与原来一致",
+    "repoChecks": "Maven reactor（core + core-banking）通过；sh -n、bash -n、line_endings、pinned_actions、gitleaks 通过"
+  },
+  "observations": [
+    "49a6f956 以 glibc 分配区解释堆外增长的判断有误：CI 失败的原因是堆没有上限；已撤回该设置",
+    "沙箱一直复现不出，是因为沙箱为 cgroup v1；只有在运行器上记录 JVM 自己看到的上限才找到原因"
+  ],
+  "notCovered": [
+    "语义服务未单独做负载测量（只验证了入口传参后的堆上限）",
+    "Keycloak、Temporal 等上游镜像各自管理内存，未改",
+    "升级 JDK（较新版本对 /proc/cgroups 的处理）留待以后评估；入口脚本在 JDK 能识别上限时传入的值相同，不改变结果",
+    "沙箱的修复后完整评测因容器重启中断；完整 8 个应用的修复后证据来自 CI"
+  ],
+  "changes": [
+    {
+      "path": "platform/deploy/jvm-entrypoint.sh",
+      "bytes": 1361,
+      "sha256": "3204dd66c861dcefa235079c46cbcf7a402d0255a7345513d84b2d3cea08a775",
+      "operation": "added"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.core",
+      "bytes": 2730,
+      "sha256": "61eff06648e1082c2a9e8cd725b20766328bd17c075826c2a6e2c90068a7f3e4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/Dockerfile.semantic",
+      "bytes": 1829,
+      "sha256": "7fb5c00bcfb7745ded1072ba04ea3d30fa658033dc5d9885eef816d07531459f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/ci/core_memory.sh",
+      "bytes": 2936,
+      "sha256": "120277fa3f52d70e88305af3657822ac40e1c0c7aa444846a6ef20f8d8407f70",
+      "operation": "added"
+    },
+    {
+      "path": ".github/workflows/delivery-build.yml",
+      "bytes": 8155,
+      "sha256": "d05b9f66727b76eea8967459dd8bdaf5510ee62e08a857c9f8f086b5dc1c01d1",
+      "operation": "modified"
+    }
+  ]
+}
