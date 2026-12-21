@@ -11,7 +11,8 @@
     "推荐包 wealth-loan-recommendation-runtime 1.1.5：由 build_rule_bindings_version.py 从 1.1.4 生成，只重新固定执行器文件并新增固定 ed25519.py；条件绑定、策略配置不变；1.1.4 原文件保留",
     "部署：compose 中 worker、temporal-worker 不再挂载私钥 secret，改为环境变量 UAP_STRATEGY_VERIFY_KEY；.env.example 增加 DERIVE_STRATEGY_VERIFY_KEY 占位；generate-env.py 新建与 --add-missing 都由种子推导公钥（已有种子不变）；deploy_tool 校验公钥与种子匹配，scripts/ed25519_stdlib.py（与 Worker 模块字节相同）随交付包分发；local/dev.py、local/banking_fixture.py、tools/unified_stack.py 同步设置公钥",
     "Studio：签名列显示“已签名（可离线核验）”或“旧 HMAC 签名，需重新审批”，旧签名版本不显示启用；新增两个错误码的中文说明",
-    "文档：交付手册 §8.6（两把密钥、离线核验步骤、旧签名处理，删去“银行不能离线验签”的局限）、操作手册 1.20 §3.16（PDF 重新生成）、CURRENT、推荐包 README"
+    "文档：交付手册 §8.6（两把密钥、离线核验步骤、旧签名处理，删去“银行不能离线验签”的局限）、操作手册 1.20 §3.16（PDF 重新生成）、CURRENT、推荐包 README",
+    "CI 首轮发现：uapctl 按文件路径加载 deploy_tool.py，scripts 目录不在 sys.path，import ed25519_stdlib 失败（build-and-start、domain-evaluation）；改为按路径加载，并新增模拟 uapctl 加载方式的回归测试（修复前失败、修复后通过）"
   ],
   "verification": {
     "core": "StrategyRegistryTest 12 项：批准后用由种子直接构造的 PKCS#8 私钥独立重签结果一致，并用公布的 PEM 验签通过，篡改 claim 后验签失败；导出接口原文与签名一致；未批准版本导出返回 STRATEGY_NOT_APPROVED；公钥接口业务用户被拒；手工写入的 HMAC 版本显示为 HMAC-SHA256、不可离线核验、启用返回 STRATEGY_RESIGN_REQUIRED；运行携带的授权可用公布公钥验签。Maven reactor（core + core-banking 等）471 项通过",
@@ -112,8 +113,8 @@
     },
     {
       "path": "platform/scripts/deploy_tool.py",
-      "bytes": 66119,
-      "sha256": "9026e1ec0d8be325f3760abcaddfc71f9c1f65f33c2c9957d1b5ef1f719489eb",
+      "bytes": 66402,
+      "sha256": "2fc15211e56985cb1ebc7ae030d8d09e74ee27818a3902af230264e519bd8e8b",
       "operation": "modified"
     },
     {
@@ -130,8 +131,8 @@
     },
     {
       "path": "platform/scripts/tests/test_delivery_parity.py",
-      "bytes": 46409,
-      "sha256": "31647e2a4bf69491b01eb170b5a28cf35dc1d00f29b1c1d00d3d349dfb69b5cd",
+      "bytes": 47343,
+      "sha256": "084233c05d031da74742a94542ec8c27678b26d956a2a091dcb52f76a8f4c53d",
       "operation": "modified"
     },
     {

@@ -519,6 +519,19 @@ def test_a_new_credential_file_has_a_seed_and_its_matching_public_key(tmp_path):
         deploy_tool.env_file(env)
 
 
+def test_uapctl_loads_deploy_tool_by_path_and_the_key_check_still_works(tmp_path):
+    # 2026-12-21 CI: uapctl loads deploy_tool.py by file path, so the scripts directory is not on sys.path.
+    import subprocess
+    import sys
+    env = tmp_path / 'uap.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    probe = ("import importlib.util, sys; sys.path = [p for p in sys.path if not p.rstrip('/').endswith('scripts')]; "
+             "spec = importlib.util.spec_from_file_location('uap_deploy_tool', sys.argv[1]); tool = importlib.util.module_from_spec(spec); "
+             "spec.loader.exec_module(tool); tool.env_file(sys.argv[2]); print('ok')")
+    result = subprocess.run([sys.executable, '-I', '-c', probe, str(SCRIPTS / 'deploy_tool.py'), str(env)], capture_output=True, text=True, cwd=tmp_path)
+    assert result.stdout.strip() == 'ok', result.stderr
+
+
 def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):
     import base64
     import subprocess

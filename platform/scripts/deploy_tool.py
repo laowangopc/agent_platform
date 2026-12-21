@@ -138,7 +138,10 @@ def env_file(path):
     return resolved, values
 
 def strategy_verify_key(seed_value):
-    import ed25519_stdlib  # shipped next to this script
+    import importlib.util  # loaded by path: uapctl imports this module without the scripts directory on sys.path
+    spec = importlib.util.spec_from_file_location('ed25519_stdlib', Path(__file__).resolve().parent / 'ed25519_stdlib.py')
+    ed25519_stdlib = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ed25519_stdlib)
     return base64.b64encode(ed25519_stdlib.public_key(base64.b64decode(seed_value, validate=True))).decode('ascii')
 
 def validate_external_storage(values):
