@@ -39,14 +39,14 @@
 | --- | --- |
 | `pgvector/pgvector:0.8.0-pg16` | compose.yaml |
 | `uap/semantic:1.0.0` | compose.yaml |
-| `uap/worker:1.0.0` | compose.yaml |
+| `uap/worker:1.0.0` | compose.yaml, compose.worker-host.yaml |
 | `uap/dsh-host:1.0.0` | compose.yaml |
 | `uap/core:1.0.0` | compose.yaml |
 | `uap/studio:1.0.0` | compose.yaml |
 | `temporalio/auto-setup:1.27.2` | compose.yaml |
 | `temporalio/ui:2.36.0` | compose.yaml |
 | `quay.io/keycloak/keycloak:26.3.4` | compose.yaml, compose.production-observability.yaml |
-| `openpolicyagent/opa:1.4.2-static` | compose.yaml |
+| `openpolicyagent/opa:1.4.2-static` | compose.yaml, compose.worker-host.yaml |
 | `uap/objectstore:2025-04-22` | compose.yaml |
 | `alpine:3.21.3` | compose.yaml |
 | `uap/core-banking:1.0.0` | compose.banking.yaml |
