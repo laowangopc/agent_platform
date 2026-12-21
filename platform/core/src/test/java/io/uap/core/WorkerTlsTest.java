@@ -143,6 +143,17 @@ class WorkerTlsTest {
     }
 
     @Test
+    void theProductStudioChannelUsesTheSameMutualTls() throws IOException {
+        var client = new AtomicReference<String>();
+        String url = worker("worker", client);
+        var env = new org.springframework.mock.env.MockEnvironment().withProperty("uap.service-token", "token");
+        var adapter = new ProductStudioAgentAdapter(env, new Json(new ObjectMapper()), new WorkerEndpoints(List.of(url), context("core", "ca")));
+        var request = java.net.http.HttpRequest.newBuilder(java.net.URI.create(url));
+        assertEquals(200, adapter.send(request, "agents", java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode());
+        assertEquals("CN=core", client.get());
+    }
+
+    @Test
     void workerCertificateMustChainToTheClusterCaAndNameTheAddress() throws IOException {
         var client = new AtomicReference<String>();
         String wrongAddress = worker("worker-wrong-address", client);
