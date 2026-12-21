@@ -40,6 +40,15 @@ public interface ExtensionStore {
     /** A new READY snapshot of the package's objects. */
     Map<String, Object> createSnapshot(Identity who, String packageId, String version);
 
+    /**
+     * Whether the account's effective roles are only BUSINESS_USER (业务用户). Such an account reaches an extension only
+     * through the business workbench, where it acts by business.submit instead of run.manage.
+     */
+    boolean businessOnly(Identity who);
+
+    /** A snapshot for a business-workbench entry ({@link #businessOnly}): the same capture, admitted for BUSINESS_USER. */
+    Map<String, Object> createBusinessSnapshot(Identity who, String packageId, String version);
+
     /** The original request stored with a run row. */
     Map<String, Object> runRequest(Map<String, Object> runRow);
 

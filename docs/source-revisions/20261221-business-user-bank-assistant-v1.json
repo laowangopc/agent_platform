@@ -1,0 +1,84 @@
+{
+  "revisionId": "20261221-business-user-bank-assistant-v1",
+  "recordedAt": "2026-12-21T06:48:39.279432+00:00",
+  "baseCommit": "6f25478aebec74dbb8a0f69c50bcdda2be0e1fe8",
+  "scope": "银行扩展的理财与贷款助手对业务用户（只有 BUSINESS_USER 角色的账号）开放：只经智能助理使用，按 business.submit 检查，以业务入口建快照和运行；员工账号行为不变",
+  "changes_summary": [
+    "core spi/ExtensionStore：新增 businessOnly(who)（有效角色只有 BUSINESS_USER）与 createBusinessSnapshot（业务入口快照，允许 BUSINESS_USER）；PlatformAccess 实现",
+    "core spi/ExtensionRuns：新增 createBusinessEntry（RunService.createBusinessTask：business.submit，服务端设置业务入口标记；员工经此入口仍另查 run.manage）；PlatformAccess 实现",
+    "core-banking BankingService：authorize(who) 对业务用户检查 business.submit（银行推荐包），员工仍检查 run.manage；customer、customerScope 改用它；message 对业务用户用业务快照和 createBusinessEntry，员工仍用原快照与 create/createForEndUser",
+    "BusinessUserSurface 未改：/api/banking/* 对业务用户仍返回 BUSINESS_SURFACE_ONLY，只能经 /api/business/agent-chat 使用；客户范围仍由银行接入配置的 subjectCustomers 决定，Worker 按同一配置核对",
+    "交付手册 §8.9、操作手册 1.19（PDF 重新生成）、CURRENT 同步"
+  ],
+  "verification": {
+    "unitTests": "BusinessUserBankAssistantTest 4 项：业务用户经 business.submit 提交、从未检查 run.manage、使用业务快照与 createBusinessEntry；员工仍 run.manage 与通用运行；无 business.submit 时 OPA_DENIED、未登记客户时 BANK_CUSTOMER_DENIED 且不创建运行；问题中点名范围外客户时 BANK_CUSTOMER_DENIED 且不创建运行",
+    "mutation": "把 authorize 改回总是检查 run.manage，上述测试 2 项失败；已恢复",
+    "repoChecks": "Maven reactor（core + core-banking）通过；Studio 191 项测试与 vite 构建（手册与 PDF 摘要一致）通过；line_endings、gitleaks 通过"
+  },
+  "notCovered": [
+    "没有端到端运行：该助手需要推荐包 wealth-loan-recommendation-runtime、银行数据服务和真实模型，Mock 部署中都没有；真实环境首次使用时需要核对 Worker 的客户核对与结果展示",
+    "推荐包 1.1.4 不含对象类型、不引用本体，所以没有字段读取角色或本体读取角色的问题；若以后的推荐包引用本体，需要在其 readRoles 中加入 BUSINESS_USER"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 15283,
+      "sha256": "852434b24cc4737ae1d1da74967eedfe7006ac81bfa638e466a7c8c9767d9087",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 88628,
+      "sha256": "0f733f3b6f774ee3528621547646856a6fa4338822cc6b07a71b65732b8c54c7",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core-banking/src/main/java/io/uap/banking/BankingService.java",
+      "bytes": 12252,
+      "sha256": "b29c331a511aaba098d662a5ffe11fb670f564cfd5b4d4995c1da15728167a4a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/PlatformAccess.java",
+      "bytes": 3384,
+      "sha256": "b557d36bcd364e5844663ef093226b982396eedc9a415b96b177b81e900a3cbe",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/spi/ExtensionRuns.java",
+      "bytes": 1365,
+      "sha256": "b99ac898540fc1a73a49ea810650b11ff9f6c4a52577d871cbbd9fb9e35bbd9a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/spi/ExtensionStore.java",
+      "bytes": 2907,
+      "sha256": "8c937d93bb366f3d17ec412639f981601794c5a743b126d451a98463b0b20a50",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1839152,
+      "sha256": "7e780471e3138e8077b6d11ed72d0c6a1b6d90a0ec7c18277d7d201aa32112ab",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "77c9c9d179275982d158b2f6bc849ccca0088cd26564b24507029636fbaf4404",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 66796,
+      "sha256": "ac60c3a240ead1bad2e1cb9e4b019650fd6c58b95b83d0f76f3570da6cbebafe",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core-banking/src/test/java/io/uap/banking/BusinessUserBankAssistantTest.java",
+      "bytes": 5295,
+      "sha256": "e1efe4181ecb93b2eb2b99af0869e6d9bc0734e076f66f878f97df5623fd7392",
+      "operation": "added"
+    }
+  ]
+}

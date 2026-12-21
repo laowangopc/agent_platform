@@ -45,11 +45,14 @@ public class PlatformAccess implements ExtensionStore, ExtensionRuns {
     @Override public Map<String, Object> check(Identity who, String action, String packageId, String type) { return p.governance.check(who, action, packageId, type); }
     @Override public Map<String, Object> packageDefinition(Identity who, String packageId, String version) { return p.rawPackage(who, packageId, version); }
     @Override public Map<String, Object> createSnapshot(Identity who, String packageId, String version) { return p.createSnapshot(who, packageId, version); }
+    @Override public boolean businessOnly(Identity who) { return BusinessUserSurface.businessOnly(p.governance.effective(who).roles()); }
+    @Override public Map<String, Object> createBusinessSnapshot(Identity who, String packageId, String version) { return p.createSnapshot(who, packageId, version, true); }
     @Override public Map<String, Object> runRequest(Map<String, Object> runRow) { return p.runRequest(runRow); }
 
     @Override public Map<String, Object> get(Identity who, String runId) { return runs.get(who, runId); }
     @Override public Map<String, Object> row(Identity who, String runId) { return runs.row(who, runId); }
     @Override public Map<String, Object> create(Identity who, Map<String, Object> request) { return runs.create(who, request); }
+    @Override public Map<String, Object> createBusinessEntry(Identity who, Map<String, Object> request) { return runs.createBusinessTask(who, request); }
     @Override public Map<String, Object> createForEndUser(Identity who, Map<String, Object> request, String bindingType, String endUserId,
                                                           Map<String, Object> endUserContext) {
         return runs.createForEndUser(who, request, bindingType, endUserId, endUserContext);
