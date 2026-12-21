@@ -25,6 +25,8 @@ _tenant = ContextVar('core_workbench_tenant', default=None)
 _manager = None
 _manager_lock = threading.RLock()
 KEY = re.compile(r'[0-9a-f]{64}')
+# Core /api/v1 channel calls into the product-studio engine (integration_mvp.channel_routes).
+CHANNEL = re.compile(r'agents|conversations(?:/[A-Za-z0-9_.-]{1,128}(?:/turns(?:/[A-Za-z0-9_.-]{1,128})?)?)?|runs/[A-Za-z0-9_.-]{1,128}(?:/events)?|files/[A-Za-z0-9_.-]{1,255}')
 OPEN = re.compile(r'(?:/(?:api/)?open/v1/(?:design/(?:capabilities(?:/execute)?|openapi[.]json|assets(?:/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[1-9][0-9]*(?:/previews|/files/[A-Za-z0-9_.-]+)?)?|bindings/validate|workflows/execute|runs/[A-Za-z0-9_.-]+(?:/cancel)?|artifacts/[A-Za-z0-9_.-]+)|me|agent/chat(?:/stream)?|agent/runs/[A-Za-z0-9_.-]+|report/download|mcp/agent)|/api/reports/download|/a2a/(?:[A-Za-z0-9_.:@-]|%3[Aa]|%40)+(?:/\.well-known/agent\.json)?)')
 
 
@@ -262,6 +264,7 @@ class WorkbenchBridge:
             if root_path and path.startswith(root_path):
                 path = path[len(root_path):]
             management = headers.get('x-uap-workbench-mode') == 'management'
+            channel = headers.get('x-uap-workbench-mode') == 'channel'
             manager = runtimes()
             primary, _, _, origin = manager.settings()
             if management:
@@ -275,6 +278,14 @@ class WorkbenchBridge:
                 identity = {'tenant': tenant, 'subject': subject, 'roles': sorted(roles), 'legacy': tenant == primary,
                             'tenantKey': tenant_key(tenant), 'publicOrigin': origin,
                             'publicPrefix': '' if tenant == primary else '/t/' + tenant_key(tenant)}
+            elif channel:
+                # Core already authenticated the channel principal; the tenant must already exist here.
+                if not path.startswith('/channel/') or not CHANNEL.fullmatch(path[len('/channel/'):]):
+                    raise KeyError('Unknown route')
+                tenant = _decoded(headers.get('x-uap-tenant'))
+                runtime = manager.app(tenant)
+                inner, prefix = '/api/channel/v1/' + path[len('/channel/'):], ''
+                identity = {'channel': _decoded(headers.get('x-uap-channel')), 'tenant': tenant}
             else:
                 match = re.fullmatch(r'/public/([0-9a-f]{64}|legacy)(/.*)', path)
                 if not match or not OPEN.fullmatch(match[2]):
@@ -292,7 +303,7 @@ class WorkbenchBridge:
             child['state']['trusted_workbench_identity'] = identity
             child['headers'] = [(key, value) for key, value in scope.get('headers', [])
                                 if not key.lower().startswith(b'x-uap-') and key.lower() != b'host'
-                                and not (management and key.lower() == b'authorization')]
+                                and not ((management or channel) and key.lower() == b'authorization')]
             child['headers'].append((b'host', parsed.netloc.encode('ascii')))
             child.pop('app_root_path', None)
             content_type, buffered, started = '', bytearray(), None
@@ -301,6 +312,8 @@ class WorkbenchBridge:
                 nonlocal content_type, started, sent_started
                 if message['type'] == 'http.response.start':
                     content_type = dict(message.get('headers', [])).get(b'content-type', b'').decode('latin1')
+                    if channel or b'attachment' in dict(message.get('headers', [])).get(b'content-disposition', b'').lower():
+                        content_type = ''  # file bytes (sealed, digest-checked) and channel replies are passed through unchanged
                     started = message
                     if 'application/json' not in content_type:
                         sent_started = True
