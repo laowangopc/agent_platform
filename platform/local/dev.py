@@ -4,6 +4,19 @@ import argparse, base64, hashlib, json, os, re, secrets, shutil, signal, subproc
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
+
+
+def strategy_verify_key(seed):
+    """Ed25519 public key (Base64) of the strategy signing seed, for the Worker's UAP_STRATEGY_VERIFY_KEY; empty without a seed."""
+    if not seed:
+        return ''
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ed25519_stdlib', SOURCE / 'scripts' / 'ed25519_stdlib.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return base64.b64encode(module.public_key(base64.b64decode(seed, validate=True))).decode('ascii')
+
+
 RUNTIME = SOURCE.parent
 STATE = RUNTIME / 'data' / 'local-launch.json'
 LOGS = RUNTIME / 'evidence' / 'local-logs'
@@ -83,7 +96,7 @@ def start(names):
     env.setdefault('LANGSMITH_TRACING', 'false')
     env.setdefault('LANGCHAIN_TRACING_V2', 'false')
     for k in ('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):env.pop(k,None)
-    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state['strategySigningKey'],
+    env.update(UAP_DEV_TOKEN=state['devToken'],UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state['strategySigningKey'],UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state['strategySigningKey']),
                UAP_CORE_BASE_URL='http://127.0.0.1:8088',UAP_SEMANTIC_BASE_URL='http://127.0.0.1:8091',UAP_LOCAL_MODE='false',
                UAP_LOCAL_OIDC_ENABLED=os.getenv('UAP_LOCAL_OIDC_ENABLED','true'),
                UAP_LOCAL_OIDC_ISSUER=os.getenv('UAP_LOCAL_OIDC_ISSUER','http://localhost:8180/realms/uap'),

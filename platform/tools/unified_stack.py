@@ -10,6 +10,7 @@ import ctypes
 from ctypes import wintypes
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import base64
 import hashlib
 import json
 import os
@@ -22,6 +23,18 @@ from urllib.request import build_opener, ProxyHandler
 import webbrowser
 
 from freeze_unified_source import source_state, ROOT as SOURCE
+
+
+def strategy_verify_key(seed):
+    """Ed25519 public key (Base64) of the strategy signing seed, for the Worker's UAP_STRATEGY_VERIFY_KEY; empty without a seed."""
+    if not seed:
+        return ''
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ed25519_stdlib', SOURCE / 'scripts' / 'ed25519_stdlib.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return base64.b64encode(module.public_key(base64.b64decode(seed, validate=True))).decode('ascii')
+
 
 PROJECT = SOURCE.parent
 RUNTIME = Path(r'D:\CodexRuntime\PRJ-202611-001\platform')
@@ -267,7 +280,7 @@ def runtime_environment(tree, source_digest):
     if not (DATA / 'core.mv.db').is_file() or not (LEGACY / 'state.sqlite3').is_file() or not (LEGACY / 'private/credential-key.bin').is_file():
         raise RuntimeError('Preserved database/key roots are incomplete; no empty replacement created')
     env = build_env()
-    env.update(UAP_DEV_TOKEN=config['devToken'], UAP_SERVICE_TOKEN=config['serviceToken'], UAP_SECRET_KEY=config['secretKey'], UAP_STRATEGY_SIGNING_KEY=config.get('strategySigningKey', ''),
+    env.update(UAP_DEV_TOKEN=config['devToken'], UAP_SERVICE_TOKEN=config['serviceToken'], UAP_SECRET_KEY=config['secretKey'], UAP_STRATEGY_SIGNING_KEY=config.get('strategySigningKey', ''), UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(config.get('strategySigningKey', '')),
                SPRING_PROFILES_ACTIVE='local', UAP_RELEASE_MODE='local', UAP_LOCAL_MODE='false',
                UAP_LOCAL_OIDC_ENABLED='true', UAP_LOCAL_OIDC_ISSUER=ISSUER, UAP_JWT_AUDIENCE='uap-core',
                UAP_CORE_HOST='127.0.0.1', UAP_CORE_PORT='18088', UAP_SEMANTIC_PORT='18091',

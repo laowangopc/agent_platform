@@ -36,6 +36,17 @@ test('only signed approved versions can be activated by an operator or administr
  for(const status of ['REJECTED','RETIRED'])assert.deepEqual(list(m.strategyActions(version({status,signed:true}),{subject:'root',roles:['ADMIN']})),[]);
 });
 
+test('a legacy HMAC version is shown as such and cannot be activated; an Ed25519 one is offline-verifiable',()=>{
+ const legacy=version({status:'APPROVED',signed:true,signatureAlgorithm:'HMAC-SHA256',offlineVerifiable:false});
+ assert.deepEqual(list(m.strategyActions(legacy,{subject:'op',roles:['OPERATOR']})),[]);
+ assert.deepEqual(list(m.strategyActions(legacy,{subject:'alice',roles:['BUILDER']})),['retire']);
+ assert.equal(m.signatureLabel(legacy).text,'旧 HMAC 签名，需重新审批');
+ const current=version({status:'APPROVED',signed:true,signatureAlgorithm:'Ed25519',offlineVerifiable:true});
+ assert.deepEqual(list(m.strategyActions(current,{subject:'op',roles:['OPERATOR']})),['activate']);
+ assert.equal(m.signatureLabel(current).text,'已签名（可离线核验）');
+ assert.equal(m.signatureLabel(version()).text,'未签名');
+});
+
 test('rollback target is the active version rollbackTo only when that version is registered',()=>{
  const detail={activeVersion:'2.0.0',versions:[version({version:'1.0.0',status:'APPROVED'}),version({version:'2.0.0',status:'APPROVED',rollbackTo:'1.0.0'})]};
  assert.equal(m.rollbackTarget(detail).version,'1.0.0');

@@ -46,7 +46,7 @@ class BusinessUserSurfaceTest {
    "POST /api/change-requests","POST /api/change-requests/c/review","DELETE /api/change-requests/c","POST /api/change-templates",
    "POST /api/change-templates/t/versions/1.0.0/publish","POST /api/change-evidence","DELETE /api/change-evidence/e","POST /api/runs/r/approve",
    "GET /api/business/change-requests","GET /api/registry/project","DELETE /api/business/apps/a","GET /api/business/apps/a/tasks",
-   "POST /api/artifacts/x/revisions","GET /api/strategies","GET /api/events",
+   "POST /api/artifacts/x/revisions","GET /api/strategies","GET /api/strategy-signing-key","GET /api/strategies/s/versions/1.0.0/grant","GET /api/events",
    "GET /api/harness/sessions","POST /api/harness/sessions","POST /api/harness/sessions/s/turns","POST /api/harness/sessions/s/cancel",
    "GET /api/harness/sessions/s/memories","DELETE /api/business/agent-chat/sessions/s","GET /api/v1/agents"}){
    String[] part=route.split(" ");assertFalse(BusinessUserSurface.allowed(part[0],part[1]),route);}

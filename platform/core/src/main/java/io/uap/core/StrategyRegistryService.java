@@ -3,10 +3,10 @@ package io.uap.core;
 import static io.uap.core.Json.*;
 
 import java.nio.charset.StandardCharsets;
+import java.security.*;
+import java.security.spec.NamedParameterSpec;
 import java.time.Instant;
 import java.util.*;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -15,15 +15,19 @@ import org.springframework.stereotype.Service;
  *
  * <p>A strategy version is registered from a configuration the Worker has validated, submitted by its
  * owner, and approved by a different reviewer (the owner, the creator and the submitter may not review,
- * administrators included). On approval Core signs a canonical claim with HMAC-SHA256 under the
- * deployment's UAP_STRATEGY_SIGNING_KEY. An operator activates an approved version inside its effective
+ * administrators included). On approval Core signs a canonical claim with Ed25519; UAP_STRATEGY_SIGNING_KEY
+ * is the 32-byte private seed and only Core holds it. The Worker and a bank verify with the public key
+ * (UAP_STRATEGY_VERIFY_KEY, or GET /api/strategy-signing-key), offline if they wish. Versions approved
+ * before 2026-12-21 carry an HMAC-SHA256 signature (protocol /1): they stay readable and are marked, but
+ * cannot be activated; register a new version and approve it again. An operator activates an approved version inside its effective
  * period; a rollback activates the version named by the active one's rollbackTo. Activations are
  * append-only. A run receives the active version as a signed grant; the Worker verifies it and refuses
  * to rank without one.
  */
 @Service
 public class StrategyRegistryService {
-    static final String CLAIM_PROTOCOL = "uap.strategy-grant/1";
+    static final String CLAIM_PROTOCOL = "uap.strategy-grant/2", LEGACY_PROTOCOL = "uap.strategy-grant/1", ALGORITHM = "Ed25519";
+    static final byte[] SPKI_PREFIX = HexFormat.of().parseHex("302a300506032b6570032100");
     final PlatformService p;
     final Json json;
     final GovernanceService governance;
@@ -60,7 +64,11 @@ public class StrategyRegistryService {
         out.put("effectiveTo", PlatformService.col(row, "effective_to"));
         out.put("rollbackTo", PlatformService.col(row, "rollback_to"));
         out.put("review", json.read(p.text(row, "review_payload")));
-        out.put("signed", !p.text(row, "signature").isBlank());
+        boolean signed = !p.text(row, "signature").isBlank();
+        out.put("signed", signed);
+        String algorithm = signed ? algorithm(row) : null;
+        out.put("signatureAlgorithm", algorithm);
+        out.put("offlineVerifiable", ALGORITHM.equals(algorithm));
         out.put("revision", ((Number) PlatformService.col(row, "revision")).longValue());
         out.put("createdAt", p.text(row, "created_at"));
         out.put("updatedAt", p.text(row, "updated_at"));
@@ -277,6 +285,8 @@ public class StrategyRegistryService {
     Map<String,Object> claim(String tenant, Map<String,Object> r, Map<String,Object> reviewData) {
         var c = new LinkedHashMap<String,Object>();
         c.put("protocol", CLAIM_PROTOCOL);
+        c.put("alg", ALGORITHM);
+        c.put("keyId", keyId(signer().getPublic()));
         c.put("tenantId", tenant);
         c.put("strategyId", p.text(r, "strategy_id"));
         c.put("strategyVersion", p.text(r, "strategy_version"));
@@ -291,23 +301,81 @@ public class StrategyRegistryService {
         return c;
     }
 
-    byte[] key() {
+    /** Ed25519 for protocol /2 claims, HMAC-SHA256 for the legacy protocol /1 ones. */
+    String algorithm(Map<String,Object> row) {
+        String claim = p.text(row, "claim");
+        return !claim.isBlank() && LEGACY_PROTOCOL.equals(json.read(claim).get("protocol")) ? "HMAC-SHA256" : ALGORITHM;
+    }
+
+    /** The key pair derived from the configured 32-byte seed (RFC 8032: the seed is the private key). */
+    KeyPair signer() {
+        byte[] seed;
         try {
-            byte[] bytes = Base64.getDecoder().decode(signingKey);
-            if (bytes.length != 32) throw new IllegalArgumentException();
-            return bytes;
+            seed = Base64.getDecoder().decode(signingKey.strip());
+            if (seed.length != 32) throw new IllegalArgumentException();
         } catch (Exception e) {
-            throw new ApiException(503, "STRATEGY_SIGNING_NOT_CONFIGURED", "Configure UAP_STRATEGY_SIGNING_KEY as Base64-encoded 32 random bytes; no strategy is approved without it");
+            throw new ApiException(503, "STRATEGY_SIGNING_NOT_CONFIGURED", "Configure UAP_STRATEGY_SIGNING_KEY as the Base64-encoded 32-byte Ed25519 seed; no strategy is approved without it");
         }
+        try {
+            var generator = KeyPairGenerator.getInstance(ALGORITHM);
+            generator.initialize(NamedParameterSpec.ED25519, new SecureRandom() {
+                @Override public void nextBytes(byte[] out) {
+                    if (out.length != seed.length) throw new IllegalStateException("Unexpected Ed25519 seed request");
+                    System.arraycopy(seed, 0, out, 0, out.length);
+                }
+            });
+            return generator.generateKeyPair();
+        } catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
+    }
+
+    static byte[] rawPublic(PublicKey key) {
+        byte[] encoded = key.getEncoded();
+        return Arrays.copyOfRange(encoded, encoded.length - 32, encoded.length);
+    }
+
+    static String keyId(PublicKey key) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(rawPublic(key))).substring(0, 16);
+        } catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
     }
 
     String sign(String claim) {
         try {
-            var mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(key(), "HmacSHA256"));
-            return HexFormat.of().formatHex(mac.doFinal(claim.getBytes(StandardCharsets.UTF_8)));
-        } catch (ApiException e) { throw e; }
-        catch (Exception e) { throw new IllegalStateException(e); }
+            var signature = Signature.getInstance(ALGORITHM);
+            signature.initSign(signer().getPrivate());
+            signature.update(claim.getBytes(StandardCharsets.UTF_8));
+            return Base64.getEncoder().encodeToString(signature.sign());
+        } catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
+    }
+
+    /** The public verification key, for the Worker's configuration and for banks verifying grants offline. */
+    public Map<String,Object> signingKey(Identity who) {
+        canRead(who);
+        var pair = signer();
+        byte[] raw = rawPublic(pair.getPublic());
+        var out = new LinkedHashMap<String,Object>();
+        out.put("algorithm", ALGORITHM);
+        out.put("keyId", keyId(pair.getPublic()));
+        out.put("publicKey", Base64.getEncoder().encodeToString(raw));
+        out.put("publicKeyPem", "-----BEGIN PUBLIC KEY-----\n" + Base64.getEncoder().encodeToString(pair.getPublic().getEncoded()) + "\n-----END PUBLIC KEY-----\n");
+        return out;
+    }
+
+    /** The signed claim of one approved version, exactly as signed, for offline verification. */
+    public Map<String,Object> signedGrant(Identity who, String strategyId, String version) {
+        canRead(who);
+        var r = row(who, strategyId, version);
+        if (p.text(r, "signature").isBlank()) throw new ApiException(409, "STRATEGY_NOT_APPROVED", "This strategy version has not been approved and signed");
+        String claim = p.text(r, "claim");
+        var out = new LinkedHashMap<String,Object>();
+        out.put("strategyId", p.text(r, "strategy_id"));
+        out.put("version", p.text(r, "strategy_version"));
+        out.put("signatureAlgorithm", algorithm(r));
+        out.put("keyId", json.read(claim).get("keyId"));
+        out.put("offlineVerifiable", ALGORITHM.equals(algorithm(r)));
+        out.put("claim", claim);
+        out.put("signature", p.text(r, "signature"));
+        return out;
     }
 
     // ---- activation and rollback ----------------------------------------------------------------------
@@ -319,6 +387,7 @@ public class StrategyRegistryService {
 
     void usable(Map<String,Object> r) {
         if (!p.text(r, "status").equals("APPROVED") || p.text(r, "signature").isBlank()) throw new ApiException(409, "STRATEGY_NOT_APPROVED", "Only an approved, signed strategy version can be activated");
+        if (!ALGORITHM.equals(algorithm(r))) throw new ApiException(409, "STRATEGY_RESIGN_REQUIRED", "This version carries a legacy HMAC signature; register a new version and approve it again");
         Instant now = Instant.now();
         Object to = PlatformService.col(r, "effective_to");
         if (now.isBefore(Instant.parse(p.text(r, "effective_from"))) || (to != null && !now.isBefore(Instant.parse(to.toString()))))

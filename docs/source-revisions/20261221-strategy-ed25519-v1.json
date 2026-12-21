@@ -1,0 +1,227 @@
+{
+  "revisionId": "20261221-strategy-ed25519-v1",
+  "recordedAt": "2026-12-21T07:35:51.930621+00:00",
+  "baseCommit": "f9c55dcb501fdc5c7631c44fbfbbd51f7ac08487",
+  "scope": "推荐策略签名从 HMAC-SHA256 改为 Ed25519：私钥种子只给 Core，Worker 只拿公钥验签，银行可用公钥与 openssl 离线核验；旧 HMAC 签名版本仍可查看并标明，须重新审批（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "Core StrategyRegistryService：UAP_STRATEGY_SIGNING_KEY 改作 Ed25519 种子（格式不变，Base64 32 字节），用 JDK Ed25519 签名，签名以 Base64 存储；claim 协议 uap.strategy-grant/2，增加 alg 与 keyId（公钥 SHA-256 前 16 位十六进制）；版本视图增加 signatureAlgorithm、offlineVerifiable；协议 /1（HMAC）的版本不能启用或回滚到（STRATEGY_RESIGN_REQUIRED）",
+    "新增只读接口 GET /api/strategy-signing-key（公钥、PEM、keyId）与 GET /api/strategies/{id}/versions/{v}/grant（签名原文与签名），权限同查看策略；业务用户仍被 BusinessUserSurface 关闭",
+    "Flyway V32：strategy_versions.signature 放宽到 VARCHAR(128)",
+    "Worker strategy_grants：读取 UAP_STRATEGY_VERIFY_KEY（公钥），核对 alg、keyId 与 Ed25519 签名；协议 /1 返回 STRATEGY_SIGNATURE_LEGACY；proof 增加 signatureAlgorithm、keyId。新增标准库实现 uap_worker/ed25519.py（RFC 8032 验签与由种子推导公钥，不签名），无新依赖",
+    "推荐包 wealth-loan-recommendation-runtime 1.1.5：由 build_rule_bindings_version.py 从 1.1.4 生成，只重新固定执行器文件并新增固定 ed25519.py；条件绑定、策略配置不变；1.1.4 原文件保留",
+    "部署：compose 中 worker、temporal-worker 不再挂载私钥 secret，改为环境变量 UAP_STRATEGY_VERIFY_KEY；.env.example 增加 DERIVE_STRATEGY_VERIFY_KEY 占位；generate-env.py 新建与 --add-missing 都由种子推导公钥（已有种子不变）；deploy_tool 校验公钥与种子匹配，scripts/ed25519_stdlib.py（与 Worker 模块字节相同）随交付包分发；local/dev.py、local/banking_fixture.py、tools/unified_stack.py 同步设置公钥",
+    "Studio：签名列显示“已签名（可离线核验）”或“旧 HMAC 签名，需重新审批”，旧签名版本不显示启用；新增两个错误码的中文说明",
+    "文档：交付手册 §8.6（两把密钥、离线核验步骤、旧签名处理，删去“银行不能离线验签”的局限）、操作手册 1.20 §3.16（PDF 重新生成）、CURRENT、推荐包 README"
+  ],
+  "verification": {
+    "core": "StrategyRegistryTest 12 项：批准后用由种子直接构造的 PKCS#8 私钥独立重签结果一致，并用公布的 PEM 验签通过，篡改 claim 后验签失败；导出接口原文与签名一致；未批准版本导出返回 STRATEGY_NOT_APPROVED；公钥接口业务用户被拒；手工写入的 HMAC 版本显示为 HMAC-SHA256、不可离线核验、启用返回 STRATEGY_RESIGN_REQUIRED；运行携带的授权可用公布公钥验签。Maven reactor（core + core-banking 等）471 项通过",
+    "worker": "test_strategy_grants：RFC 8032 第 7.1 节 TEST 1、TEST 2 向量（只用公钥、消息、签名）通过并对篡改拒绝；由种子推导公钥与 openssl pkey 输出一致；测试签名与 openssl pkeyutl -sign 字节相同，openssl pkeyutl -verify 输出 Signature Verified Successfully；keyId 不符、错误签名者、非 Base64、非 JSON、旧协议、缺少或格式错误的公钥、只给私钥种子均拒绝；两份 ed25519 模块字节一致。Worker 全部 1578 项通过（16 项按原有条件跳过）",
+    "scripts": "scripts/tests 353 项通过：新建凭据文件的公钥与 openssl 推导一致且通过 deploy_tool 校验，换成别的公钥被拒；--add-missing 对旧文件新增种子与公钥，对已有种子保留原值并推导公钥；compose 中私钥只给 core",
+    "crossCheck": "沙箱中用 jshell 按 Core 同样方式（KeyPairGenerator + 固定种子）签署含中文的 claim，openssl pkeyutl -verify 通过，openssl 由种子推导的公钥 PEM 与 JDK 输出相同，Worker 模块验签通过",
+    "studio": "npm test 192 项通过（新增旧签名标识与不可启用）；tsc 与 vite 构建（手册与 PDF 摘要一致）通过"
+  },
+  "notCovered": [
+    "V32 迁移只在 H2 上执行；ALTER COLUMN ... SET DATA TYPE 是 PostgreSQL 支持的语法，但本次没有在 PostgreSQL 上实际运行",
+    "没有部署到服务器，也没有银行侧的实际离线核验；离线核验只在沙箱用 OpenSSL 3.0.13 演示",
+    "更换签名种子没有自动重签：换种子后已签版本的 keyId 不符，须重新登记审批（交付手册 §8.6 已写明）"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 15447,
+      "sha256": "e4865d8e5522ea8b8c7f5466b62c652118b4763510aaf7b4b23d7c8b24793cf6",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 90990,
+      "sha256": "c20b3e93daf90d017e55da9a00bcf58c6c269521b86dff33308929d8c9ebffe6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/StrategyRegistryController.java",
+      "bytes": 2297,
+      "sha256": "3afe10f2c47a957b61849cd7c0e755ea1f65206c80d543f8b1616b66e6dffe22",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/StrategyRegistryService.java",
+      "bytes": 28379,
+      "sha256": "87975f3507cd6f90a649e75e1dc1330fd93525747bfaa9c5e1372b80a8ec9c84",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/db/migration/V32__strategy_ed25519.sql",
+      "bytes": 294,
+      "sha256": "a68a3ce03a7788a800a11e2425342a6387986f9d5aad3766e90a4f7e560c8a4d",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/BusinessUserSurfaceTest.java",
+      "bytes": 10109,
+      "sha256": "33d974605da7fc63d9e1f6f9b4cdb4a64c71dca32e2df14687301cc9aacbc1e6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/StrategyRegistryTest.java",
+      "bytes": 20490,
+      "sha256": "826bc6e2ab4bcfde91de44de91e38d24115bdb48ce9f6175cb28d8ec790b321b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 5640,
+      "sha256": "2c78cf59f74f8957c5b60e880918e787845d797363ea937cf7d3d5678126406d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 28036,
+      "sha256": "d24472e049545cfa879611bbc966eca4ab734da18f1d849c13eceed4df2dc9f5",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1839617,
+      "sha256": "a739511cc62c1d5c3426ad69cfb888ce89dd03217014e1a2493c82ce7c640f40",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "de40f551b53a0cf8f31f3f3f4846d4007d57a29df85b488fa27f06b5cf68cd48",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 67186,
+      "sha256": "c204e0fdc9641a8a3d8c63e20b270fc1e3c584e8e60dfdeffb65b8b748b5d40b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/local/banking_fixture.py",
+      "bytes": 40257,
+      "sha256": "c8b68e8a2bbfdfbdc018574b701541f03aa3e19a382921a787514f60d5b3fc0a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/local/dev.py",
+      "bytes": 12094,
+      "sha256": "07019cb9e39ba3596fa29e3490112e0d3bb9c205d25381fcd19a399fd73e9cf7",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 66119,
+      "sha256": "9026e1ec0d8be325f3760abcaddfc71f9c1f65f33c2c9957d1b5ef1f719489eb",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/ed25519_stdlib.py",
+      "bytes": 3729,
+      "sha256": "c4cabbed0fda89409821e13305c206cb8d7153a71be5484692f4c55a02d4e5b8",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/generate-env.py",
+      "bytes": 6349,
+      "sha256": "100a03fbbdf671e27d0894952cce553804517a870a7a6e9c6ab4549dbc604104",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 46409,
+      "sha256": "31647e2a4bf69491b01eb170b5a28cf35dc1d00f29b1c1d00d3d349dfb69b5cd",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/strategy_registry_model.test.cjs",
+      "bytes": 6792,
+      "sha256": "b373074af01d7be8a5178526e967198f675a4b07171fa6f12e87fe76630fe7bc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/StrategyRegistry.tsx",
+      "bytes": 13727,
+      "sha256": "fb5b07f92f6c179cd464c2b5a2eafc3e2a13692a15f7984cc2a3759d0cc5adbc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/display.ts",
+      "bytes": 52711,
+      "sha256": "14b477ac4d7714f0f0fb084b0fce514437d6ea54a539d2a266d8f6eff6b993a6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/strategyRegistryModel.ts",
+      "bytes": 6229,
+      "sha256": "8c55d78c5d9f801c55a52727f59ab87c90bde573fadafbcbbc0049dd8e339c52",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/tools/unified_stack.py",
+      "bytes": 27679,
+      "sha256": "35993839d880debf0e5be66534e91637066f03c0b3ac7f9a2422b06f0964ff9b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/strategy_grant_support.py",
+      "bytes": 2150,
+      "sha256": "2ea7dfcd223f7ed8c95018c01263ec30785821fbab7c9b6b94e23615a55b1e4c",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_product_recommendation.py",
+      "bytes": 12293,
+      "sha256": "2ff6021a1a6a9de2ba52bdd80b0b642a6292ddc3e0a6bd8464d1180721b61506",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_recommendation_bindings_equivalence.py",
+      "bytes": 12816,
+      "sha256": "731c2b4e9dfb9f6ce157a368bda177cae58713ecd60a59771e4e9fc0660a8426",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_strategy_grants.py",
+      "bytes": 9126,
+      "sha256": "669d9ee8b317e85ae08a1accd528d1c0a6af2ad1853912227379f0dc585bd43f",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/ed25519.py",
+      "bytes": 3729,
+      "sha256": "c4cabbed0fda89409821e13305c206cb8d7153a71be5484692f4c55a02d4e5b8",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/uap_worker/strategy_grants.py",
+      "bytes": 4442,
+      "sha256": "f81389ae64cb3dfce3694adea464f5b7129b7d2eea9d9e5706df5b7f4c163682",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/README.md",
+      "bytes": 11544,
+      "sha256": "d616d278c9c13e2520354824f27823a30c12da8730bbf7e0698eb3fe2176b9f7",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/build_rule_bindings_version.py",
+      "bytes": 4188,
+      "sha256": "a7816d1297c201b199f3c5354825ebcf6e620e5a595b0dff18482e6d3803c148",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/patch-1.1.5/package.json",
+      "bytes": 34212,
+      "sha256": "5faf452aba78211d693ca4977e6807265ff30f31a8e809350c799ced02bf7421",
+      "operation": "added"
+    },
+    {
+      "path": "docs/source-revisions/20261221-strategy-ed25519-v1.json",
+      "operation": "added",
+      "note": "this record"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import {FieldLabel,JsonEditor,EditorModal} from './EditorParts';
 import {errorMessage} from './display';
 import {usePageRefresh} from './PageRefresh';
 import PackageSelect from './PackageSelect';
-import {activationOperationNames,canActivate,personName,canRegister,registerBody,requiredText,reviewBody,rollbackTarget,strategyActions,strategyStatusNames,type RegisterDraft} from './strategyRegistryModel';
+import {activationOperationNames,canActivate,personName,canRegister,registerBody,requiredText,reviewBody,rollbackTarget,signatureLabel,strategyActions,strategyStatusNames,type RegisterDraft} from './strategyRegistryModel';
 
 const statusColor:Record<string,string>={DRAFT:'default',REVIEW:'blue',APPROVED:'green',REJECTED:'red',RETIRED:'default'};
 function Status({value}:{value:string}){return <Tag color={statusColor[value]||'default'}>{strategyStatusNames[value]||value}</Tag>;}
@@ -49,7 +49,7 @@ export default function StrategyRegistry({who}:{who:Data}){
     {title:'所有者',dataIndex:'owner',render:person},
     {title:'生效期',render:(_:unknown,row:Data)=><small>{time(row.effectiveFrom)} 至 {row.effectiveTo?time(row.effectiveTo):'不限'}</small>},
     {title:'回滚到',dataIndex:'rollbackTo',render:(value:string)=>value||'—'},
-    {title:'签名',dataIndex:'signed',render:(value:boolean)=>value?<Tag color="green">已签名</Tag>:<Tag>未签名</Tag>},
+    {title:'签名',key:'signature',render:(_:unknown,row:Data)=>{const label=signatureLabel(row);return <Tag color={label.tone==='default'?undefined:label.tone}>{label.text}</Tag>;}},
     {title:'配置摘要',dataIndex:'configDigest',render:(value:string)=><span className="mono" title={value}>{value?.slice(0,16)}</span>},
     {title:'操作',render:(_:unknown,row:Data)=>{const actions=strategyActions(row,who,detail.activeVersion);return <Space wrap>
      {actions.includes('submit')&&<Button size="small" loading={busy} onClick={()=>void work(()=>submit(row))}>提交复核</Button>}
