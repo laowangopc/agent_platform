@@ -19,16 +19,19 @@ allow if {
 # business.submit) and follow it. Core and the Worker check these reads while they load the published application,
 # capture its authorized objects into a snapshot and execute the task for that user. They are internal checks: Core's
 # business-user surface guard (BusinessUserSurface) keeps the package, domain, data, run, capability, build and
-# governance endpoints closed to accounts that hold only this role. Every manage and write stays closed here.
+# governance endpoints closed to accounts that hold only this role. Every manage stays closed here; the one write is an
+# approved change request's own command (below).
 # harness.read: the same user opens their own assistant sessions (智能助理, /api/business/agent-chat); Core keeps
 # /api/harness closed to them and turns are submitted through business.submit, never harness.manage.
 # analytics.read, analytics.query: read-only 自助查询 over snapshots, still filtered by data.read and field read roles;
 # metric and card writes keep their manage actions. collaboration.read: read-only 项目协作, limited by Core to projects
-# an ADMIN added the account to; collaboration.manage stays closed.
+# an ADMIN added the account to; collaboration.manage stays closed. ontology.read: Core checks it when a task or an
+# approved change runs on an application that references an ontology bundle; the bundle's own readRoles must also list
+# BUSINESS_USER (bank ontology 1.0.2, banking-standard-alignment 1.1.3). ontology.manage stays closed.
 business_user_reads := {
   "business.read", "package.read", "domain.read", "data.read",
   "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read",
-  "analytics.read", "analytics.query", "collaboration.read",
+  "analytics.read", "analytics.query", "collaboration.read", "ontology.read",
 }
 allow if {
   input.context.tenantId != ""
@@ -67,6 +70,19 @@ allow if {
   input.effect == "write"
   input.context.approvalState == "APPROVED"
   "OPERATOR" in input.context.roles
+}
+# 变更与工单: a business user executes their own change request after a reviewer approved it. Core verified the
+# persisted approved command and its dispatch binding for this exact tool call (changeRequestVerified); any other write,
+# and every write without that proof, stays closed to BUSINESS_USER.
+allow if {
+  input.context.tenantId != ""
+  input.context.subject != ""
+  input.effect == "write"
+  input.context.approvalState == "APPROVED"
+  input.context.changeRequestVerified == true
+  not input.action
+  input.capabilityId != ""
+  "BUSINESS_USER" in input.context.roles
 }
 allow if {
   input.context.tenantId != ""

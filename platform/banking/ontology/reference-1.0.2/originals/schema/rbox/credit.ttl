@@ -1,0 +1,24 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:hasCreditFacility a owl:ObjectProperty ; rdfs:label "关联授信安排"@zh ; rdfs:comment "关联独立授信安排，不表示全部已用信。"@zh ; rdfs:range cb:CreditFacility .
+
+cb:hasLoanExposure a owl:ObjectProperty ; rdfs:label "关联贷款敞口"@zh ; rdfs:comment "关联敞口，实际金额用hasBalance。"@zh ; rdfs:range cb:LoanExposure .
+
+cb:securesObligation a owl:ObjectProperty ; rdfs:label "担保义务"@zh ; rdfs:comment "担保安排关联被担保义务，具体效力仍需证据。"@zh .
+
+cb:hasCollateral a owl:ObjectProperty ; rdfs:label "关联担保财产"@zh ; rdfs:comment "担保安排的财产，不推权利已生效。"@zh ; rdfs:range cb:Collateral .
+
+cb:hasSecurityInterest a owl:ObjectProperty ; rdfs:label "关联担保物权"@zh ; rdfs:comment "关联抵押或质押等独立权利。"@zh ; rdfs:range cb:SecurityInterest .
+
+cb:disbursedAt a owl:DatatypeProperty ; rdfs:label "放款时点"@zh ; rdfs:comment "有证据放款事件发生时间，不从其他状态生成。"@zh ; rdfs:domain cb:DisbursementEvent ; rdfs:range xsd:dateTime .
+
+cb:applicationFor a owl:ObjectProperty ; rdfs:label "申请对象"@zh ; rdfs:comment "申请针对的供给、授信等对象。"@zh ; rdfs:domain cb:Application .
+
+cb:decisionFor a owl:ObjectProperty ; rdfs:label "决定对象"@zh ; rdfs:comment "审批决定针对的对象。"@zh ; rdfs:domain cb:ApprovalDecision .

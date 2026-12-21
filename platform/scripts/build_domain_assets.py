@@ -15,7 +15,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 OUT = ROOT / 'domains'
-VERSION = '1.1.2'
+VERSION = '1.1.3'
+BANK_ONTOLOGY_VERSION = '1.0.2'
 RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 OWL = 'http://www.w3.org/2002/07/owl#'
 FIBO = 'https://spec.edmcouncil.org/fibo/ontology/'
@@ -176,6 +177,8 @@ def bank_assets(standards,bian,terms):
         'read-customer-network','read-account-activity','read-credit-security','read-kyc-timeline'}]
     foundation['capabilityBindings']=deepcopy(originals[0]['capabilityBindings'])
     foundation['ontologyReferences']=deepcopy(originals[0]['ontologyReferences'])
+    # Same bank ontology files as the legacy packages, in the version business users may read (banking/install.py).
+    foundation['ontologyReferences'][0]['version']=BANK_ONTOLOGY_VERSION
     foundation['ontologyReferences'].append({'bundleId':'banking-standard-alignment','version':VERSION,'digest':'0'*64})
     profile={'id':'banking-service-domains','version':VERSION,'name':'银行服务域与业务操作','definition':{'standards':standards,'serviceDomains':[],'operations':[]}}
     domains={'party-reference':('主体资料','PartyReferenceDataDirectory'),'customer-due-diligence':('客户尽职调查',None),
@@ -329,7 +332,7 @@ def standard_bundle(manifest,mapping,terms):
             'graphs':{'schema':'urn:uap:graph:standard-anchor-schema','vocabulary':'urn:uap:graph:standard-vocabulary','provenance':'urn:uap:graph:standard-provenance'},
             'projectionContract':disposition},
         'source':{'businessReview':'technical-alignment-only','rightsStatus':'open-license-source-notices-retained','classification':'STANDARD_REFERENCE_NOT_BANK_POLICY'},
-        'accessPolicy':{'readRoles':['BUILDER','REVIEWER','OPERATOR']},
+        'accessPolicy':{'readRoles':['BUILDER','REVIEWER','OPERATOR','BUSINESS_USER']},
         'queryContracts':{'prefixes':{},'queries':[
             {'id':'ALIGN01','file':'ALIGN01.rq','mode':'schema','graph':'urn:uap:graph:standard-alignment','expected_state':'schema_explanation','min_rows':len(mapping['definition']['mappings']),'required_values':[],'forbidden_values':[]},
             {'id':'ALIGN02','file':'ALIGN02.rq','mode':'schema','graph':'urn:uap:graph:standard-alignment','expected_state':'schema_explanation','min_rows':0,'max_rows':0,'required_values':[],'forbidden_values':[]}]}}}

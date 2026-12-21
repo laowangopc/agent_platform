@@ -10,7 +10,7 @@ import org.springframework.web.util.pattern.*;
 /**
  * Accounts whose effective roles are only BUSINESS_USER may call the business-workbench surface and nothing else.
  * The access policy grants those accounts the internal reads that path needs (package, snapshot, run, analytics,
- * collaboration); this guard
+ * collaboration, change requests); this guard
  * keeps the build, governance and generic run endpoints closed to them, whatever the policy says.
  */
 @Configuration
@@ -32,7 +32,13 @@ public class BusinessUserSurface implements WebMvcConfigurer {
    // Read-only 项目协作 for projects an ADMIN added the account to; project, task, member and answer writes stay closed.
    "GET /api/collaboration/projects","GET /api/collaboration/projects/{project}/tasks","GET /api/collaboration/projects/{project}/decisions",
    "GET /api/collaboration/tasks/{task}","GET /api/collaboration/tasks/{task}/events","GET /api/collaboration/tasks/{task}/runs/{run}",
-   "GET /api/collaboration/tasks/{task}/files/{file}")){
+   "GET /api/collaboration/tasks/{task}/files/{file}",
+   // 变更与工单 / 待对账: the user's own change requests, created only through the business entry (which binds the released
+   // application and its latest snapshot), always reviewed by someone else. Generic creation, review, templates and
+   // evidence registration stay closed.
+   "GET /api/change-templates","GET /api/change-evidence","GET /api/change-requests","GET /api/change-requests/{id}",
+   "GET /api/change-requests/{id}/events","PUT /api/change-requests/{id}","POST /api/change-requests/{id}/submit",
+   "POST /api/change-requests/{id}/execute","POST /api/change-requests/{id}/reconcile","POST /api/business/apps/{id}/change-requests")){
    String[] part=route.split(" ",2);out.add(Map.entry(part[0],parser.parse(part[1])));}
   ALLOWED=List.copyOf(out);
  }

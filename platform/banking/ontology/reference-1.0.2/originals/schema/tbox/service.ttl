@@ -1,0 +1,30 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# TBox 技术候选；无外部imports。
+
+cb:Service a owl:Class ; rdfs:label "业务服务类型"@zh, "Service"@en ; rdfs:comment "业务服务的一般定义，与某行某版本的具体供给分别建模。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:ProductSpecification a owl:Class ; rdfs:label "产品或服务定义"@zh, "ProductSpecification"@en ; rdfs:comment "通用产品或服务规格，不是某行供给、合同或真实账户。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:ProductOffering a owl:Class ; rdfs:label "产品或服务供给"@zh, "ProductOffering"@en ; rdfs:comment "特定机构在特定范围和版本提供的供给；存在不表示客户已获准办理。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:AccountServiceOffering a owl:Class ; rdfs:label "账户服务供给"@zh, "AccountServiceOffering"@en ; rdfs:comment "机构的账户服务供给，不是已开立账户。"@zh ; rdfs:subClassOf cb:ProductOffering .
+
+cb:SubjectCategory a owl:Class ; rdfs:label "适用主体类别"@zh, "SubjectCategory"@en ; rdfs:comment "供给适用对象的类别；类别匹配不等于满足全部条件。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:CustomerSegment a owl:Class ; rdfs:label "客户分群"@zh, "CustomerSegment"@en ; rdfs:comment "业务口径中的客户分群，不直接等于法律主体类型。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:BusinessFamily a owl:Class ; rdfs:label "业务族"@zh, "BusinessFamily"@en ; rdfs:comment "对公、零售、贸易、支付等业务分类；不是部门或真实事件。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:ServiceCatalogue a owl:Class ; rdfs:label "服务目录"@zh, "ServiceCatalogue"@en ; rdfs:comment "公开导航或业务目录对象；目录列示不证明具体客户均可办理。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:Channel a owl:Class ; rdfs:label "服务渠道"@zh, "Channel"@en ; rdfs:comment "接触或交付服务的渠道；存在不表示支持全部供给。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:MaterialRequirement a owl:Class ; rdfs:label "材料要求"@zh, "MaterialRequirement"@en ; rdfs:comment "指定供给、流程、版本和范围的材料要求，不证明已提交或审核通过。"@zh ; rdfs:subClassOf cb:Entity .
+
+cb:PolicyStatement a owl:Class ; rdfs:label "原文要求声明"@zh, "PolicyStatement"@en ; rdfs:comment "公开来源记载的政策或要求文本；不是审批决定或可执行全局规则。"@zh ; rdfs:subClassOf cb:Entity .

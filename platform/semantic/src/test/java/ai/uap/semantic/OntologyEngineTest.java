@@ -47,6 +47,15 @@ class OntologyEngineTest {
   }
   assertEquals(13,covered);assertEquals(18,OntologyEngine.maps(validation.get("queries")).size());assertTrue(OntologyEngine.maps(validation.get("queries")).stream().allMatch(q->Boolean.TRUE.equals(q.get("passed"))));
  }
+ @Test void bankingOntologyAccessVersionOnlyAddsBusinessReaders()throws Exception{
+  // 1.0.2 = 1.0.1 with BUSINESS_USER added to accessPolicy.readRoles; every locked file and projection stays the same.
+  var previous=Path.of("../banking/ontology/reference-1.0.1");var next=Path.of("../banking/ontology/reference-1.0.2");
+  var before=OntologyEngine.map(Json.MAPPER.readValue(Files.readString(previous.resolve("bundle.json")),Map.class).get("definition"));
+  var after=OntologyEngine.map(Json.MAPPER.readValue(Files.readString(next.resolve("bundle.json")),Map.class).get("definition"));
+  assertEquals(List.of("BUILDER","REVIEWER","OPERATOR","BUSINESS_USER"),OntologyEngine.map(after.get("accessPolicy")).get("readRoles"));
+  var expected=new LinkedHashMap<>(before);expected.remove("accessPolicy");var actual=new LinkedHashMap<>(after);actual.remove("accessPolicy");assertEquals(expected,actual);
+  for(var file:OntologyEngine.maps(after.get("files")))assertArrayEquals(Files.readAllBytes(previous.resolve("originals").resolve(file.get("path").toString())),Files.readAllBytes(next.resolve("originals").resolve(file.get("path").toString())),file.get("path").toString());
+ }
  @Test void originalBankingInputsKeepExecutedQueriesButDoNotPassUnconfirmedEmptyTargets()throws Exception{
   var path=Path.of("../banking/ontology/reference-1.0.0/bundle.json");assertTrue(Files.isRegularFile(path));var bundle=Json.MAPPER.readValue(Files.readString(path),Map.class);var compiled=OntologyEngine.compile(Map.of("definition",bundle.get("definition")));var validation=OntologyEngine.map(compiled.get("validation"));assertEquals(false,validation.get("valid"),Json.MAPPER.writeValueAsString(validation));var quality=OntologyEngine.map(validation.get("shacl"));assertEquals(true,quality.get("conforms"));assertEquals(false,quality.get("coverageComplete"));assertTrue(OntologyEngine.maps(quality.get("targetCoverage")).stream().anyMatch(s->s.get("coverageStatus").equals("TARGET_COVERAGE_UNCONFIRMED")));assertEquals(5,quality.get("sparqlConstraintCount"));assertEquals(18,OntologyEngine.maps(validation.get("queries")).size());assertTrue(OntologyEngine.maps(validation.get("queries")).stream().allMatch(q->Boolean.TRUE.equals(q.get("passed"))));
   Dataset ds=OntologyEngine.dataset(compiled.get("datasetTrig").toString());assertEquals(0,ds.getNamedModel("urn:china-banking:graph:release:boc:v0.1").size());

@@ -1,0 +1,24 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:hasAgreement a owl:ObjectProperty ; rdfs:label "关联协议"@zh ; rdfs:comment "关联独立身份的协议。"@zh ; rdfs:range cb:Agreement .
+
+cb:hasAccount a owl:ObjectProperty ; rdfs:label "关联账户"@zh ; rdfs:comment "关联账户，不声明功能性或一客一账。"@zh ; rdfs:range cb:Account .
+
+cb:hasBalance a owl:ObjectProperty ; rdfs:label "具有余额观察"@zh ; rdfs:comment "账户、额度或敞口的时点金额观察，不覆盖历史。"@zh ; rdfs:range cb:BalanceObservation .
+
+cb:amount a owl:DatatypeProperty ; rdfs:label "金额"@zh ; rdfs:comment "明确币种、时点与口径下的金额。"@zh ; rdfs:domain cb:BalanceObservation ; rdfs:range xsd:decimal .
+
+cb:currency a owl:DatatypeProperty ; rdfs:label "币种代码"@zh ; rdfs:comment "非空明确币种代码，不因文字相同合并实体。"@zh ; rdfs:domain cb:BalanceObservation ; rdfs:range xsd:string .
+
+cb:observedAt a owl:DatatypeProperty ; rdfs:label "观察时点"@zh ; rdfs:comment "业务金额观察时间，不是采集或入库时间。"@zh ; rdfs:domain cb:BalanceObservation ; rdfs:range xsd:dateTime .
+
+cb:balanceBasis a owl:ObjectProperty ; rdfs:label "余额口径"@zh ; rdfs:comment "金额口径，额度、已用信、账面余额分别表达。"@zh ; rdfs:domain cb:BalanceObservation ; rdfs:range cb:BalanceBasis .
+
+cb:agreementStatus a owl:DatatypeProperty ; rdfs:label "协议状态"@zh ; rdfs:comment "合同法律业务状态，区别于执行、审批、放款。"@zh ; rdfs:domain cb:Agreement ; rdfs:range xsd:string .

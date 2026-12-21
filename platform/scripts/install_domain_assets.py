@@ -26,7 +26,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = ('banking', 'manufacturing', 'human-resources')
-BANK_ONTOLOGY_VERSION = '1.0.1'
+BANK_ONTOLOGY_VERSION = '1.0.2'
 PACKAGE_ARRAYS = ('objectTypes', 'seedObjects', 'rules', 'skills', 'agents', 'actions', 'workflows', 'pages', 'tests', 'mappings', 'dependencies', 'capabilityBindings')
 PACKAGE_METADATA = ('status', 'digest', 'validation', 'created_at', 'published_at')
 
@@ -240,7 +240,8 @@ class Installer:
             for reference in out.get(key, []):
                 # The legacy China-bank knowledge space remains an independently
                 # reviewed dependency; never change it to the new alignment. 1.0.1 is 1.0.0 byte for byte plus a TEST_ONLY
-                # synthetic instance graph that makes its shapes executable (banking/ontology/README.md).
+                # synthetic instance graph that makes its shapes executable; 1.0.2 is 1.0.1 byte for byte with BUSINESS_USER
+                # added to its read roles (banking/ontology/README.md). banking/install.py --stage ontology releases both.
                 if reference[id_key] == 'china-banking-ontology' and reference['version'] != BANK_ONTOLOGY_VERSION:
                     raise InstallationError('Historical bank ontology must remain pinned to its actual ' + BANK_ONTOLOGY_VERSION + ' bundle')
                 row = self.client.call('GET', '/api/' + family + '/' + segment(reference[id_key]) + '/versions/' + segment(reference['version']))
