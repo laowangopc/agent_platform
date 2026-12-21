@@ -1,0 +1,176 @@
+{
+ "revisionId": "20261221-worker-multi-host-v1",
+ "recordedAt": "2026-12-21T13:19:20.465734+00:00",
+ "baseCommit": "1d8acdcf97b1726b0d5b19378dfae468c4ce3ad7",
+ "baseNote": "合并提交：PR #42（claude/worker-async-pools，83f2b0ce，其下为 #41）合并 PR #38（claude/recommendation-diversity-keys，推荐包 1.1.6）；三者都尚未合并",
+ "scope": "Worker 跨主机多实例（用户 2026-12-21 的选择：客户提供共享文件系统；副主机只跑 Worker；按方案做）",
+ "changes_summary": [
+  "银行推荐工具门禁 tool_gates 改用 state_db Store：PostgreSQL 模式下在 uap_worker 库 gates 表，阶段认领用咨询锁跨进程、跨主机串行；表结构、加密、状态机、错误码不变；已有 tool-gates.sqlite3 一次性导入（state_import 登记，delivery-drill 的 Worker 状态库数改为 7）。推翻此前“留在 SQLite”的决定",
+  "推荐包 1.1.7：用 build_rule_bindings_version.py 从 1.1.6 生成，只改版本号和 tool_gates.py 的执行器摘要；测试、README、交付手册示例同步",
+  "Core WorkerEndpoints：uap.worker-urls（UAP_WORKER_URLS，逗号分隔）为空时退回 uap.worker-url；轮询分发；只有连接未建立（ConnectException、连接超时）才换下一台，请求送出后出错照原样上报不重试；接入 RemoteServices 的全部 Worker 调用和工作台代理",
+  "compose.multi-host.yaml（--multi-host）：worker-data 用 NFS v4.1（local 驱动，新卷名 <环境>-worker-data-nfs，原卷不动），PostgreSQL/Temporal/MinIO/Core/语义服务只发布在 UAP_CLUSTER_BIND_IP，加入管理员预建的 UAP_CLUSTER_NETWORK；OPA 不发布；Core 增加 UAP_WORKER_URLS",
+  "compose.worker-host.yaml（--worker-host）：worker、temporal-worker 与本地只读 OPA，环境变量与主机 Worker 逐项相同，只换主机服务地址和 S3 地址；8092 只发布在副主机内网地址",
+  "deploy_tool/uapctl：RFC 1918 私有地址、NFS 服务器与路径、远端 Worker 地址、远端进程数检查；共用密钥/共享目录/主机地址的指纹（主机 check 输出，副主机必填且一致）；连接预算计入 UAP_REMOTE_WORKER_PROCESSES；多主机备份前检查 Worker 库上有无其他会话；恢复总是落到单机新项目；副主机只允许 check 与 offline-import；仅支持 Live 和标准 Worker 镜像",
+  "文档：交付手册新增 §8.3.2，§8.3 工具门禁一段、§11 第 4 条更新；deploy README、.env.example、CURRENT 同步。重构方案第 2 期一行与 PR #39 修改同一行，留待 #39 合并后再改"
+ ],
+ "verification": {
+  "worker": "新增 tests/test_tool_gates_shared.py 3 项：8 个线程同时执行同一运行同一阶段只执行一次（其余 TOOL_GATE_UNCONFIRMED，之后取回执不再执行）；失败的阶段不盲目重做；PostgreSQL 上旧 tool-gates.sqlite3 一次性导入（回执被采用、下一阶段可执行、导入记录 1 行、重开不再导入、原文件保留）。Worker 全量 tests：PostgreSQL 16 + pgvector 上 1602 通过、15 跳过；SQLite 上 1595 通过、22 跳过。integration_mvp/tests：PostgreSQL 上 250 通过、3 跳过；SQLite 上 242 通过、11 跳过",
+  "twoProcessSimulation": "两个独立 OS 进程（spawn）共用一个临时目录代替 NFS、共用本机 PostgreSQL 16：A 建运行并持有租约，B 能看到运行（RUNNING）、读到 A 保存的资产和写的文件、为 A 记录取消请求，A 取到取消请求；两个进程同时执行同一工具门禁阶段，只执行一次（另一方 TOOL_GATE_UNCONFIRMED）。脚本在会话临时目录，未提交",
+  "core": "新增 WorkerEndpointsTest 6 项（轮询、跳过拒绝连接的地址、请求已送出后 Worker 报错或断开都不在另一台重做、全部不可达返回 SERVICE_UNAVAILABLE、只配 worker-url 行为不变、地址列表严格解析）和 WorkbenchFailoverTest 1 项（工作台代理跳过不可达的 Worker）。清空旧报告后 Maven reactor 470 项全部通过，0 跳过（PostgresMigrationIT 不在 surefire 默认匹配中，本次未单独运行）",
+  "scripts": "新增 scripts/tests/test_multi_host.py：副主机 Compose 与主机 Worker 逐项一致、两处 NFS 卷一致、主机只在内网地址发布副主机用到的端口、文件随离线包发布、各项拒绝用例、指纹、副主机拒绝 backup/restore/upgrade 等、备份前会话检查。scripts/tests 共 398 项通过",
+  "checks": "line_endings、lint_changed（All checks passed）、current_versions --check、gitleaks（no leaks found）均通过（对比基准为 PR #42 分支）"
+ },
+ "notCovered": [
+  "没有真实的两台主机和 NFS 服务器，没有启动 Compose（沙箱 Docker 守护进程不可用于本项）；NFS 挂载选项、端口发布、跨主机网络只做了静态核对",
+  "主机之间不加密：PostgreSQL、MinIO 没有 TLS，Temporal 没有 mTLS，只依赖内网和防火墙",
+  "Mock 数据模式、--pdf、--governed-query 不支持跨主机",
+  "主机恢复冻结期间副主机的冻结只靠操作顺序（先停副主机），工具不能强制",
+  "没有重跑容量测试"
+ ],
+ "changes": [
+  {
+   "path": "docs/CURRENT.md",
+   "bytes": 17410,
+   "sha256": "94487712c4bbc63bb6c9ded7b6940468ad047f5512b30a269f9fc86b38da2e0a",
+   "operation": "modified"
+  },
+  {
+   "path": "docs/私有化交付手册-20261113.md",
+   "bytes": 101235,
+   "sha256": "e3a053a9ccbee867eec70181122434008213e7269a5a11372be4490b8a941201",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/core/src/main/java/io/uap/core/RemoteServices.java",
+   "bytes": 6709,
+   "sha256": "cddcbb2252db8cfb724f56335477e87c9d94803f84d8535f7db551cc7af9d3b8",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/core/src/main/java/io/uap/core/WorkbenchService.java",
+   "bytes": 7302,
+   "sha256": "9f209c5727b948870de5b827fb764ac8e8407a23d80ace05dd52dce7a3617d10",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/core/src/main/java/io/uap/core/WorkerEndpoints.java",
+   "bytes": 4567,
+   "sha256": "db470bf026a620fe6485f6478407b7575c585255ee448badac7a5ac2cde5cad4",
+   "operation": "added"
+  },
+  {
+   "path": "platform/core/src/main/resources/application.yml",
+   "bytes": 4011,
+   "sha256": "6c6cf137e1bfe5c7fcca2609fd37aefa7efee7f2ebf2a62ac9b56974abb9e034",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/core/src/test/java/io/uap/core/WorkbenchBridgeTest.java",
+   "bytes": 10255,
+   "sha256": "45f3010f6da444e195617613821b07d58384ee3ea18a1883892c91fd36a1d6a2",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/core/src/test/java/io/uap/core/WorkbenchFailoverTest.java",
+   "bytes": 2484,
+   "sha256": "353c189f5a0278b551ff1b474f3f812bfdd73fae7bca0bd2ca0a9349ac3d8c9b",
+   "operation": "added"
+  },
+  {
+   "path": "platform/core/src/test/java/io/uap/core/WorkerEndpointsTest.java",
+   "bytes": 6690,
+   "sha256": "a8b997169d69e7d2524024dcf772a3c60ffce6060329bcf9c00174e9b684184c",
+   "operation": "added"
+  },
+  {
+   "path": "platform/deploy/.env.example",
+   "bytes": 7279,
+   "sha256": "8404b7f98ca019ef211f89e4cabd5f487c1523512eacbdddedcbe2d8b2d93a50",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/deploy/README.md",
+   "bytes": 48548,
+   "sha256": "a7fe0459ee7592829da21ed76638b148291bb3a2854608d4896a77922528fb0f",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/deploy/compose.multi-host.yaml",
+   "bytes": 1823,
+   "sha256": "cc4db0ad29986662f34cce5603525aa9a7555a42813927336cb50f737f86f359",
+   "operation": "added"
+  },
+  {
+   "path": "platform/deploy/compose.worker-host.yaml",
+   "bytes": 11637,
+   "sha256": "cae71cf6659466fe70443c0bc7c44597a210f8cd1c4263c86b52b1fa5837fd4a",
+   "operation": "added"
+  },
+  {
+   "path": "platform/scripts/delivery-drill.py",
+   "bytes": 39350,
+   "sha256": "75673b443f63b6cab4d6c7f0bb5a61408e4b3e38c7c9196a53b34ad0a424f363",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/scripts/deploy_tool.py",
+   "bytes": 78594,
+   "sha256": "605611e5bd0f91d0900f04e9beedf6e9f0a4bd412322e8463c94259b17c9dd4b",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/scripts/tests/test_multi_host.py",
+   "bytes": 13693,
+   "sha256": "3b04b10727ab78285fcf29a287e2784ca3905d1415baae37cd2c72a1382a3e0e",
+   "operation": "added"
+  },
+  {
+   "path": "platform/uapctl",
+   "bytes": 5932,
+   "sha256": "d30570f78d349099ec1d1a442bd03a90c8eeb6ef8ca526e42ac89e764a2330ef",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/worker/tests/test_product_recommendation.py",
+   "bytes": 12293,
+   "sha256": "0407e8ef91f3c57bc878cd92a83b58f10d9179ad52946be4400ad41d2d3a0e8b",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/worker/tests/test_recommendation_bindings_equivalence.py",
+   "bytes": 12816,
+   "sha256": "542e76fa791b2e7549a9abd24877abc0ab26689623d675485e2f7826bb5cc19a",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/worker/tests/test_tool_gates_shared.py",
+   "bytes": 4379,
+   "sha256": "337209c4769bcee3e8301aa9a8f51edf0c4e2a3f4376e438a1f5a0afc54bba61",
+   "operation": "added"
+  },
+  {
+   "path": "platform/worker/uap_worker/state_import.py",
+   "bytes": 5198,
+   "sha256": "2857f33c7f29f426a9d06c865e888b03b8d50a3d176af87ea503bb756473e11e",
+   "operation": "modified"
+  },
+  {
+   "path": "platform/worker/uap_worker/tool_gates.py",
+   "bytes": 4069,
+   "sha256": "4d0a2d987015c992d1f0e19e5fb35ce427c4c6beab952467a602a8a4406215cd",
+   "operation": "modified"
+  },
+  {
+   "path": "resources/product-recommendation-20261112/README.md",
+   "bytes": 13297,
+   "sha256": "f8f2b2a4f5c7c8b18f40194d343f94e2f340bdb9809050be18aa63a5c415099d",
+   "operation": "modified"
+  },
+  {
+   "path": "resources/product-recommendation-20261112/patch-1.1.7/package.json",
+   "bytes": 34212,
+   "sha256": "70267bce5c78ced4a7650e44443b20f3472c1d8ab3d559cc96681d113446e488",
+   "operation": "added"
+  }
+ ]
+}
