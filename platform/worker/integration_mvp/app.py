@@ -564,6 +564,8 @@ def create_app(root: Path, admin_token: str = '', *, integrated=False, allowed_h
         return download(item,store.get_run(item['runId']))
 
     install_open_routes(app, gateway, caller, admin, download)
+    from .channel_routes import install_channel_routes
+    install_channel_routes(app, store, gateway, download)
     install_protocol_routes(app, gateway, caller, cancel_run)
     install_retention_routes(app, store, admin)
     if integrated:

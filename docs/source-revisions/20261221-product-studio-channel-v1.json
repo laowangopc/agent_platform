@@ -1,0 +1,128 @@
+{
+  "revisionId": "20261221-product-studio-channel-v1",
+  "recordedAt": "2026-12-21T10:25:25.126092+00:00",
+  "baseCommit": "40daabd48a64bd4a8301bb7494c544014faeb262",
+  "scope": "产研平台迁到 /api/v1：新增产研适配器 product-studio，执行仍交给已验收的 Worker 产研引擎，不改成领域包业务应用（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "Worker integration_mvp/channel_routes.py（新）：/api/channel/v1 的智能体目录、会话、轮次（clientTurnId 幂等、expectedRevision 从 1 开始）、按 clientTurnId 找回运行、运行结果、事件元数据和文件下载；只认桥接注入的渠道身份，按同名调用方登记授权，只开放带 product-studio-v1 输出契约的智能体；提交复用 OpenGateway.submit，输出契约、170000 字符上限、8 轮历史、工件封存不变",
+    "Worker store.channel_conversation：只读取本调用方已有的会话，不新建",
+    "Worker uap_worker/workbench.py：桥接增加 channel 模式（服务 Token、X-UAP-Tenant、X-UAP-Channel，路径白名单，只打开已存在的租户，剥掉 Authorization）；channel 响应原样透传",
+    "修复：桥接原先会把所有 JSON 响应重新序列化，旧接口下载 requirements.json 时字节与 X-Content-SHA256 不一致；带 Content-Disposition: attachment 的下载现在按原字节返回",
+    "Core ProductStudioAgentAdapter（新）：只对没有终端用户的已登记应用渠道开放；目录 key 为 product:<智能体编号>；会话、轮次、找回运行、运行摘要（decision.answer、decision.reportFiles[].downloadPath）、执行过程、文件下载都经桥接交给 Worker",
+    "Core AgentAdapter 增加默认方法 maxPrompt、ownsRuns、runSummary、process、download；AgentInvocationService 对自带运行记录的适配器改由适配器提供运行摘要、执行过程和文件；问题长度上限按适配器（产研 170000，其余仍 16000）；新增 GET /api/v1/runs/{runId}/files/{file}",
+    "platform/scripts/product_channel_compare.py（新）：同一问题经新旧接口各提交一次，按摘要核对下载内容，比较状态和工件，令牌只从文件读取、不输出",
+    "文档：迁移文档第 4 节（实现方式、渠道登记、字段对照、对照步骤），交付手册 §8.10，CURRENT 第 4 节，重构方案第 1 期"
+  ],
+  "verification": [
+    "Worker integration_mvp/tests/test_channel_routes.py 8 项：4 种模式下新旧入口的回答、工件名称和类型一致，下载摘要一致（真实产研引擎，TEST_ONLY 模型回复）；clientTurnId 重放不再调用模型；revision 冲突和编号冲突返回 409；跨调用方 404，未登记或停用 403；无服务身份 401；直连子应用 404；旧接口 JSON 工件下载摘要一致（修复前失败）",
+    "Worker 全量：tests 1582 passed，16 skipped；integration_mvp/tests 250 passed，11 skipped",
+    "Core ProductStudioAgentAdapterTest 4 项（本地 HttpServer 代替 Worker）；AgentInvocationKernelTest、WorkbenchBridgeTest 不改、通过",
+    "scripts/tests/test_product_channel_compare.py 3 项",
+    "仓库根目录旧运行栈测试：改动前后结果相同（本机缺 python-pptx，1 项失败与改动无关；CI 会安装）"
+  ],
+  "notCovered": [
+    "没有用真实产研服务和真实模型做新旧对照",
+    "Keycloak 服务账号没有实地登记",
+    "产研侧代码适配（轮询替代 SSE、新下载地址）由产研负责，未改",
+    "旧入口 /api/open/v1 保持不变，停用条件见迁移文档第 5 节",
+    "会话读取时每条消息向 Worker 查询一次运行，长会话的读取次数随消息数增加"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 16261,
+      "sha256": "a383e94a923de0c38f653753aef79d83fe634e15bc709818ee0881f0e2166c2d",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/智能体统一调用接口与渠道迁移-20261113.md",
+      "bytes": 11331,
+      "sha256": "4a90bc8d7ed0aa2a90991429160cf9c98f4045c75375cceb05369956ae5640de",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 94015,
+      "sha256": "6466ef0e77932f1268df2d880b0d824e17a741c4a90c707ec4956e07873a86aa",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 24589,
+      "sha256": "d835f747062db24aa23a13642f69d2f189d7334a75b82ae78125d0d648c59e64",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentAdapter.java",
+      "bytes": 4500,
+      "sha256": "ff1aae06eef910dc934e1d0a35dc3f5c617b12465ff52505607df46cffd9192b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationController.java",
+      "bytes": 6764,
+      "sha256": "ea2ade7194cdb76b81423770b5b311cc21b1a71d81cea64bd31d5b32e5b0a3fe",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/AgentInvocationService.java",
+      "bytes": 26462,
+      "sha256": "71f7f382d7e31e1345c9f49bd11f97c881bfb0afe0c5111c5a7f134150308851",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/app.py",
+      "bytes": 31773,
+      "sha256": "c08993b18287b7c04afd564bbfd198d51157764b5a4e28e53d2798faf7a3237a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/integration_mvp/store.py",
+      "bytes": 81756,
+      "sha256": "ac7cafdcc0eabe6ee264e1fb01d317e007c22efb7ebc85dc3a9d322092439eeb",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/workbench.py",
+      "bytes": 19231,
+      "sha256": "62ac4d81906708f07b0f84268f9818a75f169eb9be6e4a5b2186347bd5379cc9",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ProductStudioAgentAdapter.java",
+      "bytes": 16104,
+      "sha256": "d7b792dd84b4ba5f3c669ccf71e92ae46fb888a3f90c30ded8635e8a7c3a1399",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/ProductStudioAgentAdapterTest.java",
+      "bytes": 14742,
+      "sha256": "512a86afd7f22d07f939a46b3e60bc516575dd4c9e7b7b723491f39ba0202364",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/product_channel_compare.py",
+      "bytes": 9267,
+      "sha256": "47aef64b04242076e04cb08f354b6f68fa7efe4ed5b814ef97053e9460e060b5",
+      "operation": "added"
+    },
+    {
+      "path": "platform/scripts/tests/test_product_channel_compare.py",
+      "bytes": 6473,
+      "sha256": "23b41b936eeb24426bdfa58ae094a0346d0357d2625d791b18298e9cfc519c98",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/integration_mvp/channel_routes.py",
+      "bytes": 9150,
+      "sha256": "758b95179dda9727ed642a3e1e4bf4da660bbc7d7530e3546bf95f81fa38597a",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/integration_mvp/tests/test_channel_routes.py",
+      "bytes": 14250,
+      "sha256": "aa4be89ea05b33a2f76652b1029002954b0829ba3b9bb44bfd82efa407d49765",
+      "operation": "added"
+    }
+  ]
+}
