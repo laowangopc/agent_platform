@@ -34,7 +34,7 @@ public class ExecutionAuthorizationService {
   safety.getObject().requireWrites(who);
   if(changes.getObject().requiredForCapability(who,pkg,capability)&&!str(request,"kind").equals("action"))throw new ApiException(403,"CHANGE_ACTION_REQUIRED","Controlled mutation requires its separately approved action command");
   var config=spec;
-  for(var binding:list(pkg.get("capabilityBindings")))if(str(binding,"id").equals(capability))config=p.capabilities.getObject().resolveBinding(who,binding,false);
+  for(var binding:list(pkg.get("capabilityBindings")))if(str(binding,"id").equals(capability))config=p.capabilities.getObject().resolveRunBinding(who,binding,false);
   SourceProvenance.requireWrite(config,p.snapshot(who,sid),System.getenv().getOrDefault("UAP_DATA_MODE","unknown"));
   // Evaluate each action mapped to this tool so an Agent/Workflow cannot bypass a template-bound command.
   for(var action:list(pkg.get("actions")))if(str(action,"toolId").equals(capability)){

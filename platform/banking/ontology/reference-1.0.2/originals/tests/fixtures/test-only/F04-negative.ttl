@@ -1,0 +1,5 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# Agent完成仅记录执行状态；不声明决策、合同生效或放款。
+tst:executionOnly a cb:AgentExecution ; cb:executionStatus "completed" .

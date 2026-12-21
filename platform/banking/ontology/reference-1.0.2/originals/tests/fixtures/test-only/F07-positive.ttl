@@ -1,0 +1,6 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+tst:account1 a cb:Account ; cb:hasOwner tst:person1, tst:person2 .
+tst:person1 a cb:Person .
+tst:person2 a cb:Person .

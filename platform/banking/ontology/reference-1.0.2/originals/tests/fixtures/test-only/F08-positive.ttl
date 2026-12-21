@@ -1,0 +1,6 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix ev: <urn:china-banking:evidence:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 有明确否决声明才可回答否决；成功形状校验不推批准。
+tst:decision a cb:ApprovalDecision ; cb:decisionOutcome "rejected" .

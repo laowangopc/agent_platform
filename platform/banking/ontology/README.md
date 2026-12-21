@@ -36,6 +36,34 @@ python3 banking/ontology/build_bundle.py --derive-from banking/ontology/referenc
 - 领域资产升到 1.1.1。
 - 原 1.0.0 和 1.1.0 全部保留。
 
+## 1.0.2：业务用户可读（2026-12-18）
+
+1.0.1 的读取角色是 BUILDER、REVIEWER、OPERATOR。Core 在创建运行时检查应用引用的每个本体，所以只有业务用户（BUSINESS_USER）的账号在银行应用上发起任务、执行已批准的变更，都会被拒（`ONTOLOGY_SCOPE_DENIED`）。
+
+`reference-1.0.2/` 按以下方式生成：
+
+```
+python3 banking/ontology/build_bundle.py --derive-from banking/ontology/reference-1.0.1 \
+  --read-roles BUILDER,REVIEWER,OPERATOR,BUSINESS_USER --version 1.0.2 --output banking/ontology/reference-1.0.2
+```
+
+1.0.2 与 1.0.1 的区别：
+
+- **只改了 `accessPolicy.readRoles`**：增加 BUSINESS_USER。
+- **其余全部不变**：64 个文件逐字节保留，投影、验证计划、查询契约、`source` 的审阅状态都不变；`reference-1.0.1/` 本身不改。
+- `source-manifest.json` 的 `derivedFrom.changedAccessPolicy` 记录改前和改后的读取角色。
+- `OntologyEngineTest` 断言 1.0.2 除读取角色外与 1.0.1 相同，原文件逐字节一致。
+
+读取角色只决定谁能读取知识空间，不批准任何来源，也不改变本体的审阅状态。业务用户读取本体仍要求 OPA 给 BUSINESS_USER 开放 `ontology.read`（`deploy/opa/policy.rego`）。
+
+引用的变化：
+
+- `banking/install.py --stage ontology` 依次发布 1.0.1 和 1.0.2，已发布的版本直接复用。
+- 领域资产升到 1.1.3：
+  - 银行公共基础包引用本体 1.0.2；
+  - `banking-standard-alignment` 1.1.3 的读取角色同样增加 BUSINESS_USER。
+- 旧版应用包（`banking/packages/`）仍引用 1.0.1；1.0.1 和领域资产 1.1.2 全部保留。
+
 ## 原九项 DL 兼容问题的锁定处理
 
 原件不变。完整 RDF Dataset 保留原 881 条 schema 三元组；本次业务 DL 投影为 733 条，OWLAPI OWL 2 DL 检查与 HermiT 一致性实际通过。以下处置只说明推理视图，不批准证据权利或业务审阅状态。原始九项失败及最终发布验证记录均保留在源码外内部验收证据中。

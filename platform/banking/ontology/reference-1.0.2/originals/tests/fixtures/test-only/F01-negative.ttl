@@ -1,0 +1,5 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix tst: <urn:china-banking:test:> .
+
+# 同一主体被错误声明为两个明确互斥的顶层主体类型；不应以复制或合并IRI掩盖类型冲突。
+tst:mistypedParty a cb:Person, cb:Organization .

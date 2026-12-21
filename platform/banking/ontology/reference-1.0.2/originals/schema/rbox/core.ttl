@@ -1,0 +1,30 @@
+@prefix cb: <urn:china-banking:core:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# RBox 技术候选；无functional/hasKey/等价/propertyChain。
+
+cb:hasParticipation a owl:ObjectProperty ; rdfs:label "具有参与关系"@zh ; rdfs:comment "上下文对象关联参与关系；不要求一对一。"@zh ; rdfs:domain cb:Entity ; rdfs:range cb:Participation .
+
+cb:participant a owl:ObjectProperty ; rdfs:label "参与主体"@zh ; rdfs:comment "参与关系的自然人或组织主体。"@zh ; rdfs:domain cb:Participation ; rdfs:range cb:Party .
+
+cb:participationContext a owl:ObjectProperty ; rdfs:label "参与上下文"@zh ; rdfs:comment "协议、账户、供给、事件等角色适用上下文。"@zh ; rdfs:domain cb:Participation ; rdfs:range cb:Entity .
+
+cb:roleType a owl:ObjectProperty ; rdfs:label "角色类型"@zh ; rdfs:comment "参与上下文所承担的角色；主体可多角色。"@zh ; rdfs:domain cb:Participation ; rdfs:range cb:RoleType .
+
+cb:executionStatus a owl:DatatypeProperty ; rdfs:label "执行状态"@zh ; rdfs:comment "技术执行状态，不推出审批或合同状态。"@zh ; rdfs:domain cb:Execution ; rdfs:range xsd:string .
+
+cb:decisionOutcome a owl:DatatypeProperty ; rdfs:label "审批结论"@zh ; rdfs:comment "有证据审批决定的结论；缺失为未知。"@zh ; rdfs:domain cb:ApprovalDecision ; rdfs:range xsd:string .
+
+cb:approvalAuthority a owl:ObjectProperty ; rdfs:label "审批权限"@zh ; rdfs:comment "特定政策和时间下的审批权限；不由组织隶属推出。"@zh .
+
+cb:appliesPolicy a owl:ObjectProperty ; rdfs:label "适用政策"@zh ; rdfs:comment "指定范围的政策适用关系。"@zh ; rdfs:range cb:Policy .
+
+cb:hasRule a owl:ObjectProperty ; rdfs:label "具有业务规则"@zh ; rdfs:comment "政策内的业务规则，不是OWL关系公理。"@zh ; rdfs:domain cb:Policy ; rdfs:range cb:Rule .
+
+cb:hasCondition a owl:ObjectProperty ; rdfs:label "具有条件"@zh ; rdfs:comment "指定业务要求或规则的条件。"@zh ; rdfs:range cb:Condition .
+
+cb:hasException a owl:ObjectProperty ; rdfs:label "具有例外"@zh ; rdfs:comment "政策中的有依据例外。"@zh ; rdfs:range cb:Exception .

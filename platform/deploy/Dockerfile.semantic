@@ -18,7 +18,9 @@ COPY --from=build /build/target/semantic-service-1.0.0.jar /app/semantic.jar
 # The explanation libraries are kept outside the shaded jar (replaceable LGPL components) and loaded through its
 # manifest Class-Path lib/...; without them every reasoning or explanation request fails with NoClassDefFoundError.
 COPY --from=build /build/target/lib /app/lib
+# Passes the container's memory limit to the JVM as -XX:MaxRAM where the JDK does not detect it (see the script).
+COPY deploy/jvm-entrypoint.sh /usr/local/bin/uap-jvm-entrypoint.sh
 USER 10001:10001
 ENV UAP_SEMANTIC_HOST=0.0.0.0 UAP_SEMANTIC_DATA=/var/lib/uap/semantic
 EXPOSE 8091
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=20", "-Dfile.encoding=UTF-8", "-jar", "/app/semantic.jar"]
+ENTRYPOINT ["sh", "/usr/local/bin/uap-jvm-entrypoint.sh", "-XX:MaxRAMPercentage=20", "-Dfile.encoding=UTF-8", "-jar", "/app/semantic.jar"]

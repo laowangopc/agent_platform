@@ -1,0 +1,5 @@
+SELECT DISTINCT ?subject ?predicate ?object WHERE {
+  GRAPH <urn:china-banking:graph:release:boc:v0.1> {
+    ?subject ?predicate ?object .
+  }
+}
