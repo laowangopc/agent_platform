@@ -8,7 +8,7 @@ from uap_worker.recommendation_runtime import Bank12ConditionEngine,assets,graph
 from uap_worker.bank_recommendation import T,U
 
 ROOT=Path(__file__).resolve().parents[3]/'resources/product-recommendation-20261112'
-PACKAGE=json.loads((ROOT/'patch-1.1.5/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
+PACKAGE=json.loads((ROOT/'patch-1.1.6/package.json').read_text('utf-8'))  # current release: executor and condition bindings pinned
 
 @pytest.fixture
 def context(tmp_path,monkeypatch):

@@ -2,6 +2,8 @@ package io.uap.core;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 /**
  * Extension point (ADR 0004): how one kind of agent is listed, opened and executed.
@@ -61,5 +63,33 @@ public interface AgentAdapter {
 
     /** Adapter-specific additions to the process view (for example rule outcome counts). */
     default void decorateProcess(Map<String, Object> run, Map<String, Object> out) {
+    }
+
+    /** Longest accepted prompt, in characters. */
+    default int maxPrompt() {
+        return AgentInvocationService.MAX_PROMPT;
+    }
+
+    /**
+     * True when the runs of this adapter live in its own engine instead of Core's run table. Such an adapter answers
+     * {@link #runSummary}, {@link #process} and {@link #download} itself; the session/turn protocol is unchanged.
+     */
+    default boolean ownsRuns() {
+        return false;
+    }
+
+    /** Client-visible summary of a run this adapter owns (id, status, summary, modelUsed, errorCode, decision). */
+    default Map<String, Object> runSummary(AgentCaller caller, Map<String, Object> session, String runId) {
+        throw ApiException.missing();
+    }
+
+    /** Process view of a run this adapter owns. */
+    default Map<String, Object> process(AgentCaller caller, Map<String, Object> session, String runId, long after) {
+        throw ApiException.missing();
+    }
+
+    /** One file of a run this adapter owns; other adapters have no run files on this API. */
+    default ResponseEntity<StreamingResponseBody> download(AgentCaller caller, Map<String, Object> session, String runId, String file) {
+        throw ApiException.missing();
     }
 }
