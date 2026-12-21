@@ -160,7 +160,8 @@
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
-        "OTEL_SERVICE_NAME": "uap-worker"
+        "OTEL_SERVICE_NAME": "uap-worker",
+        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -194,8 +195,7 @@
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
         "UAP_DSH_GATEWAY_SECRET",
-        "UAP_WORKER_DB_PASSWORD",
-        "UAP_STRATEGY_SIGNING_KEY"
+        "UAP_WORKER_DB_PASSWORD"
       ]
     },
     "temporal-worker": {
@@ -266,7 +266,8 @@
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
-        "OTEL_SERVICE_NAME": "uap-temporal-worker"
+        "OTEL_SERVICE_NAME": "uap-temporal-worker",
+        "UAP_STRATEGY_VERIFY_KEY": "${UAP_STRATEGY_VERIFY_KEY:?required}"
       },
       "volumes": [
         "worker-data:/var/lib/uap/worker",
@@ -303,8 +304,7 @@
         "UAP_EMBEDDING_API_KEY",
         "UAP_S3_SECRET_KEY",
         "UAP_DSH_GATEWAY_SECRET",
-        "UAP_WORKER_DB_PASSWORD",
-        "UAP_STRATEGY_SIGNING_KEY"
+        "UAP_WORKER_DB_PASSWORD"
       ]
     },
     "dsh-host": {

@@ -9,8 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
+import java.security.KeyFactory;
+import java.security.Signature;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 import org.junit.jupiter.api.*;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +29,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
     "uap.outbox-enabled=false"
 })
 class StrategyRegistryTest {
-    // TEST_ONLY signing key, derived at run time so no key literal is stored in the repository.
+    // TEST_ONLY Ed25519 seed, derived at run time so no key literal is stored in the repository.
     static final String KEY = Base64.getEncoder().encodeToString("TEST_ONLY-strategy-signing-key-0".getBytes(StandardCharsets.US_ASCII));
     @DynamicPropertySource static void signingKey(DynamicPropertyRegistry registry) { registry.add("uap.strategy-signing-key", () -> KEY); }
     static final String TENANT = "strategy-tenant", STRATEGY = "wealth-loan-ranking", PACKAGE = "strategy-sample";
@@ -69,10 +71,23 @@ class StrategyRegistryTest {
         return strategies.transition(reviewer, STRATEGY, version, "review", Map.of("expectedRevision", rev(submitted), "decision", "approve"));
     }
 
-    static String hmac(String claim) throws Exception {
-        var mac = Mac.getInstance("HmacSHA256");
-        mac.init(new SecretKeySpec(Base64.getDecoder().decode(KEY), "HmacSHA256"));
-        return HexFormat.of().formatHex(mac.doFinal(claim.getBytes(StandardCharsets.UTF_8)));
+    /** Ed25519 is deterministic: re-sign with a private key built straight from the seed (PKCS#8), independently of the service's key derivation. */
+    static String ed25519(String claim) throws Exception {
+        byte[] pkcs8 = HexFormat.of().parseHex("302e020100300506032b657004220420" + HexFormat.of().formatHex(Base64.getDecoder().decode(KEY)));
+        var signer = Signature.getInstance("Ed25519");
+        signer.initSign(KeyFactory.getInstance("Ed25519").generatePrivate(new PKCS8EncodedKeySpec(pkcs8)));
+        signer.update(claim.getBytes(StandardCharsets.UTF_8));
+        return Base64.getEncoder().encodeToString(signer.sign());
+    }
+
+    /** Verify with nothing but the published PEM, as a bank would offline. */
+    boolean verifiesWithPublishedKey(String claim, String signature) throws Exception {
+        String pem = str(strategies.signingKey(reviewer), "publicKeyPem");
+        byte[] spki = Base64.getDecoder().decode(pem.replace("-----BEGIN PUBLIC KEY-----", "").replace("-----END PUBLIC KEY-----", "").strip());
+        var verifier = Signature.getInstance("Ed25519");
+        verifier.initVerify(KeyFactory.getInstance("Ed25519").generatePublic(new X509EncodedKeySpec(spki)));
+        verifier.update(claim.getBytes(StandardCharsets.UTF_8));
+        return verifier.verify(Base64.getDecoder().decode(signature));
     }
 
     @Test void approvalNeedsADifferentReviewerEvenForAnAdministrator() {
@@ -96,14 +111,50 @@ class StrategyRegistryTest {
         assertEquals(true, approved.get("signed"));
         var row = p.one("SELECT * FROM strategy_versions WHERE tenant_id=? AND strategy_id=? AND strategy_version=?", TENANT, STRATEGY, "2.0.0");
         String claim = p.text(row, "claim");
-        assertEquals(hmac(claim), p.text(row, "signature"));
+        assertEquals(ed25519(claim), p.text(row, "signature"));
+        assertTrue(verifiesWithPublishedKey(claim, p.text(row, "signature")));
+        assertEquals("Ed25519", approved.get("signatureAlgorithm"));
+        assertEquals(true, approved.get("offlineVerifiable"));
         var c = json.read(claim);
-        assertEquals("uap.strategy-grant/1", c.get("protocol"));
+        assertEquals("uap.strategy-grant/2", c.get("protocol"));
+        assertEquals("Ed25519", c.get("alg"));
+        assertEquals(strategies.signingKey(reviewer).get("keyId"), c.get("keyId"));
         assertEquals(TENANT, c.get("tenantId"));
         assertEquals(registered.get("configDigest"), c.get("configDigest"));
         assertEquals(builder.subject(), c.get("submittedBy"));
         assertEquals(reviewer.subject(), c.get("approvedBy"));
-        assertNotEquals(hmac(claim.replace("2.0.0", "2.0.9")), p.text(row, "signature"));
+        assertFalse(verifiesWithPublishedKey(claim.replace("2.0.0", "2.0.9"), p.text(row, "signature")));
+        var exported = strategies.signedGrant(reviewer, STRATEGY, "2.0.0");
+        assertEquals(claim, exported.get("claim"));
+        assertEquals(p.text(row, "signature"), exported.get("signature"));
+        assertEquals(c.get("keyId"), exported.get("keyId"));
+        assertEquals(true, exported.get("offlineVerifiable"));
+        register("2.0.1", Map.of());
+        assertEquals("STRATEGY_NOT_APPROVED", assertThrows(ApiException.class, () -> strategies.signedGrant(reviewer, STRATEGY, "2.0.1")).code);
+    }
+
+    @Test void publishedKeyMatchesTheSeedAndIsReadOnlyForStrategyRoles() {
+        var key = strategies.signingKey(operator);
+        assertEquals("Ed25519", key.get("algorithm"));
+        byte[] raw = Base64.getDecoder().decode(str(key, "publicKey"));
+        assertEquals(32, raw.length);
+        String pem = str(key, "publicKeyPem");
+        assertTrue(pem.startsWith("-----BEGIN PUBLIC KEY-----\n") && pem.endsWith("-----END PUBLIC KEY-----\n"));
+        var outsider = new Identity(TENANT, "business-only", Set.of("BUSINESS_USER"));
+        assertThrows(ApiException.class, () -> strategies.signingKey(outsider));
+    }
+
+    @Test void aLegacyHmacVersionStaysReadableButCannotBeActivated() {
+        register("1.9.0", Map.of());
+        String legacyClaim = json.write(Map.of("protocol", "uap.strategy-grant/1", "tenantId", TENANT, "strategyId", STRATEGY, "strategyVersion", "1.9.0"));
+        p.db.update("UPDATE strategy_versions SET status='APPROVED',claim=?,signature=? WHERE tenant_id=? AND strategy_id=? AND strategy_version=?",
+            legacyClaim, "ab".repeat(32), TENANT, STRATEGY, "1.9.0");
+        var view = strategies.getVersion(reviewer, STRATEGY, "1.9.0");
+        assertEquals(true, view.get("signed"));
+        assertEquals("HMAC-SHA256", view.get("signatureAlgorithm"));
+        assertEquals(false, view.get("offlineVerifiable"));
+        assertEquals(false, strategies.signedGrant(reviewer, STRATEGY, "1.9.0").get("offlineVerifiable"));
+        assertEquals("STRATEGY_RESIGN_REQUIRED", assertThrows(ApiException.class, () -> strategies.activate(operator, STRATEGY, Map.of("version", "1.9.0", "reason", "legacy"))).code);
     }
 
     @Test void rejectionNeedsAReasonAndARejectedVersionCannotBeActivated() {
@@ -225,6 +276,6 @@ class StrategyRegistryTest {
         var grant = map(map(captor.getValue().get("context")).get("strategyGrant"));
         assertEquals(config("2.0.0"), grant.get("config"));
         assertEquals("APPROVED", grant.get("status"));
-        assertDoesNotThrow(() -> assertEquals(hmac(str(grant, "claim")), grant.get("signature")));
+        assertDoesNotThrow(() -> assertTrue(verifiesWithPublishedKey(str(grant, "claim"), str(grant, "signature"))));
     }
 }

@@ -6,6 +6,16 @@ import os
 from pathlib import Path
 import re
 import secrets
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ed25519_stdlib  # noqa: E402  standard-library Ed25519, shipped next to this script
+
+
+def verify_key(seed_value):
+    """The Ed25519 public key (Base64) matching the strategy signing seed."""
+    return base64.b64encode(ed25519_stdlib.public_key(base64.b64decode(seed_value, validate=True))).decode("ascii")
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", required=True)
@@ -23,7 +33,8 @@ if args.add_missing:
     target = Path(args.output).expanduser().absolute()
     if target.is_symlink() or not target.is_file():
         raise SystemExit("--add-missing needs the existing credential file as --output")
-    existing = {line.split("=", 1)[0].strip() for line in target.read_text(encoding="utf-8").splitlines() if "=" in line and not line.lstrip().startswith("#")}
+    current = dict((line.split("=", 1)[0].strip(), line.split("=", 1)[1].strip()) for line in target.read_text(encoding="utf-8").splitlines() if "=" in line and not line.lstrip().startswith("#"))
+    existing = set(current)
     template = Path(__file__).resolve().parents[1] / "deploy" / ".env.example"
     added = []
     for line in template.read_text(encoding="utf-8").splitlines():
@@ -31,6 +42,9 @@ if args.add_missing:
             continue
         key, value = line.split("=", 1)
         value = value.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32)).replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii")).replace("GENERATE_32_CHARACTER_SECRET", secrets.token_hex(16))
+        if "DERIVE_STRATEGY_VERIFY_KEY" in value:  # the existing (or just added) signing seed decides the public key
+            value = value.replace("DERIVE_STRATEGY_VERIFY_KEY", verify_key(current["UAP_STRATEGY_SIGNING_KEY"]))
+        current[key.strip()] = value
         added.append(key.strip() + "=" + value)
     if added:
         with target.open("a", encoding="utf-8", newline="\n") as stream:
@@ -67,6 +81,8 @@ while "GENERATE_A_UNIQUE_SECRET" in content:
     content = content.replace("GENERATE_A_UNIQUE_SECRET", secrets.token_hex(32), 1)
 content = content.replace("GENERATE_BASE64_32_BYTE_KEY", base64.b64encode(secrets.token_bytes(32)).decode("ascii"))
 content = content.replace("GENERATE_32_CHARACTER_SECRET", secrets.token_hex(16))
+seed = next(line.split("=", 1)[1].strip() for line in content.splitlines() if line.startswith("UAP_STRATEGY_SIGNING_KEY="))
+content = content.replace("DERIVE_STRATEGY_VERIFY_KEY", verify_key(seed))
 fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
 with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
     stream.write(content)

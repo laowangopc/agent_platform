@@ -31,6 +31,19 @@ import uuid
 from model_config import load_model_config, ModelConfigError, MODEL_ENVIRONMENT_KEYS
 
 SOURCE = Path(__file__).resolve().parents[1]
+
+
+def strategy_verify_key(seed):
+    """Ed25519 public key (Base64) of the strategy signing seed, for the Worker's UAP_STRATEGY_VERIFY_KEY; empty without a seed."""
+    if not seed:
+        return ''
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ed25519_stdlib', SOURCE / 'scripts' / 'ed25519_stdlib.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return base64.b64encode(module.public_key(base64.b64decode(seed, validate=True))).decode('ascii')
+
+
 RUNTIME = SOURCE.parent
 ROOT = RUNTIME/'data'/'banking-fixture'
 STATE = ROOT/'state.json'
@@ -403,7 +416,7 @@ def runtime_environment(state, service=None, model_environment=None):
         LANGSMITH_TRACING='false',LANGCHAIN_TRACING_V2='false',
         SPRING_PROFILES_ACTIVE='production',UAP_DEV_TOKEN='',UAP_RELEASE_MODE='strict',UAP_DATA_MODE='mock',
         UAP_ENVIRONMENT_ID='bank-fixture-mock',UAP_ASYNC_ENABLED='true',UAP_MAX_ACTIVE_TASKS='4',
-        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state.get('strategySigningKey',''),UAP_LOCAL_MODE='false',
+        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state.get('strategySigningKey',''),UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state.get('strategySigningKey','')),UAP_LOCAL_MODE='false',
         UAP_EXTERNAL_WRITES_FROZEN='false',UAP_CORE_HOST='127.0.0.1',UAP_CORE_PORT=str(PORTS['core']),
         UAP_CORE_BASE_URL=URLS['core'],UAP_SEMANTIC_URL=URLS['semantic'],UAP_WORKER_URL=URLS['worker'],
         UAP_SEMANTIC_BASE_URL=URLS['semantic'],UAP_SEMANTIC_HOST='127.0.0.1',UAP_SEMANTIC_PORT=str(PORTS['semantic']),

@@ -467,16 +467,69 @@ def test_gateways_reresolve_every_backend_instead_of_pinning_the_startup_address
     assert found['studio'] == {'core:8088'}
     assert found['production'] == {'core:8088', 'studio:8080', 'keycloak:8080', 'grafana-gateway:3000', 'jaeger:16686', 'oauth2-proxy:4180'}
 
-def test_strategy_signing_key_reaches_core_and_both_workers_and_is_generated():
-    # Phase 4 slice 3: Core signs approved ranking strategies and the Workers verify them with this key.
+def test_strategy_signing_seed_stays_in_core_and_the_workers_get_only_the_public_key():
+    # Phase 4 slice 3, Ed25519 since 2026-12-21: Core signs approved ranking strategies; the Workers verify with the public key.
     assert 'UAP_STRATEGY_SIGNING_KEY' in deploy_tool.SECRET_KEYS
+    assert 'UAP_STRATEGY_VERIFY_KEY' not in deploy_tool.SECRET_KEYS  # public, not a secret
     assert compose['secrets']['UAP_STRATEGY_SIGNING_KEY'] == {'file': '${UAP_SECRETS_DIR:?required}/UAP_STRATEGY_SIGNING_KEY'}
-    for name in ('core', 'worker', 'temporal-worker'):
-        assert 'UAP_STRATEGY_SIGNING_KEY' in services[name]['secrets'], name
+    assert 'UAP_STRATEGY_SIGNING_KEY' in services['core']['secrets']
+    for name in ('worker', 'temporal-worker'):
+        assert 'UAP_STRATEGY_SIGNING_KEY' not in services[name]['secrets'], name
+        assert services[name]['environment']['UAP_STRATEGY_VERIFY_KEY'] == '${UAP_STRATEGY_VERIFY_KEY:?required}', name
+    assert 'UAP_STRATEGY_VERIFY_KEY' not in services['core'].get('environment', {})
     template = (DEPLOY / '.env.example').read_text(encoding='utf-8')
     assert 'UAP_STRATEGY_SIGNING_KEY=GENERATE_BASE64_32_BYTE_KEY' in template
+    assert 'UAP_STRATEGY_VERIFY_KEY=DERIVE_STRATEGY_VERIFY_KEY' in template
     application = (DEPLOY.parent / 'core/src/main/resources/application.yml').read_text(encoding='utf-8')
     assert 'strategy-signing-key: ${UAP_STRATEGY_SIGNING_KEY:}' in application
+    assert 'ed25519_stdlib.py' in deploy_tool.CONFIG_SCRIPT_FILES
+
+
+def _env_values(path):
+    return dict(line.split('=', 1) for line in path.read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
+
+
+def _public_key_by_openssl(tmp_path, seed_value):
+    import base64
+    import shutil
+    import subprocess
+    openssl = shutil.which('openssl')
+    assert openssl, 'openssl is part of the CI image and of the documented offline check'
+    key = tmp_path / 'seed.der'
+    key.write_bytes(bytes.fromhex('302e020100300506032b657004220420') + base64.b64decode(seed_value))
+    spki = subprocess.run([openssl, 'pkey', '-inform', 'DER', '-in', str(key), '-pubout', '-outform', 'DER'], check=True, capture_output=True).stdout
+    return base64.b64encode(spki[-32:]).decode('ascii')
+
+
+def test_a_new_credential_file_has_a_seed_and_its_matching_public_key(tmp_path):
+    import base64
+    import subprocess
+    import sys
+    env = tmp_path / 'new.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    values = _env_values(env)
+    assert len(base64.b64decode(values['UAP_STRATEGY_SIGNING_KEY'], validate=True)) == 32
+    assert values['UAP_STRATEGY_VERIFY_KEY'] == _public_key_by_openssl(tmp_path, values['UAP_STRATEGY_SIGNING_KEY'])
+    assert deploy_tool.strategy_verify_key(values['UAP_STRATEGY_SIGNING_KEY']) == values['UAP_STRATEGY_VERIFY_KEY']
+    deploy_tool.env_file(env)  # a matching pair passes
+    other = deploy_tool.strategy_verify_key(base64.b64encode(bytes(32)).decode('ascii'))
+    env.write_text(env.read_text(encoding='utf-8').replace(values['UAP_STRATEGY_VERIFY_KEY'], other), encoding='utf-8')
+    import pytest
+    with pytest.raises(RuntimeError, match='UAP_STRATEGY_VERIFY_KEY'):
+        deploy_tool.env_file(env)
+
+
+def test_uapctl_loads_deploy_tool_by_path_and_the_key_check_still_works(tmp_path):
+    # 2026-12-21 CI: uapctl loads deploy_tool.py by file path, so the scripts directory is not on sys.path.
+    import subprocess
+    import sys
+    env = tmp_path / 'uap.env'
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--output', env], check=True, capture_output=True)
+    probe = ("import importlib.util, sys; sys.path = [p for p in sys.path if not p.rstrip('/').endswith('scripts')]; "
+             "spec = importlib.util.spec_from_file_location('uap_deploy_tool', sys.argv[1]); tool = importlib.util.module_from_spec(spec); "
+             "spec.loader.exec_module(tool); tool.env_file(sys.argv[2]); print('ok')")
+    result = subprocess.run([sys.executable, '-I', '-c', probe, str(SCRIPTS / 'deploy_tool.py'), str(env)], capture_output=True, text=True, cwd=tmp_path)
+    assert result.stdout.strip() == 'ok', result.stderr
 
 
 def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):
@@ -486,9 +539,24 @@ def test_an_upgrade_adds_a_strategy_signing_key_of_32_bytes(tmp_path):
     env = tmp_path / 'old.env'
     env.write_text('COMPOSE_PROJECT_NAME=uap-live\n', encoding='utf-8')
     subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
-    values = dict(line.split('=', 1) for line in env.read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
+    values = _env_values(env)
     assert len(base64.b64decode(values['UAP_STRATEGY_SIGNING_KEY'], validate=True)) == 32
     assert values['UAP_STRATEGY_SIGNING_KEY'] != values['UAP_SECRET_KEY']
+    assert values['UAP_STRATEGY_VERIFY_KEY'] == _public_key_by_openssl(tmp_path, values['UAP_STRATEGY_SIGNING_KEY'])
+
+
+def test_an_upgrade_keeps_the_existing_seed_and_derives_its_public_key(tmp_path):
+    import base64
+    import secrets
+    import subprocess
+    import sys
+    seed = base64.b64encode(secrets.token_bytes(32)).decode('ascii')
+    env = tmp_path / 'old.env'
+    env.write_text('COMPOSE_PROJECT_NAME=uap-live\nUAP_STRATEGY_SIGNING_KEY=' + seed + '\n', encoding='utf-8')
+    subprocess.run([sys.executable, SCRIPTS / 'generate-env.py', '--add-missing', '--output', env], check=True, capture_output=True)
+    values = _env_values(env)
+    assert values['UAP_STRATEGY_SIGNING_KEY'] == seed
+    assert values['UAP_STRATEGY_VERIFY_KEY'] == _public_key_by_openssl(tmp_path, seed)
 
 
 def test_governed_query_overlay_replaces_both_workers_with_a_separate_wren_environment():

@@ -5,6 +5,12 @@ export type StrategyAction = 'submit' | 'review' | 'activate' | 'retire';
 export const strategyStatusNames: Record<string, string> = {
  DRAFT: '草稿', REVIEW: '待另一人复核', APPROVED: '已批准并签名', REJECTED: '已退回', RETIRED: '已退役'
 };
+/** Versions approved before 2026-12-21 carry an HMAC signature: readable, not offline-verifiable, not activatable. */
+export function legacySignature(version: Row | undefined): boolean { return version?.signed === true && version?.signatureAlgorithm === 'HMAC-SHA256'; }
+export function signatureLabel(version: Row | undefined): {text: string; tone: 'green' | 'orange' | 'default'} {
+ if (version?.signed !== true) return {text: '未签名', tone: 'default'};
+ return legacySignature(version) ? {text: '旧 HMAC 签名，需重新审批', tone: 'orange'} : {text: '已签名（可离线核验）', tone: 'green'};
+}
 export const activationOperationNames: Record<string, string> = {ACTIVATE: '启用', ROLLBACK: '回滚'};
 
 function rolesOf(who: Row | undefined): string[] { return Array.isArray(who?.roles) ? who!.roles.filter((role: unknown) => typeof role === 'string') : []; }
@@ -19,7 +25,7 @@ export function strategyActions(version: Row | undefined, who: Row | undefined, 
  const out: StrategyAction[] = [];
  if (version.status === 'DRAFT' && manage) out.push('submit');
  if (version.status === 'REVIEW' && (roles.includes('REVIEWER') || admin) && !selfReview(version, subject)) out.push('review');
- if (version.status === 'APPROVED' && version.signed === true && (roles.includes('OPERATOR') || admin) && version.version !== activeVersion) out.push('activate');
+ if (version.status === 'APPROVED' && version.signed === true && !legacySignature(version) && (roles.includes('OPERATOR') || admin) && version.version !== activeVersion) out.push('activate');
  if (version.status === 'APPROVED' && manage && version.version !== activeVersion) out.push('retire');
  return out;
 }

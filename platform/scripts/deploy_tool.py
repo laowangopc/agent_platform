@@ -34,7 +34,7 @@ OBSERVABILITY_FILES = ('collector.yaml', 'forward-none.yaml', 'forward-otlp.yaml
                        'alertmanager-entrypoint.sh', 'grafana/provisioning/datasources/uap.yaml', 'grafana/provisioning/dashboards/uap.yaml',
                        'grafana/dashboards/uap-overview.json', 'grafana/dashboards/uap-runs-models.json', 'grafana/dashboards/uap-tools.json')
 CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
-CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'capacity-identities.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
+CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'ed25519_stdlib.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'capacity-identities.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
 
@@ -132,7 +132,17 @@ def env_file(path):
                 fail(key + ' must be a Base64 encoded 32-byte key')
         except ValueError:
             fail(key + ' must be a Base64 encoded 32-byte key')
+    # The Workers verify strategy grants with the public key only; it must match Core's signing seed.
+    if values.get('UAP_STRATEGY_VERIFY_KEY', '') != strategy_verify_key(values['UAP_STRATEGY_SIGNING_KEY']):
+        fail('UAP_STRATEGY_VERIFY_KEY must be the Ed25519 public key of UAP_STRATEGY_SIGNING_KEY (generate-env.py --add-missing derives it)')
     return resolved, values
+
+def strategy_verify_key(seed_value):
+    import importlib.util  # loaded by path: uapctl imports this module without the scripts directory on sys.path
+    spec = importlib.util.spec_from_file_location('ed25519_stdlib', Path(__file__).resolve().parent / 'ed25519_stdlib.py')
+    ed25519_stdlib = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ed25519_stdlib)
+    return base64.b64encode(ed25519_stdlib.public_key(base64.b64decode(seed_value, validate=True))).decode('ascii')
 
 def validate_external_storage(values):
     """The customer's S3-compatible storage (compose.external-s3.yaml)."""
