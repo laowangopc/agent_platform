@@ -575,6 +575,15 @@ class Store:
                 return {"conversationId": conversation_id, "owner": owner, "agent": agent}
             return {"conversationId": row["id"], "owner": row["owner"], "agent": row["agent"]}
 
+    def channel_conversation(self, conversation_id, owner):
+        """An existing conversation of exactly this owner, or None; never creates one."""
+        if not isinstance(conversation_id, str) or not conversation_id or not isinstance(owner, str) or not owner:
+            return None
+        with self._lock:
+            row = self._db.execute("SELECT id,owner,agent FROM open_conversations WHERE id=? AND owner=?",
+                                   (conversation_id, owner)).fetchone()
+        return None if row is None else {"conversationId": row["id"], "owner": row["owner"], "agent": row["agent"]}
+
     def conversation_history(self, conversation_id, owner, agent, limit=8) -> list:
         """Return complete pairs in completion order, never a partial user/assistant pair."""
         try:

@@ -1,0 +1,26 @@
+{
+  "revisionId": "20261221-refactor-plan-status-v1",
+  "recordedAt": "2026-12-21T08:39:26.032188+00:00",
+  "baseCommit": "40daabd48a64bd4a8301bb7494c544014faeb262",
+  "scope": "重构总体方案的分期状态与 CURRENT、修订记录对齐，只改文档（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "第 2 期：多实例剩余三项改为已于 2026-12-16 在同一台主机完成，跨主机未做；第 2b 期只剩正式发布；第 6 节“第 2b 期剩余”中划掉该项并注明出处",
+    "第 4 期：状态由“进行中”改为“源码已完成（2026-12-09），未部署”；补记 2026-12-21 的 Ed25519 签名与密钥轮换，以及多样性约束尚未在基线策略中启用的原因"
+  ],
+  "verification": [
+    "逐项对照 docs/CURRENT.md 第 4 节和 docs/source-revisions/20261216-worker-replicas-v1.json、20261221-strategy-ed25519-v1.json、20261221-strategy-key-rotation-v1.json"
+  ],
+  "notCovered": [
+    "docs/CURRENT.md 第 4 节“业务资产化与策略治理”仍写“第 4 期进行中”，与 PR #38 改动同一行，待其合并后再改",
+    "第 3 期“索引、连接池、目录缓存”的完成情况没有单独的修订记录，本次未改其状态",
+    "第 1 期的产研平台迁移仍未完成，状态保持不变"
+  ],
+  "changes": [
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 25026,
+      "sha256": "520fd0654e3ffade3d004dd9b1ede9b5d354fb2407558e20ec92d3db4760def6",
+      "operation": "modified"
+    }
+  ]
+}

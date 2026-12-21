@@ -87,6 +87,14 @@ public class AgentInvocationController {
         return service.run(caller(who, channel, endUser), id);
     }
 
+    @Operation(summary = "下载一次运行的工件", description = "只有自带运行记录的执行方式（产研智能体）提供文件；路径来自运行结果 decision.reportFiles[].downloadPath")
+    @GetMapping("/runs/{id}/files/{file}")
+    public org.springframework.http.ResponseEntity<org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody> file(
+            @AuthenticationPrincipal Identity who, @RequestHeader(value = CHANNEL, required = false) String channel,
+            @RequestHeader(value = END_USER, required = false) String endUser, @PathVariable String id, @PathVariable String file) {
+        return service.download(caller(who, channel, endUser), id, file);
+    }
+
     @Operation(summary = "渠道列表（管理员）")
     @GetMapping("/channels")
     public List<Map<String, Object>> channels(@AuthenticationPrincipal Identity who) {
