@@ -137,7 +137,7 @@ class ProductStudioAgentAdapterTest {
         worker.start();
         var env = new MockEnvironment().withProperty("uap.worker-url", "http://127.0.0.1:" + worker.getAddress().getPort())
                 .withProperty("uap.service-token", SERVICE);
-        var adapter = new ProductStudioAgentAdapter(env, json);
+        var adapter = new ProductStudioAgentAdapter(env, json, new WorkerEndpoints(env));
         var environment = mock(EnvironmentBindingService.class);
         when(environment.environmentId()).thenReturn("test-live");
         var bindings = new EndUserBindings(List.of());
@@ -145,6 +145,25 @@ class ProductStudioAgentAdapterTest {
         service = new AgentInvocationService(p, mock(RunService.class), environment, json, channels, bindings, List.of(adapter));
         channels.put(admin, "product-studio", new LinkedHashMap<>(Map.of("name", "产研平台", "principal", app.subject(),
                 "agents", List.of("product:product-requirements-agent"), "endUserBinding", "none")));
+    }
+
+    @Test
+    void anyWorkerServesTheChannelAndAnUnreachableOneIsSkipped() throws IOException {
+        String refused;
+        try (var socket = new java.net.ServerSocket(0)) {
+            refused = "http://127.0.0.1:" + socket.getLocalPort();
+        }
+        var env = new MockEnvironment().withProperty("uap.service-token", SERVICE)
+                .withProperty("uap.worker-urls", refused + ",http://127.0.0.1:" + worker.getAddress().getPort());
+        var adapter = new ProductStudioAgentAdapter(env, json, new WorkerEndpoints(env));
+        int before = seen.size();
+        for (int i = 0; i < 2; i++) { // each address comes first once
+            var builder = java.net.http.HttpRequest.newBuilder(java.net.URI.create(refused + "/ignored")).header("X-UAP-Service-Token", SERVICE)
+                    .header("X-UAP-Workbench-Mode", "channel")
+                    .header("X-UAP-Channel", Base64.getUrlEncoder().withoutPadding().encodeToString("product-studio".getBytes(StandardCharsets.UTF_8)));
+            assertEquals(200, adapter.send(builder, "agents", java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode());
+        }
+        assertEquals(before + 2, seen.size());
     }
 
     @AfterEach
