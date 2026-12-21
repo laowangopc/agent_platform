@@ -23,6 +23,7 @@ NOW = datetime(2026, 6, 1, tzinfo=timezone.utc)
 @pytest.fixture(autouse=True)
 def key(monkeypatch):
     monkeypatch.setenv('UAP_STRATEGY_VERIFY_KEY', KEY)
+    monkeypatch.delenv('UAP_STRATEGY_RETIRED_VERIFY_KEYS', raising=False)
 
 
 def code(context, strategy_id='wealth-loan-ranking', now=NOW):
@@ -107,8 +108,8 @@ def test_the_validate_endpoint_stores_nothing_and_requires_the_service_token(mon
 
 def test_the_seed_must_not_be_needed_and_a_wrong_key_id_is_refused(monkeypatch):
     other = base64.b64encode(ed25519.public_key(OTHER_SEED)).decode()
-    monkeypatch.setenv('UAP_STRATEGY_VERIFY_KEY', other)  # a rotated key: the grant names the old keyId
-    assert code({'tenantId': 't', 'strategyGrant': signed_grant(CONFIG)}) == 'STRATEGY_SIGNATURE_INVALID'
+    monkeypatch.setenv('UAP_STRATEGY_VERIFY_KEY', other)  # a rotated key without a transition: the grant names the old keyId
+    assert code({'tenantId': 't', 'strategyGrant': signed_grant(CONFIG)}) == 'STRATEGY_KEY_RETIRED'
     grant = signed_grant(CONFIG, keyId=ed25519.key_id(ed25519.public_key(OTHER_SEED)))  # right keyId label, wrong signer
     assert code({'tenantId': 't', 'strategyGrant': grant}) == 'STRATEGY_SIGNATURE_INVALID'
 
@@ -154,3 +155,22 @@ def test_the_delivery_bundle_copy_is_identical():
     worker = Path(ed25519.__file__).read_bytes()
     bundle = (Path(__file__).resolve().parents[2] / 'scripts' / 'ed25519_stdlib.py').read_bytes()
     assert hashlib.sha256(worker).hexdigest() == hashlib.sha256(bundle).hexdigest()
+
+
+def test_after_a_rotation_the_retired_key_is_trusted_until_it_is_removed(monkeypatch):
+    monkeypatch.setenv('UAP_STRATEGY_VERIFY_KEY', base64.b64encode(ed25519.public_key(OTHER_SEED)).decode())  # the new key
+    monkeypatch.setenv('UAP_STRATEGY_RETIRED_VERIFY_KEYS', ' ' + KEY + ' ,')  # the old one, during the transition
+    out = strategy_grants.verify({'tenantId': 't', 'strategyGrant': signed_grant(CONFIG)}, 'wealth-loan-ranking', now=NOW)
+    assert out['proof']['keyStatus'] == 'retired' and out['proof']['keyId'] == ed25519.key_id(PUBLIC)
+    current = signed_grant(CONFIG, seed=OTHER_SEED, keyId=ed25519.key_id(ed25519.public_key(OTHER_SEED)))
+    assert strategy_grants.verify({'tenantId': 't', 'strategyGrant': current}, 'wealth-loan-ranking', now=NOW)['proof']['keyStatus'] == 'current'
+    forged = signed_grant(CONFIG, seed=OTHER_SEED)  # names the retired keyId, signed by another key
+    assert code({'tenantId': 't', 'strategyGrant': forged}) == 'STRATEGY_SIGNATURE_INVALID'
+    monkeypatch.setenv('UAP_STRATEGY_RETIRED_VERIFY_KEYS', '')  # the transition ends
+    assert code({'tenantId': 't', 'strategyGrant': signed_grant(CONFIG)}) == 'STRATEGY_KEY_RETIRED'
+
+
+@pytest.mark.parametrize('value', ['not-base64!', 'c2hvcnQ=', KEY + ',c2hvcnQ='])
+def test_a_malformed_retired_key_list_refuses_rather_than_ignoring_entries(monkeypatch, value):
+    monkeypatch.setenv('UAP_STRATEGY_RETIRED_VERIFY_KEYS', value)
+    assert code({'tenantId': 't', 'strategyGrant': signed_grant(CONFIG)}) == 'STRATEGY_SIGNING_NOT_CONFIGURED'

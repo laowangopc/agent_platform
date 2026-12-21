@@ -416,7 +416,7 @@ def runtime_environment(state, service=None, model_environment=None):
         LANGSMITH_TRACING='false',LANGCHAIN_TRACING_V2='false',
         SPRING_PROFILES_ACTIVE='production',UAP_DEV_TOKEN='',UAP_RELEASE_MODE='strict',UAP_DATA_MODE='mock',
         UAP_ENVIRONMENT_ID='bank-fixture-mock',UAP_ASYNC_ENABLED='true',UAP_MAX_ACTIVE_TASKS='4',
-        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state.get('strategySigningKey',''),UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state.get('strategySigningKey','')),UAP_LOCAL_MODE='false',
+        UAP_SERVICE_TOKEN=state['serviceToken'],UAP_SECRET_KEY=state['secretKey'],UAP_STRATEGY_SIGNING_KEY=state.get('strategySigningKey',''),UAP_STRATEGY_VERIFY_KEY=strategy_verify_key(state.get('strategySigningKey','')),UAP_STRATEGY_RETIRED_VERIFY_KEYS='',UAP_LOCAL_MODE='false',
         UAP_EXTERNAL_WRITES_FROZEN='false',UAP_CORE_HOST='127.0.0.1',UAP_CORE_PORT=str(PORTS['core']),
         UAP_CORE_BASE_URL=URLS['core'],UAP_SEMANTIC_URL=URLS['semantic'],UAP_WORKER_URL=URLS['worker'],
         UAP_SEMANTIC_BASE_URL=URLS['semantic'],UAP_SEMANTIC_HOST='127.0.0.1',UAP_SEMANTIC_PORT=str(PORTS['semantic']),

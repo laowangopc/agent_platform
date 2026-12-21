@@ -47,6 +47,16 @@ test('a legacy HMAC version is shown as such and cannot be activated; an Ed25519
  assert.equal(m.signatureLabel(version()).text,'未签名');
 });
 
+test('after a key rotation: a retired-key version stays usable, an untrusted one must be approved again',()=>{
+ const retired=version({status:'APPROVED',signed:true,signatureAlgorithm:'Ed25519',keyStatus:'retired'});
+ assert.deepEqual(list(m.strategyActions(retired,{subject:'op',roles:['OPERATOR']})),['activate']);
+ assert.equal(m.signatureLabel(retired).text,'旧密钥签名（过渡期内可用）');
+ const untrusted=version({status:'APPROVED',signed:true,signatureAlgorithm:'Ed25519',keyStatus:'untrusted'});
+ assert.deepEqual(list(m.strategyActions(untrusted,{subject:'op',roles:['OPERATOR']})),[]);
+ assert.equal(m.signatureLabel(untrusted).text,'签名密钥已停用，需重新审批');
+ assert.equal(m.signatureLabel(version({status:'APPROVED',signed:true,signatureAlgorithm:'Ed25519',keyStatus:'current'})).text,'已签名（可离线核验）');
+});
+
 test('rollback target is the active version rollbackTo only when that version is registered',()=>{
  const detail={activeVersion:'2.0.0',versions:[version({version:'1.0.0',status:'APPROVED'}),version({version:'2.0.0',status:'APPROVED',rollbackTo:'1.0.0'})]};
  assert.equal(m.rollbackTarget(detail).version,'1.0.0');

@@ -1,0 +1,178 @@
+{
+  "revisionId": "20261221-strategy-key-rotation-v1",
+  "recordedAt": "2026-12-21T07:58:20.594824+00:00",
+  "baseCommit": "d03b883211be5afcb4039e7a685fa7337af46aef",
+  "baseNote": "基于 PR #36（claude/strategy-ed25519）尚未合并的提交；推荐包 1.1.5 尚未发布，因此在原位重新生成，没有另出 1.1.6",
+  "scope": "推荐策略签名密钥轮换：换种子后旧公钥在过渡期内仍被信任，旧密钥签的版本可继续启用与排序；运维移除旧公钥后，这些版本须重新审批（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "新配置 UAP_STRATEGY_RETIRED_VERIFY_KEYS（逗号分隔的旧公钥，非密钥，最多 8 把）：以环境变量交给 core、worker、temporal-worker；.env.example 默认为空；deploy_tool 校验格式、不重复、不含当前公钥、数量上限",
+    "generate-env.py --rotate-strategy-key（uapctl init --rotate-strategy-key）：生成新种子和新公钥，把由原种子推导出的公钥追加进旧公钥列表；其他行原样保留，不打印值，旧种子不保留",
+    "Core：版本视图和签名导出增加 keyStatus（current、retired、untrusted）；untrusted 版本启用返回 STRATEGY_RESIGN_REQUIRED；签名公钥接口增加 retiredKeys（keyId、Base64、PEM）；格式错误的旧公钥列表使启动失败",
+    "Worker：按 claim 的 keyId 在当前公钥和旧公钥中选用；都不在时返回 STRATEGY_KEY_RETIRED；proof 增加 keyStatus；格式错误的旧公钥列表一律拒绝排序",
+    "推荐包 1.1.5 原位重新生成，只有 strategy_grants.py 的固定摘要变化",
+    "Studio：签名列增加“旧密钥签名（过渡期内可用）”和“签名密钥已停用，需重新审批”，后者不显示启用；补 STRATEGY_KEY_RETIRED 的中文说明",
+    "文档：交付手册 §8.6 新增“轮换签名密钥”五步流程，离线核验说明 retiredKeys；操作手册 1.21 §3.16（重新生成 PDF）；CURRENT、推荐包 README"
+  ],
+  "verification": {
+    "core": "StrategyRegistryTest 13 项：轮换后（新种子加旧公钥列表）旧版本为 retired、可启用，公钥接口列出旧公钥且 PEM 与原公钥一致；清空列表后为 untrusted，启用返回 STRATEGY_RESIGN_REQUIRED；格式错误的列表抛错。Maven reactor 473 项通过；PostgresMigrationIT 在沙箱 PostgreSQL 16 上通过（本次无新迁移）",
+    "worker": "test_strategy_grants 23 项：旧公钥在列表中时验签通过，keyStatus 为 retired；用另一把私钥签名但声称旧公钥 keyId 的授权返回 STRATEGY_SIGNATURE_INVALID；列表清空后返回 STRATEGY_KEY_RETIRED；格式错误的列表拒绝。Worker 全部 1582 项通过",
+    "scripts": "scripts/tests 356 项：经 uapctl 实际执行两次轮换，种子变化，新公钥与 openssl 推导一致，旧公钥依次进入列表，其他行与行数不变，输出不含密钥值，轮换后文件通过 deploy_tool 校验；deploy_tool 拒绝格式错误、重复、含当前公钥和超过 8 把的列表，接受恰好 8 把",
+    "studio": "npm test 193 项、tsc 与 vite 构建通过"
+  },
+  "notCovered": [
+    "没有部署到服务器，未在真实环境演练轮换和重启",
+    "过渡期长短由运维决定，平台不自动到期；旧公钥移除前，旧种子签过的版本一直被信任",
+    "轮换只换签名种子，不自动重签已有版本"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 15611,
+      "sha256": "c94623d9db33e5a3b3af4f04ce00d25be77185ec6192f27c7ec879793c8ab09d",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 92471,
+      "sha256": "3026fddcd79396e6078822c5942c1261400aebf98f2605ed046435259f63dd4a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/StrategyRegistryService.java",
+      "bytes": 31443,
+      "sha256": "651bcd99d9395b8962e13556c9a4a75855e59bc4833869736eaaa1f557ec5385",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 3424,
+      "sha256": "e4cea239707122f85d284cc7a552d2042d9a0e9beaa0819b5fdc689481cb7383",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/StrategyRegistryTest.java",
+      "bytes": 22733,
+      "sha256": "f53ef39ca1d766a23e4f4fe52ae71c0bf27cfb11512c0f19efa8258309ff5f93",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 5919,
+      "sha256": "dc9bdd126b4d37fa73421f5872fb3e02d4c463c14bee70ca310e45d8056133c1",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 28291,
+      "sha256": "bb416f5bfe942f3baaed0fb2e969ae7b85007d75b1c322087eb380c0765f33c9",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/manual.pdf",
+      "bytes": 1840069,
+      "sha256": "4018e3c3b7e8511e5f427daffe7db64bd889a45e65e19bdb22caafd920dba3ac",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/manual-downloads/pdf-manifest.json",
+      "bytes": 612,
+      "sha256": "bb835c1743eace4ab9331f617df2175f0403c532941e54c9e45fda2d903b0a73",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/docs/操作手册-业务人员与平台管理员.md",
+      "bytes": 67528,
+      "sha256": "e5e3f6dd14fb0722c02027918b8add50441d2712bb7dd0191dad250c6652b4be",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/local/banking_fixture.py",
+      "bytes": 40293,
+      "sha256": "99dff69932a808e194a3919a90576d7f40f0cbfdf89611d81d108794fee98615",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/local/dev.py",
+      "bytes": 12130,
+      "sha256": "124830c898b77797e408b0b21b793baf004cc42e83cebf137d856b09f52b9d38",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 67036,
+      "sha256": "7663c68dfd935a2a07a4a15c66cecf176f3ae883937a4f4828676442be4888be",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/generate-env.py",
+      "bytes": 8914,
+      "sha256": "64954639861e0ce63eca6d74da18ec5259dbdbd7e06b3c95628ada3e0389eda6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 50645,
+      "sha256": "8312c2cc6fc5e88a86f8c20c0b8ee427df5000cda24b370afe32c03e7eeaf2e8",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/scripts/strategy_registry_model.test.cjs",
+      "bytes": 7658,
+      "sha256": "6616a245a29671a2d2eb1bc3f3812c2b63f8e9c57a3a2453f3694e30a01f7052",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/display.ts",
+      "bytes": 52888,
+      "sha256": "d135dcbb58b94903e8179f50b7ddb1557c6576f20c2b2317205f1c87773fcb44",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/studio/src/strategyRegistryModel.ts",
+      "bytes": 6766,
+      "sha256": "3708945cc7796f92fa571190a8d68f07c859d4622719934b9cc75d3ec91c709d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/tools/unified_stack.py",
+      "bytes": 27716,
+      "sha256": "adb11ca59f3ae7a75524bb939a97425d5aacf4b466af20881bae1d1b98db2ae7",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 5785,
+      "sha256": "9b810fc6944f91ce50db0dde9e9e9ef7821ebad3dbbd4f661b606ef76248d1d6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_strategy_grants.py",
+      "bytes": 10756,
+      "sha256": "545b861ff58839268585b20ce7918ccfab98204cde5a9334a21db6752376dca4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/strategy_grants.py",
+      "bytes": 5701,
+      "sha256": "7218bea00a24da6a7843d8b7d98c838aeb8acc4af7faa31156d004ef42638bc3",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/README.md",
+      "bytes": 11658,
+      "sha256": "72f06c36920bedae4b168a13ecf3c8a8657230a1d988050babade61a599b39b4",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/patch-1.1.5/package.json",
+      "bytes": 34212,
+      "sha256": "28dcee36b9aa2477c0c6314f45e76478df137fbbdb4259f8b409cf740b7b5d7f",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/source-revisions/20261221-strategy-key-rotation-v1.json",
+      "operation": "added",
+      "note": "this record"
+    }
+  ]
+}

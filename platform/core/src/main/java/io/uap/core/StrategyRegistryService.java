@@ -7,6 +7,7 @@ import java.security.*;
 import java.security.spec.NamedParameterSpec;
 import java.time.Instant;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,9 @@ import org.springframework.stereotype.Service;
  * is the 32-byte private seed and only Core holds it. The Worker and a bank verify with the public key
  * (UAP_STRATEGY_VERIFY_KEY, or GET /api/strategy-signing-key), offline if they wish. Versions approved
  * before 2026-12-21 carry an HMAC-SHA256 signature (protocol /1): they stay readable and are marked, but
- * cannot be activated; register a new version and approve it again. An operator activates an approved version inside its effective
+ * cannot be activated; register a new version and approve it again. After a key rotation the previous public
+ * keys stay trusted while listed in UAP_STRATEGY_RETIRED_VERIFY_KEYS (keyStatus retired); a version signed
+ * with a key in neither place is untrusted and has to be approved again. An operator activates an approved version inside its effective
  * period; a rollback activates the version named by the active one's rollbackTo. Activations are
  * append-only. A run receives the active version as a signed grant; the Worker verifies it and refuses
  * to rank without one.
@@ -33,10 +36,32 @@ public class StrategyRegistryService {
     final GovernanceService governance;
     final RemoteServices remote;
     final String signingKey;
+    /** keyId -> raw 32-byte public key of the keys retired by a rotation and still trusted during the transition. */
+    final Map<String,byte[]> retiredKeys;
 
+    @Autowired
     public StrategyRegistryService(PlatformService p, Json json, GovernanceService governance, RemoteServices remote,
-                                   @Value("${uap.strategy-signing-key:}") String signingKey) {
+                                   @Value("${uap.strategy-signing-key:}") String signingKey,
+                                   @Value("${uap.strategy-retired-verify-keys:}") String retiredVerifyKeys) {
         this.p = p; this.json = json; this.governance = governance; this.remote = remote; this.signingKey = signingKey;
+        this.retiredKeys = retired(retiredVerifyKeys);
+    }
+
+    public StrategyRegistryService(PlatformService p, Json json, GovernanceService governance, RemoteServices remote, String signingKey) {
+        this(p, json, governance, remote, signingKey, "");
+    }
+
+    /** Comma-separated Base64 raw Ed25519 public keys; a malformed entry stops start-up rather than being ignored. */
+    static Map<String,byte[]> retired(String value) {
+        var out = new LinkedHashMap<String,byte[]>();
+        for (String item : value == null ? new String[0] : value.split(",")) {
+            if (item.isBlank()) continue;
+            byte[] raw;
+            try { raw = Base64.getDecoder().decode(item.strip()); } catch (IllegalArgumentException e) { raw = new byte[0]; }
+            if (raw.length != 32) throw new IllegalStateException("UAP_STRATEGY_RETIRED_VERIFY_KEYS entries must be Base64-encoded 32-byte Ed25519 public keys");
+            out.put(keyId(raw), raw);
+        }
+        return Collections.unmodifiableMap(out);
     }
 
     // ---- reading ------------------------------------------------------------------------------------
@@ -69,6 +94,7 @@ public class StrategyRegistryService {
         String algorithm = signed ? algorithm(row) : null;
         out.put("signatureAlgorithm", algorithm);
         out.put("offlineVerifiable", ALGORITHM.equals(algorithm));
+        out.put("keyStatus", ALGORITHM.equals(algorithm) ? keyStatus(row) : null);
         out.put("revision", ((Number) PlatformService.col(row, "revision")).longValue());
         out.put("createdAt", p.text(row, "created_at"));
         out.put("updatedAt", p.text(row, "updated_at"));
@@ -333,10 +359,28 @@ public class StrategyRegistryService {
         return Arrays.copyOfRange(encoded, encoded.length - 32, encoded.length);
     }
 
-    static String keyId(PublicKey key) {
+    static String keyId(PublicKey key) { return keyId(rawPublic(key)); }
+
+    static String keyId(byte[] raw) {
         try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(rawPublic(key))).substring(0, 16);
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).substring(0, 16);
         } catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
+    }
+
+    /** current: signed with the configured key; retired: with a key still trusted after a rotation; untrusted: neither. */
+    String keyStatus(Map<String,Object> row) {
+        Object id = json.read(p.text(row, "claim")).get("keyId");
+        String current;
+        try { current = keyId(signer().getPublic()); } catch (ApiException e) { current = null; }
+        if (id != null && id.equals(current)) return "current";
+        return id != null && retiredKeys.containsKey(id.toString()) ? "retired" : "untrusted";
+    }
+
+    static String pem(byte[] raw) {
+        byte[] spki = new byte[SPKI_PREFIX.length + raw.length];
+        System.arraycopy(SPKI_PREFIX, 0, spki, 0, SPKI_PREFIX.length);
+        System.arraycopy(raw, 0, spki, SPKI_PREFIX.length, raw.length);
+        return "-----BEGIN PUBLIC KEY-----\n" + Base64.getEncoder().encodeToString(spki) + "\n-----END PUBLIC KEY-----\n";
     }
 
     String sign(String claim) {
@@ -357,7 +401,10 @@ public class StrategyRegistryService {
         out.put("algorithm", ALGORITHM);
         out.put("keyId", keyId(pair.getPublic()));
         out.put("publicKey", Base64.getEncoder().encodeToString(raw));
-        out.put("publicKeyPem", "-----BEGIN PUBLIC KEY-----\n" + Base64.getEncoder().encodeToString(pair.getPublic().getEncoded()) + "\n-----END PUBLIC KEY-----\n");
+        out.put("publicKeyPem", pem(raw));
+        var retired = new ArrayList<Map<String,Object>>();
+        retiredKeys.forEach((id, key) -> retired.add(Map.of("keyId", id, "publicKey", Base64.getEncoder().encodeToString(key), "publicKeyPem", pem(key))));
+        out.put("retiredKeys", retired);
         return out;
     }
 
@@ -373,6 +420,7 @@ public class StrategyRegistryService {
         out.put("signatureAlgorithm", algorithm(r));
         out.put("keyId", json.read(claim).get("keyId"));
         out.put("offlineVerifiable", ALGORITHM.equals(algorithm(r)));
+        out.put("keyStatus", ALGORITHM.equals(algorithm(r)) ? keyStatus(r) : null);
         out.put("claim", claim);
         out.put("signature", p.text(r, "signature"));
         return out;
@@ -388,6 +436,7 @@ public class StrategyRegistryService {
     void usable(Map<String,Object> r) {
         if (!p.text(r, "status").equals("APPROVED") || p.text(r, "signature").isBlank()) throw new ApiException(409, "STRATEGY_NOT_APPROVED", "Only an approved, signed strategy version can be activated");
         if (!ALGORITHM.equals(algorithm(r))) throw new ApiException(409, "STRATEGY_RESIGN_REQUIRED", "This version carries a legacy HMAC signature; register a new version and approve it again");
+        if (keyStatus(r).equals("untrusted")) throw new ApiException(409, "STRATEGY_RESIGN_REQUIRED", "This version was signed with a key that is no longer trusted; register a new version and approve it again");
         Instant now = Instant.now();
         Object to = PlatformService.col(r, "effective_to");
         if (now.isBefore(Instant.parse(p.text(r, "effective_from"))) || (to != null && !now.isBefore(Instant.parse(to.toString()))))
