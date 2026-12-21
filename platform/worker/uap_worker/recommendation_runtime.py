@@ -26,6 +26,22 @@ def assets(context):
         if '/' in name or '\\' in name or not name.endswith('.py') or hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()!=expected:raise WorkerError('RECOMMENDATION_EXECUTOR_CHANGED','当前执行器与域包固定版本不一致',409)
     return value
 
+def diversity_keys(product,entities):
+    """Diversity-constraint keys of a product, read as the bank data contract defines them (2026-12-21).
+
+    The issuer comes from the product's fresh registered_product record (matched by registration_id) and, failing that,
+    from product.issuer; several matching registrations naming different issuers leave it unknown rather than guessed.
+    The contract has no product family yet: product.product_family is passed through so it takes effect once the bank adds it.
+    """
+    data=product.get('data',{});registration=data.get('registration_id');issuer=None;source=None
+    if registration:
+        named={row['data'].get('issuer_id') for row in entities.get('registered_product',[]) if fresh(row) and row.get('data',{}).get('registration_id')==registration}
+        named.discard(None);named.discard('')
+        if len(named)==1:issuer=named.pop();source='registered_product'
+        elif len(named)>1:return {'issuer_id':None,'product_family':data.get('product_family'),'issuerSource':'AMBIGUOUS_REGISTRATION'}
+    if issuer is None and isinstance(data.get('issuer'),str) and data['issuer'].strip():issuer=data['issuer'].strip();source='product'
+    return {'issuer_id':issuer,'product_family':data.get('product_family'),'issuerSource':source}
+
 def accepted(row):
     return fresh(row) and row.get('meta',{}).get('data_mode') in {'TEST_ONLY_BANK_RECORDS','UPSTREAM','VERIFIED_SERVICE'} and bool(row.get('data',{}).get('evidence'))
 
@@ -190,7 +206,7 @@ async def prepare(args,context):
         if len(shares)==1:request['product_share_id']=shares[0]['data']['id']
         await c.call('bank.facts.query',request,context,validate_access=False)
         checked_by_product[pid]=(await c.call('bank.facts.check',request,context,validate_access=False))['data']
-    kinds=['customer','account','risk_assessment','product','product_share','product_terms','loan_policy','product_document','qualification','risk_scheme_mapping','holding','holding_lot','limit_check','liquidity_quote','calendar','quote','check_definition','housing_exception','loan_application_evidence','bank_record','sale_state']
+    kinds=['customer','account','risk_assessment','product','product_share','product_terms','loan_policy','product_document','qualification','risk_scheme_mapping','holding','holding_lot','limit_check','liquidity_quote','calendar','quote','registered_product','check_definition','housing_exception','loan_application_evidence','bank_record','sale_state']
     snapshot=(await c.snapshot(kinds,context))['data'];entities=snapshot['entities'];revision=snapshot['revision'];coverage=snapshot['domain_coverage'];products=[x for x in entities['product'] if x['data'].get('kind')==kind]
     if {x['data']['id'] for x in products}!={x['data']['id'] for x in candidates}:raise WorkerError('BANK_REVISION_CONFLICT','候选范围在取数期间变化',409)
     evaluations=[];eligible=[]
@@ -219,7 +235,7 @@ async def prepare(args,context):
         decisive=decisive_atoms(engine,root,F) if conclusion==F else set();evaluation['decisiveFalseAtoms']=[x for x in atoms if x['id'] in decisive]
         if conclusion==T:
             docs=[x for x in entities['product_document'] if x['data'].get('product_id')==pid and readable_document(x)];pd=product['data'];available=[x['data'].get('cash_available_at') for x in entities['liquidity_quote'] if x['data'].get('product_id')==pid and fresh(x) and x['data'].get('cash_available_at')]
-            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),'issuer_id':pd.get('issuer_id'),'product_family':pd.get('product_family'),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':metric('purpose_match'),'credit_path':metric('credit_path'),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None}})
+            eligible.append({'product_id':pid,'product_share_id':evaluation['product_share_id'],'kind':kind,'registration_id':pd.get('registration_id'),**diversity_keys(product,entities),'fee_description':bool(pd.get('fee_terms')),'cash_available_at':min(available) if available else None,'metrics':{'document_available':int(bool(docs)),'risk_headroom':max(0,(engine.assessment or {}).get('data',{}).get('grade',0)-getattr(engine,'applicable_risk',0)) if mode=='wealth' else 0,'purpose_match':metric('purpose_match'),'credit_path':metric('credit_path'),'term_match':None if pd.get('term_days') is None else str(Decimal(1)/(1+abs(Decimal(pd['term_days'])-Decimal(intent.get('max_term_days',pd['term_days']))))),'yield_score':None}})
     await c.access(context);graph,targets=graph_for(evaluations,revision,mode);unknown=[e for e in evaluations if e['truth']==U]
     complete=coverage.get('product',{}).get('complete') is True
     base.update(state=aggregate(len(eligible),len(unknown),complete),intent=intent,missingQuestions=sorted({a['name'] for e in unknown for a in e['decisiveUnknownAtoms']}),evaluations=evaluations,eligibleCandidates=eligible,candidateCount=len(products),unknownCount=len(unknown),candidateScopeComplete=complete,sourceRevision=revision,authorizationRevision=c.authorization,toolRecords=c.calls,dataGraph=graph,expectedTargets=targets,quality={'classification':'BANK_SCENARIO_RULE_EVALUATION','dataModes':sorted({x['meta'].get('data_mode','UNKNOWN') for rows in entities.values() for x in rows}),'coverage':coverage},ontologyBinding={'id':model['id'],'version':model['version'],'sourceBundle':model['sourceBundle'],'sourceZipSha256':model['sourceZipSha256'],'runtimeSha256':asset['model']['sha256'],'ruleFileSha256':model['ruleFileSha256'],'platformSourceBindings':[bound],'businessApproval':False})
