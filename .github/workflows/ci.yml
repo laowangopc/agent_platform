@@ -176,7 +176,8 @@ jobs:
     timeout-minutes: 30
     services:
       postgres:
-        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        # the delivery image (deploy/compose.yaml), so knowledge search runs on real pgvector
+        image: pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9
         env: {POSTGRES_USER: ci_admin, POSTGRES_PASSWORD: ci-test-only, POSTGRES_DB: postgres}
         ports: ['5432:5432']
         options: >-
@@ -185,15 +186,20 @@ jobs:
       UAP_WORKER_STATE_DSN: postgresql://worker_app@127.0.0.1:5432/uap_worker
       UAP_HARNESS_POSTGRES_DSN: postgresql://worker_app@127.0.0.1:5432/uap_worker
       UAP_WORKER_DB_PASSWORD: worker-test-only
+      UAP_TEST_KNOWLEDGE_DSN: postgresql://knowledge_app:knowledge-test-only@127.0.0.1:5432/uap_knowledge
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {lfs: false}
-      - name: Worker state database (UTF8, as db-bootstrap creates it)
+      - name: Worker state and knowledge databases (UTF8 and pgvector, as db-bootstrap creates them)
         env: {PGPASSWORD: ci-test-only}
         run: |
           psql -h 127.0.0.1 -U ci_admin -d postgres -v ON_ERROR_STOP=1 \
             -c "CREATE ROLE worker_app LOGIN PASSWORD 'worker-test-only'" \
-            -c "CREATE DATABASE uap_worker OWNER worker_app ENCODING 'UTF8' TEMPLATE template0"
+            -c "CREATE DATABASE uap_worker OWNER worker_app ENCODING 'UTF8' TEMPLATE template0" \
+            -c "CREATE ROLE knowledge_app LOGIN PASSWORD 'knowledge-test-only'" \
+            -c "CREATE DATABASE uap_knowledge OWNER knowledge_app ENCODING 'UTF8' TEMPLATE template0"
+          psql -h 127.0.0.1 -U ci_admin -d uap_knowledge -v ON_ERROR_STOP=1 \
+            -c "CREATE EXTENSION IF NOT EXISTS vector" -c "GRANT ALL ON SCHEMA public TO knowledge_app"
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: {version: '0.8.22'}
       - name: Worker environment

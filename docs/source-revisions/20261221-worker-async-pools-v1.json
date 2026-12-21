@@ -10,20 +10,28 @@
     "Harness checkpointer 改为 AsyncPostgresSaver(conn=池 uap-harness)（UAP_HARNESS_DB_POOL_SIZE，默认 4），运行只在读写检查点时占用连接；setup 每个池只执行一次，并加锁避免并发首次 setup 撞上迁移表主键",
     "指标 uap_worker_db_pool 增加 pool 标签（state、knowledge、harness），告警与 Grafana 看板按 pool 分组",
     "连接预算：Core +（状态库 + 知识库 + Harness）×（副本数 + 1）+ Temporal × 2 + Keycloak + 10 ≤ max_connections，默认 max_connections 调到 250（8 个副本时需要 242）；compose、.env.example 同步",
-    "文档：交付手册 §8.3.1、deploy/README、CURRENT、重构方案第 3 期"
+    "文档：交付手册 §8.3.1、deploy/README、CURRENT、重构方案第 3 期",
+    "CI python-postgres job 改用交付镜像 pgvector/pgvector:0.8.0-pg16（按摘要固定），建 uap_knowledge 库和 vector 扩展；新增 tests/test_knowledge_pgvector.py 在真实 pgvector 上跑知识库入库与检索（用户 2026-12-21 的选择）"
   ],
   "verification": {
     "worker": "新增 tests/test_async_pools.py 7 项：同一循环复用同一池、不同循环各建一个；池大小校验；知识库建表每个池只执行一次、事务失败后下次重试建表、取不到连接返回 KNOWLEDGE_DATABASE_UNAVAILABLE；指标按池汇总；本机 PostgreSQL 16 上 6 个并发运行共用一个上限为 2 的 Harness 池全部完成（先前首次并发 setup 撞上 checkpoint_migrations 主键，加锁后通过）。Worker 全量 tests 在 PostgreSQL 上 1590 通过、15 跳过，在 SQLite 上 1588 通过、17 跳过；integration_mvp/tests 在 PostgreSQL 上 250 通过、3 跳过",
     "scripts": "scripts/tests 357 项通过；连接预算测试改为新公式：默认值 8 个副本时 242/250，max_connections 200 或知识库池 6 时拒绝，1 个副本时 116 个连接",
     "core": "未改 Core；Maven reactor 回归 479 项全部通过（PostgresMigrationIT 本次未设数据库地址，跳过）",
-    "checks": "line_endings、lint_changed（All checks passed）、current_versions --check、gitleaks（no leaks found）均通过（对比基准为 PR #41 分支）"
+    "checks": "line_endings、lint_changed（All checks passed）、current_versions --check、gitleaks（no leaks found）均通过（对比基准为 PR #41 分支）",
+    "knowledge": "tests/test_knowledge_pgvector.py 4 项，本机 PostgreSQL 16 + pgvector 0.6.0（CI 为 0.8.0）上通过：入库后按主体过滤（本人、全租户“*”、他租户不可见）、minScore 过滤、按数据集过滤、重新入库替换分块、他人覆盖返回 KNOWLEDGE_DOCUMENT_DENIED 且事务回滚未留下任何写入、6 个入库加 10 个检索并发共用上限为 2 的池全部完成。向量为 TEST_ONLY 关键词计数，对象存储为内存假实现，Core 复核授权为桩；SQL、向量检索、权限过滤、事务和连接池是真实的。按 CI 环境变量跑 Worker 全量 tests：1594 通过、15 跳过"
   },
   "notCovered": [
-    "没有在带 pgvector 的 PostgreSQL 上实际执行知识库入库和检索（CI 的 PostgreSQL 镜像没有 pgvector），只用假连接池做了单元测试",
+    "知识库测试用 TEST_ONLY 关键词向量、内存对象存储和授权桩；没有接真实嵌入模型、S3 和 Core",
     "没有实际启动 Compose 栈核对新参数",
     "没有重跑容量测试"
   ],
   "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 18337,
+      "sha256": "da235b3e2e09d330d2aeb9516ac5e5eb2b0ae2929bac2442475668c7d89a9e28",
+      "operation": "modified"
+    },
     {
       "path": "docs/CURRENT.md",
       "bytes": 16440,
@@ -88,6 +96,12 @@
       "path": "platform/worker/tests/test_async_pools.py",
       "bytes": 7241,
       "sha256": "0eb850851f55ad99195711f3ea2bb2918e308ca59f62885ebaa649cb3e25e57f",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/tests/test_knowledge_pgvector.py",
+      "bytes": 6445,
+      "sha256": "785c4405664a82ad2a9c3ca8d06be15582bd58b00b4b7a5cb43afb4edb9b71a5",
       "operation": "added"
     },
     {
