@@ -22,9 +22,13 @@ allow if {
 # governance endpoints closed to accounts that hold only this role. Every manage and write stays closed here.
 # harness.read: the same user opens their own assistant sessions (智能助理, /api/business/agent-chat); Core keeps
 # /api/harness closed to them and turns are submitted through business.submit, never harness.manage.
+# analytics.read, analytics.query: read-only 自助查询 over snapshots, still filtered by data.read and field read roles;
+# metric and card writes keep their manage actions. collaboration.read: read-only 项目协作, limited by Core to projects
+# an ADMIN added the account to; collaboration.manage stays closed.
 business_user_reads := {
   "business.read", "package.read", "domain.read", "data.read",
   "snapshot.read", "run.read", "execution.read", "capability.read", "harness.read",
+  "analytics.read", "analytics.query", "collaboration.read",
 }
 allow if {
   input.context.tenantId != ""
