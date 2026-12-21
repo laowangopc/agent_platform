@@ -1,6 +1,8 @@
 # 产品推荐受控工具链
 
-2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.5`，可导入文件在`patch-1.1.5/package.json`。与 1.1.4 相比只换了执行器：策略授权的签名从 HMAC 改为 Ed25519，Worker 只用公钥验签，并支持密钥轮换后的过渡期（旧公钥列在 `UAP_STRATEGY_RETIRED_VERIFY_KEYS` 时仍被信任）；新增固定 `ed25519.py`（标准库实现），并重新固定 `strategy_grants.py`；条件绑定、策略配置和排序规则不变。1.1.4 与旧执行器绑定，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`，保留原文件不改。
+2026-12-21 起当前业务能力包为`wealth-loan-recommendation-runtime@1.1.6`，可导入文件在`patch-1.1.6/package.json`。与 1.1.5 相比只换了执行器：多样性约束所用的发行机构改为按银行数据契约读取（先取登记产品 `registered_product.issuer_id`，没有再取产品的 `issuer`），最终快照随之多读 `registered_product`；条件绑定、策略配置和排序规则不变，1.1.5 保留原文件。
+
+同日稍早的 1.1.5：与 1.1.4 相比只换了执行器：策略授权的签名从 HMAC 改为 Ed25519，Worker 只用公钥验签，并支持密钥轮换后的过渡期（旧公钥列在 `UAP_STRATEGY_RETIRED_VERIFY_KEYS` 时仍被信任）；新增固定 `ed25519.py`（标准库实现），并重新固定 `strategy_grants.py`；条件绑定、策略配置和排序规则不变。1.1.4 与旧执行器绑定，在新 Worker 上返回 `RECOMMENDATION_EXECUTOR_CHANGED`，保留原文件不改。
 
 2026-12-02 第 4 期第 3 块：当时业务能力包为`wealth-loan-recommendation-runtime@1.1.4`，可导入文件在`patch-1.1.4/package.json`。与 1.1.3 相比：排序只使用 Core 策略注册表中经独立复核人审批、签名并已启用的策略版本，没有就拒绝排序（见下文"策略注册表"）；策略配置 2.0.0 和排序规则本身不变。1.1.3 及更早的包与执行器绑定，新版执行器不再接受它们。
 
@@ -37,7 +39,7 @@
 2. 运行以下命令，生成新的包版本：
 
 ```
-python build_rule_bindings_version.py --source-package patch-1.1.5/package.json --bindings 新绑定.json --package-version 1.1.6 --output 新域包-v1.1.6.json
+python build_rule_bindings_version.py --source-package patch-1.1.6/package.json --bindings 新绑定.json --package-version 1.1.7 --output 新域包-v1.1.7.json
 ```
 
 生成器会做这些检查：
@@ -55,7 +57,7 @@ python build_rule_bindings_version.py --source-package patch-1.1.5/package.json 
 编辑一份新策略配置，增加配置版本及相关profile版本，然后运行：
 
 ```powershell
-python build_strategy_version.py --source-package patch-1.1.5/package.json --strategy-config 新策略.json --package-version 1.1.6 --output 新域包-v1.1.6.json
+python build_strategy_version.py --source-package patch-1.1.6/package.json --strategy-config 新策略.json --package-version 1.1.7 --output 新域包-v1.1.7.json
 ```
 
 生成器检查配置并写新文件，不访问网络、不发布、不覆盖旧包；保持Skill、执行器和SHACL资产不变。通过平台原`POST /packages`导入，发布新固定版本，再按现有环境部署接口切换；生产策略仍需业务确认。包内strategy的id、version、sha256、参数、灰度比例及稳定主体分桶记录随每次执行保存。百分比0为默认策略、100为候选策略，1到99按固定分桶选择；同一主体固定落桶。
@@ -72,7 +74,10 @@ python build_strategy_version.py --source-package patch-1.1.5/package.json --str
   - `rejected`：规则判定为否的候选，附原因 `RULE_NOT_SATISFIED`、`REQUEST_CONSTRAINT_NOT_MET`，以及导致判否的条件编号和原因码；
   - `unknown`：规则未知的候选，附原因 `RULE_UNKNOWN`，以及决定结果的未知条件编号和原因码；
   - 这几项只写产品编号、条件编号和原因码，不写客户事实值。`excluded` 保持原含义。
-- **多样性约束（可选）。** `diversityConstraints` 最多 2 条，每条 `{"key": "issuer_id" | "product_family", "maxPerKey": 1～3, "missing": "exclude" | "ignore"}`。按得分顺序选取，某个取值已达上限的候选不进入排名。缺少该字段时，`exclude` 表示不进入排名，`ignore` 表示不受这条约束限制。当前模拟数据没有发行人和产品族字段，所以两个基线策略没有配置这项约束；只有 TEST_ONLY 示例 `wealth-candidate` 2.0.0 配了一条。
+- **多样性约束（可选）。** `diversityConstraints` 最多 2 条，每条 `{"key": "issuer_id" | "product_family", "maxPerKey": 1～3, "missing": "exclude" | "ignore"}`。按得分顺序选取，某个取值已达上限的候选不进入排名。缺少该字段时，`exclude` 表示不进入排名，`ignore` 表示不受这条约束限制。取值来源（2026-12-21 起，推荐包 1.1.6）：
+  - `issuer_id` 先取与产品 `registration_id` 相同、仍然有效的登记产品记录（`registered_product.issuer_id`）；多条登记记录给出不同发行机构时视为未知，不做猜测；没有登记记录时取产品的 `issuer`。排序候选中的 `issuerSource` 记下实际来源。
+  - `product_family` 银行数据契约中还没有，需要银行扩展契约；Worker 已按同名字段透传，银行补上即可生效。
+  - 仓库留存的银行数据样本中，登记产品的 `issuer_id` 和产品的 `issuer` 都为空，所以两个基线策略仍未配置这项约束；只有 TEST_ONLY 示例 `wealth-candidate` 2.0.0 配了一条。银行补齐数据后，如需启用，请登记新的策略版本并经复核、启用（交付手册 §8.6）。
 - 1.1.3 由 `build_strategy_version.py` 从 1.1.2 生成。生成器用已安装的执行器校验策略，并同时重新固定执行器文件的摘要。
 
 ### 策略注册表（推荐包 1.1.4，第 4 期第 3 块）

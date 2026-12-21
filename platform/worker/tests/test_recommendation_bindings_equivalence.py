@@ -160,7 +160,7 @@ def test_legacy_ranking_bonuses_come_from_the_asset():
 
 def test_the_worker_copy_of_the_bindings_is_the_package_asset():
     assert json.loads(new_br.DEFAULT_BINDINGS.read_text(encoding='utf-8')) == BINDINGS
-    package = json.loads((RESOURCES / 'patch-1.1.5' / 'package.json').read_text(encoding='utf-8'))
+    package = json.loads((RESOURCES / 'patch-1.1.6' / 'package.json').read_text(encoding='utf-8'))
     assert package['metadata']['recommendationAssets']['atomBindings']['content'] == BINDINGS
 
 

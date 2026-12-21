@@ -1,0 +1,71 @@
+{
+  "revisionId": "20261221-recommendation-diversity-keys-v1",
+  "recordedAt": "2026-12-21T08:35:12.029622+00:00",
+  "baseCommit": "40daabd48a64bd4a8301bb7494c544014faeb262",
+  "scope": "推荐排序多样性键按银行数据契约读取发行机构；不编造数据，产品族待银行扩展契约，基线策略不启用该约束（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "Worker recommendation_runtime：最终快照增加公开实体 registered_product；新增 diversity_keys()，发行机构先取同一 registration_id、仍有效且唯一的 registered_product.issuer_id，取不到再用 product.issuer；多条登记记录给出不同发行机构时记为未知（AMBIGUOUS_REGISTRATION）；product_family 原样透传；候选记录 issuerSource",
+    "修正原先读取契约中不存在的 product.issuer_id，导致发行机构多样性约束永远取不到值的问题",
+    "推荐包 1.1.6：由 1.1.5 经 build_rule_bindings_version.py 生成，只更新版本号和 recommendation_runtime.py 的执行器摘要；1.1.5 保留",
+    "文档：推荐包 README、CURRENT、私有化交付手册 §8.6 说明发行机构来源、产品族需要契约扩展、现有样本为空故基线策略不启用"
+  ],
+  "verification": [
+    "Worker 全量 pytest：1587 passed，16 skipped（含新增 test_recommendation_diversity_keys.py 5 项，覆盖登记优先、产品回退、过期与冲突、产品族透传、端到端 rank() 的 DIVERSITY_LIMIT）",
+    "scripts/tests：356 passed",
+    "全量 Maven reactor（mvn -o test）通过"
+  ],
+  "notCovered": [
+    "未在真实银行数据服务上验证：仓库留存的样本中 product.issuer 和 registered_product 均没有发行机构值；产品族字段契约中不存在",
+    "基线策略未启用多样性约束，启用需登记新策略版本并审批"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 15826,
+      "sha256": "adcdb587f2f1425225a05c8662aba0a00015bf4c66179e254aaccc4232270705",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 93058,
+      "sha256": "0ea74f5e4f7027e90a5e226d02464de63cf2841545a822d0869f8f6f11f13c38",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_product_recommendation.py",
+      "bytes": 12293,
+      "sha256": "43761948f45e9ae21f04ff8cd1837b95d0a245740819cdcf18a758ac5361b1bc",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_recommendation_bindings_equivalence.py",
+      "bytes": 12816,
+      "sha256": "5177d7a0c0a44af96eb2e235a96efebd9ed8d6e64571e596c462ac977f194fd0",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/recommendation_runtime.py",
+      "bytes": 32326,
+      "sha256": "8ea15bef70e72dee49821ab24240c3a46bb445624cee2cb6f6b7534d4d113aee",
+      "operation": "modified"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/README.md",
+      "bytes": 12673,
+      "sha256": "aa453db6abb01e750528cf4d41fdaaa85e869366cbfdd86a75cfa4035e194775",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_recommendation_diversity_keys.py",
+      "bytes": 4551,
+      "sha256": "a02e2fc7c7029b5052ca2cbfedf9e74302c424af1b5dabe86f602dbae812cf09",
+      "operation": "added"
+    },
+    {
+      "path": "resources/product-recommendation-20261112/patch-1.1.6/package.json",
+      "bytes": 34212,
+      "sha256": "0cc9cb83a205dde8e0c5df03700c6e551e5133f36a95cb15f418144c19d6e2e6",
+      "operation": "added"
+    }
+  ]
+}
