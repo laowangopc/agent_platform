@@ -15,11 +15,13 @@ It adds no behaviour of its own: every command runs the existing, tested tooling
   uapctl create-admin --env-file ENV [MODE] --username NAME --tenant TENANT [--first-name N --last-name N] [--password-file FILE]
   uapctl backup | restore | recovery-check | upgrade-check | upgrade | rollback | verify
                       --env-file ENV [MODE] ...      see scripts/deploy_tool.py --help for each command's arguments
+  uapctl cluster-refresh --env-file ENV --multi-host|--worker-host [MODE]   apply a new cluster CRL without a restart
   uapctl offline-export | offline-export-candidate | offline-import --env-file ENV ...
   uapctl drill        --env-file DRILL_ENV --bundle CANDIDATE --work NEW_DIR --output NEW_EVIDENCE_DIR [--upgrade-bundle B]
                       delivery drill on a drill deployment; see scripts/delivery-drill.py --help
 
-MODE flags select Compose overlays exactly as scripts/deploy_tool.py does: --banking --pdf --governed-query --production --egress --external-s3 --observability --recovery.
+MODE flags select Compose overlays exactly as scripts/deploy_tool.py does: --banking --pdf --governed-query --production --egress --external-s3 --observability --recovery
+--multi-host (main host of a cross-host deployment) --worker-host (secondary host: only the Worker).
 The mock overlay is selected automatically when the environment's UAP_DATA_MODE is mock.
 """
 from __future__ import annotations
@@ -34,8 +36,9 @@ sys.dont_write_bytecode = True
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / 'scripts'
-MODE_FLAGS = ('--banking', '--pdf', '--governed-query', '--production', '--egress', '--external-s3', '--observability', '--recovery')
-DEPLOY_TOOL = {'check': 'config-check', 'backup': 'backup', 'restore': 'restore', 'recovery-check': 'recovery-check',
+MODE_FLAGS = ('--banking', '--pdf', '--governed-query', '--production', '--egress', '--external-s3', '--observability', '--recovery',
+              '--multi-host', '--worker-host')
+DEPLOY_TOOL = {'check': 'config-check', 'cluster-refresh': 'cluster-refresh', 'backup': 'backup', 'restore': 'restore', 'recovery-check': 'recovery-check',
                'upgrade-check': 'upgrade-check', 'upgrade': 'upgrade', 'rollback': 'rollback', 'verify': 'verify',
                'offline-export': 'images-export', 'offline-export-candidate': 'images-export-candidate', 'offline-import': 'images-import'}
 COMPOSE = {'pull': ['pull', '--ignore-buildable', '--policy', 'missing'], 'build': ['build'], 'up': ['up', '-d', '--no-build', '--pull', 'never'],

@@ -40,13 +40,15 @@ public class ProductStudioAgentAdapter implements AgentAdapter {
     static final long DOWNLOAD_LIMIT = 300L * 1024 * 1024;
 
     final Json json;
-    final String worker, serviceToken;
-    final HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
+    final WorkerEndpoints workers;
+    final String serviceToken;
+    final HttpClient client;
 
-    public ProductStudioAgentAdapter(Environment env, Json json) {
+    public ProductStudioAgentAdapter(Environment env, Json json, WorkerEndpoints workers) {
         this.json = json;
-        this.worker = env.getProperty("uap.worker-url", "http://127.0.0.1:8092").replaceAll("/+$", "");
+        this.workers = workers;
+        this.client = workers.secure(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5))
+                .followRedirects(HttpClient.Redirect.NEVER)).build();
         this.serviceToken = env.getProperty("uap.service-token", "");
     }
 
@@ -77,14 +79,16 @@ public class ProductStudioAgentAdapter implements AgentAdapter {
         if (serviceToken.isBlank()) {
             throw new ApiException(503, "PRODUCT_STUDIO_UNAVAILABLE", "产研智能体暂不可用：未配置内部服务身份");
         }
-        return HttpRequest.newBuilder(URI.create(worker + "/internal/workbench/channel/" + path)).timeout(Duration.ofSeconds(60))
+        return HttpRequest.newBuilder(URI.create(workers.primary() + "/internal/workbench/channel/" + path)).timeout(Duration.ofSeconds(60))
                 .header("X-UAP-Service-Token", serviceToken).header("X-UAP-Workbench-Mode", "channel")
                 .header("X-UAP-Tenant", encoded(caller.who().tenantId())).header("X-UAP-Channel", encoded(caller.channelId()));
     }
 
     <T> HttpResponse<T> send(HttpRequest.Builder builder, String path, HttpResponse.BodyHandler<T> handler) {
         try {
-            return OutboundTracing.send(client, builder, "uap-worker", "/internal/workbench/channel/" + path, handler);
+            // Any Worker serves the channel (shared state database and files); the next one is tried only when no connection opened.
+            return workers.call(base -> OutboundTracing.send(client, builder.copy().uri(URI.create(base + "/internal/workbench/channel/" + path)),
+                    "uap-worker", "/internal/workbench/channel/" + path, handler));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new ApiException(503, "PRODUCT_STUDIO_UNAVAILABLE", "产研智能体请求被中断");

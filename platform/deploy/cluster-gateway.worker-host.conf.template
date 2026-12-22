@@ -1,0 +1,59 @@
+# Secondary host's cross-host TLS gateway (compose.worker-host.yaml).
+#  - 8443: Core on the main host calls this host's Worker; only clients with a cluster CA certificate get through.
+#  - 7233, 9000, 8088, 8091: this host's Workers reach the main host's Temporal, MinIO, Core and semantic service in
+#    plaintext on the host-local network; the gateway carries them to the main host with mutual TLS and checks the main
+#    host's certificate against the cluster CA and the name ${UAP_CLUSTER_TLS_NAME}.
+worker_processes 2;
+pid /tmp/cluster-gateway.pid;
+error_log stderr warn;
+# After a reload (uapctl cluster-refresh) connections accepted under the old CRL are closed within this time.
+worker_shutdown_timeout 5m;
+events { worker_connections 1024; }
+stream {
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    log_format cluster '$remote_addr $server_port $status $bytes_sent $bytes_received $session_time $ssl_client_s_dn';
+    access_log /dev/stdout cluster;
+    server {
+        listen 8443 ssl;
+        ssl_certificate /run/uap-cluster/cert.pem;
+        ssl_certificate_key /run/uap-cluster/key.pem;
+        ssl_client_certificate /run/uap-cluster/ca.pem;
+        ssl_crl /run/uap-cluster/crl.pem;
+        # No session resumption (either direction): a resumed session is not checked against the CRL again.
+        ssl_session_cache off;
+        ssl_session_tickets off;
+        ssl_verify_client on;
+        ssl_verify_depth 3;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        proxy_connect_timeout 5s;
+        proxy_timeout 1h;
+        proxy_pass $worker_backend;
+    }
+    map $server_port $worker_backend { default worker:8092; }
+    map $server_port $main_backend {
+        7233 ${UAP_CLUSTER_BIND_IP}:7233;
+        9000 ${UAP_CLUSTER_BIND_IP}:9000;
+        8088 ${UAP_CLUSTER_BIND_IP}:8088;
+        8091 ${UAP_CLUSTER_BIND_IP}:8091;
+    }
+    server {
+        listen 7233;
+        listen 9000;
+        listen 8088;
+        listen 8091;
+        proxy_connect_timeout 5s;
+        proxy_timeout 1h;
+        proxy_pass $main_backend;
+        proxy_ssl on;
+        proxy_ssl_certificate /run/uap-cluster/cert.pem;
+        proxy_ssl_certificate_key /run/uap-cluster/key.pem;
+        proxy_ssl_trusted_certificate /run/uap-cluster/ca.pem;
+        proxy_ssl_crl /run/uap-cluster/crl.pem;
+        proxy_ssl_verify on;
+        proxy_ssl_verify_depth 3;
+        proxy_ssl_name ${UAP_CLUSTER_TLS_NAME};
+        proxy_ssl_server_name on;
+        proxy_ssl_protocols TLSv1.2 TLSv1.3;
+        proxy_ssl_session_reuse off;
+    }
+}

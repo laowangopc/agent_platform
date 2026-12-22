@@ -85,6 +85,14 @@ uap:
   semantic-url: ${UAP_SEMANTIC_URL:http://127.0.0.1:8091}
   semantic-timeout-seconds: ${UAP_SEMANTIC_TIMEOUT_SECONDS:90}
   worker-url: ${UAP_WORKER_URL:http://127.0.0.1:8092}
+  # Comma-separated Worker addresses (cross-host replicas); empty means only worker-url above.
+  worker-urls: ${UAP_WORKER_URLS:}
+  # Mutual TLS to Workers on other hosts (https addresses above): the cluster CA, Core's certificate and PKCS#8 key.
+  worker-tls-ca-file: ${UAP_WORKER_TLS_CA_FILE:}
+  worker-tls-cert-file: ${UAP_WORKER_TLS_CERT_FILE:}
+  worker-tls-key-file: ${UAP_WORKER_TLS_KEY_FILE:}
+  # CRLs of the cluster CA; re-read when the file changes, no restart needed.
+  worker-tls-crl-file: ${UAP_WORKER_TLS_CRL_FILE:}
   allowed-origins: ${UAP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   outbox-enabled: ${UAP_OUTBOX_ENABLED:true}
   secret-key: ${UAP_SECRET_KEY:}

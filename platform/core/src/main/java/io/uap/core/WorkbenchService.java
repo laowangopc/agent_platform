@@ -18,16 +18,18 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 /** One authenticated Core boundary; the Python runtime never receives browser JWTs. */
 @Service
 public class WorkbenchService {
- private final String worker,serviceToken,publicOrigin;
+ private final String serviceToken,publicOrigin;
+ private final WorkerEndpoints workers;
  private final PlatformUserService users;
- private final HttpClient client=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER).build();
+ private final HttpClient client;
  private static final int REQUEST_LIMIT=8_000_000;
  private static final long RESPONSE_LIMIT=300L*1024*1024;
  private static final ScheduledExecutorService DEADLINES=Executors.newSingleThreadScheduledExecutor(r->{var thread=new Thread(r,"workbench-stream-deadline");thread.setDaemon(true);return thread;});
  private static final Set<String> REQUEST_HEADERS=Set.of("accept","content-type","last-event-id","mcp-protocol-version","mcp-session-id");
  private static final Set<String> RESPONSE_HEADERS=Set.of("content-type","content-disposition","x-content-sha256","mcp-protocol-version","mcp-session-id","allow","retry-after");
- public WorkbenchService(Environment env,PlatformUserService users){
-  this.users=users;worker=env.getProperty("uap.worker-url","http://127.0.0.1:8092").replaceAll("/+$","");
+ public WorkbenchService(Environment env,PlatformUserService users,WorkerEndpoints workers){
+  this.users=users;this.workers=workers;
+  client=workers.secure(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER)).build();
   serviceToken=env.getProperty("uap.service-token","");
   publicOrigin=env.getProperty("UAP_WORKBENCH_PUBLIC_ORIGIN", "").replaceAll("/+$","");
  }
@@ -53,22 +55,25 @@ public class WorkbenchService {
   var route=WorkbenchPaths.publicRoute(request.getRequestURI());if(route==null)throw ApiException.missing();
   return proxy(request,"/internal/workbench/public/"+route.tenantKey()+route.path(),null);
  }
- private ResponseEntity<StreamingResponseBody> proxy(HttpServletRequest request,String path,Identity identity)throws IOException{
-  origin(request);if(serviceToken.isBlank())throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Internal service identity is not configured");
-  long declared=request.getContentLengthLong();if(declared>REQUEST_LIMIT)throw new ApiException(413,"REQUEST_TOO_LARGE","Request exceeds workspace size limit");
-  byte[] body=request.getInputStream().readNBytes(REQUEST_LIMIT+1);if(body.length>REQUEST_LIMIT)throw new ApiException(413,"REQUEST_TOO_LARGE","Request exceeds workspace size limit");
-  String query=request.getQueryString();URI target;
-  try{target=URI.create(worker+path+(query==null?"":"?"+query));}
-  catch(RuntimeException error){throw new ApiException(400,"BAD_REQUEST","Invalid request path");}
+ private HttpRequest.Builder builder(HttpServletRequest request,URI target,Identity identity,byte[] body){
   var builder=HttpRequest.newBuilder(target).timeout(Duration.ofSeconds(600)).header("X-UAP-Service-Token",serviceToken)
    .header("X-UAP-Workbench-Mode",identity==null?"public":"management");
   for(String name:REQUEST_HEADERS){String value=request.getHeader(name);if(value!=null)builder.header(name,value);}
   if(request.getHeader("Origin")!=null)builder.header("Origin",publicOrigin);
   if(identity!=null){builder.header("X-UAP-Tenant",encoded(identity.tenantId())).header("X-UAP-Subject",encoded(identity.subject())).header("X-UAP-Roles",String.join(",",identity.roles()));}
   else{String authorization=request.getHeader("Authorization");if(authorization!=null)builder.header("Authorization",authorization);}
-  builder.method(request.getMethod(),body.length==0?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body));
+  return builder.method(request.getMethod(),body.length==0?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body));
+ }
+ private ResponseEntity<StreamingResponseBody> proxy(HttpServletRequest request,String path,Identity identity)throws IOException{
+  origin(request);if(serviceToken.isBlank())throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Internal service identity is not configured");
+  long declared=request.getContentLengthLong();if(declared>REQUEST_LIMIT)throw new ApiException(413,"REQUEST_TOO_LARGE","Request exceeds workspace size limit");
+  byte[] body=request.getInputStream().readNBytes(REQUEST_LIMIT+1);if(body.length>REQUEST_LIMIT)throw new ApiException(413,"REQUEST_TOO_LARGE","Request exceeds workspace size limit");
+  String query=request.getQueryString();String target=path+(query==null?"":"?"+query);
+  try{URI.create(workers.primary()+target);}
+  catch(RuntimeException error){throw new ApiException(400,"BAD_REQUEST","Invalid request path");}
   HttpResponse<InputStream> upstream;
-  try{upstream=OutboundTracing.send(client,builder,"uap-worker",path,HttpResponse.BodyHandlers.ofInputStream());}
+  // Any Worker serves the workspace (shared state database and files); the next one is tried only when no connection opened.
+  try{upstream=workers.call(base->OutboundTracing.send(client,builder(request,URI.create(base+target),identity,body),"uap-worker",path,HttpResponse.BodyHandlers.ofInputStream()));}
   catch(InterruptedException error){Thread.currentThread().interrupt();throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Workspace request was interrupted");}
   catch(IOException error){throw new ApiException(503,"WORKBENCH_UNAVAILABLE","Workspace runtime is temporarily unavailable");}
   var deadline=DEADLINES.schedule(()->{try{upstream.body().close();}catch(IOException ignored){}},600,TimeUnit.SECONDS);

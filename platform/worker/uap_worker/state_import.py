@@ -60,11 +60,11 @@ def import_store(store, raw) -> dict:
 
 
 def registered_stores():
-    # tool_gates stays on SQLite: its file is part of the executor digest pinned by the published bank recommendation
-    # package (resources/product-recommendation-20261112), so it changes only with a new package version.
-    from . import capabilities, collaboration_gateway, mcp, skill_plan, workbench_models
+    # tool_gates moved from its own SQLite file in recommendation package 1.1.7 (2026-12-21, Workers on several hosts).
+    from . import capabilities, collaboration_gateway, mcp, skill_plan, tool_gates, workbench_models
     from .harness import store as harness_store
-    return [collaboration_gateway.STORE, mcp.STORE, capabilities.ACTIONS, workbench_models.STORE, harness_store.STORE, skill_plan.STORE]
+    return [collaboration_gateway.STORE, mcp.STORE, capabilities.ACTIONS, workbench_models.STORE, harness_store.STORE, skill_plan.STORE,
+            tool_gates.STORE]
 
 
 def prepare() -> list:
