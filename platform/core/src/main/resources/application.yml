@@ -11,6 +11,13 @@ spring:
     url: ${UAP_DATABASE_URL:jdbc:h2:file:D:/CodexRuntime/universal-agent-platform/data/core;AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE}
     username: ${UAP_DATABASE_USER:sa}
     password: ${UAP_DATABASE_PASSWORD:}
+    # Phase 3 (2026-12-21): explicit, tunable pool. Size it inside PostgreSQL max_connections together with the other
+    # services (see the delivery manual's connection budget); a request waiting longer than the timeout fails fast.
+    hikari:
+      pool-name: uap-core
+      maximum-pool-size: ${UAP_DATABASE_POOL_SIZE:10}
+      minimum-idle: ${UAP_DATABASE_POOL_MIN_IDLE:2}
+      connection-timeout: ${UAP_DATABASE_CONNECTION_TIMEOUT_MS:10000}
   sql:
     init:
       mode: never

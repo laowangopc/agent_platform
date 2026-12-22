@@ -3,6 +3,11 @@
   "services": {
     "postgres": {
       "image": "pgvector/pgvector:0.8.0-pg16",
+      "command": [
+        "postgres",
+        "-c",
+        "max_connections=${UAP_POSTGRES_MAX_CONNECTIONS:-200}"
+      ],
       "environment": {
         "POSTGRES_DB": "uap",
         "POSTGRES_USER": "uap_admin",
@@ -158,6 +163,7 @@
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_WORKER_DB_POOL_SIZE": "${UAP_WORKER_DB_POOL_SIZE:-10}",
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
         "OTEL_SERVICE_NAME": "uap-worker",
@@ -265,6 +271,7 @@
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
         "UAP_WORKER_STATE_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
         "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@postgres:5432/uap_worker",
+        "UAP_WORKER_DB_POOL_SIZE": "${UAP_WORKER_DB_POOL_SIZE:-10}",
         "UAP_METRICS_HOST": "0.0.0.0",
         "UAP_METRICS_PORT": "9464",
         "OTEL_SERVICE_NAME": "uap-temporal-worker",
@@ -389,6 +396,7 @@
         "UAP_CORE_PORT": "8088",
         "UAP_DATABASE_URL": "jdbc:postgresql://postgres:5432/uap",
         "UAP_DATABASE_USER": "uap_app",
+        "UAP_DATABASE_POOL_SIZE": "${UAP_CORE_DB_POOL_SIZE:-10}",
         "UAP_SEMANTIC_URL": "http://semantic:8091",
         "UAP_SEMANTIC_TIMEOUT_SECONDS": "${UAP_SEMANTIC_TIMEOUT_SECONDS:-90}",
         "UAP_WORKER_URL": "http://worker:8092",
@@ -508,6 +516,7 @@
         "POSTGRES_USER": "temporal_app",
         "DBNAME": "temporal",
         "VISIBILITY_DBNAME": "temporal_visibility",
+        "SQL_MAX_CONNS": "${UAP_TEMPORAL_DB_MAX_CONNS:-20}",
         "SKIP_DB_CREATE": "true",
         "DEFAULT_NAMESPACE": "default"
       },
@@ -574,6 +583,7 @@
         "KC_DB": "postgres",
         "KC_DB_URL": "jdbc:postgresql://postgres:5432/keycloak",
         "KC_DB_USERNAME": "keycloak_app",
+        "KC_DB_POOL_MAX_SIZE": "${UAP_KEYCLOAK_DB_POOL_MAX_SIZE:-20}",
         "KC_BOOTSTRAP_ADMIN_USERNAME": "${UAP_KEYCLOAK_ADMIN:-uap-admin}",
         "KC_HOSTNAME": "${UAP_PUBLIC_IDENTITY_URL:-http://localhost:8180}",
         "KC_HEALTH_ENABLED": "true",

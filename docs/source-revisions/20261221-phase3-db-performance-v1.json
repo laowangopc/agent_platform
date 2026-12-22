@@ -1,0 +1,101 @@
+{
+  "revisionId": "20261221-phase3-db-performance-v1",
+  "recordedAt": "2026-12-21T10:37:24.779378+00:00",
+  "baseCommit": "40daabd48a64bd4a8301bb7494c544014faeb262",
+  "baseNote": "基于 main（PR #37 合并后）；与未合并的 PR #38、#39、#40 互不依赖",
+  "scope": "核对重构方案第 3 期中的“索引、连接池、目录缓存”：补上热点查询缺少的索引，显式配置并核对各服务的数据库连接池，评估后不做目录缓存，并如实更新状态（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "迁移 V33：agent_runs 新增按提交人、状态（含调度器 CREATED 扫描与审批队列）、快照、更新时间 4 个索引；collaboration_events、collaboration_files 新增按任务的索引",
+    "Core application.yml：Hikari 显式配置，池名 uap-core，上限 UAP_DATABASE_POOL_SIZE（默认 10），最小空闲 2，取连接超时 10 秒",
+    "Compose：PostgreSQL max_connections 由默认 100 调到 UAP_POSTGRES_MAX_CONNECTIONS（默认 200）；Keycloak 池上限 KC_DB_POOL_MAX_SIZE 由自带默认 100 收到 20；Temporal SQL_MAX_CONNS、Core 与 Worker 池大小显式传入；.env.example 同步",
+    "deploy_tool（uapctl check）：按 Core + Worker ×（副本数 + 1）+ Temporal × 2 + Keycloak + 40 核对连接总数不超过 max_connections，超出时报错并给出所需连接数",
+    "目录缓存评估后不做：目录按当前授权、发布和部署状态现查，读接口 p95 实测 18～129 毫秒已满足 SLO；按时间缓存会让撤权和下线在有效期内仍然可见",
+    "文档：交付手册新增 §8.3.1 数据库连接预算；deploy/README；CURRENT 性能基线一行；重构方案第 3 期状态"
+  ],
+  "verification": {
+    "core": "PostgresMigrationIT 在沙箱 PostgreSQL 16 上通过：迁移到 V33，设 enable_seqscan=off 后 8 条热点查询的 EXPLAIN 计划都使用新索引；不加 V33 时同一测试失败（idx_runs_subject 未被使用）。新增 DatabasePerformanceConfigTest 2 项：Hikari 池名、上限、最小空闲、超时按环境变量生效；H2 上迁移到 V33 且 6 个索引存在。Maven reactor 479 项全部通过",
+    "scripts": "scripts/tests 357 项通过；新增 test_database_connection_budget_fits_postgres_max_connections：compose、.env.example 与 deploy_tool 的变量名和默认值一致，默认值在 8 个 Worker 副本时正好用满 200，max_connections 改为 100 或 Keycloak 池调到 50 时 validate_deployment 拒绝，非法池大小拒绝；generate-env.py 生成的环境文件包含新变量",
+    "checks": "line_endings、lint_changed（All checks passed）、current_versions --check、gitleaks（no leaks found）均通过"
+  },
+  "notCovered": [
+    "这次没有重跑 capacity-check 容量测试，索引和连接池调整对 p95 的影响要在下次发版复测时验证",
+    "没有在真实规模数据（百万行 agent_runs）上测量建索引耗时和查询收益；EXPLAIN 核对是在空表上关闭顺序扫描后做的，证明索引可用，不证明收益大小",
+    "没有用实际启动的 Compose 栈核对 PostgreSQL、Keycloak、Temporal 读到新参数；只做了配置文件的静态核对",
+    "Worker 中知识库和 Harness 检查点仍是每次新建连接，只在连接预算中留了余量，没有改成连接池",
+    "目录缓存没有实现"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 16284,
+      "sha256": "8a7f45e4978b90a4fce36647b9dc8f9309f82adc9c5c5451515384888df69c05",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 94921,
+      "sha256": "c57c17118f3183b1a5af4d1cbb19c9c3e02a779a4bf66617d0b5e753391d1a90",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 25695,
+      "sha256": "aa3c816b0667aa3b56658af72137af3dbe9a676c9f90ae04f87a0463335cc53c",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 3879,
+      "sha256": "244e647dd8b361290ce48517932346c88caff5b2e13e9a6048254788fd7ebbe6",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/db/migration/V33__hot_query_indexes.sql",
+      "bytes": 1096,
+      "sha256": "91294805256cbda5edf2edde33983887d7d7bc39dd4d3e4e4e93e667eedf0c68",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/DatabasePerformanceConfigTest.java",
+      "bytes": 2199,
+      "sha256": "923b6de4f5faae5e38128821912235fccd570d264d27a664ceebd681b7a79029",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/PostgresMigrationIT.java",
+      "bytes": 5545,
+      "sha256": "3214bb9ef3329c5db68f1df35fdc9241ae41e5016f7c5e88459f1751f9a1000e",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 6394,
+      "sha256": "06ad87155e79e09c944621155fac9918488d798971fbfc03eecec7fb6d35d990",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 47326,
+      "sha256": "3cb71a88288ebedc96d17d281c7c04c3c952546073f8428d4ad5cf3cd814b546",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 28752,
+      "sha256": "3746497f5948781f0e757a1b085d0d72622b66710cf98a52adbbe7a8bd379db7",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 68636,
+      "sha256": "9aa8826aead6606b176c4794d83c86f37d9489554770040c8cc1f58d3bf1fb9d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 53378,
+      "sha256": "9a164b99b9c23e9e7e2602fd7aed4d5efea244f670de67c03a159199c0bfecb4",
+      "operation": "modified"
+    }
+  ]
+}

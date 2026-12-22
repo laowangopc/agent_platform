@@ -736,3 +736,43 @@ def test_worker_replicas_are_set_by_one_bounded_value_and_core_reaches_each(tmp_
     options = re.search(r'^ENV JDK_JAVA_OPTIONS="([^"]*)"$', dockerfile, re.M)
     assert options and '-Dsun.net.inetaddr.ttl=10' in options[1].split()
     assert '-Djdk.httpclient.keepalive.timeout=15' in options[1].split()
+
+
+def test_database_connection_budget_fits_postgres_max_connections(tmp_path):
+    """Phase 3 (2026-12-21): every pool on the shared PostgreSQL server is explicit and their sum leaves headroom."""
+    import pytest
+
+    def default(value):
+        match = re.fullmatch(r'\$\{([A-Z0-9_]+):-(\d+)\}', value)
+        assert match, value
+        return match.group(1), int(match.group(2))
+
+    command = services['postgres']['command']
+    assert command[:2] == ['postgres', '-c'] and command[2].startswith('max_connections=')
+    wired = dict([default(command[2].split('=', 1)[1]),
+                  default(services['core']['environment']['UAP_DATABASE_POOL_SIZE']),
+                  default(services['worker']['environment']['UAP_WORKER_DB_POOL_SIZE']),
+                  default(services['temporal-worker']['environment']['UAP_WORKER_DB_POOL_SIZE']),
+                  default(services['temporal']['environment']['SQL_MAX_CONNS']),
+                  default(services['keycloak']['environment']['KC_DB_POOL_MAX_SIZE'])])
+    # compose, .env.example and the deploy check agree on the names and default values
+    assert wired == deploy_tool.CONNECTION_BUDGET_DEFAULTS
+    example = (DEPLOY / '.env.example').read_text(encoding='utf-8')
+    for key, value in wired.items():
+        assert f'\n{key}={value}\n' in example, key
+    # defaults fit even at the largest allowed number of Worker replicas
+    used, limit = deploy_tool.connection_budget({'UAP_WORKER_REPLICAS': '8'})
+    assert (used, limit) == (200, 200)
+    values = {'UAP_DATA_MODE': 'mock', 'UAP_RELEASE_MODE': 'strict', 'UAP_ENVIRONMENT_ID': 'site-mock',
+              'UAP_EXTERNAL_WRITES_FROZEN': 'true', 'BANKING_MOCK_TOKEN': 'x' * 32, 'UAP_WORKER_REPLICAS': '8'}
+    files = ['deploy/compose.yaml', 'deploy/compose.mock.yaml']
+    deploy_tool.validate_deployment(values, files, tmp_path / 'deployment')
+    with pytest.raises(RuntimeError, match='UAP_POSTGRES_MAX_CONNECTIONS is 100'):
+        deploy_tool.validate_deployment({**values, 'UAP_POSTGRES_MAX_CONNECTIONS': '100'}, files, tmp_path / 'deployment')
+    with pytest.raises(RuntimeError, match='needs up to 230|need up to 230'):
+        deploy_tool.validate_deployment({**values, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': '50'}, files, tmp_path / 'deployment')
+    deploy_tool.validate_deployment({**values, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': '50', 'UAP_POSTGRES_MAX_CONNECTIONS': '230'},
+                                    files, tmp_path / 'deployment')
+    for bad in ('0', '-1', 'ten', '10000'):
+        with pytest.raises(RuntimeError, match='UAP_CORE_DB_POOL_SIZE must be a positive integer'):
+            deploy_tool.validate_deployment({**values, 'UAP_CORE_DB_POOL_SIZE': bad}, files, tmp_path / 'deployment')

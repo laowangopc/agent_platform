@@ -172,6 +172,35 @@ def validate_external_storage(values):
     if ca and not Path(ca).is_absolute():
         fail('UAP_S3_CA_FILE must be an absolute path to a PEM file')
 
+
+# PostgreSQL connection budget (phase 3, 2026-12-21): every service on the shared server has an explicit pool; the
+# sum, with one pool per Worker replica and an allowance for unpooled connections (one per running Harness turn and
+# knowledge request, backup and administration), must stay inside max_connections. Defaults match compose.yaml.
+CONNECTION_BUDGET_DEFAULTS = {'UAP_POSTGRES_MAX_CONNECTIONS': 200, 'UAP_CORE_DB_POOL_SIZE': 10, 'UAP_WORKER_DB_POOL_SIZE': 10,
+                              'UAP_TEMPORAL_DB_MAX_CONNS': 20, 'UAP_KEYCLOAK_DB_POOL_MAX_SIZE': 20}
+UNPOOLED_CONNECTION_ALLOWANCE = 40
+
+
+def connection_budget(values):
+    sizes = {}
+    for key, default in CONNECTION_BUDGET_DEFAULTS.items():
+        text = values.get(key, '') or str(default)
+        if not re.fullmatch(r'[1-9][0-9]{0,3}', text):
+            fail(key + ' must be a positive integer')
+        sizes[key] = int(text)
+    replicas = int(values.get('UAP_WORKER_REPLICAS', '1') or '1')
+    used = (sizes['UAP_CORE_DB_POOL_SIZE'] + (replicas + 1) * sizes['UAP_WORKER_DB_POOL_SIZE']  # worker replicas + temporal-worker
+            + 2 * sizes['UAP_TEMPORAL_DB_MAX_CONNS'] + sizes['UAP_KEYCLOAK_DB_POOL_MAX_SIZE'] + UNPOOLED_CONNECTION_ALLOWANCE)
+    return used, sizes['UAP_POSTGRES_MAX_CONNECTIONS']
+
+
+def validate_connection_budget(values):
+    used, limit = connection_budget(values)
+    if used > limit:
+        fail(f'Database connection pools need up to {used} connections but UAP_POSTGRES_MAX_CONNECTIONS is {limit}; '
+             'raise it or lower the pool sizes')
+
+
 def validate_deployment(values, files, root):
     if not files or files[0] != COMPOSE_FILES[0] or len(files) != len(set(files)) or any(f not in COMPOSE_FILES for f in files):
         fail('Unsupported or duplicate Compose manifest selection')
@@ -196,6 +225,7 @@ def validate_deployment(values, files, root):
     replicas = values.get('UAP_WORKER_REPLICAS', '1')
     if not re.fullmatch(r'[1-8]', replicas):
         fail('UAP_WORKER_REPLICAS must be 1..8 (Worker replicas on this host)')
+    validate_connection_budget(values)
     if 'deploy/compose.production.yaml' not in files:
         return
     port_text = values.get('UAP_HTTPS_PORT', '443')
