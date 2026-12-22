@@ -57,12 +57,14 @@
   live Workers are untouched. Earlier releases marked every unfinished run UNKNOWN as soon as a Worker started.
 * The recovery check gains `workbenchTenantSchemas`; the delivery drill writes a workbench asset and an encrypted
   credential before the upgrade and reads both back afterwards.
-* Database connection budget (2026-12-21): PostgreSQL runs with `max_connections=${UAP_POSTGRES_MAX_CONNECTIONS:-200}`
+* Database connection budget (2026-12-21): PostgreSQL runs with `max_connections=${UAP_POSTGRES_MAX_CONNECTIONS:-250}`
   and every service that shares it has an explicit pool: `UAP_CORE_DB_POOL_SIZE` (10, Hikari pool `uap-core`, 10 s
-  acquire timeout), `UAP_WORKER_DB_POOL_SIZE` (10 per Worker replica and for `temporal-worker`), `UAP_TEMPORAL_DB_MAX_CONNS`
-  (20, default and visibility stores) and `UAP_KEYCLOAK_DB_POOL_MAX_SIZE` (20; Keycloak's own default of 100 equals the
-  PostgreSQL default limit). `uapctl check` rejects a configuration whose pools, one per Worker replica, plus 40 unpooled
-  connections (Harness turns, knowledge requests, backup) exceed the limit; the defaults use exactly 200 at 8 replicas.
+  acquire timeout); per Worker replica and for `temporal-worker`, `UAP_WORKER_DB_POOL_SIZE` (10, state),
+  `UAP_KNOWLEDGE_DB_POOL_SIZE` (4) and `UAP_HARNESS_DB_POOL_SIZE` (4, checkpoints; a turn holds a connection only while
+  it reads or writes one); `UAP_TEMPORAL_DB_MAX_CONNS` (20, default and visibility stores) and
+  `UAP_KEYCLOAK_DB_POOL_MAX_SIZE` (20; Keycloak's own default of 100 equals the PostgreSQL default limit). `uapctl check`
+  rejects a configuration whose pools plus 10 for backup/administration exceed the limit; the defaults need 242 of 250
+  at 8 replicas. `uap_worker_db_pool` carries a `pool` label (`state`, `knowledge`, `harness`).
 * Several Worker replicas on one host (2026-12-16): set `UAP_WORKER_REPLICAS` (1..8, default 1; `uapctl check` rejects
   other values). Replicas share the `worker-data` volume and the Worker state database. Core re-resolves `worker`
   every 10 s and closes idle connections after 15 s, so added or recreated replicas get new requests; a request that

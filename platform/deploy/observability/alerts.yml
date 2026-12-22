@@ -66,11 +66,11 @@ groups:
         annotations:
           summary: "Core requests have been waiting for a database connection for 5 minutes"
       - alert: UapWorkerDatabasePoolExhausted
-        expr: max(uap_worker_db_pool{state="waiting"}) > 0
+        expr: max by (pool) (uap_worker_db_pool{state="waiting"}) > 0
         for: 5m
         labels: {severity: warning}
         annotations:
-          summary: "Worker state transactions have been waiting for a PostgreSQL connection for 5 minutes"
+          summary: "Worker {{ $labels.pool }} pool requests (state, knowledge or harness) have been waiting for a PostgreSQL connection for 5 minutes"
       - alert: UapDiskSpaceLow
         # Backups and upgrades refuse to start with less than 5 GiB free.
         expr: min by (volume) (uap_volume_free_bytes) < 5 * 1024 * 1024 * 1024

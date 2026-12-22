@@ -11,6 +11,7 @@ from contextvars import ContextVar
 from copy import deepcopy
 from datetime import datetime, timezone
 import os
+import weakref
 from typing import TypedDict
 
 from ..authorization import reauthorize
@@ -42,6 +43,10 @@ class GraphState(TypedDict):
     payload: dict
 
 
+_checkpoint_ready: weakref.WeakSet = weakref.WeakSet()  # pools whose checkpoint tables are set up
+_checkpoint_setup_locks: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
+
+
 @asynccontextmanager
 async def checkpointer():
     try:
@@ -51,11 +56,22 @@ async def checkpointer():
         if dsn:
             from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
             from psycopg.conninfo import make_conninfo
+            from psycopg.rows import dict_row
+            from .. import state_db
             # The checkpoints share the Worker state database; its password comes from the secret file, not the DSN.
-            dsn = make_conninfo(dsn, password=os.getenv('UAP_WORKER_DB_PASSWORD') or None)
-            async with AsyncPostgresSaver.from_conn_string(dsn, serde=serde) as saver:
-                await saver.setup()
-                yield saver
+            # A per-process pool (UAP_HARNESS_DB_POOL_SIZE, default 4): a run holds a connection only while it reads or
+            # writes a checkpoint, not for the whole turn; the tables are set up once per pool.
+            dsn = make_conninfo(dsn, password=os.getenv('UAP_WORKER_DB_PASSWORD') or None, connect_timeout=10)
+            pool = await state_db.async_pool('uap-harness', dsn, state_db.pool_size('UAP_HARNESS_DB_POOL_SIZE', 4),
+                                             autocommit=True, prepare_threshold=0, row_factory=dict_row)
+            saver = AsyncPostgresSaver(conn=pool, serde=serde)
+            if pool not in _checkpoint_ready:
+                # concurrent first runs would race on LangGraph's migration table; set up once per pool
+                async with _checkpoint_setup_locks.setdefault(pool, asyncio.Lock()):
+                    if pool not in _checkpoint_ready:
+                        await saver.setup()
+                        _checkpoint_ready.add(pool)
+            yield saver
         else:
             from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
             async with AsyncSqliteSaver.from_conn_string(str(state_path('harness-checkpoints.sqlite3'))) as saver:

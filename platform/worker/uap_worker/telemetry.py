@@ -56,9 +56,12 @@ RUNS_RECOVERED = Counter('uap_runs_recovered_unknown', 'Workbench runs marked UN
 AUTHORIZATION_DENIED = Counter('uap_worker_authorization_denied', 'Core re-authorization denials seen by the Worker', registry=REGISTRY)
 VOLUME_FREE = Gauge('uap_volume_free_bytes', 'Free bytes on the Worker data volume (backups and upgrades need 5 GiB)', ['volume'], registry=REGISTRY)
 VOLUME_FREE.labels('worker-data').set_function(lambda: _free_bytes(os.getenv('UAP_WORKER_DATA', '/var/lib/uap/worker')))
-DB_POOL = Gauge('uap_worker_db_pool', 'Worker PostgreSQL connection pool (size, available, waiting requests)', ['state'], registry=REGISTRY)
-for _state in ('size', 'available', 'waiting'):
-    DB_POOL.labels(_state).set_function(lambda state=_state: _pool_stat(state))
+DB_POOL = Gauge('uap_worker_db_pool', 'Worker PostgreSQL connection pools (size, available, waiting requests): state, knowledge, harness',
+                ['pool', 'state'], registry=REGISTRY)
+POOL_NAMES = {'state': 'uap-worker-state', 'knowledge': 'uap-knowledge', 'harness': 'uap-harness'}
+for _pool in POOL_NAMES:
+    for _state in ('size', 'available', 'waiting'):
+        DB_POOL.labels(_pool, _state).set_function(lambda pool=_pool, state=_state: _pool_stat(pool, state))
 
 _lock = threading.Lock()
 _service: str | None = None
@@ -74,15 +77,15 @@ def _free_bytes(path: str) -> float:
     return float(stats.f_bavail * stats.f_frsize)
 
 
-def _pool_stat(state: str) -> float:
-    """From psycopg_pool's statistics when the PostgreSQL pool exists (SQLite mode: NaN, no series value)."""
+def _pool_stat(pool: str, state: str) -> float:
+    """From psycopg_pool's statistics, summed over this process's pools of that kind (none yet, or SQLite: NaN)."""
     from . import state_db
-    pools = list(state_db._pools.values())
+    name = POOL_NAMES[pool]
+    pools = [p for p in list(state_db._pools.values()) + state_db.async_pools() if getattr(p, 'name', '') == name]
     if not pools:
         return float('nan')
-    stats = pools[0].get_stats()
-    return float({'size': stats.get('pool_size', 0), 'available': stats.get('pool_available', 0),
-                  'waiting': stats.get('requests_waiting', 0)}[state])
+    key = {'size': 'pool_size', 'available': 'pool_available', 'waiting': 'requests_waiting'}[state]
+    return float(sum(p.get_stats().get(key, 0) for p in pools))
 
 
 def _label(value) -> str:

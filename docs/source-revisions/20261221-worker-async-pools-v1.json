@@ -1,0 +1,132 @@
+{
+  "revisionId": "20261221-worker-async-pools-v1",
+  "recordedAt": "2026-12-21T12:49:24.975637+00:00",
+  "baseCommit": "bc37df50012c429b804a8aecd1e663a411fe7b2e",
+  "baseNote": "基于 PR #41（claude/phase3-db-performance）尚未合并的提交，沿用其中的连接预算核对",
+  "scope": "Worker 中最后两处每次新建 PostgreSQL 连接的地方（知识库请求、Harness 检查点）改用连接池，并纳入 uapctl 的连接预算核对（用户 2026-12-21 的选择）",
+  "changes_summary": [
+    "state_db.async_pool：按事件循环、名称和连接串缓存 psycopg AsyncConnectionPool，取连接 10 秒超时；pool_size 校验池大小变量",
+    "知识库 database() 改为从池 uap-knowledge 取连接的事务上下文（UAP_KNOWLEDGE_DB_POOL_SIZE，默认 4），建表每个池只执行一次，取不到连接仍返回 KNOWLEDGE_DATABASE_UNAVAILABLE",
+    "Harness checkpointer 改为 AsyncPostgresSaver(conn=池 uap-harness)（UAP_HARNESS_DB_POOL_SIZE，默认 4），运行只在读写检查点时占用连接；setup 每个池只执行一次，并加锁避免并发首次 setup 撞上迁移表主键",
+    "指标 uap_worker_db_pool 增加 pool 标签（state、knowledge、harness），告警与 Grafana 看板按 pool 分组",
+    "连接预算：Core +（状态库 + 知识库 + Harness）×（副本数 + 1）+ Temporal × 2 + Keycloak + 10 ≤ max_connections，默认 max_connections 调到 250（8 个副本时需要 242）；compose、.env.example 同步",
+    "文档：交付手册 §8.3.1、deploy/README、CURRENT、重构方案第 3 期",
+    "CI python-postgres job 改用交付镜像 pgvector/pgvector:0.8.0-pg16（按摘要固定），建 uap_knowledge 库和 vector 扩展；新增 tests/test_knowledge_pgvector.py 在真实 pgvector 上跑知识库入库与检索（用户 2026-12-21 的选择）"
+  ],
+  "verification": {
+    "worker": "新增 tests/test_async_pools.py 7 项：同一循环复用同一池、不同循环各建一个；池大小校验；知识库建表每个池只执行一次、事务失败后下次重试建表、取不到连接返回 KNOWLEDGE_DATABASE_UNAVAILABLE；指标按池汇总；本机 PostgreSQL 16 上 6 个并发运行共用一个上限为 2 的 Harness 池全部完成（先前首次并发 setup 撞上 checkpoint_migrations 主键，加锁后通过）。Worker 全量 tests 在 PostgreSQL 上 1590 通过、15 跳过，在 SQLite 上 1588 通过、17 跳过；integration_mvp/tests 在 PostgreSQL 上 250 通过、3 跳过",
+    "scripts": "scripts/tests 357 项通过；连接预算测试改为新公式：默认值 8 个副本时 242/250，max_connections 200 或知识库池 6 时拒绝，1 个副本时 116 个连接",
+    "core": "未改 Core；Maven reactor 回归 479 项全部通过（PostgresMigrationIT 本次未设数据库地址，跳过）",
+    "checks": "line_endings、lint_changed（All checks passed）、current_versions --check、gitleaks（no leaks found）均通过（对比基准为 PR #41 分支）",
+    "knowledge": "tests/test_knowledge_pgvector.py 4 项，本机 PostgreSQL 16 + pgvector 0.6.0（CI 为 0.8.0）上通过：入库后按主体过滤（本人、全租户“*”、他租户不可见）、minScore 过滤、按数据集过滤、重新入库替换分块、他人覆盖返回 KNOWLEDGE_DOCUMENT_DENIED 且事务回滚未留下任何写入、6 个入库加 10 个检索并发共用上限为 2 的池全部完成。向量为 TEST_ONLY 关键词计数，对象存储为内存假实现，Core 复核授权为桩；SQL、向量检索、权限过滤、事务和连接池是真实的。按 CI 环境变量跑 Worker 全量 tests：1594 通过、15 跳过"
+  },
+  "notCovered": [
+    "知识库测试用 TEST_ONLY 关键词向量、内存对象存储和授权桩；没有接真实嵌入模型、S3 和 Core",
+    "没有实际启动 Compose 栈核对新参数",
+    "没有重跑容量测试"
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 18337,
+      "sha256": "da235b3e2e09d330d2aeb9516ac5e5eb2b0ae2929bac2442475668c7d89a9e28",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 16440,
+      "sha256": "3aee32f55566acd4adea5e6bbbf96930762f233eba0abff8d8c63d3ba0bd3e51",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 95377,
+      "sha256": "73b949ec1a4a6942ae937144df86540008d356aebdc328f24964c20553dd735e",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/重构总体方案-20261113.md",
+      "bytes": 25956,
+      "sha256": "18357c7d24d5d359a6784627edd8dfc4bb34b8c08948e5331a157f1f1f49f343",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 6471,
+      "sha256": "eb03dd477c2a34593fb82578355236078a4b5afd70f46b5a0c75660873f9e99e",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 47496,
+      "sha256": "7b35e004a19706904282e1790379f1997e3117890b9dd2f11282474a72d2b62b",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.yaml",
+      "bytes": 29040,
+      "sha256": "8fe9f912976dd9d5a548be410476beeb874f3b4ad4b20288037e7ba342be6334",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/observability/alerts.yml",
+      "bytes": 4156,
+      "sha256": "aa8d4c52b385b5c61d56db0d53a6e4b0f4304675d86f722f229a282c7d87f976",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/observability/grafana/dashboards/uap-overview.json",
+      "bytes": 5238,
+      "sha256": "e8e0ee2dad2b9ddf0f75d565c561a252575c2aa2f16788e9d10f873dd1ca4224",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 68819,
+      "sha256": "8ca9b94c2effb5574f514c5cf822b0483118194e6bf08de18185ce31d67129a5",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_delivery_parity.py",
+      "bytes": 54074,
+      "sha256": "b4d20adfdd9eb45b7b398779f5ffc4b4df07a641793197909e7a8cb029b74dec",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/tests/test_async_pools.py",
+      "bytes": 7241,
+      "sha256": "0eb850851f55ad99195711f3ea2bb2918e308ca59f62885ebaa649cb3e25e57f",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/tests/test_knowledge_pgvector.py",
+      "bytes": 6445,
+      "sha256": "785c4405664a82ad2a9c3ca8d06be15582bd58b00b4b7a5cb43afb4edb9b71a5",
+      "operation": "added"
+    },
+    {
+      "path": "platform/worker/uap_worker/harness/graph.py",
+      "bytes": 34577,
+      "sha256": "1a6f34d473fd03d2443c9011ebb474595d5c1f1b9ac16cc7de0bab9b85018b7d",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/knowledge.py",
+      "bytes": 16412,
+      "sha256": "5f7083ab60ae0fe428450c3b32fe0c4432de84e110e8a386edbf29c2994ae528",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/state_db.py",
+      "bytes": 11605,
+      "sha256": "97982a7f2dce8f269066f72e052e44e9b24c697e97d22d15f831b038482b6554",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/worker/uap_worker/telemetry.py",
+      "bytes": 13503,
+      "sha256": "5903183971fcade6bb585ab4e7a6cd68410819cc0b721c56b9f5459da3c81adb",
+      "operation": "modified"
+    }
+  ]
+}
