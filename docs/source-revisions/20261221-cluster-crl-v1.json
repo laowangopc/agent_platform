@@ -1,0 +1,132 @@
+{
+  "revisionId": "20261221-cluster-crl-v1",
+  "recordedAt": "2026-12-21T23:48:19.168872+00:00",
+  "baseCommit": "d5fd7dd4abb11ef757b8b91d5a2ba06c39432b82",
+  "baseNote": "PR #44（claude/cluster-tls）的分支头，跨主机流量加密；尚未合并",
+  "scope": "集群证书吊销检查（用户 2026-12-21 的选择）：客户提供 CRL，网关、PostgreSQL、Worker、Core 都拒绝已吊销的主机证书；check 核对 CRL；不重启容器更新 CRL。只在 --multi-host / --worker-host 下生效",
+  "changes_summary": [
+    "新增必填 UAP_CLUSTER_CRL_FILE。deploy_tool 的内存握手加上整条链的 CRL 检查：缺 CRL、过期、其他 CA 签发、本机证书已吊销都拒绝；剩余不到 7 天时警告（需要 openssl 命令）；CRL 不计入指纹",
+    "新增 uapctl / deploy_tool cluster-refresh：核对后原地写入证书文件（保留 inode，按文件挂载的运行中容器才能看到），网关 nginx -s reload，主机 PostgreSQL 重新复制文件并 pg_reload_conf()",
+    "网关：入站 ssl_crl，副主机出站 proxy_ssl_crl；关闭 TLS 会话复用（复用的会话不再检查 CRL，共享会话缓存在 reload 后仍保留）；worker_shutdown_timeout 5m，reload 后旧连接最多保留 5 分钟",
+    "PostgreSQL：ssl_crl_file；cluster-entrypoint.sh 增加 --copy-only。副主机 Worker 的 DSN 加 sslcrl",
+    "Core：新增 uap.worker-tls-crl-file（UAP_WORKER_TLS_CRL_FILE）与 ClusterTrustManager：只用 CRL 文件（不用 OCSP、不访问网络），每次握手读取文件，内容变化即生效；新内容无法解析时沿用旧 CRL；客户端会话复用限制为 1 秒",
+    "交付手册 §8.3.2（证书要求、吊销与更新步骤、限制）、§11 第 4 条、deploy/README、.env.example、CURRENT 同步"
+  ],
+  "verification": {
+    "scripts": "platform/scripts/tests 428 项通过，其中 test_multi_host.py 71 项；CRL 由 openssl 在运行时签发，不入库",
+    "core": "Maven 全量（含 PostgreSQL 16 迁移检查）476 项通过；新增 1 项：同一个 SSLContext 下替换 CRL 文件后，已吊销的 Worker 被拒绝且请求未到达；文件损坏时吊销仍有效；其他 CA 的 CRL 视为无法判断而拒绝；换回后恢复",
+    "docker": "本机 Docker 29.9.3，沿用 cluster-tls 的两网桥模拟，真实启动两侧网关和 PostgreSQL。基线全部连通；吊销副主机证书并只在主机 cluster-refresh 后，副主机经网关访问主机、连接 PostgreSQL 被拒，编译后的 Core TLS 代码拒绝副主机的服务端证书，主机 backend 网络内的口令连接照常；吊销主机证书并只在副主机 refresh 后，四个方向同样被拒；换回空 CRL 后恢复。全过程三个容器的 ID 和启动时间不变。本机证书已被吊销时 cluster-refresh 拒绝执行",
+    "checks": "line_endings、lint_changed、current_versions --check、gitleaks 在提交后运行，结果见 PR 说明"
+  },
+  "notCovered": [
+    "没有真实的两台主机和 NFS 服务器；Temporal、MinIO、Core、语义服务、Worker 的 HTTP 服务用测试桩",
+    "没有实测 reload 后旧网关连接在 5 分钟时被关闭，依据是 nginx 的 worker_shutdown_timeout 行为",
+    "没有用中间 CA 的多级证书链实测",
+    "不支持 OCSP，不自动下载 CRL；CRL 过期会中断主机之间的连接",
+    "Core 镜像没有重新构建，没有重跑容量测试"
+  ],
+  "changes": [
+    {
+      "path": "docs/CURRENT.md",
+      "bytes": 17986,
+      "sha256": "589cb6798a53cb64dee384cbd30303308dcc1ee86f17f258a3b91f7346252914",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/私有化交付手册-20261113.md",
+      "bytes": 106795,
+      "sha256": "869cd62dbeb0b73ace5453b0239285b7a60636a33e95a963ab063b37478c2ed1",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/ClusterTrustManager.java",
+      "bytes": 4893,
+      "sha256": "a9f568117bd22cd5b854df35e0c05cac1d851a19a3d6fdee3af650507616dfb0",
+      "operation": "added"
+    },
+    {
+      "path": "platform/core/src/main/java/io/uap/core/WorkerEndpoints.java",
+      "bytes": 10257,
+      "sha256": "d742a35591d12e9c43dccc6e3f260505908cf7d09b7103e5805150100892a3e9",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/main/resources/application.yml",
+      "bytes": 4416,
+      "sha256": "9bce21ebf3665a2109b2be37c31e71aab222c7b5bc81f9ba87f07707ff65af5e",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/core/src/test/java/io/uap/core/WorkerTlsTest.java",
+      "bytes": 11311,
+      "sha256": "3c20178f1e03306a796a1ee3913fdb2db82b4a99ef2d7f1bae2a419baefcbe7a",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/.env.example",
+      "bytes": 7983,
+      "sha256": "7f044e825ef2b966bfbbf842c6a65ec28d50cdecf12e33377b4ed5ae75e9cc75",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/README.md",
+      "bytes": 49271,
+      "sha256": "7947681bd3366981c659e29aa3f49c8ef30256eb7e198ac7fc7d4d9a62c4e3d4",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway-entrypoint.sh",
+      "bytes": 1282,
+      "sha256": "580b3f3fb0b0143c2e9a3d3f89093127867706659b91c64d89990b5bdd4bbdf3",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway.main.conf.template",
+      "bytes": 1765,
+      "sha256": "f86cc45d5510d7792b5c9c3d6242f247680a6fe334db8a3d14a90355d4ad7497",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/cluster-gateway.worker-host.conf.template",
+      "bytes": 2523,
+      "sha256": "2ca946bc427b3c1b15ff51bec60e8f3636892cf40cbb88ac2c2ae94e8a00ef19",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.multi-host.yaml",
+      "bytes": 5648,
+      "sha256": "98b1c8dcee74ec90bb949ab1b969d2f2da40b89e4259f6bf12bbaaab6106fa04",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/compose.worker-host.yaml",
+      "bytes": 15335,
+      "sha256": "01706f3146d38902599c962ce905820a8e10f6f623519be3e391ace92862b2a0",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/deploy/postgres/cluster-entrypoint.sh",
+      "bytes": 2535,
+      "sha256": "cf0eebec94f15a7485988c59face05192706283629c49bbec4b42167b4ec91e5",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/deploy_tool.py",
+      "bytes": 86421,
+      "sha256": "19a37a85fb35f836af3ac02c2e2cf3115d0c68b880c334d6f39919f37130b494",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/scripts/tests/test_multi_host.py",
+      "bytes": 30659,
+      "sha256": "06e27419df31e5f863ed6fb7b7aa50c1d5c48267da57921f57d4c7fb71d85843",
+      "operation": "modified"
+    },
+    {
+      "path": "platform/uapctl",
+      "bytes": 6088,
+      "sha256": "9bef96f181f787da791ca2083976de4a12c8a4693a3ce805a1934f4828ffb0ef",
+      "operation": "modified"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ public class WorkbenchService {
  private final String serviceToken,publicOrigin;
  private final WorkerEndpoints workers;
  private final PlatformUserService users;
- private final HttpClient client=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER).build();
+ private final HttpClient client;
  private static final int REQUEST_LIMIT=8_000_000;
  private static final long RESPONSE_LIMIT=300L*1024*1024;
  private static final ScheduledExecutorService DEADLINES=Executors.newSingleThreadScheduledExecutor(r->{var thread=new Thread(r,"workbench-stream-deadline");thread.setDaemon(true);return thread;});
@@ -29,6 +29,7 @@ public class WorkbenchService {
  private static final Set<String> RESPONSE_HEADERS=Set.of("content-type","content-disposition","x-content-sha256","mcp-protocol-version","mcp-session-id","allow","retry-after");
  public WorkbenchService(Environment env,PlatformUserService users,WorkerEndpoints workers){
   this.users=users;this.workers=workers;
+  client=workers.secure(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER)).build();
   serviceToken=env.getProperty("uap.service-token","");
   publicOrigin=env.getProperty("UAP_WORKBENCH_PUBLIC_ORIGIN", "").replaceAll("/+$","");
  }

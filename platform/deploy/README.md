@@ -66,14 +66,21 @@
   rejects a configuration whose pools plus 10 for backup/administration exceed the limit; the defaults need 242 of 250
   at 8 replicas. `uap_worker_db_pool` carries a `pool` label (`state`, `knowledge`, `harness`).
 * Workers on secondary hosts (2026-12-21, delivery manual §8.3.2): the main host adds `--multi-host`
-  (`compose.multi-host.yaml`: `worker-data` on the customer's NFS v4.1 share; PostgreSQL, Temporal, MinIO, Core and the
-  semantic service published only on `UAP_CLUSTER_BIND_IP`; Core sends Worker requests round-robin to the local Worker
-  and `UAP_REMOTE_WORKER_URLS`, moving on only when no connection could be opened). Each secondary host copies the
+  (`compose.multi-host.yaml`: `worker-data` on the customer's NFS v4.1 share; `cluster-gateway` publishes Temporal,
+  MinIO, Core and the semantic service on `UAP_CLUSTER_BIND_IP` behind mutual TLS; PostgreSQL is published there from
+  its own `postgres-publish` network and requires TLS with a cluster certificate for everything arriving that way; Core
+  sends Worker requests round-robin to the local Worker and the `https://<host>:8443` entries of
+  `UAP_REMOTE_WORKER_URLS`, moving on only when no connection could be opened). Each secondary host copies the
   environment file, adds `UAP_WORKER_HOST_BIND_IP`, `UAP_WORKER_HOST_S3_ENDPOINT` and the `UAP_CLUSTER_FINGERPRINT` the
-  main host's `check --multi-host` prints, and runs `uapctl check|up --worker-host` (`compose.worker-host.yaml`: worker,
-  temporal-worker and a local read-only OPA). Live and the standard Worker image only. Traffic between hosts is not
-  encrypted: private addresses and a firewall are required. Stop the secondary Workers before `backup`; the main host's
-  backup refuses while other sessions remain on the Worker databases. A restore always lands in a single-host project.
+  main host's `check --multi-host` prints, points the certificate files at its own certificate, and runs
+  `uapctl check|up --worker-host` (`compose.worker-host.yaml`: cluster-gateway, worker, temporal-worker and a local
+  read-only OPA). The customer's CA (`UAP_CLUSTER_CA_FILE`) signs one certificate per host: IP SAN of the host's address
+  (the main host's also `UAP_CLUSTER_TLS_NAME` as a DNS SAN), serverAuth and clientAuth, unencrypted PKCS#8 key; `check`
+  runs in-memory handshakes to verify all of it. `UAP_CLUSTER_CRL_FILE` (required) holds the CA's current CRL; every
+  endpoint refuses revoked certificates, and `uapctl cluster-refresh --multi-host|--worker-host` applies a new CRL
+  without restarting containers. An expired CRL stops cross-host traffic. Live and the standard Worker image only.
+  Stop the secondary Workers before `backup`; the main host's backup refuses while other sessions remain on the Worker
+  databases. A restore always lands in a single-host project.
 * Several Worker replicas on one host (2026-12-16): set `UAP_WORKER_REPLICAS` (1..8, default 1; `uapctl check` rejects
   other values). Replicas share the `worker-data` volume and the Worker state database. Core re-resolves `worker`
   every 10 s and closes idle connections after 15 s, so added or recreated replicas get new requests; a request that

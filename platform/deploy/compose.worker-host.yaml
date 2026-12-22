@@ -1,6 +1,57 @@
 {
   "name": "${COMPOSE_PROJECT_NAME:-uap}-worker-host",
   "services": {
+    "cluster-gateway": {
+      "image": "nginx:1.28.0-alpine",
+      "user": "101:101",
+      "entrypoint": [
+        "sh",
+        "/etc/uap/cluster-gateway-entrypoint.sh"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=16m,uid=101,gid=101,mode=0700",
+        "/var/cache/nginx:size=16m,uid=101,gid=101,mode=0700"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped",
+      "mem_limit": "128m",
+      "pids_limit": 64,
+      "environment": {
+        "UAP_CLUSTER_GATEWAY_ROLE": "worker-host",
+        "UAP_CLUSTER_BIND_IP": "${UAP_CLUSTER_BIND_IP:?required}",
+        "UAP_CLUSTER_TLS_NAME": "${UAP_CLUSTER_TLS_NAME:?required}"
+      },
+      "ports": [
+        "${UAP_WORKER_HOST_BIND_IP:?required}:8443:8443"
+      ],
+      "volumes": [
+        "./cluster-gateway-entrypoint.sh:/etc/uap/cluster-gateway-entrypoint.sh:ro",
+        "./cluster-gateway.worker-host.conf.template:/etc/uap/cluster-gateway.worker-host.conf.template:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro"
+      ],
+      "depends_on": {
+        "worker": {
+          "condition": "service_started"
+        }
+      },
+      "networks": [
+        "host-local",
+        "cluster"
+      ],
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
+    },
     "worker": {
       "read_only": true,
       "tmpfs": [
@@ -14,6 +65,7 @@
       ],
       "restart": "unless-stopped",
       "networks": [
+        "host-local",
         "cluster"
       ],
       "image": "uap/worker:1.0.0",
@@ -27,7 +79,7 @@
       ],
       "environment": {
         "UAP_WORKER_DATA": "/var/lib/uap/worker",
-        "UAP_TEMPORAL_ADDRESS": "${UAP_CLUSTER_BIND_IP:?required}:7233",
+        "UAP_TEMPORAL_ADDRESS": "cluster-gateway:7233",
         "UAP_TEMPORAL_NAMESPACE": "default",
         "UAP_TEMPORAL_TASK_QUEUE": "uap-execution",
         "UAP_MODEL_BASE_URL": "${UAP_MODEL_BASE_URL:-}",
@@ -37,7 +89,7 @@
         "UAP_MODEL_THINKING": "${UAP_MODEL_THINKING:-default}",
         "UAP_CAPABILITY_REGISTRY_FILE": "/etc/uap/capabilities.json",
         "UAP_OPA_DECISION_URL": "http://opa:8181/v1/data/uap/allow",
-        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_knowledge",
+        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_knowledge?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
         "UAP_EMBEDDING_BASE_URL": "${UAP_EMBEDDING_BASE_URL:-}",
         "UAP_EMBEDDING_MODEL": "${UAP_EMBEDDING_MODEL:-}",
         "UAP_EMBEDDING_DIMENSIONS": "${UAP_EMBEDDING_DIMENSIONS:-1536}",
@@ -48,9 +100,9 @@
         "UAP_MCP_ALLOWED_HOSTS": "${UAP_MCP_ALLOWED_HOSTS:-}",
         "UAP_MCP_ALLOW_PRIVATE": "${UAP_MCP_ALLOW_PRIVATE:-false}",
         "UAP_MCP_READ_TOOLS": "${UAP_MCP_READ_TOOLS:-}",
-        "UAP_CORE_BASE_URL": "http://${UAP_CLUSTER_BIND_IP:?required}:8088",
+        "UAP_CORE_BASE_URL": "http://cluster-gateway:8088",
         "UAP_LOCAL_MODE": "false",
-        "UAP_SEMANTIC_BASE_URL": "http://${UAP_CLUSTER_BIND_IP:?required}:8091",
+        "UAP_SEMANTIC_BASE_URL": "http://cluster-gateway:8091",
         "UAP_CONNECTION_ALLOWED_HOSTS": "${UAP_CONNECTION_ALLOWED_HOSTS:-}",
         "UAP_CONNECTION_FILE_ROOTS": "${UAP_CONNECTION_FILE_ROOTS:-}",
         "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
@@ -68,8 +120,8 @@
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
         "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
-        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker",
-        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker",
+        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
         "UAP_WORKER_DB_POOL_SIZE": "${UAP_WORKER_DB_POOL_SIZE:-10}",
         "UAP_KNOWLEDGE_DB_POOL_SIZE": "${UAP_KNOWLEDGE_DB_POOL_SIZE:-4}",
         "UAP_HARNESS_DB_POOL_SIZE": "${UAP_HARNESS_DB_POOL_SIZE:-4}",
@@ -83,7 +135,11 @@
       "volumes": [
         "worker-data:/var/lib/uap/worker",
         "./capabilities.json:/etc/uap/capabilities.json:ro",
-        "${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro"
+        "${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro"
       ],
       "mem_limit": "1500m",
       "pids_limit": 128,
@@ -101,14 +157,17 @@
         "UAP_DSH_GATEWAY_SECRET",
         "UAP_WORKER_DB_PASSWORD"
       ],
+      "entrypoint": [
+        "sh",
+        "-ec",
+        "install -m 0600 /run/uap-cluster/key.pem /tmp/cluster-key.pem && exec \"$$@\"",
+        "uap-worker"
+      ],
       "depends_on": {
         "opa": {
           "condition": "service_started"
         }
-      },
-      "ports": [
-        "${UAP_WORKER_HOST_BIND_IP:?required}:8092:8092"
-      ]
+      }
     },
     "temporal-worker": {
       "read_only": true,
@@ -123,6 +182,7 @@
       ],
       "restart": "unless-stopped",
       "networks": [
+        "host-local",
         "cluster"
       ],
       "image": "uap/worker:1.0.0",
@@ -133,7 +193,7 @@
       ],
       "environment": {
         "UAP_WORKER_DATA": "/var/lib/uap/worker",
-        "UAP_TEMPORAL_ADDRESS": "${UAP_CLUSTER_BIND_IP:?required}:7233",
+        "UAP_TEMPORAL_ADDRESS": "cluster-gateway:7233",
         "UAP_TEMPORAL_NAMESPACE": "default",
         "UAP_TEMPORAL_TASK_QUEUE": "uap-execution",
         "UAP_MODEL_BASE_URL": "${UAP_MODEL_BASE_URL:-}",
@@ -143,7 +203,7 @@
         "UAP_MODEL_THINKING": "${UAP_MODEL_THINKING:-default}",
         "UAP_CAPABILITY_REGISTRY_FILE": "/etc/uap/capabilities.json",
         "UAP_OPA_DECISION_URL": "http://opa:8181/v1/data/uap/allow",
-        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_knowledge",
+        "UAP_KNOWLEDGE_DSN": "postgresql://knowledge_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_knowledge?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
         "UAP_EMBEDDING_BASE_URL": "${UAP_EMBEDDING_BASE_URL:-}",
         "UAP_EMBEDDING_MODEL": "${UAP_EMBEDDING_MODEL:-}",
         "UAP_EMBEDDING_DIMENSIONS": "${UAP_EMBEDDING_DIMENSIONS:-1536}",
@@ -154,9 +214,9 @@
         "UAP_MCP_ALLOWED_HOSTS": "${UAP_MCP_ALLOWED_HOSTS:-}",
         "UAP_MCP_ALLOW_PRIVATE": "${UAP_MCP_ALLOW_PRIVATE:-false}",
         "UAP_MCP_READ_TOOLS": "${UAP_MCP_READ_TOOLS:-}",
-        "UAP_CORE_BASE_URL": "http://${UAP_CLUSTER_BIND_IP:?required}:8088",
+        "UAP_CORE_BASE_URL": "http://cluster-gateway:8088",
         "UAP_LOCAL_MODE": "false",
-        "UAP_SEMANTIC_BASE_URL": "http://${UAP_CLUSTER_BIND_IP:?required}:8091",
+        "UAP_SEMANTIC_BASE_URL": "http://cluster-gateway:8091",
         "UAP_CONNECTION_ALLOWED_HOSTS": "${UAP_CONNECTION_ALLOWED_HOSTS:-}",
         "UAP_CONNECTION_FILE_ROOTS": "${UAP_CONNECTION_FILE_ROOTS:-}",
         "UAP_ENVIRONMENT_ID": "${UAP_ENVIRONMENT_ID:?required}",
@@ -174,8 +234,8 @@
         "UAP_WORKBENCH_DATA_ROOT": "/var/lib/uap/worker/tenants",
         "UAP_WORKBENCH_RUN_LEASE_SECONDS": "45",
         "UAP_WORKBENCH_PUBLIC_ORIGIN": "${UAP_PUBLIC_STUDIO_URL:-http://localhost:8080}",
-        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker",
-        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker",
+        "UAP_WORKER_STATE_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
+        "UAP_HARNESS_POSTGRES_DSN": "postgresql://worker_app@${UAP_CLUSTER_BIND_IP:?required}:5432/uap_worker?sslmode=verify-full&sslrootcert=/run/uap-cluster/ca.pem&sslcert=/run/uap-cluster/cert.pem&sslkey=/tmp/cluster-key.pem&sslcrl=/run/uap-cluster/crl.pem",
         "UAP_WORKER_DB_POOL_SIZE": "${UAP_WORKER_DB_POOL_SIZE:-10}",
         "UAP_KNOWLEDGE_DB_POOL_SIZE": "${UAP_KNOWLEDGE_DB_POOL_SIZE:-4}",
         "UAP_HARNESS_DB_POOL_SIZE": "${UAP_HARNESS_DB_POOL_SIZE:-4}",
@@ -189,7 +249,11 @@
       "volumes": [
         "worker-data:/var/lib/uap/worker",
         "./capabilities.json:/etc/uap/capabilities.json:ro",
-        "${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro"
+        "${UAP_S3_CA_FILE:-./no-build-ca.pem}:/etc/uap/s3-ca.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro",
+        "${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro"
       ],
       "mem_limit": "1500m",
       "pids_limit": 128,
@@ -206,6 +270,12 @@
         "UAP_S3_SECRET_KEY",
         "UAP_DSH_GATEWAY_SECRET",
         "UAP_WORKER_DB_PASSWORD"
+      ],
+      "entrypoint": [
+        "sh",
+        "-ec",
+        "install -m 0600 /run/uap-cluster/key.pem /tmp/cluster-key.pem && exec \"$$@\"",
+        "uap-worker"
       ],
       "depends_on": {
         "opa": {
@@ -226,7 +296,7 @@
       ],
       "restart": "unless-stopped",
       "networks": [
-        "cluster"
+        "host-local"
       ],
       "image": "openpolicyagent/opa:1.4.2-static",
       "command": [
@@ -261,6 +331,13 @@
     }
   },
   "networks": {
+    "host-local": {
+      "internal": true,
+      "labels": {
+        "io.uap.environment": "${UAP_ENVIRONMENT_ID:?required}",
+        "io.uap.data-mode": "${UAP_DATA_MODE:?required}"
+      }
+    },
     "cluster": {
       "external": true,
       "name": "${UAP_CLUSTER_NETWORK:?required}"

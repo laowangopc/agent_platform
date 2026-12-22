@@ -1,34 +1,99 @@
 # Main host of a cross-host deployment (deploy_tool/uapctl --multi-host; delivery manual §8.3.2).
 # Secondary hosts run only the Worker (compose.worker-host.yaml) and reach this host's services over the private network.
 #  - worker-data lives on the customer's NFS v4.1 share, mounted at the same path on every host.
-#  - PostgreSQL, Temporal, MinIO, Core and the semantic service are published only on UAP_CLUSTER_BIND_IP (a private
-#    address of this host). Traffic between hosts is NOT encrypted: firewall these ports so only the secondary hosts
-#    reach them. OPA is not published; each secondary host runs its own copy of the same read-only policy.
+#  - Traffic between hosts is encrypted with mutual TLS. The customer's cluster CA (UAP_CLUSTER_CA_FILE) signs one
+#    certificate per host (UAP_CLUSTER_TLS_CERT_FILE/KEY_FILE); deploy_tool copies the files next to the other
+#    secret files and checks that they chain, match and name this host. Every endpoint rejects certificates revoked in
+#    the CA's CRL (UAP_CLUSTER_CRL_FILE); uapctl cluster-refresh applies a new CRL to the running containers.
+#  - cluster-gateway publishes Temporal, MinIO, Core and the semantic service on UAP_CLUSTER_BIND_IP, behind TLS with a
+#    client certificate required. PostgreSQL negotiates TLS itself; connections from other hosts must use TLS and present
+#    a cluster certificate (postgres/cluster-hba.conf, postgres/cluster-entrypoint.sh). OPA is not published; each
+#    secondary host runs its own copy.
+#  - Core calls the Workers on secondary hosts over HTTPS with its cluster certificate (UAP_REMOTE_WORKER_URLS).
 #  - The administrator provisions UAP_CLUSTER_NETWORK (a plain bridge) beforehand; it is not a firewall.
-#  - Core spreads Worker requests over the local Worker and UAP_REMOTE_WORKER_URLS.
 services:
-  postgres:
-    networks: [backend, cluster]
-    ports:
-      - ${UAP_CLUSTER_BIND_IP:?required}:5432:5432
-  temporal:
-    networks: [backend, cluster]
+  cluster-gateway:
+    image: nginx:1.28.0-alpine
+    user: '101:101'
+    entrypoint: [sh, /etc/uap/cluster-gateway-entrypoint.sh]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,uid=101,gid=101,mode=0700
+      - /var/cache/nginx:size=16m,uid=101,gid=101,mode=0700
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 128m
+    pids_limit: 64
+    environment:
+      UAP_CLUSTER_GATEWAY_ROLE: main
     ports:
       - ${UAP_CLUSTER_BIND_IP:?required}:7233:7233
-  minio:
-    networks: [backend, ingress, cluster]
-    ports:
       - ${UAP_CLUSTER_BIND_IP:?required}:9000:9000
-  semantic:
-    networks: [backend, cluster]
-    ports:
+      - ${UAP_CLUSTER_BIND_IP:?required}:8088:8088
       - ${UAP_CLUSTER_BIND_IP:?required}:8091:8091
+    volumes:
+      - ./cluster-gateway-entrypoint.sh:/etc/uap/cluster-gateway-entrypoint.sh:ro
+      - ./cluster-gateway.main.conf.template:/etc/uap/cluster-gateway.main.conf.template:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro
+    depends_on:
+      core: {condition: service_started}
+      temporal: {condition: service_started}
+      semantic: {condition: service_started}
+    networks: [backend, cluster]
+    labels:
+      io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
+      io.uap.data-mode: ${UAP_DATA_MODE:?required}
+  postgres:
+    # postgres/cluster-entrypoint.sh writes the client rules for the postgres-publish subnet, copies the TLS files with
+    # the owner and mode PostgreSQL requires, then runs the image's own entrypoint as usual.
+    entrypoint: [sh, /etc/uap/cluster-entrypoint.sh]
+    command:
+      - postgres
+      - -c
+      - max_connections=${UAP_POSTGRES_MAX_CONNECTIONS:-250}
+      - -c
+      - ssl=on
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - ssl_cert_file=/var/lib/postgresql/cluster-cert.pem
+      - -c
+      - ssl_key_file=/var/lib/postgresql/cluster-key.pem
+      - -c
+      - ssl_ca_file=/var/lib/postgresql/cluster-ca.pem
+      - -c
+      - ssl_crl_file=/var/lib/postgresql/cluster-crl.pem
+      - -c
+      - hba_file=/var/lib/postgresql/cluster-hba.conf
+    volumes:
+      - ./postgres/cluster-entrypoint.sh:/etc/uap/cluster-entrypoint.sh:ro
+      - ./postgres/cluster-hba.conf:/etc/uap/cluster-hba.conf:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro
+    # Published from a network of its own: no other container shares it, so Core and the other main-host services
+    # always reach PostgreSQL over backend, and whatever arrives through postgres-publish came from outside.
+    networks: [backend, postgres-publish]
+    ports:
+      - ${UAP_CLUSTER_BIND_IP:?required}:5432:5432
   core:
     networks: [backend, cluster]
-    ports:
-      - ${UAP_CLUSTER_BIND_IP:?required}:8088:8088
     environment:
       UAP_WORKER_URLS: http://worker:8092,${UAP_REMOTE_WORKER_URLS:?required}
+      UAP_WORKER_TLS_CA_FILE: /run/uap-cluster/ca.pem
+      UAP_WORKER_TLS_CERT_FILE: /run/uap-cluster/cert.pem
+      UAP_WORKER_TLS_KEY_FILE: /run/uap-cluster/key.pem
+      UAP_WORKER_TLS_CRL_FILE: /run/uap-cluster/crl.pem
+    volumes:
+      - ${UAP_SECRETS_DIR:?required}/cluster-ca.pem:/run/uap-cluster/ca.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-cert.pem:/run/uap-cluster/cert.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-key.pem:/run/uap-cluster/key.pem:ro
+      - ${UAP_SECRETS_DIR:?required}/cluster-crl.pem:/run/uap-cluster/crl.pem:ro
 volumes:
   worker-data:
     name: ${UAP_ENVIRONMENT_ID:?required}-worker-data-nfs
@@ -41,3 +106,7 @@ networks:
   cluster:
     external: true
     name: ${UAP_CLUSTER_NETWORK:?required}
+  postgres-publish:
+    labels:
+      io.uap.environment: ${UAP_ENVIRONMENT_ID:?required}
+      io.uap.data-mode: ${UAP_DATA_MODE:?required}

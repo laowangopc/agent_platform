@@ -42,12 +42,13 @@ public class ProductStudioAgentAdapter implements AgentAdapter {
     final Json json;
     final WorkerEndpoints workers;
     final String serviceToken;
-    final HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
+    final HttpClient client;
 
     public ProductStudioAgentAdapter(Environment env, Json json, WorkerEndpoints workers) {
         this.json = json;
         this.workers = workers;
+        this.client = workers.secure(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5))
+                .followRedirects(HttpClient.Redirect.NEVER)).build();
         this.serviceToken = env.getProperty("uap.service-token", "");
     }
 
