@@ -45,7 +45,7 @@ import oidc_signin  # noqa: E402
 STEPS = ('offline-install', 'admin-login', 'api-v1', 'object-storage-least-privilege', 'backup-restore', 'upgrade', 'rollback')
 DRILL_SEGMENT = re.compile(r'(?:^|[-_])drill(?:$|[-_])')
 ONE_SHOT = {'storage-init', 'db-bootstrap'}
-WORKER_STATE_STORES = 6  # uap_worker.state_import.registered_stores()
+WORKER_STATE_STORES = 7  # uap_worker.state_import.registered_stores()
 
 
 def load_deploy_tool():

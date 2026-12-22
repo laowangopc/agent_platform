@@ -85,6 +85,8 @@ uap:
   semantic-url: ${UAP_SEMANTIC_URL:http://127.0.0.1:8091}
   semantic-timeout-seconds: ${UAP_SEMANTIC_TIMEOUT_SECONDS:90}
   worker-url: ${UAP_WORKER_URL:http://127.0.0.1:8092}
+  # Comma-separated Worker addresses (cross-host replicas); empty means only worker-url above.
+  worker-urls: ${UAP_WORKER_URLS:}
   allowed-origins: ${UAP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   outbox-enabled: ${UAP_OUTBOX_ENABLED:true}
   secret-key: ${UAP_SECRET_KEY:}

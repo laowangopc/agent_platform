@@ -31,7 +31,7 @@ import org.springframework.test.web.servlet.MvcResult;
  "uap.dev-token=TEST_ONLY_DEVELOPER_TOKEN","uap.dev-subject=developer","uap.dev-tenant=local",
  "uap.dev-roles=ADMIN","uap.service-token=TEST_ONLY_SERVICE_TOKEN",
  "uap.allowed-origins=http://127.0.0.1:15173","UAP_WORKBENCH_PUBLIC_ORIGIN=http://127.0.0.1:15173"})
-@Import({SecurityConfiguration.class,WorkbenchService.class,Errors.class})
+@Import({SecurityConfiguration.class,WorkbenchService.class,WorkerEndpoints.class,Errors.class})
 class WorkbenchBridgeTest {
  @Autowired MockMvc http;
  @Autowired org.springframework.security.web.SecurityFilterChain actualSecurity;

@@ -27,13 +27,13 @@ LATER_RECOVERY_CHECKS = ('channelDigest', 'agentSessionCount', 'agentSessionDige
                          'harnessRunCount', 'harnessEventDigest', 'skillInvocationCount', 'skillStepDigest', 'actionReceiptDigest',
                          'workbenchTenantSchemas')
 SECRET_KEYS = ['UAP_POSTGRES_ADMIN_PASSWORD', 'UAP_DATABASE_PASSWORD', 'UAP_KEYCLOAK_DB_PASSWORD', 'UAP_TEMPORAL_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_SERVICE_TOKEN', 'UAP_DSH_GATEWAY_SECRET', 'UAP_WORKER_DB_PASSWORD', 'UAP_SECRET_KEY', 'UAP_STRATEGY_SIGNING_KEY', 'UAP_KEYCLOAK_ADMIN_PASSWORD', 'UAP_MINIO_PASSWORD', 'UAP_S3_SECRET_KEY', 'UAP_GRAFANA_ADMIN_PASSWORD', 'UAP_OBSERVABILITY_COOKIE_SECRET', 'UAP_OBSERVABILITY_CLIENT_SECRET']
-COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.query.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml', 'deploy/compose.recovery.yaml']
+COMPOSE_FILES = ['deploy/compose.yaml', 'deploy/compose.mock.yaml', 'deploy/compose.banking.yaml', 'deploy/compose.pdf.yaml', 'deploy/compose.query.yaml', 'deploy/compose.production.yaml', 'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml', 'deploy/compose.recovery.yaml', 'deploy/compose.multi-host.yaml', 'deploy/compose.worker-host.yaml']
 TLS_KEYS = ['UAP_STUDIO_TLS_CERT_FILE', 'UAP_STUDIO_TLS_KEY_FILE', 'UAP_IDENTITY_TLS_CERT_FILE', 'UAP_IDENTITY_TLS_KEY_FILE']
 # The --observability overlay's configuration (ADR 0007), shipped with every bundle.
 OBSERVABILITY_FILES = ('collector.yaml', 'forward-none.yaml', 'forward-otlp.yaml', 'jaeger.yaml', 'prometheus.yml', 'alerts.yml',
                        'alertmanager-entrypoint.sh', 'grafana/provisioning/datasources/uap.yaml', 'grafana/provisioning/dashboards/uap.yaml',
                        'grafana/dashboards/uap-overview.json', 'grafana/dashboards/uap-runs-models.json', 'grafana/dashboards/uap-tools.json')
-CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
+CONFIG_DEPLOY_FILES = {'.env.example', 'README.md', 'compose.yaml', 'compose.mock.yaml', 'compose.banking.yaml', 'compose.recovery.yaml', 'compose.pdf.yaml', 'compose.query.yaml', 'compose.production.yaml', 'compose.egress.yaml', 'compose.external-s3.yaml', 'compose.observability.yaml', 'compose.production-observability.yaml', 'compose.multi-host.yaml', 'compose.worker-host.yaml', 'capabilities.json', 'nginx.conf', 'nginx.production.conf.template', 'nginx.observability-locations.conf', 'nginx.observability-internal.conf', 'studio-entrypoint.sh', 'tls-entrypoint.sh', 'keycloak/uap-realm.json', 'keycloak/observability-client.sh', 'postgres/10-init.sh', 'minio/init.sh', 'opa/policy.rego', 'fetch-superagent.mjs', 'no-build-ca.pem', 'secret-env.sh'} | {'observability/' + name for name in OBSERVABILITY_FILES} | {'Dockerfile.' + kind + suffix for kind in ('core', 'semantic', 'worker', 'worker.pdf', 'worker.query', 'studio', 'dsh', 'objectstore', 'banking-mock') for suffix in ('', '.dockerignore')}
 CONFIG_SCRIPT_FILES = {'deploy_tool.py', 'generate-env.py', 'create-admin.py', 'delivery-drill.py', 'oidc_signin.py', 'rights-review-template.py', 'license-inventory.py', 'release_common.py', 'ed25519_stdlib.py', 'release-evaluate.py', 'release-gate.py', 'capacity-check.py', 'capacity-identities.py', 'common.sh', 'offline-export.sh', 'offline-import.sh', 'backup.sh', 'restore.sh', 'upgrade-check.sh', 'upgrade.sh', 'rollback.sh'}
 # Bundles are operable on their own: an offline host runs ./uapctl from the bundle root without a source checkout.
 CONFIG_ROOT_FILES = {'uapctl', 'VERSION'}
@@ -190,10 +190,19 @@ def connection_budget(values):
             fail(key + ' must be a positive integer')
         sizes[key] = int(text)
     replicas = int(values.get('UAP_WORKER_REPLICAS', '1') or '1')
+    remote = remote_worker_processes(values)
     per_worker = sizes['UAP_WORKER_DB_POOL_SIZE'] + sizes['UAP_KNOWLEDGE_DB_POOL_SIZE'] + sizes['UAP_HARNESS_DB_POOL_SIZE']
-    used = (sizes['UAP_CORE_DB_POOL_SIZE'] + (replicas + 1) * per_worker  # worker replicas + temporal-worker
+    # worker replicas + temporal-worker on this host, plus every Worker process on secondary hosts (--multi-host)
+    used = (sizes['UAP_CORE_DB_POOL_SIZE'] + (replicas + 1 + remote) * per_worker
             + 2 * sizes['UAP_TEMPORAL_DB_MAX_CONNS'] + sizes['UAP_KEYCLOAK_DB_POOL_MAX_SIZE'] + UNPOOLED_CONNECTION_ALLOWANCE)
     return used, sizes['UAP_POSTGRES_MAX_CONNECTIONS']
+
+
+def remote_worker_processes(values):
+    text = values.get('UAP_REMOTE_WORKER_PROCESSES', '') or '0'
+    if not re.fullmatch(r'[0-9]{1,2}', text) or int(text) > 64:
+        fail('UAP_REMOTE_WORKER_PROCESSES must be 0..64 (Worker processes on secondary hosts: 2 per host)')
+    return int(text)
 
 
 def validate_connection_budget(values):
@@ -203,19 +212,95 @@ def validate_connection_budget(values):
              'raise it or lower the pool sizes')
 
 
+# Cross-host Workers (2026-12-21, delivery manual §8.3.2). The main host runs the whole platform with compose.multi-host.yaml;
+# each secondary host runs only the Worker from compose.worker-host.yaml. Both share worker-data on the customer's NFS
+# share and the main host's PostgreSQL. Traffic between hosts is not encrypted; the addresses must be private.
+MULTI_HOST = 'deploy/compose.multi-host.yaml'
+WORKER_HOST = 'deploy/compose.worker-host.yaml'
+CLUSTER_SHARED_KEYS = ('UAP_SERVICE_TOKEN', 'UAP_SECRET_KEY', 'UAP_WORKER_DB_PASSWORD', 'UAP_KNOWLEDGE_DB_PASSWORD', 'UAP_S3_ACCESS_KEY',
+                       'UAP_S3_SECRET_KEY', 'UAP_DSH_GATEWAY_SECRET', 'UAP_MODEL_API_KEY', 'UAP_EMBEDDING_API_KEY',
+                       'UAP_STRATEGY_VERIFY_KEY', 'UAP_STRATEGY_RETIRED_VERIFY_KEYS', 'UAP_ENVIRONMENT_ID', 'UAP_DATA_MODE',
+                       'UAP_SHARED_NFS_SERVER', 'UAP_SHARED_NFS_PATH', 'UAP_CLUSTER_BIND_IP')
+
+RFC1918 = tuple(ipaddress.ip_network(network) for network in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'))
+
+def private_ipv4(values, key, purpose):
+    try:
+        address = ipaddress.ip_address(values.get(key, ''))
+    except ValueError:
+        fail(key + ' must be ' + purpose + ' (a private IPv4 address)')
+    if address.version != 4 or not any(address in network for network in RFC1918):
+        fail(key + ' must be ' + purpose + ' (a private IPv4 address: 10/8, 172.16/12 or 192.168/16)')
+    return address
+
+def cluster_fingerprint(values):
+    """Digest of the values every host must share; printed by the main host, required on each secondary host."""
+    parts = {key: hashlib.sha256(values.get(key, '').encode('utf-8')).hexdigest() for key in CLUSTER_SHARED_KEYS}
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode('utf-8')).hexdigest()
+
+def validate_cluster(values):
+    private_ipv4(values, 'UAP_CLUSTER_BIND_IP', "the main host's private address")
+    server = values.get('UAP_SHARED_NFS_SERVER', '')
+    try:
+        if not any(ipaddress.ip_address(server) in network for network in RFC1918):
+            fail('UAP_SHARED_NFS_SERVER must be a private address')
+    except ValueError:
+        if not re.fullmatch(r'(?=.{1,253}$)[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*', server):
+            fail('Cross-host Workers require UAP_SHARED_NFS_SERVER (the NFS v4.1 server holding worker-data)')
+    path = values.get('UAP_SHARED_NFS_PATH', '')
+    if not re.fullmatch(r'/[A-Za-z0-9._/-]{1,254}', path) or '..' in path.split('/') or '//' in path:
+        fail('Cross-host Workers require UAP_SHARED_NFS_PATH as an absolute export path such as /exports/uap-worker')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', values.get('UAP_CLUSTER_NETWORK', '')):
+        fail('Cross-host Workers require an administrator-provisioned UAP_CLUSTER_NETWORK')
+    urls = [item.strip() for item in values.get('UAP_REMOTE_WORKER_URLS', '').split(',')]
+    if not 1 <= len(urls) <= 16 or len(set(urls)) != len(urls):
+        fail('UAP_REMOTE_WORKER_URLS must list 1..16 distinct secondary-host Workers')
+    for url in urls:
+        match = re.fullmatch(r'http://(\d{1,3}(?:\.\d{1,3}){3}):8092', url)
+        if not match:
+            fail('UAP_REMOTE_WORKER_URLS entries must be http://<private IPv4 of a secondary host>:8092')
+        private_ipv4({'address': match.group(1)}, 'address', 'a secondary host in UAP_REMOTE_WORKER_URLS')
+        if match.group(1) == values['UAP_CLUSTER_BIND_IP']:
+            fail('UAP_REMOTE_WORKER_URLS must not name the main host; its own Workers are always included')
+    if remote_worker_processes(values) < len(urls):
+        fail('UAP_REMOTE_WORKER_PROCESSES must count every secondary-host Worker process (2 per host) for the connection budget')
+    expected = values.get('UAP_CLUSTER_FINGERPRINT', '')
+    if expected and expected != cluster_fingerprint(values):
+        fail('UAP_CLUSTER_FINGERPRINT differs: this environment file does not share the main host\'s keys, NFS share and address')
+
+def validate_worker_host(values):
+    """A secondary host: only the Worker, against the main host's services (compose.worker-host.yaml)."""
+    validate_cluster(values)
+    if not values.get('UAP_CLUSTER_FINGERPRINT'):
+        fail('Copy UAP_CLUSTER_FINGERPRINT from the main host (uapctl check --multi-host prints it) into this environment file')
+    own = private_ipv4(values, 'UAP_WORKER_HOST_BIND_IP', "this secondary host's private address")
+    if str(own) == values['UAP_CLUSTER_BIND_IP']:
+        fail('UAP_WORKER_HOST_BIND_IP is the main host address; a secondary host needs its own')
+    if 'http://' + str(own) + ':8092' not in [item.strip() for item in values['UAP_REMOTE_WORKER_URLS'].split(',')]:
+        fail('Add http://' + str(own) + ':8092 to UAP_REMOTE_WORKER_URLS on the main host (and here), or Core never sends this host requests')
+    if not re.fullmatch(r'https?://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::\d{1,5})?/?', values.get('UAP_WORKER_HOST_S3_ENDPOINT', '')):
+        fail('Set UAP_WORKER_HOST_S3_ENDPOINT: http://<main host address>:9000 for the built-in MinIO, or the customer S3 endpoint')
+
 def validate_deployment(values, files, root):
-    if not files or files[0] != COMPOSE_FILES[0] or len(files) != len(set(files)) or any(f not in COMPOSE_FILES for f in files):
+    if files == [WORKER_HOST]:
+        validate_environment(values)
+        if values.get('UAP_DATA_MODE') != 'live':
+            fail('Cross-host Workers run live deployments only; the synthetic banking mock is reachable on the main host alone')
+        validate_worker_host(values)
+        validate_connection_budget(values)
+        return
+    if not files or files[0] != COMPOSE_FILES[0] or len(files) != len(set(files)) or any(f not in COMPOSE_FILES for f in files) or WORKER_HOST in files:
         fail('Unsupported or duplicate Compose manifest selection')
+    validate_environment(values)
+    if MULTI_HOST in files:
+        if 'deploy/compose.pdf.yaml' in files or 'deploy/compose.query.yaml' in files:
+            fail('Cross-host Workers support the standard Worker image only; --pdf and --governed-query run on a single host')
+        if values.get('UAP_DATA_MODE') != 'live':
+            fail('Cross-host Workers run live deployments only; the synthetic banking mock is reachable on the main host alone')
+        validate_cluster(values)
     mode = values.get('UAP_DATA_MODE', '')
-    environment = values.get('UAP_ENVIRONMENT_ID', '')
-    if mode not in ('mock', 'live') or values.get('UAP_RELEASE_MODE') != 'strict':
-        fail('Release deployments require UAP_RELEASE_MODE=strict and UAP_DATA_MODE=mock or live')
-    if not re.fullmatch(r'[a-z][a-z0-9_-]{1,95}', environment) or not re.search(r'(?:^|[-_])' + mode + r'(?:$|[-_])', environment):
-        fail('UAP_ENVIRONMENT_ID must be a stable identifier containing its mock/live mode as a complete segment')
     if ('deploy/compose.mock.yaml' in files) != (mode == 'mock'):
         fail('Mock overlay is required only in mock environments; it cannot be attached to live')
-    if values.get('UAP_EXTERNAL_WRITES_FROZEN') not in ('true', 'false'):
-        fail('Set UAP_EXTERNAL_WRITES_FROZEN explicitly to true or false')
     if mode == 'mock' and len(values.get('BANKING_MOCK_TOKEN', '')) < 24:
         fail('Mock deployments require a generated BANKING_MOCK_TOKEN')
     if mode == 'live' and any('banking-mock' in values.get(key, '').lower() for key in ('UAP_CONNECTION_ALLOWED_HOSTS', 'UAP_MCP_ALLOWED_HOSTS')):
@@ -228,6 +313,19 @@ def validate_deployment(values, files, root):
     if not re.fullmatch(r'[1-8]', replicas):
         fail('UAP_WORKER_REPLICAS must be 1..8 (Worker replicas on this host)')
     validate_connection_budget(values)
+    validate_production(values, files, root)
+
+def validate_environment(values):
+    mode = values.get('UAP_DATA_MODE', '')
+    environment = values.get('UAP_ENVIRONMENT_ID', '')
+    if mode not in ('mock', 'live') or values.get('UAP_RELEASE_MODE') != 'strict':
+        fail('Release deployments require UAP_RELEASE_MODE=strict and UAP_DATA_MODE=mock or live')
+    if not re.fullmatch(r'[a-z][a-z0-9_-]{1,95}', environment) or not re.search(r'(?:^|[-_])' + mode + r'(?:$|[-_])', environment):
+        fail('UAP_ENVIRONMENT_ID must be a stable identifier containing its mock/live mode as a complete segment')
+    if values.get('UAP_EXTERNAL_WRITES_FROZEN') not in ('true', 'false'):
+        fail('Set UAP_EXTERNAL_WRITES_FROZEN explicitly to true or false')
+
+def validate_production(values, files, root):
     if 'deploy/compose.production.yaml' not in files:
         return
     port_text = values.get('UAP_HTTPS_PORT', '443')
@@ -274,7 +372,11 @@ class Docker:
         if not re.search(r'(?:^|[-_])' + self.values.get('UAP_DATA_MODE', 'INVALID') + r'(?:$|[-_])', self.project):
             fail('Compose project must contain its mock/live mode as a complete segment; separate projects, volumes, identity and secrets are mandatory')
         self.root = Path(args.deployment_root).resolve(strict=True) if getattr(args, 'deployment_root', None) else ROOT
-        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.query.yaml'] if getattr(args, 'governed_query', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.observability.yaml'] if getattr(args, 'observability', False) else []) + (['deploy/compose.production-observability.yaml'] if getattr(args, 'observability', False) and getattr(args, 'production', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        self.compose_files = getattr(args, 'compose_files', None) or (['deploy/compose.yaml'] + (['deploy/compose.mock.yaml'] if self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.banking.yaml'] if getattr(args, 'banking', False) or self.values.get('UAP_DATA_MODE') == 'mock' else []) + (['deploy/compose.pdf.yaml'] if getattr(args, 'pdf', False) else []) + (['deploy/compose.query.yaml'] if getattr(args, 'governed_query', False) else []) + (['deploy/compose.production.yaml'] if getattr(args, 'production', False) else []) + (['deploy/compose.egress.yaml'] if getattr(args, 'egress', False) else []) + (['deploy/compose.external-s3.yaml'] if getattr(args, 'external_s3', False) else []) + (['deploy/compose.observability.yaml'] if getattr(args, 'observability', False) else []) + (['deploy/compose.production-observability.yaml'] if getattr(args, 'observability', False) and getattr(args, 'production', False) else []) + ([MULTI_HOST] if getattr(args, 'multi_host', False) else []) + (['deploy/compose.recovery.yaml'] if getattr(args, 'recovery', False) else []))
+        if getattr(args, 'worker_host', False) and not getattr(args, 'compose_files', None):
+            if any(getattr(args, flag, False) for flag in ('banking', 'pdf', 'governed_query', 'production', 'egress', 'external_s3', 'observability', 'recovery', 'multi_host')):
+                fail('--worker-host takes no other mode flags; a secondary host runs only the standard Worker')
+            self.compose_files = [WORKER_HOST]
         validate_deployment(self.values, self.compose_files, self.root)
         self.base = self.compose_base(self.root, self.compose_files)
         run(['docker', 'info', '--format', '{{.ServerVersion}}'])
@@ -309,6 +411,8 @@ class Docker:
     def tool_image(self):
         info = json.loads(self.compose(['--profile', 'maintenance', 'config', '--format', 'json'], output=True))
         return info['services']['volume-tools']['image']
+    def multi_host(self):
+        return MULTI_HOST in self.compose_files
     def external_storage(self):
         return 'deploy/compose.external-s3.yaml' in self.compose_files
     def data_volumes(self):
@@ -634,6 +738,15 @@ def worker_state_inventory(postgres):
     return json.loads(run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap_worker', '-v', 'ON_ERROR_STOP=1'],
                           stdin=WORKER_STATE_SQL.encode('utf-8'), output=True))
 
+def require_remote_workers_stopped(postgres):
+    """With this host's writers stopped, any session on the Worker databases comes from a secondary host, which can still
+    write worker-data on the shared NFS share. Their pools hold a connection while the process runs."""
+    count = run(['docker', 'exec', '-i', postgres, 'psql', '-X', '-q', '-t', '-A', '-U', 'uap_admin', '-d', 'uap', '-c',
+                 "SELECT count(*) FROM pg_stat_activity WHERE datname IN ('uap_worker','uap_knowledge') AND pid <> pg_backend_pid()"],
+                output=True).strip()
+    if count != '0':
+        fail('Workers on secondary hosts still hold ' + count + ' database sessions; stop them first (uapctl down --worker-host on each secondary host), then back up')
+
 def backup(docker, args):
     images = docker.inspect_images()
     tool = docker.tool_image()
@@ -646,6 +759,8 @@ def backup(docker, args):
     if active_writers:
         docker.compose(['stop'] + active_writers)
     require_quiescent_volumes([volumes[key] for key in docker.data_volumes()])
+    if docker.multi_host():
+        require_remote_workers_stopped(postgres)
     inventory = database_inventory(docker)
     (output / 'recovery-state.json').write_text(json.dumps(inventory, indent=2) + '\n', encoding='utf-8')
     # On failure writers deliberately remain stopped; never restart an inconsistent set.
@@ -673,6 +788,11 @@ def restore(docker, args):
     root, data = verify_bundle(args.bundle, 'uap-backup')
     docker.root = root
     docker.compose_files = data.get('composeFiles', ['deploy/compose.yaml'])
+    if docker.compose_files == [WORKER_HOST]:
+        fail('Restore runs on the main host with its backup; a secondary host has no data of its own')
+    # A restore always lands in a new project on this host: worker-data is restored into a local volume, never onto the
+    # live NFS share. Move it to a new share and add --multi-host again once recovery is accepted.
+    docker.compose_files = [name for name in docker.compose_files if name != MULTI_HOST]
     if 'deploy/compose.recovery.yaml' not in docker.compose_files:
         docker.compose_files = docker.compose_files + ['deploy/compose.recovery.yaml']
     validate_deployment(docker.values, docker.compose_files, root)
@@ -748,6 +868,8 @@ def restore(docker, args):
     tool = docker.tool_image()
     for key in data_volumes:
         run(['docker', 'run', '--rm', '--network', 'none', '--security-opt', 'no-new-privileges:true', '--mount', 'type=volume,src=' + docker.project + '_' + key + ',dst=/target', '--mount', 'type=bind,src=' + str(root) + ',dst=/backup,readonly', tool, 'sh', '-ec', 'tar -C /target -xzf /backup/' + key + '.tgz'])
+    if MULTI_HOST in data.get('composeFiles', []):
+        print('Cross-host backup restored as a single-host project: worker-data is in a local volume, not on the NFS share.')
     print('Restore completed into the new project. Services remain stopped. Start only with the archived Compose files AND compose.recovery.yaml; Core and Workers are hard-frozen. Reconcile source effects and validate recovery before removing this overlay or switching traffic. The bootstrap role remains NOLOGIN.')
 
 def recovery_check(docker, args):
@@ -793,7 +915,7 @@ def upgrade_check(docker, args):
 
 # Site overlays describe the customer's environment (network, storage), not the release: a release exported without them
 # can upgrade a deployment that uses them. --pdf, --governed-query and --production select different images and must match.
-SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml'}
+SITE_OVERLAYS = {'deploy/compose.egress.yaml', 'deploy/compose.external-s3.yaml', 'deploy/compose.observability.yaml', 'deploy/compose.production-observability.yaml', 'deploy/compose.multi-host.yaml'}
 
 BANKING_OVERLAY = 'deploy/compose.banking.yaml'
 
@@ -887,6 +1009,8 @@ def main():
     parser.add_argument('--observability', action='store_true', help='Include traces, metrics, alerts and dashboards (compose.observability.yaml)')
     parser.add_argument('--egress', action='store_true', help='Explicitly attach execution workers to outbound bridge; requires administrator firewall rules')
     parser.add_argument('--recovery', action='store_true', help='Force Core and Workers to reject external writes during restored/upgrade acceptance')
+    parser.add_argument('--multi-host', action='store_true', help='Main host of a cross-host deployment (compose.multi-host.yaml): worker-data on NFS, services published on UAP_CLUSTER_BIND_IP, Core also uses UAP_REMOTE_WORKER_URLS')
+    parser.add_argument('--worker-host', action='store_true', help='Secondary host: only the Worker (compose.worker-host.yaml) against the main host; config-check and offline-import only')
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('config-check', help='Validate selected environment and Compose configuration without starting services')
     export = sub.add_parser('images-export'); export.add_argument('--output', required=True); export.add_argument('--inventory',required=True); export.add_argument('--qualification',required=True,help='Verified release-gate.json from the exact image qualification')
@@ -908,6 +1032,8 @@ def main():
         return
     if not args.env_file:
         fail('--env-file is required for Docker operations')
+    if args.worker_host and args.command not in ('config-check', 'images-import'):
+        fail('A secondary host (--worker-host) supports check and offline-import; back up, restore and upgrade on the main host')
     if args.command in ('images-import', 'restore', 'rollback'):
         root, data = verify_bundle(args.bundle, ('uap-offline-candidate-images' if args.candidate else 'uap-offline-images') if args.command == 'images-import' else 'uap-backup')
         args.compose_files = data.get('composeFiles', ['deploy/compose.yaml'])
@@ -915,8 +1041,12 @@ def main():
             if getattr(args, flag) and 'deploy/compose.' + overlay + '.yaml' not in args.compose_files:
                 fail('Explicit mode differs from archived deployment selection: ' + flag)
         args.deployment_root = str(root)
+    if args.worker_host and args.command == 'images-import':
+        args.worker_host = False  # the bundle's own Compose selection names the images to load
     docker = Docker(args)
     if args.command == 'config-check':
+        if docker.multi_host():
+            print('UAP_CLUSTER_FINGERPRINT=' + cluster_fingerprint(docker.values) + '  (copy into each secondary host environment file)')
         print('Environment and selected Compose configuration validated. No services started; TLS parsing/handshake and firewall enforcement require runtime acceptance.')
         return
     {'images-export': export_images, 'images-export-candidate':export_images, 'images-import': import_images, 'backup': backup, 'restore': restore, 'recovery-check':recovery_check, 'upgrade-check': upgrade_check, 'upgrade': upgrade, 'rollback': rollback}[args.command](docker, args)
